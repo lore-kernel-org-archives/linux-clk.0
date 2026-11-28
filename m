@@ -1,110 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795886444;
-	b=US20Mb1ymEM/5PUHYEL+PhicKhzdlug6lYPd+FL6C9Q2S6zhZOEvmA+W7dfP0Or7WdG3
-	 BR6w/FuKKuR0l/jYzE1VVNjZ0VmnsRIFlMpCKC0QhKVbuM2LOZznkWevKT8JQ5YITTfIG
-	 k6ePJnpNQSkU7yhlC7jOPyI013UYN6DO7Js4Cafqf4ECgzV3RkTICYLrhpLCKRbGFzHld
-	 n9zhF1qh5dsGlbBi7v88sJQqJmzg92lpJ9IMvBLQm5jum6BvUnWOp74RRQRu/w9KBOLIH
-	 msC+c/68wGohjGQp9gkI7eBH4i7LDrmgNinlyr7VTXIcZTSUwHRfGSXZx2W29p3lsIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795886444;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795890523;
+	b=jcthegkOiZfNZxudQ1z46Iqib7nawhnZ27kxtLX5bTzJ9W+coUWbx6Urp/4A003HPsEU
+	 /+04bRrF+HztyHgcgdcf4l1jJ2NiTHL/0O3QQR43r+DBCVhSvtjzID1s+pr8rgY6/y1hN
+	 PWowPC2zT7Sfbg4ctdL6jqkp4OCuHq482tdtkdZarftVd0Fn+EgLk7D+d7BawZ+UhbIFz
+	 3VUiex+XtNnQZooDpmaeAUCRTlTBzAKs2HNYTFLw//cV/o+YwzNAkwMJNOkAijU1FSg7c
+	 2QNoorIxwqcZzdkIy0RgBPMxzVCL7zFba/InSlQFnVU59iOrfflOumX3p32+WgexXCQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795890523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=11Mi+fL3w0fj7mLlPaCOBuZ2CzRrFt6hh9UvAMZZPmY=;
-	b=d4yKQhQCAEzzUYHZYPP1S/OHTSKL0XLfb9md8mSv4+dMD3E1LMff8NDuIspaGiBaJlUK
-	 YgDqSPtv3n/rg1tY+9XN0RIpAkofPjys3cL0Qjk6lowIwcM5B0zPx1oFS4DiQ6ZiZO49L
-	 0pyH3HmfQ4gepIE83cTZHnxgkNVG61s4OvnWQQYmTn9LW7i8Ip9f0QL64ImenTq7SK8Le
-	 6M7i/hpipmtN59A9woDMKExhiGAdvCRsV4IybLGfwSm3fVft7f4/4AZEGs9wZTvCGNCaH
-	 DgklWeAsDS/17MSeaUmg+TlbVnE+W/v6BtjuKaHwKLRIy9NmCkMz+WnDpkksFOK7ckw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JfntTNM6;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+	b=pgIMfOjvlTXPgab7LsOHV2Tv8YKk0uwngHN8EPaVqQjchlDPlUNW/xBdXqrUomBObxQC
+	 XzG00mDhok7No6T/7azjAXaeZbVnva7UBOlNwFOeS3my3fAEHSX3OI4HTr1M9oUQOgA2N
+	 CePYqXBpnOXLl9dNnQ4nKmxFaoXlwkp0aLXnom9vp0sjlKqosvDRMadA/065b7TGT6dkU
+	 MHsQ+EttDdQGvjEOo0uN5lFewme+cP2cy00vVclrfo3U7T2YPfcU1lcuLR1CBxYB/gY+Z
+	 6kOW4EEZ+TTWCTI+8Bu5AIvZT+FmCcCewbPFLnpVBcEVmQtiS3Z7bewYG55D8JGeZiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.tenstorrent.com;
+	spf=pass smtp.mailfrom=tenstorrent.com;
+	dkim=pass header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=QGSQe0st;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DDF606A324
-	for <linux-clk@vger.kernel.org>; Sat, 28 Nov 2026 17:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DDF606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E104C606A31C
+	for <linux-clk@vger.kernel.org>; Sat, 28 Nov 2026 18:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E104C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oss.tenstorrent.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tenstorrent.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JfntTNM6
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-49d05d51553so62899665e9.2
-        for <linux-clk@vger.kernel.org>; Sat, 28 Nov 2026 09:20:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=QGSQe0st
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67c24619b19so7837361d50.2
+        for <linux-clk@vger.kernel.org>; Sat, 28 Nov 2026 10:28:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795890522; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V4Z3idL+kQA6/q+XN+FzQw/vqXs9xWBpuFnFXxxmE5jp4liK5ziJNxBK/xW/KXD9ie
+         JxLhywVKR7NwDX88MRx9Wc/JWq08cSOdQkufh0KGdmR2n20PcM4Kii5UoCEgEiMukv1p
+         tbQY5Wcb/hQvqc1KRW4V83gmR1QCz4VOCLryi1b7+K26CvaMRBCW/wcstombAXvoipDk
+         pjWE7SKYryNxCKPDjqySzSpq4K9MBhDa52CYNnf3wnfA8hL2/93TqdgtNrMleWjPvscB
+         GU0jOY831UyLso/63lqWx1tK/zmCHYPmWpzvoZyBhu4GMFJqbdutLPJnnIY7xxJl2knt
+         +lyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+        fh=trkjp32YMDzUiPIPIHqjxJ4yxVQBUjwGGhBi7RgJpWA=;
+        b=gtltnWad5mezoxw3xIOyP8PDzmRmvoimPORhqQjK9ea9DE1zu9IZokzkRzfE65RX4z
+         PD4R7jGBcmS5E1kC2OdwDOXQ14uIBUXOcmkYidhlpN0K3oS5aCKkITPXRvn/i+UYSjKM
+         U59utBC2dvQ1y2Xlii5tmbuFsEWLXaPr8EtpujDclHTnHhu7+LQqAZ48/fAS/2i/lL2n
+         LyIaDvZePkOjANsR8hSnb86vCLjKKkaulfR4yLODDXW1RfsZyukZP3bmo2Y7H0anmh+A
+         J+gg56GvgqOWWIrUKM9/7zmTVASkVqyNe6FVLVfuvvoQP9CLrqUSPWIJPG7AVpnEZHe7
+         NZtA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795886442; x=1796491242; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=tenstorrent.com; s=google; t=1795890522; x=1796495322; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=11Mi+fL3w0fj7mLlPaCOBuZ2CzRrFt6hh9UvAMZZPmY=;
-        b=JfntTNM62puMyg6/XYZzBfDuAjSkuaXjKxTE/mByM1mnr2A0KnPQSKInEg7/8aHGM4
-         Kh+CUsToOTu2/M4U1TO8nWMOhLDy1bsCcCGBavU36PlsuAf+tBd1bqdKkgTBoK1DxwMH
-         32nBsxu8mXlodve6muMSyE50UBYIPwVQZLJkilTgWGaSTagTo9THm6iEh+WC4y+7e0rE
-         9qkUdzjXoOeJDujMOpuVnIz3vKun+dbqjq7oORBjuWUMV8iWvz4bX4lt7BUxk2bZ+0yw
-         mtFr+DoKQVVJO60LmymiIkHhPBihusRgjEVzr0MAMs7Mbuh6QOBE8AqH3g9YImxOTO4p
-         Wvqw==
+        bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+        b=QGSQe0stvKDF81xmNZprrubBauOHFkvGuED7xREr3io27eVMW6FPMr5wDqVegg6Dd7
+         FmTFp130tXSKGMZ5kRYtrzQIYjdmW1tqR1mr9RISxJjWoL/tHPoz4dqiFd+fghLizpOr
+         5qFaYsw28/ZeU5qBleAfVtF+mF4XjnZGTco0F2WkdIwUJFa/+iUM1Dgd1RmaNqzOhHRg
+         a9qnhnGGD7qhro2/TrYB0og96UYap3ETnsD029MzpSa+YxMRRkmPnTCCgPGmGpnYRift
+         djUnoWoa38uFrPXk3iAUKKWbmbhBuBdq6U2RfYMa8lrPYJ/4NZWDWBcrBDbYOR+9igvG
+         gGug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795886442; x=1796491242;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1795890522; x=1796495322;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=11Mi+fL3w0fj7mLlPaCOBuZ2CzRrFt6hh9UvAMZZPmY=;
-        b=SN9PaGnS/8EcQaILIVdg1cnr6Sh4Ttv/z0nBmOV1BOx891Z7qjQL8btcebDyBcdTO0
-         dX5jX9PgNGRgFAyA5aS8mFXXt6v02nFWDZphyCZPEoX5Fn3FJXrXXG/wCLPEwMWE8xAv
-         7wEsxUz7h3L2L0v0y1kJW1h0buAVUmrPk21vof51EeiARfC7HwWhys3Y/EfiuuXJT4CZ
-         dMWg8LafWGLVQQBAXbCMlDGV0RE7yLvPRc93F7MWjq8LZGzdh1RvH/l/QRBtgZe95FP0
-         7UiBDD05pxasFed0TonYaHvQIltdUzEQYzQrVndtft2kPTqDECQUWCTUIzvO9+IzGcoI
-         DtFg==
-X-Forwarded-Encrypted: i=1; AL+hErGzgbpmDZoHGE8tj982OZ2timbX00O6IZAtZbzyorjddJZzc55y8Q2lJ9waAl+rvjYfPAdcpAs8qCQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tCE0AJ4kwmeJtOEBODctEbKZMmZbk8zw+ror8I6SlTd14YZi7
-	1whsKC18ItZLA4XiTOEX/qJMtjcMTRwUrUBuZhu6QQXr5A2lmTd4E71p
-X-Gm-Gg: AZFdTZcNFM3bqmjFD+3WYR2Nt6kja0CpK20TrNmz+56b7uLO4FuRQwXKjN8LvpgPdFv
-	ebbuJ+KE5+KWxk1dYJY0gvs680HLwWtCMwuEc0Pfn8PHXcFZyP+NMyWivhizfgmTfqSM1ugpjNj
-	nw2AHZZhP7CeKmiHIzts6p7eTEr8iXsmdpndso/+PIxDf/GdiP9oZSfmBNkZNnTyDXfy3AVMMGx
-	/N3yNhORMuJ3C+x8p8ztBVOC/itylXJPq+D8ZBi9GsjdtFdPyUsNLN6q4jW1UtfRuRu8L6KXdCJ
-	yqWY0jx/UG6Pp9MHK5kfQnEVX9DmbTMfLRk7r0AzOTH/dYS4OvSUe66tgl+hx77fNoAbKZ13xyC
-	JKG6WTD5SDYNKnFl+FJI3kfgnRiGwYF3Fj7NN5TPWUKRzdCRF4vP6WqMt6HlLIlyA1znFB5eF/q
-	lbgHlglXzOQzcpBJfQ/H9r3KD4IJlC7iCbYvf2l+xUVj+m1/cQPakYwCC8cicLT7rRXM3aSVJuG
-	XOSubVmNMn0aPEKwNkgQEbE4PuhZZTziN5vWsSS9iNyrIW74YwIr0w2HwZM/LVakpTfkhvLMbRv
-	udj6ff2QbM3nHob8pdN1WAx08d2GMkjI1BzdcNICE/+oeiYZ9nzjMG5n/+3sD3zH0t5ZZx32c42
-	IyPVGP0aDk0AmChjv0quhVQH3DtpRnEfmbaaL2uNXyns7+1Yde9iDIn0eQZDgd5X5Wi2LdJDnup
-	KTT2uaaZceiac8RHbOcIoVqab6zKySvhD8+8WOxj9A3TE+QqOYY2QaCJLUzK4VAMiCTewcwuROK
-	E8+zC20x3XpTbMWuJVkaiojFg==
-X-Received: by 2002:a05:600c:1d03:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bb888130cfmr647905425e9.18.1795886441600;
-        Sat, 28 Nov 2026 09:20:41 -0800 (PST)
-Received: from jernej-laptop.localnet ([2a00:ee2:6a02:9300:bb69:6bcf:1b11:e85b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb97e5356sm113082735e9.4.2026.11.28.09.20.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 09:20:40 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>,
- Samuel Holland <samuel@sholland.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
- Kees Cook <kees+treewide@kernel.org>, Daniel Golle <daniel@makrotopia.org>,
- Ryan Walklin <ryan@testtoast.com>, Andre Przywara <andre.przywara@arm.com>,
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-sound@vger.kernel.org,
- Daniel Golle <daniel@makrotopia.org>
-Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
- Philippe Simons <simons.philippe@gmail.com>,
- Krzysztof Kozlowski <krzk@kernel.org>
-Subject:
- Re: [PATCH 1/1] clk: sunxi-ng: h616: fix audio PLL and codec clock rates
-Date: Sat, 28 Nov 2026 18:20:38 +0100
-Message-ID: <hJTjmTRiQyqIclDed76TBQ@gmail.com>
-In-Reply-To:
- <9b134cf8ba90d4524188d4b5977fd1d8335dc751.1795815223.git.daniel@makrotopia.org>
-References:
- <cover.1795815223.git.daniel@makrotopia.org>
- <9b134cf8ba90d4524188d4b5977fd1d8335dc751.1795815223.git.daniel@makrotopia.org>
+        bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+        b=usRnBGpDGlY/bCjEuEFLknRTIa3HXyjCm7Erkz9alpZB9wOvZBE0kEYk+QI+iCwsBf
+         y+CmQzmQQ9lFRFbTyYDdHXxydWih9g9rEWwfS9smiPMnd5SUFw8oc/ytpv8bUkjSh01K
+         fUnw7nztrSLqPOa0FB6luqdd7DcBXkik6UmgLzTgcsU1vnj+7jneyQHOqRaivrkoon74
+         BQJlblmsXWQs3LDKoscPmQZNZT+zts+2vYqQwAQUNMr94GT74CXUmq5Kp1EQKHrvVQs6
+         Xv8qOMifVCnZVBA4oeLnD+esH7IjmmnSyIf34gvGdmADXAQggPGfoHU1pS5IThAHqCHu
+         urjA==
+X-Forwarded-Encrypted: i=1; AL+hErEHm+uFeWJrJOw1JWs7TiHWqrNkj09MKCPUuxAcZpwP1nfwJXoTEqeEj/kPPV3shzSEL6m6FRZs9VM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9sJ/qeZkI4sBQOnyjPFs/3aDZMr6tH6wtdqGlAu0s+9hnJiRtV
+	i01sjGny/44Pb8MItmSTxhdH0Faw6QCibz0JXDXH90G+xOB8kwtoO64PdTZbnK6iOKPrxt4SLAV
+	a/yYyYfbt8CmPyp0x4AqNOc4lHdZpFIx8pf3q6+HyxQ==
+X-Gm-Gg: AZFdTZfN9ut1L0x9HX7I7mHMj4+yCTCue2vYA3EBfuRMm1YQbiUyUXJ3EQTkxO1Y4wq
+	NsMrgv/648DgxyLTCOpf2caG0y0kT47qO5A2cRkjUYnGHZJinTm2sJ7NQ6zP/a/NwZUvqTQqd6H
+	9Q95oywLAjkA4tG/zHEP3+4nPQ8FUQNwwCVTRHSDdp67qmb+wUtieUK0oVydYG9pMSS94rRKgut
+	/oZmszQs8bJvccDLUq8d6dPtoDiWBhOCKT/7Qwsm3HJ5Ok1tQnV0rO+qhZrO6z6dXOjRv9RBZvJ
+	0nwgi1qS1kf+4G8W2/ohZLC1eu4QuRpHpL5AiSIx3zlqIUSh6C9+7m0tRUpMRuVcLBQxTY/ly9v
+	EXcnt0a4Rr8CVF8+YA5iD0qYZWng8FHI1F6Hq0oqgUOW2gYpEj8hIjpSa6AmP2Mp3p4vTNNX6Z1
+	stI1jvGYO2J39A+W/e9JVKwGfh5g==
+X-Received: by 2002:a05:690e:4891:10b0:67d:be3c:9582 with SMTP id
+ 956f58d0204a3-67df449824cmr9371427d50.74.1795890522147; Sat, 28 Nov 2026
+ 10:28:42 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -114,144 +105,69 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261127132958.2714501-1-lee@kernel.org>
+In-Reply-To: <20261127132958.2714501-1-lee@kernel.org>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Date: Sat, 28 Nov 2026 12:28:31 -0600
+X-Gm-Features: Aa3M54oQdM03MJf4PgL0Ruo6EP2JNZQRLh_LJ7oypx9cVxd1wyP_7u-WnMa9NlU
+Message-ID: <CAEev2e9aYuRtYg=W=+PNi+bfhxUv8JHn=yJBzgZTDdT8Cy3STg@mail.gmail.com>
+Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
+ Atlantis PLL
+To: Lee Jones <lee@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Joel Stanley <jms@oss.tenstorrent.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-riscv@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Dne petek, 27. november 2026 ob 22:42:44 Srednjeevropski standardni =C4=8Da=
-s je Daniel Golle napisal(a):
-> The sigma-delta table of the H616 audio PLL holds the PLL_AUDIO(4X)
-> rates of 90.3168 and 98.304 MHz, which already include the M0 output
-> divider of 2, and ccu_nm divides the table rate by fixed_post_div once
-> more. The PLL and the 4x, 2x and 1x clocks derived from it are therefore
-> reported at half their real frequency: N =3D 40, P =3D 5, M0 =3D 2 and
-> pattern 0xc001eb85 (a fractional N of 40.96) give 24 MHz * 40.96 / 5 /
-> 2 =3D 98.304 MHz for PLL_AUDIO(4X). Store the rates in front of the post
-> divider.
->=20
-> The H616 codec only played at the right speed because of this: its DAC
-> needs a module clock of 49.152 MHz for the 48 kHz family and 45.1584 MHz
-> for the 44.1 kHz family, and the 24.576 MHz requested by the sun4i-codec
-> rate table landed on pll-audio-2x running at 49.152 MHz. Request twice
-> the table rate on the H616, in the same change, as either half on its
-> own leaves the codec playing at the wrong speed.
->=20
-> Fixes: d0c322b6e4bf ("clk: sunxi-ng: h616: Add sigma-delta modulation set=
-tings for audio PLL")
-> Fixes: 9155c321a1d0 ("ASoC: sun4i-codec: support allwinner H616 codec")
+Hi Lee,
 
-This patch is correct. However, split it to two different patches, one
-for clock and one for audio codec.
-
-Best regards,
-Jernej
-
+On Fri, Nov 27, 2026 at 7:30=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+>
+> The Common Clock Framework invokes .enable callbacks in atomic context
+> with interrupts disabled and enable_lock held.  In atlantis_clk_pll_ops,
+> atlantis_clk_pll_enable() is registered as the .enable callback yet
+> waits for PLL lock using regmap_read_poll_timeout() with a 500 us sleep
+> interval, triggering a sleep-in-atomic bug via usleep_range().
+>
+> Convert atlantis_clk_pll_ops to use .prepare, .unprepare, and
+> .is_prepared instead of .enable, .disable, and .is_enabled so that the
+> PLL lock wait executes under the sleeping prepare_lock rather than
+> atomic enable_lock.
+>
+> Fixes: 23c8ebc95284 ("clk: tenstorrent: Add Atlantis clock controller dri=
+ver")
+> Closes: https://sashiko.dev/#/bug/linux-980395a6-f282-478a-bf18-b5695a725=
+735
 > Cc: stable@vger.kernel.org
-> Cc: Ryan Walklin <ryan@testtoast.com>
-> Cc: Andre Przywara <andre.przywara@arm.com>
-> Cc: Marcus Cooper <codekipper@gmail.com>
-> Cc: Philippe Simons <simons.philippe@gmail.com>
-> Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
-> Measurements on an H618 (X98H TV box), DAC drain rate from AC_DAC_CNT
-> and aplay run time of a 4 s 48 kHz stereo file:
->=20
->   kernel           CODEC_1X_CLK  real module clock  drain    run time
->   unpatched        mux 2X        49.152 MHz         96360/s  4.06 s
->   CCU fix only     mux 1X        24.576 MHz         48160/s  8.03 s
->   CCU fix, 2X mux  mux 2X        49.152 MHz         96360/s  real time
->   this patch       mux 2X        49.152 MHz         -        4.06 s
->=20
-> With this patch the 44.1 kHz family runs at 45.1584 MHz and also plays
-> in real time. Codec streams of either family keep their rate when they
-> alternate with streams of the out-of-tree Audio Hub HDMI driver, which
-> retunes the PLL between the two settings. A guitar tuner held to
-> headphones on the line out read 440 Hz for 60 s sines of 440 Hz at 48
-> and at 44.1 kHz, and 880 Hz on the right channel only for a 60 s 880 Hz
-> right-channel sine at 48 kHz.
->=20
-> The real rates follow the PLL_AUDIO_CTRL formula of the H616 manual
-> (3.3.5.12) from the register contents (0xb9042701 with pattern
-> 0xc001eb85 for the 48 kHz family, 0xb9021501 with 0xc001288d for 44.1
-> kHz). The same halving made sun4i-spdif run at twice its rate whenever
-> the codec had moved the PLL to its sigma-delta setting first (a 4 s
-> file played in 2.01 s). With the fix it plays in real time whenever the
-> PLL already runs in the rate family of the stream; the spdif clock
-> cannot retune the PLL itself, which is a separate problem.
->=20
-> ---
->  drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
->  sound/soc/sunxi/sun4i-codec.c          | 8 ++++++++
->  2 files changed, 10 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-n=
-g/ccu-sun50i-h616.c
-> index 955c614830fae..6af0c1318ccf2 100644
-> --- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-> +++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-> @@ -223,8 +223,8 @@ static struct ccu_nkmp pll_de_clk =3D {
->   * frequencies with less error.
->   */
->  static struct ccu_sdm_setting pll_audio_sdm_table[] =3D {
-> -	{ .rate =3D 90316800, .pattern =3D 0xc001288d, .m =3D 3, .n =3D 22 },
-> -	{ .rate =3D 98304000, .pattern =3D 0xc001eb85, .m =3D 5, .n =3D 40 },
-> +	{ .rate =3D 180633600, .pattern =3D 0xc001288d, .m =3D 3, .n =3D 22 },
-> +	{ .rate =3D 196608000, .pattern =3D 0xc001eb85, .m =3D 5, .n =3D 40 },
->  };
-> =20
->  #define SUN50I_H616_PLL_AUDIO_REG	0x078
-> diff --git a/sound/soc/sunxi/sun4i-codec.c b/sound/soc/sunxi/sun4i-codec.c
-> index 9d5bc3d7b4dfa..759343bec42a8 100644
-> --- a/sound/soc/sunxi/sun4i-codec.c
-> +++ b/sound/soc/sunxi/sun4i-codec.c
-> @@ -333,6 +333,7 @@ struct sun4i_codec {
->  	struct reset_control *rst;
->  	struct gpio_desc *gpio_pa;
->  	struct gpio_desc *gpio_hp;
-> +	bool double_mod_freq;
-> =20
->  	/* ADC_FIFOC register is at different offset on different SoCs */
->  	struct regmap_field *reg_adc_fifoc;
-> @@ -661,6 +662,9 @@ static int sun4i_codec_hw_params(struct snd_pcm_subst=
-ream *substream,
->  	if (!clk_freq)
->  		return -EINVAL;
-> =20
-> +	if (scodec->double_mod_freq)
-> +		clk_freq *=3D 2;
-> +
->  	ret =3D clk_set_rate(scodec->clk_module, clk_freq);
->  	if (ret)
->  		return ret;
-> @@ -2147,6 +2151,7 @@ struct sun4i_codec_quirks {
->  	unsigned int reg_adc_rxdata;	/* RX FIFO offset for DMA config */
->  	bool has_reset;
->  	bool playback_only;
-> +	bool double_mod_freq;
->  	u32 dma_max_burst;
->  };
-> =20
-> @@ -2237,6 +2242,7 @@ static const struct sun4i_codec_quirks sun50i_h616_=
-codec_quirks =3D {
->  	.reg_dac_txdata	=3D SUN8I_H3_CODEC_DAC_TXDATA,
->  	.has_reset	=3D true,
->  	.playback_only	=3D true,
-> +	.double_mod_freq =3D true,
->  	.dma_max_burst	=3D SUN4I_DMA_MAX_BURST,
->  };
-> =20
-> @@ -2365,6 +2371,8 @@ static int sun4i_codec_probe(struct platform_device=
- *pdev)
->  		return dev_err_probe(&pdev->dev, PTR_ERR(scodec->reg_dac_fifoc),
->  				     "Failed to create regmap fields\n");
-> =20
-> +	scodec->double_mod_freq =3D quirks->double_mod_freq;
-> +
->  	/* DMA configuration for TX FIFO */
->  	scodec->playback_dma_data.addr =3D res->start + quirks->reg_dac_txdata;
->  	scodec->playback_dma_data.maxburst =3D quirks->dma_max_burst;
->=20
+> v1 =3D> v2:
+>  - Switch from .enable/.disable/.is_enabled to .prepare/.unprepare/.is_pr=
+epared so PLL lock polling runs under the sleeping prepare_lock instead of =
+enable_lock, per Brian Masney's review.
+>  - Keep regmap_read_poll_timeout() rather than switching to the atomic va=
+riant.
+>  - Drop Anirudh Srinivasan's v1 Reviewed-by tag due to the implementation=
+ change.
+>  - Drop the other patches from v1 that were already applied or superseded=
+.
+>
+>  drivers/clk/tenstorrent/atlantis-prcm.c | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
 
+This patch fixes the follow error reported by enabling
+CONFIG_DEBUG_ATOMIC_SLEEP.
 
+[    0.295960] BUG: sleeping function called from invalid context at
+drivers/clk/tenstorrent/atlantis-prcm.c:329
+[    0.296056] in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid:
+1, name: swapper/0
+[    0.296089] preempt_count: 1, expected: 0
+[    0.296484] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted
+7.2.0-00071-g9a0518d4d70d #2 PREEMPTLAZY
+[    0.296651] Hardware name: Tenstorrent Atlantis RISC-V Machine (DT)
 
-
+Reviewed-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
