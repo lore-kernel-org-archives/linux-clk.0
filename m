@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875606;
-	b=HfQvVs2IyodUt1Ulpf6beJiZq0xRUXPGHscQh3MJVkYTk00oaiz9ATfCujpdEJ5nUmxS
-	 3aQlsMJF9+ZEcj8oSVaLBbqrPrUWC63JorP9ilyM9OWLNbp7t2xq5fV6TNDnkjDNX/Z1C
-	 AgXFPva8WH8JzZl1wgxZG9n6Fbwxy6e/Ep/9GLpgJgeBU0XICuDTPVHNpnk4HpgnqhxLI
-	 BCfha1nBgNylhfqxNzQxyvbC6zyWEhoOMx0l6EgLfTU9aPbFvyQadxYASxn2cz1nl6zNU
-	 S3RKkc4R0giZJSd5oKz4f/LSgRJX+kLn1l4CELhK+MESFgaiP9hoUbU40ZALRrTHT7A==
+	t=1795876947;
+	b=iw2ZpK5Vs5/LzL6pFl2fBr70sDxyeCw1RJO4HlHv2ZRsFeWSN4lJKLjEnsX1LZEQOA8C
+	 63zM3tuHzzDMenkZe1QODTg5JvMT9wkSMlPoypX+veLkD1eE+Z48BtQlPpJQUitIrFfuY
+	 UPAxEBAl2q2Pc0/W9ONg4h7wSTRK1WBUc18YSKkCy+8H3CKgPr+FFbYgE/cqUn3ojGajE
+	 w5swGMo7XL/KrkYjXv8RDkK5l7LW58ZUk73O2nORzg7Dj1UXLNJ9mubhbP6Bzwnwn9fD3
+	 HKh/r5m+MOHLlc4fw459RraA1sqGTBicf8/612oElEtX+LIsN28SY9XE9l5HBF5ifdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875606;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=p6RETe2n9nSFkgmwbwxPDMILbC3h00DQnWP3gt1J/Cc=;
-	b=Pw+sdfBGYcIOQtKSU+8ybsNOag//rRujtekeMvhL6uU1LmQ2JgyeM/I7uKHiSd8AhNnN
-	 BwibWeU9ceXU348dQ4GaGVUqmc5aZQxNjeDk4eP14/snaFU8rfC5eCEs83FG22xjhSFoN
-	 SLIadwNZeaB1CSFtHejGSQC1cam7T3GWjwrN1ChBUCHN4pFzsmrXDdki3R0ZxO9YtYk1l
-	 wS/NaVd8aKzJ/fHhDdAWX1jpG2MFMQkhjEtXBsbL/l5IWHVDicsKO31vYFFXUHDq41E46
-	 Q8bHT3ipc2ez4NJk1ww4ZVbW87GUgFI+yZ6+6jISAHYJnnlrDflMBLKZS/PWGkKTo9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795876947;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1DK4LwmCNpd1ho+cSH+5j9wFPzA55uu7znxxaqB/BwY=;
+	b=D6H8RPkoXsLo20aoyUYJf+j8hlfXdDY6jCC9qL5RJ4S82k9xz04SNs6RYJD5FiGnP1NC
+	 KipA9BZVhG6p3+HxpfbGCmS2+q/ICfOuNAX0DFuGhTOh/DMnqEsTL36VGX7FQJEWJh+AU
+	 03kflJlQ7ATMQQ38jY7Rp3cxf5uQa2smh2gMM5HHO/XZe7v5P0U6FbI4D933iSxfw4Svu
+	 egX1kFZy/aYVabCB8bmskw5Dh++IGgV9a/fTEVkzsJbUJ6MWaIRMWeYTx1s5XfS4yfrKd
+	 eqCuxLEk7nKCLxOQ064x4YiXijcxFxNA9j1K8NmjgiZrNZ7LRG55UH6em7d/D0jeUjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1lZZ1+5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10EB0606A31F;
-	Sat, 28 Nov 2026 14:20:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1lZZ1+5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3311F000C1;
-	Sat, 28 Nov 2026 14:20:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795875605;
-	bh=p6RETe2n9nSFkgmwbwxPDMILbC3h00DQnWP3gt1J/Cc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R1lZZ1+5qbv/4e6EYQ1EuQ88gqj55hacUhJhSUdHikUvDIGnQ9reUDAB5COBBreMV
-	 HiUbgm01XKP8cTP37qjSoCQBYfezxXwFuIJ4cQ3jGSOVShcjKtAvcpoWLNZCh7eS9y
-	 DYfD49PJt7XKe70Kc8znYEt9exh4qHmXBnaafS4OxAjlqFiYLKe0NzPBP0TX151imb
-	 wtGXGprxf088A7aAclFYzvwqXs0ujaZM8mYe6XFgWN9wwFk+Jm/RsKe5lX4v9cdDQd
-	 s4j/dHWbNG3Rash9P8vauADDjt7C7L8CtsLrAwq8mpbqKhhrHyygNrW5VBzheNGPz8
-	 w/2PMvr1tPSsw==
-Date: Sat, 28 Nov 2026 14:19:59 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366B9606A31F;
+	Sat, 28 Nov 2026 14:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366B9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xXJcv-000000003a7-3taX;
+	Sat, 28 Nov 2026 14:42:10 +0000
+Date: Sat, 28 Nov 2026 14:42:06 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Ryan Walklin <ryan@testtoast.com>,
-	Andre Przywara <andre.przywara@arm.com>, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-sound@vger.kernel.org, stable@vger.kernel.org,
-	Marcus Cooper <codekipper@gmail.com>,
-	Philippe Simons <simons.philippe@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: Re: [PATCH 0/1] clk/ASoC: sunxi: fix H616 audio PLL and codec clock
- rates
-Message-ID: <7350b432-a04c-451f-8a1a-045d3f3a597b@sirena.org.uk>
-References: <cover.1795815223.git.daniel@makrotopia.org>
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Richard Cochran <richardcochran@gmail.com>,
+	linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Andre Przywara <andre.przywara@arm.com>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Norman Herms <dockseed@proton.me>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
+Message-ID: <awroPiqKWB6Wl7yE@makrotopia.org>
+References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech>
+ <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech>
+ <20261125115320.3692954-1-alastair@d-silva.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -72,46 +72,53 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="layEJsjDVDBOgV60"
-Content-Disposition: inline
-In-Reply-To: <cover.1795815223.git.daniel@makrotopia.org>
-X-Cookie: I'm a Lisp variable -- bind me!
-
-
---layEJsjDVDBOgV60
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261125115320.3692954-1-alastair@d-silva.org>
 
-On Fri, Nov 27, 2026 at 09:42:18PM +0000, Daniel Golle wrote:
-> The H616 CCU reports the audio PLL at half its real frequency since its
-> sigma-delta table was added, and the H616 codec support was tuned on
-> top of that, so the two errors cancel for the analogue codec. Other
-> users of the audio PLL run at the wrong rate: sun4i-spdif plays at
-> twice the requested rate once the codec has moved the PLL to its
-> sigma-delta setting, and an I2S driver for the Audio Hub that asks for
-> 24.576 MHz gets 49.152 MHz.
+Hi Alastair,
 
-Please don't send cover letters for single patches, if there is anything
-that needs saying put it in the changelog of the patch or after the ---
-if it's administrative stuff.  This reduces mail volume and ensures that=20
-any important information is recorded in the changelog rather than being
-lost.=20
+On Wed, Nov 25, 2026 at 10:53:20PM +1100, Alastair D'Silva wrote:
+> While bringing up GMAC0 on the OrangePi 4 Pro with this v7 CCU series,
+> link-up and DMA broke as soon as clk_disable_unused() ran.
+>
+> ahb-msi-lite0 (0x5c0, BIT(16)) and mbus-msi-lite0 (0x5e0, BIT(29)) gate
+> the shared MSI-Lite0 bus fabric used by GMAC0 and other masters, whereas
+> bus-msi-lite0 is only its register configuration clock. Referencing
+> ahb-msi-lite0 and mbus-msi-lite0 only in gmac0 does not model the
+> shared fabric, and gating them off breaks GMAC0 DMA.
+>
+> Could you please mark ahb_msi_lite0_clk and mbus_msi_lite0_clk with
+> CLK_IS_CRITICAL, matching ahb_store_clk and mbus_store_clk in this
+> driver?
 
---layEJsjDVDBOgV60
-Content-Type: application/pgp-signature; name="signature.asc"
+I see the same on the Orange Pi 4 Pro, but I would rather not make
+these two gates critical.
 
------BEGIN PGP SIGNATURE-----
+A gate in front of a shared fabric is still a gate that each master
+behind it depends on, and the clock framework already handles sharing:
+every master that needs the fabric lists the gates, and they stay
+enabled as long as one of them is in use. The A733 USB hosts are in the
+same position with mbus-msi-lite2, which both EHCI/OHCI pairs and the
+DWC3 controller need, and listing it in those nodes is enough there.
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsK4w4ACgkQJNaLcl1U
-h9AeuAf9G0qsxK6Y/sQ0f+9QCEUTP96FGYku7DdOZg2H7llUzXOXE2TqwowcOvsO
-LKpNWIHw9Z+rdh1kuqlVsyaJaUJcvK2zDol+/cKYXWnFixHCpMO5yyly45V9wXhX
-5woquNvg3DCV6XvGw5D0iAte6fD4/HuNh9yRTfzyMGA6UUoxFRRNUxN1N+FxY0mf
-/l81igCXEqTgZonnGRnQm/1WV31x7oNt1AiADDJj/aCtL/YOf5vcB9/JkwFhIZUb
-XmUSp/vfJ4lNdXnONWyVY9kz6AxHdAuQTOJNIseWnGOur9LqBopMLs8TD5soeslT
-4KLUrtT76f+UUGbzGExMdDpzaG96Sg==
-=O75m
------END PGP SIGNATURE-----
+Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
+The vendor CCU marks both gates CLK_IGNORE_UNUSED, and no node in the
+vendor device tree names them, so the BSP does not tell us either.
+CLK_IS_CRITICAL would keep the fabric clocked on every A733 system,
+including those without Ethernet, and the next master that turns out
+to need it would work by accident, with nothing in its node saying so.
 
---layEJsjDVDBOgV60--
+So I would suggest letting the A733 GMAC binding take ahb-msi-lite0 and
+mbus-msi-lite0 as two additional clocks, with GMAC0 in the dtsi
+referencing them and the glue driver enabling them, in place of a CCU
+change. Any other master found to depend on MSI-Lite0 can then list
+the same gates. As you plan to rebase the Orange Pi 4 Pro Ethernet
+support on Jerome's GMAC210 series, I will raise the binding side in
+that thread.
+
+For transparency: an LLM coding assistant helped with the analysis and
+with drafting this reply.
+
+Cheers,
+Daniel
