@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942715;
-	b=Snr6ppzMFLinkB5lCpSjKZUNIlXvOmYvKm9CTEVVR4zobDGwr+UWGewya0mQ+97m49wo
-	 Q+wndDGXSe95RePxcV6DY3T1rodMyLXr8t5tCPN+Nhr6eCF6/H4Mq1b3jJvEtpcFIo+W+
-	 imTJa2iM13Oza7zb0Hn0J7ur49eduLtUYUKfpVqoRlqa6YL0rYGWTQxLcKxHdp07CW3Ly
-	 vr44V38M9mVDXfbIplOmYYkmRTmh0qFrY9XP6ex+w6HfnXYu1qUq5UG0TrjNdv8QZdC5U
-	 lLtVb+APHIipZG/8cVF117mf5qJP6fDIZeXbrdHqIHjrErd7s/q6Id3SzvL/0/BQNWQ==
+	t=1795943762;
+	b=b/kWDIgca0EFPuKp/VQmam+438xX/WZJ46s9vmUuHN1jVkAvM7f+gXB2UOFdbPWbVMGj
+	 qlHs4C9hHqlj2+dwBQNMR/XThMTl+abyVobpoBGKT8tokadquLMnjAcwWZNzaVMU0NWwC
+	 3JW0m5bGpUId/o6MD8p6uo9mtSojEIY+Y3khYUH640+AwBymDBNHEd1fum0C9bm+JM2bw
+	 P1O9jHkt+pCVhgN4qSDq+QVL+igy65dX3ozyIqVc04X3N1eYSyMjMiGNwqh1QSTiTynBN
+	 NCELhxlLX5P5/Z4XZfFz/sTyJi+Q3yKQIcQjmHYLUzi/L6rQf8/zUbWjGBubtLoBCVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943762;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K1EP/3ItokgRQrfBYGd5HgmPUhLurTuO3SZba+Ia6Yc=;
-	b=tFI+GYfs0t2Ax3P/8yzpQ8ZpwOiTRMIdzkCt27sq6jW8FW9PGlu0vH93mNMNmmALP8wb
-	 JXYFgCIvxPMlO5S53eoSXfB9PfKD8j24opqu47ylJW3SmECdFdt8Ob956Lhbgs2Omws+R
-	 Lhox5Juq3NFLQbJB2GQEoVTBcwYp8Cs4aPQC2kOaotu+sqtIjQ4saqu6LtbTSPvORIHjY
-	 wAyDTuPel5waq8+3yEstIDrg41jIu+dilmaE/6bWORQ86yQ46/rEseRXm+m1wkP9frllu
-	 rYib66t7pE1JGU4rLnkv9Hr/SmkvP6V9JJTRXUTsEbglJgk0Ic7Tg4R97ALR1+N/a+g==
+	bh=POe6alqR61Ck3BOyzIME7vNCPOS532pgS8OqQt7aQTg=;
+	b=Zox0GXpUpNr5FbNzEE9ytFquxRj+CCt/O8cO4S00HcVd3p3wYILBnMaNpPeARFr/LCsU
+	 Rqe75w2CNrAHXlYwvnciygUDEacTsRX884yvFeRbqikV23o0G3cKEF3dZgtQph/HwKNWI
+	 ex85j/ZAWbd2tv5zLTAHi5K+tXjhEbsFZHCVApimRws6PdoS9YdRAI2NBWbeo6q3+om77
+	 3SD4XQPCV10K6dR+hG02dsjelJVCR9RF4zjWuWZ8VQiJ6tz8Tniyn5NhUIP3IH/QzyLLy
+	 1hFioyqwaU86VeFu3zNTurcRZS+Sq7TCsjIIcKUXWohYSSCmOL/kyWQqkKFSPIH8h6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQbqsiVk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwr31A7B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34033606A31C;
-	Sun, 29 Nov 2026 08:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332E4606A31C;
+	Sun, 29 Nov 2026 09:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQbqsiVk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5211F000C1;
-	Sun, 29 Nov 2026 08:58:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwr31A7B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E18301F000C1;
+	Sun, 29 Nov 2026 09:16:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795942714;
-	bh=K1EP/3ItokgRQrfBYGd5HgmPUhLurTuO3SZba+Ia6Yc=;
+	s=k20260515; t=1795943761;
+	bh=POe6alqR61Ck3BOyzIME7vNCPOS532pgS8OqQt7aQTg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OQbqsiVkdVYc1RZO4xTbod7zlzBGLKDIuNHTDx2F1a8FMnZuvX+orim2nEFcQWHNE
-	 e4ZEgoWPyCEjazxOVqysvXzd3tioiKp3SA0TdJ5jIl4vwN/y90UzaPshCF5kbTcNKK
-	 GEVscRzmgVLRBV6lRH7aejRFp3lgvQ2GNGeweb/lBd7kvOoDKMlDb5Pf3Ymq3PWd+r
-	 YmDHoNY93MBKrXZzw7Db78KzT+aYtpFqG9ce7hfQwqgks05cQpE1lvcgcxUzoGN8gI
-	 H10BKxaXjpkKED2bDlVguBCnC1+zG/OIerjpDKqPUC3ZJyLB5qDGTp+d8/mjzl/Lu4
-	 0UXSYkUlypMWw==
-Date: Sun, 29 Nov 2026 09:58:31 +0100
+	b=Pwr31A7BSFG42/TI8NVCxybsWAeIuvEldLexfbYWBZfm5QNYt6bH1YWypdIwdQ7VB
+	 lH6VSn6+fMeTKm1UP68APiPQL+vye2twXhBkGV38LTrOn567BIoLG5xL/+NmOtfo1z
+	 N4oWsm850pZ2/EYdPddYzKaPWhBfDYxenRjDQ5IoNbNd3LNOALF8G2nfHQHqw0bOcp
+	 WQugUYsnxbAHWEjAz+l6ule1eP7v8zug7UQe4cZy1LuO0f6V4h9HzPv9d1f0fbwR9H
+	 NQdNpNq9/Yrz3afeRH7nIj3dWxnkXPbg4Fm1J59HWZUjBMNV/5ub3pq0AlgarBUTfi
+	 H7s4318w7bT6A==
+Date: Sun, 29 Nov 2026 10:15:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -50,10 +50,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Taniya Das <taniya.das@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Tyler Baker <tyler.baker@oss.qualcomm.com>
-Subject: Re: [PATCH 4/6] clk: qcom: add the TCSR Clock Controller for Seca
-Message-ID: <20261129-industrious-barnacle-of-memory-7b9fdc@quoll>
+Subject: Re: [PATCH 3/6] dt-bindings: clock: qcom: document the Seca TCSR
+ Clock Controller
+Message-ID: <20261129-glistening-robin-of-might-a590ca@quoll>
 References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
- <20261127-seca-clocks-v1-4-1781298e658b@oss.qualcomm.com>
+ <20261127-seca-clocks-v1-3-1781298e658b@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -65,35 +66,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261127-seca-clocks-v1-4-1781298e658b@oss.qualcomm.com>
+In-Reply-To: <20261127-seca-clocks-v1-3-1781298e658b@oss.qualcomm.com>
 
-On Fri, Nov 27, 2026 at 12:41:33PM +0100, Bartosz Golaszewski wrote:
-> Add the driver for the Top Control and Status Register Clock Controller
-> on the Qualcomm Seca SoC.
-> 
-> Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  drivers/clk/qcom/Kconfig       |  10 +++
->  drivers/clk/qcom/Makefile      |   1 +
->  drivers/clk/qcom/tcsrcc-seca.c | 147 +++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 158 insertions(+)
-> 
-> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-> index 0680926b0ae0903d46fed642dd60e6187642e56b..13a6deb0db4f0524e0c2077a66a024ec35167ec2 100644
-> --- a/drivers/clk/qcom/Kconfig
-> +++ b/drivers/clk/qcom/Kconfig
-> @@ -339,6 +339,16 @@ config CLK_SECA_GCC
->  	  USB, SD/UFS, PCIe etc. The clock controller is a combination of
->  	  NE_GCC and NW_GCC.
->  
-> +config CLK_SECA_TCSRCC
-> +	tristate "Seca TCSR Clock Controller"
-> +	depends on ARM64 || COMPILE_TEST
-> +	default m if ARCH_QCOM
+On Fri, Nov 27, 2026 at 12:41:32PM +0100, Bartosz Golaszewski wrote:
+> +description: |
+> +  Qualcomm TCSR clock control module provides the clocks, resets and power
+> +  domains on the Seca SoC.
+> +
+> +  See also:
+> +  - include/dt-bindings/clock/qcom,seca-tcsrcc.h
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,seca-tcsr
+> +
+> +  clocks:
+> +    items:
+> +      - description: TCXO pad clock
+> +
+> +  reg:
+> +    maxItems: 1
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+If there is going to be a new version, please implement Sashiko
+feedback. Rb-tag can stay.
 
 Best regards,
 Krzysztof
