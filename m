@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795955563;
-	b=exC47y+lY0+pO3YxOOF0pOmuEn3iSqyraAygK77sYgpfQNm0EenhFR16gRw+Xbmu+Dlz
-	 BqBkesKYMhxC9+osc2OLeCrI8bPd9arpw1I20KO203hrlx+FCssxV9dNVB7vG4LWzGgUl
-	 Vid1Sbu+fG3EjDnSSW2eNNHEF7MerUeAL2QFVrb7AHv0IfLq0iXyVmsd/ge+WQcw8KmcH
-	 4GeFR/OOkniCSu6g3Qu1ybrlrPwa/wHHPBT26YpglewahvLWUn5KXh052/QR39W/FRfM4
-	 xLYQYe2tn0w3KCkRmic55r9oWCONxoeDayhHS65bDFo4ndiBLeyVyNPn4l62FGzDO+A==
+	t=1795955564;
+	b=Lcx+FUu3jXFY/paY5t9ggl6QIwsw+iHwJW3OsVHSIligxFL/Z/9ctn1X1BwLhHDLpH0P
+	 F9Pmttswzd1Eior0Fr8FC2tR2z5e36Jyw39jjvqxHIwnPQ7L1c5Hq3jDxPy0p+Y1Vop25
+	 8AUp5qxKLS7RrJ9ML2oxVbM1Wg/nUiWHVb4HwF2CvXwnz2H70uUZui1cA64ehXqlwAny3
+	 U1DR3vJj8z6TWhxwwEyYXrF5Jmtwj9How4iIa+kBHuCeFN9hyPJA9RiYIHnyzFboxhJLd
+	 QrLyXjacR2EKEc8uWoHw29+a3ddwSlScb/pSK8z0oOaQqmZC8/MZnqPQuXZAtEm0JWQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955564;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=3Y081G2qZrUOGYVVMISZBsE25+khFdfYWwh3Jkfyglo=;
-	b=Ss4jxUymAb8y19ZtjxyX0E9WT7qi5yn+HllV2KS0bDdgkRgn8LRycIVi6w8s/Mwy89Ib
-	 88+YW6PJgj0MVuHP8ecwDea/1HweEUcmKVraulekUMt+OS9WkHRN2Wwsw0plPO7C1WF4x
-	 lqe0Kca9nTVizan8nbim7Ol5NIXoJnaI1/ftDNKVSdJ3HKuPVWMw+dpymnDOFgx5VyA3u
-	 CaQChZzNXhm4fCrNZMdN/33VfyMY1vOnvJtnXcAdMlqnImeY5ACIK8ytKEur7bCe1NdzI
-	 aJi5PMYOnt0jWUq3gptseR3pxFCdWfwkkZVooycpDV5OWhoXcdwc++xKHGPz68cDdTw==
+	bh=Fq7tujyuWE094N7JP8igT3LM+X8xVhYlxMTfkoMW/9w=;
+	b=hHAsIjZG7/heTIxzAtEpyJShnxzG0nUMNvieOM+Z4z62Z7dAJzpTPvgG6vB/AMwLw5eD
+	 S06EkPm8bVSF2gkgODuWRBwxNpHrmcKxDVcObsItZvRNv+zFVWJnGDnONqfAXIGwKHafA
+	 IieI376e9p1AS99fP5byvJT8mtj69ERFZobG8TGNUnDchl13u0oLAYwZ0dDOFgPDQgeLq
+	 Rvx2ki6gfEbvquRXXyUM3Ae8YmAqv5kFp9yvgTtL6jXjNC9W5ibNd/N4rVmcjnBLH55RT
+	 vTNI+phLdgeFxKqGF+BpYbcwCY3GoLESo0rChcNiQsZHmYaZ0GU3fBBXOeV5zYFFowQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4yeQzOw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOVOz8Ou;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE99A606A329;
-	Sun, 29 Nov 2026 12:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49D3606A685;
+	Sun, 29 Nov 2026 12:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4yeQzOw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOVOz8Ou
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795955563;
-	b=QMfTd8nhM69Y4TdD0PoNg9vqYdPztPn+J7qMVyHeOXLsNTTETRpQDwrePGROKR8+uK3n
-	 9JRyaWS7r5CxzMwba4igYT8AMe5RfUvTY2piOEdjBvQ1lNsy0NgHwdMafJNmSoiMbPZcC
-	 QEct2kE/z1+9iiHyTDsqvgeTOP3mtPK5cm5wvKxEemK022On9tjMxahdnyGtuTrHycDIu
-	 KfEPhf5LLq08eJZKZ+KEwbfa9PAXuQeF64G2asIOFz2ndm8QzX2hSzbZXEhaKGYUArQ3T
-	 gG97jy4dBh9gQiB7MInNkMD8LMRWxo6x3gloAWieI2sM+/7CCy282BBHvF5xGoua6/A==
+	t=1795955564;
+	b=tfD9sjoUJk8AeixCAnOFH7OBxNWbItCfqHV7knW3jUIgJXDpnNAAoM+w2gNJL3+GYVML
+	 nKXXifgsc2yBgtDH2xVDyHqyl9qkpJO+zxjFbsYmbzrUAcrQuB4A0vkUAMikZ5206JIXI
+	 iiST3AVp77EtPLE6yywlopb4KIzZaC+6NrFbXrq47eIoQV7fyRYTibK3HpKoe9tSmuCll
+	 VUj7HFezJXIflcuJ6EXyweenQbfZlwHAVPBJThScwovUmozN6b8LsM+JdgV50Tyx2fDK/
+	 k15XLJleDQiJ2bE7Fi2tFSLLQ/Ta/0IqET0Rk1v6+9LgS1+wavN8YWqK76+ncNEPNAQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795955563;
+	c=relaxed/relaxed; t=1795955564;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=3Y081G2qZrUOGYVVMISZBsE25+khFdfYWwh3Jkfyglo=;
-	b=0TX+bn8kSL3r+dwGpAffssKEwW7xAcKYjPQ38LsNywMAXsMdi/JQ2K2pjtprFNMh+HeC
-	 dkfHTsw16OkWUia1cjsWJbp4/1EFFeGiq+Kwy1/9E33d/fgPl8Cf+z4emxTR8aAvRlSLZ
-	 7bkU5s6tG1Ei8IKvtnKbpxk9iGTRq2Yea6BrSGnVqRc2UtqdyOCAVcbvwfpjBvKN73z9n
-	 fvy5e/0KJH8FTf82y1lW/3ztD+E2W+PE/T5dqmsr4qSEAsoFIDFMPsg2xqYN5EgvsEcvT
-	 3l2gjrJ1qT05h9QK9wUS7gilUJwXkVfkkLRUWbOnGMmVkVpn1FBvB6gips61tyOglaQ==
+	bh=Fq7tujyuWE094N7JP8igT3LM+X8xVhYlxMTfkoMW/9w=;
+	b=SW+dFSy5to4upSje/RJYgs62dIwAAch/FBNccpqmCA6y0xoUB9xzLK/VUcpqUvekTpDT
+	 FZoChL2QVd7JjGu7phwdGj09YAwd1uIuOS2GuZSjzJVsrk0lsBIBp0xS2BXeZSLuzP3uo
+	 lZTw+L/91QSxTiVn/MQnLLaAmkWRQn8esjFNzIzuuZFSkZrz+J7tx8C1HZeqzkkhInEaG
+	 T+nJXlIsTtTrNwJCp/vzgfyMvPsc+xosSKcyhqdu3hKxnZBKiqjMvHNYUHrWGh7pu6r6O
+	 ku0crotDL+GGv6g0HqsTMlTJt5KQ1YVF3s9yoN2yC8yv4xEs7tTa9zDgm9dbE78qk/w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 40C7E1F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C3891F00897;
 	Sun, 29 Nov 2026 12:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955563;
-	bh=3Y081G2qZrUOGYVVMISZBsE25+khFdfYWwh3Jkfyglo=;
+	s=k20260515; t=1795955564;
+	bh=Fq7tujyuWE094N7JP8igT3LM+X8xVhYlxMTfkoMW/9w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k4yeQzOwX4HLs5FoBcTEIwUGhhFeCXe+uZvC0gaHLJBkXcYPTffiATYPpDoB36fmu
-	 iSluAVI7o19nQIC0cgIQz5Bsj6NVY6HWfGGXz2HBa5fCNCa04aGgKWS18K6XDsSt0O
-	 6X6siQG4BP7AQcq81tHUuuARr7iSiTu2fEwe7o6h8ZwbzjLO1KkkW3PJB6Rj6mbNmX
-	 q11uFMutB+FAcNW/s9ndPW8EBeFZ7Jqx9DxycFOFFIjazBlf42sysERMAQ1eGqrsOw
-	 czHMKy/270NuPNhv9Y+Jq1mwRVxAxOanHNbNfNgfHE7DDHuKcho+2hJ0GEbVa+CiXs
-	 +o+2Oew6DfCvQ==
+	b=dOVOz8OuHgVrGKYZgQQSU8RIWEURSyU8iRPAt29xw5/aViDK3iqxV/sP6LcBQGJpx
+	 GibKfHstIfdBplUKzgzOYFyFiXkWtlWGH8FWgfxWCJgiOZyYb0MHsOJw6MyJy8xGnE
+	 X0rs2YgHMLoAywRVkjA9wfb8O3T1/KvDCzDxo6pMqWotUa6Lf/V/QjrBP1c+3GNPzg
+	 eclJn8e91GQzDQWlD+MzhjPF7+Z1eZOx/Cj6/JUPdwM99qA2hTvbdDC2z6PMs8Sczm
+	 xC4cc5PbWRvx72pFT/i5Gvnvr6bfGjpKPs6OvNC15rEta+5bSalnTgizm6M9nKkZOs
+	 /V1uCrNg1I5dg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BCB224E48D;
+	by lkml.kernel.org (Postfix) with ESMTP id 979264E489;
 	Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:15 +0800
-Subject: [PATCH v4 03/16] dt-bindings: display: spacemit: add K3
- Innosilicon DP/eDP controller
+Date: Sun, 29 Nov 2026 20:32:14 +0800
+Subject: [PATCH v4 02/16] dt-bindings: phy: add SpacemiT K3 Innosilicon DP
+ PHY
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-3-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-2-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -112,11 +112,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=4906;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=2696;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=ZGJEHjJAS5sFl4L7q/pAsSN/NfALyn4A2bS1ya/2AhU=;
- b=Rz56kuqSJdjG5JvBFJxwXKeZ2fFuSsyyxWWbZv1aA/h2utoS2le+TzhDz1WezimSVdAYcOx2T
- T2VMvLftu9KDcJKNSfDVIFtXYDtd2mhVcwvjO0UkiBWG4sBwwmCcGSe
+ bh=OneVBb1jXRQQD1t08xbP9vC9oUD68lFb6+QJIOIh2cI=;
+ b=z1SdtsikwDZ3Ty7/nQqIC/AcwVMMLFffOdpp2wGq+8gcQHHV/w2/S4u142FkenmA4c1YA4fHg
+ CPOMUgsrp26AzeDtd7af//40fdycc1lSLy4/wwgRaWJrl//mSgNeY7s
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -126,172 +126,92 @@ Reply-To: codykang.hk@gmail.com
 
 From: Cody Kang <codykang@vsit.ai>
 
-Both K3 instances are the same IP and share one compatible; which one
-behaves as eDP is decided by what its downstream port is wired to, not by
-which register window it sits in, so the binding does not distinguish them.
+The SpacemiT K3 DisplayPort controller drives its four transmit lanes
+through an integrated Innosilicon DP PHY, one PHY per controller. Add a
+binding so the controller can reference its transmit PHY and the pixel
+clock the PHY's PLL sources.
+
+The PHY's registers are interleaved with its parent controller's inside
+one MMIO window, so it owns neither a reg nor a reset and is modelled as
+a child of the controller.
+
+It exposes its PLL-generated pixel clock through #clock-cells, so the
+APMU pixel-clock mux can select it as a parent through the clock
+framework. The reference of its two PLLs is a clock input.
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- give the example PHY its reference clock
+- add the reference clock input and require it
 v3:
 - no change
 v2:
-- make port@1 required (Rob Herring)
 - add Reviewed-by: Rob Herring (Arm)
 ---
- .../display/spacemit/spacemit,k3-inno-dp.yaml      | 142 +++++++++++++++++++++
- 1 file changed, 142 insertions(+)
+ .../bindings/phy/spacemit,k3-inno-dp-phy.yaml      | 54 ++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-inno-dp.yaml b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-inno-dp.yaml
+diff --git a/Documentation/devicetree/bindings/phy/spacemit,k3-inno-dp-phy.yaml b/Documentation/devicetree/bindings/phy/spacemit,k3-inno-dp-phy.yaml
 new file mode 100644
-index 0000000000000..8a734c48748a9
+index 0000000000000..ec3b6378b31bd
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-inno-dp.yaml
-@@ -0,0 +1,142 @@
++++ b/Documentation/devicetree/bindings/phy/spacemit,k3-inno-dp-phy.yaml
+@@ -0,0 +1,54 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/display/spacemit/spacemit,k3-inno-dp.yaml#
++$id: http://devicetree.org/schemas/phy/spacemit,k3-inno-dp-phy.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: SpacemiT K3 Innosilicon DisplayPort / embedded DisplayPort Controller
++title: SpacemiT K3 Innosilicon DisplayPort PHY
 +
 +maintainers:
 +  - Cody Kang <codykang.hk@gmail.com>
 +
 +description:
-+  Innosilicon DisplayPort transmit controller integrated in the SpacemiT K3
-+  SoC. The K3 has two instances of the same block sharing one compatible;
-+  each acts as embedded or external DisplayPort depending on whether its
-+  output port drives a panel or a connector.
++  Innosilicon four-lane DisplayPort transmit PHY integrated in the SpacemiT
++  K3 SoC, one per DisplayPort controller. Its registers are interleaved with
++  the controller's own inside a single register window, so it is described as
++  a child of the controller and owns neither a reg nor a reset.
++
++  The PHY provides the pixel clock its PLL generates, which the APMU
++  pixel-clock mux takes as one of its inputs.
 +
 +properties:
 +  compatible:
-+    const: spacemit,k3-inno-dp
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+    description: Link and hot-plug events.
++    const: spacemit,k3-inno-dp-phy
 +
 +  clocks:
 +    items:
-+      - description: Pixel clock for the controller.
-+      - description:
-+          Pixel clock generated by the DP PHY PLL; the pixel clock above is
-+          parented onto it in use.
++      - description: 24 MHz reference clock of the link and pixel PLLs.
 +
-+  clock-names:
-+    items:
-+      - const: pxclk
-+      - const: pll
++  "#phy-cells":
++    const: 0
 +
-+  resets:
++  "#clock-cells":
++    const: 0
++
++  clock-output-names:
 +    maxItems: 1
-+    description: Controller-wide reset signal.
-+
-+  phys:
-+    maxItems: 1
-+    description: Phandle to the K3 Innosilicon DP PHY.
-+
-+  phy-names:
-+    items:
-+      - const: dp
-+
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+
-+    properties:
-+      port@0:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Video input from the DPU.
-+
-+      port@1:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Output to the panel or to the DisplayPort connector.
-+
-+    required:
-+      - port@0
-+      - port@1
-+
-+  aux-bus:
-+    $ref: /schemas/display/dp-aux-bus.yaml#
-+    description:
-+      The DisplayPort AUX bus. Present when the output drives an embedded
-+      panel, which is described as a child of this node and identifies itself
-+      over AUX. Absent when the output is a connector.
-+
-+  phy:
-+    $ref: /schemas/phy/spacemit,k3-inno-dp-phy.yaml#
-+    description:
-+      The DisplayPort PHY. Its registers live inside this controller's
-+      register window, so it is described here as a child node.
 +
 +required:
 +  - compatible
-+  - reg
-+  - interrupts
 +  - clocks
-+  - clock-names
-+  - resets
-+  - phys
-+  - phy-names
-+  - ports
++  - "#phy-cells"
++  - "#clock-cells"
 +
 +additionalProperties: false
 +
 +examples:
 +  - |
-+    #include <dt-bindings/clock/spacemit,k3-clocks.h>
-+    #include <dt-bindings/reset/spacemit,k3-resets.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        edp@cac84000 {
-+            compatible = "spacemit,k3-inno-dp";
-+            reg = <0x0 0xcac84000 0x0 0x4000>;
-+            interrupts = <132 IRQ_TYPE_LEVEL_HIGH>;
-+            clocks = <&syscon_apmu CLK_APMU_EDP0_PXCLK>, <&edp0_phy>;
-+            clock-names = "pxclk", "pll";
-+            resets = <&syscon_apmu RESET_APMU_EDP0>;
-+            phys = <&edp0_phy>;
-+            phy-names = "dp";
-+
-+            edp0_phy: phy {
-+                compatible = "spacemit,k3-inno-dp-phy";
-+                clocks = <&vctcxo_24m>;
-+                #phy-cells = <0>;
-+                #clock-cells = <0>;
-+                clock-output-names = "edp0_pll_pxclk";
-+            };
-+
-+            ports {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+
-+                port@0 {
-+                    reg = <0>;
-+                    endpoint {
-+                        remote-endpoint = <&dpu0_out>;
-+                    };
-+                };
-+
-+                port@1 {
-+                    reg = <1>;
-+                    endpoint {
-+                        remote-endpoint = <&panel_in>;
-+                    };
-+                };
-+            };
-+        };
++    phy {
++        compatible = "spacemit,k3-inno-dp-phy";
++        clocks = <&vctcxo_24m>;
++        #phy-cells = <0>;
++        #clock-cells = <0>;
++        clock-output-names = "edp0_pll_pxclk";
 +    };
 
 -- 
