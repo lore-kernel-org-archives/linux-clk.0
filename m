@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942315;
-	b=OIyvgp8kp/cNbX0NJ4sH9GtDqGATrvd+qQ6lCwfIeDDFIfOYtXVih8IbWGtaCAsGp+yF
-	 L5K47stnO97nCVwfr0GyjbTUlSaLln7lwix9wjbuNp3FvYBZxu56X+OqzDvFeSwGxcu6W
-	 PUx+IJqVzuOAzIMf3pQJ4NJEEW0ebqf1w7dlbhGAf6/8ODBLFbi5mUjPZPwsPs7N2Q+u7
-	 s6ZVmtA77xLimvy5mjL6eN9nPDnGkLNYpxW6F3qN1a6QU4CMWDWbIdRZ//CYmsq3brYgK
-	 RhiR6uCH++X0Gjs78pq700c/npybUEeS8Vpu7aLgblieD/AAVZ7qsw0HuzXTQrb3jlQ==
+	t=1795942383;
+	b=M63bla7SzBFENzMzb7vdXD+HM/sSj9rP1XJCcqeuEGT6A2NZ7aXdwuupY73K/QlIONeS
+	 xpARxR0IF4av8cM2tbh6W8M/A8l9Rmqr9lolofnqh0mCthgLdXSC6U9FhyaBG/AnxNl7w
+	 2DFNBE2hhP6SdUT4itRcm5ascGXZyEJJGzCasuKFzjFFqsUK6RWFU3gdZ2OtjX7FLTTYS
+	 xBJ6QWa+cq/32488sfxnwTSa+uO8QbTvFdnfc23V/t9hSdFNPsqBqaROu9yaHNNQDVQ+m
+	 K1B8uv4G0v843xuWSB9ayEjc8+qCiXryJ28CldcPIhBTLpJtqfU4tVsaVQWSoMPXkEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942383;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=o7USUz2skbcDW2ma/u+sGVcLkuN5v6R3gZN0+eYazBY=;
-	b=Bfel6LRtdxLfYbxZlswk+ItdnkwXasMGDdNgqaLYF07XiVQ780+dfXcClU1Qwz7yNklH
-	 8om6dRzDx9pIiqkQNpgDAU4HJfTLGpiR86nakIeWc6YPRAvGgLiliQwhcvqIWGf2XsJru
-	 iU4Vl+Dw+a/+ZGCUm1p1nqXcU7Rf7nYBxFxqW8r5Svjm24ctuRJrHT3k59LI+jSoa657S
-	 VQsAahhrklYx4RDc0gp2tF8UAPkfYlpO+tuMC3bi/3DThMwL2JPG3vdcwR4RHfa16aK29
-	 KFryzFw2RuIuMcLrY0talmlGI+HBWhLZLhNa5Ewm5gmWNQAZztY1hI+ZX4wTP9jx+Mg==
+	bh=a8PsUM3aCP9U0pOU7SQWrbKtsIU3+nTcHVRN7uBkkPk=;
+	b=up0xZwVGWOE2vcBxN89NnsKBLg0kc3il5jph5WAfCIzHinJBssqn8+F9Kj94Pe9xtUXy
+	 Hq5OawpUXLJtdXjgmPk63/EXDH71PaIGluUlFB1udRmaGvroulhunBbNH1GmMUqecoekT
+	 PDuG+XVJOl49EHC+9KWkWN71OH5gQhYjKwulqRU6JIbZhcmur28lHRI93PgpAh+jUDZND
+	 bPkFlCI5v4bmiBF0Y/LWpTGiB0JwNpYkpQyEwpZZhwk0vyY3Ms572slK900rHt8CiV4Jp
+	 qzZefqnJ4H6DqqNRae+n6G+KjiPvv63/GYgq8PpFUER6N1y/6w/ldaEB7WLNa1NubiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5165gN1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvaZx+r1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECBA606A31C;
-	Sun, 29 Nov 2026 08:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2710606A31C;
+	Sun, 29 Nov 2026 08:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5165gN1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9B11F00897;
-	Sun, 29 Nov 2026 08:51:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvaZx+r1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C891F000C1;
+	Sun, 29 Nov 2026 08:52:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795942315;
-	bh=o7USUz2skbcDW2ma/u+sGVcLkuN5v6R3gZN0+eYazBY=;
+	s=k20260515; t=1795942382;
+	bh=a8PsUM3aCP9U0pOU7SQWrbKtsIU3+nTcHVRN7uBkkPk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Q5165gN15pMW/HOFcvJSpRSGwnc8d4yGLamV/ljmsFH7g63C8P7DoH7AVduUAXnCX
-	 Xq0LTz/0WFb/uHeHTs71JAPsShspqU2DvtNT1DiJIzUYCSsfgHcdQDxyOtj4euQDZe
-	 2YTPbGYNmxmpUgx+uneC2MVPkWqfiKjK3PopBQmTRx40AHRxmnAwrg6cOlQmOCGhlq
-	 IVdmavyXHShywz/cV1IqkpJGdbgOWszMRI6V++lyRP6KPVqhHlsk/nDJ6f5HTH2eNK
-	 ECqR9YnQaGDMWaCFsgspl6uUUoEBOKds33JaY93V5RRlecj/O1tj3PxwLRyYS61F0m
-	 CcSMewNKOhBUw==
-Message-ID: <9b8a2d99-a910-4630-8b28-6d467b345459@kernel.org>
-Date: Sun, 29 Nov 2026 09:51:47 +0100
+	b=nvaZx+r1J4GU6Y170om3plTotvbWLcqqMlmrJDMnxEtVzc7lewZAiCQn9092Bxfus
+	 Po/5N3jbqLlqbMaOOIDlHPEJ82lAnPzy5Fs8OJFi3Q0gpqasZGubts1pTVkgHKSbPd
+	 BQdmMLZdRqkJ1m0TJspNJAR9fJqYud9ABwVnLiWARFoZ3WztitSFMyyZnQ/k0BBfEa
+	 P9m/FawBWkXbwmcOsIuKOWTSgrldWJGVzreDK+KlEoJLaQdMKmP/sh5qH/YUYw87Kw
+	 QkQS2R7Rv50h2N+hNo2d4+Q4vRdPXNcSgsaxl34RcqX2oBgPHlUsKfz/Y3yi4PDEmC
+	 EabeYZtyE1QwQ==
+Message-ID: <7fff8ad4-6f7a-4a5f-929b-1a6ae9e62aef@kernel.org>
+Date: Sun, 29 Nov 2026 09:52:55 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -52,19 +52,19 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/6] dt-bindings: pinctrl: Add Cortina Systems CS7542
- pin mux
-To: Fil Dunsky <filipp.dunsky@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+Subject: Re: [PATCH 5/6] dt-bindings: clock: qcom,rpmhcc: document the RPMh
+ clock controller on Seca
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261127-cs7542-syscon-v5-0-d5a373c72b05@gmail.com>
- <20261127-cs7542-syscon-v5-2-d5a373c72b05@gmail.com>
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
+ <20261127-seca-clocks-v1-5-1781298e658b@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -110,43 +110,20 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261127-cs7542-syscon-v5-2-d5a373c72b05@gmail.com>
+In-Reply-To: <20261127-seca-clocks-v1-5-1781298e658b@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 27/11/2026 21:50, Fil Dunsky wrote:
-> +        pinctrl {
-> +            compatible = "cortina,cs7542-pinctrl";
-> +
-> +            reset-pins {
-> +                function = "gpio";
-> +                pins = "gpio37";
-> +            };
-> +
-> +            aux-uarts-pins {
-> +                function = "uart";
-> +                pins = "gpio72", "gpio73", "gpio74", "gpio75",
-> +                       "gpio76", "gpio77";
-> +            };
-> +        };
-> +    };
+On 27/11/2026 12:41, Bartosz Golaszewski wrote:
+> Add the compatible for the RPMh clock controller on Qualcomm Seca SoC.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 
-Skip the example here and make the parent device schema example complete.
 
-> diff --git a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
-> index 59bd1cfe3..384c0eac2 100644
-> --- a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
-> +++ b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
-> @@ -39,6 +39,10 @@ properties:
->    "#reset-cells":
->      const: 1
->  
-> +  pinctrl:
-> +    type: object
-> +    $ref: /schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
-
-OK, so this explains previous odd choice. Please re-order these patches
-and this hunk goes to MFD patch which will be 2/6.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
