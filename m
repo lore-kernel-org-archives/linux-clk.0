@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942178;
-	b=40xiUzSlGdADazCVPc8gV+dL1Qg1Ixr6aAEmPphBOPM57SAoPugbQ4FGpNACzIdRQAdR
-	 NkacPxFgP+jRPGPyBdUTH1LXfqHYhn7B84pjI2Fc7HAvZVm4BlP1hErWdEAkBAWKigMhk
-	 leWCZg6ZuEMCjt2H3jXth+0xcCMfAS/tASMjYtkpQEuBRi7ikHQJkvi31aJUTTu3HYzoc
-	 GQNLFwd42MMqSaA14B9+YddmXn8S19kaXf3ycV5ApsK2in6NYMrQuce25rVWlHk+vgv9b
-	 XdzZXtfl3L9IqIeWXb3XZB/7sb2AKLM9TB5pnAccMIs7aZoaErA4NKPDhWUtwwu522Q==
+	t=1795942315;
+	b=OIyvgp8kp/cNbX0NJ4sH9GtDqGATrvd+qQ6lCwfIeDDFIfOYtXVih8IbWGtaCAsGp+yF
+	 L5K47stnO97nCVwfr0GyjbTUlSaLln7lwix9wjbuNp3FvYBZxu56X+OqzDvFeSwGxcu6W
+	 PUx+IJqVzuOAzIMf3pQJ4NJEEW0ebqf1w7dlbhGAf6/8ODBLFbi5mUjPZPwsPs7N2Q+u7
+	 s6ZVmtA77xLimvy5mjL6eN9nPDnGkLNYpxW6F3qN1a6QU4CMWDWbIdRZ//CYmsq3brYgK
+	 RhiR6uCH++X0Gjs78pq700c/npybUEeS8Vpu7aLgblieD/AAVZ7qsw0HuzXTQrb3jlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942315;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=7V876ZDrUJZ8C5fHIYngXWyQQs9QHjvfkpE1fIVREA0=;
-	b=WqFwuJxWP6QizTgZbtlZSKzsGar2uQJmT+NtTE0KzNv+qw/K+MsTSej6SpyGKn/WA/B2
-	 CD/DdlR4nzqBqGDYNsiIb/qhquQbI2PZ25m1AR9KAEciDINCo0A/FqrRQY98w447axIOL
-	 OvD+Sg+joKF7uISaFripeV+azqqOeTNrxNpZSoozF0mQT8RNuguv3k9WIXecPfcghn6zk
-	 qYcjGYlGt+w5MNjA4wgf+SUDBSteUFfnrroFZg/f1cI3jIwbB6bgUFskE3rw+Rtz+KLOX
-	 TkhzA+wI7I0MRfDMaJ8PR7ZvjXFDNaPLttJ0x+VQ+h+KCTv1b66ezeC4nki/Ud4ZdEA==
+	bh=o7USUz2skbcDW2ma/u+sGVcLkuN5v6R3gZN0+eYazBY=;
+	b=Bfel6LRtdxLfYbxZlswk+ItdnkwXasMGDdNgqaLYF07XiVQ780+dfXcClU1Qwz7yNklH
+	 8om6dRzDx9pIiqkQNpgDAU4HJfTLGpiR86nakIeWc6YPRAvGgLiliQwhcvqIWGf2XsJru
+	 iU4Vl+Dw+a/+ZGCUm1p1nqXcU7Rf7nYBxFxqW8r5Svjm24ctuRJrHT3k59LI+jSoa657S
+	 VQsAahhrklYx4RDc0gp2tF8UAPkfYlpO+tuMC3bi/3DThMwL2JPG3vdcwR4RHfa16aK29
+	 KFryzFw2RuIuMcLrY0talmlGI+HBWhLZLhNa5Ewm5gmWNQAZztY1hI+ZX4wTP9jx+Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OsyGdo5/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5165gN1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C67CC606A327;
-	Sun, 29 Nov 2026 08:49:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECBA606A31C;
+	Sun, 29 Nov 2026 08:51:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsyGdo5/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52BA31F000C1;
-	Sun, 29 Nov 2026 08:49:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5165gN1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9B11F00897;
+	Sun, 29 Nov 2026 08:51:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795942178;
-	bh=7V876ZDrUJZ8C5fHIYngXWyQQs9QHjvfkpE1fIVREA0=;
+	s=k20260515; t=1795942315;
+	bh=o7USUz2skbcDW2ma/u+sGVcLkuN5v6R3gZN0+eYazBY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OsyGdo5/2xIIiUgqpxMdYZbPhGefzm94k6MmPBnJzCUv+JvXjgwW17djvCPHxIw05
-	 MrMA5TH0kU458i5UM9T4jZTlQtovHBAcH1c56ekjVWjQo09eGs88RVBQfb0pMGM2Vf
-	 OK41lU0ircAtwfA2vQ+ywjYNXkltdEg+YXOQtJXAI389kypS12Hd8eYr3hmlwx+Fyj
-	 /ACp7Oq37b7UQ1Kt1Psj047/8O22VV/aQRAQm/XdAbw8CwH0T0Nw9trVeFD9hJpmXK
-	 kDINrCdfvvYJSrvxvhbR10Ps5dEK/SiE/74oog1Wl21R1RW4C0LKROTt8Hx92ZeUyh
-	 xIqAmmnDFkorA==
-Message-ID: <1bc6b056-cae7-4ff1-b1f3-760a2d7a64e6@kernel.org>
-Date: Sun, 29 Nov 2026 09:49:32 +0100
+	b=Q5165gN15pMW/HOFcvJSpRSGwnc8d4yGLamV/ljmsFH7g63C8P7DoH7AVduUAXnCX
+	 Xq0LTz/0WFb/uHeHTs71JAPsShspqU2DvtNT1DiJIzUYCSsfgHcdQDxyOtj4euQDZe
+	 2YTPbGYNmxmpUgx+uneC2MVPkWqfiKjK3PopBQmTRx40AHRxmnAwrg6cOlQmOCGhlq
+	 IVdmavyXHShywz/cV1IqkpJGdbgOWszMRI6V++lyRP6KPVqhHlsk/nDJ6f5HTH2eNK
+	 ECqR9YnQaGDMWaCFsgspl6uUUoEBOKds33JaY93V5RRlecj/O1tj3PxwLRyYS61F0m
+	 CcSMewNKOhBUw==
+Message-ID: <9b8a2d99-a910-4630-8b28-6d467b345459@kernel.org>
+Date: Sun, 29 Nov 2026 09:51:47 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/6] dt-bindings: soc: Add Cortina Systems CS7542
- global controls
+Subject: Re: [PATCH v5 2/6] dt-bindings: pinctrl: Add Cortina Systems CS7542
+ pin mux
 To: Fil Dunsky <filipp.dunsky@gmail.com>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
@@ -64,7 +64,7 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-gpio@vger.kernel.org
 References: <20261127-cs7542-syscon-v5-0-d5a373c72b05@gmail.com>
- <20261127-cs7542-syscon-v5-1-d5a373c72b05@gmail.com>
+ <20261127-cs7542-syscon-v5-2-d5a373c72b05@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -110,100 +110,43 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261127-cs7542-syscon-v5-1-d5a373c72b05@gmail.com>
+In-Reply-To: <20261127-cs7542-syscon-v5-2-d5a373c72b05@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 27/11/2026 21:50, Fil Dunsky wrote:
+> +        pinctrl {
+> +            compatible = "cortina,cs7542-pinctrl";
 > +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: cortina,cs7542-syscon
-> +      - const: syscon
-> +      - const: simple-mfd
-
-
-You do not have any children, this cannot be a simple-mfd.
-
+> +            reset-pins {
+> +                function = "gpio";
+> +                pins = "gpio37";
+> +            };
 > +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +  "#reset-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#clock-cells"
-
-
-Also, reset-cells should be required.
-
-
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    syscon@f0000000 {
-> +        compatible = "cortina,cs7542-syscon", "syscon", "simple-mfd";
-> +        reg = <0xf0000000 0x100>;
-> +        #clock-cells = <1>;
-> +        #reset-cells = <1>;
+> +            aux-uarts-pins {
+> +                function = "uart";
+> +                pins = "gpio72", "gpio73", "gpio74", "gpio75",
+> +                       "gpio76", "gpio77";
+> +            };
+> +        };
 > +    };
-> diff --git a/include/dt-bindings/clock/cortina,cs7542-clock.h b/include/dt-bindings/clock/cortina,cs7542-clock.h
-> new file mode 100644
-> index 000000000..c68c6ba20
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/cortina,cs7542-clock.h
-> @@ -0,0 +1,13 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +#ifndef _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
-> +#define _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
-> +
-> +#define CS7542_CLK_APB	0
-> +#define CS7542_CLK_CPU	1
-> +#define CS7542_CLK_AXI	2
-> +
-> +#define CS7542_CLK_PCIE0	3
-> +#define CS7542_CLK_PCIE1	4
-> +#define CS7542_CLK_PCIE2	5
-> +
-> +#endif
-> diff --git a/include/dt-bindings/reset/cortina,cs7542-reset.h b/include/dt-bindings/reset/cortina,cs7542-reset.h
-> new file mode 100644
-> index 000000000..136d21432
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/cortina,cs7542-reset.h
-> @@ -0,0 +1,20 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +#ifndef _DT_BINDINGS_RESET_CORTINA_CS7542_H
-> +#define _DT_BINDINGS_RESET_CORTINA_CS7542_H
-> +
-> +#define CS7542_RESET_PCIE0	0
-> +#define CS7542_RESET_PCIE1	1
-> +#define CS7542_RESET_PCIE2	2
-> +
-> +/* Reserved legacy composite ID; never reinterpret it as an individual line. */
 
-This is confusing. Please do not add legacy bindings. Drop everything
-which is legacy here.
+Skip the example here and make the parent device schema example complete.
 
-> +#define CS7542_RESET_NE		3
-> +#define CS7542_RESET_NI		4
-> +#define CS7542_RESET_FE		5
-> +#define CS7542_RESET_TM		6
-> +#define CS7542_RESET_SCH		7
-> +#define CS7542_RESET_QM		8
-> +#define CS7542_RESET_DMA		9
-> +#define CS7542_RESET_NI_XRAM	10
-> +#define CS7542_RESET_FLASH	11
-> +
+> diff --git a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+> index 59bd1cfe3..384c0eac2 100644
+> --- a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+> +++ b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+> @@ -39,6 +39,10 @@ properties:
+>    "#reset-cells":
+>      const: 1
+>  
+> +  pinctrl:
+> +    type: object
+> +    $ref: /schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
+
+OK, so this explains previous odd choice. Please re-order these patches
+and this hunk goes to MFD patch which will be 2/6.
 
 Best regards,
 Krzysztof
