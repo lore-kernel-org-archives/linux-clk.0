@@ -1,65 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970548;
-	b=rgZTjQz/aZhKi+9TV8KtJf9eHA2KAyMIvcg5yYwNZcUKhTS8l5j2OwHshu6w7WKshr7Y
-	 8pJDAQD7Elg2iVobknLzR/U0lgtQ2fuNRmzDYsKpvBBzCwyKs/aFTOkO0n/fZPiCRxyVw
-	 jlkTOAyU29q6yq3rgaWUg62sIRDMzHTF9NvMYFAfD1RDP+/qhB7dyQtmD/ttibpKZCSrQ
-	 NiPHgoG8xyBtL9z/khetv6rjhrLANw8rwW++juq28CWrLnx1R76CCIAu+5t15GIESy+gz
-	 kv7zz0xnT3PU0u/DVAwxW1j6Zrpyz49nB3WQpqXl8ErFnjH5EQ6m/YjthRJAwwzVHOg==
+	t=1795980543;
+	b=ZSyVNARPDLmtgP8kU8sc+BMbU2M0HplAw82s3/Th7cahUxsESiY+lJqpaOnC9pe3O7N8
+	 EBNjZom6Z7StK9GrJnzWDquLMD7zxCOYE2/+p7Q+o0PTktoUnnIXu8JDpSPb9gLwTwsyW
+	 UZRXZHjJVD7gXsFixar6MYMWxM2Zh1RFRLYVKuq2eJjDwBejENLblNwDl4u+VY5gSb90N
+	 BMj0V/LXQqs8C7JJMXcmIBjbHb9s6FAAHq+d9yVbazeBNAJJ/2zQ9qnttZiwYQKKneld7
+	 Hi84A1iYDbDm473jpSFx+zkhYy/iS/KUR4PXMVebdz11Ue41bwWMFnE1ISqur+4TLAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970548;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=;
-	b=St7sXHHmbqdYrlgYnV3kCFuBjAaRcvP/DfRNJgD2OrpEfcdG4v0Fi8JYIgBgugFGxFc+
-	 3JV+dPH8CuLsIhbiz8HiurlHxtWUAhyXrKAdKFkKCwJDKlh8txNVDgEOTASYWqERfALx/
-	 BS5DoIzap5wmtZnF0qZerGHkG8rrTCUrQAzZ8PUqPlhr6w8LOX8EK/YItrBnIPkGhZRq/
-	 +gu2vofO4ky8WktqSQdQoJlh8lhS8CFqCsx+zdx6m0wTJATdA2B1oH3btG2ghIycRLOIY
-	 ARsmAac4fi014l3FLrQvyiBiODLC9NgEcFS45IupkcbQse/Ctl9Af9cLsCndWbTjG4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980543;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yuFYLNKTLeUjLdH8i7GFwI3EBuwiBqwaiH0Gd/8yz24=;
+	b=5gAKG5lgzVdxPR7QEsoHPa4euA6vfe5AKM2FHqcNgAdzEeKnk/QGFfygXyE10xipwMt0
+	 1JdA3GmNW1LkSMM1LziEYQZG5HIJeq9RNqUGdwmq6eNEXLtDhIh/yS5byG/NDCn/L2IgR
+	 M0kEi+Z5xU7LrXTh69Uhja8tGst6YuhC1m/o+GRypZHHV3fQ93nkwfQRCT9YJ4IdehLjy
+	 0YdNyKcP1hxLN4hl1BAmlNXxnAwXBh98tr4u8TQ9dQE7qI0TU3+xHUiHac4UEJJl0qBQ5
+	 luvGE/I7bfJ8aFd4itDNO+2Jiv1IZlVOMa6Mdfls39MVSDuPFdSbpJXdhh4+TXWywDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYeewVVd;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDD2606A31C;
-	Sun, 29 Nov 2026 16:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDD2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF83606A31C
+	for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 19:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADF83606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=; b=pxGAcs4QromTjS9b4YT5Z6p1Z/
-	hnDITyf+7Ytx6Kk60/FQVIaY+3r7v/2Bt8zlUog/QAocqmd85JSxUFp3l7FUPmIPlWwCahqqxNMuB
-	VJ+kLjr8x5AuJaI7XSyzyqVaUeeiKtr+1dVvW2th/hWRv+K3ASKqXVuSGKu3h5ASIg09t2wERWBe8
-	ikqDnGkyvveg8JFg7H2J58Kn81jSwwCTbObVnKl9epOFuSxbRMk7Shnd+0D2kCjndG8Cxl0XQpVZR
-	HllGyu70piGaUI3dNiyIza/5u5WGToOIbG2zsF2POOAYae0AK72WVESHf1eUBnF6dQgnI87QypuCy
-	s2GbE4IQ==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: lee@kernel.org, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Thomas Abraham <thomas.ab@samsung.com>,
- Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
-Cc: stable@vger.kernel.org
-Subject:
- Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before registering
- notifier
-Date: Sun, 29 Nov 2026 17:42:17 +0100
-Message-ID: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
-In-Reply-To: <20261127192620.3443537-6-lee@kernel.org>
-References:
- <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-6-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYeewVVd
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c126fa1e3aso7307056e87.2
+        for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 11:29:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795980541; x=1796585341; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yuFYLNKTLeUjLdH8i7GFwI3EBuwiBqwaiH0Gd/8yz24=;
+        b=lYeewVVd9yWqkYJHrwWPg3l1DPA9VzkBaq34Pl0CfPHxMSbJ3iOY0j8Fxs9WervJdr
+         vc8IlGD+rK2YEW/sJNSJZSaZXRxTa7jfdAj5WKDVKMxGflYhlVlies+2ianu5zlj7oXG
+         wrTp+z8pzrtRSUwtloKcVhbuxxthMnah55WqdA0sArPm31igpDoShDjXFBKfWVNfXcoh
+         8Z0tm01IKjefsMxK+S4yCDkJ5eJhkcF5613vYBEYAtNwkB1RyQTvyJGStQk56701kZu1
+         SlCVZAXuW45cA1nGWwG2AsmqukEhljW38CnxC6broVjtcTwyNJ63lX1vNX2/0nq/KMDj
+         gF9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980541; x=1796585341;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yuFYLNKTLeUjLdH8i7GFwI3EBuwiBqwaiH0Gd/8yz24=;
+        b=VRC/vLAozEM4kNVrNT87Z66QFagexuI5lYi5PXaiZO6UodReq/4MEGhdLPE2A2pjcS
+         w2gvQwr75AMO2QpOrSsbkSxufxkip8HR5sqBZEfbbdbk351wjNerAXuNt38oBThRasyG
+         oGcCyej+axneWDH4SMQ5jl7EpJ1I5GXulGu/xU9VdVLfnh/LFG9nnSpp3IkA+ffP9/Af
+         tKvGomlV95PyAirOI/CZKs+LpU0dP5SzKjJfFvNMi91QAesmTEK9YyaPjIZZ9dDVCBhT
+         ektBpPCooakQgAnjo2MBRSk4kofMA+R9KOPtb4H1hOKHMThiU+Y2ysvvZvhIMb/27Gz0
+         Fsjw==
+X-Forwarded-Encrypted: i=1; AL+hErHjZw/whSm30xCgktYaznhHbiGJcfX142XDGGNl3QfWrdJX7INwOfkbDSCRvD+G3KRAt/XAvNOF9iM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9G8bAgllucglyetO3aADvzwisXO68w+Jc/1FVrMx7n/Kxhcpsr
+	9M1jjH0NnzYRrXNakSyT4PxofEKURT9cadkpLygT9kkh4ObzABWTCvEv
+X-Gm-Gg: AZFdTZdeyS4R7I3eN+BnpKkhOQvi2IWDVIYwExR+86DgqvtTaY7o/7VVtgJlR8UnL6V
+	pt7KO3pG7iUYSvk0Ye7lfNuSPO9Cp2JZ5fZw+Fw1GfoPzRFtiEUN0GxjgEfZoLR95Shy99WjLeN
+	BOeGNu+AnjtWS0cFtW1pfmgnq2tAxx1HAWICQ87sRhN0U4yrowIld/dWjAsqmWCToAXISuIgeBN
+	JHdQq48x6huvyKBKoxuGCZCA9JJ7A3KXRiyFaPWL5s8w5zLeo9wguJc/ADnSggyXlU0DNHgRBkv
+	CMqME52dprvdw+i+OP6/1bWjppN5ccP1UwzjkozV3xgh3z9METe4dyK2jVmeleX9bGPY4HVEq0U
+	sbUC9ClBxpuhO6x0a0ctG6acQzFHg1ev59DeLGtHH3hFXj6Jp32pGPX/cpVjK+C/YA5bRmOXKmU
+	zM0fAHVaAOm2+rEp1c3lPyVTFa+K2biJt90WklVxrCyZeH5r2xmaN+81A5QntVCZBu9tfFVMCbS
+	CSnthO4O5D6YJNsm3RIvBfhcS6qOerVme+g627qYcz56hDmURak0smA7VQn5hhvhlaniZtJeXje
+	D77iE8uCHtPxxx9zNQcKk6POnlKhUg==
+X-Received: by 2002:a05:6512:6682:10b0:5c1:c3b6:49ca with SMTP id 2adb3069b0e04-5c1c3b64b13mr5757806e87.42.1795980540642;
+        Sun, 29 Nov 2026 11:29:00 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.150])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.28.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:29:00 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+ linux-clk@vger.kernel.org
+Subject: 
+ [PATCH] clk: imx: Check the i.MX51 IIM clock before reading the revision
+Date: Sun, 29 Nov 2026 19:25:33 +0000
+Message-ID: <179598033589.2.9243721461155150068.pattern-ext-063.5@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -69,85 +102,152 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Lee Jones:
-> rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
-> allocating cpuclk->rate_table, and on clk_register() failure frees
-> cpuclk->rate_table before unregistering the notifier.  A concurrent
-> parent rate change can therefore observe a NULL rate_table while
-> rate_count is already non-zero, or dereference the freed rate_table
-> before clk_notifier_unregister() completes.
->=20
-> Allocate and populate cpuclk->rate_table before calling
-> clk_notifier_register(), and reverse the error-path teardown so the
-> notifier is unregistered before cpuclk->rate_table is freed.
->=20
-> Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
-> Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245cc=
-d06
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
->  1 file changed, 13 insertions(+), 13 deletions(-)
->=20
-> diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cp=
-u.c
-> index eb6b8b878e4d..27d5b6f6987d 100644
-> --- a/drivers/clk/rockchip/clk-cpu.c
-> +++ b/drivers/clk/rockchip/clk-cpu.c
-> @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const char=
- *name,
->  		goto free_alt_parent;
->  	}
-> =20
-> -	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
-> -	if (ret) {
-> -		pr_err("%s: failed to register clock notifier for %s\n",
-> -				__func__, name);
-> -		goto free_alt_parent;
-> -	}
-> -
->  	if (nrates > 0) {
-> -		cpuclk->rate_count =3D nrates;
->  		cpuclk->rate_table =3D kmemdup_array(rates, nrates, sizeof(*rates),
->  						   GFP_KERNEL);
->  		if (!cpuclk->rate_table) {
->  			ret =3D -ENOMEM;
-> -			goto unregister_notifier;
-> +			goto free_alt_parent;
->  		}
-> +		cpuclk->rate_count =3D nrates;
-> +	}
-> +
-> +	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
-> +	if (ret) {
-> +		pr_err("%s: failed to register clock notifier for %s\n",
-> +		       __func__, name);
-> +		goto free_rate_table;
->  	}
-> =20
->  	cclk =3D clk_register(NULL, &cpuclk->hw);
->  	if (IS_ERR(cclk)) {
-> -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
-> +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
->  		ret =3D PTR_ERR(cclk);
-> -		goto free_rate_table;
-> +		goto unregister_notifier;
->  	}
-> =20
->  	return cclk;
+During i.MX51 device-tree boot, mx51_clocks_init() enables the IIM
+clock to read the silicon revision. If IIM gate registration fails,
+clk_prepare() dereferences the error pointer and can fault during boot.
+If preparing or enabling a valid clock fails, the code still reads the
+IIM register and releases a clock reference it never acquired.
 
-nothing against this patch, but it's interesting that sashiko did not
-notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
-pattern?
+Check the clock handle and cache the revision only after a successful
+enable. Release the clock after the read. On clock failure, leave the
+revision unknown and continue CCM and UART initialization. Make the late
+NEON fixup use the cached revision and disable NEON when the revision
+is unknown.
 
-(notifier before ratet-table and rate-count before kmemdup)
+Verification included source and
+ARM object inspection, targeted ARM builds with CONFIG_NEON enabled
+and disabled, git diff --check, and checkpatch. Runtime and hardware
+reproduction were not performed.
 
+Fixes: b8d4176fa59e ("ARM i.MX5: implement clocks using common clock framework")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+ arch/arm/mach-imx/cpu-imx5.c | 41 ++++++++++++++++++++++++++----------
+ drivers/clk/imx/clk-imx5.c   |  3 +--
+ include/soc/imx/revision.h   |  3 +++
+ 3 files changed, 34 insertions(+), 13 deletions(-)
 
-Heiko
-
-
+diff --git a/arch/arm/mach-imx/cpu-imx5.c b/arch/arm/mach-imx/cpu-imx5.c
+index a67c89bf155dd..a7c48e3e4e7f2 100644
+--- a/arch/arm/mach-imx/cpu-imx5.c
++++ b/arch/arm/mach-imx/cpu-imx5.c
+@@ -5,6 +5,8 @@
+  * This file contains the CPU initialization code.
+  */
+ 
++#include <linux/clk.h>
++#include <linux/err.h>
+ #include <linux/types.h>
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+@@ -16,7 +18,8 @@
+ #include "hardware.h"
+ #include "common.h"
+ 
+-static int mx5_cpu_rev = -1;
++static int mx51_cpu_rev = IMX_CHIP_REVISION_UNKNOWN;
++static int mx53_cpu_rev = -1;
+ 
+ #define IIM_SREV 0x24
+ 
+@@ -58,13 +61,27 @@ static int get_mx51_srev(void)
+  */
+ int mx51_revision(void)
+ {
+-	if (mx5_cpu_rev == -1)
+-		mx5_cpu_rev = get_mx51_srev();
+-
+-	return mx5_cpu_rev;
++	return mx51_cpu_rev;
+ }
+ EXPORT_SYMBOL(mx51_revision);
+ 
++void __init mx51_revision_init(struct clk *iim_clk)
++{
++	int ret;
++
++	if (IS_ERR(iim_clk))
++		return;
++
++	ret = clk_prepare_enable(iim_clk);
++	if (ret) {
++		pr_err("i.MX51: failed to enable IIM clock: %d\n", ret);
++		return;
++	}
++
++	mx51_cpu_rev = get_mx51_srev();
++	clk_disable_unprepare(iim_clk);
++}
++
+ #ifdef CONFIG_NEON
+ 
+ /*
+@@ -74,10 +91,12 @@ EXPORT_SYMBOL(mx51_revision);
+  */
+ int __init mx51_neon_fixup(void)
+ {
+-	if (mx51_revision() < IMX_CHIP_REVISION_3_0 &&
+-			(elf_hwcap & HWCAP_NEON)) {
++	int rev = mx51_revision();
++
++	if ((rev == IMX_CHIP_REVISION_UNKNOWN || rev < IMX_CHIP_REVISION_3_0) &&
++	    (elf_hwcap & HWCAP_NEON)) {
+ 		elf_hwcap &= ~HWCAP_NEON;
+-		pr_info("Turning off NEON support, detected broken NEON implementation\n");
++		pr_info("Turning off NEON support on i.MX51\n");
+ 	}
+ 	return 0;
+ }
+@@ -106,10 +125,10 @@ static int get_mx53_srev(void)
+  */
+ int mx53_revision(void)
+ {
+-	if (mx5_cpu_rev == -1)
+-		mx5_cpu_rev = get_mx53_srev();
++	if (mx53_cpu_rev == -1)
++		mx53_cpu_rev = get_mx53_srev();
+ 
+-	return mx5_cpu_rev;
++	return mx53_cpu_rev;
+ }
+ EXPORT_SYMBOL(mx53_revision);
+ 
+diff --git a/drivers/clk/imx/clk-imx5.c b/drivers/clk/imx/clk-imx5.c
+index 9c5f489b3975d..fa7c4d698bd30 100644
+--- a/drivers/clk/imx/clk-imx5.c
++++ b/drivers/clk/imx/clk-imx5.c
+@@ -445,9 +445,8 @@ static void __init mx51_clocks_init(struct device_node *np)
+ 	clk_set_rate(clk[IMX5_CLK_ESDHC_A_PODF], 166250000);
+ 	clk_set_rate(clk[IMX5_CLK_ESDHC_B_PODF], 166250000);
+ 
+-	clk_prepare_enable(clk[IMX5_CLK_IIM_GATE]);
++	mx51_revision_init(clk[IMX5_CLK_IIM_GATE]);
+ 	imx_print_silicon_rev("i.MX51", mx51_revision());
+-	clk_disable_unprepare(clk[IMX5_CLK_IIM_GATE]);
+ 
+ 	/*
+ 	 * Reference Manual says: Functionality of CCDR[18] and CLPCR[23] is no
+diff --git a/include/soc/imx/revision.h b/include/soc/imx/revision.h
+index b122d2fc88812..d92a8f0bbaecf 100644
+--- a/include/soc/imx/revision.h
++++ b/include/soc/imx/revision.h
+@@ -6,6 +6,8 @@
+ #ifndef __SOC_IMX_REVISION_H__
+ #define __SOC_IMX_REVISION_H__
+ 
++struct clk;
++
+ #define IMX_CHIP_REVISION_1_0		0x10
+ #define IMX_CHIP_REVISION_1_1		0x11
+ #define IMX_CHIP_REVISION_1_2		0x12
+@@ -27,6 +29,7 @@ int mx27_revision(void);
+ int mx31_revision(void);
+ int mx35_revision(void);
+ int mx51_revision(void);
++void mx51_revision_init(struct clk *iim_clk);
+ int mx53_revision(void);
+ 
+ unsigned int imx_get_soc_revision(void);
+-- 
+2.34.1
