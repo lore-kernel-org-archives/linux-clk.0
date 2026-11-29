@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996230;
-	b=IXUo04ILhUwMT9sETpWFFjbEluLydcgnJTva2OFLC3/+YMMGuv3nEWkgbx02I6mMKq31
-	 1OJFKHvqJPJojHHWy9XBCzUukNxoTmCSQ0gNOz22VosvP/L8CweO+sc2MZPuL3A+Ajjq3
-	 7pNP0GhdE4wI5c0gwD1kvg6hKE1YJvcqLTa9oPLBGOedrC9TTSqZlKqgxmpc2QxCjqGgd
-	 VuMKeLhQG9Pz0b3naWAEbLb96RBym1yJgxF2lBOZpAZSOcF52N0AQvnDBc3Tg3cwBNKdN
-	 /d4zy4tmD+WvyZlPeDVi/q7jfFCr1oRcyCALVQZIbYtOeyKN8VSu8zrLmE9X+tLndCQ==
+	t=1795996231;
+	b=hCHZRjCQFdp1Oibu8Uzdnzrlid85OZ5lFMtUZwwXBtX8WoWkuLtsba0s9uSRLgEeyEfp
+	 qoDHn2swprwRxNPdMZMfGiKRTnwxJGGrJ0UucRdChhMUi/9qVfswpcrxvc1COgE2INcDa
+	 1gNkT7cmScna/dmXxnwWOxmxtvaJ8NYz5F1NIJ+7gCdxqyZbvASUgM505sd/0hZNbHUHn
+	 vzDWU60qxykYWDgNiEGUrUFMTvhPbarm2YoqQXJCUExuvozflCPr8AA90r3LlEP3roTh1
+	 3SGy//7hCYYgGE+/Zx/Nj1L2TcHQxYxZVx7dh0Ba1EEPme1E6fcc+f+2EKXmO0IRIkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996231;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bkaPXOpA2rlCSnlU2CYm7OW3D8lfBPGvHOC2M9V9lgc=;
-	b=B/gTM53MSAkICxHmIl0UqU52CnHr3F1AbJdSGzQhliC3RTzoNCaWs28mlITLWlqxxiEn
-	 WdVxVL+T+GZdcgDrMCTksPz1KOLy0xTo6XXObrkdwX9aPTV2vBveXsYyGKDgus5FoVs92
-	 hyONhyHsdjgUM27Y62apEedSVBfiQRMwAgmKvFDx8/DMMBXpR48fNCurYi06aaK2cju/q
-	 0JY3DuhGWYSZX+Spnni1s/zok26siXjs2cwgV/gF1lElFH3wmvRFa6GP/k2M/HfU6ZJLW
-	 i1yibW8b1bbdMeQVvETo7oEzxj0/mGKMXJMTtwDwoskOl4YukptLG8QebajUxUVA9Nw==
+	bh=H0xHDVh5wKhdg6bMn5JZ6CyD8u/FrYIiqv1POEPHQvk=;
+	b=cPLozkT4hNxDdZIRSb/9rypSbJF3FahbSOwYJzon+r3nqLXtErTfRr9ujIzk7DH04MG0
+	 Y3YfAFBEM1AuZLBUfUM1uXqOW9aB39ED1OV4oLajv/QuDBm2z+tLm2ORvi/7zJQsaK/FD
+	 +HWoVkBVpQAsIrec9wew/hIWmfuR+G2puxdWT+sl24HH3vB9Q0dRHzDAvj2v5mtiU3N3r
+	 rHg9H9XCYmZscdmluTvFvdMXhT44ph3YMgUvB8SJmke5PFzVtDIbcPYyXr1MLU152P57f
+	 u2kC40eXiM3/t8Xw4tyB1jV1qRC6aE9Sj1Aby1zPVof5Th1Csw97tm1lVVBox8kPhNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDWAJ2Nt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FNhED6V+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA9A606A31C;
-	Sun, 29 Nov 2026 23:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF896606A337;
+	Sun, 29 Nov 2026 23:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDWAJ2Nt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BF0E1F00896;
-	Sun, 29 Nov 2026 23:50:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FNhED6V+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29BE91F00897;
+	Sun, 29 Nov 2026 23:50:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795996229;
-	bh=bkaPXOpA2rlCSnlU2CYm7OW3D8lfBPGvHOC2M9V9lgc=;
+	s=k20260515; t=1795996231;
+	bh=H0xHDVh5wKhdg6bMn5JZ6CyD8u/FrYIiqv1POEPHQvk=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NDWAJ2NtdqD+ru4Xy7b/IocHDNMihr+kMfCn7jFYgIAHLRkAKY/Y4xS3M6V4VLhn0
-	 wErDcnad5CHMLMEAIFPx/j6Y9tPMH7Zhc5PUCksQya6uEnH7txj/XmELXmknrtrAjL
-	 1wUjBBENXKUprysqecIq0JH3VzFyO6iFaYuqrVxo80azlRmoJybOZB6Xa08H3QTuv3
-	 fqZB+nogZHZlCorP1qiNsHQgIrTH3K80/ttfMtOXXK/xJltdzBkG1HE+z4DPFJxctq
-	 PJp1n/czK+4fYAN9/gmSosiD6hhbaEdoWaO5ixI29s1I6ZxloaY8Slb3YVy0cMwzYx
-	 TkthTAbOS1gvQ==
+	b=FNhED6V+73JwxmfaP/DsB7KS0LRsFInUA1T/QmnH7wJ40Ao+y4UzGwkBo2FdR0T0s
+	 x/L6UN7jJjyYB8JauvH7nHcs6OIy8vXm5m2VLb6ylpNV2trhfPR9xoyn3PE/h0z6F8
+	 y8IkvXQVMtdf8R91CMSqIN+RVIFVJoHhW3OQwTP8FvPb+/uCpy4J44L3KgPdT6Oa/Q
+	 LlZHIcT1VIjGf2QjsmDv/7UEADrJBM7LFLIm3aIsUfrGrGRYBjsrspG3B+tggzndu7
+	 TtmRstnl+Y+Nfp1m+wOOdbrUCvmXgzsuJm90V7l/nDoDAyR5gLyNfOmaHiWmwE2LQx
+	 f35zWCJ2fi9Zg==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v15 3/5] clk: en7523: protect concurrent access to
- reset and PCI register
+Subject: Re: [PATCH v15 4/5] clk: en7523: generalize register clocks
+ function
 From: Brian Masney <masneyb@kernel.org>
 To: Christian Marangi <ansuelsmth@gmail.com>
 Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -62,238 +62,134 @@ Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
  Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261121212738.170775-4-ansuelsmth@gmail.com>
+In-Reply-To: <20261121212738.170775-5-ansuelsmth@gmail.com>
 References: <20261121212738.170775-1-ansuelsmth@gmail.com>
- <20261121212738.170775-4-ansuelsmth@gmail.com>
+ <20261121212738.170775-5-ansuelsmth@gmail.com>
 Date: Sun, 29 Nov 2026 18:50:16 -0500
-Message-Id: <179599621642.201962.7289868292731447862.b4-review@b4>
+Message-Id: <179599621643.201962.10048110742781718297.b4-review@b4>
 X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7678; i=masneyb@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4194; i=masneyb@kernel.org;
  s=20250903; h=from:subject:message-id;
- bh=/LNfHvxRXIUuXuj5/vyeftvgUr1XKHHNZYOvvQP6pJ0=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5dlkmP0sUftc9NfvYzJzqOVH+L381cUde2jbDZUfFN
- C+RmN/pHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAExk/imG/05uYnZpHtZlM9l+
- RPR37p24bTrXcjPb+5VbtJLsM4WTNjEyfNnBbHzx8pVrXnpnatRDm+bqVc0r1rUsTbvluu38RlY
- TTgA=
+ bh=XnunMGweBHW5QcnFsZk2nepcAu9gyDat6FRU0bso7Pc=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5djmq2U+vX/jPqD71+BR3iYtHD/NGvVV+mnI0a4Pih
+ ACnWbu+d5SyMIhxMciKKbIsyTUqiEhdZXvvjiYLzBxWJpAhDFycAjARfmlGhuUasfaGL83nF09z
+ KLhhZHfkm9XPRTnbF1jmfBUordG4ks7wv2TOnNKj7RuFbFz0umbkJZ1ocHuySVi0OsL0i+Lfqce
+ WsgIA
 X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
 Hi Christian,
 
-> Use spinlock for concurrent access to reset and PCI register to catch case
-> when clock is enabled/disabled while a reset is also operated at the same
-> time. This is needed as register are shared for both clock and reset
-> operation and rmw operation require protection against writing inconsistent
-> data.
+> Airoha AN7583 SoC will use the same logic used by Airoha EN7581 SoC to
+> register clocks. Generalize it to register clocks defined in soc_data.
 > 
-> Some minor rework was needed for PCI unprepare case to permit calling it
-> before clk_hw_register and reference the global spinlock.
+> Add the clocks definition in EN7581 SoC to support this new implementation.
+> 
+> Rework the .num_clocks value to declare the number of base clocks and
+> increase internally if PCIe OPs is_enabled is defined.
+> 
+> EN751221 is updated to address the new num_clocks meaning.
 > 
 > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 > ---
->  drivers/clk/clk-en7523.c | 104 ++++++++++++++++++++++++++++++---------
->  1 file changed, 82 insertions(+), 22 deletions(-)
+>  drivers/clk/clk-en7523.c | 29 +++++++++++++++++++----------
+>  1 file changed, 19 insertions(+), 10 deletions(-)
 >
 > diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-> index d1d8935f0a1a..280918ec25e3 100644
+> index 280918ec25e3..d2cc25f30561 100644
 > --- a/drivers/clk/clk-en7523.c
 > +++ b/drivers/clk/clk-en7523.c
-> @@ -150,6 +150,7 @@ struct en_clk_soc_data {
+> @@ -147,6 +147,7 @@ struct en_clk_priv {
+>  
+>  struct en_clk_soc_data {
+>  	u32 num_clocks;
+> +	const struct en_clk_desc *base_clks;
 >  	const struct clk_ops pcie_ops;
 >  	int (*hw_init)(struct platform_device *pdev,
 >  		       struct clk_hw_onecell_data *clk_data);
-> +	void (*pci_unprepare)(struct device *dev, struct en_clk_gate *cg);
+> @@ -799,12 +800,15 @@ static int en7523_clk_hw_init(struct platform_device *pdev,
+>  static void en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
+>  				   struct regmap *map, void __iomem *base)
+>  {
+> +	const struct en_clk_soc_data *soc_data;
+>  	struct clk_hw *hw;
+>  	u32 rate;
+>  	int i;
+>  
+> -	for (i = 0; i < ARRAY_SIZE(en7581_base_clks); i++) {
+> -		const struct en_clk_desc *desc = &en7581_base_clks[i];
+> +	soc_data = device_get_match_data(dev);
+> +
+> +	for (i = 0; i < soc_data->num_clocks; i++) {
+> +		const struct en_clk_desc *desc = &soc_data->base_clks[i];
+>  		u32 val, reg = desc->div_reg ? desc->div_reg : desc->base_reg;
+>  		int err;
+>  
+> @@ -1246,7 +1250,7 @@ static int en7523_clk_probe(struct platform_device *pdev)
+>  	const struct en_clk_soc_data *soc_data;
+>  	struct clk_hw_onecell_data *clk_data;
+>  	struct en_clk_priv *priv;
+> -	int r;
+> +	int num_clocks, r;
+>  
+>  	soc_data = device_get_match_data(&pdev->dev);
+>  
+> @@ -1256,15 +1260,18 @@ static int en7523_clk_probe(struct platform_device *pdev)
+>  
+>  	spin_lock_init(&priv->lock);
+>  
+> -	clk_data = devm_kzalloc(&pdev->dev,
+> -				struct_size(clk_data, hws, soc_data->num_clocks),
+> -				GFP_KERNEL);
+> +	num_clocks = soc_data->num_clocks;
+> +	/* Num clocks are incremented by 1 if PCIe clock is supported */
+> +	if (soc_data->pcie_ops.is_enabled)
+> +		num_clocks++;
+
+Why can't soc_data->num_clocks store the actual count? Or in a different
+variable? Below you have to subtract one, and this is very fragile.
+
+> +
+> +	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, hws, num_clocks);
+>  	if (!clk_data)
+>  		return -ENOMEM;
+>  
+>  	platform_set_drvdata(pdev, priv);
+>  
+> -	clk_data->num = soc_data->num_clocks;
+> +	clk_data->num = num_clocks;
+>  	r = soc_data->hw_init(pdev, clk_data);
+>  	if (r)
+>  		return r;
+> @@ -1273,7 +1280,7 @@ static int en7523_clk_probe(struct platform_device *pdev)
+>  }
+>  
+>  static const struct en_clk_soc_data en7523_data = {
+> -	.num_clocks = ARRAY_SIZE(en7523_base_clks) + 1,
+> +	.num_clocks = ARRAY_SIZE(en7523_base_clks),
+>  	.pcie_ops = {
+>  		.is_enabled = en7523_pci_is_enabled,
+>  		.prepare = en7523_pci_prepare,
+> @@ -1284,8 +1291,8 @@ static const struct en_clk_soc_data en7523_data = {
 >  };
 >  
->  static const u32 gsw_base[] = { 400000000, 500000000 };
-> @@ -584,53 +585,95 @@ static int en7523_pci_is_enabled(struct clk_hw *hw)
->  static int en7523_pci_prepare(struct clk_hw *hw)
->  {
->  	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
-> +	struct device *dev = clk_hw_get_dev(hw);
->  	void __iomem *np_base = cg->base;
-> +	struct en_clk_priv *priv;
->  	u32 val, mask;
+>  static const struct en_clk_soc_data en7581_data = {
+> -	/* We increment num_clocks by 1 to account for additional PCIe clock */
+> -	.num_clocks = ARRAY_SIZE(en7581_base_clks) + 1,
+> +	.base_clks = en7581_base_clks,
+> +	.num_clocks = ARRAY_SIZE(en7581_base_clks),
+>  	.pcie_ops = {
+>  		.is_enabled = en7581_pci_is_enabled,
+>  		.enable = en7581_pci_enable,
+> @@ -1295,7 +1302,8 @@ static const struct en_clk_soc_data en7581_data = {
+>  };
 >  
-> +	priv = dev_get_drvdata(dev);
-> +
->  	/* Need to pull device low before reset */
-> -	val = readl(np_base + REG_PCI_CONTROL);
-> -	val &= ~(REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT);
-> -	writel(val, np_base + REG_PCI_CONTROL);
-> +	scoped_guard(spinlock_irqsave, &priv->lock) {
-> +		val = readl(np_base + REG_PCI_CONTROL);
-> +		val &= ~(REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT);
-> +		writel(val, np_base + REG_PCI_CONTROL);
-> +	}
-> +
->  	usleep_range(1000, 2000);
->  
->  	/* Enable PCIe port 1 */
-> -	val |= REG_PCI_CONTROL_REFCLK_EN1;
-> -	writel(val, np_base + REG_PCI_CONTROL);
-> +	scoped_guard(spinlock_irqsave, &priv->lock) {
-> +		val = readl(np_base + REG_PCI_CONTROL);
-> +		val |= REG_PCI_CONTROL_REFCLK_EN1;
-> +		writel(val, np_base + REG_PCI_CONTROL);
-> +	}
-> +
->  	usleep_range(1000, 2000);
->  
->  	/* Reset to default */
-> -	val = readl(np_base + REG_RESET_CONTROL1);
-> -	mask = REG_RESET_CONTROL_PCIE1 | REG_RESET_CONTROL_PCIE2 |
-> -	       REG_RESET_CONTROL_PCIEHB;
-> -	writel(val & ~mask, np_base + REG_RESET_CONTROL1);
-> +	scoped_guard(spinlock_irqsave, &priv->lock) {
-> +		val = readl(np_base + REG_RESET_CONTROL1);
-> +		mask = REG_RESET_CONTROL_PCIE1 | REG_RESET_CONTROL_PCIE2 |
-> +		REG_RESET_CONTROL_PCIEHB;
+>  static const struct en_clk_soc_data en751221_data = {
+> -	.num_clocks = EN751221_MAX_CLKS,
+> +	/* Decrease of one as PCIe is incremented internally with PCIe OPs */
+> +	.num_clocks = EN751221_MAX_CLKS - 1,
 
-The continuation line lost it's alignment and should be aligned with
-REG_RESET_CONTROL_PCIE1.
-
-> +		writel(val & ~mask, np_base + REG_RESET_CONTROL1);
-> +	}
-> +
->  	usleep_range(1000, 2000);
-> -	writel(val | mask, np_base + REG_RESET_CONTROL1);
-> +
-> +	scoped_guard(spinlock_irqsave, &priv->lock) {
-> +		val = readl(np_base + REG_RESET_CONTROL1);
-> +		writel(val | mask, np_base + REG_RESET_CONTROL1);
-> +	}
-> +
->  	msleep(100);
-> -	writel(val & ~mask, np_base + REG_RESET_CONTROL1);
-> +
-> +	scoped_guard(spinlock_irqsave, &priv->lock) {
-> +		val = readl(np_base + REG_RESET_CONTROL1);
-> +		writel(val & ~mask, np_base + REG_RESET_CONTROL1);
-> +	}
-> +
->  	usleep_range(5000, 10000);
->  
->  	/* Release device */
-> -	mask = REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT;
-> -	val = readl(np_base + REG_PCI_CONTROL);
-> -	writel(val & ~mask, np_base + REG_PCI_CONTROL);
-> +	scoped_guard(spinlock_irqsave, &priv->lock) {
-> +		val = readl(np_base + REG_PCI_CONTROL);
-> +		mask = REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT;
-> +		writel(val & ~mask, np_base + REG_PCI_CONTROL);
-> +	}
-> +
->  	usleep_range(1000, 2000);
-> -	writel(val | mask, np_base + REG_PCI_CONTROL);
-> +
-> +	scoped_guard(spinlock_irqsave, &priv->lock) {
-> +		val = readl(np_base + REG_PCI_CONTROL);
-> +		writel(val | mask, np_base + REG_PCI_CONTROL);
-> +	}
-> +
->  	msleep(250);
->  
->  	return 0;
->  }
->  
-> -static void en7523_pci_unprepare(struct clk_hw *hw)
-> +static void __en7523_pci_unprepare(struct device *dev, struct en_clk_gate *cg)
->  {
-> -	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
-> +	struct en_clk_priv *priv = dev_get_drvdata(dev);
->  	void __iomem *np_base = cg->base;
->  	u32 val;
->  
-> +	guard(spinlock_irqsave)(&priv->lock);
-> +
->  	val = readl(np_base + REG_PCI_CONTROL);
->  	val &= ~REG_PCI_CONTROL_REFCLK_EN1;
->  	writel(val, np_base + REG_PCI_CONTROL);
->  }
->  
-> +static void en7523_pci_unprepare(struct clk_hw *hw)
-> +{
-> +	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
-> +	struct device *dev = clk_hw_get_dev(hw);
-> +
-> +	__en7523_pci_unprepare(dev, cg);
-> +}
-> +
->  static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
->  					       void __iomem *np_base)
->  {
-> @@ -648,8 +691,8 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
->  	cg->base = np_base;
->  	cg->hw.init = &init;
->  
-> -	if (init.ops->unprepare)
-> -		init.ops->unprepare(&cg->hw);
-> +	if (soc_data->pci_unprepare)
-> +		soc_data->pci_unprepare(dev, cg);
-
-This should be a separate commit from the scoped guard changes.
-
->  
->  	if (devm_clk_hw_register(dev, &cg->hw))
->  		return NULL;
-> @@ -670,10 +713,16 @@ static int en7581_pci_is_enabled(struct clk_hw *hw)
->  static int en7581_pci_enable(struct clk_hw *hw)
->  {
->  	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
-> +	struct device *dev = clk_hw_get_dev(hw);
->  	void __iomem *np_base = cg->base;
-> +	struct en_clk_priv *priv;
->  	u32 val, mask;
->  
-> +	priv = dev_get_drvdata(dev);
->  	mask = REG_PCI_CONTROL_REFCLK_EN0 | REG_PCI_CONTROL_REFCLK_EN1;
-> +
-> +	guard(spinlock_irqsave)(&priv->lock);
-> +
->  	val = readl(np_base + REG_PCI_CONTROL);
->  	writel(val | mask, np_base + REG_PCI_CONTROL);
->  
-> @@ -683,10 +732,16 @@ static int en7581_pci_enable(struct clk_hw *hw)
->  static void en7581_pci_disable(struct clk_hw *hw)
->  {
->  	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
-> +	struct device *dev = clk_hw_get_dev(hw);
->  	void __iomem *np_base = cg->base;
-> +	struct en_clk_priv *priv;
->  	u32 val, mask;
->  
-> +	priv = dev_get_drvdata(dev);
->  	mask = REG_PCI_CONTROL_REFCLK_EN0 | REG_PCI_CONTROL_REFCLK_EN1;
-> +
-> +	guard(spinlock_irqsave)(&priv->lock);
-> +
->  	val = readl(np_base + REG_PCI_CONTROL);
->  	writel(val & ~mask, np_base + REG_PCI_CONTROL);
->  }
-> @@ -787,11 +842,14 @@ static int en7523_reset_update(struct reset_controller_dev *rcdev,
->  			       unsigned long id, bool assert)
->  {
->  	struct en_rst_data *rst_data = container_of(rcdev, struct en_rst_data, rcdev);
-> +	struct en_clk_priv *priv = dev_get_drvdata(rcdev->dev);
->  	u32 offset = rst_data->bank_ofs[id / RST_NR_PER_BANK];
->  	void __iomem *addr = rst_data->base + offset;
->  	bool inverted = false;
->  	u32 val;
->  
-> +	guard(spinlock_irqsave)(&priv->lock);
-> +
->  	/* For PCIC reset logic is inverted, 0:assert 1:deassert */
->  	if (offset == REG_NP_SCU_PCIC)
->  		inverted = true;
-> @@ -832,6 +890,7 @@ static int en7523_reset_status(struct reset_controller_dev *rcdev,
->  		inverted = true;
->  
->  	val = readl(addr) & BIT(id % RST_NR_PER_BANK);
-> +
-
-Drop the whitespace change since nothing else in this function is
-touched.
+Here's where it's decremented again.
 
 Brian
 
