@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970068;
-	b=IHkWCUwwjCXRHqaoZRUQJ8QACIeFxMSVOmHU+zmyglUECiZwgetOLTcI220q8uAORe6n
-	 r6pGflCHY3LwU1Ze+yPMEhRCc1lAYsGr6iV3sdAcA2bVMB81e2/lv0935bx+avITXoRL+
-	 Ua60hSfT5cjBlYshFX2fRWSUQ6fVbgZXYFp+5117GL3CR0/Ln1iKkHy+lqDtyVJJy2UXC
-	 z+GMchquO1MbeWbeB7hUlU5zcBhsw3i6QSX4O9fxoc92zFoxB5a+UmISX0w+TBQQVDI/V
-	 NCf5GQ3u+UiFcur3XoeRUgpf0zslf9ucEvZHVHZFBop1oOqjoTkXmjGFVHshlpHHjjQ==
+	t=1795970548;
+	b=rgZTjQz/aZhKi+9TV8KtJf9eHA2KAyMIvcg5yYwNZcUKhTS8l5j2OwHshu6w7WKshr7Y
+	 8pJDAQD7Elg2iVobknLzR/U0lgtQ2fuNRmzDYsKpvBBzCwyKs/aFTOkO0n/fZPiCRxyVw
+	 jlkTOAyU29q6yq3rgaWUg62sIRDMzHTF9NvMYFAfD1RDP+/qhB7dyQtmD/ttibpKZCSrQ
+	 NiPHgoG8xyBtL9z/khetv6rjhrLANw8rwW++juq28CWrLnx1R76CCIAu+5t15GIESy+gz
+	 kv7zz0xnT3PU0u/DVAwxW1j6Zrpyz49nB3WQpqXl8ErFnjH5EQ6m/YjthRJAwwzVHOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970068;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Geu6KxGMWZrimgk1XNkTqzGu4YYKJMEjaw5egqNHmqU=;
-	b=0uRbdUXANb3kmzT7XNqXdCj5w/4qCeYoXjiSfNrS+g6xxSIem3293wfX7C9mAwWk4Y2U
-	 nCdAFSm9uEIzy9e48budSa3GyztfP9Sp5DECc/JpXbMqQI2Jlhx69HXULmVEgsqN40cB+
-	 AK576qrrh+7B2ERyB0LFSzZezog4sMrWr4Z3zASGEj08dGq5ipo8lf0TYsqExDk5/BrHK
-	 BF3lGq+Xnn/n2qTrBj3N8CSk7VlaEl8/8e7HoqCjlGW917qPU/mfXoF3wysAE1JICekNx
-	 bc0boJffB9wIRnsVFqSOpo9LBCPseXBadkCB3Ll1ZvBGwitZTij7lQ2ilsF7/CnPNeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970548;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=;
+	b=St7sXHHmbqdYrlgYnV3kCFuBjAaRcvP/DfRNJgD2OrpEfcdG4v0Fi8JYIgBgugFGxFc+
+	 3JV+dPH8CuLsIhbiz8HiurlHxtWUAhyXrKAdKFkKCwJDKlh8txNVDgEOTASYWqERfALx/
+	 BS5DoIzap5wmtZnF0qZerGHkG8rrTCUrQAzZ8PUqPlhr6w8LOX8EK/YItrBnIPkGhZRq/
+	 +gu2vofO4ky8WktqSQdQoJlh8lhS8CFqCsx+zdx6m0wTJATdA2B1oH3btG2ghIycRLOIY
+	 ARsmAac4fi014l3FLrQvyiBiODLC9NgEcFS45IupkcbQse/Ctl9Af9cLsCndWbTjG4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dczY7jo+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC096606A31C
-	for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 16:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDD2606A31C;
+	Sun, 29 Nov 2026 16:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDD2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dczY7jo+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E121F00896;
-	Sun, 29 Nov 2026 16:34:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795970068;
-	bh=Geu6KxGMWZrimgk1XNkTqzGu4YYKJMEjaw5egqNHmqU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dczY7jo+VCOqswu5N3BJEp+VU9yzpTHGvBSoN9+lpQFJ2d0G4OeFKVjsnqXKkehRh
-	 Ale85OKfGlxBIxvIrWdrz3iocUDtwrcoFgKvoVPvEcVw7hVxlUzBw/XJncY9Gb3r5u
-	 8lC8ZnPiGWPosIkR3Lizn7Iov/FLroDvrpeGbdn0gFoGdl6eMmN2dVqciostVt8YM3
-	 dFgBIFYn+lrtc+SxM0LI9swMUaJltGiAsox9IYWRGK8wub//Vq5uOwhQHp48pvB0oY
-	 VNLiineG465uvwJIbNV/O5tfGdgWs4o/frd7FcukJZpQxqy8atGTp/+8mwFEfGAAkl
-	 rWZmNU4EFgKeQ==
-Message-ID: <sashiko-outbox-239796@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] clk: qcom: kpss-xcc: Fix potential use-after-free
- on unbind
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261130-7242f82796-u09-1@mail.sdu.edu.cn>
-References: <20261130-7242f82796-u09-0@mail.sdu.edu.cn>
- <20261130-7242f82796-u09-1@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 16:34:27 +0000
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=; b=pxGAcs4QromTjS9b4YT5Z6p1Z/
+	hnDITyf+7Ytx6Kk60/FQVIaY+3r7v/2Bt8zlUog/QAocqmd85JSxUFp3l7FUPmIPlWwCahqqxNMuB
+	VJ+kLjr8x5AuJaI7XSyzyqVaUeeiKtr+1dVvW2th/hWRv+K3ASKqXVuSGKu3h5ASIg09t2wERWBe8
+	ikqDnGkyvveg8JFg7H2J58Kn81jSwwCTbObVnKl9epOFuSxbRMk7Shnd+0D2kCjndG8Cxl0XQpVZR
+	HllGyu70piGaUI3dNiyIza/5u5WGToOIbG2zsF2POOAYae0AK72WVESHf1eUBnF6dQgnI87QypuCy
+	s2GbE4IQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: lee@kernel.org, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Thomas Abraham <thomas.ab@samsung.com>,
+ Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
+Cc: stable@vger.kernel.org
+Subject:
+ Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before registering
+ notifier
+Date: Sun, 29 Nov 2026 17:42:17 +0100
+Message-ID: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+In-Reply-To: <20261127192620.3443537-6-lee@kernel.org>
+References:
+ <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-6-lee@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,48 +68,86 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] clk: qcom: kpss-xcc: prefer devm_of_clk_add_hw_provider() over
-  manual .remove
---
-
-commit 1a6b29b537b5fcd215d2bf131f69a050eb457d4d
-Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-
-clk: qcom: kpss-xcc: Fix potential use-after-free on unbind
-
-This commit adds a platform driver remove callback to unregister the OF
-clock provider when the kpss-xcc device is unbound.
-
-> diff --git a/drivers/clk/qcom/kpss-xcc.c b/drivers/clk/qcom/kpss-xcc.c
-> index 97bfb21a5e5ea..568a290551dbc 100644
-> --- a/drivers/clk/qcom/kpss-xcc.c
-> +++ b/drivers/clk/qcom/kpss-xcc.c
-> @@ -60,8 +60,14 @@ static int kpss_xcc_driver_probe(struct platform_devic=
-e *pdev)
->  	return of_clk_add_hw_provider(dev->of_node, of_clk_hw_simple_get, hw);
->  }
+Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Lee Jones:
+> rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
+> allocating cpuclk->rate_table, and on clk_register() failure frees
+> cpuclk->rate_table before unregistering the notifier.  A concurrent
+> parent rate change can therefore observe a NULL rate_table while
+> rate_count is already non-zero, or dereference the freed rate_table
+> before clk_notifier_unregister() completes.
+>=20
+> Allocate and populate cpuclk->rate_table before calling
+> clk_notifier_register(), and reverse the error-path teardown so the
+> notifier is unregistered before cpuclk->rate_table is freed.
+>=20
+> Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
+> Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245cc=
+d06
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
+>  1 file changed, 13 insertions(+), 13 deletions(-)
+>=20
+> diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cp=
+u.c
+> index eb6b8b878e4d..27d5b6f6987d 100644
+> --- a/drivers/clk/rockchip/clk-cpu.c
+> +++ b/drivers/clk/rockchip/clk-cpu.c
+> @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const char=
+ *name,
+>  		goto free_alt_parent;
+>  	}
 > =20
-> +static void kpss_xcc_driver_remove(struct platform_device *pdev)
-> +{
-> +	of_clk_del_provider(pdev->dev.of_node);
-> +}
+> -	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
+> -	if (ret) {
+> -		pr_err("%s: failed to register clock notifier for %s\n",
+> -				__func__, name);
+> -		goto free_alt_parent;
+> -	}
+> -
+>  	if (nrates > 0) {
+> -		cpuclk->rate_count =3D nrates;
+>  		cpuclk->rate_table =3D kmemdup_array(rates, nrates, sizeof(*rates),
+>  						   GFP_KERNEL);
+>  		if (!cpuclk->rate_table) {
+>  			ret =3D -ENOMEM;
+> -			goto unregister_notifier;
+> +			goto free_alt_parent;
+>  		}
+> +		cpuclk->rate_count =3D nrates;
+> +	}
 > +
->  static struct platform_driver kpss_xcc_driver =3D {
->  	.probe =3D kpss_xcc_driver_probe,
-> +	.remove =3D kpss_xcc_driver_remove,
->  	.driver =3D {
->  		.name =3D "kpss-xcc",
->  		.of_match_table =3D kpss_xcc_match_table,
+> +	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
+> +	if (ret) {
+> +		pr_err("%s: failed to register clock notifier for %s\n",
+> +		       __func__, name);
+> +		goto free_rate_table;
+>  	}
+> =20
+>  	cclk =3D clk_register(NULL, &cpuclk->hw);
+>  	if (IS_ERR(cclk)) {
+> -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
+> +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
+>  		ret =3D PTR_ERR(cclk);
+> -		goto free_rate_table;
+> +		goto unregister_notifier;
+>  	}
+> =20
+>  	return cclk;
 
-[Severity: Low]
-This isn't a bug, but since kpss_xcc_driver_probe() already manages its
-other resources via devres, could it call
-devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, hw) instead of
-adding a manual kpss_xcc_driver_remove() callback?
+nothing against this patch, but it's interesting that sashiko did not
+notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
+pattern?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-7242f82796=
--u09-0@mail.sdu.edu.cn?part=3D1
+(notifier before ratet-table and rate-count before kmemdup)
+
+
+Heiko
+
+
