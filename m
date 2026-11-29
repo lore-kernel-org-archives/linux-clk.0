@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981009;
-	b=lpf4+MjllDFaDAh37gnskt/FQKfjzl397hUoXXh6T1Q6CkC8S3hIq1nCMvH+3R2vQFz2
-	 27o52vvwoW6XN8VI//tprGXaXmo8nC44yJkprl4494pEdWQu8DNZ33E1AU6vLhisIdy/s
-	 49pI033IX66Bufs8FOj0GEC6NVPi/YS0bOG6ulkIfbKkq9RYXiixJ1Pkctm24OXEuDKt4
-	 mQScEJN6yOSUi+wNssJpsiv3D2kb2pEwJNDbdaxysrmq7auygJ+rk3MJeKEaBzWWbcAhT
-	 i1LAxwletqa1XfzzY3xjcYMgY+lOD/v6QUWIG4DpPJQER+M8IkOxv+wCRUxL0BclRVA==
+	t=1795981030;
+	b=dpeEIEgdzhtltCLoY9BJF6jSKevpm5y5uHT15meyX9EP//kYIOMfwsnVAbJm8Lo5uJzJ
+	 gSIcisSyBXCULdhZE+4C/dHf7N1yOf8BE04lp8+LYDFrk9ySTVw6wQ8NQ9u5+Aqmmqs4w
+	 LFi7IE+LfRCksrE3ptOYSRbYb4ORnFTBxQp+QRHql1C6z9/XSZuk6D+pe7l0bEeUNGPB2
+	 hEd7zVWstCA2XIIvIiwE4pYmsL7MampnsyJkWaqW0ZcEe0F/P8FFIPTlqyzNvVYjg7OAo
+	 Mbv+6vh5aDsMqVOZmzECjfsyd3smlWQza7YWY1NEkM1nL2QL5kB8TSyoJ5MqG+QcPDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981009;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cdtkvn2DRETxj3h1zKsl+lyvqbCqtOZdTK8qUuGEH1Q=;
-	b=kT37xH0ugTk0XBUGxg4h6fOmxaGtLM9SkhhE0gyxyyykk9EdkMVNAzcgDMD6dhpWimSP
-	 3clts9V89qC9Axz4ZQKj2EDl3sTTLMA0MmMX9RFg9cQ/3EUr1agDlK+1K5B10PUoz5Tdq
-	 Jrv7RkwT7tf4ktZji7WwCvmSQjxQ/ppWF67TlaXN+T6xw48EZeFzlsLNLTGWgJ85LvKBB
-	 iUX2aIxhnQZuTLRK3+m1Vgz3F5qdX0uUybtOYYRftO3JXBFUY7S4jlL5/0X9wBkSwGSsn
-	 5DcI6kq7v1m3wrk+thBqx+dnEoW1O7MzU0+tAzW/zL4FL9xYkLXh4JSyJm8kkT4CMug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795981030;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=72728vM3ISOdgBozCqRuNKvaWv3Ls3xHKtuuw0qdpvo=;
+	b=rrFEE85NTyzhX1Nro1fWy8BwBPlcY5W4TFH1BOYLYPseQ7KoR++HgbJPs5RHqVwygWTc
+	 ld1SjesjNTq7iNNQnwhxMO+DUX9PojjuBInn6EEFpLhlxEjWb2ECnUn55+pzghewNRQ4F
+	 /DgUvnjxSTRw+tIlwtbXQVPh7Amo9PeHSUz27pX53fU8Fn5BsDNMLpFdNM6KV6yVgljD7
+	 BwGCLmXR4Fw58g26g+ObRdwL6kLAEO/FACFqBjLytGl32amQC5ZOAX6+sMFiqUCjYQxWb
+	 ekQ+xrN1WSXaIMTVmIr4tqFAtocOugnB9ALM3EDclrgipeIGItJedWAfoKUt3YAWUCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUcbcRGO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRbOZnBk;
+	arc=none smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3792606A31C
-	for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 19:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A415606A31C
+	for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 19:37:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A415606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUcbcRGO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0651F000C1;
-	Sun, 29 Nov 2026 19:36:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795981009;
-	bh=cdtkvn2DRETxj3h1zKsl+lyvqbCqtOZdTK8qUuGEH1Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SUcbcRGOcwe4naDlbCCluZTdEqM1f+kraVJx98GhXuR/YCTFUkqAhLQrqf5zI+axE
-	 NGRNHEeSBBohE7yBXMT4Tkyz5vV9Dk6ru9u2tfnuUxtZB/b9kUs+JAl8LuXdGOSnQ7
-	 Wv7qkkdAcZImopITxV0mF3XncpqUsMAX3qGsrV9YS9bGN6q+NzL2XSykuU7wuaU7XZ
-	 g0PdbtkrWmahQmE4s4J8+ghZmtETZQAbdAoRoG92nDjD8fK7aMbFuPp1pcJqrDtsql
-	 uUksK3i4GEmippEItRBtyVdmn/18DZksbjsJRO9n72ehygs4MVZI+oKT3sdHLYs93J
-	 VUKAR5teGhilQ==
-Message-ID: <sashiko-outbox-239965@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: zynq: Check CPU_2X gate registration before
- enabling it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiawen Liu" <liu1298662399@gmail.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <179598033627.2.16472253499057832801.pattern-ext-064.6@gmail.com>
-References: <179598033627.2.16472253499057832801.pattern-ext-064.6@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 19:36:48 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRbOZnBk
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3acd239776cso83358771fa.0
+        for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 11:37:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795981028; x=1796585828; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=72728vM3ISOdgBozCqRuNKvaWv3Ls3xHKtuuw0qdpvo=;
+        b=PRbOZnBk7SqW3Kp5RpJjZdu/8Pv1PI0ew0vVlGFpdazbKdirNM9hxJ5//6uxk+HK52
+         QEd76QALjAgOHRy2hlFaOVYdVBDdPw6DMQVyxnz4mPvItWzWsRwpkEpEuJ6BEJYD+9I2
+         uXRdJSOsA2w+UnSHS1r6AJ41ccbtwUCEtS4YOjjL4NW68lAAPpz1tjhXWbDPpyyW17+k
+         AaiBvY/swCE4SUFAzG4mihFRb70UnDTms8GeAEWU9G+0+9b91xuPgcWMP2Wk8uc9ps74
+         FD0wdFOVHPkWoN41aNSTCCY7mOsV918jpr/6OIwai7kDQevApU4kT3wurSlq2UVVljM9
+         7s6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795981028; x=1796585828;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=72728vM3ISOdgBozCqRuNKvaWv3Ls3xHKtuuw0qdpvo=;
+        b=IJ4eEeSDhlclaVLJTOeVh25QeCzQxqLTj00OkhRXF5/WNVQtqMSxtqIDJOhCHe44Pd
+         lCwLBfMnno/IsIQrsx/7waaVm6y9aI8jbMlGOSPq/p7PBl1Fe4sd1Ln6aO9sN79uyqHm
+         ngJxJUo50OAqevzGlPKXTb1IG4K5z/uVYQAWcOsvNWC2evNcEerCHWgucRKaL3Wn3+ay
+         vGiQSbZdFO6XF0O3DG6PQ1UtRh79CeHb7rHRMBIr3JDSehm32uJHaMQcuNK9V8Rhuyj1
+         owMXRnME6v8ExTkjGi4/JD/xO67UuKlUmYeo4J+OhT2XFlE+4liDd/M8hh3jl0nhMwqK
+         XNVg==
+X-Forwarded-Encrypted: i=1; AL+hErHukISHLr/9x0KtgtwEd92qP7qp+T14PYJFUmvuGqf4OmBGGTwHBS7lB3qK0GgRNoGIv17Gi5PJnQE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+IEjc4+uCqu1D71wMJW3UExkPBIE8MujU06mc6hVD6IkpdPLWt
+	ctgY/q/na5d+ky0XAIiZdIp1GcjV02OPxkQOPFbuVxn1wZEnUdILejpN
+X-Gm-Gg: AZFdTZdaHz+5PNobfgAwJX33qshfiRHF2Lv/MGvC0QjAgcmEpMlhoegNF7YfX403Fem
+	U+t6jWcKYf752UlsANqVUUlEf9jocltUraNIRm9RbCwDDAPGcXe77lTdut6ZJRKGj5c24vrggcg
+	OzuzCdrAl3RWX3odv359PX5DvVUvAF54Sris5NyKfybTb7rU23KFc/xYcApxgxQQvSFMOFIfkby
+	YlKA0uoeh21h5g8iHp76pO1btVq11Kdh/m6B1g3JPQn42fhf934Q++Fd94sKi+6P+FRmUmkRNfn
+	evW//C1bUNqRFtOfIbLKEK86609VfHccM9zp4JrL09JVBAYuYype4rBclOSeE5hT+tvJH3B+BFy
+	xvmwEiJbk0o8TslQp/aJ7PwnqT/xMz/aWGnkcxT3+HFYxrZi0Umx7+gHwLv8CYkQEhmnmmnaT2y
+	eIoPR8hJ0yzpAXNALYmOCjL6Z7so8jxdpA5SuwioqWfK3OmHOnQaP0Q8eWtsXjyzolP4DrYLFCT
+	xuzR+xbY7k5ZVDqXfSRFSJCnupTPP5Nq93+yGbhHnWruDNoGPplocsHtxMcI1PfDvTgOWCL+n2J
+	EKhcy/Poa1r/j5L7Z+F9LmR1O5Hgmg==
+X-Received: by 2002:a05:6512:1081:b0:5c1:44ea:cfa6 with SMTP id 2adb3069b0e04-5c1bc7bcc56mr9345757e87.18.1795981027489;
+        Sun, 29 Nov 2026 11:37:07 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.150])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.37.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:37:07 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Peng Fan <peng.fan@nxp.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, linux-clk@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] clk: imx: Drop unnecessary i.MX50 IIM clock toggling
+Date: Sun, 29 Nov 2026 19:25:33 +0000
+Message-ID: <179598034157.2.12985192856369003609.pattern-ext-123.20@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,60 +100,41 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: zynq: unguarded clk_prepare_enable() calls in
-  zynq_clk_setup()
---
+During early boot, mx50_clocks_init() prepares and enables the IIM gate
+to print a fixed silicon revision. If IIM gate registration fails,
+imx_check_clocks() logs the error and initialization continues.
+clk_prepare() then dereferences the error pointer. If preparation of a
+valid gate fails, clk_disable_unprepare() still runs and can warn about
+missing enable and prepare references.
 
-commit b6817b1aedc3306a75bfd961fb6e5fec6834a8dd
-Author: Jiawen Liu <liu1298662399@gmail.com>
+Drop both IIM clock calls. The revision helper only prints its
+arguments, so it can log the fixed revision without the IIM clock.
 
-clk: zynq: Check CPU_2X gate registration before enabling it
+Verified by source and diff review,
+checkpatch, and an ARM imx_v6_v7_defconfig build of clk-imx5.o.
+Runtime or hardware reproduction was not performed.
 
-This commit guards the clk_prepare_enable() call on clks[cpu_2x] in
-zynq_clk_setup() with an !IS_ERR() check in case clk_register_gate()
-returns an error pointer.
+Fixes: 7a9cc1ad213d ("ARM: imx: add clocking support code for the IMX50 SoC")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+ drivers/clk/imx/clk-imx5.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-> diff --git a/drivers/clk/zynq/clkc.c b/drivers/clk/zynq/clkc.c
-> index 777187744f4e5..2464abb2dc831 100644
-> --- a/drivers/clk/zynq/clkc.c
-> +++ b/drivers/clk/zynq/clkc.c
-> @@ -305,7 +305,8 @@ static void __init zynq_clk_setup(struct device_node =
-*np)
->  	clks[cpu_2x] =3D clk_register_gate(NULL, clk_output_name[cpu_2x],
->  			"cpu_2x_div", CLK_IGNORE_UNUSED, SLCR_ARM_CLK_CTRL,
->  			26, 0, &armclk_lock);
-> -	clk_prepare_enable(clks[cpu_2x]);
-> +	if (!IS_ERR(clks[cpu_2x]))
-> +		clk_prepare_enable(clks[cpu_2x]);
-> =20
->  	clk_register_fixed_factor(NULL, "cpu_1x_div", "cpu_div", 0, 1,
->  			4 + 2 * tmp);
-
-[Severity: Medium]
-Should the subsequent clk_prepare_enable() calls in zynq_clk_setup() and
-zynq_clk_register_fclk() also check for IS_ERR() before enabling their
-gates?
-
-When clks[cpu_2x] registration fails due to memory exhaustion,
-zynq_clk_setup() continues executing toward the registration check loop at
-the end of the function, passing clks[ddr2x], clks[ddr3x], clks[dci],
-clks[fclk], clks[dbg_trc] and clks[dbg_apb] directly from
-clk_register_gate() to clk_prepare_enable() without !IS_ERR() checks:
-
-drivers/clk/zynq/clkc.c:zynq_clk_setup() {
-    ...
-	clks[ddr2x] =3D clk_register_gate(NULL, clk_output_name[ddr2x],
-			"ddr2x_div", 0, SLCR_DDR_CLK_CTRL, 1, 0, &ddrclk_lock);
-	clk_prepare_enable(clks[ddr2x]);
-    ...
-}
-
-If any of those gate registrations also returns an error pointer,
-clk_prepare() dereferences clk->core before reaching the final check loop.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179598033627.2.1647=
-2253499057832801.pattern-ext-064.6@gmail.com?part=3D1
+diff --git a/drivers/clk/imx/clk-imx5.c b/drivers/clk/imx/clk-imx5.c
+index 9c5f489b3975d..a012971e6dee7 100644
+--- a/drivers/clk/imx/clk-imx5.c
++++ b/drivers/clk/imx/clk-imx5.c
+@@ -351,9 +351,7 @@ static void __init mx50_clocks_init(struct device_node *np)
+ 	clk_set_rate(clk[IMX5_CLK_ESDHC_A_PODF], 200000000);
+ 	clk_set_rate(clk[IMX5_CLK_ESDHC_B_PODF], 200000000);
+ 
+-	clk_prepare_enable(clk[IMX5_CLK_IIM_GATE]);
+ 	imx_print_silicon_rev("i.MX50", IMX_CHIP_REVISION_1_1);
+-	clk_disable_unprepare(clk[IMX5_CLK_IIM_GATE]);
+ 
+ 	r = clk_round_rate(clk[IMX5_CLK_USBOH3_PER_GATE], 54000000);
+ 	clk_set_rate(clk[IMX5_CLK_USBOH3_PER_GATE], r);
+-- 
+2.34.1
