@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942502;
-	b=BojwdJaRg1VpFPSP49pJPMaPTuEy+kQYfue7kvjF3bUoTqFP/dzUTen2rpd0WYWjtVtM
-	 2fPxrlyk74JbSWxybBsFmR3xPnPSkZ58UsB7A/mle2De3qC+5J9L8GLucNoOgewhwGo2d
-	 KQdQNH2+ByopI+i77mwfK8acvy12SZ9UfC5G+50waKF6Q+rIMiDQchZRDGO+kqqj7t4Vv
-	 Sb3f1T/PAiUIFmsJ8D7BByry+cawjwKhurEgv3m3++sphQsw0ZaCf2GM6E2O50IVmll6s
-	 M+cr+J2LNdvGTGTrgp/yZbZKFVc3zEprbIYTg1FBnojybzNJ6wEXO1zb5T97wxQp9GA==
+	t=1795942572;
+	b=UWxU+1TZIg9U8NzdB0oy6aY8i94/krlLwUczStk47d7U9BoAiVWV320sWU7JxZKjCWSR
+	 lqVnTM7cF9KTX5TMVmjcVQjLJiR620Ng8zTbLyT94nWFr+z6tIbULhjwUHQHucnPjsTE7
+	 bA1LGtDT4qeUdIqUCJVN2Q6XLasG7GLPYCJhaJM3741FHqTQfr2A2RAqNkqYEcJvjhBon
+	 8+CzFbZW9zJVVdZrZe2JNkNoPu/SEqMWqPE6I68b5ueNWu5IYWgnY67q04bKI2AMmYvID
+	 KE3tYPPtz/5KP2jEIwFd14sKrYZ1TSIZ0Thldm+0lgKRUezduEEhknFAf/NXaS1D5nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942572;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qR+61/qWcSqDOFnYvvP0H8LRGJ37bRX/4n3VEm5Ks5U=;
-	b=FuSx2QqbBW0u4q6/jcvsAP9A48jcUiRL/CPeA4a9MWBeVNqZ+a8ipcbv4bifY+sekCQv
-	 HNFDH8wgStFK81ij0LEzcXHM0eaDgiO+TfquswY/qrnjufFi5Yh6qr9EHgluRd1zkul7s
-	 hmBwAhN+TiJvRzDM/SZQhEnPmoP/hCzkMxX9XZelHz2Yj0JtRhZHEs2pje6PjgeQ+KPLG
-	 WeG2ELkVx8B0sfjYNgok3CvvvO3ozbE4OkyhJ07GK+JlnEU+b9m/Xtk1No0ac/TwFcPSt
-	 nurlIQpppNqIHy4Rhu8L8E26HPSaUXaFcYwmcpZCTkHWnbXmTqKr9cJ5SBR5iuriOqg==
+	bh=ln5gjqDz86GOu140ysUnA1z41TdnxBD0ko7xUmzof9I=;
+	b=tWUukpJVGzdj3glnKpe+IFX4io8ZNGvjCH4pvrK4ski48tWyrWWWcwdiSloo3RtrxOe4
+	 K5G11k+61EiazAynm9HilUB9r3Yb1z7wperDb+hvs+wDkCkPaIPvAUZ8V11LpOqAJo3te
+	 r+fqROQ5NZDBZf/B9Q9ivEaWqDSnRaaJfNNMmXhpYXqYyXV8RGeUX8aH/VLnZxZUPodu3
+	 GoRLSS1xtGF4XJCiVFQRFU5Hn8zS5GXpSEd+zQYu1fMiU55t1IjaNoA8QCnC6LLx4OiH9
+	 AP6J4KcMkkRI2c74bo7za0/sSYjbJ3PuuXK0FsnNqfUyjmXw5FPzndH1OOEKKpXyYrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coVwjrq9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kA1RT/KW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9508E606A31C;
-	Sun, 29 Nov 2026 08:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DEF606A323;
+	Sun, 29 Nov 2026 08:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coVwjrq9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A516B1F000C1;
-	Sun, 29 Nov 2026 08:54:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA1RT/KW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D441F000C1;
+	Sun, 29 Nov 2026 08:56:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795942502;
-	bh=qR+61/qWcSqDOFnYvvP0H8LRGJ37bRX/4n3VEm5Ks5U=;
+	s=k20260515; t=1795942571;
+	bh=ln5gjqDz86GOu140ysUnA1z41TdnxBD0ko7xUmzof9I=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=coVwjrq9wN9soB5YxM8egTIgiFHoPeykjr4T4uUcRnhr2z/+ZVDOQMeKsINuAWG0H
-	 074weLSk/3fFGhRW52AYqtX+3qV1xm9a9PdJllKn+lTknes8CwAw8Iz6PqQM/qMQPB
-	 VAxD0UUWlofBNMjZ2SvpTnTN/chcLSiJdSYftRIPNm3omh2k+FPguh1UfNrDk+ZG97
-	 Zp9TfdkFE+fhXqhBG2lQKXlIIYVIEmPN/YKJ7Bqcq1H2zF3uihzXsCsjQvYStlxR0U
-	 yXuj13Vj4wWYa46Bw4m+JALfSS+khuBHqd6G7vmwW6aTKGosPKRLqbDJ5e7HVIjdG3
-	 ArkWiGc8xjSNQ==
-Message-ID: <c7c4f11b-a206-41b2-8e09-554036bf6f27@kernel.org>
-Date: Sun, 29 Nov 2026 09:54:53 +0100
+	b=kA1RT/KW4zUfGBQ3uX4unnVVhGSK/fMCa5feMELSgPVa/FnYBXVR1R8uw/TdGbcCN
+	 +kNF6T/SE90tvnR0H/Wwn7SYg5nARz2qPt6itQvHvWa1WFcCsJCbn0NSYIV3WvaPF5
+	 fGTytoJnRGkmGz6uQHN/8uBCNQ8/VoK2+ZaYsbnyhqA0XK4TkOI3mU4cWUlraoURLL
+	 bD2yXnEI/gp7lW4wyopfE4bGjWpBtPCtRP8WXHmqMeL50CmbR1PGCNDzlWx/X0G5GT
+	 9kZTQiayXpqHCvAZvyVs9sH97VxXHqBJlvWN0sW+gl51Q54Lf4c4yXBFe7F/yY4oCz
+	 JZsiJ5lJhA3zA==
+Message-ID: <6e581ca6-479e-461a-a77d-2ead9d3d72a2@kernel.org>
+Date: Sun, 29 Nov 2026 09:56:04 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] dt-bindings: clock: qcom: document the Seca Global
- Clock Controller
+Subject: Re: [PATCH 2/6] clk: qcom: add the Global Clock Controller driver for
+ Seca
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
  Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
@@ -65,7 +65,7 @@ Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tyler Baker <tyler.baker@oss.qualcomm.com>
 References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
- <20261127-seca-clocks-v1-1-1781298e658b@oss.qualcomm.com>
+ <20261127-seca-clocks-v1-2-1781298e658b@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -111,20 +111,39 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261127-seca-clocks-v1-1-1781298e658b@oss.qualcomm.com>
+In-Reply-To: <20261127-seca-clocks-v1-2-1781298e658b@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 27/11/2026 12:41, Bartosz Golaszewski wrote:
-> The Global Clock Controller (GCC) on Qualcomm Seca is split into the
-> North-East and North-West modules. Add devicetree bindings describing
-> the two.
+> Add the driver for the North East and North West modules of the Global
+> Clock Controller on the Qualcomm Seca SoC.
 > 
 > Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 > Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  drivers/clk/qcom/Kconfig      |   11 +
+>  drivers/clk/qcom/Makefile     |    1 +
+>  drivers/clk/qcom/negcc-seca.c | 1458 ++++++++++++++++++++++++++++
+>  drivers/clk/qcom/nwgcc-seca.c | 2138 +++++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 3608 insertions(+)
+> 
+> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+> index e6c58e8b184963fa3d885a7661ad982aaa5bcbc0..0680926b0ae0903d46fed642dd60e6187642e56b 100644
+> --- a/drivers/clk/qcom/Kconfig
+> +++ b/drivers/clk/qcom/Kconfig
+> @@ -328,6 +328,17 @@ config CLK_NORD_VIDEOCC
+>  	  Say Y if you want to support video devices and functionality such as
+>  	  video encode/decode.
+>  
+> +config CLK_SECA_GCC
+> +	tristate "Seca Global Clock Controller"
+> +	depends on ARM64 || COMPILE_TEST
+> +	select QCOM_GDSC
+> +	default ARCH_QCOM
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
