@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016949;
-	b=QZQZl1UlfqMSbzDja8z/GKbOB/TZaEAGM9b8g+JEldGPC2u5XS/tgdeRnOd8+1WPk3iT
-	 ftRD1YH7HGWeDB7PW/sEmWyvHksqKCNK+LuveQ2gVh3Qu65GFinedelH/xs0lzjLvACk3
-	 g033p1BGijAG6PuUQAPIzR88Ak+JDGP1T9dW2tF/1caKmPNzCFfr1p6KZONWJKRhD4IDv
-	 KAgwrrVQgaiqwa4BdUFSDYAInBtK6Cs7COCTCjsvjuVZ3VXCArfTujNY+AtOB0WnH4sj3
-	 w4o11nAT7aOmiROKNhAvKkn5vfeeHiDrBlN5FIhdia9K3AuroZaQwsO1sjO0jXNxsRQ==
+	t=1796016955;
+	b=iux7raiB9tX9W0O/9d5tn4N26a57XOPY0Tl+8zErVE1ZPu6D01dBh/RjImhrGhizO7jr
+	 w6ctmp6u+MjhOPPNANx+3bqQNGI/K9dqiDuciXGoK7VFIEl+TbYJ23NlFXHGjTHAWm9+D
+	 o3WnALm0AC9Q7Pc79E6mZoY2qhWzfDrTj9dEHDNuqCjS2CMwoU2FSWaNdeXwrwvpBniAu
+	 WHvHomw5IN5E0w+ZNidEQpepfabLBPqpEvEwmMjvm+GveTv6PHi91LAFowfG2aDwav4Qe
+	 O4SN12U3f8NgC1QgfH5W0kxZZPtjnmhVA4BeKOL/NenAdhDlJAratIeT5iZvzGgCshg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016955;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=l13Pzi6yKZesw3cr+h8gIeFHKbtXn2vu9jHxgdpNWbk=;
-	b=fwXBnVYBq1U8qMpegXIfurH+W+w2u/Hu/KPqEVNebiI95kJbokiv80R3L7ilPPqEZnGr
-	 WY4AKFZugxxsQyme77z1lQU1l5K6wzfU+fJJyJt/odastx6TKRyFRgWGdbjw9zeKKpWFp
-	 WQrPSqklmXc2qeznVz+sZF/oiGZ7Pt8oVDu595Qe0eCDFjsypXC/F9rj+kVJuppI7577L
-	 0hT+onxLX4ZZ8aNFH4W1KonyqL69dxyCEFwroMOy03Lf0UGyF2+UirybsLqFA5/raieU7
-	 YtZcrto1uUBekcmuHkqccoHoXT44ZLleSZHt90LyFhQ/hn232oavGXIypa1BDNzSbFA==
+	bh=uICpPy46156Qop/jp3ZmypF9lqZQuvSym7JHzzWuGSk=;
+	b=CPO3xh5dUwAWYrRj2Jcv5nu/iWS1uIFNr/aKRtTc8t/gNFE9gX1sUOGyLev2N96stIfS
+	 mDDm3YXnqBYjbhWvPScdrjp6pj0k/VWDeRDYvQrGK3lhdQrmECZwFViXwi6EUkTpGIed2
+	 ktHyYyPVQneEmh3FgWfUu6oAYSdHH+S4Y9hzs8s0hLuPghjCyYkHeu6gaITF6cKCS2uZT
+	 0ITOcoiY2uQ/G0DshKWwOFIFxK3hTzHNz7GKIT0am9SzXktm1oZ8EJP9cevJYnGhpez6L
+	 a8gvYtRe1roFE3FuPPe/2n3ikOYG4z/YyARXFMHQRrqwRWWjJfcPfjySg2OCTyP/J1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KiyLI485;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2zWVfVie;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E65E606A32E;
-	Mon, 30 Nov 2026 05:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E65E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D559606A32A;
+	Mon, 30 Nov 2026 05:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D559606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KiyLI485
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2zWVfVie
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 09C98411A9;
-	Mon, 30 Nov 2026 16:35:41 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id A82C345861;
+	Mon, 30 Nov 2026 16:35:47 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016941;
+	t=1796016947;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=l13Pzi6yKZesw3cr+h8gIeFHKbtXn2vu9jHxgdpNWbk=;
-	b=KiyLI485/UwK1FKDSpxRM1oMsXWFot2FyDF8q9AdCYASxP09nCdHGq+fEKPaQgfp8X/qPR
-	2pq88va329H3ZoKGBkrq9cz9utBwjkfU68T8VLAUPswl8OcxAjfMnV3zrA/i1/xCoUxJmp
-	yZDYcI6U9opvUXI1yubQOsFudvM8bs7C1/o4nBHXem6mbxI4s8niHl9tuR5q/vQIAccm/N
-	oxamGZ7xl3NHsgR3ZLSwCWHV6WkcDiGbrWL9AO0P9c5IFXtuTQsosu9AQGT1k/uaPNWjC5
-	K7JojN2YzOW8vHd+W8k+3THrsf0OceCIBk4kQZftbmE7CoIS4fhCahKQJFx69Q==
-X-GPT-Reason: legitimate_personal_communication. The email content
-	is a technical software patch related to Linux kernel development
-	(arm64 dts), which is a highly specific and professional topic.
-	The sender (alastair@d-silva.org) matches the intended recipient's
-	domain (alastair@d-silva.org), indicating a known personal/professional
-	communication. There are no phishing markers, no suspicious URLs,
-	no urgency/scare tactics, and the content aligns perfectly with
-	the expected communication for a personal/professional mailbox.
+	bh=uICpPy46156Qop/jp3ZmypF9lqZQuvSym7JHzzWuGSk=;
+	b=2zWVfViePCgVmYbHkweBIAFwVakIJ73W9+F9Sy3Y9on167yXQLqz0xsN6FkSQmkJGLM22e
+	J3FY47e7F5OJFHQkd9LXRi5cS9yC2EDP9ZwwHJPXx9agaXeNWG29hcS0DuF74j31NIRdiC
+	QiJlRxSZ69uY1roRmiTVvvUJP+I1HFaRLS+zpPisPfePeWViwUzs5u42oOocsCZEh0fSkg
+	Z0cHTdUqNQKEihVX7YypwkWpccN+MarYUoBrEplj1/VUJNhZGMOPb/NKQEOhAwpYj1xsZ9
+	D+/SEbOWfs3ewDA1FjGYxOnioaNIpBpbhlE+246n/p/VoVGu3Sg/k09VwzAyRA==
+X-GPT-Reason: This email is classified as legitimate personal/professional
+	correspondence. The content is a technical patch description regarding
+	hardware drivers (Orange Pi 4 Pro) which aligns perfectly with
+	the sender's identity (Alastair D'Silva) and his personal domain
+	(alastair@d-silva.org). There are no phishing indicators, no urgency
+	tactics, no suspicious URLs, and the From domain matches the sender's
+	profile.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -83,9 +82,9 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 10/14] arm64: dts: allwinner: sun60i-a733: Add USB 3.0 controller and PHYs
-Date: Mon, 30 Nov 2026 16:34:05 +1100
-Message-ID: <20261130053428.253765-11-alastair@d-silva.org>
+Subject: [PATCH v2 11/14] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 3.0
+Date: Mon, 30 Nov 2026 16:34:06 +1100
+Message-ID: <20261130053428.253765-12-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
 References: <20261130053428.253765-1-alastair@d-silva.org>
@@ -100,99 +99,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add dwc3, u2phy, and combophy0 nodes to sun60i-a733.dtsi.
+Enable dwc3, u2phy, combophy0, and VBUS regulator on Orange Pi 4 Pro.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 62 +++++++++++++++++++
- 1 file changed, 62 insertions(+)
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 8ac2fcd11937..d25e57b092d7 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -4,6 +4,7 @@
- #include <dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h>
- #include <dt-bindings/clock/sun6i-rtc.h>
- #include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/phy/phy.h>
- #include <dt-bindings/power/allwinner,sun60i-a733-pck-600.h>
- #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
- #include <dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h>
-@@ -547,12 +548,73 @@ mmc2: mmc@4022000 {
- 			status = "disabled";
- 		};
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+index 374287d962a8..0e66e4761454 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+@@ -21,6 +21,33 @@ aliases {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
++
++	reg_serdes1v8: regulator-serdes1v8 {
++		compatible = "regulator-fixed";
++		regulator-name = "serdes1v8";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		regulator-always-on;
++	};
++
++	reg_usb1_vbus: regulator-usb1-vbus {
++		compatible = "regulator-fixed";
++		regulator-name = "usb1-vbus";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		gpios = <&pio 1 7 GPIO_ACTIVE_LOW>; /* PB7 */
++	};
++};
++
++&combophy0 {
++	phy-supply = <&reg_serdes1v8>;
++	status = "okay";
++};
++
++&dwc3 {
++	vbus-supply = <&reg_usb1_vbus>;
++	dr_mode = "host";
++	status = "okay";
+ };
  
-+		dwc3: usb@6a00000 {
-+			compatible = "allwinner,sun60i-a733-dwc3";
-+			reg = <0x06a00000 0x100000>;
-+			interrupts = <GIC_SPI 155 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_USB2>,
-+				 <&ccu CLK_USB2_MF>,
-+				 <&ccu CLK_USB2_SUSPEND>,
-+				 <&ccu CLK_AHB_USB_SYS>,
-+				 <&ccu CLK_USB2_U3_UTMI>,
-+				 <&ccu CLK_USB2_U2_PIPE>,
-+				 <&ccu CLK_USB2_SYS>,
-+				 <&ccu CLK_MBUS_MSI_LITE2>;
-+			clock-names = "bus_early", "ref", "suspend",
-+				      "ahb", "utmi", "pipe", "sys", "mbus";
-+			assigned-clocks = <&ccu CLK_USB2_SUSPEND>,
-+					  <&ccu CLK_USB2_MF>;
-+			assigned-clock-parents = <&ccu CLK_SYS_24M>,
-+						 <&ccu CLK_SYS_24M>;
-+			assigned-clock-rates = <24000000>, <24000000>;
-+			resets = <&ccu RST_BUS_USB2>;
-+			power-domains = <&pck600 PD_USB2>;
-+			phys = <&u2phy>, <&combophy0 PHY_TYPE_USB3>;
-+			phy-names = "usb2-phy", "usb3-phy";
-+			maximum-speed = "super-speed-plus";
-+			phy_type = "utmi";
-+			snps,dis_enblslpm_quirk;
-+			snps,dis-u1-entry-quirk;
-+			snps,dis-u2-entry-quirk;
-+			snps,dis_u2_susphy_quirk;
-+			snps,dis_u3_susphy_quirk;
-+			status = "disabled";
-+		};
-+
-+		u2phy: phy@6b00000 {
-+			compatible = "allwinner,sun60i-a733-u2phy";
-+			reg = <0x06b00000 0x800>;
-+			clocks = <&ccu CLK_BUS_OTG>, <&ccu CLK_AHB_USB_SYS>;
-+			clock-names = "bus", "ahb";
-+			resets = <&ccu RST_BUS_OTG>;
-+			#phy-cells = <0>;
-+			status = "disabled";
-+		};
-+
- 		serdes_syscon: syscon@6c00000 {
- 			compatible = "allwinner,sun60i-a733-serdes-syscon",
- 				     "syscon";
- 			reg = <0x06c00000 0x8000>;
- 		};
+ &hosc {
+@@ -68,6 +95,10 @@ reg_dldo1: dldo1 {
+ 	};
+ };
  
-+		combophy0: phy@6c80000 {
-+			compatible = "allwinner,sun60i-a733-combophy0";
-+			reg = <0x06c80000 0x20000>;
-+			clocks = <&ccu CLK_SERDES_PHY>,
-+				 <&ccu CLK_AHB_SERDES>,
-+				 <&ccu CLK_MBUS_SERDES>,
-+				 <&rtc CLK_HOSC_SERDES0>;
-+			clock-names = "serdes", "ahb", "mbus", "ref";
-+			assigned-clocks = <&ccu CLK_SERDES_PHY>;
-+			assigned-clock-parents = <&ccu CLK_PLL_PERIPH0_600M>;
-+			assigned-clock-rates = <100000000>;
-+			resets = <&ccu RST_BUS_SERDES>;
-+			power-domains = <&pck600 PD_PCIE>;
-+			#phy-cells = <1>;
-+			allwinner,serdes-syscon = <&serdes_syscon>;
-+			status = "disabled";
-+		};
++&u2phy {
++	status = "okay";
++};
 +
- 		r_ccu: clock-controller@7010000 {
- 			compatible = "allwinner,sun60i-a733-r-ccu";
- 			reg = <0x07010000 0x250>;
+ &uart0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&uart0_pb_pins>;
 -- 
 2.53.0
 
