@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058783;
-	b=GBIW7I7PIEaKUkg28echyW4rz12XJUjXAeJHfmUzLf1VD8EQeZtN7v/V4VNRTzIlB6on
-	 0X6M1SyHotjd/aW11MRtY8GzNL9tFNP2KvViq1d3oLCLBw/sGF96VraIpgjZwE0+qwLzQ
-	 s3fGNaxdsti5yuXZFAzT9xndd/EHtNEU9ybEf6ZooxJ5dd4m9HjAk0L60FcHXUb1HFr3K
-	 adkPGHKgN+U00DrK7GzckLH90AQ4x0GU5m6PvzBT264GZEW3OU+Cr5uiT6kuXspsF/2Ig
-	 SS93bVoCIFDOPfuhaPfw/tbNHdB3Y5mesvuvHndj9TbuznaAWqDtojs9HaAtcHFtBSw==
+	t=1796059042;
+	b=R7FB7yoNfSUX8Ic3fPVrSa3fri0PqSZfRlRDRk/Fnh4sJ/4eQe8q3spUKnU1q5Q5UK0a
+	 opoMMeH8N6zJGndrMoM+8J1IYYB0okcJWuw5HqPX9rZB4kM6ZwXXCo3naV9BrgVVgq0da
+	 wC3UxmaUZBaeuklxp1wLUxJXXzn8V0NCL6rPswKDgdSYb0UAEZUXWcaiyRhLjOsq2iV1S
+	 FDqOszW1iejY070TDFIQi1sRVHL7lRz7m0YpPQ/5avT7NbJIjL/gINQMLgjAdIC5pEaMT
+	 YwrIdmqfgc8L0lp7m94m1K5R/IhUNQyqaIZx0ecmI0hvSH50eDXxb7da06Eo8ykVbWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059042;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
-	b=iZL8VwRkJw9Svrpd3fwmoIgwp2LTxkgoJwjszn77RifxKar+e+4Y+iJQDE0oHj8y96GG
-	 V3JEbGECDN0wvZJxok1P/kSFjRPbhGY62sPk+1dH3u0yls7JzkCf3p2nnhSFQreyjtWu0
-	 xF5T2MwIl7PM4mmRC67D3+Y1KMRVxM/hLJy2qKYdmlBysz6CbgGhUe/FzUbnxQs1NzQ1S
-	 Yi/1oKkszfrcetkZ7K324klAXZI1IH0d/kAQ2qyeFbOrASInMOsQ12HQFdpBoXaYeEZ2M
-	 rF0ZnKPnBumCKMalfyjt4XnwTv/nPMMEH8RV5j6oDv3gbeWYDomyFc5gHNCzBUPrmNg==
+	bh=Th7BaYPgN+J6Cpd4kirm/pbEhtf2s1JkBU6Lw4B8tf4=;
+	b=2mEfXvXh7LxmI07vufBLGGvj9MIR2cjqHSaI2Ep9DL+04bilzeMTM/Mf4VUMzPc+XF1l
+	 fNuW/1CB/zFLnc7IU6SpIOekG3BM+PCJPCEt4nSOJM/84nRSjc26I2MSSpsZ1xLapttOk
+	 uDnMulRiVydu6tq7vCrDiWicu/b74m4cylsbz/ZnIowWJsvzBPxvTgq8d2pLxVfLXy2Mp
+	 2lEsMPJjqyYcnpDsTO12oLghpCrFY7Rv5NKDkDMrktLmzSPBSjp9v6fDoaxpye4MuYDUV
+	 1UepeL5Hvp9mByMKaKV2DrTb0VBjKve7+kTx3X36uZXBk3aRo/x9uuM3Wz5HACzOOWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2ElHjh0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3536B606A320;
-	Mon, 30 Nov 2026 17:13:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F1E606A333;
+	Mon, 30 Nov 2026 17:17:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DF41F00896;
-	Mon, 30 Nov 2026 17:13:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2ElHjh0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 610861F0089C;
+	Mon, 30 Nov 2026 17:17:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796058783;
-	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
+	s=k20260515; t=1796059041;
+	bh=Th7BaYPgN+J6Cpd4kirm/pbEhtf2s1JkBU6Lw4B8tf4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=gQKvG8EfOBSpZfNn4AJSkBm5sVr5xbcFUlokOZnkfeR8snN4RdR08phKzVaC9tnQk
-	 F4mLOgp81cL6vWdu1NWK2WnMoLaRRLuVbrNZSfKDOiTaCp0AbygYr/kvqeBBPqEh86
-	 TZ2RAILGxIzZaejv8GRMBwQ6jJRY57REV0tQcmA+7QGDGW7C8SCnNq4np4mjbgVHCS
-	 6atjUIxM98wEFwUE2zIGnkNpuG/xf1oRKBGUjt0zFTOxE97jEhtV/ursZ30PtH5p8C
-	 ueuHq0/IFMb0uU6Wk2q0v9Pc8vSTAMNO1ckgPUKm6VOYAAhB8+K3Go5gmYLoPh//NG
-	 PK/ugCYASPrfA==
+	b=f2ElHjh070jsaHwQQdx9A1M8AyBEzKgRRAZRs1Wc6L+3pdKgIOuyy+gcqxfdbRpt7
+	 YtaTYd1HXrlIjynM3wXGTinTtVDfiJ0iNAFnvteBTUgFTZpQH6IBfuV+zqHqc9dIFO
+	 EkmOUFjwT6O9mU/bR19L8dQoauxAKzxJkwLWihpLzL81Gigp3daFrJn/POWArYzGUA
+	 8b4FRJK8/61HZJ4y6QIemMuU40Nd1hT0Xmn1t3TPoVlbb3SKOqAwnIP+k0tXcPPfi0
+	 ZRisI6eCL4I0/DhyGu43sf/uGD8aA0kWJVILkNsZmm6OZbsdV1uf5X3gON4sLueInq
+	 TGswU/VpFq85Q==
 From: Brian Masney <masneyb@kernel.org>
-To: Drew Fustini <fustini@kernel.org>, 
- Joel Stanley <jms@oss.tenstorrent.com>, 
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-riscv@lists.infradead.org, 
+To: sboyd@kernel.org, Pengpeng Hou <hppiscas@163.com>
+Cc: bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, andrea.porta@suse.com, 
  linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Lee Jones <lee@kernel.org>
-Cc: stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261127132958.2714501-1-lee@kernel.org>
-References: <20261127132958.2714501-1-lee@kernel.org>
-Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
- Atlantis PLL
-Message-Id: <179605877490.299249.13471450427265030237.b4-ty@b4>
-Date: Mon, 30 Nov 2026 12:12:54 -0500
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261130123449.72565-1-hppiscas@163.com>
+References: <20261130123449.72565-1-hppiscas@163.com>
+Subject: Re: [PATCH] clk: rp1: select REGMAP_MMIO
+Message-Id: <179605902257.299249.12982868329205070569.b4-ty@b4>
+Date: Mon, 30 Nov 2026 12:17:02 -0500
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,24 +62,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=320; i=masneyb@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=259; i=masneyb@kernel.org;
  s=20250903; h=from:subject:message-id;
- bh=Bm9+HITgJ2znaIoHPOrBggWUHFh5C7UxzM7vht7NKg8=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ51838cFpQ69znn+Y5cx80Ki7q1tAL+3cgLX6S5Mync
- bZPXD//6ihlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiX+8xMszb31o4k/HLjC/6
- letk3e9uOr36wtIPtaxC55I0ZC8ydMUwMlw+YX1hWeffhZ9Xad6Zln5C9Tj/3Kn9RU8FEs/v3rk
- 635cLAA==
+ bh=Q+m2nbsoh1Uo+WkqBvB+vdgour3HXjM3bsu6LLDz4D4=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5189ii94V2LS76cono7qzQY/XzRA5ydr11PDPyTfOm
+ 8VulHxi6ChlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiyucZ/gqnzfP9d7m4OqBu
+ WwnHlvOZ2h6uvq5VQfKhgWtbtXa26TL8r1m/Oen98TfHeqSTElfVRkm3TSifnHdGQWCJ3OU/Mml
+ 5nAA=
 X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
 
-On Fri, 27 Nov 2026 13:29:36 +0000, Lee Jones wrote:
-> clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
+On Mon, 30 Nov 2026 20:34:49 +0800, Pengpeng Hou wrote:
+> clk: rp1: select REGMAP_MMIO
 
 Applied, thanks!
 
-[1/1] clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
-      https://git.kernel.org/clk/linux/c/beab724407a8
+[1/1] clk: rp1: select REGMAP_MMIO
+      https://git.kernel.org/clk/linux/c/7c2e093783c5
 
 Best regards,
 -- 
