@@ -1,122 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796049531;
-	b=Qabrhl7EsmcnV+Rizoh9dh8mlJjt8hMAIrHyPhKZ1tC+B0XaBSmvag60hSKeNNiqvMVO
-	 apSXnRsN77UK3fXP2VleXFOFbVBaE5H2LgKqAZWxJKS0ZFYmoeawp8VFRBpj/WCVyJqBF
-	 Gkp/+siD+HwuuYZQBDWaA3woO892KN7vW6wG3Lwfi81WTRdPnvYT7WgYO8TUt3mhFbZyR
-	 VzjpJQ4M2nspanTfkgRaDGu9hgk4RvYHhNptluqnygoiYLgZHOOOKxjecU3I7ILeKTVJn
-	 14Xm2EzZIiwR00SS5klZgJAESYI6mB77Apj90eRC0mfTgVKYUcF4r4IIMNiKHCwqpWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049531;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:CC:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9y8crK7Eron6p8ZUjsb1tRHoWGfj6ni9mdFOl4Xxik0=;
-	b=UqDUKq5iXW0pgOeDEIq1gLtOvhgevERE23SGKpVMY9kpYKEzeFlvdtlQmR0gFUObUz3c
-	 NJgHJiid6kTnmx1YExHPox6xwTLGcxXxPzK239zjP1GsL/F2GFSz8KjgXzr5cRFBena4t
-	 uO5zjciCYANlBwQh/DMDNYFI+6JsTpEA3BQYVANnRPAvz9OPIoiy0/VK+syBcQjl7TKzt
-	 AIEOhmCKDimx5W2sowaLmz/mpHPVDQFmMOiAN27EnQWxBaZfj4tqY7WUky/ynIFJze75q
-	 KJuMqWAPVvWQhMbMl24pwFjjmdfsy0lntIrJTMLRUER/aQF2QlcrfJAyK+eqsJ5EOsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=DMtfTfC1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.17
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013017.outbound.protection.outlook.com [52.101.83.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796050304;
+	b=Iw/ZdGHR6Q7Tqmqtfp+CAIwiw+92LKF2w/czuv1bJXbHKpE2tZ8Wwzz6A9GN7sMQq+9G
+	 xBmqnv4lVIuZGoK/kEgzqk25zfg3HMAsIEHFppuUDo48oMe1zGa3RrFcfMCEvmHWVojPR
+	 wkMbKav+Xj2xd7UGgeV/OiqQ8hAWz9Or89X+qkjOntk5ujX7sTj5uODM3p+CnVY4269c4
+	 RY9zC4o1tQeMMGI3RaNArfA1ViO/PUNZrQvgN11M5lJFrY2ESn+juP790lKTtdwieZ29O
+	 oyaTDi2bBmPLVr0dijwkj1jSXmgeZKUu3DhnE74pTVz0zcUNWTc1KNaryShVDw7BQhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050304;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
+	b=O6DGfzTPH65VH088ZJAAaOlwM5rBN1zJdTwAhgfKA19U9WeuYMoWNsewxPiRCalo+jp4
+	 xBzt3Wckud1C9oPlQYS2RQGvzeo0YqJVP3mZ4jl1GKJ9IP3KTBUlDCJx3ZBb6ZhG55Nez
+	 O3EegATD+9EmpBy9nzO6Qrb3jbeDFh7kXOt1BCAVsTKiArlFyKlC4/5FnBpJHOTpPgIZG
+	 9rJFOBtFegEM3FVbgqCJOp9kd+Leps4jA7lN5k9Jj4mQxKIPrU50ELJUMzaXUZX9vJKn+
+	 ggFmg1mdkGG0LVi9HmpC+rFaCG/yBLGPTa07E5Bf8cgN6W6okuCVXVMvpmZCUX3Lw/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAC6606A69C;
-	Mon, 30 Nov 2026 14:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FAC6606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B22606A31C;
+	Mon, 30 Nov 2026 14:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=DMtfTfC1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BfRhcCpcVqU/R08lWsqet6t2j7xoGrZvwf5vr9H2F4lENCwHDnnpSQhtfER69OJkHrM6Kn5dJRfOTTt9CIh4tR1IiGyHNH0X42+/jPkN1I2bH+P/QlUkItrcmnC4mCWKo4pX+qdzo/Ilfmvk3D0JmcO3nquIEwsGMB92coVicRKNm24h8B/rbYZ29nASqWtn1XBa259kDPyMX0bKaIn1g5yGnaPUqGcUSKbt6iXP3R8onX3+aUs2dGGxw9xk8RfO969vlDsLk3f0PLOLJPjIsvfGqjLGjBDEIpt/odvFiaYNV/+aIGEhMcYvptB/QrWFSdlmapiTlWmDCOXL94zV+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9y8crK7Eron6p8ZUjsb1tRHoWGfj6ni9mdFOl4Xxik0=;
- b=isSkrVYmVtYXgPJ7aUnWAGQUlROASlYVuOaYrNDhDD3KpKdm8ZnCgi8Hh+ACn9tl+b7eG8DIKN62gPItEnFZABfSWC/nTyErOur3NavNy7MnEcbL2nCKirloKZjEN+iVgt1Ds3Uitvr1/CT0lTAVPOxsrGn2fFbKDAedzWFoF43saDCSn+FgPRtzW6BD7H190Ko3u7Udf4LaDuv22KRCHRkDmIgmbbFyu4VG4vH2HuLd5+odwuyq62r99NqrblSkITQuFHMMu4oZl1p1zL0A25EZ0zD439dDgZTI/5wv34mghUqgIU/rvjJBopXG2zHXFEuxEH+0GuPHCixnJ6//zg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9y8crK7Eron6p8ZUjsb1tRHoWGfj6ni9mdFOl4Xxik0=;
- b=DMtfTfC11e/aOdW6HdSb/QHjWNo30IG4QH9pXrdHJnYGUUWjJe41ZmqslM2RJ3o8qNZ4c5mTkKV1kD5AurVtJCn4mTHRHpGZ9CTGWuEzyIp60PYyE4kMjmIAMq7boH/9lXNTNJnpJlU0IrVGiasYwHyEC2DFga37ztoUXL6ANEI=
-Received: from AS9PR05CA0075.eurprd05.prod.outlook.com (2603:10a6:20b:499::35)
- by PAXPR02MB7358.eurprd02.prod.outlook.com (2603:10a6:102:1cd::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 14:38:44 +0000
-Received: from AM1PEPF000C1ADB.eurprd02.prod.outlook.com
- (2603:10a6:20b:499:cafe::8e) by AS9PR05CA0075.outlook.office365.com
- (2603:10a6:20b:499::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 14:38:44 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- AM1PEPF000C1ADB.mail.protection.outlook.com (10.167.242.106) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 14:38:44 +0000
-Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Mon, 30 Nov
- 2026 15:38:43 +0100
-Received: from se-mail11w.axis.com (10.20.40.11) by SE-MAILARCH01W.axis.com
- (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Mon, 30 Nov
- 2026 15:38:43 +0100
-Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 30 Nov 2026 15:38:43 +0100
-Received: from pc55637-2337.se.axis.com (pc55637-2337.se.axis.com [10.88.4.11])
-	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 9FF34F02;
-	Mon, 30 Nov 2026 15:38:43 +0100 (CET)
-Received: by pc55637-2337.se.axis.com (Postfix, from userid 363)
-	id 98C346035BDE; Mon, 30 Nov 2026 15:38:43 +0100 (CET)
-Date: Mon, 30 Nov 2026 15:38:43 +0100
-From: Jesper Nilsson <jesper.nilsson@axis.com>
-To: Lee Jones <lee@kernel.org>
-CC: Jesper Nilsson <jesper.nilsson@axis.com>, Lars Persson
-	<lars.persson@axis.com>, Krzysztof Kozlowski <krzk@kernel.org>, "Sylwester
- Nawrocki" <s.nawrocki@samsung.com>, Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
-	<bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, "GyoungBo
- Min" <mingyoungbo@coasia.com>, Ravi Patel <ravi.patel@samsung.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>,
-	<linux-arm-kernel@axis.com>, <linux-clk@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH 04/12] clk: samsung: artpec9: Terminate PLL rate tables
- with sentinels
-Message-ID: <aw2Kc0LnBw-99bH4@axis.com>
-References: <20261127180416.3277544-1-lee@kernel.org>
- <20261127180416.3277544-5-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7455B1F00897;
+	Mon, 30 Nov 2026 14:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796050303;
+	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RFK+z7hZuMt0nxMTWMaqWfpSz7oazcA6ScUWrpF75PmZwslpoYQ3CPYLPaU2VsfKH
+	 Hxv1P/ljSw7N/btsW++TKQ34+hralfh9kq7k2a3eIZwkY4F+uoqXRgMGq49e4hkocs
+	 IOQbYebgPY8keMyaMJo6R3+5PaAc3HGYqJTpZUF+9sAIe8fq8YG+M4C+e4TwOuzEYm
+	 OYgvWqaC67IffIeDmm8UPLVFW1elqCcM3xo/Nf42h7Fo/MEsNvwQSbjL9QxA7CwQ/N
+	 WmxLdcQ3nchBxGOCE86/G+8NgZPECYswjdXGCyObrMJTf54NtmMirjbtSkDq2W8Adm
+	 uiZxBAQ33q7vg==
+Date: Mon, 30 Nov 2026 14:51:38 +0000
+From: Lee Jones <lee@kernel.org>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thomas Abraham <thomas.ab@samsung.com>,
+	Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before
+ registering notifier
+Message-ID: <20261130145138.GB90630@joneslee-mac.roam.internal>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-6-lee@kernel.org>
+ <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -126,54 +65,83 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261127180416.3277544-5-lee@kernel.org>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM1PEPF000C1ADB:EE_|PAXPR02MB7358:EE_
-X-MS-Office365-Filtering-Correlation-Id: 71b41921-2a52-4497-147a-08df4eefa2c4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|30052699003|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	T/79Ut4kWUKccCMRAbez+Qf3/Lxmenvf+KMYgsBj7hOtHEKeTw0gg9EobGrb2jMHxUSwboTkaCzwSaU2XJaZo+Lxfm1klPmrOzlSJA65Qc0bswQOmt1bod4lXFOHK/GZV37eD97eJQZcMUtCfIKb3e7OZVBdaJcyHv77MEUvhX45QTA+DVQ/eBCA8dkRZVBf1B3NE9T0kGYnn7z2ZNDrsQzN4S1WsvrJx1N7xvjTxYjow55vPsMjJh6m+Os4NAku1RTkBW7fa3h7AeplNRlwdU+114KMZq0N9ExOv1KHTHhQ56eKTGIiy+lFRr74fAidnSYQGRZeAPBKvSTr5lM7GnHYJ33Ijh5CeWJ2sRj4123VwVcwW6x9giwliqnV+uNVDFymlbRE2XFU+l9SvnMqYsWrz/WyDL54pMTiY1Ib/sybmB7oTIqawiMHGTn8mkp8fjAmw3Ke5uTRSbNBgvggTlvvEGpZl+8egF71aZ8haEn6ELJP7eyJ+uw4GexwVtcoKYdijvwIVpZ8QDu3JT5YuzAJITubI/G6jmnzPzvb7N8G7HGGmlPJ0mT9pUWn5VH/KIOzal3EFotOeYRdVIe2n3wsZA2gEDdy9HnOANStx2ENNfCf83sMlouG1nKXqKb232OS4paqjF4ZBhdr4t+H+f8A96oh2VtXrWvep0OwgCp9ol9BWfVJCxHMmXdVZOwmajWFQRAhFUulPgqTpQeKbw==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(30052699003)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	TIUw4Va26mcp/zDQuQp/kkTP5i/9Y2sW2CA/FAXYF6TuzFo1p2+bksnNJWoTX3ApMwGd5vHciAGLVbAfKZuG2EsEJhtQAgTT4F52VuZZRIclu2G3uI6vmsckwaxKrKd6BH8ENiHtvxlTN34/JlruBVwgM7D5OjV45pUfxeClmmZnlg69H3AiB54WKd5dVuaRIwGj/ZcaWLH/nH4wXwgZQvYHj6deqppmRvxRkPTRgsmkF9btSDHxLXIwMvnJTzfL76oIS2uOsCv2vRAbA5KG07CONjcZaLYmuXu5/ecLfyverXs5wOsPXU/kqAnW7ZW7IVGmwmyTviOQCM1iZTP+p36PsUZ3wNiYFsKjAHgwZgvk0uL4VSh89jcetoZREua+hPVK29cZhj+TUKC9OY0RluXmY/brALqJrR5cpS3F1kewdHJl/NejnOjrYrzxXZQZ
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:38:44.4387
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 71b41921-2a52-4497-147a-08df4eefa2c4
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AM1PEPF000C1ADB.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR02MB7358
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
 
-On Fri, Nov 27, 2026 at 06:03:12PM +0000, Lee Jones wrote
-> [Some people who received this message don't often get email from lee@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> _samsung_clk_register_pll() sizes each PLL rate table by scanning until
-> it encounters an entry with .rate == 0, then copies the counted entries
-> into pll->rate_table.  However, artpec9_pll_audio_rates,
-> artpec9_pll_cpucl_rates, and artpec9_pll_fsys1_rates all omit a
-> terminating zero sentinel, causing out-of-bounds reads into adjacent
-> read-only data and populating pll->rate_table with bogus entries.
-> 
-> Append a sentinel entry to each of the 3 PLL rate tables.
-> 
-> Fixes: 85cc5be65b82 ("clk: samsung: artpec-9: Add initial clock support for ARTPEC-9 SoC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Sun, 29 Nov 2026, Heiko Stuebner wrote:
 
-Acked-by: Jesper Nilsson <jesper.nilsson@axis.com>
+> Am Freitag, 27. November 2026, 20:25:29 Mitteleuropäische Normalzeit schrieb Lee Jones:
+> > rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
+> > allocating cpuclk->rate_table, and on clk_register() failure frees
+> > cpuclk->rate_table before unregistering the notifier.  A concurrent
+> > parent rate change can therefore observe a NULL rate_table while
+> > rate_count is already non-zero, or dereference the freed rate_table
+> > before clk_notifier_unregister() completes.
+> > 
+> > Allocate and populate cpuclk->rate_table before calling
+> > clk_notifier_register(), and reverse the error-path teardown so the
+> > notifier is unregistered before cpuclk->rate_table is freed.
+> > 
+> > Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
+> > Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245ccd06
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> >  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
+> >  1 file changed, 13 insertions(+), 13 deletions(-)
+> > 
+> > diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cpu.c
+> > index eb6b8b878e4d..27d5b6f6987d 100644
+> > --- a/drivers/clk/rockchip/clk-cpu.c
+> > +++ b/drivers/clk/rockchip/clk-cpu.c
+> > @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const char *name,
+> >  		goto free_alt_parent;
+> >  	}
+> >  
+> > -	ret = clk_notifier_register(clk, &cpuclk->clk_nb);
+> > -	if (ret) {
+> > -		pr_err("%s: failed to register clock notifier for %s\n",
+> > -				__func__, name);
+> > -		goto free_alt_parent;
+> > -	}
+> > -
+> >  	if (nrates > 0) {
+> > -		cpuclk->rate_count = nrates;
+> >  		cpuclk->rate_table = kmemdup_array(rates, nrates, sizeof(*rates),
+> >  						   GFP_KERNEL);
+> >  		if (!cpuclk->rate_table) {
+> >  			ret = -ENOMEM;
+> > -			goto unregister_notifier;
+> > +			goto free_alt_parent;
+> >  		}
+> > +		cpuclk->rate_count = nrates;
+> > +	}
+> > +
+> > +	ret = clk_notifier_register(clk, &cpuclk->clk_nb);
+> > +	if (ret) {
+> > +		pr_err("%s: failed to register clock notifier for %s\n",
+> > +		       __func__, name);
+> > +		goto free_rate_table;
+> >  	}
+> >  
+> >  	cclk = clk_register(NULL, &cpuclk->hw);
+> >  	if (IS_ERR(cclk)) {
+> > -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
+> > +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
+> >  		ret = PTR_ERR(cclk);
+> > -		goto free_rate_table;
+> > +		goto unregister_notifier;
+> >  	}
+> >  
+> >  	return cclk;
+> 
+> nothing against this patch, but it's interesting that sashiko did not
+> notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
+> pattern?
 
-/^JN - Jesper Nilsson
+I have 59 clk fixes to work my way through.  Perhaps it's one of those?
+
 -- 
-               Jesper Nilsson -- jesper.nilsson@axis.com
+Lee Jones
