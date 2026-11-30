@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059650;
-	b=Kak5Y5d1YoNflLT2qSGvsA3S1xFmzOCff90sgA+nnUaSpnIGKPnLs7xXLZqphv48CgmQ
-	 atvzH0386+KXdVSHGXcnVs7fmdmZeAClM0pZjSpRa/2UZ0iQX/L9r/0kTk7rNpwF3i5En
-	 nvCWPlt806b+/TNzz2lzEEB4r7kv8UVADig9Z2Jcn2V+/jdsQOzNYfM46WzU888GMzUqK
-	 1wAsUYcUuVz/zt7JdULuLSY2nleV7XEF0Qh0Yamtc/st6AzU5jy9lgW+fuCBi8j5KA0Mu
-	 +wRoBLOZbcffaiX71JIlVQXJIm1j7VmjJNI2LZUOBbCcqDF4g/72vp7dZsczlGBwG8Q==
+	t=1796060022;
+	b=qg7kl2Fev742tSP9l9hOaFOTCHtFcKcV0ZlK8RXab3m/xbb5aYMMq5RSpGDerXCAzitU
+	 mEOS/MCPMVrVWb19qESFxb2Nt7v55a8aNR9QzXpADxYM9UiiEAfm2jal/M0GMOaCaPCwF
+	 Cfxf3UhBd3ugNjuiUOrJMOH9C+m2CJU1uLr2fbotbHo6IhrwB+VfP1BeZmhfP0HIOM7UY
+	 H201qy9e6J1k6WDBdGMnmezhEYzrGRjo4yk2737ZHxC0o4AYIYnHs3a0K+xcwtL5AUyWB
+	 wxJ1SFSN+mPWM4vrN/a9yWOHV2WT/APiI+4EzVF+AbGNw/iYwLJrM8z4K5AFzwVokiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060022;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4UOcZpkIrbsEZeEF6n4giL74i+KCTe/GgTo7PWMq74A=;
-	b=UYhbvIJxV2a57Y+D0fviQwi4NhuFIQ9e0hldLLvoza/z5rIk2CmUV0H28K3mXR8sm2jm
-	 nb9npjGlr4gP+5fF2FEPuIr20pA3vPGDq/akb6zHekjYn7r58vPPEa+sbQhSr0Sa2UhwU
-	 yhvftJ1odtKZlVvOg2Ae3g1cC+q78pcOTVFUGFwn5htQP1Z0gtVdyT2IeJviltIaCRxp2
-	 LsRSMcvM0/CfM8VepeT9UJYDqvRCXOZZiyeVuJ64GAhqBCl2fgNU6qLfzozoDiW/dQOA4
-	 sJMUex5QHqNv38SwdIy/JyPPYczU53Ow+ieVcAZOVHXXr5MdflN2j9D/rORe3UIXxbQ==
+	bh=2leZhbKUSaWKsjsDrzELV5ryhe140BzqNF3vMDx9Ojc=;
+	b=wQBUQl5KaW3GdtGh99CGYjX9+hWf0T72vj3CSGwzFBftarGgVpJkDockuNtbT5wWZ0Dm
+	 HUkf1Z570t23VeQoEUZHJjSCyG/+O4IYvLQ94S0KkdpNJN3F6/53c4yuUF3YehtTkj+yK
+	 0vvuuFK0lzE+moYr1XGQkAOV8PeB6j8GIhS9mdbSdLAYDVs6D0d+uBaIbNH9J/dl1Fq4z
+	 YA/LznOzI6Tiax6zNAu2x1IX9GEHTFkizjP+xjoJKfmGyKgbo3aE3VyjiROX0/V3feb0a
+	 vASKww2SObOjaEc/Q4/eqm+HH+OHXXw113LfQoOds9rRSuaW0SjkuaTS+NOnAdlK+Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c4PAa/MK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxHZszDl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AB97606A331
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 17:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A68606A325
+	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 17:33:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4PAa/MK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2FC1F000C1;
-	Mon, 30 Nov 2026 17:27:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxHZszDl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B28E1F00898;
+	Mon, 30 Nov 2026 17:33:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059650;
-	bh=4UOcZpkIrbsEZeEF6n4giL74i+KCTe/GgTo7PWMq74A=;
+	s=k20260515; t=1796060022;
+	bh=2leZhbKUSaWKsjsDrzELV5ryhe140BzqNF3vMDx9Ojc=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=c4PAa/MKmb/zVIecyjiONU2BAkyE51o1bFOF4+mpzO4uN3zF2uMT0GqRruHGtn4SZ
-	 n2FmcTWKcHwaDLoLXfVKc3wbD6iom/rqN2808rPDquQZsh37kzNRkdI4G2wAtvBx1Z
-	 X67DLVehXVf0IgacLRuP3MS8C45eIwf5WJxNXLNiGpjT4ceShv4Ol5rmSoF8vNRpXz
-	 X6iBcUWnMiG5dxyoZ/eOA92jTa8Q8jGSZ7UytbZ1/XJ0Cu4mX778piDVoAtoAvHOxy
-	 JwCkLpI8BeRmG5ABdge9hEdv0wAUvmhlm/Kag+xjt8HNMUo8Tufmu4UoRo/zz9wiBT
-	 04Yq9lYRTdWUA==
+	b=FxHZszDlX+3owvEIHzG4Gngu8g3+qq7nyC0Kl8A7sRMJbAxaZyDzq3u/YRIj6GcAs
+	 frd/59fGFQdQwaeGaUr+jDGwKvu7SWQrBYGhlpHhLUsOj7dKN1qN0cHqevyxhaBaXX
+	 YLTLAzQidRQf1SiU+FcVvc0VW2A8rAExNzr2rG/BkWCkrOqr1e1buj8ml4TVvfAnCR
+	 QO5gPOwq1ZBL4tdg14l8g91QYgVYJT0SCMaJRyBAa1Ev2J9xS+TEzjn9KIDcQAaq2v
+	 xM1kZeGO6pqpzRQMX278CN6PPt/lcjrLrC74aifBWb4pnY9JT5EsDdRPmT7oK9H/+5
+	 LfB9RMyOAT+TQ==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -51,59 +51,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] clk: bcm2835: aux: Fix potential use-after-free on
- unbind
+Subject: Re: [PATCH] clk: milbeaut: Register M10V clocks on the early
+ controller mapping
 From: Brian Masney <masneyb@kernel.org>
 To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, 
- mturquette@baylibre.com, eric@anholt.net, swarren@wwwdotorg.org, 
- bcm-kernel-feedback-list@broadcom.com, linux-clk@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ sugaya.taichi@socionext.com, orito.takao@socionext.com, 
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261128-f81b700d6c-u05-1@mail.sdu.edu.cn>
-References: <20261128-f81b700d6c-u05-0@mail.sdu.edu.cn>
- <20261128-f81b700d6c-u05-1@mail.sdu.edu.cn>
-Date: Mon, 30 Nov 2026 12:27:24 -0500
-Message-Id: <179605964441.299249.16951058560089097644.b4-review@b4>
+In-Reply-To: <20261130-7242f82796-u11-0@mail.sdu.edu.cn>
+References: <20261130-7242f82796-u11-0@mail.sdu.edu.cn>
+Date: Mon, 30 Nov 2026 12:33:36 -0500
+Message-Id: <179606001666.299249.14045295795337339199.b4-review@b4>
 X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1286; i=masneyb@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=970; i=masneyb@kernel.org;
  s=20250903; h=from:subject:message-id;
- bh=hkUUwAqX1ntROxYdOTIcpNQyDH0ti/SH1Ac2vyNyPRI=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5N/7VO97hMXnLJceC+6HZ/O9tZPJm1t0XnbWzc6O4w
- uxNSv4CHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAExk8nNGhomKx81vZ/e3XRB7
- r3Na6cnSRbZZPEcTb7B4p1feuqWwRJ6RobXbYze70uSPfRUuR9k5O0z37F/XP/mO7PZc5iVnbpo
- 4cgMA
+ bh=Y1gliIdQEgLecafak7xywpQ26Z1xf2BDuXUzfCKWU7M=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5NxeK9BnHek75dONDot3v4P6YyCvCN78HHNizfYNdX
+ s1UzqclHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEwkPY3hf7z4Of38i0s95kTf
+ rgwJNeScZL+q21GyN/3inQKNb+xMEYwM/UuuheTbqVydohpzMlfq/+qDBc8Ozz2b8L506ZSmXUk
+ OXAA=
 X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Hi Guangshuo,
-
-> The OF clock provider remains registered when the driver is unbound,
-> although its onecell data is released by devres. A later clock lookup
-> can access that freed data.
+> The M10V muxes and dividers use a platform-managed mapping, but are
+> published on the permanent timer clock provider. Unbinding the platform
+> driver unmaps registers that the clock operations still access.
 > 
-> Manage the provider so it is removed before its data is released.
+> Register all clocks from the existing early controller initializer. They
+> use the same register block and only require the parent clock name. The
+> provider and the mapping then share the lifetime of the timer clock.
 > 
 > This issue was found by our static analysis tool under development.
 > 
-> Fixes: 5e63dcc74b30 ("clk: bcm2835: Add a driver for the auxiliary peripheral clock gates.")
+> Fixes: 6a6ba5b55a72 ("clock: milbeaut: Add Milbeaut M10V clock controller")
 > Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/clk/bcm/clk-bcm2835-aux.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/drivers/clk/bcm/clk-bcm2835-aux.c b/drivers/clk/bcm/clk-bcm2835-aux.c
-> index 0fafa5cba442..8cba5cbff1d2 100644
-> --- a/drivers/clk/bcm/clk-bcm2835-aux.c
-> +++ b/drivers/clk/bcm/clk-bcm2835-aux.c
-> @@ -48,8 +48,7 @@ static int bcm2835_aux_clk_probe(struct platform_device *pdev)
->  	onecell->hws[BCM2835_AUX_CLOCK_SPI2] =
->  		clk_hw_register_gate(dev, "aux_spi2", parent, 0, gate, 2, 0, NULL);
 
-This just happens to be another spot that's not freed. Either, convert
-this (plus the other callers) to use the devm_ variant, or set
-'suppress_bind_attrs = true' since this is a builtin_platform_driver.
+I think this is another case where "suppress_bind_attrs = true" can be
+used since this is a builtin_platform_driver. We are trying to keep most
+clock drivers as platform drivers, with the exception of the few clocks
+that are needed for the system timer.
 
 Brian
 
