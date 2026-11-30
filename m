@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058560;
-	b=Hrc3EBpyKBEi0VAxzxbDEnw47qJRSA8Nh3oOWC8l7eNP21jxUrzYEt93OKC7UDQ4DHom
-	 gPbIHtgtP0rGE9s62deG2zE01w96faTvflBR8L2TuM3IVSanRU1NC4RSyYRl39BoIy5CM
-	 Zdi6iEGK0Bb0US7QeMMBcuaLHUV8ydFxk/HNPfxTa8UxMvO8IUMzt3futXJVd8zp6ykCz
-	 go82/B2f7fXp9tyMPtnqbwhl6sGjHImUEs0x5AAHo7ZHJfd7Wo0J7uu7r6sxmjDuGg8vT
-	 2dYEAIK0Hj2Dcqt+qL0bsHs61Vt7JWeDAo+DeSbAXtPgm6bk4ir6RuI+rGljFMisswA==
+	t=1796058783;
+	b=GBIW7I7PIEaKUkg28echyW4rz12XJUjXAeJHfmUzLf1VD8EQeZtN7v/V4VNRTzIlB6on
+	 0X6M1SyHotjd/aW11MRtY8GzNL9tFNP2KvViq1d3oLCLBw/sGF96VraIpgjZwE0+qwLzQ
+	 s3fGNaxdsti5yuXZFAzT9xndd/EHtNEU9ybEf6ZooxJ5dd4m9HjAk0L60FcHXUb1HFr3K
+	 adkPGHKgN+U00DrK7GzckLH90AQ4x0GU5m6PvzBT264GZEW3OU+Cr5uiT6kuXspsF/2Ig
+	 SS93bVoCIFDOPfuhaPfw/tbNHdB3Y5mesvuvHndj9TbuznaAWqDtojs9HaAtcHFtBSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RJxUU3DgwotjPRYvp1/kZnMLWuHUKn6oPPeHSMzbJcw=;
-	b=02hkM9Q5YfbWuwqDsxNdrnEXpgMA2QJYg3Tu17ZtZiYjCi+ARBiDixZMahA8dPkkS/Dq
-	 ImZBSCNYIA9l1NtJtcwXJcpsyPgu3rjWXQsT4upH4IDr7u3dfOaYRkUZw1gKxYWvxBU1I
-	 HAsLKnKfH5qD62Slht/XpJVDxr/8Oyiy6+Dzbs2oRgzMNFkU3aHP20s4ku8u1dtubmFw+
-	 eVJfMPb7SQt7Jt1rcoVTK9F+lE//EqMOfqcs2S8HXxUP7mxKlUDyX3HpUqqcg0WB661MZ
-	 QQ+czK2koyhFb9TX8tIAN58DEJQRa/YHW7j2QGiImwCkBg2FWwHvjvhl9WGoWzD1P6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058783;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
+	b=iZL8VwRkJw9Svrpd3fwmoIgwp2LTxkgoJwjszn77RifxKar+e+4Y+iJQDE0oHj8y96GG
+	 V3JEbGECDN0wvZJxok1P/kSFjRPbhGY62sPk+1dH3u0yls7JzkCf3p2nnhSFQreyjtWu0
+	 xF5T2MwIl7PM4mmRC67D3+Y1KMRVxM/hLJy2qKYdmlBysz6CbgGhUe/FzUbnxQs1NzQ1S
+	 Yi/1oKkszfrcetkZ7K324klAXZI1IH0d/kAQ2qyeFbOrASInMOsQ12HQFdpBoXaYeEZ2M
+	 rF0ZnKPnBumCKMalfyjt4XnwTv/nPMMEH8RV5j6oDv3gbeWYDomyFc5gHNCzBUPrmNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GIuWG7xk;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6B5606A33F
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 17:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC6B5606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3536B606A320;
+	Mon, 30 Nov 2026 17:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GIuWG7xk
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so6168637f8f.3
-        for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 09:09:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058558; x=1796663358; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RJxUU3DgwotjPRYvp1/kZnMLWuHUKn6oPPeHSMzbJcw=;
-        b=GIuWG7xkRo4zQz0ImHgguKh2LDZKJ/jIIgJC6ApYxh9mmHDu8J3UXBAPRdhiVVn98i
-         cOlOK1mhF6bUX5XJY0M7w1zq7h4Ci0EkewIm1IVLh+aXFZy4sdwVqtXw6mPjTtNQnKAM
-         KA7ppANeT8yM8rWPrrAENd3rEfyaL017gdVQl86sfeVSW5oFNVjnsfFLAGLBKDmcNu60
-         rjn3/s75WUuIMRFKGbnvfleThy6iyj0rLVD//SbCg1oEGEHLISrTIrClY6OpPWqN8Oc8
-         17/afVhBFi06+3pHZ37IVi+fOUJ3O/P6gW9Gk6lUnbKVSGwNNDpru3+cSAELanDRQx3O
-         Zwkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058558; x=1796663358;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RJxUU3DgwotjPRYvp1/kZnMLWuHUKn6oPPeHSMzbJcw=;
-        b=O9h1GF9xmy0wRr/Hoh2jROj39nQ3aGO7Y+2SV9ReP1CkL+XCUV8DjA2YrVrdJ4ymjk
-         ynnOC3gUs0dc1a8Rkf23m0AUHvn9H0RTveb48u6cY1wrF9XEdmUS1ILBpiubwNIjbH9k
-         TjjIIDKpu2rPaUjHPtWFT9yHvaNz1kTeZjzpC3bT7SJ1P/g8nJoMXp47PNdGEiedpdtf
-         TGsxEzcro7BZXQZVnnRz65kosgBxV0mfnMZIemXAQeX/9vTREpO6YyG+yEkIqurHZyQc
-         0+YiqZ/M0mOzUi5Uzwayk8RS+Xciq2iXViX9lPV3ESv25DJlJhRG8U2wlof6sNwsQwd6
-         Ab8g==
-X-Forwarded-Encrypted: i=1; AL+hErG7NyHO/xZVGOUuIUiah0XRY7UaAkk+G92Y6dGUk8OX3u8eVF0/AwUg1Y8KIFZjAtUi8jO3fpZLi9o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HhH5Qu7UuaLr75eC+ztTPMwrpub5gXdLlXG4KDPWOKSQnH7I3
-	MXEYaeO/Fs2hByFlppoG2cQENdRNnm+ZisdjE5IhgEUAwrErFnSgzr2N
-X-Gm-Gg: AZFdTZecXrb1HfyEDrLrdxMbfdC1moqu6IYp7+G+JByQk7Pp9e3jFp91Krz5TW2kwZZ
-	cK27oolqdKzKJ3l5Fu59iXXaKQtcyT4PQy66BvlqPDAJEweUZQCJFmXrjT0IpiP4V69hxsrKtoE
-	zVQngtMJ8yze4Xn0aFZdSGxIUFmdF6KbUYBdp7i5qXMWuQECQu6oEr8YwbHiJb2HoYBFX2leXhW
-	6dEGL0lil7fyheTWFF0C7Tz/CewcubL225DwnlErjRfMVYOhAX6F2Y71EyqoPexxefVzJaQGQmf
-	/199OEBh5CJYND429pirMuR6chGlUogBONf0iNX6PnZp5IBkwpP19dKJKcYa3Wa4uRRZnf9+J+V
-	iAU7sHfnWZ+qPSQHze4tdfF+Pb1BXn899YhbYU8jH6YzvUgGbgkMRR877EInlwRQsVlwbWvzKVg
-	ylOebjXuLb+mW4ZBA4swtFuwVsql2/bQtVJhenQOYDCv5hzJ3oYQTL18TMGhuBsiU/VF+vvCdmd
-	30qCwNGtDPtfsNcWweL5ivXWSRitrTdcsyKjsOoxltDxCbXAf3NMbIEtZCnF6u3fZ/yYy5bNCjY
-	9j3S3HJcPFa9fXYsn06fEat6Jx5LMdOZ89Xj7P6qb7vq1obW5lLJuqj02ylU18IPBIbYP/uozPG
-	g8GsrOpwTL8GeQCqYWMGIyoOG
-X-Received: by 2002:a05:600c:a11:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bb888120famr697622085e9.16.1796058557881;
-        Mon, 30 Nov 2026 09:09:17 -0800 (PST)
-Received: from grig.fritz.box (2001-4dd7-b726-0-868b-9925-e1cb-3b72.ipv6dyn.netcologne.de. [2001:4dd7:b726:0:868b:9925:e1cb:3b72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1009436075e9.12.2026.11.30.09.09.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:09:17 -0800 (PST)
-From: Vladimir Kanishchev <grenudi@gmail.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Vladimir Kanishchev <grenudi@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 00/10] clk: qcom: several fixes for stability on MSM8996/98 platforms
-Date: Mon, 30 Nov 2026 18:08:50 +0100
-Message-ID: <20261130170855.3784416-1-grenudi@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019-msm8998-fix-clocks-v1-0-370949e4d8a0@oss.qualcomm.com>
-References: <20261019-msm8998-fix-clocks-v1-0-370949e4d8a0@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DF41F00896;
+	Mon, 30 Nov 2026 17:13:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796058783;
+	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=gQKvG8EfOBSpZfNn4AJSkBm5sVr5xbcFUlokOZnkfeR8snN4RdR08phKzVaC9tnQk
+	 F4mLOgp81cL6vWdu1NWK2WnMoLaRRLuVbrNZSfKDOiTaCp0AbygYr/kvqeBBPqEh86
+	 TZ2RAILGxIzZaejv8GRMBwQ6jJRY57REV0tQcmA+7QGDGW7C8SCnNq4np4mjbgVHCS
+	 6atjUIxM98wEFwUE2zIGnkNpuG/xf1oRKBGUjt0zFTOxE97jEhtV/ursZ30PtH5p8C
+	 ueuHq0/IFMb0uU6Wk2q0v9Pc8vSTAMNO1ckgPUKm6VOYAAhB8+K3Go5gmYLoPh//NG
+	 PK/ugCYASPrfA==
+From: Brian Masney <masneyb@kernel.org>
+To: Drew Fustini <fustini@kernel.org>, 
+ Joel Stanley <jms@oss.tenstorrent.com>, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, linux-riscv@lists.infradead.org, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Lee Jones <lee@kernel.org>
+Cc: stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261127132958.2714501-1-lee@kernel.org>
+References: <20261127132958.2714501-1-lee@kernel.org>
+Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
+ Atlantis PLL
+Message-Id: <179605877490.299249.13471450427265030237.b4-ty@b4>
+Date: Mon, 30 Nov 2026 12:12:54 -0500
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -103,21 +64,29 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=320; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=Bm9+HITgJ2znaIoHPOrBggWUHFh5C7UxzM7vht7NKg8=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ51838cFpQ69znn+Y5cx80Ki7q1tAL+3cgLX6S5Mync
+ bZPXD//6ihlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiX+8xMszb31o4k/HLjC/6
+ letk3e9uOr36wtIPtaxC55I0ZC8ydMUwMlw+YX1hWeffhZ9Xad6Zln5C9Tj/3Kn9RU8FEs/v3rk
+ 635cLAA==
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
 
-Tested on a Google Pixel 2 (walleye, MSM8998) with all 10 patches applied
-on v7.3 (b4 shazam of this thread), booted from RAM without
-clk_ignore_unused.
+On Fri, 27 Nov 2026 13:29:36 +0000, Lee Jones wrote:
+> clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
 
-The phone stayed up past 110 s with a shell answering at 1 min 55 s and
-2 min 1 s, and no reset. clk_summary lists none of gcc_gpu_bimc_gfx_src_clk,
-gcc_gpu_snoc_dvm_gfx_clk, gcc_mmss_qm_core_clk or gcc_mmss_qm_ahb_clk.
-clk_disable_unused raised four "status stuck at on" warnings (vmem_ahb_clk,
-vmem_maxi_clk, mdss_ahb_clk, gcc_rx1_usb2_clkref_clk); none is a clock
-this series touches.
+Applied, thanks!
 
-I did not boot the base without the series and without clk_ignore_unused
-as a control, so this shows the series boots cleanly, not that it fixed
-a failure.
+[1/1] clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
+      https://git.kernel.org/clk/linux/c/beab724407a8
+
+Best regards,
+-- 
+Brian Masney <masneyb@kernel.org>
+
