@@ -1,102 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996591;
-	b=MvRwQrTT48yKD3x8FDIGUki6sz6jrX1/TQVd8xf1NF1f9x+ngW5byRONaQkEQekmz9nD
-	 lPJvsTu5K4lg1yt792M1Xi0tk0p/Yz2O7xuO2qzXL31R1x4lvBbD8BaHO1pbpALaammBS
-	 D+sofUXIRVeQxU5qgebn/HzsMYG5/ylc/q9ynv2fp34UKvSIa6whqvwmw8WIN7wmp8TVc
-	 03xyfb8heFPPfj4C20SLqZK6sGbmbWGCnQrL7Wp+KPKNwWPui5BvUFgB0JUZqGykmrRYJ
-	 RoK8fYZfUgWHq1JiXOixvGeS6BaT8jIHiCqpzhlI4sb3pgXnxGBJ/tbLh54M0TLRwFw==
+	t=1795997444;
+	b=PPBr2tvIUqpN4gb2UYbPhYnF5GiWwYs4BvzSdManbwfkxU0RZEkfx7PnQHJGytB00kPH
+	 Wd+SMzaBV/SnI5t4nDmnh6ZjpLLgEuKjAgl2jCnAZHdBLzN4IxG/pTr73HZwTUU6IHQqm
+	 qGwk3tpK+1lmdk5J7UHjVCQcvWEHmEX1zvT/fBjIQe6Gyfdowczo0TTsGSrh4iWEH8on6
+	 IvUXLqQRoSQ6d0cQw4eALL8hOG/SL9wAYyTRGWCZo3Lc1U6Gkc4/KoUaha8NJKW9K9rWP
+	 FoBfRLPRh0uxoY26oZMD/eUGpeQZHAAFxj/tYErUpLCvv7Fzmc5I5TXRNsEa1RKcAvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996591;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
-	b=gUT7g6uEvNTazp+SuV1wI4s4c1/9+f121JbIJjYJBH/5y3F+EfxOpomTTdiXxSKqQaPH
-	 y/kqV+SJlY/LlSvSF25t6XF5AHugTaN+d/DWXAmO11OGoxIYwkYlDuURxTGxFbme00r+L
-	 35vH6NZ+5o0qG4dytPZDdPLtQPyqWJ9Gca9juWiakPBuqgo3KOwnieyo3iUtG2lY71ma+
-	 ACNuMwML1B4Z2+9dzz7r13DQZY6+whaokoRC23OhdxMcrxTfZmaz1BunZCZkWZr3L6XoX
-	 +loKgedVWyU2W6nwRf/wpMO15/WgOQlPpeO57KJYtSBPFI2DY2uXJP9eayfKXMuImSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997444;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=uWumTrbQ56nYkdP4PWO/VB1D+9gNLcXyHDFjNkJmtAU=;
+	b=wLS0LhPi4VYENYyh5x0GXbrrldyG2Lk7rVLUvS9OH2YKjuZHLr/FQ8RZIDpGs1JZkfmz
+	 E4aHo5HFcGyaL8ut/BfGDS6Wh+as0Vd73hjpmbGm4Jk1tc4Ij/tyXykVhVRFLOTMu/V41
+	 4g43ZgTMZwGIZHz/97kuU0M3sc+vMIITWo9/2bXEV2ZX/42Hi5oVHgnnHViVPiQppGhyf
+	 4qqAwEXlFMzeQzdszWLGaF1SWo1RCObJlOxsbMJQIGZ0XBlmhlPMMEosOjaYipsjPyg30
+	 JJWd2vR3MeIxmb9+C9NmKu+JbUYEzAryFHW36pFfk+PJEOQzjR3W8kf7bhfAhayHPuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WTtcm97o;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hq2dLjjS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9589E606A325
-	for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 23:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9589E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17345606A31C
+	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 00:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WTtcm97o
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c50ac25cdd4so1222769166b.1
-        for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 15:56:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795996589; x=1796601389; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
-        b=WTtcm97otgyjhuOPOY6n4jONAC3R2Gp4RvRVtcX3bQK8XlBgifeAY4gCyObz2zWkz8
-         XQxQQuuGSeUTEVzaTs7d3gBSI7MQGsbLtHETcfBGUmQjxuXUbgfRN3WusyZjvnDc3KSf
-         huSzFuOMdqGgpszYZxpt6x5U9BOsisW6ncnpyBDJzXXI2LsNyT3Fx2o8G4KeORsT6HIL
-         Wn3Fw8zpdMNRlAsO85xdEEYQg5SX44RrLAf7jDARYFz8XFvqHQQXFWGxsn+AOIJM4LO3
-         6pYowa3cBrrL4Ebo3dSchROZWJSq3uVvz55bQ9oSL9NxZMz33+PdURi+vPN62BYYhb4B
-         l91Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795996589; x=1796601389;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
-        b=XDw+9tCIUILLixvzz4XwlDBHuCJ/sgOF74Jf0WOVGVbGhvFZOVkNNNepGXs9g8J3rw
-         mfF/35L6uVqJwQZCZ/jbf0FDZsjcwG5gZpRb+qxsS6TAnpBJMEH9f1cT74bKl+fKKsQA
-         d8gFRtkdlVyFS7+qSepW1IQiFcmWRlMHAFu5Uv8D/Er2D5/Zd6Qt2Ycz4jykmQ60gFhr
-         pXzc11TAVeKp7i0R8FErrW7jI7sj2HCeyui/ChDFydeIrQRO9ucxoWX5IeyOdURwKAmz
-         V5jCAXYUoXLsbWg800YZu4Q/W9JZFXCDTEG39LKPYM7FbhrPXYH3lFLvC7cz56mqKTx+
-         yIBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEm5UKKr8/mG8Hww4OAfwrlqqiYred8SDozusoLuf3GoKZQMsDdLsSX7DSxVasOLe3cVxKBhx3HpR4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ymaa1uZAUIa5H1xmmxkS8+fuD762T7rZsLB4x7EyALtlY7rio
-	n9T7RXdiA9DjxM3GewgDScdkIOW2Qi6+VBe3p1xZkOoadcjIpE99QqDd55/d0V7UKw==
-X-Gm-Gg: AZFdTZdrMXgQNqIJpVKExrQgdwYVErxUnXeTLnnOUz66WbwMM/TQCOBpHLGjwacmLaI
-	frCOZa5cM1BVFtB/HgY0VKpnA5S4ZrWy3hNbqSsAJVuLaX7sHVIbqjipc8qRQvoxvSBQEJ2wh4m
-	Gm3FCXbj3a29I1qRDx+fgpI3gux6FRbvEj0VAV/RaXwwuO59MWnp/tH53cs5X7RsMRr0wI5/i2/
-	5Gy1NAzhyxGK4X6mzu0M8slhUSOjRyzGbry9zAIiyo+bvOzOMCqQ1QwRp3XmWtZyprLTxl+mxN8
-	CXlR1FaOqoDhvGQQNpEB0C990owQqlHgR53tkqJ/k0Hy8uVwxSkgooD5DTi2VX4uX1w3qZlngwI
-	+UvZAqUyjkzHRpjP6yO43DWvTK+Cn6qnLKwwSRMR2wFpYmWYyYbNiK18RBsWQuACNmbhxOidLww
-	5gQ5vJaGExwUGFcUr78lH0hm+V6rWcOSlP5ZREyJFe4gb0Pt6fcKQFh6jgxZ+ZQjkOgI2NtNKT6
-	nakobMIjGd8h0ehkn/sWKU5NHyBDZ4jW3Oa6oK0BSEcYA+p+ghDjsTIWjjmIZiJ+LsUp4mrn9dP
-	90HXrN2LELbI5xTBeKZr8ruZ1BPKO6D7h9GUAH+9EckV2+Z/ihstOM3WI3wdavDTsWGU6gfIHQ7
-	6/T/oqWIrie87i+E2Vdu+mQf0yJFyny3wSSuyNZz9eCu0ywrv9LKiN1f6wsgzQxuT1WgrRcyDVv
-	ZW/Y58MhaKqrMlkqvD1gjv9zK/IkX4XbPY/QFWmScE6mPWLO0JaizX5jpml2QJa1ZOGIrDyhf6o
-	e/pLysT2p5gjYcLoZLhlwZkbtVaT1fBL6yeK+1UR4ty01SJZKLTqNjFz3yjIZG9YJCd0y9hNPHk
-	yxgEWIAKMLlx
-X-Received: by 2002:a17:906:d553:b0:c48:9228:bdcb with SMTP id a640c23a62f3a-c513a3ab1b7mr2392607466b.3.1795996588949;
-        Sun, 29 Nov 2026 15:56:28 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513a8678cdsm1076983966b.0.2026.11.29.15.56.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:56:27 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
-	George Moussalem <george.moussalem@outlook.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RFT] clk: qcom: gcc-ipq5018: assert SYS, RX and TX with the UNIPHY soft reset
-Date: Mon, 30 Nov 2026 00:56:26 +0100
-Message-ID: <20261129235626.184587-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hq2dLjjS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17671F00896;
+	Mon, 30 Nov 2026 00:10:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795997443;
+	bh=uWumTrbQ56nYkdP4PWO/VB1D+9gNLcXyHDFjNkJmtAU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=hq2dLjjSNiCoWXQ2jQzKC1KDE+0uB29Y+v/XYOX1KfMRjadTfueyUYZLmsXGLCKgt
+	 xWci4VmnrZlgqOLpVbxMI77gA68Sv1od2vGNKMeh2tmUyaqljTbWUPhRDqfU+hXUJZ
+	 vggpOfxvdW/GfMa1s8YwL+LfFLFFWXeFRhD4LMA4Wzw/vw1d/PCaAOqb6MZNLTXJQW
+	 9XVhFQqnuI4oZ2I6ejgpzrO4m7Ui1AHkjEnEHKA7iSvJdQVqcCRTf57Ap3dzR3KTl7
+	 ErCJ+dG6XXV7a+Wxu9dHuQyr9CCW0s7ZIjeaKAsRvzAPmTloJ4WztPoRqf8rauKNFI
+	 43nBYcM5PZDOQ==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -106,56 +49,194 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v8 1/2] clk: en7523: convert to full clk_hw
+ implementation for en7581
+From: Brian Masney <masneyb@kernel.org>
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261121215918.183705-2-ansuelsmth@gmail.com>
+References: <20261121215918.183705-1-ansuelsmth@gmail.com>
+ <20261121215918.183705-2-ansuelsmth@gmail.com>
+Date: Sun, 29 Nov 2026 19:10:36 -0500
+Message-Id: <179599743682.206543.2198120737458170866.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5072; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=GAeulrM/bntgU66lno7XHTR4FpFWWzF0zzsbvVL5tcY=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ59v09XC598ZAB+85jl99IFnKqFc7J7f94wvSoWfDdV
+ Uff7/qwv6OUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJHM9g+Kfhn/aI2+t4rYT3
+ H3t+jdy5Ck1OL7fbyvacvs2499bUuDyGf/Yl/KruJz/d86+ZWfX4zK9vnZlV6zradkU510X/5D9
+ 0kRcA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-From: George Moussalem <george.moussalem@outlook.com>
+> In preparation for support of .set_rate, convert the clock register
+> logic from fixed clock implementation to full clk_hw implementation with
+> dedicated OPs for Airoha EN7581 SoC.
+> 
+> While at it also rework the en7581_register_clocks() and
+> en7523_register_pcie_clk() function to return error on clock register
+> fail or on allocating dynamic memory.
+> 
+> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> ---
+>  drivers/clk/clk-en7523.c | 105 ++++++++++++++++++++++++++++-----------
+>  1 file changed, 75 insertions(+), 30 deletions(-)
+>
+> diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
+> index 8f63482cbb7b..dd572333d1ac 100644
+> --- a/drivers/clk/clk-en7523.c
+> +++ b/drivers/clk/clk-en7523.c
+> @@ -126,6 +126,12 @@ struct en_clk_gate {
+>  	struct clk_hw hw;
+>  };
+>  
+> +struct en_clk {
+> +	struct regmap *map;
+> +	const struct en_clk_desc *desc;
+> +	struct clk_hw hw;
+> +};
+> +
+>  struct en_rst_data {
+>  	const u16 *bank_ofs;
+>  	const u16 *idx_map;
+> @@ -640,10 +646,11 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
+>  		.ops = &soc_data->pcie_ops,
+>  	};
+>  	struct en_clk_gate *cg;
+> +	int ret;
+>  
+>  	cg = devm_kzalloc(dev, sizeof(*cg), GFP_KERNEL);
+>  	if (!cg)
+> -		return NULL;
+> +		return ERR_PTR(-ENOMEM);
+>  
+>  	cg->base = np_base;
+>  	cg->hw.init = &init;
+> @@ -651,8 +658,9 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
+>  	if (init.ops->unprepare)
+>  		init.ops->unprepare(&cg->hw);
+>  
+> -	if (clk_hw_register(dev, &cg->hw))
+> -		return NULL;
+> +	ret = clk_hw_register(dev, &cg->hw);
 
-GCC_UNIPHY_SOFT_RESET is mapped to bit 0 of 0x56104, which is the bit
-of GCC_UNIPHY_AHB_ARES. A consumer that asserts the soft reset of the
-UNIPHY therefore resets its AHB interface and leaves the SYS, RX and TX
-resets alone.
+Since you are making changes here, let's move this to the devm_ variant.
 
-The soft reset is the combination of SYS (bit 1), RX (bit 4) and TX
-(bit 5), the same bits that GCC_UNIPHY1_SOFT_RESET uses on IPQ8074 and
-IPQ6018 for the UNIPHY at this register offset. Set that bitmask.
+> +	if (ret)
+> +		return ERR_PTR(ret);
+>  
+>  	return &cg->hw;
+>  }
+> @@ -718,7 +726,8 @@ static void en7523_register_clocks(struct device *dev, struct clk_hw_onecell_dat
+>  	}
+>  
+>  	hw = en7523_register_pcie_clk(dev, np_base);
+> -	clk_data->hws[EN7523_CLK_PCIE] = hw;
+> +	if (!IS_ERR(hw))
+> +		clk_data->hws[EN7523_CLK_PCIE] = hw;
+>  }
+>  
+>  static int en7523_clk_hw_init(struct platform_device *pdev,
+> @@ -741,46 +750,79 @@ static int en7523_clk_hw_init(struct platform_device *pdev,
+>  				     en7581_rst_ofs);
+>  }
+>  
+> -static void en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
+> -				   struct regmap *map, void __iomem *base)
+> +static unsigned long en7581_recalc_rate(struct clk_hw *hw,
+> +					unsigned long parent_rate)
+> +{
+> +	struct en_clk *c = container_of(hw, struct en_clk, hw);
+> +	const struct en_clk_desc *desc = c->desc;
+> +	struct device *dev = clk_hw_get_dev(hw);
+> +	struct regmap *map = c->map;
+> +	u32 val, reg, rate;
+> +	int err;
+> +
+> +	err = regmap_read(map, desc->base_reg, &val);
+> +	if (err) {
+> +		dev_err(dev, "Failed reading fixed clk rate %s: %d\n",
 
-Fixes: e3fdbef1bab8 ("clk: qcom: Add Global Clock controller (GCC) driver for IPQ5018")
-Signed-off-by: George Moussalem <george.moussalem@outlook.com>
-[julius: reworded the commit message, used GENMASK() as gcc-ipq8074 does]
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
+recalc_rate can be called frequently, make this is a dev_dbg here and
+below. This is mmio regmap and unlikely to fail though.
 
-Notes:
-    RFT: a run on an IPQ5018 board whose UNIPHY consumer asserts
-    GCC_UNIPHY_SOFT_RESET is welcome. OpenWrt's qualcommax target carries
-    this change as a local patch (from George), and its IPQ5018 UNIPHY PCS
-    node references this reset; I came across it while moving that target
-    to 7.4.
-    
-    qcom_reset_set_assert() uses .bitmask when it is set and BIT(.bit)
-    otherwise, so the entry as it is today toggles bit 0 only, the same bit
-    as GCC_UNIPHY_AHB_ARES two lines above.
-    
-    I used Claude (Anthropic) to help write these patches.
+> +			desc->name, err);
+> +		return 0;
+> +	}
+> +	rate = en7523_get_base_rate(desc, val);
+> +
+> +	reg = desc->div_reg ? desc->div_reg : desc->base_reg;
+> +	err = regmap_read(map, reg, &val);
+> +	if (err) {
+> +		dev_err(dev, "Failed reading fixed clk div %s: %d\n",
+> +			desc->name, err);
+> +		return 0;
+> +	}
+> +
+> +	return rate / en7523_get_div(desc, val);
+> +}
+> +
+> +static const struct clk_ops en7581_clk_ops = {
+> +	.recalc_rate = en7581_recalc_rate,
+> +};
+> +
+> +static int en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
+> +				  struct regmap *map, void __iomem *base)
+>  {
+>  	struct clk_hw *hw;
+> -	u32 rate;
+>  	int i;
+>  
+>  	for (i = 0; i < ARRAY_SIZE(en7581_base_clks); i++) {
+>  		const struct en_clk_desc *desc = &en7581_base_clks[i];
+> -		u32 val, reg = desc->div_reg ? desc->div_reg : desc->base_reg;
+> +		struct clk_init_data init = {
+> +			.ops = &en7581_clk_ops,
+> +		};
+> +		struct en_clk *en_clk;
+>  		int err;
+>  
+> -		err = regmap_read(map, desc->base_reg, &val);
+> +		en_clk = devm_kzalloc_obj(dev, *en_clk);
+> +		if (!en_clk)
+> +			return -ENOMEM;
+> +
+> +		init.name = desc->name;
+> +		en_clk->map = map;
+> +		en_clk->desc = desc;
+> +		en_clk->hw.init = &init;
+> +
+> +		err = devm_clk_hw_register(dev, &en_clk->hw);
+>  		if (err) {
+> -			pr_err("Failed reading fixed clk rate %s: %d\n",
+> -			       desc->name, err);
+> -			continue;
+> -		}
+> -		rate = en7523_get_base_rate(desc, val);
+> -
+> -		err = regmap_read(map, reg, &val);
+> -		if (err) {
+> -			pr_err("Failed reading fixed clk div %s: %d\n",
+> -			       desc->name, err);
+> -			continue;
+> -		}
+> -		rate /= en7523_get_div(desc, val);
+> -
+> -		hw = clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
+> -		if (IS_ERR(hw)) {
+> -			pr_err("Failed to register clk %s: %ld\n",
+> -			       desc->name, PTR_ERR(hw));
+> -			continue;
+> +			dev_err_probe(dev, err, "Failed to register clk %s\n",
 
- drivers/clk/qcom/gcc-ipq5018.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+return dev_err_probe(...);
 
-diff --git a/drivers/clk/qcom/gcc-ipq5018.c b/drivers/clk/qcom/gcc-ipq5018.c
-index 37ccdc44a8..d081c4d8b4 100644
---- a/drivers/clk/qcom/gcc-ipq5018.c
-+++ b/drivers/clk/qcom/gcc-ipq5018.c
-@@ -3653,7 +3653,7 @@ static const struct qcom_reset_map gcc_ipq5018_resets[] = {
- 	[GCC_UNIPHY_SYS_ARES] = { 0x56104, 1 },
- 	[GCC_UNIPHY_RX_ARES] = { 0x56104, 4 },
- 	[GCC_UNIPHY_TX_ARES] = { 0x56104, 5 },
--	[GCC_UNIPHY_SOFT_RESET] = {0x56104, 0 },
-+	[GCC_UNIPHY_SOFT_RESET] = { .reg = 0x56104, .bitmask = GENMASK(5, 4) | BIT(1) },
- 	[GCC_USB0_BCR] = { 0x3e070, 0 },
- 	[GCC_USB0_PHY_BCR] = { 0x3e034, 0 },
- 	[GCC_WCSS_BCR] = { 0x18000, 0 },
+Brian
 
-base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
 -- 
-2.53.0
-
+Brian Masney <masneyb@kernel.org>
