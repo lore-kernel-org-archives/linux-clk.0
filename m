@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055006;
-	b=fFSx07kUuFmZd+r26AQQk/vP53UJWnOHcrvgpfuDx9f4UiemCLWgWsUkwt6Ua9YjWkVC
-	 0WJPvO9RsUIUxp+cHMC/CjSQ+bAwZPM7gBQepm+jKDSLE6wda0P6UrR/71BMyzi7Pcvmb
-	 mTE2pY9hbAKHPtEjKeJTYiQ5PMdW17ru2YJlgUQyaqZcBkWkUZMuakEzndqcVzk9EWLPB
-	 qmoSy4Y6N4mvGY7rnIBmmr/slOiAxgZwYGDnHE4NHpJcEcpN7hFhxw6CUcxdokaFpAZ0O
-	 UlOSe0JoO9wcLWEccMq5xegCPh0mzTV2FkC+2FiN7YbuMvQFvtimKhRjncRfxIHg0og==
+	t=1796057448;
+	b=GnUJ2rKKsfrQAc1Cjw4qdACfZYED45epm7iTRiSeeZKtPCyE8cBovWbKyOKm/LklSTBG
+	 UakEy4Jb6Qe8QOaepnQawVIslbdF7qKJIMijcNv2xMbv+u4vScCk81SLCNk/CsS4qcRC7
+	 Tt0juWa4dDLGwg+rQOF7zFsMVAk+ghSdCH46KUTi/AxgxTftYTNdRv1HM4D0amLOI0aKG
+	 t0X+NxdhL2G16QbEgem9xZxuDbL0t/spHiiOEC/b5U/E2mNSOxfvnhe3t8pHySqKTlmpr
+	 b8qHRdZfDQW/ubbyrXgCAgZIrDQmXySHC8JuSgBT0WDG8fv++TovytlIDglG19VMUig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057448;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=47Wl+PhIR9IdnsGX/u67nUI6t8ehqQovmBrRDNyjCJA=;
-	b=q355uenARtq05q7CK+iFzOBxqkRdN13jlosAkq4Mqyvqo8qtFK6iC+Kf8JayuyhPcr5A
-	 zoXclZzEjg6ODjNG8d9yLXh6W5LUF6E0nCkGuy/W+/7QrrXucprpq439+KZ1zOlwLkROJ
-	 aJ42GSbKMzPc0h2q7z9o6Kr5AJJL29TtuBcma1nImiIp8PZbAULtJdjKomtPE6qJeed6T
-	 IsTNdzJEKyEaFkPM3azWVQrwPKzD4FKWkoLGcybMwTW/uaAbMHqrndDJeFy9pKROh7SB8
-	 kwWRRKqqaV56Sa752snYicfBdUFFH/IBHqkVLakILISgc8ZtSDKpouK5fi8a1bPjM2w==
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=UtJYQwbpH95XzL90QxcQ0Jss0618vrDumjRIW6z+izw=;
+	b=udjtWRkICfVMzUr7Nul/sK6RA36wry9IHKot9GFy+dHFkzO+bqnvDxwrjx5Onbnmwba4
+	 Eebaa3zFhxQCL5toLgXpVLyTijo3lZ4Sxa6ULAuR3FVAU+i2HesMW+cFVNXI+jo4kyCMO
+	 qwwdc4XDbmOlo/SyyMN1ldfU22BOmMCVWKF8b7rVpVdgn2v0Ut07VMKPIzrZ1KBCTqPjg
+	 QVv1nS5xe2AFKWdtcOslHS9bTHzeRoCrM+BvOXBvM8+4eOMDFilhoh4C3iOqmDLH0YtAE
+	 7rBviIwU3vE+mJBFuimnyP0VjRShzD3b/4qGz7TXtNRK+nAIQyGSLgxJkIFG/9U4GGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bipHGv1S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOn9lgL1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A938606A31C;
-	Mon, 30 Nov 2026 16:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C591606A330;
+	Mon, 30 Nov 2026 16:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bipHGv1S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902311F000C1;
-	Mon, 30 Nov 2026 16:10:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOn9lgL1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646E21F00919;
+	Mon, 30 Nov 2026 16:50:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055005;
-	bh=47Wl+PhIR9IdnsGX/u67nUI6t8ehqQovmBrRDNyjCJA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bipHGv1SE6rxPpk75hL8qcPfiVZy7N2LK0N1zcJNbSYtLJv4ZHInXJwzVObicRM2n
-	 Fil9pyfBDj9hW3SRLjTbR4JuOIrC937Okw4mK/+Hs3GlQsK90CrgUtfdxrcKkls/LK
-	 u4O3kPt3ZwMu23QBdyNRGAj6cvZLko0mvrxFObbL4nx77tZ6Flb6DQk68HSL6p8WPC
-	 bDdXOsk4zv2yizASpRxbvVI1iEjtu1W/X6zvF01HnFgxpdK1IeKrQanTTAOx2nb5a6
-	 k89Zd5PxVaQbZKuSbmUCiDlCT9OZDnRnlOvpWlzDgF0/QkSzYVVLwLYRgHFit0J+ol
-	 kvahBDhBDVoTA==
-Date: Mon, 30 Nov 2026 11:10:03 -0500
+	s=k20260515; t=1796057448;
+	bh=UtJYQwbpH95XzL90QxcQ0Jss0618vrDumjRIW6z+izw=;
+	h=Date:From:To:Cc:Subject;
+	b=eOn9lgL1eGs2x8lmeg2icRjNtvF9ZaCzhEYKSdpg+00eUirh4clQprcImCE4SnNFJ
+	 I5W++qnHPJj2n7wC5EUFeyMhuLd9m+Y1NezfUR0hc31bnw3MrUIXkkl4nLzIqdricJ
+	 hWqed+NZA8wTbxpacbzo0dODBcYsQbRKP/IqxZNtuhvjAF3NqXa5A0+Lhz2luBd4/I
+	 7HWGCamREYZWtP/98QhJ0ypbUQQj7s1JKdG9CLMv75rZ9qJQ/RpP07bPAFHLtZzUwI
+	 PHc+nU22JixLQenan7pGcEhJn1ySFs2+KOczpZ7UEH8eTKG16CSKi9sYF0fl+/l0OR
+	 xnkjcOsQt5kzg==
+Date: Mon, 30 Nov 2026 11:50:46 -0500
 From: Brian Masney <masneyb@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>
-Subject: Re: [GIT PULL] Qualcomm clock fixes for v7.4
-Message-ID: <aw2f2899fZRKVz1M@x1g10>
-References: <20261126194442.8026-1-andersson@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [GIT PULL] clk fixes for v7.4-rc6
+Message-ID: <aw2pZtCi8SnV37Tc@x1g10>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,45 +59,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126194442.8026-1-andersson@kernel.org>
 User-Agent: Mutt/2.4.3 (2026-10-09)
 
-On Thu, Nov 26, 2026 at 08:44:41PM +0100, Bjorn Andersson wrote:
-> 
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-> 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-> 
-> are available in the Git repository at:
-> 
->   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-clk-fixes-for-7.4
-> 
-> for you to fetch changes up to 60521e4ff9e7f1b41758f387842d73667a7f0410:
-> 
->   clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs (2026-11-07 18:13:36 -0600)
-> 
-> ----------------------------------------------------------------
-> Qualcomm clock fixes for v7.4
-> 
-> Fix Glymur GCC power domain handling for PCIe and USB.
-> 
-> - Use collapse voting for PCIe and PCIe PHY power domains shared with
->   other masters, including domains enabled by boot firmware.
-> - Retain USB and USB PHY power domains to preserve configuration and
->   fix USB host controller resume from suspend.
-> 
-> ----------------------------------------------------------------
-> Jagadeesh Kona (1):
->       clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
-> 
-> Taniya Das (1):
->       clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs
-> 
->  drivers/clk/qcom/gcc-glymur.c | 46 +++++++++++++++++++++++++++++++++----------
->  1 file changed, 36 insertions(+), 10 deletions(-)
+Hi Linus,
 
-Pulled into clk-fixes.
+Here's five small fixes for v7.4 that have been in linux-next for a few
+weeks with no reported issues. Details are in the signed tag. Please
+pull.
 
-I'll send these to Linus today.
-
+Thanks,
 Brian
+
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git tags/clk-fixes-for-linus-v7.4
+
+for you to fetch changes up to 65cf6d500df204cd5bb487773b26c9221d73a247:
+
+  Merge tag 'qcom-clk-fixes-for-7.4' into clk-fixes (2026-11-30 11:06:12 -0500)
+
+----------------------------------------------------------------
+clk fixes for v7.4-rc6
+
+Qualcomm Glymur GCC
+  - Use collapse voting for PCIe and PCIe PHY power domains shared with
+    other masters, including domains enabled by boot firmware.
+  - Retain USB and USB PHY power domains to preserve configuration and
+    fix USB host controller resume from suspend.
+
+Samsung Exynos
+  - Properly handle deferred probe of the AudioSubsystem clock
+    controller.
+  - Fix integration of clock controller and power domains on Exynos5250
+    and Exynos5420: be sure device runtime resumed before proceeding
+    with probe and defer probe till the power domain is available.
+
+----------------------------------------------------------------
+Brian Masney (2):
+      Merge tag 'samsung-clk-fixes-7.4' into clk-fixes
+      Merge tag 'qcom-clk-fixes-for-7.4' into clk-fixes
+
+Jagadeesh Kona (1):
+      clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
+
+Marek Szyprowski (3):
+      clk: samsung: exynos-audss: Propagate -EPROBE_DEFER from input clocks
+      clk: samsung: exynos5-subcmu: Use pm_runtime_get_sync() during probe
+      clk: samsung: exynos5-subcmu: Defer probe until power domains are available
+
+Taniya Das (1):
+      clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs
+
+ drivers/clk/qcom/gcc-glymur.c            | 46 +++++++++++++++++++++++++-------
+ drivers/clk/samsung/clk-exynos-audss.c   | 33 ++++++++++++++++-------
+ drivers/clk/samsung/clk-exynos5-subcmu.c | 27 ++++++++++++++++---
+ 3 files changed, 83 insertions(+), 23 deletions(-)
