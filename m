@@ -1,121 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052890;
-	b=aynPKtq+ikuPNxApN1ATX7oA/fCImMeihOcXm6zC1iZmjdPNhWYGKpepp7thtX/rGML7
-	 nHw5tpM07QiLf+qh+TTccYD4G5xjypE70M/u8m9G9J/AGItn/p5bVOUiORZsR2ic5vmPA
-	 8Uy/nutAczKPjhq/LL9u4CxmdJJ4t6l911AyC9aJswLv+I19IBIIpepnOwU3/NXTe1nma
-	 1tHW8aUD+4o/7BWDMH9DHo5j24d1HjpYtd45lEb65h8wrNhCcJWmL2/AAxHjnzpniJ6Lr
-	 /1weT3OJ9hEpuO/H84ZTC505Fs/vXkn/Oj5wJkgmy/Of7zZcgJVT/1KVdtgN/FGAEBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052890;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=SwdogMFHgQAicvM6JbZaXfXpEevNckOA/eC4I5nJjss=;
-	b=DZkQ+2CYVBjcwLr7Dfu8H032v3kF9M63sXF5L/UqwLzpr4NoD7GPQ9Gs47qNPYyspHvr
-	 VLTFojJZg8yxgf78xh8/AXPJydpQM4aMyw4UchErcEmeYtQOBnhPPXJKEs4zEJpKHGb4e
-	 o1nnZHQknqoavUPrDIUCtcutFgSh6xes9wF1OpyY0pNZtr0iTVddc6ZXhzbV+QGmZ3PLm
-	 W8WETGk8+ZxRrB60lKv2Dp3nOGEIue2LeYXqY5WW5UiORYX8J/8cY02g4CMpQMxdzRj/e
-	 XX2swBRcDHWvj8YY2XR+DcS0LttzHkQAm7ryQA1lMwIeAqebbd5gHS2baYJU+AyStSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqlbyE4q;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KB3DQJj2;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052942;
+	b=envt3YTZm9lIkub6JD2q9QPIsahyxy/vbg4SlsC3pE1yI6oTwXWoHWg5+YMXB02kif6J
+	 ldiNDY/oogXuF8f1TkvoJSyxxm/IppXfuwOKpuz5P5uWl2bSQFPPcNQmj4zJRIR4EcAKs
+	 S/fDuUv/mA++XIgSqDWrKkb/KH1kcEZIh+GGsp6b8p2Zxp7o/VkjSfX0F4QcEJ5mfvRf/
+	 EhqjQYfUOmE+leI7N6t4Hz66eGJiEzZ+jr0vQmwRvrXlEjoSLRmIGzkTYqfXvAzC7N4dV
+	 I3sbM8UlyLpPWe2V6ewLANRdIKmCZKY5KJL0D1jl5oI217rtVNHLW1V6JWM9fQ6ar0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052942;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=y9TvuVrmq9ovDcGD6m1HyJHva7YrbESElzSBCM2ymQA=;
+	b=ECGHaWJ171RKdcusvEnl37YQUqPaRd0Yh2RjavrtEA9UNBSQOUqMrVlbnVQuskTAsMhh
+	 CekI/FS9i/6t7Th+6XZCql7JX5NMTdT4r9LsGYAzOSZ3icUjCylSdLptk5RHKh5NrAlUX
+	 npbG/Oj1p02p7sjSLcivz7pYyKEpbV5xwgnOrnTB2o0RsNvu3T9xdOkOMFB+9Y5hktbDJ
+	 dQfMxpzyygVuGsWTQwEsFRGk7eRK/k4GiOnETblxBn5MqiqjEYsTlmXQILJ43gW4LRQdn
+	 wGjWzhONMHoHsYmaJmMLIoOqKn21VNd1MpqJUIwPxeft6OeO5Bli1lgNYBQpg6zuGKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCPQpC14;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3F8606A338;
+	Mon, 30 Nov 2026 15:35:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCPQpC14
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796052942;
+	b=ULAGPJcArWMaPTGRX+x46HqdMaGJagqUN6YlAMn9lCPozpbukRBrOvBZYxqtjvby8QyA
+	 k1q2dNwUrI22UW+XH7B/wLfiJ4/uWbSSTdsGmWVyalQZdy1u9wA1VGXqvqoonLr0EfRB/
+	 mnXnRFrVBv3yoXJ5hFi3Wz5GRiTGTrvlQ+8T5huhT1ZrrY8nmAP9TMKsgt/8lHrGLBEl0
+	 pxypjPMclFP09x63RE82UROzDc2NVkFh7qT2PEHf23YS1vYLARbqvkzxbAbK266qJgii4
+	 50jqLyuSj2ptutJXhLe9t31zxMVa9hwujaSalqqpE9IUWs72TwRUcvpLe5OfZ8vUldQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796052942;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=y9TvuVrmq9ovDcGD6m1HyJHva7YrbESElzSBCM2ymQA=;
+	b=fSfqoPBtcCGNc2S7dLTnxP2P2ZLC+GCbDaO+Jf7H3T4r/7nXmN8WaMdckR4MMmQOs0CR
+	 DqK9nh0tD5MSR7QQubmWF+1HpyNghwSn3xZMAo7mzS6/oE1PGlZ677uSR++V2kGGrTfj6
+	 kdDsb34jxbCdst0aA0cUvS3JWRVHEP1opwD1frq34dF6xxSLioovcCAbdsLJ/eLtQZmid
+	 J4/fk9cgQnHRx+xY8JFIeQRZlAoTQ/xvOXrnXOxaOYIBQn6e/whotBdt61U02aySeCykD
+	 nHcTnE4p+J5EMxSBhoHzP+Hrmjj69byyPkNm36L8WYEKxx1bGXGfZufluK2hQilU4LA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8037606A33D
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 15:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8037606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqlbyE4q;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KB3DQJj2
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD8HUK849084
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 15:34:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	SwdogMFHgQAicvM6JbZaXfXpEevNckOA/eC4I5nJjss=; b=BqlbyE4qbysVpae1
-	odxEc3Y+DxzjkPTYThY8sUJyDRbJ8cWBvGo53NFtlRAU4j2Ia34KNz2igxzXN2FV
-	MMGhOpQYYGzgz+bIbhbFbjxOtxBW7+oKVqRfwmPh8EzEQQ+h678Peoj/dJ1aFqCN
-	p4no1VClOxeU5pSANF0WkMzOUbVBicxocWOXDgphpc3TT4PfuT6yEqP+ukT3mRZU
-	0ksow6fX+kcipboM6AIuBWJUWvTymV+aw954P3oYFwkA0BLn+OcWMPnK13S3Oaww
-	BoUc6hhnRICeVIiMf2hgc28opN7OgZ51S3THh2JrHgy+cQHASlQtinwv0UukA4v0
-	9vqEIw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1tvdx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 15:34:48 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so10256973eec.0
-        for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 07:34:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796052888; x=1796657688; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SwdogMFHgQAicvM6JbZaXfXpEevNckOA/eC4I5nJjss=;
-        b=KB3DQJj2eAg88woHmn2a/XgIqDfxumCHbryKBZLzjLVxCiTo5ayEnXjMsthzGIP45W
-         p8nLfrhoCrGiCUOg1fjmDEFdIcTbDxMUIv28Is/P+I9yJGE+IOhww/U3h5rp723Tz0B8
-         xCAgGgDzuwTemX/XGhtLkz5tVu0stx4A5WSEwxKjFZdfmiYEN8eSvvuGN3sop4MKbMZ3
-         2puTzqBPF5S1Api2bP57VnxIic6VJe2pcyPQ+jB4s2c+tmnmbJCf/iexPNvbj/LQC4a9
-         E2b40rn7kYZwIaImb7KglMJjJ8/fKuIFjtcHTiEfeVHHaMcX8c14dMmmCXY4iJOxjQM3
-         h+MQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052888; x=1796657688;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SwdogMFHgQAicvM6JbZaXfXpEevNckOA/eC4I5nJjss=;
-        b=cthJS4bY5vzMRop7qKlFWueMRFUd0fa19oN3I5HDvOg7XyLENbpWiWkwISLSXBNHpW
-         vE6sLg//8A3nJ923fMlP8tn1Wud+l+aFLtF6Shkr98WbaI3vo1aCw/XZUAoBVYy9XNh7
-         gkNNdiyRbYiKiZrki8Ftrnx6N70w7rJtN4pSPHC5xcRnBTj1n2or9CJGeTK3+ysxpy0l
-         R/hPELRoR6YtslylkE3Zzt3/ATYLTZFBDgfeBlEBSc5TgfPO5+zWDvs0zDIHY3wty5KU
-         ehHmn6NxjexKhHVnWKjSeuMSYqYi4uQc1bLBkiqOhIi5an9eYGFEaevdeu5i3W6XXR0C
-         H3qA==
-X-Forwarded-Encrypted: i=1; AL+hErGcKSLglVKwBa1JBT45v1+l46aX6D3a2E4+SdtxtQnkXbogcsDmQAl+W+jcNnuv98yUp7DPXx7/CIg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/F1udUzm0Zhe7LrR3TiZwW5aKYi/9gjVkcKWxQrktjGvR1XKXH
-	5ZEZ2ePTJTUxTBMPRYWnv0NNtmjeDwU1qrOdrpi7WCYoXlCZDUzH/fT13wmXqA0WJJAiAO6z3qE
-	l/QRPuJfJiOjKq4h6njpn0pljLhsffBOo8fvNg+1LkckT7ScnjdSJp9zF10n8gzY=
-X-Gm-Gg: AZFdTZfZla9FnmarbwQeJV3eTgODp0PsrNucgrVe8viFepaQHryprh4j1JuJ9dyOo1B
-	HMOHQBDSS53JAXKcCLrB2JcIm2ekFTuxtD1vtUZpqr1cThICgi93Iq7wECJ13ujyqSbL3T+Q6sv
-	Wn85N+86vdoZwAC7Zr62EHK9dfnRLBnIzv8UWagAnlspTbHB9aAitG8is+bQc2LhZqZU8uDlCtl
-	ixeaZKus5jZflT4MMNcWBwjyUZP9ugtmpuBKs2HMpjYbgGig815QgYEZjJAt0N9l+Rx/l2oCTMf
-	vUSy6vDilGAuZ6eQbW4ADsBrjqjDCyzsiBi88cOmqLfyaRAPJD4p3eu0PfuA9NgQo4SiVK6qEwc
-	jIk5UbDaIR6lJ2tBnz74Ak6QlRxkX+k2lsrsWwpDNtM489t82kTzX3ddrvyhxb3IB4Q==
-X-Received: by 2002:a05:7301:b8c:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-384b3986ef2mr37611876eec.6.1796052887875;
-        Mon, 30 Nov 2026 07:34:47 -0800 (PST)
-X-Received: by 2002:a05:7301:b8c:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-384b3986ef2mr37611844eec.6.1796052887402;
-        Mon, 30 Nov 2026 07:34:47 -0800 (PST)
-Received: from localhost ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm84900184eec.1.2026.11.30.07.34.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:34:47 -0800 (PST)
-From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org,
-        bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org,
-        srinivas.kandagatla@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
-        linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, prasad.kumpatla@oss.qualcomm.com
-Subject: Re: [PATCH v14 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse clock
-Date: Mon, 30 Nov 2026 21:04:41 +0530
-Message-Id: <20261130153441.3162255-2-sarath.ganapathiraju@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <627410e4-e674-4ea2-bccb-e1842f71fbe6@kernel.org>
-References: <20261120-master-v14-0-112cfd63438d@oss.qualcomm.com> <20261120-master-v14-2-112cfd63438d@oss.qualcomm.com> <627410e4-e674-4ea2-bccb-e1842f71fbe6@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4593E1F0089B;
+	Mon, 30 Nov 2026 15:35:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052942;
+	bh=y9TvuVrmq9ovDcGD6m1HyJHva7YrbESElzSBCM2ymQA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KCPQpC14YbLo7Wq+mfLYNGu/NaKw3naZ30/COW611LiUk5LPi/w1MGLVFrDkJ45b/
+	 Pq0vPvmo6E7FaZTlER7PdX9rC4NqCG/tfSNJU0ZIZw0PY/3Ns86Y2NhAwRpH+F5c7G
+	 uEnmpCCxgk5+6gFOCCktgziMc95SXIzsxunHLQZTaQVDrDnnyYiz9VHn/N8R6/K4Ju
+	 9/WNt+pAd1OXbAhk12cD3gI/4wczke87YewbWhi5FRSMPGDhodZC+8Z38wPyWBcwWB
+	 8fY1KwM4f4puUn6D/08RKA85KPHnzkAJQ/A1iP0r45GavJUqpbEesE3lY4i31Og37y
+	 0doZKEkiS8AEw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B306C4E926;
+	Mon, 30 Nov 2026 15:35:35 +0000 (UTC)
+From: Sarath Ganapathiraju via B4 Relay <devnull+sarath.ganapathiraju.oss.qualcomm.com@kernel.org>
+Subject: [PATCH v15 0/2] Add LPASS VA CSR HeartBeat pulse clock support
+Date: Mon, 30 Nov 2026 21:04:57 +0530
+Message-Id: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -125,41 +83,194 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d9798 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=_B38b-hU2ZEkF8qWUPsA:9 a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-ORIG-GUID: 5s7kCHt2pv6HBjIwOeeAIxDWckXEzhBD
-X-Proofpoint-GUID: 5s7kCHt2pv6HBjIwOeeAIxDWckXEzhBD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MSBTYWx0ZWRfX1Mg3hvO+vNr3
- DuV9LCg5SuwpSEkjdDpdtSVBg0caNfyMW1us1DOhbF1RykMd8WGKZnGimQTz2sJzr4yuXN38ybd
- Ct+dS+IGYDFb+cMiq0ZCnfPmSpnhMiLOvpbvvN+v87HMOujMHTnQtiwspp8eB06iVjoyySjQU09
- IMJoH5Oxcl8U2MSAVKKJpy519LmroJhKBaTl8R3nH0/excrid34j9EvoJzq+RMReEdXW3WmdQo9
- 8n6pJnaz5B/2on8pvP4/Ze4xf5uCjQEokmJN1OtwKwJIDAuBZ3lXqIRXA9QnO/uv1VVXkW7bv18
- dzkwYGIyIaqjXVelFAYuzlJ+NOeuzv+Q68ZttHiu0VfwYXr4jS9AimPEa3zNQshaNLmdKHb/5LZ
- 51dq2kiTDVhCHMKeIbP1l7Jh6rJC1DUPUuTeZfedxztHOI00makZfiAyrxmbd5ziS4ABVQYRP86
- nX8VnmOO3g0Y+wuUuKw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MSBTYWx0ZWRfXzzB8cvlNFSEA
- T/lL+N3JfX+XiBL/QUuPaDl47T9F1JFAHIyvagsIMy1bJIgZMHU8sm0ntz6LT/NBEX2K18RSd4O
- Zcf1qxKZbVnIzLHTUM3PMyQ/en3LDhw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1011 impostorscore=0 suspectscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300061
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKGXDWsC/3XPTW7DIBAF4KtErOtoZjAGuuo9oiwwPw1VHbfGs
+ VpFvnshlWxLrTdIg943PO4s+SH6xJ4Pdzb4KabYX/OA4unA7MVcX30VXb5gBNSARll1Jo1+qBp
+ LUqogpNGG5fDH4EP8emw6nX/ndGvfvB2LLolLTGM/fD+emlTJ/Vk6qQoqRdyRFQ40mJc+pePnz
+ bzbvuuO+WBl96Q3mtSiddaUawXQQRvQOxphwzksHCF7BEEgWytIij2Pi0dAWj0WLwC0594ay/c
+ 8bTzh6il73XIXBAaHTu55vvpcd/U8e9e2NbfONuB3+9cbT5v/16U/kg2u4TVX7h8/z/MPdm2ud
+ zQCAAA=
+X-Change-ID: 20260917-master-6c2778f57a9a
+To: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, 
+ srinivas.kandagatla@oss.qualcomm.com, sarath.ganapathiraju@oss.qualcomm.com
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ prasad.kumpatla@oss.qualcomm.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796052934; l=7441;
+ i=sarath.ganapathiraju@oss.qualcomm.com; s=default;
+ h=from:subject:message-id;
+ bh=fZeBEzAJJgQcl3eJxT14W/wIIpR/ezgD8tzhYAC2+jY=;
+ b=7OrYbMALSjtMJf6R1THwMlOQ9YCFQ8KgYTSCZYqswKvF1zIdtHXCDEyWz0sZ74R0tyDhoj2oA
+ FacgTc43S3JBfFsCEeE+Ntlti2t8Li7RXGfxiPeQxGxgM0gqY0x29k9
+X-Developer-Key: i=sarath.ganapathiraju@oss.qualcomm.com; a=ed25519;
+ pk=4p2FWGXM+F2sir13Lu5stw5aKX5trUymK/ttESvgxQg=
+X-Endpoint-Received: by B4 Relay for
+ sarath.ganapathiraju@oss.qualcomm.com/default with auth_id=870
+X-Original-From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+Reply-To: sarath.ganapathiraju@oss.qualcomm.com
 
-On Fri, Nov 20, 2026 at 09:58:51AM +0100, Krzysztof Kozlowski wrote:
-> So entire patch will need one more revision because of triviality in the
-> binding... why not making applying tags correctly :/
+The LPASS VA CSR block contains rate generator hardware that produces
+a HeartBeat Pulse (also known as RateGen Pulse). This pulse
+synchronizes the start of the DMAs and Codec Interfaces for the audio
+usecases and can serve as a periodic wakeup source for the DSP.
 
-Agreed. I will drop the incorrectly applied Prasad tags from both
-patches in the next revision. There are no code changes.
+This series adds the DT binding and driver support to model this
+rate generator as a clock provider.
 
-Thanks,
-Sarath
+Patch 1 adds the YAML binding for the new qcom,hawi-lpass-va-csr
+clock provider node under Documentation/devicetree/bindings/clock/.
+
+Patch 2 adds the lpass-va-csr driver under drivers/clk/qcom that
+registers the lpass_heartbeat_pulse clock and enables/disables the
+rate generator via regmap when the clock consumer requests it.
+
+Changes in v15:
+- Rebase the series on linux-next next-20261127.
+- Drop Prasad's Reviewed-by and Tested-by tags from the individual
+  patches because the tags were provided as a reply to the cover letter
+  rather than the patch mails (Krzysztof).
+- No code changes.
+- Link to v14: https://patch.msgid.link/20261120-master-v14-0-112cfd63438d@oss.qualcomm.com
+
+Changes in v14:
+- Rebase the series on linux-next next-20261119.
+- Add Prasad's Reviewed-by and Tested-by tags.
+- Resolve the Makefile context against latest linux-next by keeping the
+  new entry in the existing CONFIG_QCOM_CLK_* block; no functional
+  driver changes.
+- Link to v13: https://patch.msgid.link/20261105-master-v13-0-dbb43cdc60e5@oss.qualcomm.com
+
+Changes in v13:
+- Rebase the series on linux-next next-20261104.
+- Create and populate the PM clock list before enabling runtime PM so
+  runtime resume cannot touch VA CSR registers before the LPASS vote
+  clocks are available (Sashiko).
+- Drop the regmap cache for the LPASS rate generator registers to avoid
+  stale LPASS_RATE_GEN_CTRL state after LPASS register context loss
+  (Sashiko).
+- Use runtime PM force suspend and resume for system sleep, and restore
+  LPASS_RATE_GEN_CTRL on resume when the heartbeat clock was enabled
+  before LPASS register context loss.
+- Link to v12: https://patch.msgid.link/20261021-master-v12-0-9b3df51fd1d7@oss.qualcomm.com
+
+Changes in v12:
+- Rebase the series on linux-next next-20261020.
+- Depend on PM_CLK so COMPILE_TEST builds cannot select the driver when
+  pm_clk_suspend() and pm_clk_resume() are unavailable (Sashiko, LKP).
+- Link to v11: https://patch.msgid.link/20261012-master-v11-0-15009e3ecac3@oss.qualcomm.com
+
+Changes in v11:
+- Rebase the series on linux-next next-20261009.
+- Drop the custom heartbeat prepare/unprepare callbacks and rely on CCF
+  provider runtime PM handling (Ajay).
+- Restore the rate generator counter and delay registers from the
+  runtime resume callback after the LPASS vote clocks are enabled
+  (Sashiko).
+- Add an of_device_get_match_data() NULL guard (Sashiko).
+- Link to v10: https://patch.msgid.link/20260930-master-v10-0-105207bc5275@oss.qualcomm.com
+
+Changes in v10:
+- Rebase the series on linux-next next-20260929.
+- Add clk_is_enabled_regmap() to report the heartbeat gate state for
+  clk_disable_unused() (Sashiko).
+- Add Rob's Reviewed-by tag to the binding patch.
+- Link to v9: https://patch.msgid.link/20260928-master-v9-0-2277f09f9a09@oss.qualcomm.com
+
+Changes in v9:
+- Rebase the series on linux-next next-20260928.
+- Add runtime PM callbacks so the LPASS LPR and audio vote clocks are
+  enabled by pm_runtime_resume_and_get() before touching VA CSR
+  registers.
+- Keep the LPASS vote clocks enabled across heartbeat clock
+  enable/disable register accesses by taking a runtime PM reference from
+  the heartbeat clock prepare path.
+- Use synchronous runtime PM put on probe success and error paths.
+- Drop the one-use runtime PM error label while keeping synchronous puts (Konrad).
+- Wrap the runtime PM ops with pm_ptr() from HTML review.
+- Link to v8: https://patch.msgid.link/20260917-master-v8-0-823d2c5d090a@oss.qualcomm.com
+
+Changes in v8:
+- Rebase the series on linux-next next-20260916.
+- Require the LPASS LPR and audio vote clocks to access VA CSR
+  register space safely.
+- Attach the DT vote clocks to runtime PM and resume the device before
+  programming the rate generator registers.
+- Program the counter and delay registers once during probe.
+- Use qcom's simple regmap gate ops for the enable bit (Srinivas).
+- Drop the unreachable of_device_get_match_data() NULL check (Srinivas).
+- Drop stale Reviewed-by/Tested-by tags after the binding and driver
+  changes.
+- Link to v7: https://patch.msgid.link/20260831-heartbeat-v7-next-20260828-v7-0-e3ffeac46a51@oss.qualcomm.com
+
+Changes in v7:
+- Rebase the series on linux-next next-20260828.
+- Add Prasad's Reviewed-by and Tested-by tags to patch 2.
+- Link to v6: https://patch.msgid.link/20260821-heartbeat-v6-next-20260821-send-v6-0-62c5df84ce21@oss.qualcomm.com
+
+Changes in v6:
+- Rebase the series on linux-next next-20260821.
+- Capitalize Hawi in binding text (Bjorn).
+- Simplify the binding example by removing the soc wrapper and
+  two-cell address/size setup (Bjorn).
+- Keep the full VA CSR register window in the binding and describe it
+  as the VA CSR register block after Konrad clarified the earlier
+  register-range concern (Bjorn, Konrad).
+- Link to v5: https://patch.msgid.link/20260806-master-20260805-sync-v5-0-0ff42e9b6431@oss.qualcomm.com
+
+Changes in v5:
+- Add explicit ARM64 Kconfig gating and Qualcomm default-module policy
+  for QCOM_CLK_LPASS_HEARTBEAT_PULSE to align with nearby qcom clock
+  entries.
+- Link to v4: https://patch.msgid.link/20260805-master-20260805-sync-v4-0-dfbcbf427c2c@oss.qualcomm.com
+
+Changes in v4:
+- Rename the binding filename and schema ID to hawi-specific naming:
+  qcom,lpass-va-csr.yaml -> qcom,hawi-lpass-va-csr.yaml (Krzysztof).
+- Rename Kconfig symbol QCOM_CLK_LPASS_VA_CSR to
+  QCOM_CLK_LPASS_HEARTBEAT_PULSE (Konrad).
+- Add devm_pm_runtime_enable() in the lpass-va-csr probe path.
+- Drop the qcom,lpass-va-macro binding extension patch; it will be
+  resubmitted with the Hawi DTSI changes.
+- Drop sound/soc/codecs/Kconfig select wiring to keep this series
+  clock-only (Konrad).
+- Link to v3: https://lore.kernel.org/all/20260723-master-v3-0-3d67b79b0515@oss.qualcomm.com/
+
+Changes in v3:
+- Move the qcom,lpass-va-csr binding under
+  Documentation/devicetree/bindings/clock/ (Krzysztof).
+- Move the driver under drivers/clk/qcom/ (Krzysztof).
+- Improve the schema description and use generic clock-controller node
+  naming (Krzysztof).
+- Use additionalProperties: false and keep compatibles sorted.
+
+Changes in v2:
+- Split the qcom,lpass-va-csr and qcom,lpass-va-macro bindings into
+  separate patches.
+
+Changes in v1:
+- Initial version
+
+Signed-off-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+---
+Sarath Ganapathiraju (2):
+      dt-bindings: clock: qcom: Add LPASS VA CSR HeartBeat pulse clock
+      clk: qcom: Add LPASS VA CSR heartbeat pulse clock
+
+ .../bindings/clock/qcom,hawi-lpass-va-csr.yaml     |  62 ++++++
+ drivers/clk/qcom/Kconfig                           |  15 ++
+ drivers/clk/qcom/Makefile                          |   1 +
+ drivers/clk/qcom/lpass-va-csr.c                    | 210 +++++++++++++++++++++
+ 4 files changed, 288 insertions(+)
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20260917-master-6c2778f57a9a
+
+Best regards,
+--  
+Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+
+
