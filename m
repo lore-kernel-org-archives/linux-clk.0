@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029686;
-	b=FfOLRtvLRF3JYsxuEIhtkbes9Ul/SFdvHNu+pVcd1fjXRX2esfTs13ukNj1eQIzHuMUy
-	 08QVF0GzKx0aBsv3LWRAPHNEC/KtaNyy8fEPzmym6EbxtxJ5vjeKI88gfbFX7U4uth47G
-	 3SoXPjsjsbF0eeIClHCKf8ctxzDqytam1pk8q4T/vFr3XPPX9QM010RXq7l/tTCbUeGyu
-	 CIIYuBpSNNPrNTfrmZNHiUNDVJfDp8WQCjW8QUXPpA2HVhchIrwnBvw4+WIBoTy8+Weso
-	 fU7NNOqf1/HYfiJU+ApkTC/jRIgI9HIPPd08ZI8pU/EVcjH6FoLCLHn1dM010ycHy1A==
+	t=1796029791;
+	b=AJYkX0q2K5UlVsJnf5Re96DyBzasHX525uMd3707mxrsnESjbPO+Lz3bKvgp5vcPcMX3
+	 zOTFrViRXzeAFfkCtIb20JxJjdGy4wt6weK71R31GlhE+RmzIclpfqqO8y+dYbqOj3ZIz
+	 O1ifKuENbGiI8IIYaH495bwUh++qvgmR0s+HznyTo0S+Chw9A5AN7kB6/qPT1xFI/YPjl
+	 HabmkfciJ3Wqs4gLVDR4U1/Afl4kutjJ80uhTpssSjifiRC2Ob5uwmGt1hCg2yb7AqVj4
+	 CJ9uhAOAVP4Il5KdomrgF7nZqs/1dr251rmeABX5ksJV0v+mpI6upGNg0azUGZO3G3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029791;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tUN9tEvr9LNvWsHTZBdHLwyocFdmdYvLvfST5A1T1yk=;
-	b=Jnb2SqwXim33PZRklaNxA8GZKNPz8ngmqfXAVWSpY/rzI0MTljI+VHZe6lyBz5RQhFSd
-	 1O8oGxirjFIYNvqKAcgc/8ne5fYDzTZnlUrWzmjbTeCwd3LdV4bySw9iia3xpJQ9pFTfy
-	 BibDvhUrrgpT40Luu8QRmso5gl8earyCkRQcihtn7G/w+znonI3/JHOUn5EqGp7asxtZJ
-	 WFMacpeLHnIs1QVn/yFS+Sx2Y08g0dF9oSraOor1yQVeULgWtyd2uZhAnSMnrL0tCysoS
-	 Sof9MSZycWal2Yu5wtbyaS0Wkw32uhWsaTzz8OYW9BsyNDEQBCFKUmQhxwDSBbEDnmQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=5z7pDwxwuEO5vtkOOIZhFcxwakdRwr8ZEbFhrt/mmbc=;
+	b=SYEePW3C4V+WsQ5HIcVpUEodiu5Ag/Ys4C6QRzulGdfLnBQEQrbWavA2QW9aRoNlQUJU
+	 fiLMj+jsSbw5dRkwaz3Gicyzz9aros4YysoqE3+aTNnTTKm5Adk0IjcUr1jSxVfSEMAoo
+	 +/RxioluK3XsVhgQ6bI2vih5Iadvbnmmg0TRY2rxiZCwAXX3M723wc+UlN444j/5S4f0p
+	 54xctzIWg3T/62blk/BOk+xCLeJ8pdIr4yvuzK9gG1EvUTRUod5V0lOcV93n+X5OLnun5
+	 oE3yq4XI2GX0cl4E6x8ptkqfKSic1lRlQDPQxcWiwe5dfxa7nm7HqCaRO1wKDodxhcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wkennington.com;
-	spf=none smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c1pt2zov;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="M6W/UTXt";
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BF2606A32E
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 09:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BF2606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247C5606A320
+	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 09:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 247C5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c1pt2zov
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso5806339b3a.0
-        for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 01:08:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=M6W/UTXt
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so16004000a12.1
+        for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 01:09:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796029684; x=1796634484; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tUN9tEvr9LNvWsHTZBdHLwyocFdmdYvLvfST5A1T1yk=;
-        b=c1pt2zov4Zwa13TxHBzNA866p6RJtpkZT88k6ge9a8LQxtZp6UYsYyXGDfsdVJmbrv
-         HrtVHaAez3wH+7ta0eGWwHjY9R6mmaiEB2FFwZXIrxuFJ907hya8WRUnrjdn3H0dQQ1p
-         lHuhIptDowdF6NvpKRW+/loEB6uXRs+zLOfxjnN6amW4FU2lYHiZYB2ZWN6L8Q7GobsA
-         xiynWO0mzyGTZJUfJ2q+pTTR1+ERDpA9Ee0qhUmMFXpd3gU+Lf+dJk/vtCAi3lE2UdjK
-         4S8O1nTL62mFj0IFNkRcQp8/z+TTAUsHiN8nimore0llatyc3GLXpok/jfvYO6zgzHpU
-         cngg==
+        d=baylibre.com; s=google; t=1796029789; x=1796634589; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5z7pDwxwuEO5vtkOOIZhFcxwakdRwr8ZEbFhrt/mmbc=;
+        b=M6W/UTXtSMh4G36WkjSFNQHc9l1vZyFVBBdmnoUhFpWDgugOBlNCZpUYLU2Zdj0TLU
+         Hg1FIT8VzXmzBMJmNtANUAFzAaldxY4PMZ9KYpCVvh96XGNoFphrUshJwToiWPq1Jm0c
+         BWdwXSVX3x60joW8feAfsd1MOBezaZxfW/Kx5NytMyJKH/Tm4/LqIPGkEyZxjXVpxjky
+         9GWQXo9Rmtcua/AVd9wxGHh4fZyCRLhhu5zoLzfVZ90HlGj7gclQcIUuWIYQrCDZT4BF
+         L9o2RzqnbBLvQ2PIB4acOTpZ77epX12ooXkY7GDY9zIsM5EFGBRl7kUnI+e6+KCpXyfV
+         jJ3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796029684; x=1796634484;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tUN9tEvr9LNvWsHTZBdHLwyocFdmdYvLvfST5A1T1yk=;
-        b=r3ldUiCMBH6rQce2Rnv8q/383AX7XVnMkAoZ2tpasqWecM6Lab6LgIlDB8wyMJYGPc
-         XuNiwcLGssXMLwU/OaUwPWgeTu4PSpC4TDSHy5HWuBa2ZA8LOFdFqpG5fqD8G7RQsAic
-         uPjItUJ3X0UmaJ0PjoEyUZ+nwXLGm+6idAuRLUF0Zuw0Fj2EMgG1LvqK7UKqB5g8Y/Jj
-         MtPFmcKzToE8CC65epm0iDyykX93rpiGqZ65K3/PtDuN4KibCMrDuJtLltdeHUiV2Koh
-         NZYv/H3lMyXOmxJbEu83N0HuD4A7nizy2RNVvzb3vKUqHRPb7ETOhBpHc0WF1iUM4LpU
-         lfZw==
-X-Forwarded-Encrypted: i=1; AL+hErFGrqsPD8ZEGSq5xm+CgozY7pYNnXj2YuCZnMjWc3vOCUL/CGy0npbojT+s/zx0ey9padnZsddvAv0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//jaYC83JHYOIK+uM+6gssZJ86tOVqeG2P6YHV23seW8pKrt4O
-	5CQP/MuLj/9/u/X0z7z5d0MnyVR0A/5PXRt8HRiMIuD+/3Eek02/o/hOjRRKnQkYIjk=
-X-Gm-Gg: AZFdTZe+2g6CSEy3U0NgQkJuM+123x50wKqxihDYnXS61u403Gju/JNC48didJV09Lz
-	ktVbutiEoMqv6an38rak4XcfcK7M+htgzS1QkzUxAZSHcM6t6zH73GAxdCacKMia/dhfnoHTQp0
-	qxwMxd5vR+i/aR0iD+8PG0zh7bzxF2GFbiKk3+s2KcVg5SGBU+knG+cbhcitnJ8qTeqfybUGsHp
-	Mn3udIy/wUJlY/EIeEDh5KA+mtoAzn9YRn721xgWHTNEsJg3o8/i7uBXjBwQaKp4b8pkX/Flp0k
-	B730cI0XJfnsqunCw7HZbb1rwKGTBgAFMJ594qAFEuvu+LrvXsUGMMuuRkMd00TtJslrldsm/uo
-	ZpjTAjjqbLw7F4ShDGdBog2G/a655OxexYkiQcwJJ7gpE4FVvO26YgF10PYqqS+ty9NtNKZu5vF
-	bvkq9fVMfwmcl4ii9TVsDUyVnQa+0bLLbcrZEU7HMRMFjBGRNEaUtN9dYnM/zTn9IYpQRUClwZn
-	2399IiXqhjwwZS9oPupKUA92yuaPmrJtxcW6DslqZjwnWA10JgJhGS+1rpVdhc6ceBUUQxiljbq
-	QDw0souNmshHunIyJ8e1CTGamSuO+7ssRYPytiBNNAUBBdhzT/SyrCtJJPX932akEcrdVdmgp3y
-	IbtJl4IB+AgZaVQ==
-X-Received: by 2002:a05:6a00:929c:b0:8b8:39ac:fed9 with SMTP id d2e1a72fcca58-8c7ddbc8689mr24630678b3a.27.1796029684410;
-        Mon, 30 Nov 2026 01:08:04 -0800 (PST)
-Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f11da2sm16825663b3a.55.2026.11.30.01.08.03
+        d=1e100.net; s=20260707; t=1796029789; x=1796634589;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5z7pDwxwuEO5vtkOOIZhFcxwakdRwr8ZEbFhrt/mmbc=;
+        b=FXwEI1i9KcKhFFc21a+zTAf47V79BE3JsyjZqskj6ehUYfPBGlST84AKbvReOKnEwR
+         S/aIzywNBYYCeY32PC6Xn5z9FW5sOMpWsob/d2MrPU7baFgX/eAgedBRVRs8k8leDGed
+         K6/uVmO6YJ+m/BfdZKbd3Njjv15K4fFp93+g8aeMVUZOZ/TH2WoG9CUJMyb5B4sQnnn/
+         8/qnY7rjFWjbzrMNAmniNChnbvPliw0b5JfiRJ3thWvjjuH+LWJc/6OCIkjW0aU8dKUm
+         LTacoWloYymGPD1pK+Uphf8PxrSRbzmSsS2BtzwZB4URzJQ+nAlvVSf/SBQ630dxMQBD
+         GysA==
+X-Forwarded-Encrypted: i=1; AL+hErGJOhHMmVnrC/fDU6CP2w/4cVS8Gl6QLmcAiCmwwdlfriA4jnZF/N9sYYlbE/bVkM6O1vRCCnwor08=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xpjsWzQsY1DrFFdliL+xNR2Rhi8jmtxq4EVk60GqL9lIyMYmU
+	JvHZReB7ujbalsy0z3GWm36ABXr1mH7Vs3FtPBn8ewN23lyan4csoZ/KhgzbQ+AyrzGwkj0DnF7
+	ziKYt
+X-Gm-Gg: AZFdTZei5TO+GChY7zPKYbdlSxL+owHs2TBECDsCfcyGCp2dP92bd7ARIHoeAeVH31u
+	GjTapyFsv5Q55wXFoBSJEI92y5gw6HNefrfFhJxNILENbgRqEAk05mAZVqOza6fpRm6u/n1FYEU
+	0bluxd9W02AqNbRadAI1gVlRgNxSBpJXgVFiIP2I/QYAOXud3XfTRDH1EddArslUsEIdg5ZABme
+	0Dgyu4pD/T0pLsCSeZt0WcodeDk0o1ZUbvaGTj8A2MNC6U22oxzcohSDtLZFg9DhGyVfRXxYeYW
+	v9VRaUGGUzlozVECvdKuFJ6t8O6BwnvyG/FHmgAG+H6tDuyb76ScSYBdOjltaX9PMAaghrk1OK9
+	exlA53zR+Dz4HnLEEb0ibkNwG0YbX7D4EQFyNIy/PlMIuSd7hGUs+rHW+NT/lmVxo1rxoQnihGL
+	MJseBgoU0+19B3ADDJ5VEKXYPHXe98Q7Dh4RGxKG/aQFws/HivgjlYtjX44C/RgAy8Gru/PZoSw
+	Qi51Yh4B01MdqIiYDUbSlHX2f4YDXsEN0XxGkO8Z39J7M8bN+OcTcNravAS8FjZpJVS1OfU+9Ib
+	fLhmofsUUVop++nXFApCTAkGlZ6gvXdM6a5U6qkHbJGzrm2j
+X-Received: by 2002:a17:907:7f9f:b0:c31:c767:ae0b with SMTP id a640c23a62f3a-c513a274be7mr2809385566b.0.1796029789461;
+        Mon, 30 Nov 2026 01:09:49 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef93c3sm498356066b.18.2026.11.30.01.09.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:08:04 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	linux-clk@vger.kernel.org,
-	openbmc@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH] clk: npcm7xx: Mark the dividers read-only
-Date: Mon, 30 Nov 2026 09:08:02 +0000
-Message-ID: <20261130090802.714600-1-william@wkennington.com>
+        Mon, 30 Nov 2026 01:09:48 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -105,119 +90,71 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] clk: zynq: Check CPU_2X gate registration before
+ enabling it
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Michal Simek <michal.simek@amd.com>, linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <179598033627.2.16472253499057832801.pattern-ext-064.6@gmail.com>
+References: <179598033627.2.16472253499057832801.pattern-ext-064.6@gmail.com>
+Date: Mon, 30 Nov 2026 10:09:46 +0100
+Message-Id: <179602978672.3729322.9762656874338373297.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1857; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=9D9XE4tcxe+oO/uzFFhGyIkuNX2UUF4oOBl6dUqxdIo=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNm8tjFT/qmca5L8KuV29M1ki4VVlTffz5qWEHV346Pk6
+ jlXNk8s6ShlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBE9GMZ/qdyunncVvg1f/0v
+ q6TPZl9cuDySDea+YL/UcN5rU+m8ncmMDFu6wz7IGCxR/vxn+3XJ+pj9vb+0zOs3Jfbwa/q1n8+
+ 9zQQA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-From: Tomer Maimon <tmaimon77@gmail.com>
+> During early Zynq boot, of_clk_init() invokes zynq_clk_setup() for the
+> enabled xlnx,ps7-clkc node. If CPU_2X gate registration fails, for
+> example on allocation failure, clk_register_gate() returns an error
+> pointer. clk_prepare_enable() passes it to clk_prepare(), which
+> dereferences it before the driver's registration check can report the
+> failure.
+> 
+> Check the CPU_2X registration result before enabling the gate. Keep
+> the early enable for a valid gate and let the existing registration
+> check report a failed gate before the clock provider is published.
+> 
+> Static control-flow review, an
+> ARM multi_v7_defconfig build of drivers/clk/zynq/, git diff --check,
+> and checkpatch.pl passed. Runtime and hardware reproduction were not
+> performed.
+> 
+> Fixes: 3dccfecdb867 ("clk: zynq: Force CPU_2X clock to be ungated")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+> ---
+>  drivers/clk/zynq/clkc.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/clk/zynq/clkc.c b/drivers/clk/zynq/clkc.c
+> index 777187744f4e..2464abb2dc83 100644
+> --- a/drivers/clk/zynq/clkc.c
+> +++ b/drivers/clk/zynq/clkc.c
+> @@ -305,7 +305,8 @@ static void __init zynq_clk_setup(struct device_node *np)
+>  	clks[cpu_2x] = clk_register_gate(NULL, clk_output_name[cpu_2x],
+>  			"cpu_2x_div", CLK_IGNORE_UNUSED, SLCR_ARM_CLK_CTRL,
+>  			26, 0, &armclk_lock);
+> -	clk_prepare_enable(clks[cpu_2x]);
+> +	if (!IS_ERR(clks[cpu_2x]))
+> +		clk_prepare_enable(clks[cpu_2x]);
 
-The NPCM7xx clock dividers are programmed by the boot firmware. The
-driver registers them as ordinary dividers, so a consumer that calls
-clk_set_rate() reprograms them.
+This registration surely needs fixing but what you are proposing here is
+incomplete: if you check the gate registration then divider and mux should
+be checked too.
 
-Register the dividers with CLK_DIVIDER_READ_ONLY, so that the kernel
-keeps what the firmware has set up. clk-npcm8xx already registers most
-of its dividers this way. The SPI3 divider stays writable.
+While at it clk_prepare_enable() should away. CLK_IS_CRITICAL is likely more
+approriate. Registration should also stop using global names.
 
-The one in-tree consumer that sets the rate of these clocks is
-spi-npcm-fiu, which asks for the maximum frequency of the flash on each
-transfer. FIU0 and FIUX are clocked from the SPI0 and SPIX dividers, so
-they now stay at the rate the firmware chose and clk_set_rate() on them
-succeeds without changing anything. FIU3 is clocked from the SPI3
-divider and is not affected.
+-- 
+Jerome
 
-Signed-off-by: Tomer Maimon <tmaimon77@gmail.com>
-[william@wkennington.com: add the flag in place, rewrite the commit message]
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
- drivers/clk/clk-npcm7xx.c | 38 +++++++++++++++++++-------------------
- 1 file changed, 19 insertions(+), 19 deletions(-)
-
-diff --git a/drivers/clk/clk-npcm7xx.c b/drivers/clk/clk-npcm7xx.c
-index 562d2d406d7a..cb206d22e0f7 100644
---- a/drivers/clk/clk-npcm7xx.c
-+++ b/drivers/clk/clk-npcm7xx.c
-@@ -335,66 +335,66 @@ static const struct npcm7xx_clk_mux_data npcm7xx_muxes[] __initconst = {
- /* configurable dividers: */
- static const struct npcm7xx_clk_div_data npcm7xx_divs[] __initconst = {
- 	{NPCM7XX_CLKDIV1, 28, 3, NPCM7XX_CLK_S_ADC,
--	NPCM7XX_CLK_S_TIMER, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_ADC},
-+	NPCM7XX_CLK_S_TIMER, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_ADC},
- 	/*30-28 ADCCKDIV*/
- 	{NPCM7XX_CLKDIV1, 26, 2, NPCM7XX_CLK_S_AHB,
--	NPCM7XX_CLK_S_AXI, 0, CLK_IS_CRITICAL, NPCM7XX_CLK_AHB},
-+	NPCM7XX_CLK_S_AXI, CLK_DIVIDER_READ_ONLY, CLK_IS_CRITICAL, NPCM7XX_CLK_AHB},
- 	/*27-26 CLK4DIV*/
- 	{NPCM7XX_CLKDIV1, 21, 5, NPCM7XX_CLK_S_TIMER,
--	NPCM7XX_CLK_S_TIM_MUX, 0, 0, NPCM7XX_CLK_TIMER},
-+	NPCM7XX_CLK_S_TIM_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_TIMER},
- 	/*25-21 TIMCKDIV*/
- 	{NPCM7XX_CLKDIV1, 16, 5, NPCM7XX_CLK_S_UART,
--	NPCM7XX_CLK_S_UART_MUX, 0, 0, NPCM7XX_CLK_UART},
-+	NPCM7XX_CLK_S_UART_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_UART},
- 	/*20-16 UARTDIV*/
- 	{NPCM7XX_CLKDIV1, 11, 5, NPCM7XX_CLK_S_MMC,
--	NPCM7XX_CLK_S_SD_MUX, 0, 0, NPCM7XX_CLK_MMC},
-+	NPCM7XX_CLK_S_SD_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_MMC},
- 	/*15-11 MMCCKDIV*/
- 	{NPCM7XX_CLKDIV1, 6, 5, NPCM7XX_CLK_S_SPI3,
- 	NPCM7XX_CLK_S_AHB, 0, 0, NPCM7XX_CLK_SPI3},
- 	/*10-6 AHB3CKDIV*/
- 	{NPCM7XX_CLKDIV1, 2, 4, NPCM7XX_CLK_S_PCI,
--	NPCM7XX_CLK_S_GFX_MUX, 0, 0, NPCM7XX_CLK_PCI},
-+	NPCM7XX_CLK_S_GFX_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_PCI},
- 	/*5-2 PCICKDIV*/
- 	{NPCM7XX_CLKDIV1, 0, 1, NPCM7XX_CLK_S_AXI,
--	NPCM7XX_CLK_S_CPU_MUX, CLK_DIVIDER_POWER_OF_TWO, CLK_IS_CRITICAL,
-+	NPCM7XX_CLK_S_CPU_MUX, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, CLK_IS_CRITICAL,
- 	NPCM7XX_CLK_AXI},/*0 CLK2DIV*/
- 
- 	{NPCM7XX_CLKDIV2, 30, 2, NPCM7XX_CLK_S_APB4,
--	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB4},
-+	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB4},
- 	/*31-30 APB4CKDIV*/
- 	{NPCM7XX_CLKDIV2, 28, 2, NPCM7XX_CLK_S_APB3,
--	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB3},
-+	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB3},
- 	/*29-28 APB3CKDIV*/
- 	{NPCM7XX_CLKDIV2, 26, 2, NPCM7XX_CLK_S_APB2,
--	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB2},
-+	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB2},
- 	/*27-26 APB2CKDIV*/
- 	{NPCM7XX_CLKDIV2, 24, 2, NPCM7XX_CLK_S_APB1,
--	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB1},
-+	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB1},
- 	/*25-24 APB1CKDIV*/
- 	{NPCM7XX_CLKDIV2, 22, 2, NPCM7XX_CLK_S_APB5,
--	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB5},
-+	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY | CLK_DIVIDER_POWER_OF_TWO, 0, NPCM7XX_CLK_APB5},
- 	/*23-22 APB5CKDIV*/
- 	{NPCM7XX_CLKDIV2, 16, 5, NPCM7XX_CLK_S_CLKOUT,
--	NPCM7XX_CLK_S_CLKOUT_MUX, 0, 0, NPCM7XX_CLK_CLKOUT},
-+	NPCM7XX_CLK_S_CLKOUT_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_CLKOUT},
- 	/*20-16 CLKOUTDIV*/
- 	{NPCM7XX_CLKDIV2, 13, 3, NPCM7XX_CLK_S_GFX,
--	NPCM7XX_CLK_S_GFX_MUX, 0, 0, NPCM7XX_CLK_GFX},
-+	NPCM7XX_CLK_S_GFX_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_GFX},
- 	/*15-13 GFXCKDIV*/
- 	{NPCM7XX_CLKDIV2, 8, 5, NPCM7XX_CLK_S_USB_BRIDGE,
--	NPCM7XX_CLK_S_SU_MUX, 0, 0, NPCM7XX_CLK_SU},
-+	NPCM7XX_CLK_S_SU_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SU},
- 	/*12-8 SUCKDIV*/
- 	{NPCM7XX_CLKDIV2, 4, 4, NPCM7XX_CLK_S_USB_HOST,
--	NPCM7XX_CLK_S_SU_MUX, 0, 0, NPCM7XX_CLK_SU48},
-+	NPCM7XX_CLK_S_SU_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SU48},
- 	/*7-4 SU48CKDIV*/
- 	{NPCM7XX_CLKDIV2, 0, 4, NPCM7XX_CLK_S_SDHC,
--	NPCM7XX_CLK_S_SD_MUX, 0, 0, NPCM7XX_CLK_SDHC}
-+	NPCM7XX_CLK_S_SD_MUX, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SDHC}
- 	,/*3-0 SD1CKDIV*/
- 
- 	{NPCM7XX_CLKDIV3, 6, 5, NPCM7XX_CLK_S_SPI0,
--	NPCM7XX_CLK_S_AHB, 0, 0, NPCM7XX_CLK_SPI0},
-+	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SPI0},
- 	/*10-6 SPI0CKDV*/
- 	{NPCM7XX_CLKDIV3, 1, 5, NPCM7XX_CLK_S_SPIX,
--	NPCM7XX_CLK_S_AHB, 0, 0, NPCM7XX_CLK_SPIX},
-+	NPCM7XX_CLK_S_AHB, CLK_DIVIDER_READ_ONLY, 0, NPCM7XX_CLK_SPIX},
- 	/*5-1 SPIXCKDV*/
- 
- };
