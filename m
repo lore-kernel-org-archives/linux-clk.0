@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016955;
-	b=iux7raiB9tX9W0O/9d5tn4N26a57XOPY0Tl+8zErVE1ZPu6D01dBh/RjImhrGhizO7jr
-	 w6ctmp6u+MjhOPPNANx+3bqQNGI/K9dqiDuciXGoK7VFIEl+TbYJ23NlFXHGjTHAWm9+D
-	 o3WnALm0AC9Q7Pc79E6mZoY2qhWzfDrTj9dEHDNuqCjS2CMwoU2FSWaNdeXwrwvpBniAu
-	 WHvHomw5IN5E0w+ZNidEQpepfabLBPqpEvEwmMjvm+GveTv6PHi91LAFowfG2aDwav4Qe
-	 O4SN12U3f8NgC1QgfH5W0kxZZPtjnmhVA4BeKOL/NenAdhDlJAratIeT5iZvzGgCshg==
+	t=1796016962;
+	b=lkkmD4gWjxcUKOkbSBpHUZD2y7e5Tt/8RJJ+EzsclD4v9O/EE4dtY4NqeBtuS/uPrhPP
+	 A73d7Hmyyxvcgz1GiLDPQpJd0u4aMXp20in2YxyuYeBSe8BWDLhZrGa1DhA2TXLCw2rVC
+	 rx9l4B3Opd4wwZ/0WwmjSTHnxgp2xuc0QrezFjZE1f7gDIBraMpN/+8n6gdBz63xX1GrO
+	 rcjcFNVgfGZFnkMI9VfvTc/6FYLo+V9rkODanBFSn4+0HRjiqjTG9y1ScYt3CwwUJ20DH
+	 tmzykzx2V7c+DyMCcPxe9ehi9gvbp7qpUDxc7TRBwLWo+jQfaR1JcugLXNliUWHi5qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uICpPy46156Qop/jp3ZmypF9lqZQuvSym7JHzzWuGSk=;
-	b=CPO3xh5dUwAWYrRj2Jcv5nu/iWS1uIFNr/aKRtTc8t/gNFE9gX1sUOGyLev2N96stIfS
-	 mDDm3YXnqBYjbhWvPScdrjp6pj0k/VWDeRDYvQrGK3lhdQrmECZwFViXwi6EUkTpGIed2
-	 ktHyYyPVQneEmh3FgWfUu6oAYSdHH+S4Y9hzs8s0hLuPghjCyYkHeu6gaITF6cKCS2uZT
-	 0ITOcoiY2uQ/G0DshKWwOFIFxK3hTzHNz7GKIT0am9SzXktm1oZ8EJP9cevJYnGhpez6L
-	 a8gvYtRe1roFE3FuPPe/2n3ikOYG4z/YyARXFMHQRrqwRWWjJfcPfjySg2OCTyP/J1Q==
+	bh=GDUcr12NHFPWWwFIE/3rgY7r2jkFagDvuCQdElA3O5E=;
+	b=KuHh4w/i/EsqcqxUK6XENWqRACAuxo5EwLyURvkiCvLgIHE9OjGmLgxVcC28jW3gCqGv
+	 qURTJNDDBTh3m1Y9VCPWDZi3Pw8UXBqquBsd0zZLmFlAkS/L5DVYQWvA8n9JwOAo83YZg
+	 hhReWP8o9s/27D6HueQ+qAbVnAYuk/PJtbAWReyrq/oBRF/Uhp0vzvAuK21pLBjtFVupj
+	 Z0Skh/ysLAuMKXcmnfUi3hUamR+Hf2+ltIW5dpwKFByD/niDcaELSwLiTquLYCQF4jMXi
+	 pzuo7ikx+izZKP15FAIoWk54MQ+Hdwu1t59rSW/kaMSQXYpeBfGbiwtcvVhKsr3O1Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2zWVfVie;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZW2x9jSW;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D559606A32A;
-	Mon, 30 Nov 2026 05:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D559606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4563606A325;
+	Mon, 30 Nov 2026 05:36:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4563606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2zWVfVie
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZW2x9jSW
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id A82C345861;
-	Mon, 30 Nov 2026 16:35:47 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 7063B4B6BE;
+	Mon, 30 Nov 2026 16:35:53 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016947;
+	t=1796016953;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=uICpPy46156Qop/jp3ZmypF9lqZQuvSym7JHzzWuGSk=;
-	b=2zWVfViePCgVmYbHkweBIAFwVakIJ73W9+F9Sy3Y9on167yXQLqz0xsN6FkSQmkJGLM22e
-	J3FY47e7F5OJFHQkd9LXRi5cS9yC2EDP9ZwwHJPXx9agaXeNWG29hcS0DuF74j31NIRdiC
-	QiJlRxSZ69uY1roRmiTVvvUJP+I1HFaRLS+zpPisPfePeWViwUzs5u42oOocsCZEh0fSkg
-	Z0cHTdUqNQKEihVX7YypwkWpccN+MarYUoBrEplj1/VUJNhZGMOPb/NKQEOhAwpYj1xsZ9
-	D+/SEbOWfs3ewDA1FjGYxOnioaNIpBpbhlE+246n/p/VoVGu3Sg/k09VwzAyRA==
-X-GPT-Reason: This email is classified as legitimate personal/professional
-	correspondence. The content is a technical patch description regarding
-	hardware drivers (Orange Pi 4 Pro) which aligns perfectly with
-	the sender's identity (Alastair D'Silva) and his personal domain
-	(alastair@d-silva.org). There are no phishing indicators, no urgency
-	tactics, no suspicious URLs, and the From domain matches the sender's
-	profile.
+	bh=GDUcr12NHFPWWwFIE/3rgY7r2jkFagDvuCQdElA3O5E=;
+	b=ZW2x9jSWqJhjlIg41U6PmoM/Ifbb6U+adnilOyvJA8AeK31EhQ2nO3cKdy2AltR9nPLeSJ
+	zEe+khd4DHqx1r22LBOR6LUdNcVZqioykioDCd8wVyhmIjOp3XjhPjAk94TnbJxnmRp5rq
+	NTuS0f5w8PwgM58fJL38riIygIafDh58FW0bCvfTYmWDeAnR8aoSSnDs+h1TrCeq3HDTg6
+	TN77itoPK7JmqycxoPqglIcrK9Vz95bXI3TTG24fApi5UmsFH6jDtjA987RFrr4R4pIsfs
+	PFA5zcqGMaasMHD/ADTsjWVdt7zKUQP1JTT3EX/T6ezgIP0dexUmQzXws/yQEQ==
+X-GPT-Reason: legitimate_personal_communication; the email is a
+	technical patch description for a Linux kernel/hardware driver,
+	which matches the personal mailbox of alastair@d-silva.org; the
+	sender "alastair@d-silva.org" perfectly aligns with the recipient's
+	domain and identity; the content is a specific hardware configuration
+	(arm64/allwinner) without any marketing, urgency, or suspicious
+	links.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -82,9 +82,9 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 11/14] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 3.0
-Date: Mon, 30 Nov 2026 16:34:06 +1100
-Message-ID: <20261130053428.253765-12-alastair@d-silva.org>
+Subject: [PATCH v2 12/14] arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable USB 3.0
+Date: Mon, 30 Nov 2026 16:34:07 +1100
+Message-ID: <20261130053428.253765-13-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
 References: <20261130053428.253765-1-alastair@d-silva.org>
@@ -99,53 +99,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable dwc3, u2phy, combophy0, and VBUS regulator on Orange Pi 4 Pro.
+Enable the DWC3 controller, USB2 PHY, and combophy0 on the Radxa Cubie
+A7A. Add the PL2-controlled 5V VBUS regulator for the Type-A USB 3.0
+host port and wire combophy0 to CLDO5.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index 374287d962a8..0e66e4761454 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-@@ -21,6 +21,33 @@ aliases {
- 	chosen {
- 		stdout-path = "serial0:115200n8";
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 9017cadf6c6a..07cf59d9c597 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -69,6 +69,21 @@ reg_vcc5v: regulator-5v {
+ 		regulator-max-microvolt = <5000000>;
+ 		regulator-always-on;
  	};
 +
-+	reg_serdes1v8: regulator-serdes1v8 {
++	reg_usb3_vbus: regulator-usb3-vbus {
 +		compatible = "regulator-fixed";
-+		regulator-name = "serdes1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-always-on;
-+	};
-+
-+	reg_usb1_vbus: regulator-usb1-vbus {
-+		compatible = "regulator-fixed";
-+		regulator-name = "usb1-vbus";
++		regulator-name = "usb3-vbus";
 +		regulator-min-microvolt = <5000000>;
 +		regulator-max-microvolt = <5000000>;
-+		gpios = <&pio 1 7 GPIO_ACTIVE_LOW>; /* PB7 */
++		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
++		enable-active-high;
++		vin-supply = <&reg_vcc5v>;
 +	};
 +};
 +
 +&combophy0 {
-+	phy-supply = <&reg_serdes1v8>;
-+	status = "okay";
-+};
-+
-+&dwc3 {
-+	vbus-supply = <&reg_usb1_vbus>;
-+	dr_mode = "host";
++	phy-supply = <&reg_cldo5>;
 +	status = "okay";
  };
  
- &hosc {
-@@ -68,6 +95,10 @@ reg_dldo1: dldo1 {
- 	};
+ &cpu0 {
+@@ -103,6 +118,12 @@ &cpu7 {
+ 	cpu-supply = <&reg_dcdc3>;
+ };
+ 
++&dwc3 {
++	vbus-supply = <&reg_usb3_vbus>;
++	dr_mode = "host";
++	status = "okay";
++};
++
+ &i2c0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&i2c0_pg_pins>;
+@@ -378,6 +399,10 @@ &rtc {
+ 	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
  };
  
 +&u2phy {
