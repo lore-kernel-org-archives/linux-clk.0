@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059458;
-	b=O1gfvNXYYytGs5wHinv3pm/uUt4BJk9GiYLyXa+VuJqv2w+mFiVlUbHKNivaTEbuBel3
-	 t/ugtCmcx4xOGpQttPReevOaCwyvwFG9DjWkUbjnwj/mWGGPisPjgejmDPckt0ji4Af8U
-	 C+dAYe+MvH7h6Hga6p0BsJoVk6rHbU8F8y6ln1/QjR4rKNX5wEM1ZdcXnz2yhC5a6qt3k
-	 5lmZ+nTG1zV002u01VEfl3EbWCxUUUBFTpNzUlxu/7trFRhKzvMQVKGgslLIYQM07Na3T
-	 zl8TFn7Y5WoTOw9iH6L2NBJXLh61ZYdCrjWR1Wz2cLtqNHNGpTSVw2tuwVQanNhs1zw==
+	t=1796059467;
+	b=AEn6B522mNn0gdPGZBGfqaYs3cz6EBhUeljMwuh/l0zWgEW6o92QNlTC16A1cAJ8A8io
+	 OtCUOXnypdNpZHtjmP/bhpSHc8KnLNuLKmHO64aJPCLEzec67Iq6Bt6MaSGB3qLo65ecI
+	 HPVMjR7TzxYFnKsuBlGUWOeFR2er8C8tutTIrra2dR2+HXAi9ms/v8Nm1aH9SdpsbvJ/j
+	 mGNTmtICRvAbmLC1JJk0KxD4jwHdBw94VtwrzWrNt0wMizzypXO9+eLP6VRTBQhsAtfw3
+	 HBeY7+Tcyli1MvLcPYXuyO46Fkz7ERE1Nzsepy2BdQ1e8pbvlBH8FJFXf5C81ICZMgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059467;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=63pVHVdLZ/AAb6QhX+KkOYKHoBRqlXz1mx2wQQLYHRU=;
-	b=dzBc2GZ01XXWBUKRXkTsQPX3rx3ev5uZI1Ry3QeGZDGByIlAJpAkL3IDA6JaDuBVpHcL
-	 s39OTl9j0voR3opsYlVaQThdyd+/P0Co2A2cwoCbzYEiLV5nRXcqvc4qw/ojttwspVqFq
-	 YLa+oEs+5pxPUYKVg7U1W1zS7CNba7BvETqO4Bsmj6ygNp/JFc/pxhBKMSlJTnnGAlcLD
-	 u1S4pedeJlRTjAxYtNQg6EmnrASAsTtQsDu/M2R3cepH6dOX9w3SiJw9U83kLz3Ht7LuL
-	 ftwqFSStvyhEvAnFhFdTj2bLj1hHqYDzf68FfC6Pq4QbvRH5jZkhNFmzOsjeKDngVGw==
+	bh=Y8iVf7T1ZTcwSUPptvA7v4646kUh4/1M9BGscHB+Et8=;
+	b=HF4ZhKcZSZov5yYiBhyK+AnCbUqjZU1uw+VlggWFWoIbCCkZECSPvC74Xb4oxN0t/MiP
+	 LTBiKa6+1iKOs5Xu8zYLxvq7IUU/99CLWbZWAsNz9o2aGIGJaubiitcY6r+GSkzMc9yoa
+	 VA5BYNMjnIXE5jgr2yhaV7ejkdyH1rcW4ga9jhKVRAH9WasTNmw3VhlJtO1ATAfrJeTjM
+	 SbjV+4MWQKDheVeNZQ77QXJ0ANWiC5OufQunTD3ofpz53w+fBwqK6KSZ8p/FPAiNCTcJ2
+	 EShuxr/oi4mcsP33FT1AKkYKVYfNauiEgJmvEkG/Lyjo0femtFy3yw6BOvZQyi3ashA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmFNJM5D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUgINyPQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05FF606A68D;
-	Mon, 30 Nov 2026 17:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8D0606A327;
+	Mon, 30 Nov 2026 17:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmFNJM5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4251F000C1;
-	Mon, 30 Nov 2026 17:24:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUgINyPQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FEB61F00899;
+	Mon, 30 Nov 2026 17:24:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059458;
-	bh=63pVHVdLZ/AAb6QhX+KkOYKHoBRqlXz1mx2wQQLYHRU=;
+	s=k20260515; t=1796059466;
+	bh=Y8iVf7T1ZTcwSUPptvA7v4646kUh4/1M9BGscHB+Et8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OmFNJM5DvBglkCwNsjzPjJRByc0gpEjJxJvsP7Wd8PUu7Egc61lBQdejCs1N8KHrS
-	 UmFtI97niwp3Z5L+kCEfXGY3GbTd/q090k6h0QxqJYDo5M1RxvtZb8Q9RoK3jLkzjl
-	 qGo4/3ufgrlkO5L5ZQv47+dM4w3D7/DPgrQhWYVAoBn/NHGelE1sSilcQcgEgoa74c
-	 s9eJtqy3TrBdI26GODP6z4bGgLVrbApg344me9U0anCAJcZZqaOPlQv9F1bRb71xe/
-	 IURORADfCAkhS+fhVXMwcjREtC2Xhr0RXt7fJPZuJWgAn20y/FuGh59/NeyRKWEtK1
-	 DeSRi1KI2YTcA==
+	b=CUgINyPQ34hvf6ggOhoVSdr33xix7cyYhXtucl58vONc834x1hLk1Ax6m0UPHvJek
+	 5m5Z3wX3+BUDSBtkjWSS6HrIL9ofJfEnjoA13FCe8Lb7lgW79/nxs5WSoADGJdTknt
+	 Y0jz3i5+fSO7dpUaokHFHZXGW0CpGYedkmlWgFIKyqJ5s3dkSuHIfa6BRC5Js8jfB3
+	 frPsKWPhWoyqNvsh4bmm0+HdB5Oe175k6VyHyajhtWmU13mwuTZTfW+/rrKIfSjoPd
+	 A/qZN6j/u/El7VKJ68eOcVHQHRb1RZOyrdjLz5rSRuqFnMW+HgVM/fj+Ol8EqPDhRO
+	 sJESAV+OrDoMA==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -57,9 +57,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-clk@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v3 01/13] arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
-Date: Tue,  1 Dec 2026 01:03:34 +0800
-Message-ID: <20261130170352.12853-2-jszhang@kernel.org>
+Subject: [PATCH v3 03/13] pinctrl: berlin: enable module build support
+Date: Tue,  1 Dec 2026 01:03:36 +0800
+Message-ID: <20261130170352.12853-4-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130170352.12853-1-jszhang@kernel.org>
 References: <20261130170352.12853-1-jszhang@kernel.org>
@@ -74,33 +74,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extend ARCH_BERLIN to cover Synaptics arm64 SoCs.
+For Android GKI + vendor_dlkm deployments, where vendor-specific
+drivers must be kept separate from the GKI vmlinux and loaded as
+modules from the vendor partition, we need to enable module build
+support for berlin pinctrl drivers.
+
+To acchive this goal:
+
+1.Use devm_* APIs to alloc memory, so that we don't need to care free when
+unloading.
+
+2.Export two symbols which will be used by SoC pinctrl drivers.
+
+3.Add MODULE_LICENSE and MODULE_DESCRIPTION
 
 Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
- arch/arm64/Kconfig.platforms | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/pinctrl/berlin/berlin.c | 27 ++++++++++++++-------------
+ drivers/pinctrl/berlin/berlin.h | 15 +++++++++++++++
+ 2 files changed, 29 insertions(+), 13 deletions(-)
 
-diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
-index 49dcd7be82ce..b830161fe68b 100644
---- a/arch/arm64/Kconfig.platforms
-+++ b/arch/arm64/Kconfig.platforms
-@@ -108,13 +108,13 @@ config ARCH_BRCMSTB
- endif
+diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
+index 8a612ce2d1d3..a0ae75b1d705 100644
+--- a/drivers/pinctrl/berlin/berlin.c
++++ b/drivers/pinctrl/berlin/berlin.c
+@@ -215,7 +215,8 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+ 	}
  
- config ARCH_BERLIN
--	bool "Marvell Berlin SoC Family"
-+	bool "Synaptics/Marvell Berlin SoC Family"
- 	select DW_APB_ICTL
- 	select DW_APB_TIMER_OF
- 	select GPIOLIB
- 	select PINCTRL
- 	help
--	  This enables support for Marvell Berlin SoC Family
-+	  This enables support for Synaptics SoCs or Marvell Berlin SoC Family
+ 	/* we will reallocate later */
+-	pctrl->functions = kzalloc_objs(*pctrl->functions, max_functions);
++	pctrl->functions = devm_kcalloc(&pdev->dev, max_functions,
++					sizeof(*pctrl->functions), GFP_KERNEL);
+ 	if (!pctrl->functions)
+ 		return -ENOMEM;
  
- config ARCH_BITMAIN
- 	bool "Bitmain SoC Platforms"
+@@ -230,13 +231,11 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	new_functions = krealloc(pctrl->functions,
+-				    pctrl->nfunctions * sizeof(*pctrl->functions),
+-				    GFP_KERNEL);
+-	if (!new_functions) {
+-		kfree(pctrl->functions);
++	new_functions = devm_krealloc(&pdev->dev, pctrl->functions,
++				      pctrl->nfunctions * sizeof(*pctrl->functions),
++				      GFP_KERNEL);
++	if (!new_functions)
+ 		return -ENOMEM;
+-	}
+ 
+ 	pctrl->functions = new_functions;
+ 	/* map functions to theirs groups */
+@@ -257,20 +256,17 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+ 				function++;
+ 			}
+ 
+-			if (!found) {
+-				kfree(pctrl->functions);
++			if (!found)
+ 				return -EINVAL;
+-			}
+ 
+ 			if (!function->groups) {
+ 				function->groups =
+ 					devm_kzalloc_objs(&pdev->dev,
+ 							  *function->groups,
+ 							  function->ngroups);
+-				if (!function->groups) {
+-					kfree(pctrl->functions);
++
++				if (!function->groups)
+ 					return -ENOMEM;
+-				}
+ 			}
+ 
+ 			groups = (const char **)function->groups;
+@@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
+ 
+ int berlin_pinctrl_probe(struct platform_device *pdev,
+ 			 const struct berlin_pinctrl_desc *desc)
+@@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
+ 
+ 	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+ }
++EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
++
++MODULE_LICENSE("GPL v2");
++MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
+diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
+index 7e7096842eda..8ff70d682593 100644
+--- a/drivers/pinctrl/berlin/berlin.h
++++ b/drivers/pinctrl/berlin/berlin.h
+@@ -20,6 +20,8 @@ struct berlin_desc_group {
+ 	u16				offset;
+ 	u8				bit_width;
+ 	u8				lsb;
++	u16				conf_offset;
++	u8				conf_bits;
+ 	struct berlin_desc_function	*functions;
+ };
+ 
+@@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
+ 	unsigned			ngroups;
+ };
+ 
++#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
++		_conf_offset, _conf_bits, ...)				\
++	{								\
++		.name = _name,						\
++		.offset = _offset,					\
++		.bit_width = _width,					\
++		.lsb = _lsb,						\
++		.conf_offset = _conf_offset,				\
++		.conf_bits = _conf_bits,				\
++		.functions = (struct berlin_desc_function[]){		\
++			__VA_ARGS__, { } },				\
++	}
++
+ #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
+ 	{								\
+ 		.name = _name,						\
 -- 
 2.55.0
 
