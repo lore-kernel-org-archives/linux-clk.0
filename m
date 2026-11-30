@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796052947;
-	b=x+qqLpW77vsK3Ki/UWKtOhlqmB6DMDZFo/wcqjPtxTpRQspHw3kgaforSTjlLN+vRqjN
-	 hZNYL/XPrNo9WDIyuSLCJC1kcdtS2ZWvb/azDVeYsTYKHgvyeQiYi+P6XH7Yi1FSzlT94
-	 3JIMGyxOsFrort9ROrJNMPeVqVjH3rLk7BsHYuDMi4QSr+xAv6Eda6HaO++H5ElLZcpHv
-	 mrQOTXpvz40bgorYj7rMlIdbkWEmPiFQj2BNQSh+nhRW4W0aOhjyycgXtceqYO8dRrMmZ
-	 TeYcPFpV7CFojM/PDm8YiiIrK8W10qbeLzWuobD4oJvqDF5bndzotIFmO2sl6LxLpZw==
+	t=1796052948;
+	b=h6dfoBG1yQq4c1VtwhNwD2WkAAA3GEk8PAwf/bDvgO4U9kJFIXSUOZNZjwQkeWJNRCkp
+	 7qVN5CrVb7uzBV3LtmI+Kp2KXOPu4GtKFKNVmKU3c9RDzt6nLcOBy+XjYWCSpNXhu3ovj
+	 gpI1s8yoaLSfj6pK+7uRdRVXZyZNt7YYQdN5aDKT9/zRSzYD39zNInL16dLJtPDF2Bsuc
+	 lZYK96ZSxEd2tfwKaImT7LNFHmPian2BKCS1IM1LPCV91VLI3e9uVxdx9TQT2DCUDi2Bp
+	 E3sdRstBqpZwVU1eJYLOyezlOO6FMEBFDm/zwVI6lcA5iyq+Qd1eyPYWpu1A3SAeeTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052948;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VURZKuZNb/HVsUJQwJxWiJBlI9uVogr+iQdc4aGer/E=;
-	b=gpukiTclO3QgpbE6M9pWN5HDuSudM5DIUA5CAKxaHdqEdt6ytplIngPR76Dmxq9euVDA
-	 S/7+dKunhIFUJhvevhbFCsjveu93MufDImaRMMlf4vPjOgMsCU6S4zAwmeB0IGghKg/hJ
-	 R8oohNhaK/7Trh71RZw56BmfNUg6FmwhPY+GP551uxndKmtbjivRr0AkegknYACvSUlED
-	 c9Q2EbXZxquXpqZ88wZYlsUgphbWQTwXWn60JudOeRHzl5RJnu5uFubGYYBE+iIZs0frt
-	 4bYQm79uOFJYgeAcItZnjjvZjCgmzpiyR5LJ6ka2fS9bTEhWVBtD/yz6lbRM4Z4PxPQ==
+	bh=F/MVbWE/nzEllmJoCczHUTZ77HaNnAyLwGH51Z5xA14=;
+	b=GtHI3apOfr5dIUe7ju0WLDNZkbXYD1g6goOiuNj2wfgn/1txe+1d+lxtUtC+FNjvZjR1
+	 GkXid+B9/3n/VdiMH5iLkBs9cVoIP45g0U5BjMQaXJ3tOVdHRAV51NA9YCuKtU+acLf61
+	 5uA2obINn21DrR2zGHzj8nli5NpH/NfXBpN8bpm3oAjYqTYjRzK7SmRQMQKreEemLwkJf
+	 mJ4fOXQQ7gLl+DoCU5JdbHtqDS3ezWXiSuVKOoVUqgxhn7042Vnw6kvyiEnpiFmeRnFx7
+	 7jDcl4KWqySSQwsatffeKf6ASaCdwbX1b/PaYPGjgEVQUczQyT1ezaRVNn2IbKspCaw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPoI+FJI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmsO537U;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DB3606A32C;
-	Mon, 30 Nov 2026 15:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6CF606A32E;
+	Mon, 30 Nov 2026 15:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPoI+FJI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmsO537U
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796052947;
-	b=JThC74ihfnZ4Tu5PkDOQDAoQhok4REPEouxwrS8yzDbjdk/PCbgOnSTigHMlF3zRWwdW
-	 z78WRLkKRi012QksbzKVbjFIPZwD2XpbeGjJVjC9zjfCtf8m4f9bJNcbmmZlUnd07qLxt
-	 2+c20W9yWW/QJ50/xj/g2EimWE72swR3wcIqfXxgFN8LfJ8sCxO4yct+4eReyD2ZX/OtD
-	 n94SvNjFr4TNWLdff0pr/ZGLu1ukK2cNcQMP2PyKKE9U4BhdJIGEGVm5vrpZyAnVJoDW0
-	 ErSdIMdJbAiGb6OLept5ppP5U/5CaR1lRQM0PdXSEToLbdK6CjZS7DkQrrzPwlWmIqQ==
+	b=gqhcUjqezxKO8OtF6/w0gGUfei1SmWs8h9A0oCBNJgGvpx6nQ4DfzWQ17LZM3ViZjyou
+	 qEqDnKNweQRYasYNhxvppWTQGHZoe/c8Pl0P/NNwZMUzTF+f6vcl+SDk9L1wgvIAJceQp
+	 OKi9ig4J3QvzPjfZnRZF0hM0OGH1pMqnwO2KVdYnhb7FDDXOoiRKmx93sRzO72vNvHOP6
+	 CY2sCCy25O+ZGbqsREC/oEBdO6zUNgft9nbYyySvksJ+HvOFPySCF6Cx9lbcr/lWZrGUk
+	 sB5rUurp1UPI2E8f2gCKL2sLMn3FCSpG85JgTxiePxYSkmk51sMKSG4d7y5XOI8QQFQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796052947;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VURZKuZNb/HVsUJQwJxWiJBlI9uVogr+iQdc4aGer/E=;
-	b=wepEcLpCW9qKQe6vwQifwdXzONGTmg5Yy3RKnuCHEhBvfdmOVa1Ocfi3+HyGAGdxVcoX
-	 HQR3v73je5E/+64gMdTQ3/1Fe9jP6FopcU/Ke2dVLu0z7RIVJYG90fPa43x7QJ4Dfy4LX
-	 H22LVy756eAEhlk9Wp8X4fJsZFmkEKSwlkBPiFivV9hdVtzo53TfoEzexiT0s2Li/jPsw
-	 ZatVL8gr79+eAgjg5aGSZKUvp/GGSmAAjV1LbDipINvfnUAqr874PxmjXGHYx0Paj7Ghy
-	 1O8GePzebzaqmHpWcSA6ptXFz3Ht6F5En3JShxJXpUAqr7ZMtig8WnCr1vpKMyNb6rg==
+	bh=F/MVbWE/nzEllmJoCczHUTZ77HaNnAyLwGH51Z5xA14=;
+	b=oJuafGSTR2JfaswL79ooR5A1GTR1aJ91zW5QH8/Of6wXrHTRzNcvN5xrY/HNcwr5n2k2
+	 g1EyceN+Ctk4L8vbocPjCAGStTkSdDIi1DNgfe5XN3duZYuGEzZ9R11aIQzB5dY/Zi27l
+	 lJVQ4hotA62Vm0uBKs3cO4et4n85WJw310HZqJeM2M2dtpbsyBJSkZ/mjfyX8fTdjsPmk
+	 GAGUTcS9XFJ7dsA8ac55wmW5JqGvtZSkPVkUPQa9AGF0OZO23ewXGj9wuSSpOyMwHDwwm
+	 2IKSxcSoevwhqUvaN1WM3DCP0VMPGW0x02Z33+wSDXNuIBWqUz1EvplA6/toMBaBhTQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 810B21F00896;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6151E1F000C1;
 	Mon, 30 Nov 2026 15:35:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796052947;
-	bh=VURZKuZNb/HVsUJQwJxWiJBlI9uVogr+iQdc4aGer/E=;
+	bh=F/MVbWE/nzEllmJoCczHUTZ77HaNnAyLwGH51Z5xA14=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RPoI+FJIF/1fDVFTi1+wfzv9ESldz0Epfz9MGQFACp+gHYrXLKMUAGbdLrto3pH+B
-	 Zcgsy4lsv5CuFHLiAWSGgUghVMyv1ZkUuTYB/IZKy6bmjTlXsFgahVa63cQ9RWYeZI
-	 1jdzy/THDWiy7UKx8vWbNYsfg2FNF3RJnmsnwIIBMHyIVtrltDLVg6XOw14AAsxxAq
-	 oMxNdOxpQ4rDf897lytX8tpx443w7NylM0RMYK8dxOLHGJTdTx0KJie71dfauUn+10
-	 mojtaxU1EaGUiklZo6ymxj45YxRuB9D3hBRwwhglbokIXeMtpT9X9r0+uyyhGxCIHB
-	 dNwf522Za1dWQ==
+	b=lmsO537UBRaZ/RQQLSmRD1LCZGnqD/YituAwP/gmjAkBMHWfkNXz7YyaX/33qtkqB
+	 JICtQyPu9ZuszT0wjUsOia+O2ApHdnIZqtrXuBr2MdVwwj/7iY9lTlYwtc/h5KC7NU
+	 roRKlzlOr8ZIhDL54bSybm3ap76SrnT/JjytNOF4G7A28VWAXKpqWWO0g/v8fijjEQ
+	 6lNWXWCIsrOstMVsjmF/+2t8c/uJ/HdoemWh+45jksUAPfH8s0hiriHNMeWfPP9kim
+	 4/lqDr8AsqdldxyIIEgStlyFpNygKT0IRukS6QzHPPOQ37SZKB8P/PmtPyxR47c2Sq
+	 DDJaKBOxjInsQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0BA834E92A;
-	Mon, 30 Nov 2026 15:35:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DE2264E925;
+	Mon, 30 Nov 2026 15:35:35 +0000 (UTC)
 From: Sarath Ganapathiraju via B4 Relay <devnull+sarath.ganapathiraju.oss.qualcomm.com@kernel.org>
-Date: Mon, 30 Nov 2026 21:04:59 +0530
-Subject: [PATCH v15 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse clock
+Date: Mon, 30 Nov 2026 21:04:58 +0530
+Subject: [PATCH v15 1/2] dt-bindings: clock: qcom: Add LPASS VA CSR
+ HeartBeat pulse clock
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-master-v15-2-274a1526c9d8@oss.qualcomm.com>
+Message-Id: <20261130-master-v15-1-274a1526c9d8@oss.qualcomm.com>
 References: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com>
 In-Reply-To: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com>
 To: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
@@ -94,12 +95,12 @@ Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  prasad.kumpatla@oss.qualcomm.com
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796052934; l=8465;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796052934; l=2721;
  i=sarath.ganapathiraju@oss.qualcomm.com; s=default;
  h=from:subject:message-id;
- bh=fh3E5IFriN7qmAc3aXRATQ+min0TioKTeUKgOb5fpKs=;
- b=Mbk0KKoqpX4hjHXHmR7xVXvkGHmuB6egZSc1H5xb9YBVkDaYtv2/VUGaDJQydeiUYCIgNEsfE
- UfdQQ6g1dzTBpnzL6/iRipGe2X3jCWXJbIt+59GdtXzVm+wnVDqujHG
+ bh=DRay2zf2W+iUZ3uXswe/Ui/4wI7/rJwOyKRrUpLoIq0=;
+ b=QFJLG9KRIlmXOT5BdTGEjlhppLsAo6PHZdQm3W4KslA+/3mVKnh8SAc7WIAyRb1S9ECtR03DN
+ 7xsXMdxbjgfBBbYxXwuyUpO5QKxDX3fWqhbUJudoOPBzOP60kDRzK3F
 X-Developer-Key: i=sarath.ganapathiraju@oss.qualcomm.com; a=ed25519;
  pk=4p2FWGXM+F2sir13Lu5stw5aKX5trUymK/ttESvgxQg=
 X-Endpoint-Received: by B4 Relay for
@@ -110,288 +111,90 @@ Content-Transfer-Encoding: 7bit
 
 From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 
+Add a binding for the Qualcomm LPASS VA CSR rate generator node that
+exposes the lpass_heartbeat_pulse clock on Hawi.
+
 The HeartBeat Pulse, also known as RateGen Pulse, synchronizes the
-start of DMAs and Codec Interfaces for the audio usecases and can
-serve as a periodic wakeup source for the DSP.
+start of DMAs and Codec Interfaces for the audio usecase and can serve
+as a periodic wakeup source for the DSP.
 
-Add the LPASS VA CSR driver that models the rate generator as a clock
-provider so consumers can enable and disable it through the common
-clock framework.
+Require the LPASS LPR and audio vote clocks to access VA CSR register
+space safely.
 
-Attach the DT vote clocks to runtime PM and program the rate generator
-counter and delay registers from runtime resume after the votes are
-enabled. This restores the state if the LPASS register context is lost
-across runtime suspend.
-
-Rely on the clock core provider runtime PM handling around clock
-prepare and unprepare to keep the votes active for regmap gate
-accesses. Use the same runtime suspend and resume callbacks for
-system sleep so the vote clocks are enabled before restoring the
-rate generator after suspend. Track the heartbeat gate state in the
-clock callbacks and restore LPASS_RATE_GEN_CTRL on resume when the
-clock was enabled before the LPASS register context was lost.
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 ---
- drivers/clk/qcom/Kconfig        |  15 +++
- drivers/clk/qcom/Makefile       |   1 +
- drivers/clk/qcom/lpass-va-csr.c | 210 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 226 insertions(+)
+ .../bindings/clock/qcom,hawi-lpass-va-csr.yaml     | 62 ++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
 
-diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-index e6c58e8b1849..f4f4b48e1e5d 100644
---- a/drivers/clk/qcom/Kconfig
-+++ b/drivers/clk/qcom/Kconfig
-@@ -2159,6 +2159,21 @@ config CLK_GFM_LPASS_SM8250
- 	  Support for the Glitch Free Mux (GFM) Low power audio
-           subsystem (LPASS) clocks found on SM8250 SoCs.
- 
-+config QCOM_CLK_LPASS_HEARTBEAT_PULSE
-+	tristate "Qualcomm LPASS VA CSR heartbeat pulse clock provider"
-+	depends on COMMON_CLK
-+	depends on ARM64 || COMPILE_TEST
-+	depends on PM_CLK
-+	select REGMAP_MMIO
-+	default m if ARCH_QCOM
-+	help
-+	  Qualcomm LPASS VA CSR block contains the rate generator hardware
-+	  that produces the HeartBeat Pulse (also known as RateGen Pulse).
-+	  This driver models the rate generator as a clock provider so
-+	  that consumers can enable or disable it via the common clock
-+	  framework, and it can be used to synchronize the start of DMAs
-+	  and Codec Interfaces or as a periodic wakeup source for the DSP.
-+
- config SM_VIDEOCC_8450
- 	tristate "SM8450 Video Clock Controller"
- 	depends on ARM64 || COMPILE_TEST
-diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
-index f84d7343a3a4..89cdc43a6b03 100644
---- a/drivers/clk/qcom/Makefile
-+++ b/drivers/clk/qcom/Makefile
-@@ -112,6 +112,7 @@ obj-$(CONFIG_QCOM_A7PLL) += a7-pll.o
- obj-$(CONFIG_QCOM_CLK_APCS_MSM8916) += apcs-msm8916.o
- obj-$(CONFIG_QCOM_CLK_APCC_MSM8996) += apcs-msm8996.o clk-cpu-8996.o clk-cbf-8996.o
- obj-$(CONFIG_QCOM_CLK_APCS_SDX55) += apcs-sdx55.o
-+obj-$(CONFIG_QCOM_CLK_LPASS_HEARTBEAT_PULSE) += lpass-va-csr.o
- obj-$(CONFIG_QCOM_CLK_RPM) += clk-rpm.o
- obj-$(CONFIG_QCOM_CLK_RPMH) += clk-rpmh.o
- obj-$(CONFIG_QCOM_CLK_SMD_RPM) += clk-smd-rpm.o
-diff --git a/drivers/clk/qcom/lpass-va-csr.c b/drivers/clk/qcom/lpass-va-csr.c
+diff --git a/Documentation/devicetree/bindings/clock/qcom,hawi-lpass-va-csr.yaml b/Documentation/devicetree/bindings/clock/qcom,hawi-lpass-va-csr.yaml
 new file mode 100644
-index 000000000000..b4257e8d74e4
+index 000000000000..601da83add2b
 --- /dev/null
-+++ b/drivers/clk/qcom/lpass-va-csr.c
-@@ -0,0 +1,210 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
++++ b/Documentation/devicetree/bindings/clock/qcom,hawi-lpass-va-csr.yaml
+@@ -0,0 +1,62 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/qcom,hawi-lpass-va-csr.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#include <linux/clk-provider.h>
-+#include <linux/device.h>
-+#include <linux/module.h>
-+#include <linux/of_clk.h>
-+#include <linux/pm_clock.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/regmap.h>
++title: Qualcomm LPASS VA CSR heartbeat pulse clock provider
 +
-+#include "clk-regmap.h"
++maintainers:
++  - Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
++  - Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 +
-+#define LPASS_RATE_GEN_CTRL		0xd000
-+#define LPASS_RATE_GEN_COUNTER_0	0xd004
-+#define LPASS_RATE_GEN_DELAY		0xd010
++description:
++  The Hawi LPASS (Low Power Audio Subsystem) VA CSR block contains a
++  rate generator that produces a periodic HeartBeat Pulse, also known
++  as the RateGen Pulse. This pulse synchronizes the start of DMAs and
++  Codec Interfaces for audio usecases and can serve as a periodic wakeup
++  source for the DSP.
 +
-+#define LPASS_RATE_GEN_MAX_REG		LPASS_RATE_GEN_DELAY
++properties:
++  compatible:
++    enum:
++      - qcom,hawi-lpass-va-csr
 +
-+#define LPASS_RG_CTRL_EN		BIT(0)
++  reg:
++    maxItems: 1
++    description: Address and size of the VA CSR register block.
 +
-+struct lpass_va_csr_data {
-+	u32 counter_0;
-+	u32 delay;
-+};
++  clocks:
++    items:
++      - description: LPASS LPR (Low Power Resource) voting clock
++      - description: LPASS Audio voting clock
 +
-+static const struct lpass_va_csr_data hawi_csr_data = {
-+	.counter_0 = 0x960,
-+	.delay = 0x16,
-+};
++  clock-names:
++    items:
++      - const: lpr
++      - const: audio
 +
-+static const struct regmap_config lpass_rate_gen_regmap_config = {
-+	.name = "lpass_rate_gen",
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = LPASS_RATE_GEN_MAX_REG,
-+};
++  "#clock-cells":
++    const: 0
 +
-+struct lpass_va_csr {
-+	const struct lpass_va_csr_data *data;
-+	struct clk_regmap hb;
-+	bool hb_enabled;
-+};
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - "#clock-cells"
 +
-+static int lpass_va_csr_hb_enable(struct clk_hw *hw)
-+{
-+	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
-+					       struct lpass_va_csr, hb);
-+	int ret;
++additionalProperties: false
 +
-+	ret = clk_enable_regmap(hw);
-+	if (ret)
-+		return ret;
++examples:
++  - |
++    #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
 +
-+	csr->hb_enabled = true;
-+
-+	return 0;
-+}
-+
-+static void lpass_va_csr_hb_disable(struct clk_hw *hw)
-+{
-+	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
-+					       struct lpass_va_csr, hb);
-+
-+	clk_disable_regmap(hw);
-+	csr->hb_enabled = false;
-+}
-+
-+static const struct clk_ops lpass_va_csr_hb_ops = {
-+	.enable = lpass_va_csr_hb_enable,
-+	.disable = lpass_va_csr_hb_disable,
-+	.is_enabled = clk_is_enabled_regmap,
-+};
-+
-+static int lpass_va_csr_runtime_resume(struct device *dev)
-+{
-+	struct lpass_va_csr *csr = dev_get_drvdata(dev);
-+	const struct lpass_va_csr_data *data = csr->data;
-+	int ret;
-+
-+	ret = pm_clk_resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_COUNTER_0,
-+			   data->counter_0);
-+	if (ret)
-+		goto err_pm_clk_suspend;
-+
-+	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_DELAY, data->delay);
-+	if (ret)
-+		goto err_pm_clk_suspend;
-+
-+	if (csr->hb_enabled) {
-+		ret = regmap_update_bits(csr->hb.regmap, LPASS_RATE_GEN_CTRL,
-+					 LPASS_RG_CTRL_EN, LPASS_RG_CTRL_EN);
-+		if (ret)
-+			goto err_pm_clk_suspend;
-+	}
-+
-+	return 0;
-+
-+err_pm_clk_suspend:
-+	pm_clk_suspend(dev);
-+	return ret;
-+}
-+
-+static int lpass_va_csr_runtime_suspend(struct device *dev)
-+{
-+	return pm_clk_suspend(dev);
-+}
-+
-+static int lpass_va_csr_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct lpass_va_csr_data *data = of_device_get_match_data(dev);
-+	struct lpass_va_csr *csr;
-+	struct clk_init_data init = {
-+		.name = "lpass_heartbeat_pulse",
-+		.ops = &lpass_va_csr_hb_ops,
-+	};
-+	struct regmap *regmap;
-+	void __iomem *base;
-+	int ret;
-+
-+	csr = devm_kzalloc(dev, sizeof(*csr), GFP_KERNEL);
-+	if (!csr)
-+		return -ENOMEM;
-+
-+	if (!data)
-+		return dev_err_probe(dev, -EINVAL, "missing match data\n");
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	regmap = devm_regmap_init_mmio(dev, base,
-+				       &lpass_rate_gen_regmap_config);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap),
-+				     "failed to init regmap\n");
-+
-+	csr->data = data;
-+	csr->hb.regmap = regmap;
-+	csr->hb.enable_reg = LPASS_RATE_GEN_CTRL;
-+	csr->hb.enable_mask = LPASS_RG_CTRL_EN;
-+	csr->hb.hw.init = &init;
-+
-+	platform_set_drvdata(pdev, csr);
-+
-+	ret = devm_pm_clk_create(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = of_pm_clk_add_clks(dev);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to get vote clocks\n");
-+
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable PM runtime\n");
-+
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_clk_register_regmap(dev, &csr->hb);
-+	if (ret) {
-+		pm_runtime_put_sync(dev);
-+		return ret;
-+	}
-+
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &csr->hb.hw);
-+	if (ret) {
-+		pm_runtime_put_sync(dev);
-+		return ret;
-+	}
-+
-+	pm_runtime_put_sync(dev);
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id lpass_va_csr_dt_match[] = {
-+	{ .compatible = "qcom,hawi-lpass-va-csr", .data = &hawi_csr_data },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, lpass_va_csr_dt_match);
-+
-+static DEFINE_RUNTIME_DEV_PM_OPS(lpass_va_csr_pm_ops,
-+				 lpass_va_csr_runtime_suspend,
-+				 lpass_va_csr_runtime_resume, NULL);
-+
-+static struct platform_driver lpass_va_csr_driver = {
-+	.driver = {
-+		.name = "qcom-lpass-va-csr",
-+		.of_match_table = lpass_va_csr_dt_match,
-+		.pm = pm_ptr(&lpass_va_csr_pm_ops),
-+	},
-+	.probe = lpass_va_csr_probe,
-+};
-+
-+module_platform_driver(lpass_va_csr_driver);
-+
-+MODULE_DESCRIPTION("Qualcomm LPASS VA CSR heartbeat pulse clock provider");
-+MODULE_LICENSE("GPL");
++    clock-controller@7ee0000 {
++      compatible = "qcom,hawi-lpass-va-csr";
++      reg = <0x07ee0000 0xe000>;
++      clocks = <&q6prmcc LPASS_HW_LPR_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++               <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
++      clock-names = "lpr", "audio";
++      #clock-cells = <0>;
++    };
 
 -- 
 2.34.1
