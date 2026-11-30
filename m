@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016974;
-	b=QoxIDssVWpX57Lk3ujVP1+cNH8kTVmGcBToiXFRqkPNsZfCc+8n4jgdXZasqfWUw8Nre
-	 7XXeehV4GdKoQstefHncqbBb0JjF+ozsEQDS2hF5WqMroh/Nhs4nTNds+j9HqUUGDdQud
-	 2pIrvH61o9bYFu3tsPyrXCcRD0JPXW42U6ZLPq4oYsqVudjCzqcpIxtOn0bb36DJXiCb/
-	 Fndx/f9XbhQoWiNWGoIFddQFfgRvFrH2XKjvWA80jKI6GMnl9CG90FHpRDzsjGaprN3NR
-	 1Ar7EbReP8wMH2dkUkfy9iqguH0xyo8++sylba9fSeZlyvBPnuho315BQeccXqQmqOw==
+	t=1796018018;
+	b=O/Z+Gjj1/UvkAC543j2Z9VYkIoS309LBxcVk6qTZhTmI6JAM4r8ZY98azIBFXt+odYcj
+	 bp+DOYWJ7iWv6yhUeR1X08GCzM+o9K7eiOAB77SftPzKjDPXv9+R07gUGf/6NaOdgZFmM
+	 jAsrN5DeiuIqtVJebntiD23ghkMIyYa7M0vbmWqHfVc+8cuezgmdeRi7ZClCB/vYj7mE/
+	 eIf1K+sUtQyH6iFUKXF1TozuLzn/rF8w7Nb+0GqCwWVD/AGppaUTlnmzwOA92VhTPzpEI
+	 wuJy8pL/kwW9Aa+O5PotyE+wYpqKVuCWXNzZo/MRJuX3e+hhta40nMYmr9JLNXWlU1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=;
-	b=T7NvZoaSzmjO15+cggysQMY4N9fYR1V8l9eRrRCIp9nnGxMlhFWqBGAy95qGb69ri/fn
-	 HTM8ba2l5YkolEV6MDqDXMQ6BSpR/KgPCFjvAns3ig1nTQdssl/LwxC9kmaIrSdQNY/pH
-	 4NWexVSzf2nBxzmnX7kPHDsWFDIMXHNCF6Q+PSBQnBaYhJctSa2OwgE3IYIvormiJ1CHp
-	 z3wp14XPGbsDC6Ul1T0r52s1x98mwoxdKpD+LtKBXBmb+sc+xw6mwgj9mYF+RKygr4mjj
-	 6SIKamdpqENVyquYM//QcaKtA2wQJlO+HurUeJZPTDkcL740AupfNgO337IiEWYH1UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018018;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NacrDqIlfcMMQj/TyO7LuXcjTh491aSeHruh7GKMg5E=;
+	b=3VoCPL44ZOJ1LWdjh5wECv++QYM2wmTkK18k5I7w6oDxPhLu35/RL8/O12bE5GimxgcV
+	 47vmAnN+3OEy1Q459WDeu786sWB1yweviEsGNIoTmjWdYCp1pcVV/itvpo0XkAFSnxBYl
+	 tA8MXRXhFiGAnwY8ghIuRyCba6IXlHsnEKc+lYlfjLLOZESzQddkk0TCUYVnKoBscS8RZ
+	 j/M7FNXTxEX6qvLGxrzmCeHTyT14KdzJ2Wb0MkpJSSf93Uj1DcMsiokK1tBg469KmxJqS
+	 RwcVhl4eUQGa4/+K4yTjNCPxhQJ25NldLI5qOJeecFVZTiX2rEpScvQarR0UClFGdKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HsAdg0TV;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMre7Lm9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83394606A329;
-	Mon, 30 Nov 2026 05:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83394606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96E9606A31C;
+	Mon, 30 Nov 2026 05:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HsAdg0TV
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 4A2CD4B6BF;
-	Mon, 30 Nov 2026 16:36:06 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016966;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=;
-	b=HsAdg0TVIERIAGtKoT8WQYGZ2pgaVuTEUQb0sgw8r2lyd/cf/sVN0FmWIsvEOaCDdKEI8r
-	Dxd7E2bzFXS4jC4p4wLo2r8EQ1ppRGUNvOQk1EnUpjgH7NNA1zdKIVPCh/XLA52l285DgS
-	/sIKEJThruhy3c9d4uJerzo5a0ERBZ1xt65/g9sU9u+JzbDcTMxyuHX6h3PulHdEHESN3w
-	QjF6mCSddN799f7awywGbIbxsVUN01yt5ri/6wK09X7i7xykOoj/IR/u5A/JoVHIDNuju3
-	y8CenBy3bMYw6iQXXt4m2GwzEvR2bvMEVRfru3ChDR8y5WxSaLtIEnyHnJGNkw==
-X-GPT-Reason: This email is classified as legitimate. The mailbox
-	alastair@d-silva.org matches the From domain alastair@d-silva.org,
-	and the content describes a specific technical patch for a hardware
-	controller (USB 3.0 on Radxa Cubie A7Z). There are no phishing
-	indicators, no urgency/scare tactics, and the subject line aligns
-	perfectly with the technical body of the message.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMre7Lm9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0931F000C1;
+	Mon, 30 Nov 2026 05:53:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796018017;
+	bh=NacrDqIlfcMMQj/TyO7LuXcjTh491aSeHruh7GKMg5E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TMre7Lm9dmKg9RgcOGhTmZ59XWLHrtMZCi/aPZctWP+BMtNx1IJps9nZ181HWmRfy
+	 N4nOGsyowy6CQms0+cvv8JFupoBCmqlxuWP4rshJzvahCmdsaylR8XeT390tJ0n6YA
+	 2V1R+SDq2A+HY+Y6umJ4RcEbAeen6On6kCdJRwtnaeMJm7QBevXPy2odMN4FOoc0R7
+	 MjuS4LWwXneGJIw+Cny8cmJSWtphbdXsDvliMIyLJ1MLHjgek1q87xuVuGlkTyS1z6
+	 Q3Q/1wd+Eel/vjvtBNgDdnXErGFR2+nxE72IgxcM8FAvc/UNgT6rlYcFUhNoxS6y1w
+	 pbmSTq1daXt1A==
+Date: Sun, 29 Nov 2026 21:53:36 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Lee Jones <lee@kernel.org>, Joel Stanley <jms@oss.tenstorrent.com>,
+	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 14/14] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 3.0
-Date: Mon, 30 Nov 2026 16:34:09 +1100
-Message-ID: <20261130053428.253765-15-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
+	linux-riscv@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
+ Atlantis PLL
+Message-ID: <aw0PYCXD26HbX8MI@x1gen8>
+References: <20261127132958.2714501-1-lee@kernel.org>
+ <awu9rfdD9BpYDGVX@thelio>
+ <awycmXTyaNYNlVPJ@x1g10>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,149 +64,48 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awycmXTyaNYNlVPJ@x1g10>
 
-Enable the DWC3 controller, USB2 PHY, combophy0 orientation switch, and
-ET7304Y Type-C controller on the Radxa Cubie A7Z. Add the PL2-controlled
-5V Type-C VBUS regulator and wire combophy0 to CLDO5.
+On Sun, Nov 29, 2026 at 04:43:53PM -0500, Brian Masney wrote:
+> Hey Drew,
+> 
+> On Sat, Nov 28, 2026 at 09:52:45PM -0800, Drew Fustini wrote:
+> > On Fri, Nov 27, 2026 at 01:29:36PM +0000, Lee Jones wrote:
+> > > The Common Clock Framework invokes .enable callbacks in atomic context
+> > > with interrupts disabled and enable_lock held.  In atlantis_clk_pll_ops,
+> > > atlantis_clk_pll_enable() is registered as the .enable callback yet
+> > > waits for PLL lock using regmap_read_poll_timeout() with a 500 us sleep
+> > > interval, triggering a sleep-in-atomic bug via usleep_range().
+> > > 
+> > > Convert atlantis_clk_pll_ops to use .prepare, .unprepare, and
+> > > .is_prepared instead of .enable, .disable, and .is_enabled so that the
+> > > PLL lock wait executes under the sleeping prepare_lock rather than
+> > > atomic enable_lock.
+> > > 
+> > > Fixes: 23c8ebc95284 ("clk: tenstorrent: Add Atlantis clock controller driver")
+> > > Closes: https://sashiko.dev/#/bug/linux-980395a6-f282-478a-bf18-b5695a725735
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Lee Jones <lee@kernel.org>
+> > > ---
+> > > v1 => v2:
+> > >  - Switch from .enable/.disable/.is_enabled to .prepare/.unprepare/.is_prepared so PLL lock polling runs under the sleeping prepare_lock instead of enable_lock, per Brian Masney's review.
+> > >  - Keep regmap_read_poll_timeout() rather than switching to the atomic variant.
+> > >  - Drop Anirudh Srinivasan's v1 Reviewed-by tag due to the implementation change.
+> > >  - Drop the other patches from v1 that were already applied or superseded.
+> > 
+> > Reviewed-by: Drew Fustini <fustini@kernel.org>
+> > 
+> > Brian - should I take this through tenstorrent-clk-for-next, or are you
+> > planning to apply it?
+> 
+> I'm fine either way. Let me know what you prefer.
+> 
+> Brian
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..cbe231de2423 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -5,7 +5,9 @@
- #include "sun60i-a733.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/leds/common.h>
-+#include <dt-bindings/usb/pd.h>
- 
- / {
- 	model = "Radxa Cubie A7Z";
-@@ -60,6 +62,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
- 
-+	reg_vbus_typec: regulator-vbus-typec {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vbus-typec";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
-+
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +82,18 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
- };
- 
-+&combophy0 {
-+	phy-supply = <&reg_cldo5>;
-+	orientation-switch;
-+	status = "okay";
-+
-+	port {
-+		combophy0_typec_ss: endpoint {
-+			remote-endpoint = <&typec_con_ss>;
-+		};
-+	};
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -102,6 +126,19 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&dwc3 {
-+	dr_mode = "otg";
-+	usb-role-switch;
-+	role-switch-default-mode = "host";
-+	status = "okay";
-+
-+	port {
-+		dwc3_typec_hs: endpoint {
-+			remote-endpoint = <&typec_con_hs>;
-+		};
-+	};
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -328,6 +365,50 @@ reg_swout2: swout2 {
- 	};
- };
- 
-+&r_i2c1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c1_pl_pins>;
-+	status = "okay";
-+
-+	typec-portc@4e {
-+		compatible = "etekmicro,et7304", "richtek,rt1715";
-+		reg = <0x4e>;
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <0 3 IRQ_TYPE_LEVEL_LOW>; /* PL3 */
-+		vbus-supply = <&reg_vbus_typec>;
-+
-+		connector {
-+			compatible = "usb-c-connector";
-+			label = "USB-C";
-+			data-role = "dual";
-+			power-role = "source";
-+			source-pdos = <PDO_FIXED(5000, 1500,
-+						 PDO_FIXED_USB_COMM | PDO_FIXED_DATA_SWAP)>;
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					typec_con_hs: endpoint {
-+						remote-endpoint = <&dwc3_typec_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					typec_con_ss: endpoint {
-+						remote-endpoint = <&combophy0_typec_ss>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &r_pio {
- 	/*
- 	 * PL powers the PMIC bus itself, so firmware must keep ALDO1 enabled:
-@@ -342,6 +423,10 @@ &rtc {
- 	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
- };
- 
-+&u2phy {
-+	status = "okay";
-+};
-+
- &uart0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&uart0_pb_pins>;
--- 
-2.53.0
-
+I would appreciate it if you could take it as I don't have anything
+queue this cycle for the tenstorrent clk branch.
+  
+Thanks,
+Drew
