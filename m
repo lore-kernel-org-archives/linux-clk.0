@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036302;
-	b=h5qMJvVe9p2ueR16doYQ4dXmiN+765ifJXa43WOR02AJDf6STMEL72Ob294ylnLL5wf+
-	 /00UqDj2JjLlpVsItBhiqwtvlpLbcJdOywWQFzlEqGn0dxvkCVySmxcnjJYXBzoNI8fCJ
-	 H169uWFDKFG7jWdhq9ssHVKnE9dVMHnc1XLWqyannwgWVc20fDixkVTSjHpv0s0tBXZTt
-	 uNJYJ4AgFkcmyxF7axXxxNydlM7AJzzb1hYwI6Rgbm2LHETBd6HhaRNff3AFUav4bQLas
-	 TtLrCupqNGHu48Y/MLgcbzLmYZXLeetR1w8CS3sq6WIlZK7Ph0kiqt5f3wbEtAehhSg==
+	t=1796036748;
+	b=FAV2NJeIfT2Q1FcPkMDAxtEXxRMOi71S8XJoXo2BjVFLVvGjsfuwl/vE4BHUGaTgXFfA
+	 cKWYvEc9/wHab6oGit/DBxqoqwo/ZYB2tsZaHKBTu+ai7D+lDEHq/vmvof/jHLWNRJD07
+	 GEb2HmV2clkMPzAYcv2BUNqbnMJ4XbdNceR2TZ7lDAE5A2DEAieaP5CA/YzZQbc5cZO7e
+	 tITxSFTGef7J+9x9NVIca3QvVnbEBXeQJtHL+lkroM2IDyxgx31BSiVv2+gXF0rVuBvQa
+	 xedAWZbxzBKJkwqOMASvrIBEl94GdZqqlcVlBUUMJu/60kbiHN8cqBtUr4PaXTFQHfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036302;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/0W6wgQEiBpM994RSPgW1RLTp3fh9e6iorfCOuHiwH4=;
-	b=au5Wdlq4Vzt0UpOn48s34cRK+pnmoNpCeqGthADLQbqyN4veskmvX/XIiUP+vca5oGYQ
-	 2+6SqJjMHGvcGQ9UZSM3MAPb/coM+mVpgFLX3pL7ZmJUpsKh6HfPS+nOB6PT5w7KhbN/0
-	 sMxBq0SHbwrLDB0poeaBA3r/0FzGyu6OIq5Mph7rjn1bm1cGmvy+y1d1eBYDB2I4e4n/O
-	 8HTFXK8XpCn+F+mI1RXNB9tR9Jhx5UbJnoiIcbpgPdY3Ek1yZKu7N0JDgX0YlIIUJ5c3I
-	 OYIpYlOZ6T85KyFJSey5d9L62l5MpharZTt8YlCD3ZUVO6EgRmK+CFmTrp26hEqWAvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036748;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=bxpM2rfXqeU7j69cRr7rgHdoREAb+ECu6cm3xJlS15c=;
+	b=TSJs/x2CArrORInwTAAX2+s77mvPHh7urmqrCXLsIkMu+YbIAFmM/yDuK0OYqHOuSnMR
+	 S2j+O+re2kn0kDeOkPr5rmg0kZhmpNkgT/0Ue7GJJCVhpZ9OGlqar0Yh23AyYcm+XAdGP
+	 Wwa1+YugxqRgRdZwmSexUh02gzEJ9n8GBWQ+gsUQRyqPRUDCPrZ7WTdfFDAuuUseEX1C7
+	 IvcrafJ4pFExXC9HSXvGpc+kkSc33n0RjFkJISTyh2rLg/bH1q1v7IIRYEpakOUwYqEGk
+	 +8VwOkANVITNeY6U8uAKaO3aOomXiKF15pk622OCXuumTOQahwUHT37cDguAK50xAPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PReOmHST;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BnGAehEu;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5RNFrTt;
+	arc=none smtp.remote-ip=202.12.124.137
+Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3764A606A32D
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 10:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3764A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B536606A32A;
+	Mon, 30 Nov 2026 11:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B536606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PReOmHST;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BnGAehEu
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9UsTW576009
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 10:58:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/0W6wgQEiBpM994RSPgW1RLTp3fh9e6iorfCOuHiwH4=; b=PReOmHSTDn30+us1
-	JK/UULDkaaVSmb/3CyPDnI8wrGqLTyyF0n513Ij6yep9+275Pn0psVDuZS8Q5H9z
-	SV/LIkrLB6WI0OSuvk7/HIqesZh4ua4ENEnUuTGeoPOYe8i8drzYp5ntIq+d9QNY
-	X6ef6PsLuZsfjUbXMKyQOzYYSQGSgLhncmtO6DFSOdzbJfldAojDyc7ej0iyI6bD
-	l+/+cGLkH29lqtLdObwHpyLpnIbyEJa1QqLWDWsPBxM2Him4e2rZA4Z6lSpFyTHh
-	s3CczyVRimYjk1F+0u0IZ8Sh2rX59/IfLLTZ7roMk1JbpeSTFx+cmhcOEevpZgrn
-	Q+gEZA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrgvu4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 10:58:21 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f3960dca5so83865285a.0
-        for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 02:58:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796036300; x=1796641100; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/0W6wgQEiBpM994RSPgW1RLTp3fh9e6iorfCOuHiwH4=;
-        b=BnGAehEuiHfrIQab16o7BQyK/mWcVaOImy5woPIE7sAEWI97dAjrnI8OXbuFJb3P4o
-         /FPUydRojfjuCT0gHHXf9pgqXWczdGgvqBvri6f3gcEZh1dLtGAcm1iXLAIvvID+7nJl
-         H0eWP0liwvX7orSnKbmjdnb/2gOaIP7c0st7se3ZcyRTEijlgadz2oEytuy/EHhP2bX5
-         RjQoxVKsX8jhXLGR2kj+A2TIRXoFKZiTBSuKWTKMkz5ykE5xDJAZDBpHAXVvpG7GwSCK
-         n7QXMbWAtbvmHMjwOFZ+2nsB5qaegYbDbg5FWu7hgTlE17T3IwBYSL9ctRnBfwW106pb
-         fWsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036300; x=1796641100;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/0W6wgQEiBpM994RSPgW1RLTp3fh9e6iorfCOuHiwH4=;
-        b=L0VPs7iZe39IBQr6VMkoa1ux6+Lnt2aknMj7Rjjr1ups5z2Av5ACoT57EFA3PlbjNE
-         8FGUtsFbxgbbmAKkb/nysC+h+pJzN79qRWlMrtVGLn71s9DcqMFc8LaD2Vv4iepx9WEd
-         wvvn6k+RsEyaBPDlUNudi3Uvi1w2fDzM8bQFzPmqxHBWXxff/OWdbHBlJDb8OGQ5k6w6
-         rKCoM/4ej03WH5H3vT/cL50Jgi48NVhXtyysARkyL/8iWx/kf256mMp8gZG4z8yvtUdZ
-         DlGt7oD5KnLzZoUF42S7Bbh9ZQXXL1jXfiNpmkcvZNjkUPLcRdHYqkPGiDixSg18+/M5
-         ANRA==
-X-Forwarded-Encrypted: i=1; AL+hErEJm1S5o8d3GpqM4hdke/z1g1xi8jGAvxI/M7yZRa7H74wrOiN331Cb4xOPOJssNbBlIE6+qPlPqE8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qxjJrt+hKg64eM360PaRpsVwQ3UMQcrp7ABo5uS7udqRQ1ocp
-	T6sjvRCbFExKGP4tBSET8canzL7yfyerFcmQu4gl/OS75M0PAMEPj6qufqlfh0spqWs0HP5FDsO
-	fQyhWs3CMaBS283jbDh4/lSXKcHSJ7sbRnThHqnZU15jBjJPR3BrZ0C6BgHqoe6M=
-X-Gm-Gg: AZFdTZexHbXxxRopLczCiFXWYT83LsiFUq3DD+Up04NGfKI7EsKI2+BbEsKVCfVZyhC
-	btHk32q0yLwR5GJnsQwgnh31F7HtVnkL7CJO+o5fgxs25ff6LLnvOzN/6MFSIqwIE0t+i4QHkYb
-	qt22l4tqmc2XhxVnu0lpApRLJQVbPhxYlttFMyvNkb5V2dOTozPxrjXBMEdwRjT5QOxgOnc0N3L
-	v1zFEDD+K27bR8EfpmH3VNf+uRUF9ZbjSVu6FXKqnMtu7C88amR7C12Iivhr8IfS6UBZeVpbip6
-	IWfZNCJQZqEGmLJOJYcAdsdqmc+ZhWSmUUakHSIV2942sist13IIjTatlJHZHyERlYI4baL36sg
-	VKH7/STW15q1yrdHBYd6Sea9cb4gS0ULmHz92Nr9WicULNJosfRcpPSSa1J1RNC33sA5IN/s=
-X-Received: by 2002:a05:620a:a78d:b0:945:c5b3:6356 with SMTP id af79cd13be357-949ba8aecbfmr5334211985a.2.1796036300557;
-        Mon, 30 Nov 2026 02:58:20 -0800 (PST)
-X-Received: by 2002:a05:620a:a78d:b0:945:c5b3:6356 with SMTP id af79cd13be357-949ba8aecbfmr5334208585a.2.1796036300124;
-        Mon, 30 Nov 2026 02:58:20 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afed51asm1124105666b.76.2026.11.30.02.58.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 02:58:19 -0800 (PST)
-Message-ID: <7f451048-a676-472d-a10d-5ef99785b2cb@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 11:58:16 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5RNFrTt
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 845FB13032AE;
+	Mon, 30 Nov 2026 06:05:41 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 06:05:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796036740; x=
+	1796040340; bh=bxpM2rfXqeU7j69cRr7rgHdoREAb+ECu6cm3xJlS15c=; b=i
+	5RNFrTtIQTkkMAUHvLY3VxUVcRx/PTgSugytMn2l/Z+h8uz5CnbULSEAiajBkFc8
+	kyB8hee3kY8W4y36v6KMLBa6TwqPt3ZxnJqDx20jNUDyLUT0yRM3fR75FmOg+OZY
+	gdFovt+9h6GT94PddVSZ2OU/F02q+4Lrr1K9/ERVyb11Ecm2i/69ZVEtkQLiaWC4
+	eWaX6v+uWrX7DJTsjOwoh4R0cUQDqo+fpyrXEJGqLWyuHMSo4cOMKNsS/bRKu+SD
+	f34/pTxNXoIt0gSWXxSpuWczidGBhIoE1HSDMdzhXvf+TiNc3sM78/6nOo7NShCX
+	lUbqO7azCh93pa5ncaqdw==
+X-ME-Sender: <xms:glgNa8ueSMYEG44pr-8wwLrrA69vnwfVuISY2dKLyEPELS5_nXjrjg>
+    <xme:glgNa0TSSPQl3A9i6JVJ0kDvhSvN48N65oc7znRY8oOn_t7EknvIrnBCcr60kO4e5
+    rR1aBqsUYljc9R1hSGEVB-bOIzIHO-G51gkFjsXpLz7Gly0rsIMWqM>
+X-ME-Proxy-Cause: dmFkZTFuASNmWSY8mQgIOdkPZ/lccAEE4HR/56nfUhCwxih8AGeyLw1QnOgcwQbo7RUUuj
+    N0WAqxGwy1Jc4XFxXGZH5TS8QTt0MGBpYrHv62kbh98NCv8ddCo2ykri64BwPPDlyyXSVJ
+    QXE51wF8xdoE1k8D+yYM5zsaHG2mpblb77Cx/jskgZg2F3ct+2+UMmhDM4Rg9es7dZmcV3
+    S36kNh2d0VIURoyIGrR7oHcmBJdeN+/dfCcV3U0eBjZz10abk1kehNm7fNcgsjGNvnidT1
+    MskYsviOovgJ/0fCVxS8Qw4fY8FuY4dYQ8kOCBjSi/jtawlF2ABrtAN64YUZg7xPTXU2D4
+    lNQcyjooXp3Hq7X+smvm8bZvlKDYvLq0G+y+SYjvr3qPlaNpwe8XAd/c9oORZn5H1KYo3V
+    hWGVfKqa6V3zw44AakZWrrpaUYEerIrpjuQDH81mQFP2dK+L/J7uLHcp4zB9IXMfX6K6IA
+    MWxF2tHpteZ4m+LOilOkj/AsEE8cvMw1gEsVK8PXh1QNzIHOO9fVdJX21szecVrT7b5Qak
+    fFPTEQFpfturYRHzJgL/0jziTXzvFwbCdwHHplVvRCOGbh+10meuCuH3eHqwhFyOJbFFbE
+    wXIHRxSDUKmsEPLJzdOg4KccVyHWb+vrXMgXGDzkpJ6ZhV2ewVvsDt8wLAWg
+X-ME-Proxy: <xmx:g1gNa6SY1jagvwuK2GWyyj4Es0IXUDsvJMluOTk3DkzyqGbt8IxYmw>
+    <xmx:g1gNa-1QG6SdfrSzrCwYrtoIMC9fdzkAItidpV9MZb7J5sE9Mgo8FA>
+    <xmx:g1gNa-AgXx77cf2AqF-olsXM_1JymzgSYicwOnp8qsiaAbz8BzI2SA>
+    <xmx:g1gNayhdc2mpWFQWcLWMs1OSwiWjdeNWuapp3FS41kT5Z-jg3H3nqA>
+    <xmx:hFgNa5kjOluOI2jjl7cGnHpyWSWH8TNQuB_a1nlHjbbTW4TLDuGQaT3c>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id F22F6F8009E; Mon, 30 Nov 2026 06:05:37 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -115,83 +83,132 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] clk: qcom: Configure SC8280XP Lucid 5LPE PLLs
- properly
-To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
-References: <20261125211315.1437946-1-vladimir.zapolskiy@linaro.org>
- <20261125211315.1437946-2-vladimir.zapolskiy@linaro.org>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261125211315.1437946-2-vladimir.zapolskiy@linaro.org>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: ArEMh7pwmuuN
+Date: Mon, 30 Nov 2026 12:05:17 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: sashiko-reviews@lists.linux.dev, "Geert Uytterhoeven" <geert@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>
+Message-Id: <f672043a-0d54-4514-9723-dfd85ba51b3e@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-237909@kernel.org>
+References: <cover.1795796064.git.geert+renesas@glider.be>
+ <21bac4cbc704669700d62351ec8aefe1165b90ce.1795796064.git.geert+renesas@glider.be>
+ <sashiko-outbox-237909@kernel.org>
+Subject: Re: [PATCH v6 13/14] pmdomain: renesas: r8a78000: Add SCMI remapping support
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX+SziWelmJGxo
- okZjFrCZ3R5uAJCfJTes1l1OecbmmDNeHFkr09Uf6KjdmvdzLWcjbgftqqeDCLTFyUbJ7Q1J+cB
- T2sVmzGxdXMXeFasBpnptocEwFh2WqIz+UhYAWMa2fuuChkqkUsosoni+nP8Jah4wbnLKD/LF1d
- dSEFbVsxo4LQY2eogIKuExdO7LiG2kntaddChlePKE8ySRs8M8vW9jh6if3zolgeQM9YmPx0mYR
- ajcodhzbiMi5yLylG8r4UxdSp4/70m4PYWNuGiYsWaFGSfr6Vb0hrw9oZ1h74rbS09Npj7YpGkw
- rAAApfZM7py5H39NNV0MEY/HAgwaHjO2CJsPCcMMjy1dS+bazTFjCa/PbFdg6SUdLOJyGKknhN3
- bN3yPS2YY1El+M6X4YNJapl9+gjoV0dNSJJFSJ2m+pjf8BWmk6nppQRoGSwF/KvBY+aST1GJsaf
- HTtAEpNhaw/4aEPlzFw==
-X-Proofpoint-ORIG-GUID: -BKXuMt7QwhtmMC4_te66heM6mzEkc6s
-X-Proofpoint-GUID: -BKXuMt7QwhtmMC4_te66heM6mzEkc6s
-X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0d56cd cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=WDUNEcPOvHOxH1KOe34A:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfXzit56npZL9OU
- e0idyenF4iJ2cKtSHJua/+Dm05sQvqhYHD9eOVvq6biIMmhctmX1J/Bb60288pr41Rr/obGHGJZ
- AzK/4zq1XjsGSq9BMejAKmocngZnjvg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
- priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300043
 
-On 11/25/26 10:13 PM, Vladimir Zapolskiy wrote:
-> The SC8280XP camera, display and GPU clock controller Lucid 5LPE PLLs
-> are configured as Lucid PLLs, however clk_lucid_pll_configure() is
-> a macro for clk_trion_pll_configure(), which sets PLL_UPDATE_BYPASS bit,
-> while clk_lucid_5lpe_pll_configure() does not do it. Configure the PLLs
-> by the Lucid 5LPE specific function and describe the PLLs and their post
-> dividers by the Lucid 5LPE PLL type expectedly.
-> 
-> Suggested-by: Konrad Dybcio <konradybcio@kernel.org>
-> Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> ---
+Hi Sashiko,
 
-[...]
+On Fri, Nov 27, 2026, at 17:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] pmdomain: renesas: NULL deref in r8a78000_mdlc_put_rstcs() on
+>   error
+> - [Medium] pmdomain: renesas: device_node leak of scmi_clk_np in
+>   r8a78000_mdlc_probe()
+> --
+>
+> commit 8f10b43c90068feddde62d11d56b7f918de1b8e1
+> Author: Geert Uytterhoeven <geert+renesas@glider.be>
+>
+> pmdomain: renesas: r8a78000: Add SCMI remapping support
+>
+> This commit extends the R-Car X5H Module Controller driver to remap
+> hardware power domain, module clock, and reset IDs to SCMI firmware
+> abstractions when SCMI is available.
+>
+>> diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+>> index 733bf68dab2ce..654c46f581478 100644
+>> --- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
+>> +++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+> [ ... ]
+>> @@ -178,8 +280,165 @@ static int r8a78000_mdlc_attach_dev(struct generic_pm_domain *domain,
+> [ ... ]
+>> +static void r8a78000_mdlc_put_rstcs(void *data)
+>> +{
+>> +	struct r8a78000_mdlc_priv *priv = data;
+>> +
+>> +	for (unsigned int i = priv->mod_map->size; i--; )
+>> +		reset_control_put(priv->rstcs[i]);
+>> +}
+>> +
+>> +static struct reset_control **r8a78000_mdlc_get_rstcs(
+>> +					struct r8a78000_mdlc_priv *priv,
+>> +					struct fwnode_handle *scmi_reset_fwnode)
+>> +{
 
+>> +	ret = devm_add_action_or_reset(dev, r8a78000_mdlc_put_rstcs, priv);
+>> +	if (ret)
+>> +		return dev_err_ptr_probe(dev, ret,
+>> +					 "Failed to add reset put action\n");
+>> +
+>> +	return rstcs;
+>>  }
+>
+> [Severity: Medium]
+> Can r8a78000_mdlc_put_rstcs() dereference a NULL priv->rstcs pointer if
+> devm_add_action_or_reset() fails?
+>
+> r8a78000_mdlc_probe() only assigns priv->rstcs after
+> r8a78000_mdlc_get_rstcs() returns, so calling devm_add_action_or_reset()
+> before priv->rstcs is set causes the failure path to index priv->rstcs[i]
+> while priv->rstcs is still NULL and leak the reset controls in rstcs.
 
-> -	clk_lucid_pll_configure(&camcc_pll0, regmap, &camcc_pll0_config);
-> -	clk_lucid_pll_configure(&camcc_pll1, regmap, &camcc_pll1_config);
-> +	clk_lucid_5lpe_pll_configure(&camcc_pll0, regmap, &camcc_pll0_config);
-> +	clk_lucid_5lpe_pll_configure(&camcc_pll1, regmap, &camcc_pll1_config);
->  	clk_zonda_pll_configure(&camcc_pll2, regmap, &camcc_pll2_config);
-> -	clk_lucid_pll_configure(&camcc_pll3, regmap, &camcc_pll3_config);
-> -	clk_lucid_pll_configure(&camcc_pll4, regmap, &camcc_pll4_config);
-> -	clk_lucid_pll_configure(&camcc_pll5, regmap, &camcc_pll5_config);
-> -	clk_lucid_pll_configure(&camcc_pll6, regmap, &camcc_pll6_config);
-> -	clk_lucid_pll_configure(&camcc_pll7, regmap, &camcc_pll7_config);
-> +	clk_lucid_5lpe_pll_configure(&camcc_pll3, regmap, &camcc_pll3_config);
-> +	clk_lucid_5lpe_pll_configure(&camcc_pll4, regmap, &camcc_pll4_config);
-> +	clk_lucid_5lpe_pll_configure(&camcc_pll5, regmap, &camcc_pll5_config);
-> +	clk_lucid_5lpe_pll_configure(&camcc_pll6, regmap, &camcc_pll6_config);
-> +	clk_lucid_5lpe_pll_configure(&camcc_pll7, regmap, &camcc_pll7_config);
+Yep. silly mistake, will fix in v7.
 
-Please also move this to qcom_cc_driver_data->alpha_plls
+>> @@ -249,6 +517,47 @@ static int r8a78000_mdlc_probe(struct platform_device *pdev)
 
-Konrad
+>> +	scmi_clk_np = scmi_find_proto(scmi, SCMI_PROTOCOL_CLOCK);
+>> +	if (!scmi_clk_np) {
+>> +		dev_dbg(dev, "Cannot find SCMI clock management protocol\n");
+>> +		goto fallback;
+>> +	}
+>> +
+>> +	scmi_reset_np = scmi_find_proto(scmi, SCMI_PROTOCOL_RESET);
+>> +	if (!scmi_reset_np) {
+>> +		dev_dbg(dev, "Cannot find SCMI reset management protocol\n");
+>> +		goto fallback;
+>> +	}
+>> +
+>> +	priv->scmi_clk_np = scmi_clk_np;
+>> +	info = mdlc_data->fw_info;
+>> +
+>> +fallback:
+> [ ... ]
+>> @@ -295,11 +622,14 @@ static int r8a78000_mdlc_probe(struct platform_device *pdev)
+>>  		return dev_err_probe(dev, ret,
+>>  				     "Failed to register reset controller\n");
+>>  
+>> +	/* Retained in priv->scmi_clk_np */
+>> +	retain_and_null_ptr(scmi_clk_np);
+>> +
+>>  	return 0;
+>>  }
+>
+> [Severity: Medium]
+> Does this leak the scmi_clk_np device_node reference when SCMI_PROTOCOL_RESET
+> is missing?
+>
+> If scmi_find_proto(scmi, SCMI_PROTOCOL_CLOCK) succeeds but
+> scmi_find_proto(scmi, SCMI_PROTOCOL_RESET) returns NULL, probe jumps to
+> fallback without setting priv->scmi_clk_np, and the unconditional
+> retain_and_null_ptr(scmi_clk_np) at the end of probe prevents the __free()
+> cleanup from releasing scmi_clk_np. Using no_free_ptr(scmi_clk_np) when
+> assigning priv->scmi_clk_np would avoid retaining it on the fallback path.
+
+That won't help, as it won't be released on later failures.
+It should only be retained when everything succeeds, and the pointer
+was actually transferred to priv->scmi_clk_np.  Will fix in v7.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
