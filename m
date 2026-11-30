@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001944;
-	b=hkg/dykgU9VceKRNZ3LubdB4CqxhosCetbBXYfDTvbMJXppU98bnDFlAGqgAkh/2eqHz
-	 HkkOgfmiDtmpU01iYSm+qtbnI9j8AxEUzCT4h8xzJZ6qkaC7a/kOjXHb+IDWM0XfNabjD
-	 u+e9iDaLR/Ac++nwbbaa+oB4sog2RlAcQoJeYhOdSDRyRSAdOrFrMMkH0MnbvBZcgDKJb
-	 Zh1AY+5K+EN89epWBbeTsqSpgVNbBqQc6e1QPziPgCbtjbIzAJMTZfdiUBKhtIBuipML8
-	 l+Kf6RsZR6ujmRlYHqpwuuVTk3Y1iQ2uGN4dC+zFx3Knku7aUW47ErA8gVGRSmI5UAQ==
+	t=1796001947;
+	b=KR9TOaQpa+zCWgmBazE4K5AvMo9sboX7L1933XTxloAuO6wHB0LXCOaUuNwEZwIiu76J
+	 1ipzVh7kX51588uZa+MwoX4u9cJHe1UK+aASTehIugxKutQzI2SCd0zD5pBWDUGWHTelP
+	 6bj3/XXYC7DuqqDTJlFpN6uvbWOF0h1prlDkUJTHPSeKJfY2X6yU1VWXK1Kj4dGq6JYms
+	 fmtlpBhB+u114BPdndYpkYxeJef+egqTLVZaX+3GTGOPsrLsEonM/p30o8iKHhi5XVXd2
+	 m6BVmAOWrmwkLlklr+zfikZZIyIO+/0kNleANUVswEvwRXBXhbp+mIbOGeYnmg/xmYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001947;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g56+Yp2TKqJ5xV2s8BFdZoIDvKQ0/BGu0qh6iDTvIhE=;
-	b=xSC2Jqj5ODCjlWlwj2vGwhBwk8IP8atx2mnbs/vUUjW26WiU/cW1AqoB7WeusWauaogB
-	 8dtVaed4kSOIj+3j5/vwi4xOmCBgjghzCSGksu15PF2P6mVLgUqPXv9032XqJBocbYiVP
-	 Xpx5fdGzpUIAFAbqOSuT8zRzuouXeNTGWDMvmRAZGWoIcazr0ZN8VFSzdIwr13DwwF4kC
-	 87wbI681CSShnvoMLGn1VgncJw8eutgxALKgjVj/JHW1OJIswmD5GIRodaV9rDIEDO6k1
-	 8O6f2el27KQG/Zf7Ce1Dcvy7abDDx+vgtaM7wfHOGUW2tr+dzRoZa9hdfbCE0LJcUHg==
+	bh=66a2MIzjAaSXzv6cOesXGPZBge5lG7nS7LLHyDsUF3A=;
+	b=qWXOmzsWYh3la1d77nqhCu85NcfR1F+3McWFuvz1nqextnreijD+N/v9by/Be4W6Xqz7
+	 NlMxbyijUlHljORNF6qQhZYDigyLHesRIe57evHCOBqasVZv/B62yPEeexu7e+0+QPZQQ
+	 a6/45fru7eGgyc1zhMawSlM+N6cz47oWsfEGt00Cug+HNgNa6uaghkaTdtDSz/j53Hkmq
+	 1z9tzJZNP69HqffkBzq/CWF69dMs0+Nyl3rtGW90CBxt7fYuavSGEjZD86SO/uen71yzn
+	 +1Uh9RkwcY8ZpWxrWV2iOaE3cMqI+8hw4SXDsP1Y8P3+EJiE93y52ZOzxBOh4PDMuiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ryre5nSD;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEY9XZ7L;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66569606A339
-	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 01:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66569606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D34606A33A
+	for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 01:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D34606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ryre5nSD
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so8516264f8f.1
-        for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 17:25:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEY9XZ7L
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so93629915e9.2
+        for <linux-clk@vger.kernel.org>; Sun, 29 Nov 2026 17:25:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796001943; x=1796606743; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796001945; x=1796606745; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=g56+Yp2TKqJ5xV2s8BFdZoIDvKQ0/BGu0qh6iDTvIhE=;
-        b=ryre5nSDipCv1GZ2+fwVpXowhBg8fHiP7i6/lavxnEnP9ja1ihl0AJRWlS24/fcBAS
-         O09NWvA9swPl4nQbJERoxyYm6nd6/ISnQnBP4uuJHnbLs/9TqWpM8sKn37ZDDsZWXh+h
-         lfJ0TSszLt5wK/pZo5MKsUmyWIbiY9N1ecFPUkYO3Uhy3kV02yytz5yq6tE5zl6CStlb
-         vRHF0HNz9HR4RUmvbyDybgHltr/TWHhtCyqqpzRkOpVLvbhxZQaqY3Xh24cI6Q1/stv/
-         H4kRtDhqXkDoIQFYzrbqtlaK1ltqI/4Ih3wX57uHk9hVuwPC4TSVPkY5V8xNClREJjVt
-         BJYQ==
+        bh=66a2MIzjAaSXzv6cOesXGPZBge5lG7nS7LLHyDsUF3A=;
+        b=nEY9XZ7L9yZGnV47tyWzeTT99HJE3YAICGpua7lC4xDfSXKNkSWvqbq+nhE1cbgOuV
+         PE8Q7IL4Yk3Xeyd46CHljq8tUOUAL7hbeQDu+NLn00n9bClfGYMAG06P5SXM/0rPsXKY
+         MZmmDDA4g6g4b9cmcHGNzq2GnO0/fS9ymv95ddxJ2e1+pdbd4EE8ilfrEIFcmGULnFkC
+         hB/yLtQGgBJA2GwLdJLIxBFTInaLLtudZiigzFzKbfCbZo/m2dQWBG8WL4FUUX1qvDEh
+         N41wUv46Xjv3n2Eo7BF8RR1pDm7zeXOXGrRq58hheP5WSrkZDpl8Q4tS7btZfi1iQWiv
+         dJIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001943; x=1796606743;
+        d=1e100.net; s=20260707; t=1796001945; x=1796606745;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g56+Yp2TKqJ5xV2s8BFdZoIDvKQ0/BGu0qh6iDTvIhE=;
-        b=f7B+w6YxFMh0bft3hRYjk44GHPNDviz4TiKvQZFaRVKnLbDYldTeFcQC0T8extop7R
-         FYdRhqwT76s2XvvkwXlKvOuu4H2qP+/UXHQ2PFRU/RB2e9kV6CC2Pp/VrUTWj4+telDG
-         ZQyAlG6UOaJdc8/07qf2H4xCVQpwA5amfZqL2LxllNW4zfdJD1f0VrGRkFzixqUCJ1kG
-         fiY+vbgfbXfvYy5mgqE0lj4zP8N84vMubFzBfRsv3pF/DdYfa1wmpaRiymjZAqF+gBsy
-         8WIpKg8Pu16DfiMOWAHCv7Zu3gJJlnrCjTH9odFElrNx06J8RTLHknrHzHu5du0oRkZN
-         l1bQ==
-X-Forwarded-Encrypted: i=1; AL+hErFieSMaWsIpYHH9SEpg8q0++LTMSCY1mZhSfyJ2JixmOxFi6VlrPFHoya0FV+M3UYMsOtGkm9KSTrU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rp4LWpH8aLP+9BHXOOd24tqt/SryBhNUhHdA2XpPYyZhFagwB
-	f52sT8nia83+iqGC/eKs11UrJN3tTzNaUk4C9FZso4qzxrdqJ0Y55ZU0
-X-Gm-Gg: AZFdTZdxeNSnzlKgNomGmJk1WYgNqknwBLH9g8IddeLplCk9WcUSGGgUPtd60qBfLeR
-	0iOeJ5rkUiWN6U6mtS+Rqk+5MZXh2eGuQwRzbHKBYFQfM4lG5NbV25k8a5aVulJ2APLwYDA0gvj
-	Z4FNO/koAVq/MUw7fXGeTsTo+cnveD3X+pDW40WI9NAtG199dcxakZnn0/ff/iUNE5QFg9147m9
-	idtAio+vV/7JkRh1yQmDOFiTVNuKPLvSLgeehOURBdGJD9cBAHpDOjEToP5c3OcQJqTei+1SHMl
-	VUoGQbr4BMz9S3pIwDH/Rk8pyd9IsF1zvSqbBab95O8tXt5EdI9Vd8G/t1TPlEr3bCQfvKSj4JE
-	nu9D6r2n7aoQf0gpvRADxwBHRPdoSJfCAgUM7X+QDfPYJG7gOZYysGjmsJsnbA3qmEVCe3fainU
-	EkQJMVgBi3pSU5IKCg0qTjcfRHlaexn9dRwVN7jGCST9d+gHe3pDzOzo2qFhfEoUMQ23TcVQoxv
-	9JkU22ROluVr6502L4Noem0w/tP3JOhbmJ0n498UmGH7o/spLLTINTgYc5gZNc5jBxY2oUXsAlD
-	MDbOh889E8XPc1qN1eGzZzI93c0ca5/PI3tRXpCeH9KHjs3Wve+GX7AhXW2tPq45tMz0n415cN9
-	Vgc3+c6EHHKAC+f/69Q==
-X-Received: by 2002:a05:600c:1d2a:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bb88814031mr760432065e9.28.1796001942742;
-        Sun, 29 Nov 2026 17:25:42 -0800 (PST)
+        bh=66a2MIzjAaSXzv6cOesXGPZBge5lG7nS7LLHyDsUF3A=;
+        b=zm5yqKmuQD7IkcYaQ/vvHLsulbQ0/KedDIo0/5DsyZ8MRJwd9qmvKyHvVCyXjn6uqo
+         Xx650OwY/x4M0XzEPk6KuDTmymYkajswvphhzzwuF5DDxU+OSh9JuDaXbIiq8RAn84LA
+         AimS8auy6Cw+ZVTv3hLgqZpBTdRRNNYmCYKtXxnJ4NRtUTnZ07/pAz/jm5gP1x3UrOFH
+         Q62jKyBnOIOTtfAHpIeYHUFfGaXjmUmi8uF+qdZTnEqDhkipn5WEHq/T8tiuU2X99r8j
+         l13htmza7XRLwjUbcg2Wf+ilb1x/ec5uchakRnFox615DFz9O5s5zuyKZzfxscPYtpYP
+         QK3A==
+X-Forwarded-Encrypted: i=1; AL+hErFFLmcetMOWYZx4cuAWn6AE/rAwmEfFrV+0CFbaNepM0l5AV1genY2I+TMCQ9ShJIZGsb/ZLLFRTtg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VxhsUc9jBdGYo3Eoib+3VpuanPXPdVnx2fNrAAJscPkMujPvT
+	3NZlJOHvvqgWAel7KZhL2zETY6Iu4bEEOtp8ISPzz8LsNfil7HyMRpfG
+X-Gm-Gg: AZFdTZeZp76h0y4sqknjK+JH9LutwkxB3cn+RG+Ek2oQFU2p4opNtnhrgsyttj0Igd5
+	R+pCRyzAB+DClpSEFG3n5mbjyZe8TqYtdZvivGkYATwfxJfpf6T1VBd0+pr4E8Cc3NvALitkTp7
+	0997TLQRCsg1y69UCDP0RhoOxscWFr26TlLJT7WtvnM3JKsshIvXx+V3hp3aoSe4pCQkM9iV1Ug
+	wgCgCtlTI9/XxbBNZdn79UtRa+vZTjiTLesZUbvN22KPFYyD+OYkn8tZCE10otSmHdEbkUN8w4F
+	jaQCvdEqEFcsmK10hYXoeIKR62MlliXbNzKaXvU9cwRf8awbWmWK7EhzyXGV64mVkz33HKqcnMa
+	T1IAUbGHLcYpMN1IcRsXcImjq3hZY3ZRoKe2RlH7VyTwR0pOj+4AJNj4TGsIWL3FzjiycEaEK1L
+	tjETUc+vkql3+nrMyyWvN+PxU5N1P5LSBAb8pxcwo/KnAbuKYxpY/JFy1YqZ6NomT5wVxQNVwr/
+	bIDoo10ia0KJZBEB5ThrVtapBylNts6j9GJU1r3j4w5aCsXl2OWOk6n50wikuHqId3zLWuY76Bg
+	GFS62j4qKIwPtE0pMNoq4wCmatz9hezLWBFv7iEmNiGtaLMtXhT9QvFu1mUVTudll7gKDAfVoh+
+	b7TDz9OHNj9V9ZuPHHA==
+X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id 5b1f17b1804b1-4bb88938d38mr653756155e9.30.1796001945221;
+        Sun, 29 Nov 2026 17:25:45 -0800 (PST)
 Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm36833570f8f.54.2026.11.29.17.25.40
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm36833570f8f.54.2026.11.29.17.25.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:25:41 -0800 (PST)
+        Sun, 29 Nov 2026 17:25:44 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
@@ -91,11 +91,10 @@ To: Stephen Boyd <sboyd@kernel.org>,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v16 1/8] dt-bindings: clock: airoha: Document support for AN7583 clock
-Date: Mon, 30 Nov 2026 02:24:59 +0100
-Message-ID: <20261130012507.660547-2-ansuelsmth@gmail.com>
+Cc: Christian Marangi <ansuelsmth@gmail.com>
+Subject: [PATCH v16 2/8] clk: en7523: use devm variant for clk_hw_register and fixed clock
+Date: Mon, 30 Nov 2026 02:25:00 +0100
+Message-ID: <20261130012507.660547-3-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130012507.660547-1-ansuelsmth@gmail.com>
 References: <20261130012507.660547-1-ansuelsmth@gmail.com>
@@ -110,171 +109,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document support for Airoha AN7583 clock. This is based on the EN7523
-clock schema with the new requirement of the "airoha,chip-scu".
+Use devm variant for clk_hw_register and clk_hw_register_fixed_rate
+to correctly unregister the clocks on probe fails.
 
-The register for clock and reset for normal system and PCIe are scattered
-between the "SCU" and "chip SCU" registers (they are 2 different register
-block, the name is taken from the programming guide)
+This should never happen under normal condition but it's better to
+handle these cleanup.
 
-- Chip SCU provide register access to some clk gate and clk rate
-- SCU provide register for reset, PCIe clock, other clock gate and PHY
-  SERDES.
+While at it also switch to dev_err instead of pr_err for register clock
+functions.
 
-Upcoming and current airoha clock driver all follow this pattern of
-declaring one of the 2 register and use a sysconf for the other as the 2
-register block are tighlty coupled.
-
-EN7581 internally handle the syscon with a direct reference by the use of
-syscon_regmap_lookup_by_compatible while AN7583 wants to make this
-explicit in DT with the new "airoha,chip-scu" phandle.
-
-Similar to EN7581, also AN7583 permit the selection of the serdes line.
-
-Add additional binding for additional clock and reset lines.
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- .../bindings/clock/airoha,en7523-scu.yaml     | 26 ++++++++
- include/dt-bindings/clock/en7523-clk.h        |  3 +
- .../dt-bindings/reset/airoha,an7583-reset.h   | 65 +++++++++++++++++++
- 3 files changed, 94 insertions(+)
- create mode 100644 include/dt-bindings/reset/airoha,an7583-reset.h
+ drivers/clk/clk-en7523.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-index fc37786ac7ed..0d5f89187525 100644
---- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-+++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-@@ -31,6 +31,7 @@ properties:
-   compatible:
-     items:
-       - enum:
-+          - airoha,an7583-scu
-           - airoha,en7523-scu
-           - airoha,en7581-scu
-           - econet,en751221-scu
-@@ -57,12 +58,37 @@ properties:
-       available serdes port.
-     const: 1
+diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
+index b38d7b5dc0ac..ae34506ce211 100644
+--- a/drivers/clk/clk-en7523.c
++++ b/drivers/clk/clk-en7523.c
+@@ -651,7 +651,7 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
+ 	if (init.ops->unprepare)
+ 		init.ops->unprepare(&cg->hw);
  
-+  airoha,chip-scu:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: phandle to the Chip SCU providing the registers required
-+      for configuring and read the base clock sources, dividers  and
-+      clock gates.
-+
- required:
-   - compatible
-   - reg
-   - '#clock-cells'
+-	if (clk_hw_register(dev, &cg->hw))
++	if (devm_clk_hw_register(dev, &cg->hw))
+ 		return NULL;
  
- allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          const: airoha,an7583-scu
-+
-+    then:
-+      properties:
-+        reg:
-+          maxItems: 1
-+
-+      required:
-+        - airoha,chip-scu
-+        - '#reset-cells'
-+        - '#phy-cells'
-+
-+    else:
-+      properties:
-+        airoha,chip-scu: false
-+
-   - if:
-       properties:
-         compatible:
-diff --git a/include/dt-bindings/clock/en7523-clk.h b/include/dt-bindings/clock/en7523-clk.h
-index edfa64045f52..0fbbcb7b1b25 100644
---- a/include/dt-bindings/clock/en7523-clk.h
-+++ b/include/dt-bindings/clock/en7523-clk.h
-@@ -14,4 +14,7 @@
+ 	return &cg->hw;
+@@ -707,10 +707,10 @@ static void en7523_register_clocks(struct device *dev, struct clk_hw_onecell_dat
+ 		val = readl(base + reg);
+ 		rate /= en7523_get_div(desc, val);
  
- #define EN7581_CLK_EMMC		8
+-		hw = clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
++		hw = devm_clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
+ 		if (IS_ERR(hw)) {
+-			pr_err("Failed to register clk %s: %ld\n",
+-			       desc->name, PTR_ERR(hw));
++			dev_err(dev, "Failed to register clk %s: %ld\n",
++				desc->name, PTR_ERR(hw));
+ 			continue;
+ 		}
  
-+#define AN7583_CLK_MDIO0	9
-+#define AN7583_CLK_MDIO1	10
-+
- #endif /* _DT_BINDINGS_CLOCK_AIROHA_EN7523_H_ */
-diff --git a/include/dt-bindings/reset/airoha,an7583-reset.h b/include/dt-bindings/reset/airoha,an7583-reset.h
-new file mode 100644
-index 000000000000..433a5c6180bf
---- /dev/null
-+++ b/include/dt-bindings/reset/airoha,an7583-reset.h
-@@ -0,0 +1,65 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+/*
-+ * Copyright (c) 2024 AIROHA Inc
-+ * Author: Christian Marangi <ansuelsmth@gmail.com>
-+ */
-+
-+#ifndef __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7583_H_
-+#define __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7583_H_
-+
-+/* RST_CTRL2 */
-+#define AN7583_XPON_PHY_RST		 0
-+#define AN7583_GPON_OLT_RST		 1
-+#define AN7583_CPU_TIMER2_RST		 2
-+#define AN7583_HSUART_RST		 3
-+#define AN7583_UART4_RST		 4
-+#define AN7583_UART5_RST		 5
-+#define AN7583_I2C2_RST			 6
-+#define AN7583_XSI_MAC_RST		 7
-+#define AN7583_XSI_PHY_RST		 8
-+#define AN7583_NPU_RST			 9
-+#define AN7583_TRNG_MSTART_RST		10
-+#define AN7583_DUAL_HSI0_RST		11
-+#define AN7583_DUAL_HSI1_RST		12
-+#define AN7583_DUAL_HSI0_MAC_RST	13
-+#define AN7583_DUAL_HSI1_MAC_RST	14
-+#define AN7583_XPON_XFI_RST		15
-+#define AN7583_WDMA_RST			16
-+#define AN7583_WOE0_RST			17
-+#define AN7583_HSDMA_RST		18
-+#define AN7583_TDMA_RST			19
-+#define AN7583_EMMC_RST			20
-+#define AN7583_SOE_RST			21
-+#define AN7583_XFP_MAC_RST		22
-+#define AN7583_MDIO0_RST		23
-+#define AN7583_MDIO1_RST		24
-+/* RST_CTRL1 */
-+#define AN7583_PCM1_ZSI_ISI_RST		25
-+#define AN7583_FE_PDMA_RST		26
-+#define AN7583_FE_QDMA_RST		27
-+#define AN7583_PCM_SPIWP_RST		28
-+#define AN7583_CRYPTO_RST		29
-+#define AN7583_TIMER_RST		30
-+#define AN7583_PCM1_RST			31
-+#define AN7583_UART_RST			32
-+#define AN7583_GPIO_RST			33
-+#define AN7583_GDMA_RST			34
-+#define AN7583_I2C_MASTER_RST		35
-+#define AN7583_PCM2_ZSI_ISI_RST		36
-+#define AN7583_SFC_RST			37
-+#define AN7583_UART2_RST		38
-+#define AN7583_GDMP_RST			39
-+#define AN7583_FE_RST			40
-+#define AN7583_USB_HOST_P0_RST		41
-+#define AN7583_GSW_RST			42
-+#define AN7583_SFC2_PCM_RST		43
-+#define AN7583_PCIE0_RST		44
-+#define AN7583_PCIE1_RST		45
-+#define AN7583_CPU_TIMER_RST		46
-+#define AN7583_PCIE_HB_RST		47
-+#define AN7583_XPON_MAC_RST		48
-+/* RST_PCIC */
-+#define AN7583_PCIC_PERSTOUT0_RST	49
-+#define AN7583_PCIC_PERSTOUT1_RST	50
-+
-+#endif /* __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7583_H_ */
+@@ -755,24 +755,24 @@ static void en7581_register_clocks(struct device *dev, struct clk_hw_onecell_dat
+ 
+ 		err = regmap_read(map, desc->base_reg, &val);
+ 		if (err) {
+-			pr_err("Failed reading fixed clk rate %s: %d\n",
+-			       desc->name, err);
++			dev_err(dev, "Failed reading fixed clk rate %s: %d\n",
++				desc->name, err);
+ 			continue;
+ 		}
+ 		rate = en7523_get_base_rate(desc, val);
+ 
+ 		err = regmap_read(map, reg, &val);
+ 		if (err) {
+-			pr_err("Failed reading fixed clk div %s: %d\n",
+-			       desc->name, err);
++			dev_err(dev, "Failed reading fixed clk div %s: %d\n",
++				desc->name, err);
+ 			continue;
+ 		}
+ 		rate /= en7523_get_div(desc, val);
+ 
+-		hw = clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
++		hw = devm_clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
+ 		if (IS_ERR(hw)) {
+-			pr_err("Failed to register clk %s: %ld\n",
+-			       desc->name, PTR_ERR(hw));
++			dev_err(dev, "Failed to register clk %s: %ld\n",
++				desc->name, PTR_ERR(hw));
+ 			continue;
+ 		}
+ 
+@@ -1103,9 +1103,9 @@ static void en751221_try_register_clk(struct device *dev, int key,
+ 	if (WARN_ON_ONCE(key >= EN751221_MAX_CLKS))
+ 		return;
+ 
+-	hw = clk_hw_register_fixed_rate(dev, name, NULL, 0, rate);
++	hw = devm_clk_hw_register_fixed_rate(dev, name, NULL, 0, rate);
+ 	if (IS_ERR(hw))
+-		pr_err("Failed to register clk %s: %pe\n", name, hw);
++		dev_err(dev, "Failed to register clk %s: %pe\n", name, hw);
+ 	else
+ 		clk_data->hws[key] = hw;
+ }
 -- 
 2.55.0
 
