@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796004712;
-	b=qeWHuyq+dv9aRhIYOZyDIzfg/HuP1a8J1/U1lVwU48iztTOWbQkdq48iyfuYD+xoplaJ
-	 yDgqc4Bc1DOojoEuHGf//PxBbPL2dTk1ECb+t8N0jUHwp7FXwoK/lBdjICE8ADGjSB0mM
-	 eu3+zwjZnen5RrDDcF0ZLxerYs1440iyBaYANggfm9Ssb6oGf38GGkfelIysf+T1JQxwI
-	 eh5sPg9CnbHeejeGLGK5RWCF1TOzwmqs5B8emz5sdTF5E4ZStHlRABRhNu5WXcnoroVsl
-	 sruB7z72gWrC95h/xc3CMGUNvbcnirNMU9TEk2gwAxrJtlcNz0CKKOhmFEb5DMbhnGQ==
+	b=R4/DJhRqnmQvunIxdxr4ivGElkPPrb+5hzMil2U3rB4D8aDf7Ht6gI2kXF68rJa+DV2b
+	 MLUeEiim2b1SYgib5GjOKJqDKSGpvdYVk7T9tD+nWuyt/NmKJa1L43JJRB6X8nIa4j3xS
+	 dGQCXudKJRjKqVIOFd7miupIRp0A7Rz3dPYbmpG+eJHHjDd7Zc6a03+yItaZgjpdUAO7V
+	 oYP/pFi3zstM52uvXN7izvblCPIRa4Ak8G1guRFaiQgq205bi8snF8uVyq2pm7zKBAtZg
+	 sM4argyIFGCpRz384FYyKxK2jUiwPfMR/vIdULHb9Vfg1/1APrZk+W5RM48P71JYBzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eSPDGHYpFNwdmQ36Eq9PfVBtuUCaUFES9HKKrHdBePk=;
-	b=PqYKHw4iWzCp/Gv+gGamRRX3yhD+4i2qahLqjk4ODKAOnFr34vxxErkDsoF9Pc1o0D6u
-	 vPRt54a2pOkGLUb4pFnA97YVQxmqTfzLZxmbAjRS9q1Qy9EISHJ+MEJ0ZQ83o90NitykF
-	 Wj6VuyOOlK6oyNLmGR5MwujVqIE2nbpOXgfyAAHbwWnLVnL+YhtBY6/kiKyx562AGSU+y
-	 q2AG/4pLyuNc7On5L6bjaXFuorhnxP6DhgIcTjZZXWPMa6wk8iiN0B112pzXx/VjzzVIV
-	 h/l5a+BlLsr1V8CzyLOJPIjWc17ZWLVsHnxrdvPL55ksBdYKC2JWU10yVZb6Rgiy78Q==
+	bh=npIUxjq1jUWwONZ2IWbIAM5DTw7cwqbCk+mqGoTy5Gw=;
+	b=ZURYSck3eQSJ3NcIoGRLP28RiOVFvIVJ4sU+BnCcy0n73DJ4BEB4izqwkfbzWue+zZCF
+	 LvFL+DlcOqtOlR+OWNXCMoUsuCyHzLckBvXAE8q4JoJ048OgxgemVhEtGv03RNaty8pKU
+	 AnarLAKtbxycDGZ9u1hS5O40OoldgtopUHGr1XReXCFvRCozVDG0J8jt1MQ8+8+7N19gv
+	 Yak6FklVVdK4JwDjsy4tVKAexc/GquDrCG0xO8PNVtnoNt82nXzUIkPWKG0vs2cU29cUI
+	 GSTRrudeBYK0j0Xt9jUWBZ1FGn17Dncz/CXiJGAHzbUli/kq0D7dYhsiNo2wlzMh37Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihuj4GJf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOkMdy0W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E17606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9633C606A336;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihuj4GJf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D1E1F0089B;
-	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOkMdy0W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62F461F00919;
+	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796004712;
-	bh=eSPDGHYpFNwdmQ36Eq9PfVBtuUCaUFES9HKKrHdBePk=;
+	bh=npIUxjq1jUWwONZ2IWbIAM5DTw7cwqbCk+mqGoTy5Gw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ihuj4GJfywn0n9Jg3+48tdxBPDuh6twY4gTc2HaAT/1yfuXfBb+t3jezMaO0AiDEw
-	 KlwaoMQc6+BO0VLiouF+EgABmLODbU/c9CGRnfwKICfyOhtWIKT5o81Ygfj+B5MhIz
-	 qcOIfPYvmOn83hNyfH9PqQJFo7PKJNb6lN0RCHdwMKmti2q0GzUpyoONOkvAH6dqdd
-	 KJk1O7Dl/kFytXOudajsnaojCfgOKqqt646YM85N6HyM76GbhKt5d8/wrhhfiP/c+n
-	 FQJ+3oJGaDtGxqhGRhGJpAHBVO0h1628BcUknFYSmm5ua6/c4A5ErIvJ2cJ/l7Bnmy
-	 3c5yhiVrPyGCQ==
-Date: Mon, 30 Nov 2026 03:11:48 +0100
+	b=cOkMdy0WgOHEa2q9Dtd0gTjYrbJ/s7AYJJ0VqL7Td1MwXO72jw5elPcZJ5zEin7Af
+	 hx3N7bi/UrqNEMAlzvA8QvLfkCH8GfRY+9dPcJ3aCdECmUgwJ3o3oFY7Ne3AEOLppX
+	 JSD6rB5EmNt0Uzb55D9vO86fJnsM3LjrMDUEOfnesm20+rH7NKtLSNGqoIrdL/pNBw
+	 k8qfTO7E9lYDfLGIqM90GtbftGhkm0b3E9vtmkpCr9oDfTxGBMf1cTMjg70wbIPTyf
+	 eP3aJts3f+TxPCo4tSlO//KEa8wlerLdFqJxI5M5sPeVVHpfxEx1CbvqWD/Br1HgaK
+	 oH1UWJMivdNIw==
+Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>, linux-clk@vger.kernel.org, 
-	Stephen Boyd <sboyd@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org, 
-	Chanwoo Choi <cw00.choi@samsung.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Peter Griffin <peter.griffin@linaro.org>
-Subject: Re: [PATCH] clk: samsung: exynos-arm64: Propagate CMU resume clock
- errors
-Message-ID: <20261130-little-succinct-herring-73c2dc@quoll>
-References: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	linux-clk@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
+	Brian Masney <bmasney+clk@redhat.com>, Peng Fan <peng.fan@nxp.com>, 
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev
+Subject: Re: [PATCH] clk: imx5: Check the IIM clock before reading the i.MX53
+ revision
+Message-ID: <20261130-screeching-unbiased-earthworm-d758d5@quoll>
+References: <179598034195.2.4863762640537317638.pattern-ext-124.21@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,31 +63,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
+In-Reply-To: <179598034195.2.4863762640537317638.pattern-ext-124.21@gmail.com>
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> When runtime PM resumes a suspended Exynos5433 audio CMU, enabling
-> fout_aud_pll can return -ETIMEDOUT if the PLL fails to lock. The
-> resume callback ignores the error and can restore registers without
-> the required clock. It then reports success to runtime PM, allowing
-> a later suspend to release a clock reference that resume never acquired.
+> During i.MX53 device-tree boot, mx53_clocks_init() reads the silicon
+> revision from the IIM after calling clk_prepare_enable(). The IIM gate
+> registration can return an error pointer that clk_prepare() dereferences.
+> If a valid clock fails to prepare or enable, the callback still reads
+> the IIM without acquiring its clock and then attempts an unmatched
+> disable and unprepare.
 > 
-> Return the error from clk_prepare_enable() before enabling temporary
-> parent clocks or restoring registers. The clock framework rolls back
-> preparation if enable fails. On success, the callback keeps its clock
-> reference until suspend.
+> Use the existing registration diagnostic and skip the revision read
+> when the IIM gate failed to register. Log prepare or enable failures,
+> and read the revision and release the clock only after a successful
+> acquisition. Continue USB and UART clock setup in all cases.
 > 
-> Verification included static
-> review of the clock and PM paths, ARM64 builds of the Exynos clock
-> objects with and without CONFIG_PM_SLEEP, and the kernel patch style
-> check. Runtime and hardware reproduction were not performed.
+> Verified the control flow by source
+> inspection, cross-built clk-imx5.o with ARM imx_v6_v7_defconfig, and ran
+> git diff --check and checkpatch. No runtime or hardware reproduction
+> was performed.
 > 
-> Fixes: 523d3de41f02 ("clk: samsung: exynos5433: Add support for runtime PM")
+> Fixes: b8d4176fa59e ("ARM i.MX5: implement clocks using common clock framework")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/clk/samsung/clk-exynos-arm64.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
+>  drivers/clk/imx/clk-imx5.c | 15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
