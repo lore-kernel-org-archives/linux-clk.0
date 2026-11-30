@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050304;
-	b=Iw/ZdGHR6Q7Tqmqtfp+CAIwiw+92LKF2w/czuv1bJXbHKpE2tZ8Wwzz6A9GN7sMQq+9G
-	 xBmqnv4lVIuZGoK/kEgzqk25zfg3HMAsIEHFppuUDo48oMe1zGa3RrFcfMCEvmHWVojPR
-	 wkMbKav+Xj2xd7UGgeV/OiqQ8hAWz9Or89X+qkjOntk5ujX7sTj5uODM3p+CnVY4269c4
-	 RY9zC4o1tQeMMGI3RaNArfA1ViO/PUNZrQvgN11M5lJFrY2ESn+juP790lKTtdwieZ29O
-	 oyaTDi2bBmPLVr0dijwkj1jSXmgeZKUu3DhnE74pTVz0zcUNWTc1KNaryShVDw7BQhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050304;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
-	b=O6DGfzTPH65VH088ZJAAaOlwM5rBN1zJdTwAhgfKA19U9WeuYMoWNsewxPiRCalo+jp4
-	 xBzt3Wckud1C9oPlQYS2RQGvzeo0YqJVP3mZ4jl1GKJ9IP3KTBUlDCJx3ZBb6ZhG55Nez
-	 O3EegATD+9EmpBy9nzO6Qrb3jbeDFh7kXOt1BCAVsTKiArlFyKlC4/5FnBpJHOTpPgIZG
-	 9rJFOBtFegEM3FVbgqCJOp9kd+Leps4jA7lN5k9Jj4mQxKIPrU50ELJUMzaXUZX9vJKn+
-	 ggFmg1mdkGG0LVi9HmpC+rFaCG/yBLGPTa07E5Bf8cgN6W6okuCVXVMvpmZCUX3Lw/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052755;
+	b=X9FIYdg+Vdvjeq9Ka1ltnfrK++JHVIzfn4UErmExGEqa6LBfI2XGAbomjxLuG+TmVd8e
+	 XwfldZk1hRtKndhnybfWj7We/fTHsI1x8tUmWbQEr/PZgI1jXZKUlVbkeozTYGnfkCvDV
+	 hjFHuJ8YLPpJN+T889H7qk9MopZaFD2WEpBBLLyTjRC77Jh7K+EKpvO8PUgUVavmsdavv
+	 D02efnF7NM3oxB0Y7QQqFyH/5sTEIVO/E7cuBCSv5XC+UFfBu/O0uU1cg0oSmAdQNOwTo
+	 LUAGieOjpBykgPJYUZ7Q/eecupMqYK2IVOjWcV7pWeVTgnQAQFl10NsI7TPgsg07zLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052755;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OxpOKKfnrk1cwicA6tk5QljYzhffhP8qqz6hVvVmUg4=;
+	b=wUhjriCSQL+mImWC1ESzP4Xbj5Xok/8x6Y0KjsRzw4WejycAtWPWG8vV17GMWiTgW1Oj
+	 G6nqZHqclU2RpntVjDo8usdUHmwUHPNHQFl9X0Q/6Lk6BM6W6PslnqZ5BTERVyys1cR1X
+	 5H0JjGet+hzmnBAcbeBMw/48bbDX0/EHFrghg4K0B10YY/K3xlu7d4lPoDXoWMVgvoEGA
+	 bgi5AWrO96a7VndlogaHhmAf26VRq555hNb0bzpg9zBwpMaS0Wugs+YEizdYroe40lbF0
+	 5vZs/J0l1uuoCaqsudI9aOxpBROtqP1cSgKVz10dazFoOUGsAXdiIHdZTvMkQmwKF2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xmUxA3D7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.19
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010019.outbound.protection.outlook.com [52.101.69.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B22606A31C;
-	Mon, 30 Nov 2026 14:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6824606A33B;
+	Mon, 30 Nov 2026 15:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6824606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7455B1F00897;
-	Mon, 30 Nov 2026 14:51:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050303;
-	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RFK+z7hZuMt0nxMTWMaqWfpSz7oazcA6ScUWrpF75PmZwslpoYQ3CPYLPaU2VsfKH
-	 Hxv1P/ljSw7N/btsW++TKQ34+hralfh9kq7k2a3eIZwkY4F+uoqXRgMGq49e4hkocs
-	 IOQbYebgPY8keMyaMJo6R3+5PaAc3HGYqJTpZUF+9sAIe8fq8YG+M4C+e4TwOuzEYm
-	 OYgvWqaC67IffIeDmm8UPLVFW1elqCcM3xo/Nf42h7Fo/MEsNvwQSbjL9QxA7CwQ/N
-	 WmxLdcQ3nchBxGOCE86/G+8NgZPECYswjdXGCyObrMJTf54NtmMirjbtSkDq2W8Adm
-	 uiZxBAQ33q7vg==
-Date: Mon, 30 Nov 2026 14:51:38 +0000
-From: Lee Jones <lee@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thomas Abraham <thomas.ab@samsung.com>,
-	Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before
- registering notifier
-Message-ID: <20261130145138.GB90630@joneslee-mac.roam.internal>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-6-lee@kernel.org>
- <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xmUxA3D7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eLJClZFLrF0TR3lvWhSWU+57mB1/NW5go4WuNwLBqIugiM8Qb/W3FxD+sLzu0gFhxG1e5BQsTTJBeeotYychrnveR/txyu50aQaV5X6BislWbXCVbveWhFDPQDOxMnaSmvwxXkw0fVViFKnpu3Jdmpv3UpYX41s+wCx0KrI13bhOvZkNZIMTdz2IvL+Xxval3Tvq8h9ZFzXfUts3OhjRvYtCoxRfzAHXEg2t6ApemvoVUhxzbrp3R2r2PoFcRMhzZQBlww2Kk1gNT3Kisi2c/mudu5v7bnse8bxpl0Nn/M/+ZPlw8iYIBEPzNw3HSIodvj61ngLcfS1tR8ePUEbwsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OxpOKKfnrk1cwicA6tk5QljYzhffhP8qqz6hVvVmUg4=;
+ b=E5EhBNlAEiFOnxa1sRAxPeXthkpk02ElB6jZ4UdcDSqXUDv2xbGV7WzUBI/zjSgFunlMtmOv4FbG7lmzjOTr7KjMbDcXRRSq+Tm/OoKpZiOxzQbHZD0uJ2oKOETAHHgWzNbG8TarKN+uIgSYsuJdPaJC7Ouvog09KJOHwDTD6plRW5rAtpWMAyyELZXMuPZMS27oES7oEpSqj2lU8p3yaBmxZUdOvqc3CQUnp48cVeHIdWDW2e2lQBag4j2mjZhMqWIRUhY5zGxQ7SvSuqenEpMg4kRSSkLyn02ZeFPL/LE4YupaPLfdihAEai8Hg/wySpQwjqui15wi9mq8AfaJrA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OxpOKKfnrk1cwicA6tk5QljYzhffhP8qqz6hVvVmUg4=;
+ b=xmUxA3D7NbBofdwl5ebzLgJxne9ZSccWwpmRd0UW0KnXk29qBQ5/9KW0G+Lq/1apl8FPhw62ms/VzNXJ62+HZ3EoP34Z+fMj62vauWZhO2OojmaHD2Wr32MOyTaWAssK0f6uQh1afaxEUJC6CBIfUA3tcUE2ZrZXDhOCb4pMnmRnXNef0H9Vi/z67GSEVbisx0Z4PxNL39iiHH3Ut/qqeDmOotGiiryQ3BR1rLXXnqpJceVrc39eYCUKj2mgzs4RtozXhOcjE809+m3utFoEiO0RY2IHXcwppvMnmw6C56dISzYQZHsNmaHMDsX3GZMZssHoxapeo5dItng4gU7lrA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21) by DB9PR04MB9353.eurprd04.prod.outlook.com
+ (2603:10a6:10:36d::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 15:32:31 +0000
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06]) by AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:32:31 +0000
+Date: Mon, 30 Nov 2026 09:32:24 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: abelvesa@kernel.org, peng.fan@nxp.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, Frank.Li@nxp.com,
+	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
+	linux-clk@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] clk: imx8ulp: select REGMAP_MMIO
+Message-ID: <aw2XCMRUjQ5rFX4G@SMW015318>
+References: <20261130130348.78719-1-hppiscas@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130130348.78719-1-hppiscas@163.com>
+X-ClientProxiedBy: CPBP307CA0013.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:2::17) To AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -65,83 +98,99 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMBPR04MB12445:EE_|DB9PR04MB9353:EE_
+X-MS-Office365-Filtering-Correlation-Id: e1674a38-0f1c-43b1-a2bf-08df4ef72644
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|19092799006|1800799024|366016|7416014|376014|261009223027099003|22082099003|18002099003|10067099003|56012099006|11063799006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	MH5WXXsaDaBgbB45DFV83LQBGL4gBZLg9C5b3PY46XJKUSP2VpvMuVrkEAMFV1w8suZgPGH42vf5vo1ZDdEsvOSBgY+2bi+0TFFNks4sBQLgntzLs+R6rHudYfhYctooWb1zRNejM9DdcRBywhV71bYB8kenjLmEAMAUDak5G/5eLz5zIKmH8TfVVpZTb7VufHHGZq/1EmgKjFYFOgdecor0WWDoDjtM7qKMtBXhWFZpchevzUt45cI61/klzScjMBtAh/l/7gEvhKdPrKUSEN15mu2G0BOoty+mJOgtzmWrJPqWdmLy6LyUKsgerB1jwpVTwxfd7c4WypbjGNuH3SKE+fmq/jHyDzqS2XF//reB0N/OkhORt4BXk69QU9V4q2x54pu/lUz77v529et65qDkwQ5JeNnHVqAp5geB/R0DdC1dYdkH8PsvsghjjP3t4TBcWyasci77OlzNohSrwRrjlCXVLylNFOD8uhXEuNM3vW9gkPPBX8qmKqI4PEUcd3oVkad7rZnIbnRmR5p4I2oa/ZzRKue/6wkPfsp+4XK86QHb9VbkRSwrIn1L+45rVAeIhQoeuyZl4twybIpTL+KkSLQNNMAKZX4H384iJko5OCKduHycM9ueTJh/Ejjuo5OzvyWZoVS5cipmal8byan8/EbjQpFRvtU45Ahs2So=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMBPR04MB12445.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(1800799024)(366016)(7416014)(376014)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?CXTmei2XxdOSkYivlvs2boKZ7iM34w3jRGdixYHX9nGsTat2CJsVspsKIyEz?=
+ =?us-ascii?Q?TkqXMAWmLag9sw0l48tFqghEpnDfRJguLizJwTROJz61uPZ+uMwQEz56NoZl?=
+ =?us-ascii?Q?AA6aDb1ApZnrmohROdYN7jfqVGXO6KjoZpDfLOUIkQPf5KgPyCScAw+bAAhJ?=
+ =?us-ascii?Q?1Kv7sOML9BY+xN00a79IxR3LyPyXAFVT6GAjlc32F0cw5IJ61yZVua2U5kiv?=
+ =?us-ascii?Q?SFvmic7REdntOvBZnammndq1eVJTy6C65op7Z2H1U+l/5YinV9Fs/+s0xz/c?=
+ =?us-ascii?Q?bgwq4/Rz++dbFdOSrOO0qrXfK0TU49Phi87v/kz5ZpAe5QeFSPMUGuiVafex?=
+ =?us-ascii?Q?jkJ6cOyEfmmnwF2u1Vef93JiUcjJNJUbk/fPRwyCP6a+4WPI/750iXX9Jbiu?=
+ =?us-ascii?Q?T3inRMoiHPpBcECsEkxanM6rF0PSc0KWFd1vj643op2rTSyAr/rVdgEhddPO?=
+ =?us-ascii?Q?J5vyLvgIuwyTn+rUDmNSyH256nwDWi3fTF/n3MsW5J9zrJjSuztWeu/5bpPS?=
+ =?us-ascii?Q?K+pcg33ZftSHKVo8OM4laTIaVFE/fRZp/CbgXJ26Y8uPp1C/DyDL8Fz2XfSs?=
+ =?us-ascii?Q?Ydrrb41xKSOcw8oiJlzIChqgTyDLOF0rBZDOL8/LHrgEIZKFNNuJX3B1vLOf?=
+ =?us-ascii?Q?rVVjAxYZuEFjip9Kj0yusViBCaf5YU5cH3lEKVbxMtbC5vFDylps3mxurph3?=
+ =?us-ascii?Q?B969M2w//xugIrlCVfwHFGW5XH1cl1pKpi8Ol2M7mozOIfW0rrT7oBtBtUhW?=
+ =?us-ascii?Q?S9XawbiAa5Bi7vYM5F2k6R6CeTKxtcl0SOwboJotlsS1QL96+rzdmntYJl5a?=
+ =?us-ascii?Q?8ajVms4wUKJU0ZuwtjzqPC0gk3H14io+K+bcIM1cqBAm1+SdKWNrDHkuOGdS?=
+ =?us-ascii?Q?B/XD1yKtsKxLsoEkA650b+98qopNlcv0HDT1jbDzeYJSJ7mz0xtzEc56U9RK?=
+ =?us-ascii?Q?7EPBJhRUYOmtZ/yuOkjqsC+zzoIbXjCnSHup9ARO+Cx9KJC8jhNfmuhsn6GM?=
+ =?us-ascii?Q?b78DoAs7jAiHjedwWB+L/Bb4UR1V7fgNsXffUpgfREBZpb4qWclgTcVCURn4?=
+ =?us-ascii?Q?B881DxaCPhC+xHQzECTtaV85fiUkjhIGH7Nxa9oJO6lpprto+OJLiD4x9guO?=
+ =?us-ascii?Q?i+wN9Gu65ZD2fCUhnWoecIPxGSW7L8W33fDtbVJpY8sFbgGO94awK8ch7FI9?=
+ =?us-ascii?Q?SkydiDh1k0FICo3KzDHDN3hlPU84j6zuvonuftfxKtPSzCKczWL50VlQFoBC?=
+ =?us-ascii?Q?wtGT4R4AbNfLOH36XYbQaw+Hkb65GXXU8mzi42K/a6MWi8oFePeHDyqPaYRW?=
+ =?us-ascii?Q?4lcMxQZD6N9PsCK4wuCbdJ+We74rekbGO6xpUnmGr/wjUWGg5ZssFQd7OHlZ?=
+ =?us-ascii?Q?yDytShiVrM6KzUY3QAg30sh2ZauRkKxe0M+BKvkdbZC+r26/ORKKYehKmcJT?=
+ =?us-ascii?Q?OL+ExScKgqgnlFhV3hTsY8hyUzwonOjT5iAf+D1T4Kxw1U9KOSgeYey2ol/a?=
+ =?us-ascii?Q?Qzd4R5ebH31DziMNuPjxf00R27RI6Q5My47TEgU3JUybxJP4xvACC7IpJFIh?=
+ =?us-ascii?Q?VuX4uKbaYXY/9xMb4i7wHiUJM3xDwneyABxJBZyUy39/QbxG/NQnqFYfTDV9?=
+ =?us-ascii?Q?DYmRs1dIJIir2mz0fYMKQXz0lAUaYl+QVEJuXn1uHoes4g229O1BiOlaE8mO?=
+ =?us-ascii?Q?zy8J9AvgMWa2Q+WKPK2QzwXMxxZQwC5z8yqj+mGPeYq951YLRkgg/OwIkaat?=
+ =?us-ascii?Q?iKzH9rqaY+r7+e+h8ETvDulLIVKiWq60wr/z4Wnvsbur+DOUe4h+?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e1674a38-0f1c-43b1-a2bf-08df4ef72644
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB12445.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:32:31.8067
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FsfX35J2IwloazobS7zQ3eGqxyr8+iIcm1kpEkbicPe/Hcd50OFlf7LrHCz4eKgnv3xhw4XqSXe1j5HU/1lj9olmgqkLALq5N/hxU8r+PAnALuOykwaNNErPTBgxivE6
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9353
 
-On Sun, 29 Nov 2026, Heiko Stuebner wrote:
+On Mon, Nov 30, 2026 at 09:03:48PM +0800, Pengpeng Hou wrote:
+> [You don't often get email from hppiscas@163.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> clk-imx8ulp-sim-lpav.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but CLK_IMX8ULP does not select
+> REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
+>
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: fdc1dc7dd53b ("clk: imx: add driver for imx8ulp's sim lpav")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> ---
+> AI assistance: gpt 5 (patch preparation and review).
 
-> Am Freitag, 27. November 2026, 20:25:29 Mitteleuropäische Normalzeit schrieb Lee Jones:
-> > rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
-> > allocating cpuclk->rate_table, and on clk_register() failure frees
-> > cpuclk->rate_table before unregistering the notifier.  A concurrent
-> > parent rate change can therefore observe a NULL rate_table while
-> > rate_count is already non-zero, or dereference the freed rate_table
-> > before clk_notifier_unregister() completes.
-> > 
-> > Allocate and populate cpuclk->rate_table before calling
-> > clk_notifier_register(), and reverse the error-path teardown so the
-> > notifier is unregistered before cpuclk->rate_table is freed.
-> > 
-> > Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
-> > Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245ccd06
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
-> >  1 file changed, 13 insertions(+), 13 deletions(-)
-> > 
-> > diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cpu.c
-> > index eb6b8b878e4d..27d5b6f6987d 100644
-> > --- a/drivers/clk/rockchip/clk-cpu.c
-> > +++ b/drivers/clk/rockchip/clk-cpu.c
-> > @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const char *name,
-> >  		goto free_alt_parent;
-> >  	}
-> >  
-> > -	ret = clk_notifier_register(clk, &cpuclk->clk_nb);
-> > -	if (ret) {
-> > -		pr_err("%s: failed to register clock notifier for %s\n",
-> > -				__func__, name);
-> > -		goto free_alt_parent;
-> > -	}
-> > -
-> >  	if (nrates > 0) {
-> > -		cpuclk->rate_count = nrates;
-> >  		cpuclk->rate_table = kmemdup_array(rates, nrates, sizeof(*rates),
-> >  						   GFP_KERNEL);
-> >  		if (!cpuclk->rate_table) {
-> >  			ret = -ENOMEM;
-> > -			goto unregister_notifier;
-> > +			goto free_alt_parent;
-> >  		}
-> > +		cpuclk->rate_count = nrates;
-> > +	}
-> > +
-> > +	ret = clk_notifier_register(clk, &cpuclk->clk_nb);
-> > +	if (ret) {
-> > +		pr_err("%s: failed to register clock notifier for %s\n",
-> > +		       __func__, name);
-> > +		goto free_rate_table;
-> >  	}
-> >  
-> >  	cclk = clk_register(NULL, &cpuclk->hw);
-> >  	if (IS_ERR(cclk)) {
-> > -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
-> > +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
-> >  		ret = PTR_ERR(cclk);
-> > -		goto free_rate_table;
-> > +		goto unregister_notifier;
-> >  	}
-> >  
-> >  	return cclk;
-> 
-> nothing against this patch, but it's interesting that sashiko did not
-> notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
-> pattern?
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-I have 59 clk fixes to work my way through.  Perhaps it's one of those?
-
--- 
-Lee Jones
+>
+>  drivers/clk/imx/Kconfig | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/clk/imx/Kconfig b/drivers/clk/imx/Kconfig
+> index b292e7c..c27e0cb 100644
+> --- a/drivers/clk/imx/Kconfig
+> +++ b/drivers/clk/imx/Kconfig
+> @@ -106,6 +106,7 @@ config CLK_IMX8ULP
+>         depends on ARCH_MXC || COMPILE_TEST
+>         select MXC_CLK
+>         select AUXILIARY_BUS
+> +       select REGMAP_MMIO
+>         help
+>             Build the driver for i.MX8ULP CCM Clock Driver
+>
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+>
+>
