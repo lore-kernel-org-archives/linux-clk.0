@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054450;
-	b=U21EQQPWf/frfv7klh9iR3trQv08Q4dN3TBQnzX+jUq7E7212rCIAK0a/s5TzYk4P97Q
-	 JcgitA6zdj0bG8RDRXzzkHleqFxo+3g3b8t32ipG/CyT6sW/7IQGjq5MYDap8NM6eBWbT
-	 DsgX16GkTR1KCT1ICqD4KG/AhlJjLUFylqJ4LkuOsvNBM6mM0LDBMTNYcv7paOHFwJIsN
-	 ynV0TS83DG5XtOwffsOAZxjKQABcf0vd2sehyp04vi3Pf5mcbBsvERkgQ62md3x8RFbNm
-	 lnGKwSqyDWoadxqqUfl5UHi3aCD3bDPSgUJ47NbNmpTGdUaqBjsme4G6gc8WMG8gBpg==
+	t=1796055006;
+	b=fFSx07kUuFmZd+r26AQQk/vP53UJWnOHcrvgpfuDx9f4UiemCLWgWsUkwt6Ua9YjWkVC
+	 0WJPvO9RsUIUxp+cHMC/CjSQ+bAwZPM7gBQepm+jKDSLE6wda0P6UrR/71BMyzi7Pcvmb
+	 mTE2pY9hbAKHPtEjKeJTYiQ5PMdW17ru2YJlgUQyaqZcBkWkUZMuakEzndqcVzk9EWLPB
+	 qmoSy4Y6N4mvGY7rnIBmmr/slOiAxgZwYGDnHE4NHpJcEcpN7hFhxw6CUcxdokaFpAZ0O
+	 UlOSe0JoO9wcLWEccMq5xegCPh0mzTV2FkC+2FiN7YbuMvQFvtimKhRjncRfxIHg0og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055006;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 User-Agent;
-	bh=s0AKTdJpDG0q0zWX9H5NR3KRQ5Jnjmuf7r/Pcx5Zwxc=;
-	b=BphyeZkkWrlGh2bQqHD4NX4y80jkQva86r1Ze0g583PSnF09Esv8lKpsvd/JVMM7iaKt
-	 0RiXU5QI0QRlQ0Ke6OeSsb8HuyZ0JVYWD+bGjxQi6Ix9pFaxUrT1KfATIw/QJUS18y5b4
-	 OscMEvA0rS+qLEw/vkF1/MpLlICQ0qk69s76NRgtwinhJz4M1NhNZfMiSI/RH9CwqA9Vu
-	 GVdq7ET72nIhQfWfsk+mNbmZHbMilKtdUbEMKw/IK/r5BWeHzhkgyY1TZIE0iW23MWSZu
-	 +cJPdPmjrR4juwPht2vnH1g44ujuYpU3bT3VHuiJR0oP2Jw2YyrLSSwotC9CVro1uhA==
+	bh=47Wl+PhIR9IdnsGX/u67nUI6t8ehqQovmBrRDNyjCJA=;
+	b=q355uenARtq05q7CK+iFzOBxqkRdN13jlosAkq4Mqyvqo8qtFK6iC+Kf8JayuyhPcr5A
+	 zoXclZzEjg6ODjNG8d9yLXh6W5LUF6E0nCkGuy/W+/7QrrXucprpq439+KZ1zOlwLkROJ
+	 aJ42GSbKMzPc0h2q7z9o6Kr5AJJL29TtuBcma1nImiIp8PZbAULtJdjKomtPE6qJeed6T
+	 IsTNdzJEKyEaFkPM3azWVQrwPKzD4FKWkoLGcybMwTW/uaAbMHqrndDJeFy9pKROh7SB8
+	 kwWRRKqqaV56Sa752snYicfBdUFFH/IBHqkVLakILISgc8ZtSDKpouK5fi8a1bPjM2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQYy+FX5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bipHGv1S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772FE606A31C;
-	Mon, 30 Nov 2026 16:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A938606A31C;
+	Mon, 30 Nov 2026 16:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQYy+FX5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308A61F000C1;
-	Mon, 30 Nov 2026 16:00:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bipHGv1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902311F000C1;
+	Mon, 30 Nov 2026 16:10:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054450;
-	bh=s0AKTdJpDG0q0zWX9H5NR3KRQ5Jnjmuf7r/Pcx5Zwxc=;
+	s=k20260515; t=1796055005;
+	bh=47Wl+PhIR9IdnsGX/u67nUI6t8ehqQovmBrRDNyjCJA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VQYy+FX5INVQfN4tryCLSDDDxXhrPCZaWKQTNZNhaDRGHHVSlFXxCtw8w2btZ+iLg
-	 0Clo6rn5l/6XGJOxT3QhAzYy9hqCv2pZAORiJxwU1q/0vS/3xnCIGzs5dKkNe6vlxI
-	 eHqMHl8FZlOFSascDzZl3aULzmFe453hfbN1YsIn5n/4J/noL6PWvESf+u68ugLuiV
-	 ltrYACaXHRYTtv9SVhSP6XCGu8gKnYGNSfq1bHZosKNuYC7k8obGLBrypYoTlzMdM9
-	 BzWhEac57DCX9336dBhNmdTn9VbL0fr06XwJtfYqrkg7qnRGkKqRsTgh/Tst9WgFD9
-	 pJSv5exWExT8Q==
-Date: Mon, 30 Nov 2026 11:00:48 -0500
+	b=bipHGv1SE6rxPpk75hL8qcPfiVZy7N2LK0N1zcJNbSYtLJv4ZHInXJwzVObicRM2n
+	 Fil9pyfBDj9hW3SRLjTbR4JuOIrC937Okw4mK/+Hs3GlQsK90CrgUtfdxrcKkls/LK
+	 u4O3kPt3ZwMu23QBdyNRGAj6cvZLko0mvrxFObbL4nx77tZ6Flb6DQk68HSL6p8WPC
+	 bDdXOsk4zv2yizASpRxbvVI1iEjtu1W/X6zvF01HnFgxpdK1IeKrQanTTAOx2nb5a6
+	 k89Zd5PxVaQbZKuSbmUCiDlCT9OZDnRnlOvpWlzDgF0/QkSzYVVLwLYRgHFit0J+ol
+	 kvahBDhBDVoTA==
+Date: Mon, 30 Nov 2026 11:10:03 -0500
 From: Brian Masney <masneyb@kernel.org>
-To: Yixun Lan <dlan@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>, linux-clk@vger.kernel.org,
-	spacemit@lists.linux.dev, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [GIT PULL] clk: spacemit: Updates for v7.5
-Message-ID: <aw2dsMThVEsIAlaP@x1g10>
-References: <20261130105353-GKA66602@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>
+Subject: Re: [GIT PULL] Qualcomm clock fixes for v7.4
+Message-ID: <aw2f2899fZRKVz1M@x1g10>
+References: <20261126194442.8026-1-andersson@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,16 +62,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130105353-GKA66602@kernel.org>
+In-Reply-To: <20261126194442.8026-1-andersson@kernel.org>
 User-Agent: Mutt/2.4.3 (2026-10-09)
 
-On Mon, Nov 30, 2026 at 10:53:53AM +0000, Yixun Lan wrote:
-> Hi Brian,
-> 
->    Please pull SpacemiT's clock changes for v7.5. It adds support
-> for registering pmdomain auxiliary driver via spacemit ccu framework.
-> 
-> Yixun Lan
+On Thu, Nov 26, 2026 at 08:44:41PM +0100, Bjorn Andersson wrote:
 > 
 > The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
@@ -79,22 +73,34 @@ On Mon, Nov 30, 2026 at 10:53:53AM +0000, Yixun Lan wrote:
 > 
 > are available in the Git repository at:
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git/ tags/spacemit-clk-for-7.5-1
+>   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-clk-fixes-for-7.4
 > 
-> for you to fetch changes up to a2aa2b526090cad0199bda2fcf713f25cb15dd18:
+> for you to fetch changes up to 60521e4ff9e7f1b41758f387842d73667a7f0410:
 > 
->   clk: spacemit: register pm domain auxiliary driver (2026-11-18 22:22:01 +0000)
-> 
-> ----------------------------------------------------------------
-> RISC-V SpacemiT clock changes for 7.5
-> 
-> - Support register aux power domain driver
+>   clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs (2026-11-07 18:13:36 -0600)
 > 
 > ----------------------------------------------------------------
-> Yixun Lan (2):
->       clk: spacemit: rename to generic ccu aux register function
->       clk: spacemit: register pm domain auxiliary driver
+> Qualcomm clock fixes for v7.4
+> 
+> Fix Glymur GCC power domain handling for PCIe and USB.
+> 
+> - Use collapse voting for PCIe and PCIe PHY power domains shared with
+>   other masters, including domains enabled by boot firmware.
+> - Retain USB and USB PHY power domains to preserve configuration and
+>   fix USB host controller resume from suspend.
+> 
+> ----------------------------------------------------------------
+> Jagadeesh Kona (1):
+>       clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
+> 
+> Taniya Das (1):
+>       clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs
+> 
+>  drivers/clk/qcom/gcc-glymur.c | 46 +++++++++++++++++++++++++++++++++----------
+>  1 file changed, 36 insertions(+), 10 deletions(-)
 
-Pulled into clk-next
+Pulled into clk-fixes.
+
+I'll send these to Linus today.
 
 Brian
