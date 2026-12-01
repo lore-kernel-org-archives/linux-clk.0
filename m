@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118154;
-	b=4daN24Y9Me9gvTs209KdwkKPQQeBWWbRoS0QnmuYz/Ev16x0+i/rxlcCajEGuxwrgz34
-	 g3ppfxFJHbowP8EbhvsT4tyHZ0xEEH+1VqdhacSKKHLOq9rH66lje+AmlFBf9SssjzuPK
-	 OXQIQbL+ZOrvlODi/k0uZA4Nd4Zs1KuVR0DIT4gcn8Ry3PGEYYpD+2VDbd+LTGhCHoUSw
-	 /+JQ3l0npJE4C8JtHiH9PfuuFoqp/v6cCeGEAu1hx5AK16zD52Y4EbUwmHdl06K/Nqzns
-	 L/0DqG1nMvKL2hTRSSeAlQIFo3mamvHhN7RmqexHV8AesASSBM5M26pVP996EzdlfyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118154;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tqICkVXQSRhhGjys89mHAdujm05FnpCGCRERI2E6w5E=;
-	b=lnIpOFi0pvyzsAEB8r9nV4vTCNs5GmK84vWSN7861LQfTw42PgLNSdcbchYkdLqW8svw
-	 aS5CqENABJI4D4HKZu/zAERZ5f7CJFSn+VLk235O6lYQeukbDgBP8CCtRO/XQhkOL1Wfa
-	 t+QsGdgeNwEn424Qe4v+WYH4NqWNSLm/k/j16M3yWKMDF+Y/RqfxsuB1/wV2oyrdzKhGG
-	 fAGDTLxXBeaJ1+18E/I+2j4bC6+V9nJdgE8JySP3sXE8PVtdA0fARVyq4eFt2pD86TEo0
-	 dvEXllnNEzkk4S0/55VX32qUgfcA1XgwpfAbOUycxpZGs57jaKuBW+yakM+LkCzaryA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=grimler.se;
-	spf=pass smtp.mailfrom=grimler.se;
-	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R;
-	arc=none smtp.remote-ip=91.218.175.91
-Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796119758;
+	b=oWP0UGPPYznpUefTwwAViO/KO1h5yCXd7ZEcdXwpXYZvcC5VLBiEnDJkhRYEIUbDQeRh
+	 QrdKZyP/gjoSOucoAujSx628FCCQDk3C2oKYGrIgFPuppXLswt7BAfbrVDWuIDt1olU97
+	 k+l57OLE/eIhbteUi+k5DBgyfsTIwzw9Wpb9H1fiavk+AaGQbyjRKP0QOTk0EgWzyA/C2
+	 YFXYpRwo1dwlwtEDyfTulWrInd9mTrA2WqbMs0xz1nKxxXG6YB1CXoGfsBxZJ2MG1VIXG
+	 fJF1D4d20t5ulO4aTnKshDvfqIEa5sTWGj6xokqwSN9oPQkUDgPwEJceIc4Ghu9tYXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119758;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=sB+hY0+tcleHXDcsZyuITTAiyKza5QtR5z63DRgtCRqh/5Tc++9M8Sxatnee0+p5V17t
+	 KwWzLevqANoYUZgGmpJZn8Wiguu3UoyXVohceYeEBz1o5wqeRkAr2ycE1DuG5ejfL8c0j
+	 PcmRBIqQB2J0+HBiyaOKvL/qeffRE3Zit7KkAdjp4IFBDIvHByRo2tYmxLzLoQ4ALvVhU
+	 JdaGKESbIlADgy1GzHk0jvoX42BA/OgzkJlLPe0epN8rqgPkvpE/ZJrD5ZVUnSl1UMfwX
+	 nD410Ax6LywH4pjI1sb2ualdZDIhpCEaoRt5weJGaeTQ7yReBzLr5KXk8VoLqDrhxPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C93CD606A325
-	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 09:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C93CD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BDB606A32C;
+	Tue,  1 Dec 2026 10:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BDB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R
-X-Envelope-To: linux-clk@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gs3WCXp6mTQu7tNAIGyTnp+psB9VLnDZi2g+WXtkRDc=;
- c=simple/simple; d=grimler.se;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796118150; v=1; x=1796722950;
- b=fR0Uxz8RaR7w/Fe4IQhzhcr0G5jMt448OKqteb3PmiWZZQFurdSZo2NyWSF2rd1v0TTaLX1N
- gGiWJZnRo98SryNd8WOTQ72QKWTITIjrZBrUmJiD9K76UWzJaDZw32E3YOETMoMCV/HKGsPobeH
- ivVm0xst+M1sCllBBpcrnbCE=
-X-Envelope-To: linux-clk@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id df96065ac6f939be;
-	Tue, 01 Dec 2026 09:42:30 +0000
-X-Mizu-Trace-ID: df96065ac6f939be
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 1 Dec 2026 10:42:26 +0100
-From: Henrik Grimler <henrik@grimler.se>
-To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for
- 650, 700 and 750 MHz
-Message-ID: <20261201094226.GA817@localhost>
-References: <gab995302678.0.1795335886363@nirvanahyj.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 185E7200EA6;
+	Tue, 01 Dec 2026 11:09:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=GKuRV5S6Zvkk6KuZquCY3grintWIDiAdhTadTtFW3tzx2BLCcU0skaWEaWQrX01ihLGfQ1
+	CXr5MCe6ZLUjk9l4OSPOiaPEc8ruMUbyfsJknbDFnCPknAUaE6eQCe2U9wFklUbc31R+Wr
+	Rb0GztU+AiG9wiZVVMz4KIWW35FgrWNSNOMn4xDOYZEGftzFmdZ8kat1gWF8Oiyn9ZbBR0
+	JNZVasQiZEi0aQ6D7Io24wWl2S5qwqoJZpEg52T9Ij7deak2obg3m8I8SMM10A5ZTRGCUU
+	NZN9FxP5JpUSo9aYxfMKa38GQ8FsEZDSX+n3G2jj4YI+B3LSfJI4tObIYjOHyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=Wrg2kmW2w9GTM0YSp4pGAEMZnRsjSMUDNuwp+Id5Hiqw4CeSkJ1+5CcEzJs2GaIxhK705b
+	sZ33pqdnQyrIz5guWu++tHoeQGeMzvIkymhznauMrHdK1/1Yo1n0vtflhwE7umU/hIrP9i
+	HyL7ne7V4v+WjPD2792hNYLLh7IB3WMsi31iE9NRbQlOFmcn7dvS6Oark6IYEHyA3PlZtZ
+	22pCSNun8qVVXPt2gEfCYLOGEDuQoSTD5jeEUOLCzl4HoDTMDVD8lk6T1FY1JMlkrF8SeX
+	ibZGFcotXOgbtPBtQOsCX1RlA3IxxjfxDTQcwk33BZK4ewvr+XfItjY6qqseHQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119755; a=rsa-sha256;
+	cv=none;
+	b=NCgahtfpJVYA3NU26ltMGB2RoMwCA5NMxfQuDERMKtv+AWKA6lYEtLptjf6v0aOCwS31iY
+	DpYwgZQGWHMPf6nZ2NV/eV0eUg86BT9dKaae0uTdObKbBCF2oSemrreNCZwr19jaGAnErn
+	zGZoeeuPK1z+l7kR05eonh+GJW9Zq4sJ1+jRTlViIJhustyGcU/5KJGHLSm8aWpnPGSsv/
+	YontjTXBM2tkzLF9fa3LkBDgoUi6Y9cD+eNSjtKKptRjy1mLIXyGgMbPIH3Yemd5Mhd0gJ
+	Emv55BqIBg9+7QjrKI/rOjgR6hSNTKoNhtbI4Z4spIK24n+8b1XugqlQjlvg0A==
+Message-ID: <dc8e2ba48d182c8ff9654611d61a97299b7a5856.camel@pengutronix.de>
+Subject: Re: [PATCH v2 06/14] phy: allwinner: Add Allwinner A733 USB 2.0 PHY
+ driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Alastair D'Silva <alastair@d-silva.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
+ <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
+ Holland	 <samuel@sholland.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,  Mathias Nyman
+ <mathias.nyman@intel.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Enzo Adriano
+	 <enzo.adriano.code@gmail.com>, Vinicius Pedrosa
+	 <vinicius.eduardo.pedrosa@gmail.com>, linux-phy@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 11:09:14 +0100
+In-Reply-To: <20261130053428.253765-7-alastair@d-silva.org>
+References: <20261130053428.253765-1-alastair@d-silva.org>
+	 <20261130053428.253765-7-alastair@d-silva.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -72,91 +107,36 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <gab995302678.0.1795335886363@nirvanahyj.com>
 
-Hi Young-Jun,
+On Mo, 2026-11-30 at 16:34 +1100, Alastair D'Silva wrote:
+> Add USB 2.0 PHY driver for the Allwinner A733 DWC3 controller.
+>=20
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  drivers/phy/allwinner/Kconfig            |  12 ++
+>  drivers/phy/allwinner/Makefile           |   1 +
+>  drivers/phy/allwinner/phy-sun60i-u2phy.c | 232 +++++++++++++++++++++++
+>  3 files changed, 245 insertions(+)
+>  create mode 100644 drivers/phy/allwinner/phy-sun60i-u2phy.c
+>=20
+> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
+g
+> index 7518c4b5c379..f8dc4931378b 100644
+> --- a/drivers/phy/allwinner/Kconfig
+> +++ b/drivers/phy/allwinner/Kconfig
+> @@ -68,3 +68,15 @@ config PHY_SUN60I_COMBOPHY
+>  	help
+>  	  Enable this to support the SerDes ComboPHY controller on
+>  	  Allwinner A733 SoCs.
+> +
+> +config PHY_SUN60I_U2PHY
+> +	tristate "Allwinner A733 USB 2.0 PHY driver"
+> +	depends on ARCH_SUNXI || COMPILE_TEST
+> +	depends on HAS_IOMEM && COMMON_CLK && OF
+> +	depends on RESET_CONTROLLER
 
-On Sun, Nov 22, 2026 at 05:24:46PM +0900, Young-Jun Hong wrote:
-> Hi Henrik,
-> 
-> 
-> Thanks for the review, and sorry for the slow reply.
-> 
-> On Fri, Nov 06, 2026 at 03:45:36PM +0100, Henrik Grimler wrote:
-> > What you mean with "using the same P/M/S style as the APLL rows"?
-> 
-> That wording is too loose, sorry. Let me explain how the rows were
-> chosen.
+Drop the dependency on RESET_CONTROLLER, this is only needed for reset
+controller drivers. The consumer API functions have stubs.
 
-[ ... ]
-
-> > Was it tested by a human?
-> 
-> Yes. The code was generated by Claude Code, but I set the direction of
-> the experiments, looked at the results myself, and repeated the runs on
-> my ARTIK 10 board until the results held up.
-> 
-> Some background: I am evaluating the ARTIK 10 (Exynos 5422) as a
-> small compute board. Starting from its factory Fedora image, I moved
-> it to Debian and tuned it for benchmarking, with Claude Code writing
-> most of the scripts and configuration changes. I defined the
-> experiments and how to validate them, analyzed the results myself,
-> and accepted a change only after it reproduced across repeated runs
-> on the board. For this patch, that means the clk_summary readings and
-> the fixed-clock GPU runs described below.
-
-Thanks for explaining.
-
-> > Do you have any references, like vendor kernel sources, to back up
-> > these choices of dividers and scalar?
-> 
-> Not from a vendor kernel for this SoC: the ones I found for the Exynos
-> 5422 (Hardkernel's ODROID-XU3/XU4 3.10 and 6.1 trees) also stop the VPLL
-> table at 600 MHz, and the mainline VPLL table (b92981de92cb, 2019) does
-> not say where its values came from.
-> 
-> The closest reference is in mainline. clk-exynos5260.c (d39e55e06371,
-> Samsung, 2014) has one table that it applies to all pll_2550 PLLs of
-> that SoC, including its G3D_PLL. It contains 700 MHz = 175, 3, 1 (the
-> same row as here), S = 1 rows from 633 to 1200 MHz (VCO 1266 to 2400
-> MHz), and the 1300 and 1500 MHz rows (325, 6, 0 and 250, 4, 0). So a
-> Samsung-written G3D PLL table on the same PLL type already runs the VCO
-> at 1300 to 1500 MHz with S = 1. The vendor 3.10 tree for the 5422 also
-> uses S = 1 on other pll_2550 instances (IPLL 666 MHz = P 4, M 222,
-> S 1; SPLL 800 MHz = P 3, M 200, S 1). I do not have the user manual,
-> so I have not checked the rows against its PLL limits.
-> 
-> On the board, clk_summary reports fout_vpll at 650, 700 and 750 MHz,
-> and GPU throughput follows the clock: between a fixed 600 MHz and a
-> fixed 750 MHz, an OpenCL mad4 loop goes from 31.1 to 38.7 GFLOPS and an
-> fp64 loop from 11.2 to 13.9 GFLOPS (ratio 1.24 for both; 1.25
-> expected).
-> 
-> In v2 I will change the 750 MHz row to 250, 4, 1 (the M/P of the
-> 1500 MHz row of the pll_2550 table): same VCO and output, Fref 6
-> instead of 12 MHz, so all three rows reuse an existing M/P pair. I ran
-> that row on the board: fout_vpll and the GPU clock read 750 MHz, the
-> fixed clock results match the old row (fp64 13.8-14.0 GFLOPS at 750
-> MHz, 11.1 at 600 MHz), and a devfreq run between all OPPs showed no GPU
-> faults. The 650 MHz row (325, 6, 1) passed the same test (fp64 12.0
-> GFLOPS). The v2 changelog also describes the clock path and where the
-> values come from.
-
-In my opinion the values should be backed by some usermanual, or at
-least get some sort of ack from Samsung, to try to ensure the values
-will work in all edge cases. It is great that you have tested it, but
-I do not trust that values generated by an LLM, if it cannot provide
-references.
-
-Best regards,
-Henrik Grimler
-
-> Best regards,
-> YJ
-> 
-> -- 
-> Young-Jun Hong from Hiworks
-
-
+regards
+Philipp
