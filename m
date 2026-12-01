@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796154288;
-	b=r69KRbEMdxrdv4lrx/E8qgnWJr0dRuWoiKgDh0He+xozVU3Y5GbmmgYYCoVwuluVNWM+
-	 sSaJKUd57mp2ryooU07wSSLa5B0jkrZIyCarowyBY+NWuzx9bWW8I5Vz3hEUHruVpmQBT
-	 T0msCEtajYGDxOzso7nb3J3LEtFZYHNGhpI2LHbEs6dtUkOfgG4DRWYSPGEqOe0Dqu5WD
-	 hPwC4TOc5xIAfFSIhmYIIoIOxEPJydam1KBTP4tim5rY/Kh6UP7nJqBZABlVQMFFeGXbu
-	 DTXNA/TNsbNMiZgdYclhqB2fMqIOYEVb/aLBJlIWkJmijt4SSOoVPMPIwrOWYz0G1Pw==
+	t=1796154293;
+	b=HqMOiuaA7lHpgfUaibbZm402vUWqHROvQJ5dkhc1FpuB4c0gv7B16ptP61noE2DUbRQm
+	 TXMy0MRsmL0yYxEFnHDjwQMqRw0lWlh0h0UHar3+8nb9NQL5WBJGtFV6T2RWu5DIRnBUX
+	 LZYpxzRwzCMEbSieO9q99S6HejrdShyD29K+wFqHT4C/Yv+xs7h9KnWopYixr0P0jHnl9
+	 15LJEp9Ezc4Qt2J26wFWT72gOtq4XILt5oYwgmifPPTyaTsBV60tjihqyqZKsY9u9ojO8
+	 +KQFaXYYGAI9Oy3DK85KZ4rnrMa9GHw0JGlR8IC1djavzl0YFsySTDzOtHxaNlOXzVA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154293;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
-	b=rydSRJUCPiIoSyh7bOixEeCMUR+QliTkp2+AuOJGSLNWvGAHab2MTQjvsIQoluW9iK8u
-	 3/KutvkS6RfEe4tzixTz1CGXaOkHFRozz2poqHZuGMJ4vu5VRR5U4+6USsIdrq9XhXcfL
-	 A8EwpHnlP7t2t2Ch/l1esx3qYhZOltle2XL9httj4mD/xiVvBzS62qI6HUShpAtkO5zep
-	 Pt1DTfbYgllnJH5G0iFN4RNg7Vc4mBCgEGIo6Y/aQRfETRll9GxlEHRVkHVzQkOAvanep
-	 w+dupLqmBSIuE025mWkLc2Fu07q+whkT4Ekq4XN4oIvTHxnjbJIFHA42MTcUZ6coEPw==
+	bh=fu+i9B8I7C0Ojy1aauYY59ocTQoAfS2CTafBu4GXbrY=;
+	b=oo8rQHnE+Dakqc8YkN4zqhBDAAnzZiSQfytdioTt+BhPbYYf59YwPXSkAuCJQHlnmyzd
+	 W6309jdm6+6/RreACmPf80SZGrIFBaVnsjJycfxTrw9D6Ii2PxBzhgx49cvUTcLxiOIWo
+	 BP0dJQkVt6Z+mru7N3DsUo8ClK72/A0ggVhPkUdZbYtAtIK4ybHFB0VLnX8RefqOc0Iuh
+	 Qt8QgWY3ZAtQka65KsWLlHvsMkxtJuEtHxMBnshI5WQ7BBrnG9rTXkJj+XB2BsVHZ6nq8
+	 1IlUhCZcNP3XlRwM7HpeQ04QpaUteSN+gtgp7qrqnEbeCIHTsP0umKcH2gB8256MtPQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eC/VvE7a";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E51606A32A;
-	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234A260A2628;
+	Tue,  1 Dec 2026 19:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eC/VvE7a
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796154288;
-	b=i+ipMi/JdsG112c9KJ7XISiO6ImU2R8fS9eQ3/x9LSjiadSnZFNtePyOtoFbxs1Ot0FO
-	 BG8BAntPE43HhPSVg8YlJsydLhtlCYp5K0Gf60FWZd+CnqHE7SgZZ7KslNicpk/cp4d5H
-	 ygxdAYpyaaO7XITgAwI750j7O3d3rI+xs43lnkUYWeQZEEr1QytRkhkWYVkKiFDNIgkkN
-	 39SSQYejiOH+t9eo/rtZRj/oj5NYrsCn2jspmjnlX9nzfwEnmvlSO+QQsQpZYhLY/u/VF
-	 vM7a4Jap1DlXTvpYt7rE9UZXW+8JNcPBH9oKRhnXx5SfFLNX12p/TcDcjNUuy3UCSTA==
+	t=1796154292;
+	b=GSrNrzChxV5xiiJiA4ueQZkzk60IcIMHpzanTDRMwpOWmbJbccdNRsTRsIkIB0pZATdt
+	 vqHy84wnNNtm0BfQgK8/U9gxg4Qe9PVFSedG99Cs5uhXTr22T6cxhVK8SLqXX6WQRWw76
+	 uNPq54aiqmPADny0cZDcJ2VruFDKIMmqAfn6jj6/45E/cdDFDhipgp8wtAY2AYpesF199
+	 nWWvUtXIVg0vURxXjTJZxLNui6tgo6CkiaYVf0V7a0aCoc4A2Cnh/Daq2uM0MKBIgdrXG
+	 dDti9uVtOtU/7+iJj+SYi5Of+9bZxwv1OUNIkJzVM+vxTeKVxpnEkuz5226pcrHt5Ew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796154288;
+	c=relaxed/relaxed; t=1796154292;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
-	b=02P9Pvm2Os6uOEOBD5YDO/l72fwGaLogZwbFhptoRaB6Ar6Z7DEGs8Wt16ZF1rKlUiVw
-	 cMCr9tMOjHJrU1TsKUsYDIpDNUsw/cFVvLBzrnHljvCmRzd6yjdvZOct0Rpqjp8KY5n/E
-	 IUNwFK2mwuSQ0/hc9at9oFHOjMl9fbbqw2mUkNhDLhimbledPEPh5sDD/cZsiwpL1K2bj
-	 +n1o7YOEvZzQfQSdqo+U8xCJGmQgIrxWXyclOol4MPTMa/YTw9/ZI2VTLrfpYd/brLfh4
-	 2Wm1Lh5fYPrMim0Y6olwioIovDmwhN7wLr5+vwR33S1g9ru4kO7rh+cukhlm4IEE79w==
+	bh=fu+i9B8I7C0Ojy1aauYY59ocTQoAfS2CTafBu4GXbrY=;
+	b=VKT6x+1GODWnLJUaLraKW133tVBMl8Ob0XcS6lBrMwpDdaoRKTaq0ML5Sd3IzhDh6s7Z
+	 XaU+dn2f2nnRxIQihlu8tuaYQ6Z7A7WBNuPVwJCId6GGTJS9kVxOLEwErFudP2AUlFcbw
+	 QCHKvhcGws62Zxz8w3EYL6YEiYKntS/Q/xwkpi3WOwXlxpZevpop/n7fWH+Sd3h4jqaeu
+	 0xpQsg8xHzyyWd/wsoItT4MN6L/5iqiXA50SlMbrN4NyBVdB5uWs2RibXg0CjINMjH398
+	 SQf5F9R276U+f0OX9r8hoegxGfPhBHLIYNoSyEVZeIIYHyTu8Cwt6Wx90MFQZHTVfVA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04DC21F0089B;
+	by smtp.kernel.org (Postfix) with ESMTPS id DFDFA1F008A0;
 	Tue,  1 Dec 2026 19:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154288;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	s=k20260515; t=1796154292;
+	bh=fu+i9B8I7C0Ojy1aauYY59ocTQoAfS2CTafBu4GXbrY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OBBJOuG2Rc+DJ/tWHWoKkUA94XVQaBK60VACK1ml045B8e+f2rbsfbIOu+UWxRvHY
-	 fshSOnR/DZJRVs9xb1sk68Y48Qb1/WodjZanTZqw9KMfBP0bvDrThfmkQ+KjrJ2Ptw
-	 wHyELozxdCQ6QwHwO2M/YccmoUyqpbaLlWgFrGNAnY9v3Fm9egnbrmF5FhrYcubl92
-	 OPn3L+E9ijzSSYNxAxtpKNFT0ZTsQvaozhfpbNMdfukWbM7Ilrmi4ZvOL2XXng5qBW
-	 wVUZaOBMl//qYBEU4HcJ5VKGzhNHndahanW/8Xfc0566ZfwY/Hval+rgI+eX1NGIQR
-	 ISKpHx2OdBJxQ==
+	b=eC/VvE7aH2eN4bfORg0y+GaXftrvFy2RaPm3r/oA0CtHohYAhGi899465Y0Ia8XSl
+	 SRbW4/gc19nbuStfUPczzhv93SHq1yoOaFlzhKR/Y/GiMNontxLpJM0G7jZkeF4ehQ
+	 myJJTtLB4L58KkY+7w8jwG7yenfuO0r28+PvsslKsB+jTPYwyDZgFKQNK88KMt9/mI
+	 m7Uh2uxKRwo/B5RVHvSpLcWr7oIn77pf4ePVdyCXyAyL165w4cpLhA06C+FfE9z3wg
+	 HLzijji+8k0MjKuUA3ScCuSJNeWISG6FKLbJWrFN7fiOxos7Fcyte5SwzChkANdmOY
+	 Z1+xvH3TnZNvg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 813154F03F;
+	by lkml.kernel.org (Postfix) with ESMTP id D41684F047;
 	Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Tue, 01 Dec 2026 22:43:46 +0300
-Subject: [PATCH v9 4/8] dt-bindings: clock: qcom,a53pll: Add MSM8952
- compatible
+Date: Tue, 01 Dec 2026 22:43:48 +0300
+Subject: [PATCH v9 6/8] dt-bindings: remoteproc: qcom: adsp: Add MSM8952
+ ADSP compatible
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-msm8952-initial-support-v9-4-06eea7c97f69@mainlining.org>
+Message-Id: <20261201-msm8952-initial-support-v9-6-06eea7c97f69@mainlining.org>
 References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
@@ -116,11 +116,11 @@ Cc: David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org,
  Muzaffer Kadir <muzafferkadir@mainlining.org>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=1455;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=1785;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=ZxzVc819a1JakrVgnSnjMRnsK86k0KqpBEnwlvVkoLc=;
- b=fCp4gmcAC/jhg+wH7G2SNieXHBVs62GsLijOU1K3neotZyhAYkdgNnxmaGQwFNsjUG+ymOO6B
- yctvX2abD7zBp4rsIT5QGboFK48O0T8yZTvnGPMGQSuAZ5VRdd1xw+S
+ bh=wpqVMr5fwe5Z16ddkZnbACKFNbo/0MVtRLCZxMsU+yE=;
+ b=ixI8OmIlzEaXtp6bnByUC/br15H1XfvWMDe3EJB9OMjnrxZXMIPqo6eNSrTk47I4odSnXLLYO
+ AK/7L8HL/WxDKx7nsPCNhojiWcveFTfqg/8+lkw2BN1J2Fso76eBUGt
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
@@ -131,47 +131,55 @@ Content-Transfer-Encoding: 7bit
 
 From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-Document the a53pll found on MSM8952.
+Document the ADSP remoteproc found on the MSM8952.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
- .../devicetree/bindings/clock/qcom,a53pll.yaml     | 25 +++++++++++++---------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ .../devicetree/bindings/remoteproc/qcom,adsp.yaml  | 33 +++++++++++++---------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-index 1eec77e75a0a..4abfaa24bc71 100644
---- a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-@@ -15,16 +15,21 @@ description:
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
+index 6cac1f77993b..4398e808b908 100644
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
+@@ -15,20 +15,25 @@ description:
  
  properties:
    compatible:
 -    enum:
--      - qcom,ipq5018-a53pll
--      - qcom,ipq5210-a53pll
--      - qcom,ipq5332-a53pll
--      - qcom,ipq6018-a53pll
--      - qcom,ipq8074-a53pll
--      - qcom,ipq9574-a73pll
--      - qcom,msm8226-a7pll
--      - qcom,msm8916-a53pll
--      - qcom,msm8939-a53pll
+-      - qcom,msm8226-adsp-pil
+-      - qcom,msm8953-adsp-pil
+-      - qcom,msm8974-adsp-pil
+-      - qcom,msm8996-adsp-pil
+-      - qcom,msm8996-slpi-pil
+-      - qcom,msm8998-adsp-pas
+-      - qcom,msm8998-slpi-pas
+-      - qcom,sdm660-adsp-pas
+-      - qcom,sdm660-cdsp-pas
+-      - qcom,sdm670-adsp-pas
+-      - qcom,sdm845-adsp-pas
+-      - qcom,sdm845-cdsp-pas
+-      - qcom,sdm845-slpi-pas
 +    oneOf:
 +      - enum:
-+          - qcom,ipq5018-a53pll
-+          - qcom,ipq5210-a53pll
-+          - qcom,ipq5332-a53pll
-+          - qcom,ipq6018-a53pll
-+          - qcom,ipq8074-a53pll
-+          - qcom,ipq9574-a73pll
-+          - qcom,msm8226-a7pll
-+          - qcom,msm8916-a53pll
-+          - qcom,msm8939-a53pll
++          - qcom,msm8226-adsp-pil
++          - qcom,msm8953-adsp-pil
++          - qcom,msm8974-adsp-pil
++          - qcom,msm8996-adsp-pil
++          - qcom,msm8996-slpi-pil
++          - qcom,msm8998-adsp-pas
++          - qcom,msm8998-slpi-pas
++          - qcom,sdm660-adsp-pas
++          - qcom,sdm660-cdsp-pas
++          - qcom,sdm670-adsp-pas
++          - qcom,sdm845-adsp-pas
++          - qcom,sdm845-cdsp-pas
++          - qcom,sdm845-slpi-pas
 +      - items:
 +          - enum:
-+              - qcom,msm8952-a53pll
-+          - const: qcom,msm8939-a53pll
++              - qcom,msm8952-adsp-pil
++          - const: qcom,msm8996-adsp-pil
  
    reg:
      maxItems: 1
