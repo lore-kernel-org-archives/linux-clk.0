@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796107458;
-	b=3hYJMhmmBnabIXH3J02z0OixmsQf7YNn2Dt96SdH322HWxNmwJQ22SyswyFHXUYI9o3Q
-	 rT/8f7OBYEFiJWWYicrrU5A1GOR1VFv8I+WeP6VU47vANzHD9Aksr467m3R4OUHYICBdw
-	 Hiil50rvvSLlupWaNb0VJ5E1V9BlxIlF4YoXfaxLh46gVOocGM8+Yow7R4VbTi5rAVe22
-	 ZRHoqAxWzQCO9ozsV9d+OXYgG1uOHf95zS4iVxXEOgDcyH+64VFmWn/nCIpb8I4P9I4zJ
-	 f5WJ0+MSdSoEWD3DHDJvs8iYmvUNY2+eHZSuz7bEvis1PwMMb6RsUKTMfRw91MqMdKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107458;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LwV3vXk4WiZ97MbY8e2ffpKiKCdbmsGkoPg62p53/wo=;
-	b=aS8QfAJYmm3DHI1hRHPkvNJ4rVzKdWncwngU836RayVN5crn3bgUhI2RMi4k+VevSaks
-	 OduKeIeptqrxDxLEHJcZ/p5WLyhr7GBfny44RwN7dezrY3pX4rY7vtt32NG3z0qBQIRiB
-	 x4K6wycCFsJ4+8+zfPSb6Kt9DNaV79ep0gNnP9N4CLlHp/kJadrNeURnJMgLjsuYmx9oF
-	 4z/sXI6YVfJ7SqOq9yCMwEhxjjTfBNutcL8QXo1q94Rcjeo22poQySPwmBiwAbKFsBzEq
-	 gdng8ps7yC6y6xC2tRQgK4i1gAErVxPppfudxabTWY0n69CC/Ry03TvW4+9MBDoveCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aSCH5NBs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.33
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010033.outbound.protection.outlook.com [52.101.193.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796108085;
+	b=dxmW9NVbvbmcLpA6F5c6a9N8tu5FN8Aay41QHBrbA4rRMO0I+w/uW98ic4uDa2rmpYHF
+	 7iCkYPPNmHECJ46sNruvtWL61q6hU/1wmQisITOmdCMt9ziMiO1BI5p3RESnwvk0/J3/l
+	 xYHp5rTLv31jXaGGqfGmgdtBWvjg7MKnrtjha34graD2KXOxmRauUuuEKpQm1biD5Zp1H
+	 ftFOKvjiN3sJ87qde+y/0HM9qsso862dTv6otgZxIj97w7hpHdwPta/KwbnME2SOeS57R
+	 7Q209bKZS6/ukaor7PPTt6cBzh7EYVsaJM74vtaUNxtw3EQXff12XVIpV2JOWrZbV7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108085;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=kGnHcpqmsL+3eDgif5qb5vDitPRA2OioB9trnRRwYIY=;
+	b=PN5G9bs5HAKyfckflRi8uIwOl9ykVOQgB1t8Rvsqjq8wQbLJuoh+d9/SyFC0FUQ+xitm
+	 MvNuOp/kND3q3A2hEQLtKYwMxgkicQ6QTt3+8sUjHwocLP4jdqC0IDlMAm+ljhzhqdLBX
+	 Hrljqe2s+Iu7ERAAMaUedjtH+3x8dlyRYEJoapRLlA1wAVD2B3XtMgtUaXYIRbu1tBkDM
+	 ZLzDfijoAFfuplaPiJRg88bUx+TfhOCTcG2H4fMPuM38V5wh0z7+50rpFPhLajDjkzvhq
+	 KwvC5N07YG08cE/ZQhEOprc4GvZ4M6odbueRtGzyoHWPAxBbYlWfnRp2ZUZ9hJ0W0Hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OW75UIhS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3B5606A31A
-	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 06:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A3B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5295606A338
+	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 06:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aSCH5NBs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YjPFBr0HFThxzs30WRrRPIm5mlxpw72cDSi+bXrq9JxyzWeXqnC4Wo1hokWb3bTTNRKlZNfIZkJQNmofbFckjBHcgExuMz0b6Pw9rqolIt8c/Xy5hhzvjN94fIcbjdtPCZ6bjhtyiG6V7Jdy3BqgnH9wCLBhQkxVFxkuPs96mucTIYvu/r4HNVpbo4k03X0roA6cFy/SlAiuIcoHVUG4KrHGsPeExXf6UrD43De7N4UzGGT9PMSZwg54OvoI7jpXDf06Hs/NlWgEWVkL53rERAyEAB1VIMCGNJVo0fgGDKQbj5c1r1u6ACATiowXsAdlNraeto9Q/+0P7Zk332hPyw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LwV3vXk4WiZ97MbY8e2ffpKiKCdbmsGkoPg62p53/wo=;
- b=Lm1uPyLLvOnXbo943RwisI6PBQ7nqH4hqGmFPoSoyIr07T7qLUAO/BosyvdmQFW3E+dTJYKR5wvq+E8XX6OnJKIzoRJ19WSVVyeAlPbaW00kM2OsRWL8uOv79B8gknGat+BS5gEEsZAVCt58y9rvY3pUyXFldTRHJY0kL28IOgvpx3rt1YZumuTy8zfke4v/FITLH6lxWfgk2dWtTizN/lVe8HuE0HGIQiQJKUOWAoMgCIKQHdx9aHwWiARREqtCbfuC6BUvSdtPIasN+K7e9jPb4OrW3muSSI60w0Tg2qVnKub8X9PpUOaZef3xi0rrldDVT9qoPMwxD2pOfgZ3dQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LwV3vXk4WiZ97MbY8e2ffpKiKCdbmsGkoPg62p53/wo=;
- b=aSCH5NBsJtaH88L5Ji4ID5pc6mOwCiRpoPH5jUzdIABQoFw3gjfAF4QQ3qOHNY7yydNhsW0dWcv/eIR5JsqGDwRpEyOeVmS7JfBnNHiyIKjT4vj8+jYcWRtJl+teJWxwKYzMPemCiqw8u05wAjm7sy6XFeYkBeYX5pQWNTwYP68=
-Received: from CH0PR03CA0412.namprd03.prod.outlook.com (2603:10b6:610:11b::24)
- by DM6PR12MB4401.namprd12.prod.outlook.com (2603:10b6:5:2a9::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 06:44:12 +0000
-Received: from CH2PEPF000166BB.namprd04.prod.outlook.com
- (2603:10b6:610:11b:cafe::43) by CH0PR03CA0412.outlook.office365.com
- (2603:10b6:610:11b::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 06:44:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CH2PEPF000166BB.mail.protection.outlook.com (10.167.252.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 06:44:11 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 00:44:10 -0600
-Received: from xhdradheys41.xilinx.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 1 Dec 2026 00:44:08 -0600
-From: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-To: <sboyd@kernel.org>, <bmasney+clk@redhat.com>, <jbrunet+clk@baylibre.com>,
-	<michal.simek@amd.com>, <shubhrajyoti.datta@amd.com>
-CC: <linux-clk@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<git@amd.com>, Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>, "Radhey
- Shyam Pandey" <radhey.shyam.pandey@amd.com>
-Subject: [PATCH 3/3] clk: zynqmp: Fix unchecked type index into clock topology tables
-Date: Tue, 1 Dec 2026 12:13:53 +0530
-Message-ID: <20261201064353.238312-4-radhey.shyam.pandey@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OW75UIhS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5753C1F000C1;
+	Tue,  1 Dec 2026 06:54:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796108084;
+	bh=kGnHcpqmsL+3eDgif5qb5vDitPRA2OioB9trnRRwYIY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OW75UIhSh+hp+70Hw3hwrm+o2wlw4eAzyuK31MsHP2bcDYBU+tddQClD3kalQPycN
+	 aacTtuASJCHwfm1S8zw0meotPlBe0Av2ANPOnTTw+FvgR14wWxlUndr4u3B/sJIElF
+	 KHgwy24/CfzVZT9Ru4zfiBhFG5O8cQ+o6bVZUm+g0pONmahKVol85cceZE7BwbIj12
+	 KPE80w+Qmw2BOw0fRqrCNRpk1oROYG+/U5qJsjYIEuwtY8k0XeKU5u7rPO7RH4tSZz
+	 4rASwpeTeWpxlkeMiPJeaux9tEQG+BTMzyTinDHc4SvabRk2MJCnM5uZTx1VqmRo3H
+	 FqU1mvvPYN14w==
+Message-ID: <sashiko-outbox-242733@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] clk: zynqmp: Fix unchecked type index into clock
+ topology tables
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Radhey Shyam Pandey" <radhey.shyam.pandey@amd.com>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261201064353.238312-4-radhey.shyam.pandey@amd.com>
 References: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
+ <20261201064353.238312-4-radhey.shyam.pandey@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 06:54:43 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -110,80 +60,78 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BB:EE_|DM6PR12MB4401:EE_
-X-MS-Office365-Filtering-Correlation-Id: dc1347e0-9c75-4894-28f1-08df4f768247
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|82310400026|36860700016|1800799024|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021121427099003|261022105027099003|261028144727099003|261102123227099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	VGd2XMXWj4BJn9EV35t7SYVeIKm81H/aQtKw3oGOXBL0YguWn+IC0AlmiX5kZ98HtSwHSVEmryxvSXN4dnH+WmImJX8A70TWM1p0CgfIbiLv4yhKQKxBcUDbZEhkWegExHDuYsciXg8OxeA4NfDZDWInKYaZ+yUyFJqsShwe6Y1SzafESDrrdhM327Tz/srJP258oNxOu4ib3haBsebuMY5DKEQ+xtlzFXAnndJzW+rZzHiIu2lUAPTHqHMo3d/E802jq9oLMg8TxYBZ5mTnOptRCN/d4kNjEcC1HHBDyc/sa1eqgp+JudLERloGQYMljWmbpuwLHzTfrvtKOmbjp9v36MzT9ePhie6R6DJEPTXfD029Ss7kWnWuE5hu4a5ls2BlFrLeNTD0zENl4rz9iMuTynB+YztENhwzIZ/l3d7TcSm/MCYWYdy0Ncf415W3dctyuKrL01Uw95fJdUlq5cRx/aieE5X3y+a/ZGCUJuydoVAsxIcwui2UGecxksdHWtBXB9ZzQPBI8nblGl8PuBV0Q3zzD1xLcQghZlfnGF2Y6sGLRi2CKK1Npfyjrtm2IZG63T4NJ4L2rYgmm5fCRyN9pUKKfJwMY14fkkXH7pKDJkYNlMJKRXQNiMYaReNvFKEr95jWScFYh2PGGcXG3vooZKIQrRWSMXZxbYJ4EfJe75jc3Is9l1CbsOU117RpoWzncV0mvy+6ZH0W1BjCZQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(82310400026)(36860700016)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	D6K5FMEkzwXLz3otOqwJrDfjrMdRenqXkb/XAUIUoccroHZqc+A4zm8UkOaEGVpCIRaG3rSRXkfWxndNWO63i8GuM68neGNOUY7JlYfreDGp4v/xyqAdOvxjWypkLCtxAijMqbBo+fCN8Hq1DYsdZCy/V6EE4ul7d5hHdl4A63a5bjc4KEKuZ1MAklsGjP2dcT28M+Xo1OXQsc6Xfp6NnpXfplo4w0Hb2owJEPIzV8dlTyXqlCWstVLzHNsNaYl5d5qQxTwqsFsm/GsdW3cDD4IKLMYZD8vXe5MUcjSobwR0sV7UUIHZSiJZxukIpLrPX1p9OPbiUoCohZ+iVrZYfuiHKmsBoQPMKQ1H93sU+Nr8wYs+oeh4GdgSJtNcto3IMKARD1JE9oVxh+0j8w+dPDVPAT8nsMlKO6/xBzxwUFCdI/5Stgx/SjYucteVwczE
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:44:11.9794
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: dc1347e0-9c75-4894-28f1-08df4f768247
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF000166BB.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4401
 
-From: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: zynqmp: stale num_nodes on error in
+  zynqmp_clock_get_topology()
+--
 
-The topology 'type' value received from firmware is stored without
-validation and later used as an index into the clk_topology[]
-function-pointer table and clk_type_postfix[] string table in
-zynqmp_register_clk_topology().
+commit 77850bd46c12a2a7c44b3c382e25533305881a70
+Author: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
 
-CLK_TOPOLOGY_TYPE is a 4-bit field, allowing values in the range
-0..15, while enum topology_type and the corresponding tables contain
-only 7 entries. Values outside the valid range can therefore lead to
-out-of-bounds accesses, including a function-pointer dereference.
+clk: zynqmp: Fix unchecked type index into clock topology tables
 
-Validate the topology type while parsing the firmware response and
-return an error when an invalid value is detected.
+This commit validates the clock topology type returned by firmware against
+the size of clk_topology[] and propagates the error from
+__zynqmp_clock_get_topology().
 
-Fixes: 3fde0e16d016 ("drivers: clk: Add ZynqMP clock driver")
-Signed-off-by: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
-Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
----
- drivers/clk/zynqmp/clkc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
+> index 5d827b2bb0ad3..4ce376023d7fd 100644
+> --- a/drivers/clk/zynqmp/clkc.c
+> +++ b/drivers/clk/zynqmp/clkc.c
+> @@ -418,6 +418,8 @@ static int __zynqmp_clock_get_topology(struct clock_t=
+opology *topology,
+>  		type =3D FIELD_GET(CLK_TOPOLOGY_TYPE, response->topology[i]);
+>  		if (type =3D=3D TYPE_INVALID)
+>  			return END_OF_TOPOLOGY_NODE;
+> +		if (type >=3D ARRAY_SIZE(clk_topology))
+> +			return -EINVAL;
+>  		topology[*nnodes].type =3D type;
+>  		topology[*nnodes].flag =3D FIELD_GET(CLK_TOPOLOGY_FLAGS,
+>  						   response->topology[i]);
+> @@ -459,6 +461,8 @@ static int zynqmp_clock_get_topology(u32 clk_id,
+>  						  num_nodes);
+>  		if (ret =3D=3D END_OF_TOPOLOGY_NODE)
+>  			return 0;
+> +		if (ret < 0)
+> +			return ret;
+>  	}
+> =20
+>  	return 0;
 
-diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
-index 5d827b2bb0ad..4ce376023d7f 100644
---- a/drivers/clk/zynqmp/clkc.c
-+++ b/drivers/clk/zynqmp/clkc.c
-@@ -418,6 +418,8 @@ static int __zynqmp_clock_get_topology(struct clock_topology *topology,
- 		type = FIELD_GET(CLK_TOPOLOGY_TYPE, response->topology[i]);
- 		if (type == TYPE_INVALID)
- 			return END_OF_TOPOLOGY_NODE;
-+		if (type >= ARRAY_SIZE(clk_topology))
-+			return -EINVAL;
- 		topology[*nnodes].type = type;
- 		topology[*nnodes].flag = FIELD_GET(CLK_TOPOLOGY_FLAGS,
- 						   response->topology[i]);
-@@ -459,6 +461,8 @@ static int zynqmp_clock_get_topology(u32 clk_id,
- 						  num_nodes);
- 		if (ret == END_OF_TOPOLOGY_NODE)
- 			return 0;
-+		if (ret < 0)
-+			return ret;
- 	}
- 
- 	return 0;
--- 
-2.43.0
+[Severity: Medium]
+Does returning an error here without resetting *num_nodes to 0 leave a
+partially populated topology when an invalid type appears after one or more
+valid nodes?
 
+In zynqmp_get_clock_info(), a failure from zynqmp_clock_get_topology()
+skips zynqmp_clock_get_parents(), leaving clock[i].num_nodes > 0 and
+clock[i].num_parents =3D=3D 0 while the clock remains valid:
+
+drivers/clk/zynqmp/clkc.c:zynqmp_get_clock_info() {
+    ...
+		ret =3D zynqmp_clock_get_topology(i, clock[i].node,
+						&clock[i].num_nodes);
+		if (ret)
+			continue;
+
+		ret =3D zynqmp_clock_get_parents(i, clock[i].parent,
+					       &clock[i].num_parents);
+    ...
+}
+
+zynqmp_register_clocks() then calls zynqmp_register_clk_topology() on the
+partial nodes with total_parents =3D=3D 0 and an untouched parent_names[]
+array.  Callbacks such as zynqmp_clk_register_fixed_factor() and
+zynqmp_clk_register_gate() unconditionally pass parent_names[0] to the
+clock framework, dereferencing either an uninitialized stack pointer or the
+clk_out[j] buffer freed at the end of the previous clock's
+zynqmp_register_clk_topology() call.
+
+Resetting *num_nodes =3D 0 before returning a negative error from
+zynqmp_clock_get_topology() would prevent registering the partial nodes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201064353.2383=
+12-1-radhey.shyam.pandey@amd.com?part=3D3
