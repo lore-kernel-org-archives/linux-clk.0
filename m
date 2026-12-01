@@ -1,67 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136315;
-	b=mejls7ECzdMmbXIeIKwZrEe+lQIuwyy7sJLB2WPSJXiI5N+M379OhO4YwiFc1GE2Yb/W
-	 LPD0ijf0hnQ6teit/LFtdv6wQi7nRB/kF5GUQ6/QtfKsAIMMnPBCT2wnR1NEqs2upj3wG
-	 9sJDZtj385Ze1P1/7IFuhvA32ob7YoTt9Y2oxGJ/m5IUGkYRDUVofs66cavvsxcFmlbpJ
-	 7Lm99UmHAJ22CETrHhRe4SscVM5oY6uoJIy8j53Y85Q5cav3lbTvpxZcLgTMaVfkXJaOe
-	 PROtqDV1EB60reDoPqgCofntAbACf0zWtaeCUKjA/KPbEyw+vk25qanfryDC+rRgF1Q==
+	t=1796136883;
+	b=JM6Hmqpn0M0TYdCvwKcA4Ypl+KWJ8UzGkQOLdoF6TcBy9vGZWmv4jCDpjedZmJajf5s/
+	 qPkhYqHM1bg/mfK3mM3GBn4Y+EIO2/qtNDKT1gj+WWjP2p5ALI8PTlEi2rqTOF1hUktI4
+	 /ZbcC3flEaXEIFVKY27pd0Ce9ASlkvf0ihs56kxqxL290Vc4PUj6vPGg3yiEVWHMy7fn6
+	 zwHgCKskbIrwuq44yYwwRoyRwxCO0Dam+XVfhLoeGCIqqzBIkDeSuCovh8FfioAbb3IWJ
+	 Kk9+2JZx2sj+feBb87Zs8iOOGMj+ZAeHLwPKrwUBNdBm65tgvEnf5PWx1bivTOZBO6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136315;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3EKhL0gFY4RO7yw2pXMXMLb0bKLyUIW47xMmCQARrdU=;
-	b=fg5ZdeEetv2mHfM83IHJihAP+DrNk+4l0TML7lr5KRhWYpD1Ogw3IWTnYlEpF8mVlAEt
-	 YqFY4jpw6yHeBpWqkC7z54XlWxELCjKJFtqy5qpMmpYL1Yv4xvEab9dE5oj3bnWtrNhmB
-	 AnXdlL1zGB2AgfHWrmUC92tVHT9fWKXseq69BpKalW+uIWSI0EQcz2dbTrDyqOOxtQTdy
-	 AkYnsWCw4vlJBmyLEWweVhGJ6iUsxFUgLCbI0zmt9HU0yUHVXOANskalAYSaYS1TuHH/N
-	 eSdqj0mrqc1pzAnekASJjXxrEQDdoSbFAJNXA8TnXweGOa1qThy0EgYw928VrJmj+WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136883;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=jKxzqG+EgTdIxQdomfIT3Kfq0pSFVm/odk68fPtWAeTSENZd8PMkffJVyK/MniXKTbTz
+	 qgVuLSNGK/zNSQ0Vsu3ZaaHMEhRstt9tYmoBfYAe/yOgMWfqHt2muLzpTpZdyvJD7u831
+	 HjZzBTHdf9xua+Qa442MWHUo9ZjbaIXv8EZi1XeldIT3bWQ2js/NW0bv2uVJGtXoZgElN
+	 n+ppCAqG0Aclo3LW/FKc6m+KS+TtcjG8UQAScdC7CX5vX7Cp5qsRgVuCkeHn2q6Oz4w73
+	 aP9LB+L6a5vRv3fDVJ0c6Uh5nQusP/iMnJPYUfqrzuRd7q3kI5g21099/k7/+0a5bsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F39A606A329;
-	Tue,  1 Dec 2026 14:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F39A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYP6L-0000000019m-0Dvk;
-	Tue, 01 Dec 2026 14:45:01 +0000
-Date: Tue, 1 Dec 2026 14:44:57 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>
-Cc: Paul Kocialkowski <paulk@sys-base.io>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E62F606A31A;
+	Tue,  1 Dec 2026 14:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E62F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 275A81F449;
+	Tue,  1 Dec 2026 14:54:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=iBVhuvHw4sH7KBqFVliYLdFRbvC+i9pVZnNL6r1bemFiQgnWyoQhSGhDyVZbUx4T+QpIYU
+	EWBz8Tu9DKfpZR19T3TWyZr0nsNUZL0qjkzKS/EzRl+JyFUM0MBuL0q0PJIXh10VM6cwT4
+	7mfMYJAE+t8rBdqSYeylWcZTapU0CNs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=g3q2nqU7jE0Qi4B7WXQWSLN6rCz8eEr6uZ4e2Da2TDzA6R144j/drwJcYVl6eoIDmkIIvx
+	1I0x6rPpYvlNs9AQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=g3q2nqU7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=iBVhuvHw4sH7KBqFVliYLdFRbvC+i9pVZnNL6r1bemFiQgnWyoQhSGhDyVZbUx4T+QpIYU
+	EWBz8Tu9DKfpZR19T3TWyZr0nsNUZL0qjkzKS/EzRl+JyFUM0MBuL0q0PJIXh10VM6cwT4
+	7mfMYJAE+t8rBdqSYeylWcZTapU0CNs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=g3q2nqU7jE0Qi4B7WXQWSLN6rCz8eEr6uZ4e2Da2TDzA6R144j/drwJcYVl6eoIDmkIIvx
+	1I0x6rPpYvlNs9AQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2DC1D134E9;
+	Tue,  1 Dec 2026 14:54:37 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id uIIrAq3fDmuxbAAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Tue, 01 Dec 2026 14:54:37 +0000
+Date: Tue, 1 Dec 2026 15:54:26 +0100
+From: Petr Vorel <pvorel@suse.cz>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Sreeshankar K <sreeshankar0910@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Gerald Loacker <gerald.loacker@wolfvision.net>,
-	Dustin Lundquist <dustin@null-ptr.net>, linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder
- for the RV1126
-Message-ID: <aw7daSLpIzp5eKtc@makrotopia.org>
-References: <cover.1794666330.git.daniel@makrotopia.org>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v17 0/8] Add initial support for Qualcomm SM7250 SoC
+Message-ID: <20261201145426.GC70456@pevik>
+Reply-To: Petr Vorel <pvorel@suse.cz>
+References: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
+ <20d3cba5-74b2-44d1-8465-eacac6096394@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -73,55 +135,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1794666330.git.daniel@makrotopia.org>
+In-Reply-To: <20d3cba5-74b2-44d1-8465-eacac6096394@oss.qualcomm.com>
+X-Rspamd-Queue-Id: 275A81F449
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-11.21 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	HAS_REPLYTO(0.30)[pvorel@suse.cz];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[27];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,kernel.org,redhat.com,baylibre.com,intel.com,arm.com,gurudas.dev,linaro.org,vger.kernel.org,oss.qualcomm.com];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	REPLYTO_EQ_FROM(0.00)[]
+X-Spam-Score: -11.21
 
-Hi Nicolas, Detlev,
+> On 12/1/26 2:51 PM, Sreeshankar K wrote:
+> > This patchset introduces foundational upstream support for the Qualcomm SM7250
+> > SoC (internally codenamed Lito).
 
-A follow-up on question 3 of this RFC, after reading the VEPU510
-thread [1] again. There the deciding criterion was memory protection:
-an encoder that can confine its DMA through an IOMMU gets the
-DRM-style driver with Vulkan Video in Mesa, and the V4L2 stateless
-interface is for hardware that cannot. RKVENC v1 has its own IOMMU
-(two MMU instances, venc_mmu in patch 5/6), so by that criterion it
-belongs on your side, not under a V4L2 interface. My cover letter did
-not take that into account. So, more precisely than question 3:
+> > SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+> > octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+> > and 6x Silver Cortex-A55) and Adreno 620 GPU.
 
-1. Is RKVENC v1 (RV1109/RV1126 "vepu541", RK3566/RK3568 "vepu540") in
-   scope for the DRM and Vulkan Video work, or is that limited to the
-   VEPU5xx generation (VEPU510/VEPU580) for the foreseeable future?
+> > This patchset is organized as follows:
+> >> Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
+> > RPMh clocks/power domains, GCC and cpufreq hardware).
+> >> Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
+> >> Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
+> > interrupt controllers, clock providers, power domains, and reserved memory.
 
-2. If it is in scope: is there a branch or a description of the
-   kernel interface I could start from? The RV1126 back end (register
-   image builder, recovery, devfreq and cooling) would carry over, and
-   I would rather contribute it there than build a V4L2 driver you
-   would then have to retire. One practical point for that path: the
-   RV1126 is a Cortex-A7 camera SoC without a GPU, typically running
-   OpenWrt or Buildroot with GStreamer serving RTSP. Is a GPU-less
-   Vulkan Video device in Mesa something you expect to be practical on
-   such targets?
+> Please slow down with the new revisions
 
-3. If it is not in scope: would a V4L2 driver be acceptable for it?
-   Paul's stateless encoder series needs a second implementation from
-   another vendor [2], and RKVENC v1 would be one; I have offered it to
-   him in that thread [3]. Your concern in [1] was that an exposed API
-   cannot be transitioned later. Without DRM work planned for this
-   block, the V4L2 driver would be its only interface, not an interim
-   one.
+> > base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
 
-On the rest of the RFC: the Sashiko findings and the Media CI checks
-are being worked through, the bitstream overflow handling in
-particular. Question 5 is settled: I have an RK3568 board and will
-test the vepu540 variant before the next version. The next version
-waits for your answer here, since it decides its shape.
+I also wonder what is the branch/tag on which should be new contributions based on.
+I'd expect either newest linux-next tag or HEAD of the qcom's for-next branch.
+But 19cc08c1a6a65 is based on current Linus' master.
 
-Dustin, thanks for testing this on the Comet. Noted that your
-Tested-by covers H.264 only.
+Kind regards,
+Petr
 
-Cheers,
-
-
-Daniel
-
-[1] https://lore.kernel.org/all/082e1141c38205222a91abf13b1a97d9a00e117a.camel@collabora.com/
-[2] https://lore.kernel.org/all/48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com/
-[3] https://lore.kernel.org/all/aw7atQdQEvg-I5Zc@makrotopia.org/
+> Konrad
