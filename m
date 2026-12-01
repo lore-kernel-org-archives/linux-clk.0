@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093992;
-	b=TKpbxHMgjvAI2JocHUU3NdYJEb+BXWRlS6N5qJVqjKKzZIy6wASltQur7lXdX8C4eTtm
-	 5WSUfl1tH93blCRx4gtjg4YvI+kwyWFoH89miwkU4MILDONraRzE5jJ1fvK7Qv3C5a/Cu
-	 qbWtb68QMZNuCMy4AMtW5bO07Wro/zN4UuY31KZjCd/Fv+z3cahSFMJqxYnSX0MUIWmq+
-	 WhzdujxlcDEjGTuc+Feoj5hsYnWgWssVG4dSCPgWWYorvLI4BQtdrl/ZhT3fAA9ly5uz+
-	 oyRMg5a1H8kUviYv8J6+p2kwKY2u0pw9Nr5ykNUHdppkZn5OXSbfIeiWCpKE6wgh3KQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093992;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=izrVgqYfGE65ga3D4+p2utZWJlPYJi20Sd77uHTkRc4=;
-	b=cN2Rs8ZoJr+ohcojAro3r+HqbZledXJZj1vAnaI7x1KqcV7RgPT/ujU8DOz275/gBX2Y
-	 0enw1o0av7idrolVW2bwvMbHsnSZUU7zb1pHpYSFhqnYBlbTRvWG8GSgmBVsEb5PN7thh
-	 m1TJfixZgReygMIVjYEeKsliCpSIyuj5F7423LEoYGb9jIrROHj/lyM3txFJPrqU3oKw9
-	 r5VQYSvmpEBhSRwDAE36qEWIL6xvAVvYtqb3i1QhgU34arYu7AZmh+lXSoN7ISeAofWPG
-	 H3ZaS3CUdI9ZB7TUV1dL8fZwWenNtmifUbbjkmpS7/F/Yw+gagyZt8VzK+MPKZx2ITg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGrsUCv8;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796094861;
+	b=3Um3ztbyb7Zjb4Qgve0Rz5SQvCx2jUsPvKeWljj5PZSvWm8kr5zwDlL6bUqrPlJ+SUBj
+	 PZMwFfCZJoaueOmztoPp2I883l2Y0MqZe3S74oyT1YG6BTwEylonaUwi8xf8xXHfz5p2u
+	 Enb057LS6OkKpbkVZuqDFIYLeGDFMUNgdM2mPvcEoYuhceoap856MI41aULzIgpYBJQ4A
+	 8Wq6MTJp/OfiVur5peuEvHaQ71fIfEaOw+jErFmbmWq6opW/QNhHkBPwbUo9wyAVVawRY
+	 2kI/YItipf5/5V7JzSN69VXbNtBmRUwxkB8ozCFxcIVcp54yBzgfTpa3xuMZYn1HY+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094861;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	b=wv0ELrtEy7oxqvZt62xzWQ7YZAU3liRGmVw3Rw0vizKoPp4xybFyDsGR2szymcnUmNzA
+	 W91kc25pW0L8rMDt8pyo2FVaLPdbFmD+sy6f8H2xmjewsTVp8aHqcIPZcB9b8nFPdJ0Z7
+	 fTrOetwRwXmaI5MumllZ88fsmgM8NH8H3mqlcfpAqScGpt2FN2C+/lETuTv/Grl9d9pI7
+	 tzeX4dAp149FR/FscIohwb9yqar+jYMZfsJu2SLtSHoe0mCbXg7p3uULNo7ahpV/EH0UA
+	 0lMDgwMA/+EQvx9oCDtzlkdX4I/K48uKcJf8oesXefRltmks8Zpuln9oOhMs354fKxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOJE8A57;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298CC606A320;
-	Tue,  1 Dec 2026 02:59:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8E5606A333;
+	Tue,  1 Dec 2026 03:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGrsUCv8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5772E1F000C1;
-	Tue,  1 Dec 2026 02:59:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOJE8A57
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796094860;
+	b=lq6TGqx10EODsCBclgxkWjUNTyJYhgvQLBYx2hU3qSCEXypRHaa8GMCkVRgEN/msLkJG
+	 FUKepfhYirGHrQcTaIcf1liAj7zfFJzjubN0vFHqPcXfhqiD3Z0tkVF93J4j3l18l/BNz
+	 TNCy5Y3RX4pqX3s83PBB3gOHP5Bi0+uNcSub1K2MiAcwwnbcGbCmDT7aSiiG21rKoqw5U
+	 XuHzLM19WajAb0/tNpCm5aO29pCeRBY/itymYiiyq5J7b03UEtQD6rk/hrsest8WSJand
+	 V2uabS31PogVOwqHrbss4qO800rYI4xj/D6OL7UnFHksC/A5Qun8k/h8NdkRP6YC+Sg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796094860;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	b=NY7lk5/FaT3WewAcJ+hINjjYzQIJEWVzGMbxyKp37PxVYUE45d8N7zXGVZaNHHvf5akR
+	 Lf8SI7jnsbOi/kPtjbpudZNaUutT0sdu9XJ41bCK2wtVIXk68AVbNCBiX2PEe2wwdzzpX
+	 Ta5KTR54RyYMME/nEOXvcyA6KMdk4dEvhKRJxr2HH+BpIZMvTH39wzluUSLIkAp8cEsaL
+	 K5SiwdLM/hllPo0DCw8JV31sFJhrP0xGMvxFxHDMlJ0dKoWL/cdQ+dDWRjBEaIRv0bBVS
+	 DxRdOkrpJA/EYJUxXRM3GPlAHfLUDLsjSTfefqslFyT2g65xXpIXAVZzd7FfPFcfGVA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 049001F0089C;
+	Tue,  1 Dec 2026 03:14:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093991;
-	bh=izrVgqYfGE65ga3D4+p2utZWJlPYJi20Sd77uHTkRc4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AGrsUCv8ez2tXdz8esE2xvZbo5kz/AFjMGVeLcnSuir4SjB/X2zF0QffnCQpaYU21
-	 FGdaQaH/FVeexi+FI7x8TyPjBMEkBj8bZ4XqYR/7O/4I6olmieqkF/uYcfFjt9xyee
-	 sOrB2hBSwPMK2zGGWXo3JKkMKRdVqPbBnmvrfXqYwkZhckzA9/oBkFSicRs7hbwABU
-	 ziRVXYoz25jROobw9UfXTONU8qyOiInogU2soEf0Y/q8Oe+eSSn5lmoZ7fr5QnIrJG
-	 r50hg/zW0xasTIiY+J+m8GnoGun2lr6Pn4RSl3fFQ8KcYl6RzfudwMO+B6Li3rOVmM
-	 pS1yAU85HL1wg==
-Date: Mon, 30 Nov 2026 20:59:49 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Abel Vesa <abelvesa@kernel.org>, Ilia Lin <ilia.lin@kernel.org>,
-	linux-clk@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Subject: Re: [PATCH v2 2/2] dt-bindings: qcom: qcom,ids: Remove unneeded ID
- constants
-Message-ID: <179609398882.4030078.9635891293903193359.robh@kernel.org>
-References: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
- <20261123-qcom-socinfo-id-dt-bindings-v2-2-4504c1ce869a@oss.qualcomm.com>
+	s=k20260515; t=1796094860;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bOJE8A57hP+V1Wq73t3ikTuEPQHgoJLg0VCog0AeRFjbfNgiqYtlVM+jgJ62Zn9ce
+	 8zuw32tiTMxLR3i8u2Pmm2oChXUk5CtUM0ZmJThPiLnwZ1QDY+8dK6KopS4Y+9AB+I
+	 9UokIZUNqlRmutogf/RI4o62LtVft4rD/kSVDAhpj7KeibtxZXK6mh3PXuXrh4qQyU
+	 1U3CYYpUEg6WXPiw9+eiaRJlgAHPV2eiwRnYZRWR0jvnRzZIQyCaEXobdzuR9Jotz7
+	 SBiF6KlIx/WmCcz7ZH9DPRJxq4JBMe9wgmpqaXFAdQ1RfPQgXGktTBsn/guoAYDd9d
+	 KTSztkhsjBi4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 852304EB78;
+	Tue,  1 Dec 2026 03:14:14 +0000 (UTC)
+From: Jiebing Chen via B4 Relay <devnull+jiebing.chen.amlogic.com@kernel.org>
+Date: Tue, 01 Dec 2026 11:14:04 +0800
+Subject: [PATCH v9 2/2] dt-bindings: clock: meson: Add audio power domain
+ for S4 soc
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -68,30 +83,101 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-qcom-socinfo-id-dt-bindings-v2-2-4504c1ce869a@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-audio_drvier-v9-2-cab2614f3807@amlogic.com>
+References: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+In-Reply-To: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+To: Jerome Brunet <jbrunet@baylibre.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ jian.xu@amlogic.com, shuai.li@amlogic.com, zhe.wang@amlogic.com, 
+ jiebing chen <jiebing.chen@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796094853; l=1692;
+ i=jiebing.chen@amlogic.com; s=20250110; h=from:subject:message-id;
+ bh=BW/1bhJRBKJ+S+HnCcBUVMZVn/6fLAm2uHf+E+YrLB4=;
+ b=wHpeayly3isKwm8AFGXiN19MePyh6s1aWZ89m4c07iGMvAuHGqXMwiN54v5XznBSv6L4Evv++
+ TknjRukyBLsBAxg8fCicIr0osYJUer1Zp5llI0drHEfEpRe+jo3SLnf
+X-Developer-Key: i=jiebing.chen@amlogic.com; a=ed25519;
+ pk=6rFvvF45A84pLNRy03hfUHeROxHCnZ+1KAGw/DoqKic=
+X-Endpoint-Received: by B4 Relay for jiebing.chen@amlogic.com/20250110 with
+ auth_id=316
+X-Original-From: Jiebing Chen <jiebing.chen@amlogic.com>
+Reply-To: jiebing.chen@amlogic.com
+Content-Transfer-Encoding: 7bit
 
+From: Jiebing Chen <jiebing.chen@amlogic.com>
 
-On Mon, 23 Nov 2026 23:12:11 +0100, Krzysztof Kozlowski wrote:
-> The IDs of newer Qualcomm SoCs, as reported by hardware or firmware, are
-> currently used only in the socinfo.c driver.  There should not nbe and
-> there is no in-tree DTS user of these, so none of these constants are
-> really proper Devicetree ABI.  IDs of older SoCs were being used in DTS,
-> thus that part matches the concept behind DT bindings.
-> 
-> Drivers have local copies of these defines, thus these can be dropped.
-> This has no impact on in-tree ABI, but any outside users would be
-> affected.
-> 
-> Note, that DT bindings do not allow qcom,msm-id ABI for anything newer
-> than SM8250 or SM7225.
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> ---
->  include/dt-bindings/arm/qcom,ids.h | 91 +-------------------------------------
->  1 file changed, 1 insertion(+), 90 deletions(-)
-> 
+The audio power domain has been found on S4 device.
+It must be enabled prior to audio operations.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Jiebing Chen <jiebing.chen@amlogic.com>
+---
+ .../bindings/clock/amlogic,axg-audio-clkc.yaml          | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+index fd7982dd4cea..75ddaf8d8091 100644
+--- a/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
++++ b/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+@@ -20,6 +20,7 @@ properties:
+     enum:
+       - amlogic,axg-audio-clkc
+       - amlogic,g12a-audio-clkc
++      - amlogic,s4-audio-clkc
+       - amlogic,sm1-audio-clkc
+ 
+   '#clock-cells':
+@@ -100,6 +101,9 @@ properties:
+   resets:
+     description: internal reset line
+ 
++  power-domains:
++    maxItems: 1
++
+ required:
+   - compatible
+   - '#clock-cells'
+@@ -115,6 +119,7 @@ allOf:
+           contains:
+             enum:
+               - amlogic,g12a-audio-clkc
++              - amlogic,s4-audio-clkc
+               - amlogic,sm1-audio-clkc
+     then:
+       required:
+@@ -122,6 +127,18 @@ allOf:
+     else:
+       properties:
+         '#reset-cells': false
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - amlogic,s4-audio-clkc
++    then:
++      required:
++        - power-domains
++    else:
++      properties:
++        power-domains: false
+ 
+ additionalProperties: false
+ 
+
+-- 
+2.52.0
+
 
