@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141790;
-	b=scGsjV8wJVKqUx75VusJEOY6HfGCCsEP/Y2kj8N5H+N27XXlyqDcTlvWxigZe8jshveG
-	 RvJYjWVmN4jKkkfjrgwSOt+0y5NV5DTa1iTGaw4I21LIzO/y6HpUF5V+yzDMgw4xQN+ld
-	 adTAJ6piE/gtZQme7KSHCUWW+XVcI8G0+oOgrGZzdxxvx/Yupe7Y9Sx/yFu70Oayq9HmP
-	 4/raaCR8gVdRyNtBC9kr3yk0KHZiXJdtfJZRL9/msFUgAWeooHiJ1J+um8JB/hsZm/dtq
-	 qTp1KJhl4ze80q2aCBVvSw1ySCVEaClFDcFUL/UVydVAUFy5+sdmNW9UsMqtHD5Ne4A==
+	t=1796141905;
+	b=1WwDVP5GSJT/hlN872u7oEHSSyo/A92u79JP9gwDMHx4aACEwjgFB7yAGaPgFXThFuL3
+	 nEKphzFwL8pLa1C+KIOeyj6NWc6DfkT7pfBEDeAEydhBjDAL3pV0oXn4BtJUwgSAB0Eac
+	 vHT3KXzNYlBcZLl0MdSX1JR6f8196D8ZJzFN6IQUPLc127w9J7sy7DWfT15LQSxePqsPW
+	 RHzBh/1x1vU8lrDJiHyOXgUN5jjPmqj1AF4Jm8ss2W3DG3X5yRGOialeEaHEJqvgK5S3O
+	 tyXG7tPi9Zmk/y/dn1ZDYIFybZkTJpaJUP0ZjTdHTVzYLs8M89obb9TijWKHvbnXVjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141790;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=y+FsH2WoUFLARVfmb/1Ny10RSa/6T9xlEthJgbyzzVs=;
-	b=WpCgZHnfhcgdtbtXHJ5+rI7r0lCvof/jXPnrY1PYbH6wbdS2Xzxw2ov3NQdvzxDqa4il
-	 1ZzcxWam81/sevjI3XAfPdw03zXh9p4WkSV7e2RPVFMvLwxYDI3HojMPTadWe8kByNp26
-	 1oT9SZ/SQ0baZWklZZ46oKRMGu4GD9rpHaOZaqA2Y12daKAAeDFBdmK2jVJVLBHm2D6Q9
-	 LNs4H93bP/Qla0tmulVHl8Gab5zXuGXGZLMMmKh/bLl13WImduoOsE9G+B4vpwjkJFGR6
-	 YKZQLDpxFtreMw6XUn2Y5zbT+XCQm+Sd/BbgVjivedve3aVnd6UOHAg3nuwKN0YO8RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141905;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hixBzTrIiGc/KFNx7ZjwD0RGUebfqzZ8Yq2IP5QOZ7M=;
+	b=5EcsNk7KBMCI64gVbC0Xkvu2Hf8iRXWpqyp3IOQLucd8ZkY0NNcbtkZf3k9eXfLdFPQy
+	 L8Wpi1SLv3kOJErwT2FCqBzx0B9MiVB2Vyr09Y8ZNI1C2wrD0cmawjQycgk++vSIqy1xj
+	 7w8o+YCDLFN7WekGKfZlonnJm/RQk9taVVSF/o5sKo64HPtGx7abL1JbOfHa/J9aHh4ZK
+	 X9Jl1ZAqcjdDVhJhi6yo8lSB4VX5m+VEQShNuuJRv5Z4yA+M64iRP8YQyBolrwVqBoHNO
+	 cVRiF2YXZnVrFMwA0rom+XlE9+7eZmFngqcDUHBMaQX/VOnPva+GyfDKNQtWknWTm1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpPpcncm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeiMYvep;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D003606A31A;
-	Tue,  1 Dec 2026 16:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B221606A31A;
+	Tue,  1 Dec 2026 16:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpPpcncm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC01C1F000C1;
-	Tue,  1 Dec 2026 16:16:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeiMYvep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06171F00893;
+	Tue,  1 Dec 2026 16:18:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141790;
-	bh=y+FsH2WoUFLARVfmb/1Ny10RSa/6T9xlEthJgbyzzVs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CpPpcncmSzMbAbIMC0i0uyzHj33mRseNanUI3YwveB8gXaGoJgq0VjZXeXfWQOAjh
-	 YEK3w3nCfKBb98AlCVY7XnVmJSpjGSAOw+TDGMlDj4WtCAsAzwCzdnOc5ih18c260/
-	 HLmji2OONlWWNftJFDnZInj+NUFHZoOzpIoTT4t/l9CgqdcOoMj9YlmtNM4o+Dinus
-	 jxc/05POgTWBkHqEGIdAm2OcGSiI29IqGAI8uR3eMMvP5Q8XSVtVO0KVrgzXlppvMO
-	 Th9w/Md3JYmJNzc6OLp3sV1XDEBWKPHU9XF+hvugZuyDeoHHvgga8ki0afqT6kco+4
-	 76Rlli0yz/07Q==
-Message-ID: <sashiko-outbox-243665@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Elder" <elder@riscstar.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201160810.2422466-4-elder@riscstar.com>
-References: <20261201160810.2422466-1-elder@riscstar.com>
- <20261201160810.2422466-4-elder@riscstar.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 16:16:29 +0000
+	s=k20260515; t=1796141904;
+	bh=hixBzTrIiGc/KFNx7ZjwD0RGUebfqzZ8Yq2IP5QOZ7M=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OeiMYveprhcNg8sfr9LnWlEt/Y+FUyamPYPkhNP8q0TsxF4AG9WIHBvYpYTERgm7/
+	 wFdKsiqFQ4uPoQPjdTF+crvxgbaANJoBcCYBDAKdQwdNZq+YUtMdSljl/keTL46XLk
+	 ozlp4I8eCNJzigJ0N7bSpieaofT39I7l1P4mzWCyWe78gich5Q93XKKrxx7rCoxhP9
+	 +0NR0lBWrrb+kE+3N/ftANH3ai/ApywIEuqU+irxbYP35dwbIEn6GmcPyodnhBxHbu
+	 AuUP2a62z17Pz/AyveCaJ1DzIHvtbn+DLliJzrdCq0T61nnHXdevuEtYE+ipp/7I8V
+	 FApa9c2Q86dxA==
+From: Brian Masney <masneyb@kernel.org>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261128-clk-change-phy-modify-v1-1-fa6809007198@oss.qualcomm.com>
+References: <20261128-clk-change-phy-modify-v1-1-fa6809007198@oss.qualcomm.com>
+Subject: Re: [PATCH] clk: en7523: drop PHY_MODE_USB_DEVICE_SS from serdes
+ mux guards
+Message-Id: <179614182333.410917.10541767300286010277.b4-ty@b4>
+Date: Tue, 01 Dec 2026 11:17:03 -0500
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,45 +60,30 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=333; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=FTa3ECFKziJSGbA2ZRoZwxfy1vdrsQW8BRK59ekd+Zk=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLL5PnuynzjAP+nQvE1yKc9YZ2xxj5ujMcWg/eINh1tVT
+ RNmLPGe1FHKwiDGxSArpsiyJNeoICJ1le29O5osMHNYmUCGMHBxCsBEgjgZ/vtvlpddIc7zpMSM
+ efI1vfOsXwWZfxm5nDyx5iuvfKfKXiFGhv/cSi/W/Spc23Xp4cmWrQf0+acnLZ71/UPpvvWC3EI
+ VyjwA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] reset: tc9564: missing select AUXILIARY_BUS in Kconfig causes
-  link failure
---
 
-commit ddbbc3eed2e024c35658a17b6bfba3123a686580
-Author: Alex Elder <elder@kernel.org>
+On Sat, 28 Nov 2026 16:49:56 +0530, Krishna Kurapati wrote:
+> clk: en7523: drop PHY_MODE_USB_DEVICE_SS from serdes mux guards
 
-reset: toshiba: introduce a TC9564 reset driver
+Applied, thanks!
 
-This commit introduces an auxiliary device driver for the Toshiba TC9564
-reset controller and adds its Kconfig and Makefile entries.
+[1/1] clk: en7523: drop PHY_MODE_USB_DEVICE_SS from serdes mux guards
+      https://git.kernel.org/clk/linux/c/536104a3ba8c
 
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index 673bca1e594e0..fe46877ea1cda 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -369,6 +369,13 @@ config RESET_SUNXI
->  	help
->  	  This enables the reset driver for Allwinner SoCs.
-> =20
-> +config RESET_TC9564
-> +	tristate "Toshiba TC9564 reset controller driver"
-> +	help
-> +	  This enables support for the reset controller embedded in the
-> +	  Toshiba TC9564 SoC.  The device is created by the TC9564 clock
-> +	  controller driver as an auxiliary device.
-> +
+Best regards,
+-- 
+Brian Masney <masneyb@kernel.org>
 
-[Severity: Medium]
-Should RESET_TC9564 select AUXILIARY_BUS?
-
-reset-tc9564.c uses module_auxiliary_driver(), so enabling RESET_TC9564
-without another symbol selecting AUXILIARY_BUS fails to link with
-undefined references to __auxiliary_driver_register() and
-auxiliary_driver_unregister().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201160810.2422=
-466-1-elder@riscstar.com?part=3D3
