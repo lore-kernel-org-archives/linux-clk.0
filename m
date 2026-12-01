@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134357;
-	b=Q9qxHDfyVHs8QHXQyQ9F+KOjmC5/BuQUNOtWR9dM8exXbUpzFmqRXAg+HPJLevXfn3I4
-	 krlErW8lXlkgwM9nel8GF+3syDGgoszHzyshNCIzWJJYvjOLC5uR4zJstPsS7SqjC0qKt
-	 GWc+Ch2Y92tgskJ3Q2Mjda3YjVAV6l3DU7dXCqyPChFp26A8kEwB8EK0eXxWYQEtqfe+f
-	 M1bujfFoXDcIzHmUFvyPMq4NemzNn6H5XX8qG5OQouUn5vrKFmo/5cvGI1vEi0UIDoSj/
-	 hLWunhGV/iQJ1oqoZgkfMFThgjD91A5RozvIzBPXmoWbllxHrH6mkN0gbkhExzTofQQ==
+	t=1796134628;
+	b=gJReBREtnq7n0KRLfew3CitsQnXbDoUvYw/EwgAHHwTRiFKM4ed0MpyDO6XyTmihuHZF
+	 WC4/vdcwgA0pkcRwuaNQiNeaTJrTvkJFBQ6I1puPTy/fxBHbrAQKhZ9ctwMhtCdzMbSFW
+	 vPn6oKfp3qbqTp6OzrsLGQfrRFrq42JdmNt9aJ492L+xNKQq0xvj7iZVrX4ATyOsESMx1
+	 Bi+ZNtdpSkiD9Ezb2dXkctdt17I6Z3pJ7sDvxtpizbNOtk93TplcSe5tKvEb1etm7aU9S
+	 wi/QcjqK/5TrJXpIHEunI3FOrQ5L2gT2+5O+AfsltOXmbO09r6cTpnr+YBblhKqOdMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134628;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wfZ05tcCbdkE2bIP+Bfvj6bXq/wPd3dinx9TXGZE+2s=;
-	b=z+/Lc+TJW7AKv+aHGpyltYoe9dCFe8T9hWxAdhhobyv7zwKU+5QYaLIkOkeMpiVn23oi
-	 FLeo7vFxsHmfc1mz6pc6T2Ln//EongDV+Rv0ntmjKvpAG43LFMFNpCawWfGgQmCX8rNDc
-	 xlZXs19LgpawqftxBwVRO1Ij6plGM7Awyq6VgRGhuV9MqMdFPdY2Zy6LwQBgEzOX72NKn
-	 DvuBr+u3k3UokerzbsJL+ibKHokZdZ21eoXP5Aqcyb9GLC3p9zX0MbRIUOd6WY/G0D4d5
-	 VP6iREHRX3I6BO78GW6slOSGMlcKUtWH0X06cJZXzFpf3vGKtLemkdcOXjqGM2Rmc0A==
+	bh=qsUt/LXoellLjCpiU3SZjgaHNTXZoulHKooJAAFaFgw=;
+	b=bVAhnaD10iQaIGv7UB2fMjqPbV7XDmk7OAgocuI/nLVk/3ATSyS9pIGHcOSKdM4iRowQ
+	 4Hyyzc02Clgm9NHfxyClLzM+t2GHrMV8NJq+PNbD0ArGj0HgTSCxWFLOxW58OEJ6f/SDp
+	 7+4mpR/HkJOg3i9PewFrNnxSX2FXjRO/R8HKl64ppuIgTNG2BqAZahbg9OvTQHWt6T2rY
+	 hHYrgIbsgH6GjZ8MngH3mNWVc4n82sahCRc9T2dkTZ7jG1MdXbuXTi4Bq+C/sQ+s69MYd
+	 EBtmsExhfhhZFeKipfcBpV5nX4uVSuNgyMtbmwgwq5gUaS3Fs+wpU6XJlGJqanBK4fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n600WI4r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW24m87h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA188606A32F
-	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 14:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25099606A331;
+	Tue,  1 Dec 2026 14:17:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n600WI4r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E4D1F000C1;
-	Tue,  1 Dec 2026 14:12:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW24m87h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7841F00897;
+	Tue,  1 Dec 2026 14:17:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134357;
-	bh=wfZ05tcCbdkE2bIP+Bfvj6bXq/wPd3dinx9TXGZE+2s=;
+	s=k20260515; t=1796134628;
+	bh=qsUt/LXoellLjCpiU3SZjgaHNTXZoulHKooJAAFaFgw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n600WI4rdgA8KwzmXBIhxe1h18jgXXx9qf/AXQFcSMB14MfCHd93LFFsoVttU9oVr
-	 1PMkf3VOLXXaHcSVI+Vbs3agMrw2WutE+1b1avlKciWR3R1FMz2Yjtik/gtGqLAYNf
-	 6OmDuOm6TFcC3uC/u/79VWUx5gRJVzRqMvUYLU/RtEkbnGCM4bgpva/6A52uPSPW4p
-	 8DK5fvhLVwYQ19WBST/a6XP758RklKlIzqgZxnFDp2mx3fK1ky7Wi9AGE4s81vMwcE
-	 /PnL8F3q5KcoMP4YTsKlgLG2GlIlRP4vJF0yrENM/Vg6cJwSOxtkFhCT413WnzRNU8
-	 BZ+n7xDlPfVrQ==
-Message-ID: <sashiko-outbox-243457@kernel.org>
+	b=FW24m87hfYV8qff7UmX7PQiqO/OC6qvVAHeYZLBQc3hA23SpQmXM0KNt12x95waNQ
+	 F/E+Ae78gt8PAQsuU0QyeZXflKegXPsZKCBEQQ/5SKIh7TccbK1U/KnLPRKLA83Pxl
+	 tI7eNtxVYqC8DvD7+uisvh2h23q+hz0H8MMS0XdJkaHdE2QJxNkRX+25bk+snYEPSY
+	 n9hDhZDGdUGNdBxszZxc8tgx5qIqT1ZzkOsOI+bSeTzcGBP61K9lgeHrokHyTK7tca
+	 xXV/MiTIYgeiNHyhkhQC9N9pNLuc6g52nCAUQE3P0AxfaaCBc94dfw0HoBgTRc7Bll
+	 NNiPswpBq9VJg==
+Message-ID: <sashiko-outbox-243463@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] clk: renesas: cpg-mssr: Fix potential stale
- power-domain provider
+Subject: Re: [PATCH v17 8/8] arm64: dts: qcom: Add SM7250 devicetree file
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tian Xuechen" <202300460064@mail.sdu.edu.cn>
-Cc: linux-clk@vger.kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261201140209.3318099-2-202300460064@mail.sdu.edu.cn>
-References: <20261201140209.3318099-1-202300460064@mail.sdu.edu.cn>
- <20261201140209.3318099-2-202300460064@mail.sdu.edu.cn>
+To: "Sreeshankar K" <sreeshankar0910@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201-sm7250-v17-8-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
+ <20261201-sm7250-v17-8-1477c54422e1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 14:12:37 +0000
+Date: Tue, 01 Dec 2026 14:17:07 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -63,111 +62,80 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] clk: renesas: cpg-mssr: dangling cpg_mssr_clk_domain on probe
-  failure
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] clk: renesas: cpg-mssr: use-after-free in
-  cpg_mssr_genpd_remove() [1]
+- [Medium] cpufreq: qcom-hw: partial init and resource leak in
+  qcom_cpufreq_hw_cpu_init()
 --
 
-commit 588c002575bfe98f535dae02a9e0a7095b12b576
-Author: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+commit f4a8749fa80adec47ab07b0f3c55f63260609a20
+Author: Sreeshankar K <sreeshankar0910@gmail.com>
 
-clk: renesas: cpg-mssr: Fix potential stale power-domain provider
+arm64: dts: qcom: Add SM7250 devicetree file
 
-This commit registers a devres action to remove the OF power-domain
-provider on probe failure before the managed PM domain is removed and
-freed.
+This commit adds the base SoC devicetree file for Qualcomm SM7250,
+defining CPUs, caches, PSCI idle states, reserved memory, clocks,
+interrupt controllers, SPMI, RPMh, cpufreq, and LMh nodes.
 
-> diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas=
-/renesas-cpg-mssr.c
-> index 1ed11ce4a04c8..d3b8d9b0387c7 100644
-> --- a/drivers/clk/renesas/renesas-cpg-mssr.c
-> +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
-> @@ -670,6 +670,11 @@ void cpg_mssr_detach_dev(struct generic_pm_domain *u=
-nused, struct device *dev)
->  		pm_clk_destroy(dev);
->  }
-> =20
-> +static void cpg_mssr_genpd_del_provider(void *data)
-> +{
-> +	of_genpd_del_provider(data);
-> +}
-> +
->  static void cpg_mssr_genpd_remove(void *data)
->  {
->  	pm_genpd_remove(data);
+> diff --git a/arch/arm64/boot/dts/qcom/sm7250.dtsi b/arch/arm64/boot/dts/q=
+com/sm7250.dtsi
+> new file mode 100644
+> index 0000000000000..a47143c091bb0
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sm7250.dtsi
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can ignoring the return
-value of pm_genpd_remove() in cpg_mssr_genpd_remove() [1] cause a
-use-after-free on probe failure?
+[ ... ]
 
-pd is allocated with devm_kzalloc_flex().  If a concurrent consumer has
-already attached to the domain before a later step in cpg_mssr_probe()
-fails, pm_genpd_remove() returns -EBUSY and leaves genpd linked in
-gpd_list and attached to the consumer, while devres proceeds to free pd.
-
-> @@ -708,7 +713,11 @@ static int __init cpg_mssr_add_clk_domain(struct dev=
-ice *dev,
-> =20
->  	cpg_mssr_clk_domain =3D pd;
-> =20
-> -	return of_genpd_add_provider_simple(np, genpd);
-> +	ret =3D of_genpd_add_provider_simple(np, genpd);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return devm_add_action_or_reset(dev, cpg_mssr_genpd_del_provider, np);
->  }
+> +		cpufreq_hw: cpufreq@18323000 {
+> +			compatible =3D "qcom,sm7250-cpufreq-hw", "qcom,cpufreq-hw";
+> +			reg =3D <0 0x18323000 0 0x1000>,
+> +			      <0 0x18325800 0 0x1000>,
+> +			      <0 0x18327800 0 0x1000>;
+> +			reg-names =3D "freq-domain0",
+> +				    "freq-domain1",
+> +				    "freq-domain2";
+> +			interrupts-extended =3D <&lmh_cluster0 0>,
+> +					      <&lmh_cluster1 0>;
+> +			interrupt-names =3D "dcvsh-irq-0",
+> +					  "dcvsh-irq-1";
+> +			clocks =3D <&rpmhcc RPMH_CXO_CLK>, <&gcc GPLL0>;
+> +			clock-names =3D "xo", "alternate";
+> +			#freq-domain-cells =3D <1>;
+> +			#clock-cells =3D <1>;
+> +		};
 
 [Severity: Medium]
-Does a failure after setting cpg_mssr_clk_domain leave
-cpg_mssr_clk_domain pointing to freed memory once devres cleans up pd?
+Can defining three frequency domains with only two LMh interrupts here
+cause partial cpufreq registration, leaked frequency tables and a
+use-after-free of data->policy if the LMh irqdomains are unavailable when
+qcom-cpufreq-hw probes (for example when CONFIG_QCOM_LMH=3Dn)?
 
-Neither the error paths here nor cpg_mssr_genpd_remove() reset
-cpg_mssr_clk_domain to NULL.  On R-Car SoCs, SYSC power domains register
-cpg_mssr_attach_dev() as their attach_dev callback independently of the
-CPG OF provider:
+In qcom_cpufreq_hw_cpu_init(), data->policy is assigned and
+qcom_cpufreq_hw_read_lut() allocates policy->freq_table and adds dynamic
+OPPs before calling qcom_cpufreq_hw_lmh_init():
 
-drivers/pmdomain/renesas/rcar-sysc.c:rcar_sysc_pd_setup() {
+drivers/cpufreq/qcom-cpufreq-hw.c:qcom_cpufreq_hw_cpu_init() {
 	...
-		} else {
-			genpd->attach_dev =3D cpg_mssr_attach_dev;
-			genpd->detach_dev =3D cpg_mssr_detach_dev;
-		}
+	data->policy =3D policy;
+
+	ret =3D qcom_cpufreq_hw_read_lut(cpu_dev, policy);
 	...
+	return qcom_cpufreq_hw_lmh_init(policy, index);
 }
 
-When a device in a SYSC power domain probes after cpg_mssr_probe() fails
-(for example in cpg_mssr_reset_controller_register()),
-cpg_mssr_attach_dev() sees a non-NULL cpg_mssr_clk_domain, skips the
--EPROBE_DEFER check, and dereferences the freed pd in
-cpg_mssr_is_pm_clk():
+When lmh_cluster0 and lmh_cluster1 have not registered their irqdomains,
+platform_get_irq_optional(pdev, index) returns -EPROBE_DEFER for domains 0
+and 1 (CPUs 0..6), whereas domain 2 (CPU 7) has no entry in
+interrupts-extended and gets -ENXIO, which qcom_cpufreq_hw_lmh_init()
+treats as success.
 
-drivers/clk/renesas/renesas-cpg-mssr.c:cpg_mssr_attach_dev() {
-	struct cpg_mssr_clk_domain *pd =3D cpg_mssr_clk_domain;
-	...
-	if (!pd) {
-		dev_dbg(dev, "CPG/MSSR clock domain not yet available\n");
-		return -EPROBE_DEFER;
-	}
-
-	while (!of_parse_phandle_with_args(np, "clocks", "#clock-cells", i,
-					   &clkspec)) {
-		if (cpg_mssr_is_pm_clk(&clkspec, pd))
-			goto found;
-	...
-}
-
-Resetting cpg_mssr_clk_domain to NULL in cpg_mssr_genpd_remove(), and
-assigning cpg_mssr_clk_domain =3D pd only after
-of_genpd_add_provider_simple() has initialized pd->genpd.dev.of_node,
-would avoid exposing an uninitialized or freed domain.
-
-[1] https://sashiko.dev/#/bug/linux-ce947c8f-8c21-42fe-99aa-b65e21eced3d
+Because CPU 7 succeeds, cpufreq_register_driver() sees a non-empty policy
+list and returns 0 instead of deferring the driver probe.  For CPUs 0..6,
+cpufreq_policy_online() aborts without calling cpufreq_driver->exit() and
+cpufreq_online() frees the failed cpufreq_policy structs.  This leaves
+CPUs 0..6 without cpufreq support, leaks their policy->freq_table and
+OPPs, and leaves data->policy for domains 0 and 1 pointing to freed
+memory that qcom_cpufreq_hw_recalc_rate() dereferences when the
+registered domain clocks are queried.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201140209.3318=
-099-1-202300460064@mail.sdu.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-sm7250-v17=
+-0-1477c54422e1@gmail.com?part=3D8
