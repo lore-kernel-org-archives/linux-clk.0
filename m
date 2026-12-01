@@ -1,114 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.29
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145674;
-	b=TIg0juyK0oAxrVLetT+iT4uBwZ/Z901om07KoaCqgxC1/YijlnosMMRIM0CAsJFgymm0
-	 8uXs32BXiDZUOL4zxdYVdkYSRpTZ4XUKKDzVM6bC7Q22tiPCLV5kwFn9BLkoOEwz4LKd4
-	 ULZvfJwm5Agw8TZZEhCsXN2fX62MnZNJz0NwPwfPfzyjPDBTpElmPay3qmHriJmtU/Aec
-	 RfO+xohXlBgTAAqfwpZ+Xfdl1xfCxu/kh5lj9mMgaJaTewblIzJMfGKfbtv6SMMbUuhlx
-	 06SFj+EYuFNLrUA33nEWzsrysLY7rSghUE6lZ4XhauRABIE0hrlt4Y+GCiy3H0dg5vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145674;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ut2rtnjl+4TqFecGcjhqXZwIRzKL+UHz6C7YD3bxSew=;
-	b=b5rbJcDzpZE56o6rHU1CkgluHp/zIYmqykoxEu7AbmTSdSgsO4UL+QiLSXJ3mmrXjUfG
-	 qpepvmilrhsOKoWJFWOXadC2mdnKbbLVL0VWttvxt0bs07KGlCPLITu3RAW+mN4FOgDrk
-	 YVa6JlBVNEHn0hCbDwb5dsEw8SsulSoiXLX8U5XNzCb1V9rhqcAuAatBWUjx37DHgnk7U
-	 hnhhUEK4S2jlkYxkezUV9v26UQ7ltMgmsh+XBFwydVZal88FCR8bjSAnM6p7whkV04HZq
-	 8rworqaF69MPk7PZiF59IZFAJO17/cyhs5vAHopkpmW0RV/cxEHpJDYwEtvozGQdQAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pwBZ+vI2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.29
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010029.outbound.protection.outlook.com [52.101.69.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796149370;
+	b=trrw3AOYp8ISCciEBeiKYJqKjTrRQZ6zmFQnOjYK8X4bEZr39lUNR0Sivto6kef8y48V
+	 xZwLaxanHTHpqEi+g4OK6ycL8KhcIEc6wx+fwGYCdkWl5V/mpPgjRlqDZ+abyUOaJpEj6
+	 B7bXGM0QLPaTO3pUzvklaM52ZcE5uCMqv2mRFeVTx/ItGRhxUOjxouIM60hr+MsDaMWcj
+	 7RjATbLHm36T7EtdimhtQGJFcASeQwTAldbqvvzYSeZW/9zR0ADfmy++des9Q8zuVEWUB
+	 vyILzxOxVRfYWvpTq2GXgSa8zKSB2Pp0R2fykLpQT5y7hf03UiIP6JmoPiytwJumQZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
+	b=tdMxbztHWIvfuO3Lkdflx4rbD40PgNp4gAfy5MwI3ZfNRAgaXRst8EUKV+UyRYc1gTw/
+	 FQsIczN4hKN4/4PrNJTnB/nZ1KzldcYn2m0xZxManf0Yy32+em1L9zohrkCCXDQYptXHd
+	 zVEQJen3iWcTii0nrgv54j6OmuGMPg6GRwsSvy/pfrwLoO8Id+dPzyDpDNgaViVJKuSKu
+	 5GaL9hoQeS4CMBuzAYWXaf7VD5kelWaTphOATf4yRF0ITFs03yJ6p7X7jh3puxJ4SF/j1
+	 JqWVJSKREU0v9mWP10KtnuSZ0FcVYuOKMHSpcF9yjtxxCJePtVLZv0zGPb9olfUhXww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=w1IZGSlH;
+	arc=none smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77755606A320;
-	Tue,  1 Dec 2026 17:21:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77755606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C94606A320
+	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 18:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C94606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pwBZ+vI2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RAGYMXIsJqnB5f5H4zHEy1cOCYjOgeegB7LF7exIIoCbu/gSr8QIB8/VM6osodUlFsXR/MdowJXp2J4m2BlQAb1eSbi6KbSw39PUdgs8ahDGT7vNk9kFavlYxiEBjIUhKR5cyLYq0EEEoQvYf0V/zWzm4wWdFRCL/wn2CTHYUj9ltyyf4WJkSTG2kI06gVBYOoA+OUOOzvGrd6UTYED7Tu03LlVpf2DdkINhS5Io3WsAxEcDRehr97zu8C+6a+bqoZd0eprnaYtAHNFz7Rjb15FcJHq6QL9YD39sjCTD2TmATdsw3mxvnHe5QwtSysk29F7cnsL9gTlnIpZid10L7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ut2rtnjl+4TqFecGcjhqXZwIRzKL+UHz6C7YD3bxSew=;
- b=ujOgyDHkcn/Y7Z4TwFYbV5T7AggrMxk6jblGdI1x/dMUAY9IDd2nx6RgF9U+L+Dkp1jXCwGsO9d0Dbyms63AiU1xKqatiLQu0sA56BOe8qSxr3tgirmMXXmJmIW1ddACWXILWeYONTnA+eEwQStJopJevFlqIoO4WftqVzHd/p0wmPObucKq89cVg8t3dC27IJTmOC3ihXJSiFwxC24PORRGcjr71BHHHuR4EGt1n7pQU87JQRw2IWAA2jONkYqbU48GHRhGvj5962bEvOU3LUsIPlJdI9sRDuN56E/r1c7CwTF/PkDRJc4COZaYi6SiHw7KFYldJ9yFTfhXk/8bnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ut2rtnjl+4TqFecGcjhqXZwIRzKL+UHz6C7YD3bxSew=;
- b=pwBZ+vI2a/MhpbIkoiaL5rWzbsa84LZbH8iSN+Mk8H1xPfk9Qbv3FPIJVmxdAxEJObYoN3tA4F31ihpU6/sCQk8i4EzFscGSveG5G3ysUZacmAwv9+8re6mbeJ2pcNJS+62pcpCActaKhCI4Ij7JkbAoYbuMB2/2UbUIEBFCTw1elpwrBQsgb/2GE8uvdhBPH0icSSQuXrlbwvrW78flRTjb5SnzXloeN7x5ub8WlENm2wOhWW4VkhKUshs+qZjmxJsoISp/+x/zryh336iwQoXLjbe5UzhXFtwKkVSVlEUchYYwbS8iR8izL2iLNWJgJnc+bv85Xa6TCXGtoDlxfw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI2PR04MB10857.eurprd04.prod.outlook.com (2603:10a6:800:271::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 17:21:08 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 17:21:08 +0000
-From: Frank.Li@oss.nxp.com
-To: Abel Vesa <abelvesa@kernel.org>,
-	Peng Fan <peng.fan@nxp.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org
-Subject: Re: (subset) [PATCH v13 0/5] Add support for i.MX94 DCIF
-Date: Tue,  1 Dec 2026 12:21:02 -0500
-Message-ID: <179614557927.3020310.14804886029922164505.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261120-dcif-upstreaming-v13-0-966ac248773f@oss.nxp.com>
-References: <20261120-dcif-upstreaming-v13-0-966ac248773f@oss.nxp.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CPBP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::9)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=w1IZGSlH
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4d113bb814eso3564373fac.0
+        for <linux-clk@vger.kernel.org>; Tue, 01 Dec 2026 10:22:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796149368; x=1796754168; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
+        b=w1IZGSlHgJP1OPGX595HpJ2e+Atsz0IAS70hXHXqlwfAKkG4adC6FP6mXh2SPp5Ju7
+         fYso8qhrSZeRxyfbfKC5jShFaZl1ymVhWVQ3VNkjblAYCedi0gDdDezBREI42lfwOJ7n
+         4HV+mtefa1oZ1BjFRSUKFE+Kr5Id7GuUb97Bao1Qnj+f8UN6BFhPSEMbH7Enpjp9+Mlr
+         qkMBlMYdIFgw//74+q6QH6koj2F8Pdj0G3BiwBt6e8GtR9gWoWBF14G1Pkn+8TzvKd53
+         bZpKVKeiV1fI+TWILjNMgRuQyNeOtDoHsspVxI8JM7w9THjEP8Fu8MhsvDywPA3AiR2u
+         TM2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796149368; x=1796754168;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
+        b=QZrCPW8J7xMG7q9kTwd+rxLn0B1GU3vFgY+knqD18tkWJPU+WQwyaV3k6aVk77CePG
+         cBNWqzn6rM+g/OlWp6XIhKq91NDxx6BmMA4Am+eTH1dLJDru+Rqn5Mi4hqRo5JgpqY9/
+         X/P93Y5ndvlBh8zHoZaIbMvfbJJKjizY/IxuXNy11FbXqyP5FDkp5HljmelDPaVCG7F1
+         F6E2tLvoYv416TpJtB+cozd0A97xOHJO+N88/Ewa6D65EFJdtX73SgZo4CcFLxUvzkQW
+         BzZ0QaQQQTVLmHYEyzbQ3lR32k3Wnpeiw9lAk9afgppVKq6iPGO3j1kRteN5u8/xsqWO
+         mD9g==
+X-Gm-Message-State: APuU4Z8YZrmhGw1x+buGnoqG6sGRsbLWBEiPZ1xPl5s403HYTjLWRQqN
+	FlSCV83q39J+ePzgZAinZ7Prx/9pOYf5yzGRWzpVDvnIGPFL/fhp10/x9PtuE5IcTFrlaeqlMdZ
+	Mp8pJK9NzHw==
+X-Gm-Gg: AZFdTZeFA9y/q1+qBsKWKRhJxrO1brRuAebvgqkLWNrHe/QNc/OKHeluVfuPknrlICU
+	+qh9NvnNRONxEdsHJKN72lDJOSHzp+adQafWFetbbFeN4hQ0D77Q/sVi6mYMQF4HKBSo9VrfdzQ
+	bV6nuRToArm7acXGV7KycQVdKn047bZh3K1hh+ZkEqfTqiT2SwToFbOV96dKak6pFikG6OZ0nA7
+	Ircb4mK3afWWEaFtJp//+mc/9PMEkDK7F0865jfRn3PkW6spVrwgUbp7gFwA3bsBANRH+yVCuht
+	JbuIUk0MS/Tzno1kWm8VNxoCyL3i99kTHhr1HZ9pttorSBBidwdbT2ZoWb5PxL8qCT3gVQ3lqor
+	qFTeYZAGUTFa9rJ/zSpb9OEubOsmDwaADuJ/TrycXBUf2+tGxUT0qNr9+KzegRftk/syhM1/DM9
+	yK7bBh7652FGA5PbtoqVuQZZYxlqHX8bmj+k25StCDja8POnpLUeuirVZc61JXI87A6Nm4TUDko
+	FLQ+uDcg/+d13nojzN0rLX5KThgLZ9jAqBtSHXgJNKRsdjwhjrGVMZeBAoCdI2f2fPamk3Zd7u1
+	Nt2NxyC9hhnA/D/K1nlPIeM+b7KEsSE=
+X-Received: by 2002:a05:6808:250f:b0:564:57c3:2b28 with SMTP id 5614622812f47-57a095fcf70mr28618633b6e.8.1796149368549;
+        Tue, 01 Dec 2026 10:22:48 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35655a5bsm28434673b6e.13.2026.12.01.10.22.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 10:22:48 -0800 (PST)
+Message-ID: <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
+Date: Tue, 1 Dec 2026 12:22:47 -0600
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -118,93 +91,295 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI2PR04MB10857:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4b3d5f57-0a6a-4305-937b-08df4fcf7cba
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|7416014|376014|1800799024|366016|23010399003|11063799006|261009223027099003|18002099003|22082099003|921020|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	g6vlDg5VHj5C8Vb4Lu5Pe0u0IyXYlpQCtHFcOudTgm5QV6e1S4Iy8kv1M2ugfuqLINxHIcWKTeVmEyxEPMA1tjldM3bOEo8IKHUSKYvKWiaTr32ULxV+Nh/wCg4rItjXdPEShEsdY1dQfSnK2IsIOz62nmUvrA6jxIc92NUWh3nVWerbG64THWc7k+kiTkrp84E1nipqkCi7yVGJqw8iyHjov2TQkdD55ISQNx+2n0iVxKuWVq6js4mwfsbnqSn0jkgbqkmTtLQe99AAyQDRY9JwhEtyvlCF3UtAznIVUaXH8wHmfEqRngVxV+v99DvMW46iPmHYV3dYZUpbo1k1NIG+uMe4FIGoM1MdXlzm5j34FR6QzYYNyV1e8qJQ54ijrYlmL5Q4Vt4qgiSZ1G4XT2Ypw1wze+MDIbLQnUop601uBuGz99U8eW05MrrLsFuu6VX+T+znLfzbaCe6mHMkApCL2ELkcCbRSHD64kepVHEPtHjuhOD8CY5KPXJXoHfJIOXwbxnapqIjXHoIsp0MIvacAnB0gJ8efwj3psVAPkTUgvjeFx9VFxtxS2kzMRDhyMFwVW57unevrvqlvP2Pvu4HeJd3RRvzlpQYi4ZV1DGY1piT0Zok+/eNtdeRsS/WN9jd6yTkuSAD/z5eGAFZFOJjiXhjGn26JGFchKRIKbyTHc5FC+98u00FVFg3KzozGRudpFeELZHB0JJSserVBg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(921020)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?a1dQdWZFVHhvY2haN0s1dGY1QWNyUjZUUFY1T0xkQmUzM3ljV21XMVdXdzdU?=
- =?utf-8?B?ajQ4dnJwcTlwMmxMSGNqVC9TRVVSZlhXNUpsa3BsN1c0UmlQQlpRc1cwQ1Ri?=
- =?utf-8?B?ZDVvdEpjUm9ycGZUNEFXZHRkR2FTRDRrNWNWKzdRdGQyWHdvR3RqTjNMMlp6?=
- =?utf-8?B?Q2tRY3p3NWFLUkFaV3ZGalFSMEY3QjN6UGc2NVR2WGVHT1M1OGRwaG9VNFNl?=
- =?utf-8?B?TFRySE9RYytFZHlSR1lYM2RYdjM0UGJNZzMwaWRhVGFobHcwbFpUTHdYSG92?=
- =?utf-8?B?SHgxRmVnL1RCUTRCWDlWTGFpRXZOVitMV3hDYWZIRHArbWZoOWtGam1JekNo?=
- =?utf-8?B?cCtPLzZyb2V3T3gydVFwelNwVGowT3NmZlp6cEEzQ2xPSzhBVUlNemw3cGk2?=
- =?utf-8?B?aWFSYVpHdDk2bkk2NEs2eUIyTWZIbGdGQkR0eHVLcHBkMGlNTUJmTGZBWTBZ?=
- =?utf-8?B?c2g4RXUyMkJMalF4emh3TWd2cllhK3F6N1FqYXVqdE84OHZpUmxUVlppREk1?=
- =?utf-8?B?cTN6ZjBJL2Vwa3dnTVNJdERGSlZORGExL3ZyVVhSWDBEWGdPSmlrdC9GWTkx?=
- =?utf-8?B?WFQvNjltL2xVM1BIOTR4YUhhMlNSdTR6bFZ4eVkxRTBYNW9YRUVmWG9vYmVp?=
- =?utf-8?B?cGFSTDROaFc5U0tMOU1VSCtVVzlNL0svY21jdDhRYUJSNmJkZHVEbjhGeU8r?=
- =?utf-8?B?SUtDWHdxbWdMWmlMc3Zra0xIdGc2aWIrZEttNU9UaGh0WG42R1J0UGVFV3ZU?=
- =?utf-8?B?U1lnWEVSZGVHVXQ4VGN6SDVOQXlScXB4WGI2QXd6UklKTmdvK09IWndKc0x1?=
- =?utf-8?B?enpJSWgwWXQveWJVYTVoQWV0VTZKeEV4NlJDNmJWSlFWQWYwQ3czRFFreTlu?=
- =?utf-8?B?a09WMUs1T1M2Z1dUdVNXbXgxVVcrTnpBTXA2NW91bDNEYkxLZ3pQMTc5NE5H?=
- =?utf-8?B?bDZjZGEyRlcrT0J0a1lPK2ZUYlpJSTkwN1FQMlJuNzFNa1FxcjUrZURmLzMy?=
- =?utf-8?B?Nk1XRE5udld1N0ZhMTZYY09PdU9UMjNjTjFXWFJWc0xpWldmZzQyRmdSUEtz?=
- =?utf-8?B?U2Q4bEVLS0VZbTF0ZGVHRldkNHBqR0FEd0IyZHR4K2FRZEJxZFRLdmJyK2Ri?=
- =?utf-8?B?WEJCVjNOMyt2Zm1UWkdrc25TMkdYRjRad2F6bjJEckxFVzdVQll4MFM4UWsy?=
- =?utf-8?B?aVpKaktLWmM4MGZ6eGRYYWY0U0JkbmRYYXRzVXMxc0t0ZjhoTzc3R1hJUTJz?=
- =?utf-8?B?SHJ2bWNvWG1wWEhFVFNuSktLOEpkWHpCb09qUUl4cEFEVUs1VUxnc3UxT1RO?=
- =?utf-8?B?cytlQUNWbCtoME5Ydm1Hb2JNYzRaQ3ZWTzB6N3kvWXBGVmFRZVNPcVFQM0t1?=
- =?utf-8?B?RkIzVVlpL1hmaVFWb2l6ZTMvVGZQV2dCejNMc2RtQ3FUaHhkSzExVFc2UzJX?=
- =?utf-8?B?blpYWkxuZVlLNndaWnJSTHQrK2dnNkpGYkd6U2wwM1NsUi81eFRUOXp3N0k1?=
- =?utf-8?B?L3ZERjRsUUJiSjhWdWlVOVNyV1ZYTW9YSFVCZmdPY2xjQ0ozZG5ZOVpMZUpo?=
- =?utf-8?B?UnZvNWo4US9haHFtUjE2VEJTUjEvdGR6RGJzZ0xXR1ByWHdiNHA0MzVKNFVM?=
- =?utf-8?B?bGZRaS9KVXlNTG8veGtkQXZpTHNpZjBJNVEzc24vS256Y1FvcXNocWdpTXd0?=
- =?utf-8?B?cXNiTmNwNDJBOFpFL3BZTEx0ekFBQzR1bWdLVUlKckUyQitZVURIOGtHSGdr?=
- =?utf-8?B?SDIyQXdaQnNCbzcyc3dCK3U1Y1JaNmRVbFBjNjNGYnBsNDhFUm5zSmMyTUxY?=
- =?utf-8?B?WFU4SEhWZG5JTm4yNlphOEJVdkNKQ2k5dDlCaVRsY25UT3BwVUUyNEthTTVy?=
- =?utf-8?B?eEJPTE0xdzkwRXZQTnh2QmtCalNpQ2RXUzBQVCtIYlExbFYzUkkzVmJvbldP?=
- =?utf-8?B?aHhjbGhqVTZjZXU5d1B6S25rZDNLRjRqQUdib2s2enRTNVZ1Q0tQdlk2aEpQ?=
- =?utf-8?B?aTltVzJMejhMRUc1WlRFZXBNWWk5aGFtazlCVnFmdkdFVks1VW5aODFuak8v?=
- =?utf-8?B?NlkrNi92MEhlYUZRejdDT1llY3hQcmNNdmh0bHRNTWFKd0J2RndqZ0lieGtw?=
- =?utf-8?B?Q01NaVkwOWwvKzlxTFNvTFpKVEFJdyt2N3pSUXZ1ekdSSlBQMnZ2Uld3R0tz?=
- =?utf-8?B?dnFLQSs2czU0ZzJucGJvUzNsdENhZzdEa0pGWlFSZi9meWdacUp4WnpWRk9p?=
- =?utf-8?B?Y1hHMDFxZThWVEdxT2M4ampwbGNVVzRTMmtYdmpMVDJ6SVhENkVoR2l3RmJ0?=
- =?utf-8?B?VVpBdDZ0YzduaC9ZOUJRZkREa1dDVERsMldWSGcxUnpPSXVCRktjd1M0Yjdr?=
- =?utf-8?Q?qhmiz5/DfZyhI3JLKV07DhwtG9Fu7FgZszBM1?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4b3d5f57-0a6a-4305-937b-08df4fcf7cba
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:21:08.0484
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pfqurEalw/AlNT65tQvQEi1UoM51YJibnXQ1k63svgqfxKkK+2k6JiMqkjvoEEtSBF0D9fPqtZ1x9CpxEIPSyxFDg9OjhBdkvfr9o+kLf6rJeMOWrA+5hhGIC1fwIfTX
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB10857
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/4] clk: toshiba: introduce a TC9564 clock driver
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-3-elder@riscstar.com>
+ <sashiko-outbox-243673@kernel.org>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <sashiko-outbox-243673@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Frank Li <Frank.Li@nxp.com>
+On 12/1/26 10:21 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] clk: tc9564: conflicting OF clock providers registered on
+>    same DT node
+> - [Medium] clk: tc9564: premature kfree() of reset_aux outside
+>    reset_dev_release()
+> - [Medium] clk: tc9564: missing select AUXILIARY_BUS in Kconfig for
+>    COMMON_CLK_TC9564
+> - [Low] clk: tc9564: hardcoded adev->id in devm_reset_setup() breaks
+>    multi-instance
+> - [Low] clk: tc9564: unused lock field, write-only gate_data, and reset
+>    header
+> --
 
+Summary of what's explained further below is that all of
+these are legitimate issues that I will address in the
+next version of the series.  The first one will take a
+little more work to resolve.
 
-On Fri, 20 Nov 2026 12:50:35 +0000, Laurentiu Palcu wrote:
-> This patch-set adds support for the i.MX94 Display Control Interface.
->
-> Thanks,
-> Laurentiu
+					-Alex
 
-Applied, thanks!
+> commit 36b5909afe8d085c12caff8d18e2b1828c4c5a70
+> Author: Alex Elder <elder@kernel.org>
+> 
+> clk: toshiba: introduce a TC9564 clock driver
+> 
+> This commit adds a platform driver for the Toshiba TC9564 SoC clock
+> controller and registers an auxiliary device for the SoC reset controller.
+> 
+>> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+>> index 6bfa2c8fffe1b..a3d89c55f17a5 100644
+>> --- a/drivers/clk/Kconfig
+>> +++ b/drivers/clk/Kconfig
+>> @@ -185,6 +185,14 @@ config COMMON_CLK_CDCE706
+>>   	help
+>>   	  This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
+>>   
+>> +config COMMON_CLK_TC9564
+>> +	tristate "Toshiba TC9564 clock support"
+>> +	help
+>> +	  This enables support for the clock controller embedded in the
+>> +	  Toshiba TC9564 SoC.  It is also required to support the embedded
+>> +	  reset device, which is represented as an auxiliary device created
+>> +	  by the clock controller driver.
+> 
+> [Severity: Medium]
+> Should COMMON_CLK_TC9564 select AUXILIARY_BUS?  devm_reset_setup() calls
+> auxiliary_device_init() and auxiliary_device_add(), which are only built
+> when CONFIG_AUXILIARY_BUS is enabled, so linking fails with undefined
+> references when no other enabled driver selects AUXILIARY_BUS.
 
-[3/5] dt-bindings: clock: nxp,imx95-blk-ctl: Add LDB bridge child node
-      commit: 47a763860dba74f7681dd8b5858564b1daad05ae
+This is correct.  COMMON_CLK_TC9564 needs to select AUXILIARY_BUS
+for exactly this reason.
 
-Abel vesa: it have not touch clock driver code. I picked up. if you have
-any concern, let me know
+I ran COMPILE_TEST builds on a bunch of architectures, but never
+saw this problem.  It looks like this already gets enabled on all
+the architectures that allow this to build (arm64, arm, riscv,
+loongarch, arc, mips).
 
-[4/5] arm64: dts: imx94: Add display pipeline nodes
-      commit: 459415838ddff05f360a07c33353e1a14ea367e8
-[5/5] arm64: dts: imx943-evk: Add display support using IT6263
-      commit: 3109dc36cb90dffe2a530bed8bf698dde3b5ee74
+Anyway, I will add this select statement for version 5.
 
-Best regards,
---
-Frank Li <Frank.Li@nxp.com>
+>> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
+>> new file mode 100644
+>> index 0000000000000..ec72a0207fd87
+>> --- /dev/null
+>> +++ b/drivers/clk/clk-tc9564.c
+>> @@ -0,0 +1,401 @@
+> [ ... ]
+>> +#include <linux/platform_device.h>
+>> +#include <linux/reset-controller.h>
+>> +#include <linux/slab.h>
+> [ ... ]
+>> +struct tc9564_clock {
+>> +	void __iomem *ioaddr;	/* Mapped clock/reset registers */
+>> +	spinlock_t lock;	/* Protects reset register updates */
+>> +	struct clk_hw *pll_hw;
+>> +	struct clk_hw_onecell_data *fixed_data;
+>> +	struct clk_hw_onecell_data *gate_data;
+>> +};
+> 
+> [Severity: Low]
+> This isn't a bug, but <linux/reset-controller.h> and clock->lock appear to
+> be unused leftovers from splitting out the reset driver, and
+> clock->gate_data is only written in gate_clock_setup() and never read.
+
+Yes the lock and reset-controller include were detritus that
+should have been removed when the reset driver was separated
+into its own file.  I'll fix this.
+
+It's also true that there's no need to store the gate_data
+pointer.  It gets cleaned up by devm_of_clk_release_provider()
+and we don't need it once the provider is added.  I will drop
+this field from this structure.
+
+> 
+> [ ... ]
+> 
+>> +/* Initialize the PLL (parent is the input oscillator); called from probe */
+>> +static int pll_setup(struct device *dev)
+>> +{
+>> +	const char *name __free(kfree) = clock_name_alloc(dev, "pll");
+>> +	struct tc9564_clock *clock = dev_get_drvdata(dev);
+>> +	struct clk_hw *hw;
+>> +	int ret;
+>> +
+>> +	if (!name)
+>> +		return -ENOMEM;
+>> +
+>> +	hw = devm_clk_hw_register_fixed_factor_index(dev, name, 0, 0, 50, 1);
+>> +	if (IS_ERR(hw))
+>> +		return dev_err_probe(dev, PTR_ERR(hw),
+>> +				     "failed to register pll\n");
+>> +
+>> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, hw);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret, "failed to add pll provider\n");
+>> +
+>> +	clock->pll_hw = hw;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/* Initialize the fixed rate clocks (PLL is parent); called from probe */
+>> +static int fixed_clock_setup(struct device *dev)
+>> +{
+> [ ... ]
+>> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+>> +					  fixed_data);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "failed to add fixed clock provider\n");
+>> +
+>> +	clock->fixed_data = fixed_data;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/* Initialize the gate clocks; called from probe */
+>> +static int gate_clock_setup(struct device *dev)
+>> +{
+> [ ... ]
+>> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+>> +					  gate_data);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "failed to add gate clock provider\n");
+>> +
+>> +	clock->gate_data = gate_data;
+>> +
+>> +	return 0;
+>> +}
+> 
+> [Severity: Medium]
+> Should only gate_clock_setup() call devm_of_clk_add_hw_provider()?
+> 
+> Calling devm_of_clk_add_hw_provider() in pll_setup(), fixed_clock_setup(),
+> and gate_clock_setup() registers three OF clock providers on the same
+> dev->of_node.  Because the PLL and fixed-factor clocks are wired as
+> internal parents via clk_hw pointers and the DT binding only exports the
+> gate clocks, the extra providers mark the DT node initialized and run
+> of_clk_set_defaults() before the gate clocks exist.  Also, in
+> of_clk_get_hw_from_clkspec(), any out-of-range clock index falls through
+> gate_data and fixed_data to of_clk_hw_simple_get(), returning pll_hw
+> instead of -EINVAL.
+
+OK this was something I obviously didn't understand.  I followed
+the suggestion of setting up multiple hardware providers on the
+same device, and now Jerome's "That would means have a 2 cells
+controller" makes a little more sense to me.
+
+I'm going to have to look further into this and reconsider how
+to implement these different types of clocks.
+
+>> +
+>> +
+>> +static void reset_dev_release(struct device *dev)
+>> +{
+>> +	of_node_put(dev->of_node);
+>> +}
+>> +
+>> +static struct reset_aux *adev_to_reset_aux(struct auxiliary_device *adev)
+>> +{
+>> +	return container_of(adev, struct reset_aux, adev);
+>> +}
+>> +
+>> +static void reset_adev_remove(void *data)
+>> +{
+>> +	struct auxiliary_device *adev = data;
+>> +
+>> +	auxiliary_device_delete(adev);
+>> +	auxiliary_device_uninit(adev);
+>> +	kfree(adev_to_reset_aux(adev));
+>> +}
+>> +
+>> +/* Create the TC9564 reset auxiliary device */
+>> +static int devm_reset_setup(struct device *dev)
+>> +{
+>> +	struct tc9564_clock *clock = dev_get_drvdata(dev);
+>> +	struct tc9564_aux_data *aux_data;
+>> +	struct auxiliary_device *adev;
+>> +	struct reset_aux *reset_aux;
+>> +	int ret;
+>> +
+>> +	reset_aux = kzalloc_obj(*reset_aux);
+>> +	if (!reset_aux)
+>> +		return -ENOMEM;
+>> +	adev = &reset_aux->adev;
+>> +
+>> +	aux_data = &reset_aux->aux_data;
+>> +	aux_data->reg = clock->ioaddr;
+>> +
+>> +	adev->id = 0;
+>> +	adev->name = TC9564_RESET_DEV_NAME;
+> 
+> [Severity: Low]
+> Will hardcoding adev->id = 0 fail when a system has more than one TC9564
+> instance?  A second instance registers the same
+> "clk_tc9564.tc9564-reset.0" name on the auxiliary bus and fails in
+> auxiliary_device_add() with -EEXIST.
+
+I mistakenly thought that this would be unique, because
+each TC9564 instance would have a distinct clock device.
+
+I'll add an IDA to assign a unique ID value for each
+created reset device.
+
+> 
+>> +	adev->dev.parent = dev;
+>> +	adev->dev.platform_data = aux_data;
+>> +	adev->dev.release = reset_dev_release;
+>> +	device_set_of_node_from_dev(&adev->dev, dev);
+>> +
+>> +	ret = auxiliary_device_init(adev);
+>> +	if (ret) {
+>> +		of_node_put(adev->dev.of_node);
+>> +		kfree(reset_aux);
+>> +		return ret;
+>> +	}
+>> +
+>> +	ret = auxiliary_device_add(adev);
+>> +	if (ret) {
+>> +		auxiliary_device_uninit(adev);
+>> +		kfree(reset_aux);
+>> +
+>> +		return ret;
+>> +	}
+> 
+> [Severity: Medium]
+> Can freeing reset_aux right after auxiliary_device_uninit(adev) in
+> devm_reset_setup() and reset_adev_remove() cause a use-after-free on
+> adev->dev?
+> 
+> Once auxiliary_device_init() succeeds, adev->dev is a reference-counted
+> device whose memory must be freed in its release callback.  If another
+> reference to adev->dev is still held when auxiliary_device_uninit() calls
+> put_device() (or when CONFIG_DEBUG_KOBJECT_RELEASE delays release),
+> kfree() frees reset_aux before reset_dev_release() runs.  Moving
+> kfree(adev_to_reset_aux(to_auxiliary_dev(dev))) into reset_dev_release()
+> and dropping the kfree() calls after auxiliary_device_uninit() avoids this.
+The adev pointer refers to a part of the reset_aux structure
+(which also contains data not touched after the auxiliary driver
+probes).  The lifetime of the reset_aux structure is therefore
+the same as the lifetime of the auxiliary device.
+
+The auxiliary device structure won't be touched again once
+its release callback has been called, so the device lifetime
+ends after that.  That means the reset_aux lifetime should
+end at that point as well.
+
+The comments above auxiliary_device_init() explain that
+memory cleanup is expected to be handled in the release
+callback.
+
+So this is a correct observation, and the fix will be:
+- Do not call kfree(reset_aux) here.
+- Do not call that kfree() in reset_adev_remove()
+- Instead have reset_dev_release() call that kfree().
