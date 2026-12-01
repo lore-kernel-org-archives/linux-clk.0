@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108085;
-	b=dxmW9NVbvbmcLpA6F5c6a9N8tu5FN8Aay41QHBrbA4rRMO0I+w/uW98ic4uDa2rmpYHF
-	 7iCkYPPNmHECJ46sNruvtWL61q6hU/1wmQisITOmdCMt9ziMiO1BI5p3RESnwvk0/J3/l
-	 xYHp5rTLv31jXaGGqfGmgdtBWvjg7MKnrtjha34graD2KXOxmRauUuuEKpQm1biD5Zp1H
-	 ftFOKvjiN3sJ87qde+y/0HM9qsso862dTv6otgZxIj97w7hpHdwPta/KwbnME2SOeS57R
-	 7Q209bKZS6/ukaor7PPTt6cBzh7EYVsaJM74vtaUNxtw3EQXff12XVIpV2JOWrZbV7w==
+	t=1796109423;
+	b=p5ddgCcY8JAaeAcL9Qpxa0haZPw2DDmqYWL8O8tllT8ykbCds0MR5z0QXvK2liutfP0j
+	 pknRyyxxAX3GHEIC31iLWwNita6ctWnShv+8urb+my6BBuPuwcN3Qrs8bsqWsY7JPMW5t
+	 /jVWKp11PMrJSWhu3OTHwvJ780T6chwuwLhzbVMkyj9jc1qnoiMuCSa5ubc2SpKwFALLB
+	 RXqKV94mN56d0AG6lW/g0liq8M7SsfmQ8wftn6Jz3i8gbNwAX1CNLPB9RY+fH4sWn6iUv
+	 pBp3pE54iGDPZAMPFGCaM2nTdcDF/Vwb8RENPj6feNwmcfl7v512wLe1W+Tnpqq+WgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108085;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kGnHcpqmsL+3eDgif5qb5vDitPRA2OioB9trnRRwYIY=;
-	b=PN5G9bs5HAKyfckflRi8uIwOl9ykVOQgB1t8Rvsqjq8wQbLJuoh+d9/SyFC0FUQ+xitm
-	 MvNuOp/kND3q3A2hEQLtKYwMxgkicQ6QTt3+8sUjHwocLP4jdqC0IDlMAm+ljhzhqdLBX
-	 Hrljqe2s+Iu7ERAAMaUedjtH+3x8dlyRYEJoapRLlA1wAVD2B3XtMgtUaXYIRbu1tBkDM
-	 ZLzDfijoAFfuplaPiJRg88bUx+TfhOCTcG2H4fMPuM38V5wh0z7+50rpFPhLajDjkzvhq
-	 KwvC5N07YG08cE/ZQhEOprc4GvZ4M6odbueRtGzyoHWPAxBbYlWfnRp2ZUZ9hJ0W0Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109423;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FQ9j6pIs+P7BFiaEempdDEKpJ0D8Jdw1y7T9dNUj+Aw=;
+	b=ce4igMhisi8oH124GEYr3WVVhispsrFB9UM+HotqK6jpR2OmggmT00S2fk6HgAFln7DA
+	 DHprHV46MbFbDZ/uG1/x2bomqzUJf7VLlKhL5LdmVcLyPFTGXZOlbcR5MI2rVpip/y3dX
+	 9AyJVoF6UNnZdiVrJRADXC9Xd6iinWeaV7yk6ggI+RcXy5DUdnwrsY72qM8OTx8urtkVx
+	 8wA8KM4NBBkHvjHMgFGaTlup/MLdcgr8Emw5XrWeHY0vOSX1afN5R5lLC0WKEnGhnGVra
+	 +RC6F+kXGHsq5wyzg8Q6vCsHOImZtI59TcfuZNd46tZNzjuhaoCARsUytZfC3sH7kQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OW75UIhS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nl3nZ13l;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5295606A338
-	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 06:54:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51BD606A682;
+	Tue,  1 Dec 2026 07:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51BD606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OW75UIhS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5753C1F000C1;
-	Tue,  1 Dec 2026 06:54:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796108084;
-	bh=kGnHcpqmsL+3eDgif5qb5vDitPRA2OioB9trnRRwYIY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OW75UIhSh+hp+70Hw3hwrm+o2wlw4eAzyuK31MsHP2bcDYBU+tddQClD3kalQPycN
-	 aacTtuASJCHwfm1S8zw0meotPlBe0Av2ANPOnTTw+FvgR14wWxlUndr4u3B/sJIElF
-	 KHgwy24/CfzVZT9Ru4zfiBhFG5O8cQ+o6bVZUm+g0pONmahKVol85cceZE7BwbIj12
-	 KPE80w+Qmw2BOw0fRqrCNRpk1oROYG+/U5qJsjYIEuwtY8k0XeKU5u7rPO7RH4tSZz
-	 4rASwpeTeWpxlkeMiPJeaux9tEQG+BTMzyTinDHc4SvabRk2MJCnM5uZTx1VqmRo3H
-	 FqU1mvvPYN14w==
-Message-ID: <sashiko-outbox-242733@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] clk: zynqmp: Fix unchecked type index into clock
- topology tables
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Radhey Shyam Pandey" <radhey.shyam.pandey@amd.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261201064353.238312-4-radhey.shyam.pandey@amd.com>
-References: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
- <20261201064353.238312-4-radhey.shyam.pandey@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 06:54:43 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nl3nZ13l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796109422; x=1827645422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FQ9j6pIs+P7BFiaEempdDEKpJ0D8Jdw1y7T9dNUj+Aw=;
+  b=nl3nZ13lW2igE/p+UkdQ8Dqv/QHydmw4hyI2ZefDio50h3hm6pl3mlV8
+   AhEF2xtFg51WKcJsyCoH0NVjkvInV2yx/O/uziPjksishWqLbyfwGHNVf
+   FlEjHiDmxOLcXmbkGnwsxTMkzkVP6s/Ow9H/buuHeGxxcHsm0QWXZCVIY
+   xKXj7lkCFHwhrfQJdl0qurdvtFbAYuUGz1z5bwGoRJX8mgJdasAJlaaXv
+   DhRi+1QIslTLYhn/59441PQhrWmzm0yif8w1+wGxojNrY5Jldri6R+1TO
+   KfP3WAg7uqd5i3ubP+SI4pztdKo7I0eZf3XQxCLBiYrZK4K6SMZlPJcZJ
+   Q==;
+X-CSE-ConnectionGUID: emsUkrt0TCu9XLRsvNmliA==
+X-CSE-MsgGUID: X4KD0LTqT1SC+mmCmiOXVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4933889"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4933889"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 23:17:01 -0800
+X-CSE-ConnectionGUID: 5GtFPPKNTEydof82Fp/dmA==
+X-CSE-MsgGUID: zaGeSXlOSBavoNGfzDg+7w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13335284"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa001.jf.intel.com with ESMTP; 30 Nov 2026 23:16:55 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id A0E8298; Tue, 01 Dec 2026 08:16:54 +0100 (CET)
+Date: Tue, 1 Dec 2026 08:16:54 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 06/15] thunderbolt: nhi: Clear ring interrupts
+ when not using MSI-X
+Message-ID: <20261201071654.GQ953667@black.igk.intel.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-6-a9b45c69cd38@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,78 +98,25 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261124-topic-next-20261116-fsm-mvp-v1-6-a9b45c69cd38@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: zynqmp: stale num_nodes on error in
-  zynqmp_clock_get_topology()
---
+Hi,
 
-commit 77850bd46c12a2a7c44b3c382e25533305881a70
-Author: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
+On Tue, Nov 24, 2026 at 09:01:35PM +0100, Konrad Dybcio wrote:
+> Commit 468c49f44759 ("thunderbolt: Disable interrupt auto clear for
+> rings") made the hardware stop clearing the ring interrupt status on
+> read for all routers except Intel ones, and added an explicit write to
+> REG_RING_INT_CLEAR to the MSI-X handler. The single-interrupt handler
+> was not updated though, so for such routers the status bits are never
+> cleared and the interrupt keeps firing.
+> 
+> Write back the bits that were found set in each notify register to
+> REG_RING_INT_CLEAR, before handling the rings that they belong to.
+> 
+> Fixes: 468c49f44759 ("thunderbolt: Disable interrupt auto clear for rings")
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-clk: zynqmp: Fix unchecked type index into clock topology tables
-
-This commit validates the clock topology type returned by firmware against
-the size of clk_topology[] and propagates the error from
-__zynqmp_clock_get_topology().
-
-> diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
-> index 5d827b2bb0ad3..4ce376023d7fd 100644
-> --- a/drivers/clk/zynqmp/clkc.c
-> +++ b/drivers/clk/zynqmp/clkc.c
-> @@ -418,6 +418,8 @@ static int __zynqmp_clock_get_topology(struct clock_t=
-opology *topology,
->  		type =3D FIELD_GET(CLK_TOPOLOGY_TYPE, response->topology[i]);
->  		if (type =3D=3D TYPE_INVALID)
->  			return END_OF_TOPOLOGY_NODE;
-> +		if (type >=3D ARRAY_SIZE(clk_topology))
-> +			return -EINVAL;
->  		topology[*nnodes].type =3D type;
->  		topology[*nnodes].flag =3D FIELD_GET(CLK_TOPOLOGY_FLAGS,
->  						   response->topology[i]);
-> @@ -459,6 +461,8 @@ static int zynqmp_clock_get_topology(u32 clk_id,
->  						  num_nodes);
->  		if (ret =3D=3D END_OF_TOPOLOGY_NODE)
->  			return 0;
-> +		if (ret < 0)
-> +			return ret;
->  	}
-> =20
->  	return 0;
-
-[Severity: Medium]
-Does returning an error here without resetting *num_nodes to 0 leave a
-partially populated topology when an invalid type appears after one or more
-valid nodes?
-
-In zynqmp_get_clock_info(), a failure from zynqmp_clock_get_topology()
-skips zynqmp_clock_get_parents(), leaving clock[i].num_nodes > 0 and
-clock[i].num_parents =3D=3D 0 while the clock remains valid:
-
-drivers/clk/zynqmp/clkc.c:zynqmp_get_clock_info() {
-    ...
-		ret =3D zynqmp_clock_get_topology(i, clock[i].node,
-						&clock[i].num_nodes);
-		if (ret)
-			continue;
-
-		ret =3D zynqmp_clock_get_parents(i, clock[i].parent,
-					       &clock[i].num_parents);
-    ...
-}
-
-zynqmp_register_clocks() then calls zynqmp_register_clk_topology() on the
-partial nodes with total_parents =3D=3D 0 and an untouched parent_names[]
-array.  Callbacks such as zynqmp_clk_register_fixed_factor() and
-zynqmp_clk_register_gate() unconditionally pass parent_names[0] to the
-clock framework, dereferencing either an uninitialized stack pointer or the
-clk_out[j] buffer freed at the end of the previous clock's
-zynqmp_register_clk_topology() call.
-
-Resetting *num_nodes =3D 0 before returning a negative error from
-zynqmp_clock_get_topology() would prevent registering the partial nodes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201064353.2383=
-12-1-radhey.shyam.pandey@amd.com?part=3D3
+Applied to thunderbolt.git/next.
