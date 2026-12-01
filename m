@@ -1,21 +1,22 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.71
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.65
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796107446;
-	b=DHwzQ9VYsBTBwm+zzpMVJDEssfMUcWrchGDho6rFht9OPLXT84wumn/0AjYO9ybgMmcZ
-	 MWwhN/KYDeTBPP3rjtPpiCb3KN3Ku1VBCC5+/RYUXny1odtZgApnvZu7D9RcauzLnSAnN
-	 cQwnIReJJwcYGlWXRIj7snW0WbxoF44LwLHnwn0YyZBa0tNpFLF9ed+OQ2r2GzK60Brra
-	 uuCzc7PzWMhPi20v4Q5aZE9OpUjJUTrKYKPTPQpUw8u8iXtf1L0e+8qf4wmex3oU1xhXh
-	 PO214ullpjRbHBYhhCc1PLMasxns/D8BDWi9lFKQL14wfpHMHyMlBM9Ocx4F5rZTBqQ==
+	t=1796107450;
+	b=ay+5OyQe0aMKFbDZOmrHlf4kvIP5GqEM+OyhqlKjWzIG3ESzND5MkNvGk7W0faVyJho5
+	 rdeZ8er1EkAhl1b86HxXr0YY9ADjNbsaEWv8jIyJtCUDErnT9gsoznNtmO75efthJyvtz
+	 LByUelWFl9hTAuYKfYqbiBF3FiyJ7CdCL5sK5cp1y5c/p/OtyyTGhf8yAfvOXlA3jJ2hO
+	 V4uMQXXj3+WMDVxRYvPA3hBnY3iY6iY7v4w/5nGQArPk+pnSnfoYhBvyG0Ir7kNVEdipW
+	 6KLXCgVDLFZpD3N5JBIu97lD6f97uO1qUnWOMZRZMPaIuDhFazKaqfIMddjeliLAswQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107450;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -25,79 +26,86 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1gwfOYjusgU818U0qw9rcCKIF/fxG6F+HMivs8B6Fbo=;
-	b=MXWDRRamPyrZOh2oidnwgXu524xrskFNhYrqwsOvu2JkghUZ2g59e2rBF6D72evj3aTG
-	 8kr7tu26EzqB73bgkgwFPYQ+ddhJJOLgvuloUgWKKxywRdutU3xS3jibw1MgHSPMWLdpo
-	 CmiFN29Nu/1xpWNw/u21eL3FJBMqUX8p4t2KKrSauOVOPWqazios1FAkDX5OaCXaSuUu0
-	 7w0RAMxkUgEJcWoLTJJwftbvQeGv2WBeEZea+LymLdliZgj6/tcfDb2GMaCMRp9oYMvhV
-	 v86bWfuVJ9I78HCihXvlERO784hhlHJWZ5APO9Hs4k4HeIHLPv43asy3444YB4ocKFQ==
+	bh=26mYNa+LPgtPf6y35JcmfglWnzOtBYIOLhWxuOxkGx4=;
+	b=lhVavp8xzldrQiiR24gasWMzxtrRoTBalK3tkLQQcyCrGCbn1OODt12bTaYxdKyjrRZ/
+	 Du7+vDd2V6EON2wn9y/dC9zlMo/YCOSyEQCMlwbyKRAWu5mXcPupvRllE8idbKl5z7BQi
+	 4YvGpSni/eA1p7MayqvRVyBfC3OrCPYwKY2V6paBOgQq31yC21FDnnx5H7nLDnPqrdlY+
+	 0S5/zejCCLjPYAMNa/wCDk+22b2INzqD5yV9A85lVZfitydD2PO1VoM0Abw4klFblx2WX
+	 K3KzuKRoL9hXwyRzLoP7EiUn43tjaKePUEmUUTyyjC28FBRsreV2NX4K9qfw0Y8t/Mg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1AjhWBf2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.71
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013071.outbound.protection.outlook.com [40.93.196.71])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ezemOmG4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.65
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013065.outbound.protection.outlook.com [40.93.196.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DA4606A31A
-	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 06:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DA4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1B9606A327
+	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 06:44:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF1B9606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1AjhWBf2
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ezemOmG4
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QZ93qmKv61Icd3Fg0+ILQRlsEm3dMqj4sExStjpw0SazcUQIB5dfWfkE87oNR1xNZl61+TOwyG9vIms8Rs7VPDDYnm5nUTQWk6vKkhz0pztmAcJDmjftkD06VTvC586HFRa6D5OPs5CipirTbuFoQaGfJbqxX3T5FVrSvrv9ns3z3FcZVnnW83I14fB8V3gtlmmKr31cmlW+4XSq+pAG0EZ2OdcxMnDFsJbxW8gIrOWTqNsrbZ/qlylUjMzWeYQVQ8GiXVfWoX5MOMgg7ZkSNWBPhG5fp8i0ZtgLUwuJplvaR8pHXRKVfBgtkss0gY8x9N8zHZQaaKAr2wKn9l9lEw==
+ b=aprZZ2/XCDxi9G2FKuPLVs7d+t02QZDjI5kv5mfmNBh+OITcZp72Nd1WwUNhJ9mNuv8aDDFOFsMMVACR+1ivmsrrozoZD6oBYqOiUjKk/hAPQvHYCf99CZHCjyV57XggwSQQO8XQRKK9+s6d3IrZRb6tEHcwvDNXk06J59LmxEMBqAc+kq2mAPT2v+tzdihEilfkBkDIizUya8Q7qzmq8Gek8BynDox8TGdBWjH06F9hVZUloukdpm4r31ylkuJGpDZAWMFZantlERZDLIy6psnPvRTtt25LS+M3h36448+8eUJORdSZEBxMdJ6pY1vAPwa2qAoAAsot57ENAXQLOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1gwfOYjusgU818U0qw9rcCKIF/fxG6F+HMivs8B6Fbo=;
- b=Xngo4O7xn+SDZapZgnaZu9krpU6NUcDhyhKZRewk2tQZWyuQCiDN3ZggUqmYdFCTp7QHjGq3BST9lKCeknfTy9RDggKhQyjDdUjiA+akU1HklMxOgyxOsn2q/nff7C93D9DlcYL2TkyWSsY8kqFLUWIAff4/mOE0Jz4a9GNQaEQ7Wzr/iDyH9JCF2yg6p8ahPS6vL0tdZJAQTP2R0PnQqyFJ7n1Llrkyou5PjWY7wAotUvoqkdAcKIR/zowIjxOMrrAgPFCR1yzyohQ2ryBmCpVMza/XRXqH0aZFZTAmt/2pEF7LY0yWhl9Tg/JmIE9Qaf3YwPOa60tbiyapYCbzXg==
+ bh=26mYNa+LPgtPf6y35JcmfglWnzOtBYIOLhWxuOxkGx4=;
+ b=pAr7SYWl9vREjyuglyVVuJtaOY8BJ/Djdr5SudU/4uQHpvxgeqy1CPZkIvM2GDSKyERau0fBxHVkjFefUkh9DDZWabPeJINosUvdu67HJkOyjINrFlI4JntGZLA5Pojg6uVDSRtRtcBN55WdUjKz+OeQzii9mMoITPXAuWbEelqUvIN1LHXJCg8jtxZv3SOqWu0GMq7naMPDXApXvDbRe+Jj9nAwtNZiHNdjZsf0+W9rXpEsQ2dSlZczr4T7u89OBi/2E3qoUsJOoOqaoMhiRjSXZIWB/SwyLOUNuiLjQZ9S1Y6CjCc3xHBe4yhcr9XDTFy6E4F1k4sWnwSIAZVgrw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1gwfOYjusgU818U0qw9rcCKIF/fxG6F+HMivs8B6Fbo=;
- b=1AjhWBf2hTTH35+gD5TSk2F90Fyx1rn0MEkLuUSl8EpbBAiheC+V3ns4KdJMTfAGx0bmZO6/io87Hz7CJTVym/eTXW/tZhre6DQ5/zUJh/Us93af3k+OfYVythlUX4I84Po4P3DNzrlm6Ns32MQ0p2SS9KJiOgHRshectB5vu9E=
-Received: from CH5P220CA0008.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1ef::12)
- by LV8PR12MB9619.namprd12.prod.outlook.com (2603:10b6:408:2a1::15) with
+ bh=26mYNa+LPgtPf6y35JcmfglWnzOtBYIOLhWxuOxkGx4=;
+ b=ezemOmG4h7rOB3IHN8vUI6VIPSmNdpfD4KzFcYsiW95iNKLQLCvX7uJcGzJNZHt0y0Ox8WC1NMlP+zzhYEYn6qq1NPWv35tBdqoBKwAHd94xYTL9JkjY1QJy7tg1HIoxx3nKJBWW2c4icpjNEjFOMCU/mM1idqx/cfNLHUO51a4=
+Received: from CH2PR15CA0016.namprd15.prod.outlook.com (2603:10b6:610:51::26)
+ by DS4PR12MB9745.namprd12.prod.outlook.com (2603:10b6:8:2a9::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Tue, 1 Dec
- 2026 06:44:03 +0000
-Received: from CH2PEPF000166BA.namprd04.prod.outlook.com
- (2603:10b6:610:1ef:cafe::15) by CH5P220CA0008.outlook.office365.com
- (2603:10b6:610:1ef::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.639.12 via Frontend Transport; Tue, 1
- Dec 2026 06:44:03 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 06:44:05 +0000
+Received: from CH3PEPF0000000E.namprd04.prod.outlook.com
+ (2603:10b6:610:51:cafe::67) by CH2PR15CA0016.outlook.office365.com
+ (2603:10b6:610:51::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 06:44:05 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CH2PEPF000166BA.mail.protection.outlook.com (10.167.252.4) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH3PEPF0000000E.mail.protection.outlook.com (10.167.244.42) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 06:44:02 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 06:44:05 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 00:44:01 -0600
+ 2026 00:44:05 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 00:44:04 -0600
 Received: from xhdradheys41.xilinx.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 1 Dec 2026 00:43:58 -0600
+ Transport; Tue, 1 Dec 2026 00:44:01 -0600
 From: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
 To: <sboyd@kernel.org>, <bmasney+clk@redhat.com>, <jbrunet+clk@baylibre.com>,
 	<michal.simek@amd.com>, <shubhrajyoti.datta@amd.com>
 CC: <linux-clk@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<git@amd.com>, Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Subject: [PATCH 0/3] clk: zynqmp: fix out-of-bounds accesses in firmware clock parsing
-Date: Tue, 1 Dec 2026 12:13:50 +0530
-Message-ID: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
+	<git@amd.com>, Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>, "Radhey
+ Shyam Pandey" <radhey.shyam.pandey@amd.com>
+Subject: [PATCH 1/3] clk: zynqmp: Fix off-by-one loop bound in zynqmp_clock_get_topology()
+Date: Tue, 1 Dec 2026 12:13:51 +0530
+Message-ID: <20261201064353.238312-2-radhey.shyam.pandey@amd.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
+References: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -111,62 +119,60 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BA:EE_|LV8PR12MB9619:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8a9dd0bf-e851-4808-b8c4-08df4f767ce3
+X-MS-TrafficTypeDiagnostic: CH3PEPF0000000E:EE_|DS4PR12MB9745:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5abd86ef-4bf4-4a53-d2e1-08df4f767e8d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|18002099003|56012099006|11063799006|261009223027099003|261102123227099003|261021121427099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|10067099003|56012099006|261021121427099003|261021123027099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	0EPeU8loxFhnZnY4XnwsAhNSHzvLo37mSaD6CXeNUAFpPhM9dZd4HDr0Oy6JAoaIg/Amfg/nmHssNTRjiojWgdTHhw5BBo0bVcZE5MtsRCecAlaaoKQtqJnkbSK3s4CjNOplWXXp7nhDBL96yKcgiucGrMEEzOWPZTyA3hlXtWWmnyX3kp3/3aa9qpOhPRd0YacdaZsRK3oarLdrMklco+2po3MwWi0pLESAZMv7GI/iIreWvn3Z++I++B5zTMWVVc0E/XqYWfCaEiUsduBAT6qXGIkP4dNZv9ksxqigu0pybEuSnCaY9HKR2b00e3fCOHlm1M2jSCasUQI8W9BboNwZSGMifnXfckNdM+r1FHER0zZYBEpoWLEC+l81SosPa/T6t7mST7v02/aNcZKClHqGl4uBrpGSZDeXuCosgPJtszmh4ao1LiyRGoLdsIlohPPN14QNJ0AuhIHrymKyaImstDpxB96cCSuqDJE5mvXB2Oamqo371V/gbe9zdC4Cmhbtei93p/83sMEDR0TeZuW9PY2zzc4KyLFoB9z28Qs36ypia1QPu6tcrVzfGOZhbOxpbkufq2V1GFjyzaz3+nhqZWNo/hUulg3iOIADoGm1p6kDkX6AGWEvtkDhWU2eHFrsgD3XwQeQKvkVQjKZSE2IMntYVC1YrV3ON+OI4oNWh62V+DRsnSYRa13SxRaiQsti+VTlxOq+ijXN2dsjTw==
+	hHfSuC8WcHFcknP+0M/qVUtfbba2DVDP131OJPfbddTVfc35g1cenqPm4nS1rYK4fJmPitSiH+RwsuUcHLK7pOtok5FHMq8T25z7wA473sRP7BiNW2Xt+hcIE6tON/wUFzOZIMD1qbUDXpzY8puCqj4rfPmTxRsMRkdKWK5qg9bTmnuBMpwKE26tHSsRlcsPUsMbwu0j6p5yFkxAZcNntI39/k37aBle0r8l1jfRlXbTU80qAUbA0wJTz8+j9bYm6JQyECCSJCTCAS+zZZdXXaBuyZWtvGrIJbS3yproJo404eF4Me9MDRP25aRQ9t+uBHyr1y/iF+4L/yCCReMk1kfeCv6vERxnNyPA5TwC5uQMhbM7eN6mQYYMe2vaJ/3Ac81i2RrTH+wXyvjfot98nqhyzzSih33kcuvWp5nRsr+v8nU5pNQEmi+dLQEuvAhibHc6vgGSnOM0aZHAQ4t829kBqv4MsPF7GVcaDVTAsMLra1m/SN6qzdZYD+P34ooIXoP6gHlVh4Lb5SWtmWXfI6ZRb43dfFv0s4HW/ftKVjIYis0vd8OcFzwoFlnR0xyIB+mKqK2uxL4FGgHylwVYZj/3Eam39lSR3JN4E6bLuCI9WLTTg9wWfBsjTkvokcTQzZejLpsn4FhWVCv65lbTOVKfM+NucITvB2e199FvDC6WuonohoBh2f7KRQbQnFkHF5AX8J1BqpylPH4RC7zspQ==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(18002099003)(56012099006)(11063799006)(261009223027099003)(261102123227099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	v5+X1ZwsNBbPtNkLO5w9UPH8iRWJl17xlZ40hEnszqgLApgkPxuOycsaEiwmeHR9VrBrZ84pZ4n/LbPH+z4pHTrufxBBkkt670CqOFL71kJPmIpUg+H1ybPZKb971fMDis9F6CPsU+YA4er7/JkG0ahRb77oJ9a/d0vqVEPAtMM6N8QpEjCce2X7dasfta2/MtyZScNZwPga2edvmv3qg7ZJoa7ZS5U1ZB3Kust25U6QWxoVOkKf0LnS5fXSjq6JmjHywBvbd1tqS9z6tVH29I2gkUYV33g+9gbmTqC1M+KNb79boUnYfftkKPJZulFgYQl0UG1EeufpIEhXVbpK5dZOiFvD8zikVBa3TB7Z3m0FGo935lMb/7ZBA81wK5rFLrfR1emAuVvSWyw+MoF/xga+5dBTLrUx5ja4YixOepd0mxlDKRfFNiruUhwy8Nyl
+	04IM1cFIGOsaNrDIoz3gagveaAyaAKTKlAcjy5WjFRxYArl5EaakGfB5FQZ7MERrwMEsKyaV7mnb/73NZ9WOQxvY1tIBjmPtwm3EANAwSPoRmtNjnHrzWmVDJeHXY+4yNNRewO7J9pbWbvLKoYBqj+X0/4c1AfGd2MoMxKha4U4jOZAEwXSYlJaixpEDWrQUCOhAfmPdVem8bKM380xmrqNJrxo2rlbRMr/8i9T6dEcPM7K7fJ032mDm50J0tl+toya9fvOvpQaIrKDZ17RVhCZFt62zAA2HZpHjZbCQcwTINKP3EmuEdzT9dehSPJ+ga0uqLO/hGvGAefBF4mh7Vp6IZIez5dE8gTPabgauu3ArAPKwV2HhMqjq0oFC7LoSTXbHaLCaFTJGGZYfK1cYkA8Or2dlsmcQaGOwGaCsQGZV4iLguUA+fm+rqwlSvt/q
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:44:02.9387
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:44:05.7311
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8a9dd0bf-e851-4808-b8c4-08df4f767ce3
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5abd86ef-4bf4-4a53-d2e1-08df4f767e8d
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF000166BA.namprd04.prod.outlook.com
+	CH3PEPF0000000E.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9619
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9745
 
-The ZynqMP clock driver builds its clock tree from PM firmware query
-responses. The parsing helpers in clkc.c bound their writes by loop
-arithmetic alone and never validate the values firmware returns, so a
-response can be written past the end of the destination array or used
-as an unchecked table index.
+From: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
 
-All three issues have been present since the driver was added:
+The topology fetch loop iterates while j <= MAX_NODES, allowing one
+extra iteration that queries firmware with an offset of MAX_NODES and
+writes into topology[] past its MAX_NODES-sized bounds via
+__zynqmp_clock_get_topology(). Change the condition to j < MAX_NODES
+so the loop never issues a request that can overflow the topology
+array.
 
-  1/3  The topology fetch loop runs one iteration too many, writing up
-       to three entries past the MAX_NODES topology array.
+Fixes: 3fde0e16d016 ("drivers: clk: Add ZynqMP clock driver")
+Signed-off-by: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
+Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+---
+ drivers/clk/zynqmp/clkc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  2/3  The parent lookup is bounded by the count of resolved parents,
-       which lags the write index, so parents[] can be overrun.
-
-  3/3  The 4-bit topology type from firmware indexes clk_topology[] and
-       clk_type_postfix[], which hold only seven entries; an
-       out-of-range value can reach a function-pointer dereference.
-
-Valid firmware responses are unaffected by this series.
-
-Beesam Sridhar Sagar (3):
-  clk: zynqmp: Fix off-by-one loop bound in zynqmp_clock_get_topology()
-  clk: zynqmp: Fix unbounded parent array overflow in clock parent
-    lookup
-  clk: zynqmp: Fix unchecked type index into clock topology tables
-
- drivers/clk/zynqmp/clkc.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
+index d62f1901d0ab..9650c67336e6 100644
+--- a/drivers/clk/zynqmp/clkc.c
++++ b/drivers/clk/zynqmp/clkc.c
+@@ -450,7 +450,7 @@ static int zynqmp_clock_get_topology(u32 clk_id,
+ 	struct topology_resp response = { };
+ 
+ 	*num_nodes = 0;
+-	for (j = 0; j <= MAX_NODES; j += ARRAY_SIZE(response.topology)) {
++	for (j = 0; j < MAX_NODES; j += ARRAY_SIZE(response.topology)) {
+ 		ret = zynqmp_pm_clock_get_topology(clock[clk_id].clk_id, j,
+ 						   &response);
+ 		if (ret)
 -- 
 2.43.0
 
