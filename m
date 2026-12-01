@@ -1,85 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101119;
-	b=g3PctTaGhFcjgzcs+M98ui63S7ifThGEOVLGovasmRPb4+5Svy7sql2U84eHWnq+Gzeb
-	 tQY2KeHU+Juwtrfdz9Qfbp81gxNwdLiwEA93k21a226h6rQbnGFrK7REvu4nHFTQF9Exk
-	 fuZ39V0Jt1eob02lPUFAUAaNDUbbMMdSGGZ2yj9+BU1z28EG8rWRH/C0DnbgatbYA1wCx
-	 yd2Q7MkzVsiWdWu91KGprfooFm2cr303fAOIdjDAP6tHL3uVf+3i9zRUyRn6vdqVOjsIe
-	 IeSfoS51YJTSt21D2LNfeG95KQCauglwp36/OaRty7R910GqvOBal+bn8hAzXaIIPlw==
+	t=1796103448;
+	b=ORYMK8Tk+AF6aANMnE+x/h3vVyEwjg5Dwh1x5BJcyKFhCo4GjOFijj4RQ7I6rfWXK1W5
+	 d8BTsGdQeROIj0MZiSi/3L5ic2iMghSk/ZUD1OOs6OVkZLaD0kHYZJLYihr2Mvbf+0KXE
+	 1zsklz5rx7Wdi0oB1M1ykPBuK+0smVMTWMLTjsvHDWIVd9YjTD0bkvItVCzHdGZJq445G
+	 aBe3hSN2dn/TmPPWxe/Q6QThhf0cbe/nyW/y4kO8VOQ/XhtHCcPPuC/7zwe37n5PPCHTR
+	 hINwwpBotYaCDthqJAxzH/F+qih/XniMxAv3hcCcEEDLiUAvTvaXmFolgPkuhx/2b4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101119;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=hnbSlH+u4FgxmYF8keXGI5XL2TuQxWWKSsuTp3TNeV0=;
-	b=Jjoxhzf0qBQcI0w/j3QF1oNk43/TfYn91UmYeB90d1ZCt+sFLeylJ4GPmPxrbnyIxUl9
-	 MVUPPZgU7YIxD5UPeSKrKMgq6WKtTPXRfIfhTqjP/ovzJWbuPcmGA42Cf+L5xhyJZMCzQ
-	 0hC2vcf7EEmuTKRiYYx66jYjS5vzdY5/To/KsFju2qY+yo9EeWYP8wYqdvoBnt6KZXRQI
-	 IbFu1TJtdp+bqLWrBEHTiLzoV55//jhDlTaF4lQaKWcWzBUwEvLfKzir7+2AfNAwmCt0J
-	 SVQ+DunpafiH0AagYA/eDfnBBUEMPQWDUd2tU37/VYqRFIkfpe6Yz6mWRb/269yV0Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103448;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YriWC02yYsWWVD9BBmwCjUQai1D+KEkml73U1+bgTjU=;
+	b=d3QmgqDI4JqZXFIC8QetASuw+RxmlE9a+UI3FI0gXYRSwjgy8wRyOa7MJi16igMnLscs
+	 Mwf/dar2wxMDU5Y1GHIIG5IqTamOrvGd+XjhR2Al78GcMoeWRXA9AuXg9vWcRUc2uhIr1
+	 AP8ivHmV7o9TfsJosUdy2c3CzZrEbgD2e67lC434SxWY3KTsfpsG5M/4Ios5AlbWBiwJ/
+	 Ck/E5svpM9R6JAJ0H7m44XMK1V9STjybEudTkCrwe+Js2vjhDJUJzttXufJgPJgfYXZv+
+	 pGzb9oSTdvtCKt9Wue6FQO87neaAb2xnorZHJIkU5pmp6nZND1vBKldJhjSqi/1Rslg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBfVSG27;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMoYt5qr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1B3606A320;
-	Tue,  1 Dec 2026 04:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049BD606A327;
+	Tue,  1 Dec 2026 05:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBfVSG27
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707031F00897;
-	Tue,  1 Dec 2026 04:58:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMoYt5qr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77F9B1F000C1;
+	Tue,  1 Dec 2026 05:37:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796101118;
-	bh=hnbSlH+u4FgxmYF8keXGI5XL2TuQxWWKSsuTp3TNeV0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dBfVSG27dUhGan3jaoadycDQpFUU5J6UmLefsHdeClNmHbyyWzpTEa0OG0K6cSWkZ
-	 MYSIWcSdndoC1GPIcWKh7Q7Mfng/Utyq3bLWH9pAJhD5OHUO0cwrjwI4QdY6G80Xw4
-	 PEvl77nV5JKoGrG1chnr+pl9xJb07I/0y5w4TuIKVbAmmwQFp22uWeFRqL2GMjw/C9
-	 0yIcJavbcZVi57nF/oX/HgAo4ZveYCC9oRp+I6bSQK8yxeAEWF9xeF/gRvHIDFKQCP
-	 OfnW3bugXD2JIv9dHIwqpj0RmAa5M1TEqqZpO5O7NaxEQV5FDFktYO/amnmkVX9I1M
-	 zeR/ZbmUv2eoQ==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- =?utf-8?q?D=C3=A1vid_Vir=C3=A1g?= <virag.david003@gmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
- Ajay Kumar <ajaykumar.rs@samsung.com>, 
- Alexey Klimov <alexey.klimov@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Andrew Bresticker <abrestic@chromium.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Brian Masney <bmasney+clk@redhat.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Danilo Krummrich <dakr@kernel.org>, 
- GyoungBo Min <mingyoungbo@coasia.com>, Hakyeong Kim <hgkim05@coasia.com>, 
- Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>, 
- Jayati Sahu <jayati.sahu@samsung.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Jesper Nilsson <jesper.nilsson@axis.com>, 
- Lars Persson <lars.persson@axis.com>, linux-arm-kernel@axis.com, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Pankaj Dubey <pankaj.dubey@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Raghav Sharma <raghav.s@samsung.com>, 
- Rahul Sharma <rahul.sharma@samsung.com>, 
- Ravi Patel <ravi.patel@samsung.com>, Sachin Kamat <sachin.kamat@linaro.org>, 
- Sam Protsenko <semen.protsenko@linaro.org>, 
- Sathyakam M <sathya@samsung.com>, SeonGu Kang <ksk4725@coasia.com>, 
- Shin Son <shin.son@samsung.com>, Smitha T Murthy <smitha.t@samsung.com>, 
- Stephen Boyd <sboyd@kernel.org>, Sunyeal Hong <sunyeal.hong@samsung.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
- Tarek Dakhran <t.dakhran@samsung.com>, 
- Thomas Abraham <thomas.ab@samsung.com>, Tomasz Figa <t.figa@samsung.com>, 
- Varada Pavani <v.pavani@samsung.com>
-In-Reply-To: <20261127180416.3277544-1-lee@kernel.org>
-References: <20261127180416.3277544-1-lee@kernel.org>
-Subject: Re: [PATCH 00/12] clk: samsung: Fix power-domain, bus clock, and
- missing PLL sentinel bugs
-Message-Id: <179610111308.42450.1278226435216362699.b4-ty@b4>
-Date: Tue, 01 Dec 2026 05:58:33 +0100
+	s=k20260515; t=1796103447;
+	bh=YriWC02yYsWWVD9BBmwCjUQai1D+KEkml73U1+bgTjU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nMoYt5qrtlleFty1V8qKHQwK2PjgOQN99OMVxXBkj1Lu2ZjwAxt4IMj3BaqdLTE76
+	 Sues6vydBZ1NS/1gzclztLbat5yl7l85aj8pMS64U6LNZI5c+/HySGmExgxlcjLmRS
+	 njKB3KzlSJ+7I3yB1RodBqQSEvWZrkL8EP/ja7ZwrHZDGm1wWZAosTlop7zfsizC5m
+	 zsYq54Aiq6xwLBdhtlchhaiiBaqT56OCSs9yEnDBRnnMuBBl8DpXJeaUWKLvTPtgfl
+	 3AOBxtyBLVrIuetAdK3+831ypsggsYBK4KFZr95kUCCy6I0s0/78MrRsXQa/BZbjZ3
+	 Gd+r2wzy7DwTA==
+Message-ID: <982cbcc4-f71f-4d0e-a77c-e9d741ae60d0@kernel.org>
+Date: Tue, 1 Dec 2026 06:37:20 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -89,50 +51,126 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/4] Add Qualcomm Netrani clock support
+To: SignKirigami <prcups@krgm.moe>, Bjorn Andersson <andersson@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261125-netrani-clock-v3-v3-0-9b19d320f422@krgm.moe>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261125-netrani-clock-v3-v3-0-9b19d320f422@krgm.moe>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
 
-
-On Fri, 27 Nov 2026 18:03:08 +0000, Lee Jones wrote:
-> clk: samsung: Fix power-domain, bus clock, and missing PLL sentinel bugs
+On 25/11/2026 13:59, SignKirigami wrote:
+> Add the RPMh clock data, GCC binding, and GCC driver for Qualcomm
+> Netrani (SM7435). The implementation follows the existing Qualcomm clock
+> controller infrastructure.
 > 
-> The first two issues were reported by Sashiko; the remaining ten
-> patches append missing zero sentinels to all remaining Samsung PLL rate
-> tables, following Krzysztof Kozlowski's request on the Exynos5420 fix.
+> ---
+> Changes in v3:
+> - Correct the GCC binding description of its differences from SM4450.
+> - Use PHY mux operations for the PCIe, UFS symbol, and USB3 pipe clocks.
+> - Use shared RCG operations for the USB master, mock UTMI, and PHY aux clocks.
+> - Add the missing GPLL1 parent to the UFS PHY ICE core parent map.
+> - Keep the camera sleep clock enabled through the critical CBCR list without
+>   registering a duplicate critical CCF clock.
+> - Enable runtime PM for the GCC controller.
+> - Use DT input indices for external clock parents.
+> - Require the XO input for all RPMh clock controllers.
+> - Reuse the QUPV3 SE5 frequency table between both wrappers.
+> - Drop the Reviewed-by tag from the GCC binding because its description
+>   changed.
 > 
-> This series is based on krzk/linux next/clk.
+> The QUPV3 SE5/QSPI0 register offsets remain wrapper-asymmetric. They match
+> the downstream gcc-parrot register definitions and are not a mirrored layout.
 > 
-> [...]
+> Changes in v2:
+> - Define and require the GCC parent CX power domain.
+> - Number all three GCC GDSCs from zero and add the PCIe GDSC.
+> - Correct the six RCG parent maps, data tables, and parent counts.
+> - Fill the previously sparse EMMC and video AXI reset entries.
+> - Add both QUPV3 SE5 roots to the DFS clock list.
+> - Keep the registered camera sleep clock enabled as critical.
+> - Write the video AXI PMU-disable configuration to its actual register.
+> - Use the common Qualcomm clock controller probe and configuration helpers.
+> - Retain the Reviewed-by tag on the unchanged RPMh binding.
+> 
+> v2: https://lore.kernel.org/all/20261125-netrani-clock-v1-v2-0-9ef014e71737@krgm.moe
+> 
+> ---
+> SignKirigami (4):
+>       dt-bindings: clock: Add Qualcomm Netrani GCC
+>       clk: qcom: Add the Netrani global clock controller
+>       dt-bindings: clock: Add Netrani RPMh clocks
+>       clk: qcom: rpmh: Add Netrani clock resources
+> 
+>  .../bindings/clock/qcom,netrani-gcc.yaml           |   85 +
+>  .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    1 +
+>  drivers/clk/qcom/Kconfig                           |   11 +
+>  drivers/clk/qcom/Makefile                          |    1 +
+>  drivers/clk/qcom/clk-rpmh.c                        |   22 +
+>  drivers/clk/qcom/gcc-netrani.c                     | 2726 ++++++++++++++++++++
+>  include/dt-bindings/clock/qcom,netrani-gcc.h       |  185 ++
+>  7 files changed, 3031 insertions(+)
+> ---
+> base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
+> change-id: 20261125-netrani-clock-v3-72ba369d78fe
 
-Applied, thanks!
+So you just broke change ID tracking FOR ALL your patches. Really, how
+and why? This is somehow difficult to achieve in every sane workflow.
 
-[01/12] clk: samsung: exynos5-subcmu: Detach power domain on add failure
-        https://git.kernel.org/krzk/linux/c/35bcad3721bf4bc8165a1f9346c7f6f28e4ce281
-[02/12] clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
-        https://git.kernel.org/krzk/linux/c/d809eddb87122780b611a05e3223534198cdd96e
-[03/12] clk: samsung: artpec8: Terminate PLL rate table with sentinel
-        https://git.kernel.org/krzk/linux/c/bfdf1f907b6845893448ca0646b2680d234a68fe
-[04/12] clk: samsung: artpec9: Terminate PLL rate tables with sentinels
-        https://git.kernel.org/krzk/linux/c/df528ec0a5d5e8bb1c8d5a7e2a5342093223b792
-[05/12] clk: samsung: exynos5250: Terminate PLL rate table with sentinel
-        https://git.kernel.org/krzk/linux/c/a630e915b1846ddc80938d192750930d351b81b0
-[06/12] clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
-        https://git.kernel.org/krzk/linux/c/927468d80fde959cf529ff69f1746030eafa1d36
-[07/12] clk: samsung: exynos5410: Terminate PLL rate table with sentinel
-        https://git.kernel.org/krzk/linux/c/1515365d0a2d44806c93f3256e73bb94aea6d85b
-[08/12] clk: samsung: exynos7885: Terminate PLL rate table with sentinel
-        https://git.kernel.org/krzk/linux/c/2eeb088d46d2958e88b4ba835e9c9ee5bb3a6b9e
-[09/12] clk: samsung: exynos850: Terminate PLL rate table with sentinel
-        https://git.kernel.org/krzk/linux/c/32769da72fd47a7a8dfb812c89538bf08b8d0487
-[10/12] clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
-        https://git.kernel.org/krzk/linux/c/bdf2c06bc5fdd91fbf00b3d4f42ad696fb5d18f8
-[11/12] clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
-        https://git.kernel.org/krzk/linux/c/540bbcf0ac8f2c3d167da6d455ea53564749768c
-[12/12] clk: samsung: fsd: Terminate PLL rate tables with sentinels
-        https://git.kernel.org/krzk/linux/c/eda1eb4ef988b0bf701c55a7699e868f60f80502
+I have many more patches to review, so I will drop everything from you
+from Patchwork. Please follow basic guidelines how to use b4.
 
 Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
-
+Krzysztof
