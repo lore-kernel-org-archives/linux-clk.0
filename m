@@ -1,95 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099167;
-	b=EQOBokbB36qO8+oFxJ9HTVXRy2yzWbS2mb3VqgYSq473nrSvqhD5tUqR4qT/YTiuWDhR
-	 uSiqR/Ni0FBNZmodqWS82kowvx6lYJh8fFjqB/QdU9HaADeIVqsiDPdOlvuv+X/AHFq/d
-	 bjEtjomU5D0vxW2O7W/N/GhweujEG8MckcAdy5oZFXDa8FvCcNd1RW9Wxlwq1LRtA+v/W
-	 qpTAfqtQaCdRE3Yrr+9+Af6DyMeGrYJBOfnvxfWRFSmNvDvD7vHgpk+UMovVBFDUosXY9
-	 Zf3rzPntRpF6RtGfp19AZ6BVe31809qH+Ibmu/1oOsDQ+DD64WttMOqoQtdwgTScLEQ==
+	t=1796099222;
+	b=hcRZ3bR8IUJ0+mEBqzwYqjxBqngDNEkkB09vGmSW/prhh1RvCzg1Lrb7MVvJg5e9uIvT
+	 7ybT4EsLpyjVEG6dCHOYacZVpl+XoRUW8YIdHTchwLLCVwI7/hJcpgBKPG1qRd0h6FUeB
+	 wNgBPcViEpmXxAHNZJIWjh7CVG7oOrNGA3J2T0Ro6yo+DvCNnLnoEXg4dNJoYo6AGWwUb
+	 JoySeXCK/IKSA0VAsj1evBQ2hvysq6MyLhtC5VzYVoanGvmVVqJVLYozFpfQtxzzrDMDU
+	 EpqUx+kPZ2Ox3euEN4+5oOuJD2LnQkqRkzHmB+d9+DDYss5OT7tLhSD1D2z0XS0QbJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099222;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=32m8v/xGB1FbmEZ73bD/8oJoQC9xlsiJpFEkCvnRiCs=;
-	b=mZ51RB5nnBiM+tGEgaPvWtizoeJvD3NqlzWavKlW1v/u6/jMOI9nSAGAg99UPv6HoEV+
-	 4lA4uvb5bUVrq/Kz0s3Xl7jY3VswoyE2MwuXehnX2gxB2QYHgeI+f/PnvPtmR7SnKM++A
-	 j6wZpus5hFetIA1JocUwayPNuWLid2udkWO6N27QgCz/HUmRzw1XiCWv3g6K94bVr0lvW
-	 zXTWuMb7nVQfDF/Uqn9aT0ugBxKAVPVF6oRZX5mz6rSqVtX9AWdC8B9LrhZ6VimPMCs7M
-	 9wlER4OhZ9sJuuS7I6JGVYkPe6aoqwEhFYxnLGpI4/aNGyWgdIub1mg/GqEyGC9oqcA==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+	b=GSzDX4OmZYCOOLh8a8Ae4F00Gs3Wgm/vQoGoOyNC/UD4Nxvmu/JrmT4rJHXEIBkZpXNs
+	 jgKtcgr/576gnaC1T/q2EJMYKKjplZGICqWyQjDXgv2FOs3hlb+V86qWzepor65ehGwSH
+	 99QaFm/QKrNZgD+k+JEmOqeJY8+0/6qze454tiEyLlXkNVLEh/0xiYfwYb0J/44F4OW+W
+	 DPVTOZTB0go9eCJR8g2vrq5J2DTQ8L1CZ/Bzin3mDRXEJZgLTW7cwPp+DPFTusg5mzr12
+	 iMNWcuLHxi4TZmud90TBqOViRszHdNC12Hcf2Eg6L4y6mPgMoCGuoxKCbVsW+2TcmiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=null-ptr.net;
 	spf=pass smtp.mailfrom=null-ptr.net;
-	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=G6q8QOQL;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=F5UN3Yjt;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025AF606A31A
-	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 04:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 025AF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB30606A325
+	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 04:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB30606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=null-ptr.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=null-ptr.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=G6q8QOQL
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so4375010a91.1
-        for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 20:26:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=F5UN3Yjt
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so7151241b3a.3
+        for <linux-clk@vger.kernel.org>; Mon, 30 Nov 2026 20:27:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=null-ptr.net; s=google; t=1796099166; x=1796703966; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type:date
-         :cc:to:from:subject:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=32m8v/xGB1FbmEZ73bD/8oJoQC9xlsiJpFEkCvnRiCs=;
-        b=G6q8QOQLgtIEcElJKRF/9uwlvmSjsp4IN+zwakgKh9kW1bp1OxTjRYsbu0B1wbbddT
-         05aH/ZWEDlLqCyD9vEObbSxbCJ85bMf20ra2MbykTs32KeezxWBzxmLLKRsFuscMjj2E
-         qsPZgo/9luhS0dKZ7qC5Af1yj2yx/De2XKtwWRgGL+RNNdaWE+59fk0g4j/ZY6EcSL9J
-         ABu9CziGXFO8WLOJg/4Vmb3IUrOunC8pRucKiy/C/0Mn/LaO+0Gy7l5hkQVimIxIz2QX
-         x7omdMLWztpviOMz1QL0Gwtf0ms0SkmaUqDAyyYvn5Z94x4UbS+J10ZwIMw80K2VSguD
-         zAaQ==
+        d=null-ptr.net; s=google; t=1796099221; x=1796704021; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+        b=F5UN3YjtKbLrqzC6VdnEAyUA+h/Etjr2IWh+s8pHlIZSrlp3V/lsX1jR9fhyZjM9T2
+         s0T63bINujwISzoFU5rUgT0NJEDNYfA703WSr5+cYEG2Ew4qekd3ijKaumKEtzoMnTK8
+         mDBkYMXm4E3roHv2oNa5fOvqsUOwtKpfMjM9aA2H29ib/iTzgFqmSS2D7ouE0jbnAR0P
+         o5qZf3tYOrHgxZnApL2axuYBwK6+A6CVkzt/hHs4nlWwvKXnxfwL4CDeLIoweyswf/7T
+         nswSMUW4OnldMGCwl6jECiRy9s2iOt3sBwhum39eZ95qHev+anc519ImPiTGvIa2OGE4
+         BEZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796099166; x=1796703966;
-        h=mime-version:user-agent:content-transfer-encoding:content-type:date
-         :cc:to:from:subject:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=32m8v/xGB1FbmEZ73bD/8oJoQC9xlsiJpFEkCvnRiCs=;
-        b=IQ38ChKl0LSGra9Jecy1TvtMZmWjHOZgQJ7BRLZDTPab8gH9AP3HvueVdh+LJfRbMP
-         nsstEKlBCQx1imiP5sfQAnt/YsuKAk5M6p7vaWFFHSGwKNzdUn6BMeYb1W1lpffmQ1ri
-         dZXY+EISLyOPOil0pY45wBACMUSHtrllUe9G/W1l5OHIuIj+jpEIMUgKIA8YxoQHO6GV
-         JtEMeGER0tz4POaOFubNzWouHGX3E7Ag7FQWrcqV58IncM6FuJf180wC9Y/JkFDtiVPW
-         L97VWACFzUmF6NKB+HlIi8DK+xdoW/cHZ2tIuBtO1ZKWBnqK4+3r5YzyHtjWTR9ljVCw
-         w01Q==
-X-Forwarded-Encrypted: i=1; AL+hErEkBo0PjEa7TiyR6IlfEuiwTWcl0Fj5tCv/Uj3y/MzEAHi+h1GPH1oCImyh2D/DjuBP0t7NVooy5Fo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z896dk2fNtMrxcqRWo/BMie8u3XHTi7a3eSf2+1R7lJAxWV2uQ9
-	wu6Ys0WQ8G5u0S0mV5FksC6S6uq11l+bkn3bct46CPnj+QiFspzFYHDk4a4a8eVfz24=
-X-Gm-Gg: AZFdTZf2vRgzxEJo+ec2OOHB5cahuo46w9ayLSQ9sQoQjT3HeDOM2JUxlpXVmt1cfHX
-	k3pNuxP1w802T4SLPUMeds/XzAfAoL8rmHj5hkcqoOTqjnnnASdK+13Mn79xQrlE2IRHcgIH9TM
-	an+h7uKekeiay3u6G1ErFzIwo/AUf4oIipdVtfnjFk+POCQafq+XBRjnUE0kDmQyhFhrVA+E3Mj
-	Md7nxM7nueaTrJqYPW23k4zWqPPSIeQg5K/4SNdbgZQaLUUZwxBz7U84KBSdpkMu09Mw+iKfull
-	YGIIZ0/PtseQCVFhX5fOK7ANUhfrl8S3fhQlmemks/xlno0MN3uyMGxK7X+87w82E5PosxqRma2
-	I5b6E5jskDE3fZeQyl4F9bdCfiaAK2xzFI5q+xyXGM8FFU7yivTb6oh3uFGcuYsenaP5nMCsdbo
-	NLzHY5yKbEAhm+jq3LtDqiwqp/Nrz50KLylFQwymcdSzuGsGYL0y83EMq1e3zW0cM7BJV7cy2Ue
-	bUT34OuSmK53KdbvFl93QOWinutXO5RDGB0xk4s6JC5/iOE75zAlVeOTpe3ITCLSI5siy3DuX5O
-	wOQsqbEd8IsZ59H64sTVO9lfoPDIJ3RyIr1wgilPdBMsooXvDiZqZ5Wh3pxe4M5ZNxXejm3FD5W
-	sEVZcsuEFzfrX2oxy
-X-Received: by 2002:a17:90b:17d1:b0:3a8:a98c:ea07 with SMTP id 98e67ed59e1d1-3b41c8e1735mr31830529a91.13.1796099166207;
-        Mon, 30 Nov 2026 20:26:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796099221; x=1796704021;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+        b=nGwb2L/rGjVKJNG4rdJ1ku5PLdR4BY7As+dTooRmTJUlKPouySGrP4Cx7O0nKhg4MU
+         l2SJTXS8glMJ1e9IAv4cjNCTWak42+iQSgZVofpW67vmTCV/nmSEq4ncI+1AhAcHZEbj
+         KkyvBo2oAPrqprYkbOrYPqRxNBmQtj8vV+Yp5LS9wOFReIs4k7/FU5mhIwI7fV7meORt
+         P9e+Wsj4+hHWIdlhFNdRdoOkXpcE8EcoxZTub8KlyLPzgWcBeT5n8phqy4gT5nHCzh9u
+         JxQPYpJ7M8APM3M3veqPgs4F5M2pACfR/sxE9ZKzHpbbXZdyc6+towD64CGid2/InVRT
+         BFHA==
+X-Forwarded-Encrypted: i=1; AL+hErG7g2NhClBjS4IZ0Mjh/vQ+lD1lbJhYglNEIXIK4kzypMs7SdT/FL/qJKyvBsDOYLO8CJZLycrNYc0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/l4HBWf+ZfKzW1neWc2hE3N+E6LG1ULKtj9WSBSTa2tymdAd0q
+	8mqG2knr3B6WCSImkCnuGjFWnoLEGCY2B7ko3fEJnQq6mrWdHF1dFc3IaKv3UgCNc4k=
+X-Gm-Gg: AZFdTZcW21vQb1kn6aVwZX8tL9bCKycDD+efaQ4cFHN7V/9p01vn4tq/pdSbIEt3ujB
+	8M/kj3eL3Ef4SCVDHzTkiJ+2TtCq4sI7HYTjpMOabv5bWltp/X86Y1dmrjYge9ExTh+4tyljmd4
+	44b4Zc69vtssYo6tXFV92Lw2GhqPgyiBOKg05QBXV27amdAZ3wHj7SJI0nMz7+WTVL6rGqU7DIe
+	ozOgLNT15cNl9mbNoO2HoXqbs2MlQwXhLSQYNKQoDFFlS5zl2RRWpTI/VyHl747Iyjw8KIP8uZ3
+	IVooP2fRAsztGbpgHIKIBt3BT+eJdz9gpuk8gMn3VVDpvH/xThmTdHZvMc0brPG7tlkE+gGqs1s
+	1p5GS1E4LqRoi2R4OlwKevcLsLFVfr6eaoL0CkPmO80zJHxIqclFUpPd8sCX6NyOm55hxbNDrJ1
+	n6XoDKsg4wtmwsXYnrwx3V8E3ujocIQyWN54b0OBoU+QKynOi5Y/d4N2h9omOk/4Lo2N0zBJqHN
+	qFqskk1LobJVuBIqtpwccOOh4KAtWA8ttvqAJGb3ea1JF8TcIbtcW6kztxBtu6xa3NxiPPyBFHl
+	hQdmHlp3OVtz8Lx4BKBuFnMxVKUMuuFYwkCjcvucNmsl43e60V9e32e/0MGezNjP25MpKFA=
+X-Received: by 2002:a05:6a20:430a:b0:3f9:bcb9:30f1 with SMTP id adf61e73a8af0-4014c3508ccmr41699107637.44.1796099221307;
+        Mon, 30 Nov 2026 20:27:01 -0800 (PST)
 Received: from ?IPv6:2601:601:600:2b0:23b9:73f7:5a72:1c44? ([2601:601:600:2b0:23b9:73f7:5a72:1c44])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm11978104a91.14.2026.11.30.20.26.05
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfc8829sm19222523a12.8.2026.11.30.20.27.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:26:05 -0800 (PST)
-Message-ID: <e3be928630ea2c4f8b97c744cc1ae9380087252f.camel@null-ptr.net>
-Subject: [PATCH] clk: rockchip: pass the mux mask, not its width, for table
- muxes
+        Mon, 30 Nov 2026 20:27:01 -0800 (PST)
+Message-ID: <bad938cae603f60b550f7efc1c5f37082cb5bab0.camel@null-ptr.net>
+Subject: Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder
+ for the RV1126
 From: Dustin Lundquist <dustin@null-ptr.net>
-To: Heiko Stuebner <heiko@sntech.de>, Stephen Boyd <sboyd@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
-	 <jbrunet+clk@baylibre.com>, Jagan Teki <jagan@edgeble.ai>, Elaine Zhang
-	 <zhangqing@rock-chips.com>, linux-clk@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 20:26:05 -0800
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
+ <robh@kernel.org>,  Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner	 <heiko@sntech.de>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney	 <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sakari
+ Ailus <sakari.ailus@linux.intel.com>, Michael Riesch	
+ <michael.riesch@collabora.com>, Mehdi Djait <mehdi.djait@linux.intel.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, Gerald Loacker
+ <gerald.loacker@wolfvision.net>, Nicolas Dufresne	
+ <nicolas.dufresne@collabora.com>, detlev.casanova@collabora.com, 
+	paulk@sys-base.io, ezequiel@vanguardiasur.com.ar,
+ linux-media@vger.kernel.org, 	linux-rockchip@lists.infradead.org,
+ devicetree@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, 	linux-clk@vger.kernel.org
+Date: Mon, 30 Nov 2026 20:27:00 -0800
+In-Reply-To: <cover.1794666330.git.daniel@makrotopia.org>
+References: <cover.1794666330.git.daniel@makrotopia.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -103,47 +114,23 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-rockchip_clk_register_branches() passes the mux width to
-clk_register_mux_table(), whose argument is a mask. A 2-bit table mux
-therefore gets mask 0b10, and because Rockchip muxes use HIWORD write
-enables, bit 0 of the field is never written.
+Hi Daniel,
 
-The only MUXTBL user is RV1126's rgmii_mode_clk (CRU_GMAC_CON[3:2],
-table { 2, 3, 0, 1 }). Selecting the /5 parent for 100 Mbit/s RGMII
-writes 0b11, which lands as 0b10, the /50 parent. The clock framework
-reports 25 MHz while the MAC's TX clock runs at 2.5 MHz, so at
-100 Mbit/s the link comes up and receives, but nothing sent arrives.
-1000 Mbit/s (0b00) and 10 Mbit/s (0b10) are unaffected.
+I tested this series on an RV1126 (GL.iNet Comet "RM1", RTL8211F) on top
+of mainline master (v7.4-rc5), with a small out-of-tree carry to bring the
+board up.
 
-Pass BIT(width) - 1, as clk_register_mux() does.
+The H.264 encode path works. Via V4L2 M2M I encoded both v4l2-ctl's
+internal pattern and real content (an MP4 decoded to NV12 1280x720,
+120 frames), and the resulting bitstreams decode cleanly elsewhere:
+H.264 High@4.0, correct GOP (IDR + P-frames), every frame valid. The
+PD_VEPU clock tree (2/6), the encoder driver (3/6) and the RV1126 DT
+nodes (5/6, 6/6) all behaved; no oopses or warnings during encode.
 
-Tested on a GL.iNet Comet (RV1126, RTL8211F): with the fix,
-CRU_GMAC_CON reads 0xc at 100 Mbit/s, and traffic passes at 1000, 100
-and 10 Mbit/s, full and half duplex. Before, it read 0x8 and nothing
-was transmitted at 100 Mbit/s.
+I did not exercise HEVC.
 
-Fixes: 30d8b7d43c84 ("clk: rockchip: Add MUXTBL variant")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude Opus 5.5
-Signed-off-by: Dustin Lundquist <dustin@null-ptr.net>
----
- drivers/clk/rockchip/clk.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Tested-by: Dustin Lundquist <dustin@null-ptr.net>
 
-diff --git a/drivers/clk/rockchip/clk.c b/drivers/clk/rockchip/clk.c
-index 10df21178ba4..19f737722ab1 100644
---- a/drivers/clk/rockchip/clk.c
-+++ b/drivers/clk/rockchip/clk.c
-@@ -546,7 +546,8 @@ void rockchip_clk_register_branches(struct rockchip_clk=
-_provider *ctx,
- 					list->parent_names, list->num_parents,
- 					flags,
- 					ctx->reg_base + list->muxdiv_offset,
--					list->mux_shift, list->mux_width,
-+					list->mux_shift,
-+					BIT(list->mux_width) - 1,
- 					list->mux_flags, list->mux_table,
- 					&ctx->lock);
- 			else
---=20
-2.47.3
+Thanks for doing this work.
+
+Dustin
