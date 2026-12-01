@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796132053;
-	b=E1QFUKKCOWzjYTp/+0OFPAsADpa/se+8tZw/v2U9zjOYmXANBGvfsygZDmdX7xLAHvCA
-	 Wmi5ql8QUWVnIkrZgWTb+fWH7I4pd7supmyirBr6PyNL6KidC/NIeQqc6vG8lAR+w8Nvz
-	 cbu+bHJJlIHsVX1CddoUny9X8OJHYoyIqEAgvaYiZ+mTadEYG/LYrU/jjGCDPU/XzR31S
-	 F0bgiWW6APKQLVZx3w7eOCffzSe3Ry71vlkwG/8u2hl130XU+YnKk0CM1uYQ1yQ9NmP0O
-	 yZELvOlsiIeU6QJCezYMWoC7KW7qNXF7NXAMHZjjB70U+JR8jof/JF9UOWOV//xRgWQ==
+	b=ccGYY6Lfz0SIhUHfZ7U/Wxn7ztq3nRrFJNDoQox4XEY7xojqbW2niXsk/32htepE20UR
+	 lAdp5T4D/zUYL7STbJTuWqYbSRbU9JZbxdkVJki19rc3sydwxZ3I+YaBzuL5T5K+AYaDn
+	 DfSfnVU4IvMKTuH82sw2DbGaG9Vsp6wqYdt43ncP63f32H8DX/7uho/D06n2Nziq/2kGU
+	 bS6+KCGUA9AQIsURXcD/Q1DEoUBt6xm9MA+WF8Bb+y6xoBKvglZbycrftHbVrzy6eSo5L
+	 TvHsfQXZZqhMCbuOhTTcUJ9fqRzLsZJF8wc21A26fE3do5fPAiFpeCjbQqEfzirZx5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796132053;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+DbCLtEoW+A7j3M21hwTqXypN4NJMF/mh+QGwipJK6g=;
-	b=Tpbd+IN8PXZ3uOc186I8tnmyynNntaHXv2QiBytEXe19V1nWWfp3Ig/hMHTzAMZzXl0H
-	 jwXjnKODkz/MB24KbWCmwp3JcvnH73agKcs6zAdiPJ9tehzI6iS8FFcwQKMik1f/WBoaV
-	 NxFxEyyfTp6Wsy1KWPHrvrsd1vlZVTdl//DYnTyoN+RZvrx0H8dr2Lsb4csl20BMG64Qq
-	 SwnTwvdC1mp1Xo+8jO9FdKxLxBQYPeoEeHRZEkdeSSa39jU43K/lE7S+K+CEIHRQ65TSd
-	 7AXxfJ41CDET5vWDbftY7xsqYCh6uIK3tG9k2qnCuth63Xwi84vuzQQlicjqBLMmhsg==
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=UeejvFVyR7PIvbHhmQ1TDedH8DmDJygVxG3k9SYbqfQ=;
+	b=Z+cMka1UUd65HtZBA4vZYCROOpD+t6yNAzEOKBiRbdCpZDGhJSeGjN/lqC/7ZXHVTapc
+	 rpeSr07wHa8jbfwMYud7x5XjP13RNynQp0A2eTWDCjRtAUroSEM9TlY4XopTOUsCXCZiG
+	 GW+a/98gbeZ5rtXoAldN5L6J10/FWvjHSbndsotDelKaUMULCpoZyzzwATEPChFOPUq+l
+	 p5U3zmt8Ch9wbjOvCAm3ANr/s9D7dJ4zGAjiUcV6fRku5vbvcfpISgl1n6TZ6rD9avw3S
+	 zk9s/EnMskco6x/6KPhLRxBfvf6piUPDKOF/GZndgPBxTbQJi8mhMnd+x7f0xC0GlwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEfThlpY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1C4606A327
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=aPR83g97;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7724D606A32D
 	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 13:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7724D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEfThlpY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E371F0089B
-	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 13:34:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796132052;
-	bh=+DbCLtEoW+A7j3M21hwTqXypN4NJMF/mh+QGwipJK6g=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=lEfThlpYD6hz/QKIoTqQTzyxF1r0mfqN+i8PqlETvRfq7Y3Aw0GD+f8FY6Cn/0GJ0
-	 ulBsXuhlMOwoJhywSN309b0Kg+vdpoRHQFDj54k/n57RBEO0EMpURS7RLozZuUh9mA
-	 72Qur7sEGEKqhrkAReO7SVlskf3pn6RC8ghMIg5QwJ7TZqasjNL9pmlmgFwjJ6iIbA
-	 NerxuAeAdybAyRirLzlZhswIAuYJ3RlM1ghXvNclN/Q3Qk8g1sjPgX0/TWetiiQ6zM
-	 JQrD8L2MZzQWYUxCPL0egLPPAE1X68PiAsz8ZwaN7XbsTBCE6CVCofmPemgD8htcJ7
-	 N8WKAb6xt483w==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso8012966e87.0
-        for <linux-clk@vger.kernel.org>; Tue, 01 Dec 2026 05:34:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHLKxWUkG0kJHZHWGPovt6lAeJ8NSqUmykLuh8icQpX8LF4oaRNc695tcnsawkMa4affy1D6uJrz+w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9I/1ZbyH9ylhzo/fVdnCUqssbG5nTJlIxZfx88anRNcNy9LQVc
-	8gfLAXqzAzD8Fe/J/kS2qzs0w6lmxTisNLIqecR9orkD2dsSSoYOjkIVEU/Yuscu/N4ZAc0qai5
-	w7lBDRkEAvAl7/jLZ4h7hlEfNkGFlwvw=
-X-Received: by 2002:a05:6512:1042:b0:5c1:4bd4:9913 with SMTP id
- 2adb3069b0e04-5c1bc662a16mr12949274e87.5.1796132051618; Tue, 01 Dec 2026
- 05:34:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=aPR83g97
+Received: from [192.168.1.10] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 4E76720B7166;
+	Tue,  1 Dec 2026 05:34:10 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 4E76720B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796132052;
+	bh=UeejvFVyR7PIvbHhmQ1TDedH8DmDJygVxG3k9SYbqfQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=aPR83g97IfRokjQWFqkTVRyL3csTDnp+gyZg8HC0UDI1Kpw8QBNmiv/fsaChFYlXf
+	 ycEgOqsRULDjuWoFXeeU9/m3jDI2zHBOis7Qm4A7CmfINQOt2UzMwU5sDpbRAplzaq
+	 t7w4zLyK+tkLaqxv9vPABwCdW8xWON1cCvy49KB4=
+Message-ID: <eec74723-5625-4506-a784-72aea593ffb3@linux.microsoft.com>
+Date: Tue, 1 Dec 2026 19:04:08 +0530
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,52 +53,101 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-cs7542-syscon-v4-0-3337bb0d3b48@gmail.com> <20261125-cs7542-syscon-v4-5-3337bb0d3b48@gmail.com>
-In-Reply-To: <20261125-cs7542-syscon-v4-5-3337bb0d3b48@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 14:33:59 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=Eb2dVZHJSSZmmzFnA1wZN5j2pC28AjgAff9gVmMJ=9A@mail.gmail.com>
-X-Gm-Features: Aa3M54qSNaO0Tw65i8fEKiKC3wlWZmwtBldDWPHBeQJ_3bdPtdGK94FCzVxeIhY
-Message-ID: <CAD++jL=Eb2dVZHJSSZmmzFnA1wZN5j2pC28AjgAff9gVmMJ=9A@mail.gmail.com>
-Subject: Re: [PATCH v4 5/6] pinctrl: Add Cortina Systems CS7542 pin multiplexer
-To: filipp.dunsky@gmail.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Bartosz Golaszewski <brgl@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] clk: zynqmp: Fix unbounded parent array overflow in
+ clock parent lookup
+To: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, sboyd@kernel.org,
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, michal.simek@amd.com,
+ shubhrajyoti.datta@amd.com
+Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ git@amd.com, Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
+References: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
+ <20261201064353.238312-3-radhey.shyam.pandey@amd.com>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261201064353.238312-3-radhey.shyam.pandey@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Fil,
 
-On Wed, Nov 25, 2026 at 11:34=E2=80=AFAM Fil Dunsky via B4 Relay
-<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
 
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
->
-> Use the global syscon regmap for the five GPIO mux registers. Each
-> bit selects GPIO when set and a peripheral signal when clear. Support
-> GPIO on all 160 lines and the six UART pins exercised by the OpenWrt
-> port. Do not guess mux settings for the other peripherals.
->
-> Use masked regmap updates so independent pins and users of the shared
-> block retain their settings. No register changes are made merely by
-> probing; only a selected state or a GPIO request changes a pin.
-> Register and initialize the controller before enabling its own hogs.
->
-> AI assistance: Codex prepared this change from the existing OpenWrt port
-> and GPL vendor sources.
->
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+On 01-12-2026 12:13, Radhey Shyam Pandey wrote:
+> From: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
+> 
+> zynqmp_clock_get_parents() used a do/while loop keyed off *num_parents,
+> which counts only successfully resolved parents and can lag behind the
+> write index j. This allowed __zynqmp_clock_get_parents() to keep
+> writing into parents[] beyond MAX_PARENT entries. Bound the write
+> index directly against MAX_PARENT and pass the remaining capacity into
+> __zynqmp_clock_get_parents() so it never writes past the caller's
+> buffer.
+> 
+> Fixes: 3fde0e16d016 ("drivers: clk: Add ZynqMP clock driver")
+> Signed-off-by: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
+> Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+> ---
+>   drivers/clk/zynqmp/clkc.c | 16 ++++++++++------
+>   1 file changed, 10 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
+> index 9650c67336e6..5d827b2bb0ad 100644
+> --- a/drivers/clk/zynqmp/clkc.c
+> +++ b/drivers/clk/zynqmp/clkc.c
+> @@ -469,18 +469,20 @@ static int zynqmp_clock_get_topology(u32 clk_id,
+>    *				   response data
+>    * @parents:		Clock parents
+>    * @response:		Clock parents data received from firmware
+> + * @max_write:		Maximum number of entries that may be written to @parents
+>    * @nparent:		Number of parent
+>    *
+>    * Return: 0 on success else error+reason
+>    */
+>   static int __zynqmp_clock_get_parents(struct clock_parent *parents,
+>   				      struct parents_resp *response,
+> -				      u32 *nparent)
+> +				      u32 max_write, u32 *nparent)
+>   {
+>   	int i;
+>   	struct clock_parent *parent;
+>   
+> -	for (i = 0; i < ARRAY_SIZE(response->parents); i++) {
+> +	/* Never write past the caller-provided capacity of the parents[] array */
+> +	for (i = 0; i < ARRAY_SIZE(response->parents) && i < max_write; i++) {
 
-This looks good. I'm just waiting for DT bindings review
-before queuing the two pinctrl patches.
+The max_write should be less than ARRAY_SIZE(response->parents). Isn't 
+it? If so "i < max_write" => "i < ARRAY_SIZE(response->parents)", 
+checking "i < max_write" should be sufficient.
 
-If nothing happens for a week or two, poke me about
-it and I might apply it as-is.
-
-Yours,
-Linus Walleij
+>   		if (response->parents[i] == NA_PARENT)
+>   			return END_OF_PARENTS;
+>   
+> @@ -512,11 +514,13 @@ static int __zynqmp_clock_get_parents(struct clock_parent *parents,
+>   static int zynqmp_clock_get_parents(u32 clk_id, struct clock_parent *parents,
+>   				    u32 *num_parents)
+>   {
+> -	int j = 0, ret;
+>   	struct parents_resp response = { };
+> +	u32 j = 0;
+> +	int ret;
+>   
+>   	*num_parents = 0;
+> -	do {
+> +	/* Bound the loop by the write index so parents[] is never overrun */
+> +	while (j < MAX_PARENT) {
+>   		/* Get parents from firmware */
+>   		ret = zynqmp_pm_clock_get_parents(clock[clk_id].clk_id, j,
+>   						  &response);
+> @@ -524,11 +528,11 @@ static int zynqmp_clock_get_parents(u32 clk_id, struct clock_parent *parents,
+>   			return ret;
+>   
+>   		ret = __zynqmp_clock_get_parents(&parents[j], &response,
+> -						 num_parents);
+> +						 MAX_PARENT - j, num_parents);
+>   		if (ret == END_OF_PARENTS)
+>   			return 0;
+>   		j += ARRAY_SIZE(response.parents);
+> -	} while (*num_parents <= MAX_PARENT);
+> +	}
+>   
+>   	return 0;
+>   }
