@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117294;
-	b=yb4tLsnA97dq8Tov/21NGTOKNm7sqH67OCQO3JdxDdIHCEPFGulZYYeHNGeX1qMw3Jcg
-	 I7GsAEwDJ72KcYUEdHuXI32TrcA2zjLGQmtIoyWVn0r9Wf9wB7m4xvyl6ry2vQqMa7pUF
-	 zhQdcfRywd9UCqelwJL74UTy69YjOsDbXqlUUF2zZBCLUwuNhsUkbUnT9DaCf95da5yzE
-	 JVg3QIsxfNZmta9zUyguH/2aIhpydRH1G5kHYXm0xCecm+QK6GtxCEY92TvNfRgHXrulY
-	 nIMYUIo+ctKeZ5kJM/6ArvmFggpIkUUU8dwcaMk2GcVoAw8DqQp9fzdJfioZ4yAoCdw==
+	t=1796118154;
+	b=4daN24Y9Me9gvTs209KdwkKPQQeBWWbRoS0QnmuYz/Ev16x0+i/rxlcCajEGuxwrgz34
+	 g3ppfxFJHbowP8EbhvsT4tyHZ0xEEH+1VqdhacSKKHLOq9rH66lje+AmlFBf9SssjzuPK
+	 OXQIQbL+ZOrvlODi/k0uZA4Nd4Zs1KuVR0DIT4gcn8Ry3PGEYYpD+2VDbd+LTGhCHoUSw
+	 /+JQ3l0npJE4C8JtHiH9PfuuFoqp/v6cCeGEAu1hx5AK16zD52Y4EbUwmHdl06K/Nqzns
+	 L/0DqG1nMvKL2hTRSSeAlQIFo3mamvHhN7RmqexHV8AesASSBM5M26pVP996EzdlfyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117294;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dt6A80aakHbdvGSMy4xJJ1C4W+VHLL5CFsNPvPpKByc=;
-	b=XNH6tVKbWIqX2AHQY7dkqIJ8mvWJR71xhrB9JaKuRV/wJqzg0q3Y+mKP8y8nbaZkiVVO
-	 P2o7Y9ra8jYoNcOHgKTCRGxoqdYclbprABjSclPq+jpNWM0MtJOmV65xRJQ/DZ4UUoH8P
-	 31WtgVRVRiOQKgPuZESRoolV8Ib6k+oZgJzjXRx2I8SKr3t5H69Pc8NyW+zwV9HHYMEI8
-	 Hds4Aa2ruAZbCoegMcGuoPAUGvJTk2V6biswu7CetNvpBtE7NYzkqMxn3EKORZqmG55RQ
-	 hjfEeMsOYNXczm7CxnC4iGh3nmTn94odAnWXEQLnuvqFue5m75yPfdak9sZRHw1peOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118154;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tqICkVXQSRhhGjys89mHAdujm05FnpCGCRERI2E6w5E=;
+	b=lnIpOFi0pvyzsAEB8r9nV4vTCNs5GmK84vWSN7861LQfTw42PgLNSdcbchYkdLqW8svw
+	 aS5CqENABJI4D4HKZu/zAERZ5f7CJFSn+VLk235O6lYQeukbDgBP8CCtRO/XQhkOL1Wfa
+	 t+QsGdgeNwEn424Qe4v+WYH4NqWNSLm/k/j16M3yWKMDF+Y/RqfxsuB1/wV2oyrdzKhGG
+	 fAGDTLxXBeaJ1+18E/I+2j4bC6+V9nJdgE8JySP3sXE8PVtdA0fARVyq4eFt2pD86TEo0
+	 dvEXllnNEzkk4S0/55VX32qUgfcA1XgwpfAbOUycxpZGs57jaKuBW+yakM+LkCzaryA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPKjd6Pu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=grimler.se;
+	spf=pass smtp.mailfrom=grimler.se;
+	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R;
+	arc=none smtp.remote-ip=91.218.175.91
+Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674F9606A33A;
-	Tue,  1 Dec 2026 09:28:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C93CD606A325
+	for <linux-clk@vger.kernel.org>; Tue,  1 Dec 2026 09:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C93CD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPKjd6Pu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E381F00893;
-	Tue,  1 Dec 2026 09:28:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117293;
-	bh=dt6A80aakHbdvGSMy4xJJ1C4W+VHLL5CFsNPvPpKByc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WPKjd6PuiKhjha6j3huf4RnPM7QjtpgJSgDsc44hHkuthjzwTxXuCFPtgQULqw0+C
-	 ZZkHfZTHUYMbOwiV0Rg7Em4cQF6OAOoQZOO2Uk/Cy4OwHcE3zWZ5r8Yymchli+aELW
-	 5qj7yjl7bNuiy6wP6Kg+w2Gjw/TlqP9OgavPdrxI7as7VD5XOC6QwhDjAh9cj8CHEy
-	 011gTzQt4wtmUWbmFWVajPD/uwzJcr8YU9I3Cq3ISarV5s4egFPiSote4Q3SSXw9fM
-	 Pf9AzeLEInKAJOQzxiyN7gfZNV2arve5Cn1hGadjOrmYKQfhOJkPjLMCbaSJt7Nko0
-	 c3LTVe/SWLGTQ==
-Message-ID: <sashiko-outbox-242976@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC RFT v3 13/13] clk: meson: pll: Remove the dedicated
- n parameter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jian Hu" <jian.hu@amlogic.com>
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 09:28:13 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R
+X-Envelope-To: linux-clk@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gs3WCXp6mTQu7tNAIGyTnp+psB9VLnDZi2g+WXtkRDc=;
+ c=simple/simple; d=grimler.se;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118150; v=1; x=1796722950;
+ b=fR0Uxz8RaR7w/Fe4IQhzhcr0G5jMt448OKqteb3PmiWZZQFurdSZo2NyWSF2rd1v0TTaLX1N
+ gGiWJZnRo98SryNd8WOTQ72QKWTITIjrZBrUmJiD9K76UWzJaDZw32E3YOETMoMCV/HKGsPobeH
+ ivVm0xst+M1sCllBBpcrnbCE=
+X-Envelope-To: linux-clk@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id df96065ac6f939be;
+	Tue, 01 Dec 2026 09:42:30 +0000
+X-Mizu-Trace-ID: df96065ac6f939be
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 1 Dec 2026 10:42:26 +0100
+From: Henrik Grimler <henrik@grimler.se>
+To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for
+ 650, 700 and 750 MHz
+Message-ID: <20261201094226.GA817@localhost>
+References: <gab995302678.0.1795335886363@nirvanahyj.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,66 +71,92 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <gab995302678.0.1795335886363@nirvanahyj.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: meson: meson8b: multiplier 59 dropped from
-  meson8b_hdmi_pll_mult_table
---
+Hi Young-Jun,
 
-commit ea5264979f069307f276cbb22fef298af3d03730
-Author: Jian Hu <jian.hu@amlogic.com>
-
-clk: meson: pll: Remove the dedicated n parameter
-
-This commit removes the dedicated PLL pre-divider parameter n from struct
-meson_clk_pll_data, negotiates the parent rate in
-meson_clk_pll_determine_rate(), and converts the PLL parameter tables to
-0-terminated multiplier arrays.
-
-> diff --git a/drivers/clk/meson/meson8b.c b/drivers/clk/meson/meson8b.c
-> index ae2bab5015976..9a165c8cd5b35 100644
-> --- a/drivers/clk/meson/meson8b.c
-> +++ b/drivers/clk/meson/meson8b.c
+On Sun, Nov 22, 2026 at 05:24:46PM +0900, Young-Jun Hong wrote:
+> Hi Henrik,
+> 
+> 
+> Thanks for the review, and sorry for the slow reply.
+> 
+> On Fri, Nov 06, 2026 at 03:45:36PM +0100, Henrik Grimler wrote:
+> > What you mean with "using the same P/M/S style as the APLL rows"?
+> 
+> That wording is too loose, sorry. Let me explain how the rows were
+> chosen.
 
 [ ... ]
 
-> @@ -257,26 +236,8 @@ static const struct reg_sequence meson8b_hdmi_pll_in=
-it_regs[] =3D {
->  	{ .reg =3D HHI_VID2_PLL_CNTL2,	.def =3D 0x0430a800 },
->  };
-> =20
-> -static const struct pll_params_table meson8b_hdmi_pll_params_table[] =3D=
- {
-> -	PLL_PARAMS(40, 1),
-> -	PLL_PARAMS(42, 1),
-> -	PLL_PARAMS(44, 1),
-> -	PLL_PARAMS(45, 1),
-> -	PLL_PARAMS(49, 1),
-> -	PLL_PARAMS(52, 1),
-> -	PLL_PARAMS(54, 1),
-> -	PLL_PARAMS(56, 1),
-> -	PLL_PARAMS(59, 1),
-> -	PLL_PARAMS(60, 1),
-> -	PLL_PARAMS(61, 1),
-> -	PLL_PARAMS(62, 1),
-> -	PLL_PARAMS(64, 1),
-> -	PLL_PARAMS(66, 1),
-> -	PLL_PARAMS(68, 1),
-> -	PLL_PARAMS(71, 1),
-> -	PLL_PARAMS(82, 1),
-> -	{ /* sentinel */ }
-> -};
-> +static const unsigned int meson8b_hdmi_pll_mult_table[] =3D { 40, 42, 44=
-, 45, 49, 52, 54, 56, 60,
-> +							    61, 62, 64, 66, 68, 71, 82, 0 };
+> > Was it tested by a human?
+> 
+> Yes. The code was generated by Claude Code, but I set the direction of
+> the experiments, looked at the results myself, and repeated the runs on
+> my ARTIK 10 board until the results held up.
+> 
+> Some background: I am evaluating the ARTIK 10 (Exynos 5422) as a
+> small compute board. Starting from its factory Fedora image, I moved
+> it to Debian and tuned it for benchmarking, with Claude Code writing
+> most of the scripts and configuration changes. I defined the
+> experiments and how to validate them, analyzed the results myself,
+> and accepted a change only after it reproduced across repeated runs
+> on the board. For this patch, that means the clk_summary readings and
+> the fixed-clock GPU runs described below.
 
-[Severity: Medium]
-Was multiplier 59 dropped from meson8b_hdmi_pll_mult_table[] by mistake?
-Without it, requests for meson8b_hdmi_pll_dco in the [59 * parent_rate,
-60 * parent_rate) range fall back to m =3D 56 and saturate at
-frac =3D frac_max - 1.
+Thanks for explaining.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-meson_refa=
-ctor_n-v3-0-f85a4460fd80@amlogic.com?part=3D13
+> > Do you have any references, like vendor kernel sources, to back up
+> > these choices of dividers and scalar?
+> 
+> Not from a vendor kernel for this SoC: the ones I found for the Exynos
+> 5422 (Hardkernel's ODROID-XU3/XU4 3.10 and 6.1 trees) also stop the VPLL
+> table at 600 MHz, and the mainline VPLL table (b92981de92cb, 2019) does
+> not say where its values came from.
+> 
+> The closest reference is in mainline. clk-exynos5260.c (d39e55e06371,
+> Samsung, 2014) has one table that it applies to all pll_2550 PLLs of
+> that SoC, including its G3D_PLL. It contains 700 MHz = 175, 3, 1 (the
+> same row as here), S = 1 rows from 633 to 1200 MHz (VCO 1266 to 2400
+> MHz), and the 1300 and 1500 MHz rows (325, 6, 0 and 250, 4, 0). So a
+> Samsung-written G3D PLL table on the same PLL type already runs the VCO
+> at 1300 to 1500 MHz with S = 1. The vendor 3.10 tree for the 5422 also
+> uses S = 1 on other pll_2550 instances (IPLL 666 MHz = P 4, M 222,
+> S 1; SPLL 800 MHz = P 3, M 200, S 1). I do not have the user manual,
+> so I have not checked the rows against its PLL limits.
+> 
+> On the board, clk_summary reports fout_vpll at 650, 700 and 750 MHz,
+> and GPU throughput follows the clock: between a fixed 600 MHz and a
+> fixed 750 MHz, an OpenCL mad4 loop goes from 31.1 to 38.7 GFLOPS and an
+> fp64 loop from 11.2 to 13.9 GFLOPS (ratio 1.24 for both; 1.25
+> expected).
+> 
+> In v2 I will change the 750 MHz row to 250, 4, 1 (the M/P of the
+> 1500 MHz row of the pll_2550 table): same VCO and output, Fref 6
+> instead of 12 MHz, so all three rows reuse an existing M/P pair. I ran
+> that row on the board: fout_vpll and the GPU clock read 750 MHz, the
+> fixed clock results match the old row (fp64 13.8-14.0 GFLOPS at 750
+> MHz, 11.1 at 600 MHz), and a devfreq run between all OPPs showed no GPU
+> faults. The 650 MHz row (325, 6, 1) passed the same test (fp64 12.0
+> GFLOPS). The v2 changelog also describes the clock path and where the
+> values come from.
+
+In my opinion the values should be backed by some usermanual, or at
+least get some sort of ack from Samsung, to try to ensure the values
+will work in all edge cases. It is great that you have tested it, but
+I do not trust that values generated by an LLM, if it cannot provide
+references.
+
+Best regards,
+Henrik Grimler
+
+> Best regards,
+> YJ
+> 
+> -- 
+> Young-Jun Hong from Hiworks
+
+
