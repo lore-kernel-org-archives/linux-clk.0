@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796115414;
-	b=uXAx/UIHQ+r+wPtXvOrcwtmyaaXMYLGI5lcCs/PvfYcgFGDEc6RxPREP7AoEpRq8VyJA
-	 EpBoEOCDJep/8hcK5ZIVwPxtJGdq/SjaH8tQjScydO+Z72STazZ6kf8Dteu2OUJA2DsU3
-	 +VhYIJL9Jatm5f2tTxv+o7MTpv4+LifW06G86lEqcN1WU76JElabdhH/5GMuD6ZmUoo2C
-	 c1eVXTNf1drYmd7pgu+xOotdcbwSN779FjteCAol0gYLGoysSjn5m8lmvHPjW1y/Lm3Ez
-	 XrnmdzwgldivzWCPCDd8vy+yJ8W68u9Q8ix08rxNR7dvCeTQbq1ROuLabtKkpDBjoWw==
+	t=1796115415;
+	b=can8+NE5ao5k+hgzPolXXojmUunkFHN4w8XPlRiaZPApeu8rrVHmQsKcVQ0LSD/fBy1X
+	 9ppyVgDGbnsfU4ubZeYOCph3uBwKvqQZ7b3PpU7lWbngC7VImSBXJnedm8mPTmvWmyKAK
+	 rpm+x1EhlikRgnXneJ1bagEXaRtN7EjWUp4s7DO8rBLFIF2d/aNe06EDUjpXM6rzQMEPe
+	 YxUvJDpsHhRzdgCKESZpm66/7KIwrzmaBHeNPgZ22jtKvoduTirj7laCUf2XVun84nO9E
+	 UJc+4sJYW++1vHvMpGn31fzblyu5EF8P3EW+R9I8RUY4ZD8Zzyh2yeysiiXShii65iQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115415;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fLL5S/KVlepiImV8UWeFRSzX4UQicdWBWO+J4ryfeLo=;
-	b=vXMgNLYI1WHTtaIMD+x5tMN1AEmR2ZDmj1ReEXyYfPF2WbZeg5D4TaQ+EhI4U/q+OJwr
-	 bTR7TiXIXV/X1QZnhTispZQpSDxf1xhgaNAgEevVvcLjoK4m0RQaHVfhqSSfWhhyPxb2g
-	 NdqPeMoCEsNT1MSPHERDZY7aNJXsMKkF269zrx6mPmlf3w61K7nALUbZIw82TW+yKZSmM
-	 vpLFN4tPNTl6t9d8XGW2qdT+ejVeAHq9EfEP2iGCVwWelPOmva1ZYrjEiqj1AT2Jg1J9A
-	 LAGIurgGGO6Tu3SwGM79RC4Zo50h4/8yuASsAUV6SNXdFLwVF+GGFo2ckv9vfPIcQQw==
+	bh=poldZf95L6h/CZRszCDJCut/PHfRUPKB1CfRrqlIHTk=;
+	b=XlFWkLaeYikJqecQtVepNL3LP5o1csNyWOZDcY9wW4gHwir6+Ntoesc7k4dsuIkguIPX
+	 2y4oAHC7RsWzc126Qds9V6Hw3BTCPVTmA+Ag4oEY5z8AQq66eWFodwKFSAhV3DSZ0HyZP
+	 U/CGwXlpdS4Tsx/4/icnDSH8S1s1YVmpetVxGnCEc3fT/FtYPgl/hzi6ki4o5Ma3vChhb
+	 OykDgj7EAq86piy0U7C3iHP05vuhWduTvkTrGpIEbvj3Q1WZTcrgViCauSICl4wQ/6dI9
+	 7hYNDFnhej7CMNDn3e7GV8rjHOW2FapQMtXmGes9dpkHOmnDRc51rUBOHuL65ZLAfNw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obVdHPDv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TplMHRLB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA208606A682;
-	Tue,  1 Dec 2026 08:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C94B606A68B;
+	Tue,  1 Dec 2026 08:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obVdHPDv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TplMHRLB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796115414;
-	b=1ofSA49NED8nSRn/zf8TwfNVPTmNIyZfZUigOp7Kfb1EJ3qemiBSYwq7dOGVkPGuU6S/
-	 pSza8qIcqj5VW89h3p7/vLSX39VhdZkXUzdmiq/aiADrY61ttDKTayeHBhRKvjJYagAhd
-	 XvQTPVlwnwCMPxZXrBstU9dTEc3+QaO2Kstto4VTWNm48m2gpqLcWgOXAEqVP1o8LcEGu
-	 hcPNxUgLgm6Y/I9xxjRg7AjxzCw6zQMP3PtvxytlKQ2rbpz8oH6OwDKlcnnhTQybvgIY+
-	 JUSfmkNTu0yQ87qjUO5kUEX9WQVCp6t1c0R+k1shvs9hrJH3/9UYKhsKmTrPjamtNhg==
+	b=pWXEZBOMARkD+t1xhbw9Tsvvqw/KOVjBop9WOTJzCS+hWtIB65h1rLxATyzYqgrFjENV
+	 qt1TejpvAP7+VG72b5wsrZcHPS4MgT3CPTqeBlQ5G9JUZzhroK1Fgx4DWYQP6BHTCJFSe
+	 LIidbpNwkdjCdk1Xa0DoLte/5zH7Tp98id0/ZbKYxlOW3iZ/YvuKry6w2FonXs1oO0Xry
+	 nO/VlP5gpcMrEFT/lXLJQHfGfbfM2sc/M3lj8AqbWxYZX5lxo6nHaxKrO0lrDXRco4M1A
+	 N0rr39KYKqD0nyWDwL4lFVaFEukItK4OMyr5LOjmN82z3g59nymZv6Z8XikMuyzf8XQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796115414;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fLL5S/KVlepiImV8UWeFRSzX4UQicdWBWO+J4ryfeLo=;
-	b=20hMs0qHLr30JSv6d6cKEO9cNrwX6zKUA6+tLa7uheaXrCSnIae6MsddCWTvARKT8M38
-	 mbNmoM+jUt3LRp2ppPFXk2cwFxMykMZXuKkSfAr+eBQLToRHzFaaKONglveL2lazuNdSj
-	 N+kNmfZZAlM+cljxRGoVTLBiOiq3KvPTKiFVXDnXQYXF8PGOGV0mCJbc2G7nOTNu1GbO0
-	 YV9EbYcKgHj1aEtAZ4DyrD8kumfuRGvpjs6pCIRuGdhhUlSebZxUeh1P4eg5ZBbwnCC5n
-	 Xb5OY0J9MajriJMbGGN800rNhU1RlwvU3Jw2pCgvaagwH86kwXsIBxDxTMjnfFm0XoQ==
+	bh=poldZf95L6h/CZRszCDJCut/PHfRUPKB1CfRrqlIHTk=;
+	b=QBxONy2iYiKowJZQKvXPvBFsPFAqd8rgeK/x0rBtGDJRaI+XYCwymQMWmuLoMjCtIlPd
+	 sYECs79k4WqUh/lhMjazNJQw/GyyiPggiDJ6Oz7RPt8/PK1XA7Gv6vUjF9jv2bHnDyOK1
+	 1NYWDmmo26B5YLzGgeLlI65jtADPGux675I8lAUBhIPFPFBANpWlO6x2QHpXLaeypA1lT
+	 rTa4zjmgG5QXi8ChMTo7jA6rMhwJHGo5AujJX7btMOvXwplW7q0u9pfrkxAO4ouMtJINb
+	 YJ96jF1zld0KNRG6oLDlFnQrYh7tPumKX76y/s48W2U5KiKa9QSi3YmeFDL67wWi7Rg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 105E11F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id AB2071F0092A;
 	Tue,  1 Dec 2026 08:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796115414;
-	bh=fLL5S/KVlepiImV8UWeFRSzX4UQicdWBWO+J4ryfeLo=;
+	bh=poldZf95L6h/CZRszCDJCut/PHfRUPKB1CfRrqlIHTk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=obVdHPDvQUuTnHPKI0SRoGUU+M+LkEGSfKHTYanlmM5dpCqG9r/UEusRq6lSkdxTM
-	 nzp9xjZQrDwVAFuIKYh4mBWM7Hjwc2dnBBVoZEk1PMc7F2Q/fVr7vuaux+M62JtNUB
-	 mUNYCFq2HpRbfSTHvDo6zTQe9VlKacXegWrKf2HL83fX9JWKM5XusX1ZoduTCdgvYP
-	 1xp/Utku3RdPL0lM2yZKgwSQ0BdGdKvdTtXcgg59cH7Ev6ttlZoCZj4D7Gepi+Kwtu
-	 Htpdn+wmwf6DM0WTbe8y+LS8rgTA5ppY/h68xd1DZIN1hChOEJq+HFEq298pJYl1hm
-	 /Hkj00wdjK3Tw==
+	b=TplMHRLBtmZNv/Mq5azN+wPplsk7/Q1g+B9TRVdpE8okrbfKERup4QFJBILewg3qL
+	 uEWxL3OroNlzVBWFRJPGgFYDu3zgw0TR6bmbpO73oyxKcYiLCX8B1O3aawyZJTx8Uu
+	 91MTcZHSVimvqzHtMGXATbzshjxxwj0Qx+RoBobUNiUdpFeFh5W4uAzsI+oC9ee9Wc
+	 U6Ok9RkELo0XRB+f8mlQzxViIfbdDtxjFUpnWVllgfHuxpZ6MZUnLP2ZAiSV8Z1tAk
+	 4vzbc9AiNHiwuJ5aAP2QSUfP9B4qnCX6pDGFFBdRKoGIBQqvzWS9BBol8n3Q+UvwVQ
+	 YtNV4Z7px1FOQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 01CAF4EC96;
+	by lkml.kernel.org (Postfix) with ESMTP id 25BAE4EC9A;
 	Tue,  1 Dec 2026 08:56:42 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 01 Dec 2026 16:56:19 +0800
-Subject: [PATCH RFC RFT v3 06/13] clk: meson: c3: Model the PLL pre-divider
- as a divider clock
+Date: Tue, 01 Dec 2026 16:56:20 +0800
+Subject: [PATCH RFC RFT v3 07/13] clk: meson: gxbb: Model the PLL
+ pre-divider as a divider clock
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson_refactor_n-v3-6-f85a4460fd80@amlogic.com>
+Message-Id: <20261201-meson_refactor_n-v3-7-f85a4460fd80@amlogic.com>
 References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
 In-Reply-To: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -99,11 +99,11 @@ Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  Jian Hu <jian.hu@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796115398; l=5633;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796115399; l=12724;
  i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=SPGJ8SHyf8jg8eV4a2k/lkTXX7KCwrothnYj+Af+siQ=;
- b=dXyLraLzf7Y2YTP3Us2iY6Pygsm+wsvpLFle8fX2NoaoFSNd/hyP9T2wAQSSGauQIK+NQR76V
- /wwHORWXE2GCNgyZrgYc8pHtl6beNemFE3B6uYXVtVeRD/4J+uwafwd
+ bh=BSfZTLyVVDU+k9a5KEXkKkhFdXWMySRP+4MkORd2l2Y=;
+ b=q8Ige2L/ZYG/S6cXIT5GgKaJyosuukV+8LZHrol/p0Fphpq+HUnprSEX1ya2z4eqU5sYDbayG
+ aH4ZVw+4PxbAykEuJdKO1lARyMlhoHsgQFuegfwt7oBVwpAQPcfcTjU
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
@@ -119,192 +119,442 @@ although it is a plain divider between the input clock and the DCO.
 
 Model it as a regular divider clock and make it the parent of the DCO.
 
+The GP0 PLL table lists contiguous multipliers, describe it with a
+pll_mult_range instead of a table.
+
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/meson/c3-pll.c | 97 ++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 76 insertions(+), 21 deletions(-)
+ drivers/clk/meson/gxbb.c | 260 ++++++++++++++++++++++++++++-------------------
+ 1 file changed, 158 insertions(+), 102 deletions(-)
 
-diff --git a/drivers/clk/meson/c3-pll.c b/drivers/clk/meson/c3-pll.c
-index dd047d17488c..984f43f1c76c 100644
---- a/drivers/clk/meson/c3-pll.c
-+++ b/drivers/clk/meson/c3-pll.c
-@@ -230,6 +230,34 @@ static struct clk_regmap c3_fclk_div7 = {
+diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+index 2d5128c0bf9e..b7350788b73e 100644
+--- a/drivers/clk/meson/gxbb.c
++++ b/drivers/clk/meson/gxbb.c
+@@ -115,6 +115,29 @@
+ #define HHI_BT656_CLK_CNTL		0x3d4
+ #define HHI_SAR_CLK_CNTL		0x3d8
+ 
++static struct clk_regmap gxbb_fixed_prediv = {
++	.data = &(struct clk_regmap_div_data){
++		.offset = HHI_MPLL_CNTL,
++		.shift	= 9,
++		.width	= 5,
++		/*
++		 * CLK_DIVIDER_ONE_BASED: the register value is the divisor
++		 * itself, so a value of 3 gives a divisor of 3.
++		 * The hardware design sets the division factor of this prescaler
++		 * to 3 to produce a 2G output.
++		 */
++		.flags = CLK_DIVIDER_ONE_BASED,
++	},
++	.hw.init = &(struct clk_init_data){
++		.name = "fixed_prediv",
++		.ops = &clk_regmap_divider_ro_ops,
++		.parent_data = &(const struct clk_parent_data) {
++			.fw_name = "xtal",
++		},
++		.num_parents = 1,
++	},
++};
++
+ static struct clk_regmap gxbb_fixed_pll_dco = {
+ 	.data = &(struct meson_clk_pll_data){
+ 		.en = {
+@@ -127,11 +150,6 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
+ 			.shift   = 0,
+ 			.width   = 9,
+ 		},
+-		.n = {
+-			.reg_off = HHI_MPLL_CNTL,
+-			.shift   = 9,
+-			.width   = 5,
+-		},
+ 		.frac = {
+ 			.reg_off = HHI_MPLL_CNTL2,
+ 			.shift   = 0,
+@@ -151,8 +169,8 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "fixed_pll_dco",
+ 		.ops = &meson_clk_pll_ro_ops,
+-		.parent_data = &(const struct clk_parent_data) {
+-			.fw_name = "xtal",
++		.parent_hws = (const struct clk_hw *[]) {
++			&gxbb_fixed_prediv.hw
+ 		},
+ 		.num_parents = 1,
+ 	},
+@@ -192,6 +210,28 @@ static struct clk_fixed_factor gxbb_hdmi_pll_pre_mult = {
  	},
  };
  
++static struct clk_regmap gxbb_hdmi_prediv = {
++	.data = &(struct clk_regmap_div_data){
++		.offset = HHI_HDMI_PLL_CNTL,
++		.shift	= 9,
++		.width	= 5,
++		.flags	= CLK_DIVIDER_ONE_BASED,
++	},
++	.hw.init = &(struct clk_init_data){
++		.name = "hdmi_prediv",
++		.ops = &clk_regmap_divider_ro_ops,
++		.parent_hws = (const struct clk_hw *[]) {
++			&gxbb_hdmi_pll_pre_mult.hw
++		},
++		.num_parents = 1,
++		/*
++		 * Display directly handle hdmi pll registers ATM, we need
++		 * NOCACHE to keep our view of the clock as accurate as possible
++		 */
++		.flags = CLK_GET_RATE_NOCACHE,
++	},
++};
++
+ static struct clk_regmap gxbb_hdmi_pll_dco = {
+ 	.data = &(struct meson_clk_pll_data){
+ 		.en = {
+@@ -204,11 +244,6 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
+ 			.shift   = 0,
+ 			.width   = 9,
+ 		},
+-		.n = {
+-			.reg_off = HHI_HDMI_PLL_CNTL,
+-			.shift   = 9,
+-			.width   = 5,
+-		},
+ 		.frac = {
+ 			.reg_off = HHI_HDMI_PLL_CNTL2,
+ 			.shift   = 0,
+@@ -229,7 +264,29 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
+ 		.name = "hdmi_pll_dco",
+ 		.ops = &meson_clk_pll_ro_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+-			&gxbb_hdmi_pll_pre_mult.hw
++			&gxbb_hdmi_prediv.hw
++		},
++		.num_parents = 1,
++		/*
++		 * Display directly handle hdmi pll registers ATM, we need
++		 * NOCACHE to keep our view of the clock as accurate as possible
++		 */
++		.flags = CLK_GET_RATE_NOCACHE,
++	},
++};
++
++static struct clk_regmap gxl_hdmi_prediv = {
++	.data = &(struct clk_regmap_div_data){
++		.offset = HHI_HDMI_PLL_CNTL,
++		.shift	= 9,
++		.width	= 5,
++		.flags	= CLK_DIVIDER_ONE_BASED,
++	},
++	.hw.init = &(struct clk_init_data){
++		.name = "hdmi_prediv",
++		.ops = &clk_regmap_divider_ro_ops,
++		.parent_data = &(const struct clk_parent_data) {
++			.fw_name = "xtal",
+ 		},
+ 		.num_parents = 1,
+ 		/*
+@@ -252,11 +309,6 @@ static struct clk_regmap gxl_hdmi_pll_dco = {
+ 			.shift   = 0,
+ 			.width   = 9,
+ 		},
+-		.n = {
+-			.reg_off = HHI_HDMI_PLL_CNTL,
+-			.shift   = 9,
+-			.width   = 5,
+-		},
+ 		/*
+ 		 * On gxl, there is a register shift due to
+ 		 * HHI_HDMI_PLL_CNTL1 which does not exist on gxbb,
+@@ -282,8 +334,8 @@ static struct clk_regmap gxl_hdmi_pll_dco = {
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_dco",
+ 		.ops = &meson_clk_pll_ro_ops,
+-		.parent_data = &(const struct clk_parent_data) {
+-			.fw_name = "xtal",
++		.parent_hws = (const struct clk_hw *[]) {
++			&gxl_hdmi_prediv.hw
+ 		},
+ 		.num_parents = 1,
+ 		/*
+@@ -414,6 +466,23 @@ static struct clk_regmap gxl_hdmi_pll = {
+ 	},
+ };
+ 
++static struct clk_regmap gxbb_sys_prediv = {
++	.data = &(struct clk_regmap_div_data){
++		.offset = HHI_SYS_PLL_CNTL,
++		.shift	= 9,
++		.width	= 5,
++		.flags	= CLK_DIVIDER_ONE_BASED,
++	},
++	.hw.init = &(struct clk_init_data){
++		.name = "sys_prediv",
++		.ops = &clk_regmap_divider_ro_ops,
++		.parent_data = &(const struct clk_parent_data) {
++			.fw_name = "xtal",
++		},
++		.num_parents = 1,
++	},
++};
++
+ static struct clk_regmap gxbb_sys_pll_dco = {
+ 	.data = &(struct meson_clk_pll_data){
+ 		.en = {
+@@ -426,11 +495,6 @@ static struct clk_regmap gxbb_sys_pll_dco = {
+ 			.shift   = 0,
+ 			.width   = 9,
+ 		},
+-		.n = {
+-			.reg_off = HHI_SYS_PLL_CNTL,
+-			.shift   = 9,
+-			.width   = 5,
+-		},
+ 		.l = {
+ 			.reg_off = HHI_SYS_PLL_CNTL,
+ 			.shift   = 31,
+@@ -445,8 +509,8 @@ static struct clk_regmap gxbb_sys_pll_dco = {
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "sys_pll_dco",
+ 		.ops = &meson_clk_pll_ro_ops,
+-		.parent_data = &(const struct clk_parent_data) {
+-			.fw_name = "xtal",
++		.parent_hws = (const struct clk_hw *[]) {
++			&gxbb_sys_prediv.hw
+ 		},
+ 		.num_parents = 1,
+ 	},
+@@ -470,39 +534,37 @@ static struct clk_regmap gxbb_sys_pll = {
+ 	},
+ };
+ 
+-static const struct pll_params_table gxbb_gp0_pll_params_table[] = {
+-	PLL_PARAMS(32, 1),
+-	PLL_PARAMS(33, 1),
+-	PLL_PARAMS(34, 1),
+-	PLL_PARAMS(35, 1),
+-	PLL_PARAMS(36, 1),
+-	PLL_PARAMS(37, 1),
+-	PLL_PARAMS(38, 1),
+-	PLL_PARAMS(39, 1),
+-	PLL_PARAMS(40, 1),
+-	PLL_PARAMS(41, 1),
+-	PLL_PARAMS(42, 1),
+-	PLL_PARAMS(43, 1),
+-	PLL_PARAMS(44, 1),
+-	PLL_PARAMS(45, 1),
+-	PLL_PARAMS(46, 1),
+-	PLL_PARAMS(47, 1),
+-	PLL_PARAMS(48, 1),
+-	PLL_PARAMS(49, 1),
+-	PLL_PARAMS(50, 1),
+-	PLL_PARAMS(51, 1),
+-	PLL_PARAMS(52, 1),
+-	PLL_PARAMS(53, 1),
+-	PLL_PARAMS(54, 1),
+-	PLL_PARAMS(55, 1),
+-	PLL_PARAMS(56, 1),
+-	PLL_PARAMS(57, 1),
+-	PLL_PARAMS(58, 1),
+-	PLL_PARAMS(59, 1),
+-	PLL_PARAMS(60, 1),
+-	PLL_PARAMS(61, 1),
+-	PLL_PARAMS(62, 1),
+-	{ /* sentinel */ },
 +/* Force the pre-divider at 1 to minimize PLL jitter */
-+static const struct clk_div_table c3_pll_prediv_div_table[] = {
++static const struct clk_div_table gxbb_gp0_pll_prediv_div_table[] = {
 +	{ .val = 1, .div = 1 },
 +	{ /* sentinel */ }
 +};
 +
-+static struct clk_regmap c3_gp0_prediv = {
-+	.data = &(struct clk_regmap_div_data) {
-+		.offset = ANACTRL_GP0PLL_CTRL0,
-+		.shift	= 10,
++static struct clk_regmap gxbb_gp0_prediv = {
++	.data = &(struct clk_regmap_div_data){
++		.offset = HHI_GP0_PLL_CNTL,
++		.shift	= 9,
 +		.width	= 5,
-+		.table	= c3_pll_prediv_div_table,
++		.table	= gxbb_gp0_pll_prediv_div_table,
 +		/*
 +		 * CLK_DIVIDER_INVALID_ZERO to report 0 Hz during registration.
 +		 * The same applies below.
 +		 */
 +		.flags = CLK_DIVIDER_INVALID_ZERO,
 +	},
-+	.hw.init = &(struct clk_init_data) {
++	.hw.init = &(struct clk_init_data){
 +		.name = "gp0_prediv",
 +		.ops = &clk_regmap_divider_ops,
 +		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "top",
++			.fw_name = "xtal",
 +		},
 +		.num_parents = 1,
 +	},
 +};
 +
- static const struct reg_sequence c3_gp0_pll_init_regs[] = {
- 	{ .reg = ANACTRL_GP0PLL_CTRL2,	.def = 0x0 },
- 	{ .reg = ANACTRL_GP0PLL_CTRL3,	.def = 0x48681c00 },
-@@ -260,11 +288,6 @@ static struct clk_regmap c3_gp0_pll_dco = {
++static const struct pll_mult_range gxbb_gp0_pll_mult_range = {
++	.min = 32,
++	.max = 62,
+ };
+ 
+ static const struct reg_sequence gxbb_gp0_pll_init_regs[] = {
+@@ -523,11 +585,6 @@ static struct clk_regmap gxbb_gp0_pll_dco = {
  			.shift   = 0,
- 			.width   = 19,
+ 			.width   = 9,
  		},
 -		.n = {
--			.reg_off = ANACTRL_GP0PLL_CTRL0,
--			.shift   = 10,
+-			.reg_off = HHI_GP0_PLL_CNTL,
+-			.shift   = 9,
 -			.width   = 5,
 -		},
  		.l = {
- 			.reg_off = ANACTRL_GP0PLL_CTRL0,
+ 			.reg_off = HHI_GP0_PLL_CNTL,
  			.shift   = 31,
-@@ -282,10 +305,11 @@ static struct clk_regmap c3_gp0_pll_dco = {
- 	.hw.init = &(struct clk_init_data) {
+@@ -538,13 +595,32 @@ static struct clk_regmap gxbb_gp0_pll_dco = {
+ 			.shift   = 29,
+ 			.width   = 1,
+ 		},
+-		.table = gxbb_gp0_pll_params_table,
++		.range = &gxbb_gp0_pll_mult_range,
+ 		.init_regs = gxbb_gp0_pll_init_regs,
+ 		.init_count = ARRAY_SIZE(gxbb_gp0_pll_init_regs),
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "gp0_pll_dco",
+ 		.ops = &meson_clk_pll_ops,
++		.parent_hws = (const struct clk_hw *[]) {
++			&gxbb_gp0_prediv.hw
++		},
++		.num_parents = 1,
++		.flags = CLK_SET_RATE_PARENT,
++	},
++};
++
++static struct clk_regmap gxl_gp0_prediv = {
++	.data = &(struct clk_regmap_div_data){
++		.offset = HHI_GP0_PLL_CNTL,
++		.shift	= 9,
++		.width	= 5,
++		.table	= gxbb_gp0_pll_prediv_div_table,
++		.flags	= CLK_DIVIDER_INVALID_ZERO,
++	},
++	.hw.init = &(struct clk_init_data){
++		.name = "gp0_prediv",
++		.ops = &clk_regmap_divider_ops,
+ 		.parent_data = &(const struct clk_parent_data) {
+ 			.fw_name = "xtal",
+ 		},
+@@ -552,33 +628,9 @@ static struct clk_regmap gxbb_gp0_pll_dco = {
+ 	},
+ };
+ 
+-static const struct pll_params_table gxl_gp0_pll_params_table[] = {
+-	PLL_PARAMS(42, 1),
+-	PLL_PARAMS(43, 1),
+-	PLL_PARAMS(44, 1),
+-	PLL_PARAMS(45, 1),
+-	PLL_PARAMS(46, 1),
+-	PLL_PARAMS(47, 1),
+-	PLL_PARAMS(48, 1),
+-	PLL_PARAMS(49, 1),
+-	PLL_PARAMS(50, 1),
+-	PLL_PARAMS(51, 1),
+-	PLL_PARAMS(52, 1),
+-	PLL_PARAMS(53, 1),
+-	PLL_PARAMS(54, 1),
+-	PLL_PARAMS(55, 1),
+-	PLL_PARAMS(56, 1),
+-	PLL_PARAMS(57, 1),
+-	PLL_PARAMS(58, 1),
+-	PLL_PARAMS(59, 1),
+-	PLL_PARAMS(60, 1),
+-	PLL_PARAMS(61, 1),
+-	PLL_PARAMS(62, 1),
+-	PLL_PARAMS(63, 1),
+-	PLL_PARAMS(64, 1),
+-	PLL_PARAMS(65, 1),
+-	PLL_PARAMS(66, 1),
+-	{ /* sentinel */ },
++static const struct pll_mult_range gxl_gp0_pll_mult_range = {
++	.min = 42,
++	.max = 66,
+ };
+ 
+ static const struct reg_sequence gxl_gp0_pll_init_regs[] = {
+@@ -601,11 +653,6 @@ static struct clk_regmap gxl_gp0_pll_dco = {
+ 			.shift   = 0,
+ 			.width   = 9,
+ 		},
+-		.n = {
+-			.reg_off = HHI_GP0_PLL_CNTL,
+-			.shift   = 9,
+-			.width   = 5,
+-		},
+ 		.frac = {
+ 			.reg_off = HHI_GP0_PLL_CNTL1,
+ 			.shift   = 0,
+@@ -621,17 +668,18 @@ static struct clk_regmap gxl_gp0_pll_dco = {
+ 			.shift   = 29,
+ 			.width   = 1,
+ 		},
+-		.table = gxl_gp0_pll_params_table,
++		.range = &gxl_gp0_pll_mult_range,
+ 		.init_regs = gxl_gp0_pll_init_regs,
+ 		.init_count = ARRAY_SIZE(gxl_gp0_pll_init_regs),
+ 	},
+ 	.hw.init = &(struct clk_init_data){
  		.name = "gp0_pll_dco",
  		.ops = &meson_clk_pll_ops,
 -		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "top",
+-			.fw_name = "xtal",
 +		.parent_hws = (const struct clk_hw *[]) {
-+			&c3_gp0_prediv.hw
++			&gxl_gp0_prediv.hw
  		},
  		.num_parents = 1,
 +		.flags = CLK_SET_RATE_PARENT,
  	},
  };
  
-@@ -318,6 +342,24 @@ static struct clk_regmap c3_gp0_pll = {
+@@ -2371,7 +2419,7 @@ static struct clk_regmap gxbb_cts_encp_sel = {
+ 	.data = &(struct clk_regmap_mux_data){
+ 		.offset = HHI_VID_CLK_DIV,
+ 		.mask = 0xf,
+-		.shift = 24,
++		.shift = 20,
+ 		.table = gxbb_cts_parents_val_table,
  	},
- };
- 
-+static struct clk_regmap c3_hifi_prediv = {
-+	.data = &(struct clk_regmap_div_data) {
-+		.offset = ANACTRL_HIFIPLL_CTRL0,
-+		.shift = 10,
-+		.width = 5,
-+		.table = c3_pll_prediv_div_table,
-+		.flags = CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "hifi_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "top",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static const struct reg_sequence c3_hifi_pll_init_regs[] = {
- 	{ .reg = ANACTRL_HIFIPLL_CTRL2,	.def = 0x0 },
- 	{ .reg = ANACTRL_HIFIPLL_CTRL3,	.def = 0x6a285c00 },
-@@ -343,11 +385,6 @@ static struct clk_regmap c3_hifi_pll_dco = {
- 			.shift   = 0,
- 			.width   = 19,
- 		},
--		.n = {
--			.reg_off = ANACTRL_HIFIPLL_CTRL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = ANACTRL_HIFIPLL_CTRL0,
- 			.shift   = 31,
-@@ -366,10 +403,11 @@ static struct clk_regmap c3_hifi_pll_dco = {
- 	.hw.init = &(struct clk_init_data) {
- 		.name = "hifi_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "top",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&c3_hifi_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -391,6 +429,24 @@ static struct clk_regmap c3_hifi_pll = {
- 	},
- };
- 
-+static struct clk_regmap c3_mclk_prediv = {
-+	.data = &(struct clk_regmap_div_data) {
-+		.offset = ANACTRL_MPLL_CTRL0,
-+		.shift = 16,
-+		.width = 5,
-+		.table = c3_pll_prediv_div_table,
-+		.flags = CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "mclk_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "mclk",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static const struct reg_sequence c3_mclk_pll_init_regs[] = {
- 	{ .reg = ANACTRL_MPLL_CTRL1,	.def = 0x1420500f },
- 	{ .reg = ANACTRL_MPLL_CTRL2,	.def = 0x00023041 },
-@@ -415,11 +471,6 @@ static struct clk_regmap c3_mclk_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = ANACTRL_MPLL_CTRL0,
--			.shift   = 16,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = ANACTRL_MPLL_CTRL0,
- 			.shift   = 31,
-@@ -437,10 +488,11 @@ static struct clk_regmap c3_mclk_pll_dco = {
- 	.hw.init = &(struct clk_init_data) {
- 		.name = "mclk_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "mclk",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&c3_mclk_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -636,10 +688,13 @@ static struct clk_hw *c3_pll_hw_clks[] = {
- 	[CLKID_FCLK_DIV5]	= &c3_fclk_div5.hw,
- 	[CLKID_FCLK_DIV7_DIV]	= &c3_fclk_div7_div.hw,
- 	[CLKID_FCLK_DIV7]	= &c3_fclk_div7.hw,
-+	[CLKID_GP0_PREDIV]	= &c3_gp0_prediv.hw,
- 	[CLKID_GP0_PLL_DCO]	= &c3_gp0_pll_dco.hw,
- 	[CLKID_GP0_PLL]		= &c3_gp0_pll.hw,
-+	[CLKID_HIFI_PREDIV]	= &c3_hifi_prediv.hw,
- 	[CLKID_HIFI_PLL_DCO]	= &c3_hifi_pll_dco.hw,
- 	[CLKID_HIFI_PLL]	= &c3_hifi_pll.hw,
-+	[CLKID_MCLK_PREDIV]	= &c3_mclk_prediv.hw,
- 	[CLKID_MCLK_PLL_DCO]	= &c3_mclk_pll_dco.hw,
- 	[CLKID_MCLK_PLL_OD]	= &c3_mclk_pll_od.hw,
- 	[CLKID_MCLK_PLL]	= &c3_mclk_pll.hw,
+ 	.hw.init = &(struct clk_init_data){
+@@ -3007,11 +3055,15 @@ static struct clk_hw *gxbb_hw_clks[] = {
+ 	[CLKID_GEN_CLK_SEL]	    = &gxbb_gen_clk_sel.hw,
+ 	[CLKID_GEN_CLK_DIV]	    = &gxbb_gen_clk_div.hw,
+ 	[CLKID_GEN_CLK]		    = &gxbb_gen_clk.hw,
++	[CLKID_FIXED_PREDIV]	    = &gxbb_fixed_prediv.hw,
+ 	[CLKID_FIXED_PLL_DCO]	    = &gxbb_fixed_pll_dco.hw,
++	[CLKID_HDMI_PREDIV]	    = &gxbb_hdmi_prediv.hw,
+ 	[CLKID_HDMI_PLL_DCO]	    = &gxbb_hdmi_pll_dco.hw,
+ 	[CLKID_HDMI_PLL_OD]	    = &gxbb_hdmi_pll_od.hw,
+ 	[CLKID_HDMI_PLL_OD2]	    = &gxbb_hdmi_pll_od2.hw,
++	[CLKID_SYS_PREDIV]	    = &gxbb_sys_prediv.hw,
+ 	[CLKID_SYS_PLL_DCO]	    = &gxbb_sys_pll_dco.hw,
++	[CLKID_GP0_PREDIV]	    = &gxbb_gp0_prediv.hw,
+ 	[CLKID_GP0_PLL_DCO]	    = &gxbb_gp0_pll_dco.hw,
+ 	[CLKID_VID_PLL_DIV]	    = &gxbb_vid_pll_div.hw,
+ 	[CLKID_VID_PLL_SEL]	    = &gxbb_vid_pll_sel.hw,
+@@ -3214,11 +3266,15 @@ static struct clk_hw *gxl_hw_clks[] = {
+ 	[CLKID_GEN_CLK_SEL]	    = &gxbb_gen_clk_sel.hw,
+ 	[CLKID_GEN_CLK_DIV]	    = &gxbb_gen_clk_div.hw,
+ 	[CLKID_GEN_CLK]		    = &gxbb_gen_clk.hw,
++	[CLKID_FIXED_PREDIV]	    = &gxbb_fixed_prediv.hw,
+ 	[CLKID_FIXED_PLL_DCO]	    = &gxbb_fixed_pll_dco.hw,
++	[CLKID_HDMI_PREDIV]	    = &gxl_hdmi_prediv.hw,
+ 	[CLKID_HDMI_PLL_DCO]	    = &gxl_hdmi_pll_dco.hw,
+ 	[CLKID_HDMI_PLL_OD]	    = &gxl_hdmi_pll_od.hw,
+ 	[CLKID_HDMI_PLL_OD2]	    = &gxl_hdmi_pll_od2.hw,
++	[CLKID_SYS_PREDIV]	    = &gxbb_sys_prediv.hw,
+ 	[CLKID_SYS_PLL_DCO]	    = &gxbb_sys_pll_dco.hw,
++	[CLKID_GP0_PREDIV]	    = &gxl_gp0_prediv.hw,
+ 	[CLKID_GP0_PLL_DCO]	    = &gxl_gp0_pll_dco.hw,
+ 	[CLKID_VID_PLL_DIV]	    = &gxbb_vid_pll_div.hw,
+ 	[CLKID_VID_PLL_SEL]	    = &gxbb_vid_pll_sel.hw,
 
 -- 
 2.47.1
