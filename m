@@ -1,110 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205630;
-	b=RZC+Wg7GJTTMEUPqRCOFVKAL+0LqBusGfB+XOEUMuV9WlA1i0RXMBXlqy9gMGgGf1HVW
-	 uaum2Ott/QeglCEq5+iaG73ObcrPFLqCHSQFvf2aFxQI+xa4IVIaO0AKUiPeVN+xoJm5N
-	 FmFP8i+EB57jyzzMEmQPoEMi9KQOw1bf8Nq56RR3z51RX77R4XAda3YNbVT+f+Zns+5R5
-	 1pTmNxkAe6l+pJnTnzRNlumMgtgLVoXza2lQEXEUFl4mapUUQCWVc7JkX6jccMmHlGOyS
-	 b9cnBo1pnjMfdO6BVpBIkbxBicE4FehM/NSqvW9Pkr8vA1L9ScGiHNt92CEK9Rhl4PQ==
+	t=1796205957;
+	b=lcmwz+O35HpLxSYKEK50i6PNcvcFBhupyw2f4L0X+F7KstU81ua5l1ve2lMpjWwJq3Ha
+	 p71fvdcnWRcQlPcw9TEs5OhpT8vY1VHSOMj0TiUCwWI4lsTDzldzb3WxkgS254YwyyFDV
+	 6lfQ2tioQn7cs7j2397sZjhq2h5c+ANSBkUMixgluuh04sw0vft1J6VwUWNnOw/x4h9qj
+	 qzLMILcth0ZoU+LdTLscNBGGrEqW+Z5oLNNp1Eb12SlOB1RML1CqM/BxbADY0d7euQEDs
+	 Bx1m84cnDlZiOX8QIr7PLi+xGf+q1QUkOtuNoq88Zckj2bFaVybOoVwF1WnQRcg1LbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205957;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=dGOgTlB3Fa32+/Rpf6DIDKAfXV/Y5NTHanOc0sb+3Nc=;
-	b=cPr+B1JSooOkKy2rDKkdiQuXj0VeG6l1n2Z7AAd+Uh9qvelZV0+UzQRoCKYm8KFOy4il
-	 49ryrdOGmGwSx8LL+4TAQtkduzX+d8iF4y3OFkjyFSa60MH5DE34mXTM+UL99tOCH2vg1
-	 o/M80ntKDvx+hWvKjZi1/8Cvmyjnlq2FHnKXFE9IsSvCgvX0LHFt5ukS68FA+CWyMGi6X
-	 glSmU+d887YkEoez8WaqL1TTqWLD8kyowoQ6+O0WWcMaNxqphSYi0j3yUkJsBAIb82GGl
-	 zkRP9mD0itnHQ8qi5FdQW1QNiKc36NvSVLU2Bx1l9dBV2Y84+XxJWWBW4xCggQzm4Hw==
+	bh=QtLiVwgA6GBgZTuiw6dybnWfvauDjx5nQhMZDNUTzZU=;
+	b=lqk+DmO5qSIcGqSlcI0NABqCeFCB28lUqfLNjomeNjohFygSs1kRDUO7SIbJdexQT+Zl
+	 VHQ+YVY2hlZwgoxkEegKjEHsdFm8L+xWLqkwa6HU3yAPnAx0grBB2asCtlxXTBIhRugKF
+	 RJFx4sFJvG8I+gGPXfLQpOc02n1gJGY3cWrsPsER+XxkcwdDy6Nt5pl6hHQMXvS54B6Nb
+	 BPrt8LWZPTqWdAunK2eMA20Zi5TNw3OWDfOiKLTpey/nVHYpBG5gQGTf5MwldzYr+vXsu
+	 Dbm7FAzBvuwYATCa3TpHUn7w5nvYc6X6dZvy2BOdv7iMLsK6oa1tjmcK3vFsIsEVCSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=glider.be;
 	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=nikFhZVn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=3vOwNvIN;
-	arc=none smtp.remote-ip=103.168.172.137
-Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bCjysGml;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cmb1IQIx;
+	arc=none smtp.remote-ip=103.168.172.138
+Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4706A606A329
-	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 10:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4706A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D17606A31A
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 10:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D17606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=nikFhZVn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=3vOwNvIN
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bCjysGml;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cmb1IQIx
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 36422138017C
-	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 05:00:29 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id 9752E1380109
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 05:05:55 -0500 (EST)
 Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:00:29 -0500
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:05:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796205616;
-	 x=1796209216; bh=dGOgTlB3Fa32+/Rpf6DIDKAfXV/Y5NTHanOc0sb+3Nc=; b=
-	nikFhZVn41fp/eppfQm0644VMtpsVwwKYyFDdyDwNEBpXPkHj/0ZPuh3mp8cQHnL
-	fFq8J7ynunKzoYygrmQxw9j5lp7Dg/pr6TTYVAcaGFacWytdcXy9kPzRv7nRDizO
-	lgeKTupMv/VniI2WrVi7Ll/92vrmC7a3m+4FNYTF8uLdZz/TjH1qDAjsWSUUG+Up
-	aWTXCAZk4rQmDaMe6TJiPL9b3Tat48KyOA/kfAquwzeADVO/4VEiAtR+LsT96VSy
-	e3bi6++tyRT16xcV/iGiPsuduiXUi9g7pYO+prUmM4pDOgkYpXe5eeicU+1A4tMo
-	4+Nxom4ltlmNPN7OMBuUIQ==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796205943;
+	 x=1796209543; bh=QtLiVwgA6GBgZTuiw6dybnWfvauDjx5nQhMZDNUTzZU=; b=
+	bCjysGmlv/Hbkb3WCJ0hsAhKA5IV0bblBldXiUawKJqn1E8/ZwIu++RqOlfrwlsz
+	d5f9OcgDYpO1KqeSKmGPPB1NmrN7Qx669Qh1v/JxXWy/iGv3brprV0bQizIdpmMW
+	NOaR3kW74kHxfCxEVHxNefRkPMHQilH28MWVIEw0BE7GI9Yj/Vme2Bp43xcoOZiD
+	L137fV4ztlCB7p+BiXBKCyXRzA2FPUbG2JvQqHkrnGQBJFCHiQ9Bmnp0aBAKbodm
+	tYLeJD0IWQJyUriqHBeYgudwMjAI0Afv7idewFB7c7P9mOUCBEZFShZJErCAjT8B
+	OeK/9rY+Q6GWr+kDatS7Hw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796205616; x=
-	1796209216; bh=dGOgTlB3Fa32+/Rpf6DIDKAfXV/Y5NTHanOc0sb+3Nc=; b=3
-	vOwNvINubrfG+GHxTWtLckQnxdsfs79qBT6cA5OwbAAMwmG4g5GAJ+wGuOESmlDY
-	mjCw9SVGvgLXtRDfAwtfCp62j58h2twpblxPKVKCx89AVwfVGF4PbMJD5AQuV8KX
-	tVY1LTpQ4S6ZxVafL7vXvbq+6i3IpAlgYkLUgNdtyhvbU9Bv5eeWAHFQHmhsDMr/
-	nZjMVPrStU90Uk5XscZhsLYtavYEkYOFZLlXflISJiZB1ydGl+UgmW26/0vkKyCY
-	l9+jKbX7OFcIi2fo5/jlnarLZfeYVNHqud8i0Ff2V/cIeIQimJROlH2lpW5rShXc
-	eW6CNfqQaU8AzSaMp9gSw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796205943; x=
+	1796209543; bh=QtLiVwgA6GBgZTuiw6dybnWfvauDjx5nQhMZDNUTzZU=; b=c
+	mb1IQIxo9aDFwewvJevFXkFUdBiVczpW0rqTT9nXQgOPYn8pB+mEoZrfvKxGv0Ud
+	yUoAYAcIWguSbsvLeHxfst8FYVq6svv2rUE7umQg91+j+Fk+9Qf2AO1dRIc6JGLO
+	KJaUryvZ61tSKLd+3qJuxw9WOkQheoWUp+N9fSzEWoHaCcO1WR8Q64VF1Q0ABvS9
+	MsHy8ywqvJVK/F0Y61lQwoj4Xa+lVY/cmKsHglbHNkQW2DTmxrHEgtcw+z7YH1Ia
+	7Pf825gZzsJGaRKnQzG5JOCTLToGJBUay1WYxHMrZk7IvD4neELDLR24XSeZwtyZ
+	0ryAA1x3jqOnSSREaXc6w==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796205616; d=glider.be;
+DKIM2-Signature: i=1; m=1; t=1796205943; d=glider.be;
 	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
 	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:JfsvMSkc7J0PKCQ8IkrtAOem2uqJEFmP/1PdSu1AqK9jMMh
-	1iYcwIPNKhCltoatADTBXpUbXArlD1IspCUHFMFVtb0x5TRa4g6LQLC7FsNSgLhS
-	9WjJ/+7qmBnQGElWkAIHl+J6dG0D+pLs+I2iHYQhkreHOfpdJD2FvIu3LPwuXmU5
-	VHDtDi9FPz5JMnUaXdHDWhhJUXkPtVXNt1czvLAp1CB3RLZZLTUeyDdQkdOht+Cu
-	wnRT4Kks2sekDZJopwb4g/k1/JoVET+nUMb5JIUxwbINMzTrRwSkyn3NRwVgRNoY
-	rxcR6GCU3NSWy802EBxTkZw8QIIihGD4ksi825A==;
+	s=fm1:rsa-sha256:FlliNfVa4G1x5YRSb3oOsstgmPnUIF0VdWQio2hs+/uRS+x
+	Q3OfKChNGTvGv8+qdlJHxj7K0+vSiCdquUf4Iw/gBwn5WWtKz2m5lIu+m5O0ZIrd
+	jZ2pPSC+AYquQ0Kofynu4QDWbWSVi2H+iUh2OLa2g0OwqLM3pLNI1/mR/veoBPgc
+	rVgFcrJaH00yEysBIP4abc/dYXF4vZ5rYPho2y8z0+4BJ5ahVH3i8+BnIuE5+07l
+	IyIsjcdHtMhrTaWNIDdLiL3SW7C/iDIlHwZmd7FO8XlpIaCfbVZ3GORN46RlZRHp
+	m9Lw8QTiQnSQqsuQkgycALs+qCv4RA8xfrJg7VQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:xhGE5A0np1J+eeRfurmcVdB4AUHbpgOS1Rrouv6BMkA=:n6X2wVnNigehBp9vBtYZxg2boCVAekt34yZHDWA7Z6Q=;
-X-ME-Sender: <xms:KOwPa0RJWlBEBqqB9cJzxxk7eJARxuxwD772B1Ni_AsLyJGMP5Q8cg>
-    <xme:KOwPa8kdg7KjVXRbExVmZH9v_2Zm49TPDzX1yB2z90phkatNz0u8Jntom-oswXwfO
-    VHPctF8YkkiYzmIDM5MgI_0xnoztCGQ_F8nhBsMPEuvIwtKsMtEN9nH>
-X-ME-Proxy-Cause: dmFkZTEcV203YD7tVXzQUlM7Isql8+TfhAZAnlT7eDGJPXCAgyESNuNdAYLDAhUUlBkaSF
-    eYlVedANJylTyaZZ1uDLyxwUqoE4D0Qzrviq08YS+6PAdEjX7RDxesl6Y/ACgAn7SoKAhK
-    o/pS7BYlYCxG2Tgg5iM+7S7u8AJPGTpWp8kdoBDCTxHCSQktqp4wDeuhsI7bPyFWi6e/kJ
-    JBGnXKI8ApCLFSuVij/UD81+rJ5oGjyc9CqpMmuJdD70xo6tMmEa0ggFtCJIX1rhzEhFVL
-    tFCvOdaRv5yfiWZsBW00yH6OL5Y7aWm558/IMa5nehBl/uSZSHo45o+j9EIw16HqpBYBVw
-    ybc0KKurX2Vb6tobSx5rxOOnmBo1Vo0tRmtDGmbFH6jBF3U59dE0xkyoKvwA0gQn8WrKcH
-    sTC2LxjmyySfH27pIAFzQ5GGsJrmari8OrSphjPHd+u6PtlHxhRUz/vIob6Vr4sLXtmROG
-    ykLb71mmMbrpAn3iTPOyetH19i9rEgrXORcIY4F9O9GfsSx6PQD01mNXXN3s1ZwGTlH+Jq
-    b3j/MOnyl5o2UsZOTiQuxZ5/r1nSx0LcfTMAgotCZo+dt5kVWOnJOSSyLQv6GrRmh+i7yv
-    3bl6MJzvHYFdcB2RLgyVCEIINPhjFRLY/+qBB0i/O+z0hlXG9m2+DWLsFuIQ
-X-ME-Proxy: <xmx:LOwPa3R4_8r1mGwy1X7Zs1PT4rNRKdiyuh1KMPS50dpk8jBhxhjK9w>
-    <xmx:LOwPa7bA4yuG4h7v7G25vQgAahV9d3A6jA6D4yC2Rhi73sHpPcoOHA>
-    <xmx:LOwPa8U__iR5Kv6XO-6ONClgSZaI2qSHWhjHElgzMrSwIOnQu1cY0g>
-    <xmx:LOwPa4UYrnwHf65Vp4tXX-omrdh8iIrzf2xTQBVBQiyIJLvin04c4A>
-    <xmx:MOwPax7JYIKWBn5PpD9zmkzIE4pWcqBnIHSuP1e4bDIcQxHcfll-vK0p>
+Message-Instance: m=1; h=sha256:xJD/4SxEmcDHannLzXkQdgxilJgqDGeiKvAH+S4B4VM=:4mtulDRqt37dGQ3AmKkyIpvaUF3QsgROC7BiNtow17o=;
+X-ME-Sender: <xms:b-0Pa70Gi-4rme8VOg8jg9IT1buvgfn6AcjMRtyis9j0hDW_bhnU2w>
+    <xme:b-0Pa06ACnERGFeA5-SIpfbhoHFSWFxQ_8RyK6LoEfsWWypf0vU6yGtxeUKW2txex
+    8YapRlAK-DUqQygXYfulDunekDDC_gRNZ6BMAcamHaank5KF9DdMDZD>
+X-ME-Proxy-Cause: dmFkZTEdLhbaYCJ/cXsWYkpOzap3t1NHRT8rfmmShMc0mKmZAJsYH+YvBt72164LqESxY6
+    hi9tfN9ooX4e+8RfMnqlH0P0HvnEBp3qFfnzO7fsBB984cfpsIVRpbzjymyF+Elv7x1gtV
+    GmIIoqP5OUoBWkm9QwpmBoZoPb32lxTyFakH9XAYYB1AxuVYE5KZC/M2/w03wlFsRPwAXp
+    zuBNQsByaIEi1AxqnWCM7OloRb0Cl0ec/Z7ET+i9u15oIJJBVJS6K0CANal4qeIvjPdhb4
+    33xl0N/yYSsOa9CuJFkXxfGQ5kARq2ywuHkmG4/83IStKD5w6uWp9roa/PRcgXChPeagZz
+    4XLkGISaKZtyZhTGeL+0YtWqGF34dzNQFYe9qLMRz/rY8OtzPk+zrfYmyXzcRvTwMz7hI0
+    pyvbCyOnWLNzIw3aat2bsmDfziYg7kWbNRyOpTCbHC/ioNhBTyjYhZWf1vXMZSx7PHR5WW
+    C+/fcmPR7Kgx/hr1ki84TYkHkzEXIwinynnSnr/XebxAIqhsnUABXTTHkjMZrk16P+F39E
+    ASuAqgjEzIu1A/ryOkIrLaE15Pd0ZBnftMC2r7yEpMmf/X5ED9YcXKq7b536R9HHxsGiBm
+    x5/3UKb9Zmm7oEuof4pEL7NH7FwxHeSBLeStwXlJ0QwjS5o4+kCzQuhtOMxA
+X-ME-Proxy: <xmx:c-0Pa_VUMkFBJ5UnEa3v8itRBpYJl7VAWUGalUDAy15mTkjfhLZjMA>
+    <xmx:c-0Pa6OJk1YUA8kfv1zSi-Ze0nlGe9FGVsIcLStBpQVk-Lcx635ymg>
+    <xmx:c-0Pa6661wBdxVYg1QS583RNtLgImtRp0RDksCRhtJ--W8IgYMOjDg>
+    <xmx:c-0Pa7rDgNkCzh6IkmXL0KONjMVE-FVQOb1SeWAzmaYqAPdQNju0hA>
+    <xmx:d-0Pax81oh17fz6vx-QPFfKo6VFXOEdULdIAROX5QwYgQUJREat1aHRt>
 Feedback-ID: ia0f84a9e:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 171A0F8009C; Wed,  2 Dec 2026 05:00:08 -0500 (EST)
+	id 7FDFFF8009C; Wed,  2 Dec 2026 05:05:35 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -115,8 +115,8 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ac42IrEerAWN
-Date: Wed, 02 Dec 2026 10:59:38 +0100
+X-ThreadId: AuyGxEXtAo5g
+Date: Wed, 02 Dec 2026 11:05:15 +0100
 From: "Geert Uytterhoeven" <geert+renesas@glider.be>
 To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
  "Geert Uytterhoeven" <geert@kernel.org>
@@ -140,70 +140,61 @@ Cc: "Rob Herring" <robh@kernel.org>,
  linux-clk@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org
-Message-Id: <05d0d641-a65c-4cc9-b126-12255f61d196@app.fastmail.com>
-In-Reply-To: <aw_o942HNn1zoBHp@ninjato>
+Message-Id: <1a408154-72f5-4b1c-b0b9-fbe1ae618e1f@app.fastmail.com>
+In-Reply-To: <aw_nCRWgQnS4_RDX@ninjato>
 References: <cover.1796043912.git.geert+renesas@glider.be>
- <59fef401875be3fa436de1e46d51d4a7c93b73c1.1796043912.git.geert+renesas@glider.be>
- <aw_o942HNn1zoBHp@ninjato>
-Subject: Re: [PATCH v7 05/14] clk: renesas: r8a78000: Add SCMI remapping support
+ <2662280c1da8bef86018c4ea2663ddf5b14f1639.1796043912.git.geert+renesas@glider.be>
+ <aw_nCRWgQnS4_RDX@ninjato>
+Subject: Re: [PATCH v7 04/14] clk: renesas: r8a78000: Add clk_hw to clk_map
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 Hi Wolfram,
 
-On Wed, Dec 2, 2026, at 10:46, Wolfram Sang wrote:
-> On Mon, Nov 30, 2026 at 02:12:36PM +0100, Geert Uytterhoeven wrote:
+On Wed, Dec 2, 2026, at 10:38, Wolfram Sang wrote:
+> On Mon, Nov 30, 2026 at 02:12:35PM +0100, Geert Uytterhoeven wrote:
 >> From: Geert Uytterhoeven <geert+renesas@glider.be>
 >> 
->> Extend the Clock Pulse Generator driver for R-Car X5H with SCMI support,
->> to remap DT clock IDs to abstractions (clocks) offered by the SCMI
->> firmware when running on a system with SCMI, and SCMI support is
->> enabled.  Take into account some peculiarities of the current SCMI
->> firmware implementations, and fall-back to fixed-rate clocks as
->> replacements for SCMI clocks that are not available.
->> Support for bus clocks used by serial, I2C, and SPI devices is included.
+>> Prepare for mapping to other than fixed-rate clocks by adding an array
+>> of clk_hw pointers, indexed by the clock map entry index, and populating
+>> it up-front.
 >> 
->> This lets us avoid putting SCMI IDs in DT, and allows us to use the same
->> hardware description in SoC DTS for systems with and without SCMI
->> firmware.
->> 
->> Note that fixed-rate clock IDs are now offset to maintain a clear
->> separation with the SCMI clock ID space, and that the default fallback
->> map is now populated using a macro, to prevent accidental inclusion of
->> SCMI firmware clock IDs.
->> 
->> For now, it is assumed SCMI clock IDs are stable, and match SCP FW
->> SDKv4.31.0 and later.
->> 
->> Suggested-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+>> Move r8a78000_cpg_priv.fixed_hws into get_hws(), as it is no longer
+>> needed afterwards, and drop NUM_FIXED_CLKS.
+>
+> This one I didn't really get, but I trust you and Marek. Just some
+> namespace issues I discovered now...
+
+r8a78000_cpg_priv no longer contains the array of fixed clocks,
+only the final mapping array.
+
 >> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 >> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+>
+> This one still stands. It works fine for me.
+>
 >> Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 >
-> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-
-Thanks!
-
-> Only some more places to add a 'r8a78000_' prefix if we want that.
-
-Do we really need large prefixes for all small static inline functions,
-some of which are inlined by the compiler?
-
-> One further question:
+>> -static const unsigned long fixed_clk_rates[NUM_FIXED_CLKS] = {
+>> +static const unsigned long fixed_clk_rates[] = {
 >
->> +#define MAP_FIXED(id, rate) { id, FIXED_CLK(rate) }
->> +	MAP_FIXED(R8A78000_CPG_SGASYNCD4_PERW_BUS,	266M),
->> +	MAP_FIXED(R8A78000_CPG_SGASYNCD8_PERW_BUS,	133M),
->> +	MAP_FIXED(R8A78000_CPG_SGASYNCD16_PERW_BUS,	66M),
->> +#undef MAP_FIXED
+> r8a78000_fixed_clk_rates?
 >
-> Why the undef? Couldn't we find a better name and keep the macro?
+>> +static int clk_id_map_find(const struct clk_id_map *map, u32 dt_id)
+>
+> r8a78000_clk_id_map_find?
+>
+>> +static struct clk_hw **register_fixed_clks(struct device *dev)
+>
+> r8a78000_ prefix?
+>
+>> +static struct clk_hw **get_hws(struct r8a78000_cpg_priv *priv)
+>
+> r8a78000_ prefix?
 
-To prevent using it below.  I wanted to have a clear separation
-between default/fallback clocks that are always fixed rate clocks,
-and the tables for use with SCMI, which can contain both firmware
-IDs and fixed clock IDs.
- 
+Do we really need r8a78000_cpg_-prefixex (yes, including _cpg to be
+consisten) for each and every local symbol?
+
 Gr{oetje,eeting}s,
 
                                                 Geert
