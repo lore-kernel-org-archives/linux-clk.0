@@ -1,88 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206911;
-	b=riVmZThC6ZbXk9hCEygJ+4bZSW48pQOeInL1tkRsT897dX9lu91nGdriQkSqZgeH8sii
-	 2snQaHzRqetRzcwIX0oneXIKFDIPv9yZfyCu5OLbtFzl+pblUE/btmgOAoQjl7PI+IhaE
-	 0KmOBxlD/B24UOiZWcJWQlDvwK4zGWuBFbMNPn4QhAptCM7AgrtOn5r95Eu7kGWyxJpR5
-	 YOlX7tjPyzxkYpq3fIEnXZqH0gPjGYCVmcAj8Cd8KFcaFlsZ1V2OqWYd+1ZkDEb0nQY0H
-	 MR5t6Rutww/VQ0YNtH+oIzZOXsZToUslZDTTuruLtMoPm6d1TUeP7Fp3aO2O+rsyo4w==
+	t=1796208033;
+	b=E4Aav+Jd8K+XDeZTEZxfjOhF8OTYl31sCkXaLrF8N4fLSgMgUbGu2JzOk4akQvft52Fi
+	 2IrCfUkwFzC8EHQ+m9PmfxoGk/BeGbaxfOj9EQchRgvpT7fUN+iv10H/S3vuOd0lrY1AN
+	 IzT6yeNEds1yp4Maju47Y80H7llxTYFuCxtkkXqiHWXZ43rhJOzL7MQkvuWMaHw5ORH28
+	 q14XUF96UM0Cq6jUEsSP+N4euZ4pDWQBQldwES69+MSWoLEun/IRMGxzZlxoy3yf5RPT8
+	 jWmCqb5wj0jIW1B26V6qxDT3uyU4V3U21kniqG16bIGQXi2zKWOBXIFyd0KqgR+Wc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206911;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-	b=FiRmf/QlXJ7dePqZpxbP6aAzLOr1z9PmyGA8F9i56U6aBJCjvP36wgYXLtvOzaXnIV0y
-	 /HFYerOlHS8FCoLY/ZC5fw4/mbNhosd+CuvmSKGc/4ojjPeBMR+SRmGqbTYjjj/Srgx7k
-	 odbbvEX5zEf/fu5jD7Mz8PcuDcVIc4CR4/Qc09j0Hlx8a4sMgUOG4OliB0yd7qcxk0Rgy
-	 PzjZvBgEhNjeXyOVoiFKeJZ3l20HnHzSQJVfQPd5ezD4ov829UmGVD4UHDaoh/fAa/BSI
-	 dSKoDpUm/A+bcfJWjUT2fxmIZBzMHvgQeAwH5BO8ZmC/1rFzrxZdbYcRKL52qNTM0Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=;
+	b=Bp7HijFT/5+Re74l3NmuZB5S2O/mFt/0Fn6nxtNutbBC4LthVGaJjvsF8Zyg2Hi3ztxF
+	 0SfEH7MZVlkd+TEKUSIvxo1sZuGMrIr/xCvgCPzNll/uuTvJ429F4tIhFv6LOsSt9IivU
+	 lR85zW5mESfr8ZeT6pStMTIaHtfywhi4zWvzjxb9vZfAFw/p01b9U295Hwd/YfnCFc6op
+	 LqNpgWo4FqNYRlqyVtM0tpMFvVamE1PXKe9jY3TwBGmQq/dGOEqAYmUGPcGFz12SUrjI7
+	 egXZGH4Mn74Mrg9cRumUR9+wQndV4ZnYFgwRiGjPZmpG0111pSkHea75Z7JNnYLsWjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tuxon.dev;
-	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fJiloDm4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DnY2twrf;
+	arc=none smtp.remote-ip=103.168.172.138
+Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65026606A322
-	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 10:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65026606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE85606A336
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 10:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE85606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so162042155e9.1
-        for <linux-clk@vger.kernel.org>; Wed, 02 Dec 2026 02:21:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1796206909; x=1796811709; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-        b=MDC2Ubn8RHEuxUwMOrYO5kg633q+Vhh/f3zHAA3DnMAy4HrVhp8wuPrcCwq7Uix83T
-         2dOR3Ieebhd8fp7oXU/vIVGTZJI8tHEweuBpeop6GOTKQq7CKxj8asdbVpG7d6ixMrv3
-         lwo23fu1FCps5R/5OZH4/SoHOlPbn/o6hw+ESC4+fFHTKzEDZaO3q8Dud+5F3nLiI3sc
-         s9th7bOAP7vd6Ihs7B7+P/Wv76REIJcZWRbApwEpuxQEy74+UiYoj5ACQzMU+TzvPle7
-         f6799IIjm+aKldvuJeFgLq06OLXzlFh3VienjH2rNZ/Crea55YZpaNTWdBhJKIQWaljx
-         sMwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206909; x=1796811709;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-        b=z4F51OqwCbENzenx+ZdFd0mjoKBAVS8O44DzZQ3oQaUa7f0XqAUVG9gpVgLMnC0Sq6
-         x+VI0WEBoJayUqCR8+rli8AaeMVVt6F/7984+/SJ9T4vT6SBmt9GQvQT573B4BqTQKIS
-         klmNotzYwBGu0U7jFhE9GAAgKq1iT8qyJXUlR0Lg/pykeTU4wWMIC1AfM3/FvCIMGm/z
-         h9ze7Q19xg+X4AkUndx5KF2v+GkjGOFO9pB8oLU+ut8Fg0D4ytMNuYZZIzm0c+LlFO1O
-         MTWYWqb1PTxZWpdUYrV0EnjaptDVWv7NHRXp7/VvA2SxwdvJOn3Xck9Y0uX5glYVHpmC
-         dWHA==
-X-Forwarded-Encrypted: i=1; AL+hErHi6Rp3GHJAtkAhttUZYTfd7W2iBtr5+0lulVfqbTvXycYxaA5jk97leMKOtXpCb+IUWm7/CbKODnM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WHrEwFhDlC1OforwiYflHQrCAMVXLBwzEwfCVOLt0oiOA8ssG
-	2Q7yg68WGRt+H2ZpTE37Ijnt5MhPCyprmyWFZmSJzZgAdQnVcXdtDRiOEhpSE4kydVk=
-X-Gm-Gg: AZFdTZc38a/4tDo1wkdshrvD3Kk1M7zAIbt7y+3XHwKH6+lcK4p5o1qL7zrCQiZfjzy
-	C+0c5j8Re8UPxZs05HW0BTGh+Cin9/ULtIstc3BIMJ3qtMupqslYtrtg9P2XpZ58vlf3QKFQwNO
-	SwypE0yD8wBKEhSvb1G49n7/oPHUTSxstajCzU0L+YzCPMW/tkhSexj5WtPehOBB40tYrF1D4IE
-	SbIUVX0p7WiKYl/nY+kYkZoPlvjqCxrzBH4ce2tAir3MUCFJinaTdfxF5cU8+S68G1qu0lmI4UG
-	oR17zCABasgII4eAWSfyC5BSZ9xUgcRu64pFuMG8rqC8HNQAbNH3GVNfaCTGVE2yRla9ruFO7/Q
-	ar5qz8pGF7na+s9ch0iWtXPKXYaMj40kZuyh//Cg9S6FXo//OZVUeX8PxLbO3ORB7HGpAFZtojj
-	DojGx4Vn7QrcB75b2D3NevpMDHs74Nyq9HTvf5p77UgmIUJ6n9KGrrbvlycgIAMktmsBdLEa1i5
-	MnVZff/d1jfbMACW0skYP6m7Sby/6kEhg0enW785EMzWgCMx0hAwBI0j9JOgKtHT3dfeJ4G9s9+
-	y69CselPb//jayHPc2oe1C8LgweQD8psuxzysxvfatg2sAy0GbetLFft
-X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bb8881099cmr748768165e9.12.1796206908678;
-        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
-Received: from [192.168.50.4] ([82.78.167.114])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1470472875e9.11.2026.12.02.02.21.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
-Message-ID: <5b0fdcb1-aaf1-4b1a-a774-99fc9d403b5a@tuxon.dev>
-Date: Wed, 2 Dec 2026 12:21:46 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fJiloDm4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DnY2twrf
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id AA5C81380150
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 05:40:31 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:40:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796208019;
+	 x=1796211619; bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=; b=
+	fJiloDm4RyS7KuxLMfLDOM65fIikHK2xTfD1THuDM9Jf0j3hQGZ8jceHW1w9Jk8o
+	I79Tww0H+Pc5pc+Yg7kxQ6tiahKsBVdEst4fxoVv3dQ7bEucLp+vA69Ao2s7RTk+
+	1X5uulqUHO59F34bZBZRqQL/3T7m1N0tET2d//VltOyrXnWYiEF2G8krziEuwXUh
+	I+RatuA5Y6AzIJCwahiJdLqttqZ9KXICMsZlpOVeDACz+RPYuMKZX/eooDhPIarw
+	C6OFaMVUfnSBWiLpp9WEa4ntVz++wKeONuYnxOE2tU8qmL2XH7RkqujTczKgUTVQ
+	bQXYPY7RNkjBuJR6Z1KjcA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796208019; x=
+	1796211619; bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=; b=D
+	nY2twrfDSqonhbKUC+EUdt8v0epobJBtkYA26UNA5i0HAa0bGuL3V3ahmP8rRA1s
+	/dGaUelZYFv2Pqejzqb/AhU6A6nPaW/sPKv4tbCK5/ExeXJ4Fl1U0ajI/ZCUcQJj
+	30gQO4lKd3eDPDhzNrROurXVk8p+5a7ZCGJ3TFCFGlLueuAJ81CC48Id/60vdMbw
+	H/2QL+quPX/tFNCy7sR1LzhRN8yzZdPgr1H4aGmPU/nizdYzJpluKtNgVZxldDU2
+	SE4cmjIC9maXqq4r6JYHUoIOO0UqGmZI1nmY9TwKrDo4ORbNjUYGAZG/8t/pWV9J
+	UrNyQU3vAqunQZewzx+3w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796208019; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:mqwdvl4Zlh+rhr1z7F1vrlR5ZOlrp8tnYmPQYaUmGCw0oab
+	0M6M+mNADyJbF06JpKljZpJMfnGH6LQpchGwsXsd30kBUwOP5vee+GGuKZEvJDNr
+	dAADvejkhaIGCVBW7lT+ieoE9JPN4XOyxcDg8RFTiEFQq+JHiZnBVNIv/AdRxcKR
+	nyuBerJyLXx+ZNpCktJuD0ghfLlu1qh6vJc5S8a1GVPRz5zs2L4cjwtXoizkrtKb
+	gFu46fb7D9IxpET9BVXoEsBCjIBALE40YIBacSxsSxSMJSLLV9z8f/7eMqKl6sEP
+	qIXFvuXLN1bmDIG7RgjZdF5M5dHRAmWtsKM4OIw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ht1DFNkJFZZz4Wld7e0xZ4oatmsgQqonQd3fLgAVkqs=:Qe4lUw4WB3tZH1aMAy4VPqIqpiI1IdkVh+rlo54zrH8=;
+X-ME-Sender: <xms:ivUPa7H6RxaKJZCiRZMdnaE9imenxGWKNHK5TgGWBQ8KimArgXqZ5Q>
+    <xme:ivUPazKXm5z8CFAkTpBefVJvbEqE0nFGSSYDl0X-Hqg4BIxO-2tg0A9kwNU9sbWPf
+    jpetzSJb7ZRC_eEUmKFhd7Thec9AN_ULRRxiOxo5xkyVzVjL_qmaGk>
+X-ME-Proxy-Cause: dmFkZTEcMJmWPFFjS4u2HbnEJ9xwwjAvj7KLpy4DUxEPwuLoTX6da37Y7rt5ltjIipIGB1
+    olJjbIzb1CZZ7e/i8S/pSuYGsDUJsumVB9av7QkBrwIdp2aWENuJ2u6ja9fgRwy4IxYk1q
+    ErpO4sCRRH+GaOnriXWvO0ygAkmkvXXBnbdFBQjnJINuI1L0MGihy09yNpVleMyxXID9v8
+    MB25K8HdQpnz+ZhVL6sGZ4ZipTgDVqt/NoXQ0f0BGdOhWLDTJo860blLh6oPr0mY20L422
+    PgMfwk23NDdNYDjdETDpIvgizFqpI977gsecMrhtFCZ58or8d+rLdbtj/x33m4C4mTjZUI
+    w1qkbexPqEo+2jwU/NYyVLRGEK0/GQILAMNUhAzcIV3/KbFD/sOpCGhFwrPxgpQb8mALd6
+    0I2IFgU0FsJ58hxyHt/Cdwq1uJpvf5eY+bzaQ+XWpDwYz0U64FGu+QlBpBM1J0YDyh95YT
+    /u1MxsjTX2l0oOqDR6FlA1oVLrvspiFqSPqMW7h/24y9usM4An6tdfwHtpKz83rE5cNemI
+    bRxUxjr9j7M/W89gWu+isn6BEzpptGCaLPsEIW3OXWCfeTsh25UKH1XpLi9SwA9GjSq4mU
+    SIsAx/GRplu0E5g1DTTc63Eb0Rd6OfUz1BYC+BPEigu9Fv/fy0GfpYMBC5dg
+X-ME-Proxy: <xmx:jvUPa7of6xNHB3bCqqOwZOjpl_O2pS_z5qkmC78rtXxqQo-HfUrQBQ>
+    <xmx:jvUPa1OI0CmVtozmgArDT8I4rbv02kFZxZtLqbY_nf4ET-VQOkLS5w>
+    <xmx:jvUPaxkhFEsa7Fhms5D2Ch5vyvTUo8au3aHwxSWykifsnBgeDWYnMg>
+    <xmx:jvUPa3v1v2q3b-6jRskgtqXdi-s6Y3lUXkoP5R_aIK4P5FLqIMImQQ>
+    <xmx:kvUPay-DUKw4_pVWcX1WyDq1I_biSGxMxLJbZmSuWkZjHpMucZDZ5swp>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B005DF8009C; Wed,  2 Dec 2026 05:40:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -92,103 +115,103 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/7] i3c: renesas: Fix zero I2C SCL rate on pure I3C
- buses
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com>
- <20261026-divo-ssgrlpcsrc-2966-i3c-v2-1-2e76b87209bb@renesas.com>
- <bd8014fe-6a77-445d-b73d-e87404638593@tuxon.dev>
- <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
-Content-Language: en-US
-From: claudiu beznea <claudiu.beznea@tuxon.dev>
-In-Reply-To: <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AKN9Nm8pr6Uk
+Date: Wed, 02 Dec 2026 11:39:48 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Ulf Hansson" <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ "Sudeep Holla" <sudeep.holla@kernel.org>,
+ "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
+ "Vinod Koul" <vkoul@kernel.org>,
+ "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Kevin Hilman" <khilman@baylibre.com>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
+ =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+ "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ "Cristian Marussi" <cristian.marussi@arm.com>
+Message-Id: <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
+In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi, Diogo,
+Hi Ulf,
 
-On 11/27/26 15:51, Diogo Ivo wrote:
-> On 11/27/2026 10:12 AM, claudiu beznea wrote:
->> Hi, Diogo,
->>
->> On 10/26/26 13:35, Diogo Ivo wrote:
->>> On a pure I3C bus there are no I2C devices, so the I3C core leaves
->>> bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
->>> Deriving i2c_total_ticks from that zero rate programs a zero-width
->>> open-drain SCL into the STDBR open-drain fields, which are still used
->>> in pure I3C mode for example in DAA.
->>>
->>> Fall back to the 1 MHz FM+ limit instead, the fastest rate an I2C
->>> device could have, so that a sane open-drain timing is programmed.
->>>
->>> Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C 
->>> controller")
->>> Cc: stable@vger.kernel.org
->>> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
->>> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
->>> ---
->>> Changes in v2:
->>>   - Substituted if/else with ternary operator
->>>   - Picked up R-b from Wolfram Sang
->>> ---
->>>   drivers/i3c/master/renesas-i3c.c | 10 +++++++++-
->>>   1 file changed, 9 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/ renesas- 
->>> i3c.c
->>> index 8b264f72e55c..78d0a2c4a19e 100644
->>> --- a/drivers/i3c/master/renesas-i3c.c
->>> +++ b/drivers/i3c/master/renesas-i3c.c
->>> @@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct 
->>> i3c_master_controller *m)
->>>       if (!i3c->rate)
->>>           return -EINVAL;
->>> -    i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
->>> +    /*
->>> +     * A pure I3C bus has no I2C devices, so the I3C core leaves
->>> +     * scl_rate.i2c at zero if not explicitly defined in DT. The
->>> +     * open-drain SCL fields of STDBR, which are used for the DAA
->>> +     * pending read, are derived from it though, so fall back to
->>> +     * the 1 MHz FM+ limit instead of programming a zero-width clock.
->>> +     */
->>> +    i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
->>> +                       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
->>
->> The manual (at lest the RZ/G3S, Rev.1.30) mentions on the documentation of 
->> BFCTL.FMPE bit:
->>
->> Set this bit to 1 when using the transmission rate within a range up to 1 Mbps 
->> (Fast-mode Plus [Fm+]) of the I3C-bus specification. Set this bit to 0 when 
->> using the transmission rate at other rates (up to 100 kbps [Sm], up to 400 kbps
->> [Fm]).
->>
->> In case the i2c_total_ticks = I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE should the 
->> BFCTL.FMPE bit also be set for the operation you mentioned? If so, maybe set 
->> the default to I3C_BUS_I2C_FM_SCL_MAX_RATE to avoid any further changes?
-> 
-> I checked the RZ/G3L manual Rev 1.00 and this same block about FMPE is there. 
-> However, in that case shouldn't this be applied to the whole driver? For example 
-> on a pure I3C bus with a bus speed of 12.5 MHz what
-> this section says is that the bit should be enabled. I checked the driver and 
-> neither the BFCTL register nor the FMPE bit in the register
-> are defined, so if I understand this correctly the FMPE bit seems like
-> something that should be addressed for the entire driver on a separate
-> patch and here we can keep this speed, but please correct me if I am wrong.
-You're right, it should be applied to the entire driver. I overlooked it. Sorry 
-for the noise.
+On Mon, Nov 30, 2026, at 14:12, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+>
+> 	Hi all,
+>
+> TL;DR:
+>
+>     Describe hardware in DT, and perform mapping to abstractions offered
+>     by SCMI in Linux.
 
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+[...]
 
+> This series consists of four parts:
+>   A. Patches 1-5 prepare and add SCMI remapping support to the R-Car X5H
+>      CPG clock driver,
+>   B. Patches 6-9 fix and add new interfaces needed for remapping in the
+>      R-Car X5H MDLC pmdomain driver,
+>   C. Patches 10-13 prepare and add SCMI remapping support to the R-Car
+>      X5H MDLC pmdomain driver,
+>   D. Patch 14 enables more SCMI protocols on R-Car X5H Ironhide.
+>
+> Dependencies and merge strategy:
+>   - A targets the renesas-clk tree,
+>   - C depends on B, so both target the pmdomain tree,
+>   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
+>     postponed.
+
+Are you happy to take patches 6-13 through the pmdomain tree?
+Thanks a lot!
+
+> Geert Uytterhoeven (14):
+>   clk: renesas: r8a78000: Merge debug prints in r8a78000_clk_get()
+>   clk: renesas: r8a78000: Replace sentinel by explicit ID map size
+>   clk: renesas: r8a78000: Shrink IDs to 16 bits
+>   clk: renesas: r8a78000: Add clk_hw to clk_map
+>   clk: renesas: r8a78000: Add SCMI remapping support
+>   reset: Extract __reset_control_get_from_provider()
+>   reset: Add reset_control_get_from_provider_exclusive()
+>   pmdomain: Make genpd_get_from_provider() return -EPROBE_DEFER
+>   pmdomain: Make genpd_get_from_provider() public
+>   pmdomain: renesas: r8a78000: Drop MDLC name comment
+>   pmdomain: renesas: r8a78000: Replace sentinel by explicit ID map size
+>   pmdomain: renesas: r8a78000: Shrink IDs to 16 bits
+>   pmdomain: renesas: r8a78000: Add SCMI remapping support
+>   arm64: dts: renesas: ironhide: Enable SCMI devpd, sys, clock, and
+>     reset
+>
+>  .../boot/dts/renesas/r8a78000-ironhide.dts    |  19 +
+>  drivers/clk/renesas/r8a78000-cpg.c            | 254 ++++++++--
+>  drivers/pmdomain/core.c                       |  26 +-
+>  drivers/pmdomain/renesas/r8a78000-mdlc.c      | 478 ++++++++++++++++--
+>  drivers/reset/core.c                          | 115 +++--
+>  include/linux/pm_domain.h                     |   7 +
+>  include/linux/reset.h                         |   8 +
+>  7 files changed, 753 insertions(+), 154 deletions(-)
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
