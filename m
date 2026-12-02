@@ -1,88 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229694;
-	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
-	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
-	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
-	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
-	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
+	t=1796230565;
+	b=UFiwluCysioltlaVrZOjV81dAOp1DMxo6xXs3fTnhNCXs2xkdccD3kDltIBQPsz+YAn5
+	 hV3jhx0ZNjn9Mgu7K6q2b47qH7AA0uxmtghoC0QNeteOe8WWuPwxd34dgvufreDWgu4m3
+	 S7//aB/B1nFcVCxaVFyfwrdHs52UER/eW+1QCAo/8GJlHYN2FZffNLKvSf/fIE6ckhuII
+	 0DmYFDwAGK7svq2gW8wX7W9eySvkd5d5oYZo+lP5jxqMhjcgl605oUf9sXSgtzs1ohAik
+	 PgwT+arPUDKxwYvskIR2byjD30DrG1ysfSF1gCOZtKDHObr9EtA+4aKq9y4e2xLLOAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
-	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
-	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
-	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
-	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
-	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230565;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=ivMW31+PRNgCGbFgaIFk7kPDg/rckH0CkiowexVupFA=;
+	b=gKMhWySB30SysWCTo7vW3PNOE44cCEuGBdWw1ZCjak2MsPNlQa45lDVumSaCStyDetJI
+	 iSEOTJLef4RjbSAq5Q0xmYtjWjFvRkKHzyscMPvHRDN6dOGFH4r9t6uXEuGXrMmTb85QA
+	 b1W+dBVc9XBOKCLqYlPwx56L2YdgtcI76kK2ag2dH7y9vMb3s1aAXr/q1z3LVB9b3xv/Z
+	 vggm3V+MHeT8Gy76AVZQUTK0ZvNkyYSPWKn373a65RqW6egjh5kMYKMO3b0jij62M38pK
+	 JGCaGhqAWUVAjk+p6hpAmmg/8nty376cY9pR41vjgjE2UHo+nuQV67mm7RxTJo+71kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=tuLZosYH;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bllO8Fr0;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
-	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75833606A323
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 16:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75833606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
-	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229693;
-	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
-	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
-	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
-	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
-	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
-	 bOG/9dI7BcyPw==
-Date: Wed, 2 Dec 2026 10:41:30 -0600
-From: Rob Herring <robh@kernel.org>
-To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=tuLZosYH;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bllO8Fr0
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id A6D141400154
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 11:56:02 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 11:56:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796230562;
+	 x=1796316962; bh=ivMW31+PRNgCGbFgaIFk7kPDg/rckH0CkiowexVupFA=; b=
+	tuLZosYH2W1N3Bj/arR5cBNNRF872CnVRtEEHhltBcWbgLjhneBHzQ+AVc5FSduE
+	IeBBSAqNlC+hpHLEXSxk6DQ1lv/d0hKO65uiDYyvW4zQoyQL1F6zGcxTETDyrMuv
+	uAjznZGOMiKGpeOmQSWxRBOkVEBJNgU7sMa32ja+KHeBW6I3v1KMvOqKGxFemmpE
+	0qiJ2scFI01SD9gMmbzPhwVH2AhYGxWiHOb8t/VCiceZqtwat1LX2KUGRs91DYdQ
+	k+NSJywDh8l/9jyAKNLOK+6zePVA2omfBtuleCHpHjPu633nOWBiw+vHA772sU9b
+	++raqfyZCGb8OfJwe0zKKQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796230562; x=
+	1796316962; bh=ivMW31+PRNgCGbFgaIFk7kPDg/rckH0CkiowexVupFA=; b=b
+	llO8Fr0kneNhG5RN4h8X7Q3ffBj3y7dshq40iTrpYiCLaUj1FI1k9wsqQ5JXfLdX
+	q2wtWmBxrmYWy8YMsHjEWHhuCwHMBf27HIyW746aGtR75ANToamLYIsuCKz/ozuc
+	Gos7rWVKKi7oiV3d1SzvbFDKCiRLUQMfg/bWBcV7/KNHV8dhConhHNkxTRW0F5U3
+	SqNbPb93tiVUb/N+y4JKrumfjuftZFQH9wkNjP3ogRSbUxIP83cd/+F05h7rO3Wv
+	WC7m9smIiIdDhjnKzYVx08PQftNL9JbIDHs/hxo9OZBnlXvx5XqjXSKx2P60YNwu
+	xqOAig6TD7Q5kYABChZqQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796230562; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:pr59qMR8Z0G9rsmj3QJovFBeHsDfJv7ybe6vwlNYPB3uPTw
+	D98b9mZwHFhPL7R/QRXeSnD+97Gmmt5+aXx535caqVAqGXhoO/d6Yp5Nr1evzTOY
+	xrcc/iYWDFusJbWghW95SR6zUo+XH8b5q4tsC1UPkgdDp5emKofcn7BpMeK3bFoU
+	xIyzgyjSiKPxOghKrih9pJZ7sNAG0qnbUcjT/dLEFirSkp1FkzUip4xz3sRv8ofv
+	LKEB/bg5nDXK4VqP6GI5A4IpZbR/nay8v6TciFLW5710fMAJU5qUniLE6cpTshaj
+	wphyXvi9I491HYhdPM30ufP/Q9Mq+HHVeaNn7lA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:z3guga7okKZ4NwlDcdg7XJGzEwAU2vvtTR/d/7UvS7k=:T+oVGCMRqFEUeVyN7jqvRCcvHP0yDjDb37+yvbKpLqo=;
+X-ME-Sender: <xms:ok0Qa5yOnR4JZ7Ygwc8_EdZqeY-gbfb89L01zLHFxqJ6NjQhHMVl1Q>
+    <xme:ok0QawV3YRfrRXbolgzWjguJuY8yqQixX4FYBmGSUMhTC567XBInKu3C4dDr0ZRMl
+    8C4kornEazps4JP6mYC9mrkg9DsnK74dyRsGXqALAPOZTynUeYfefs>
+X-ME-Received: <xmr:ok0Qa7BM1J1FowgTFLkpVoXWjKYFYcHbUyySWoOv0_11uigAsCB4FIlZJTb-kDKTjt5jzBAeDelSyxKD3zYLUBLdJLJADJs>
+X-ME-Proxy-Cause: dmFkZTEsLrJxNtMV7i3ERQbLI0kpPRtr/M7rYjTHj2rZyLBADixHR+ZiPQ1rTEPk2wqI63
+    9ouw/SWSWz8oLLVV50BznXW7obEpWjC9FvzRQZ55MPDN48XKP0sfGCuR8yLIgmpVLzy3Ej
+    KWLIWRAw+mTzCmvXcAJ+JK6fPSWQE49H5YjkZEH+zsxL+jQ2Kt4e4/NVg286BjdlFkH9Ay
+    Im5S/Bd0TQ2yrw+xi2RoVnZZ2Rjxezig9r/EfeB4Q+eGY9rWq/ImYRqGJDIfR6K6KEzFR0
+    +z2xDLOtFEWKCS7JEvfNmx7CY1PucjcV5zPBsD67VbO07PXbFwj5jBknNzpGRmtVFosgpb
+    aRnbg7nUXs5H3SlGCD7Y9dPEA7BmVm72AKK7KKAex0pTFN0tSc86aTveGPelfN1OX1vzJd
+    U7/4w+1Y4Xxnw+OmlMR0aKrOJmHmrw7oz8D3z4TxH/OThUKBViUe/2juVKJlB6f8U+Kria
+    9XHkmtSc9kJpMA8Kq/QNC7Lyu7PDrEPwduXlmPwyIMCVKrdmHZxkn7G/uxV/e16nWlBqfe
+    EHMrgY/BQub0AqLTSsI4YonGvri4G1LGmv7RUzy7w1qjzkmSB7n6g5zn2Ngf9Ng39j6l0N
+    Rxzb39FYsL8pSR6Hg6yPpFbID6rOZQAaJRnafjxwAYJ4cO84OG6+YPP8JBkA
+X-ME-Proxy: <xmx:ok0Qax57mQxMJ0pNkVpZnMq767LyRtFLYuKysdGVHvfvxhExDWHctg>
+    <xmx:ok0Qa3ttWEQdt76zi0OEmvwRWBwE7DuEEB5wAU8hFvPDWbRbJ2ADfg>
+    <xmx:ok0Qa5zQOMGQifoSxT82iaka6_jP5wdAi3qzKf3iyZhb08-C-bF8Mw>
+    <xmx:ok0Qa_b-m4NAN7U8deUR_RW0hA6l82QtzHuniGOEByxreUw_7xxzzg>
+    <xmx:ok0Qa_54YPqMU5o8b9iztLDNKqcQ2JxCQXs0jmPVkDKFxNMTt2hUnjMV>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 11:56:01 -0500 (EST)
+Date: Wed, 2 Dec 2026 17:55:59 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
+	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
-	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Jisheng Zhang <jszhang@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Wu <david.wu@rock-chips.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
-	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
-Message-ID: <20261202164130.GA3326332-robh@kernel.org>
-References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
- <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
+ probe time
+Message-ID: <20261202165559.GJ3157946@ragnatech.se>
+References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
+ <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
+ <20261202025919.GD372687@killaraus.ideasonboard.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -92,30 +142,101 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202025919.GD372687@killaraus.ideasonboard.com>
 
-On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
-> From: Cunhao Lu <1579567540@qq.com>
+On 2026-12-02 11:59:19 +0900, Laurent Pinchart wrote:
+> CC'ing Niklas.
 > 
-> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
-> Enable input buffers during mux changes for the RGMII receive clocks.
+> On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
+> > On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
+> > > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> > >
+> > > Verify that the device revision register reports a valid value,
+> > > otherwise reject the device.
+> > >
+> > > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
+> > 
+> > Thanks for the update!
+> > 
+> > > ---
+> > > Changes since v2:
+> > 
+> > You missed the changes since v3...
+> > 
+> > > --- a/drivers/media/platform/renesas/rcar-fcp.c
+> > > +++ b/drivers/media/platform/renesas/rcar-fcp.c
+> > > @@ -14,28 +14,80 @@
+> > 
+> > >
+> > > -#define RCAR_FCP_REG_RST               0x0010
+> > > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
+> > > -#define RCAR_FCP_REG_STA               0x0018
+> > > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
+> > > +#define RCAR_FCP_REG_VCR                       0x0000
+> > > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
+> > 
+> > For R-Car V3U, the revision number is 9 (according to the documentation,
+> > I haven't boot-verified this), which is missing.
 > 
-> Signed-off-by: Cunhao Lu <1579567540@qq.com>
-> ---
->  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
->  drivers/pinctrl/pinctrl-rockchip.h |   1 +
->  2 files changed, 230 insertions(+), 1 deletion(-)
+> Niklas, do you still have a Falkon board ? Would you be able to read the
+> value of the RCAR_FCP_REG_VCR register ?
 
+I added a print,
 
-> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
->  
->  static const struct of_device_id rockchip_bank_match[] = {
->  	{ .compatible = "rockchip,gpio-bank" },
-> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
+diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
+index 93584fdc19cf..132fbc4e0bdf 100644
+--- a/drivers/media/platform/renesas/rcar-fcp.c
++++ b/drivers/media/platform/renesas/rcar-fcp.c
+@@ -235,6 +235,8 @@ static int rcar_fcp_setup(struct rcar_fcp_device *fcp)
+        /* Check the device version register. */
+        version = rcar_fcp_read(fcp, RCAR_FCP_REG_VCR);
 
-This now warns as undocumented in linux-next because the GPIO binding 
-change has not been picked up.
++       pr_err("version: 0x%08x\n", version);
++
+        for (i = 0; i < ARRAY_SIZE(versions); ++i) {
+                if (versions[i].version == version)
+                        break;
 
-Rob
+And got this,
+
+[    3.010125] version: 0x00000109
+[    3.040161] version: 0x00000109
+[    3.057781] version: 0x00000109
+[    3.075450] version: 0x00000109
+[    3.093067] version: 0x00000109
+[    3.110683] version: 0x00000109
+
+So 9 seems to be correct?
+
+> 
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
+> > 
+> > "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
+> > shows a few more SoCs having FCP blocks.
+> > 
+> > Interestingly, the documentation for all of the recent RZ parts (G2UL,
+> > G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
+> > R-Car V3U.
+> 
+> -- 
+> Regards,
+> 
+> Laurent Pinchart
+
+-- 
+Kind Regards,
+Niklas Söderlund
