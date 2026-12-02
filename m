@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223347;
-	b=VxFwt/8WpkD+fVCkVqJh1XFZtyFn6BkVixC1bbfe5koHkE7JfJMAdqtU8Rqp4jXGUBoH
-	 rsZPtBs4z6RJwXLgb7maa0egwSkYDcfAmrrB5SgfC+jEZIUjnh/gBskIbgClRhzWzrLXH
-	 C2da+wrEnZ3iIoWqigltiTmwalOS4uGnScuzmuFewxfwmX0NtM9g9vyQtd2uH82KSSFLc
-	 cXHne1j+OMcVLGiSZNEg+ReIRYeP+GEWtnlUUTCre4A2mxEBK/j38JO/Yf51Na7bGzdfZ
-	 Cnv9zfzkJrLke0bQRvwKSmJftrZIARvbzd8szWRpIu+TwEGYe20AahBMzbUbeHHmG6w==
+	t=1796223351;
+	b=jRJKSIKUhFOyr9cCqsObGd1LtkrJMBhdkg9RERzO7sXAK/CH34SyD/VQldRiqnEOFr7a
+	 TspdVyTm0dkx6layW+oO7XnDQsPVSIYkW3tLzDW3dNW9o4IvOXW09Fk2boeDblxWdAw+7
+	 z4rVUZ0pYrhUi8rmJVDgDmJLR5rxr936Lsw2TTUGI+QvDX2ShCaD439+3vDpYXP+jIsaT
+	 M4iT9g/A/CuzT2tUphtaQkpyAp1pey4PanZFsbXWjukNewSyFdhkuSMubqsDWv3jG1qzu
+	 QYB6oQ1flGSbCdvibjh8i/3/KezB00k4+0wy63nwJrRkEWnGp0fpRlGcWDUUEyuPIuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223351;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=a4ERff4bGJi90SRVf3vrxKYbXXcWlc8VbkvwP9vEfBY=;
-	b=GUAw5/dcxRqMfwDzz6WkkdA9HMdJeNtuHTKZvii93cdHoyZmK2NuP0K51eVIQul0gxHf
-	 ZH2nAzIOlzYtM8s4YCavANkLTz0RXtR6KyG5ERAiZ1kZeLS1SP0wRZRq/8WVKyBYxCEe2
-	 PKFrrXsSyafKC5l0UI2xBISnv03sG4XKm0xaGepVPl890h4hXPJABKlMvZ4lzWDwad6Xp
-	 XGEDpmEMB7fymYKnrXPTkSLA5bNgXKtZ9yfIm5Zb30yFMcjfq3FrQKyx2G7imIyIVPTVL
-	 asVtibJHsuzvKJipBRPGat/DrxPigfaZUSSEjLUqZFro47XCNrQFcHh3WcjAXgxqkKw==
+	bh=7+XJqfCf1+Jr3f4FUwJ8SwzTpOVg8L3DGrJKlqw3T2c=;
+	b=OaUlKpVI/NYRN2TBUcD1V5AKSFoCukLXK/8l2XJQ3zc8kOZssAUYW0xZUZ+TxaM+W0/f
+	 m103mmttpZq94A2vktJZ7Z3MgNF0WAz3B15/jtf+OHiWuCXL8FcoHp142xUJruSmcBDA9
+	 Jqnq4/HfFfiiUgk7K3FSlKw4k8IGyZSNNOK51AndkyyZL+fgK4iZGif5XfiOn/z/IBJJl
+	 mjgwvrOWobPyEEZxEn6t86wgLssyeu6UTiuAQuHSiaXZhWZdvw7A8Q3gdctOXjGlrN59r
+	 6nSriw6emxgQ9Z/D8XJwQ06V3JG/c4z1xLN9Y59LoDEpBE1JRbGbzGg8tlU0xYvEdSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UU50aZPC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR8vPF0F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A358A606A323;
-	Wed,  2 Dec 2026 14:55:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B261606A334;
+	Wed,  2 Dec 2026 14:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UU50aZPC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5C961F00899;
-	Wed,  2 Dec 2026 14:55:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR8vPF0F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4D51F000C1;
+	Wed,  2 Dec 2026 14:55:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223347;
-	bh=a4ERff4bGJi90SRVf3vrxKYbXXcWlc8VbkvwP9vEfBY=;
+	s=k20260515; t=1796223350;
+	bh=7+XJqfCf1+Jr3f4FUwJ8SwzTpOVg8L3DGrJKlqw3T2c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UU50aZPCHFa30n0LHEenvnIVXys557kgRRNq9ER9+pAeGMTPGAnFF1h0o1QtMJDqT
-	 OaeNK5CcZp476knu4Rh+dWAAZ+CkoVJE/gKvUYq6Z0WWQhMZbxUBygVjVd0pCX7urQ
-	 LX/GCcu0/qrLqHTzbRmJUD3NFJ5F+UU61DwgkKPLmPdKQYvaiSFSqERQddUIJ67Tjc
-	 aXDT4NrI57YdB9/1n+GuqWRURAmt0NvXCVIw6/iNqxLHXjQG/Y+d31wOtH8ntPfYx/
-	 4QWL0swhfWBMiyfI63eodFOyuOSC/ckYKZzKMZ+zw/bam4FTbdZW9zS6zoGV+661JW
-	 jv3MurHhaHxTQ==
+	b=DR8vPF0F1VpV6pncAyGkMscQiD2VxAQDRe2zg7oMIO27J50smy5QURkvMcnkTQ+rj
+	 ePoWU4zGCV+98iv6yZldgwaNo+LqvnWLdKW078IMPHJscs3nQTGtGOWktzzqYnbQjq
+	 Rco1HFtIVoL3lWCT5jWbf8CQDbY7wZ+ryR//4EltYjUi6eDqFSTOXwxPMpFElQnuKk
+	 j05m5fzbKR6rpGn4/9MJQsMu6LutYQXQD7/yJx8xbKw/b4Om6FLouRXHKfIFcKLfDh
+	 HABdXMvAg4Pnj2typamwxvGViEzpvjfefeosLB62rsbyBY1+m0UU+4NbRCmVepQ9Nm
+	 nA52f1xB33pcA==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
@@ -54,9 +54,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v2 03/10] dt-bindings: clock: renesas,r8a78000-cpg: Add all PERE clocks
-Date: Wed,  2 Dec 2026 15:55:19 +0100
-Message-ID: <a7421405594a8237d1f6188008d6ee7b9b55021e.1796221861.git.geert+renesas@glider.be>
+Subject: [PATCH v2 04/10] dt-bindings: clock: renesas,r8a78000-cpg: Add all HSCN clocks
+Date: Wed,  2 Dec 2026 15:55:20 +0100
+Message-ID: <81fc0d44c5d1549ea80e66a28f39e95ce9549221.1796221861.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796221861.git.geert+renesas@glider.be>
 References: <cover.1796221861.git.geert+renesas@glider.be>
@@ -74,7 +74,7 @@ Content-Transfer-Encoding: 8bit
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Add all clocks in the PERE Hierarchy, as listed in "Clock List (PERE)"
+Add all clocks in the HSCN Hierarchy, as listed in "Clock List (HSCN)"
 of attachment RCarX5H_TS_015_Clock_Controller_supplement.xlsx in the
 R-Car X5H 1.0 Series User’s Manual: Hardware Rev.0.72.
 
@@ -83,38 +83,116 @@ Some of these are consumed by the GPIO modules.
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 ---
 v2:
-  - Add all PERE clocks, instead of just the ones we need for GPIO.
+  - Add all HSCN clocks, instead of just the one we need for GPIO.
 ---
- .../dt-bindings/clock/renesas,r8a78000-cpg.h  | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ .../dt-bindings/clock/renesas,r8a78000-cpg.h  | 98 +++++++++++++++++++
+ 1 file changed, 98 insertions(+)
 
 diff --git a/include/dt-bindings/clock/renesas,r8a78000-cpg.h b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-index 893da4867238df11..9855630495609f3d 100644
+index 9855630495609f3d..708a8fbc2bd2001d 100644
 --- a/include/dt-bindings/clock/renesas,r8a78000-cpg.h
 +++ b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-@@ -217,4 +217,24 @@
- #define R8A78000_CPG_CLKA_TAUJ_AWO		176
- #define R8A78000_CPG_CLKA_RTCA_AWO		177
+@@ -237,4 +237,102 @@
+ #define R8A78000_CPG_CL16M_PERE_MAIN		194
+ #define R8A78000_CPG_SASYNCCK_UFS_PERE_MAIN	195
  
-+/* PERE Hierarchy */
-+#define R8A78000_CPG_S0D1_PERE_MAIN		178
-+#define R8A78000_CPG_S0D2_PERE_MAIN		179
-+#define R8A78000_CPG_S0D3_PERE_MAIN		180
-+#define R8A78000_CPG_S0D4_PERE_MAIN		181
-+#define R8A78000_CPG_S0D6_PERE_MAIN		182
-+#define R8A78000_CPG_S0D8_PERE_MAIN		183
-+#define R8A78000_CPG_S0D12_PERE_MAIN		184
-+#define R8A78000_CPG_S0D24_PERE_MAIN		185
-+#define R8A78000_CPG_SD0H_PERE_MAIN		186
-+#define R8A78000_CPG_SD0_PERE_MAIN		187
-+#define R8A78000_CPG_RPCCK_PERE_MAIN		188
-+#define R8A78000_CPG_RPCD2CK_PERE_MAIN		189
-+#define R8A78000_CPG_POSTCK_PERE_MAIN		190
-+#define R8A78000_CPG_HOCO_DIV20_PERE		191
-+#define R8A78000_CPG_RCLK_PERE_MAIN		192
-+#define R8A78000_CPG_CBFUSA_PERE_MAIN		193
-+#define R8A78000_CPG_CL16M_PERE_MAIN		194
-+#define R8A78000_CPG_SASYNCCK_UFS_PERE_MAIN	195
++/* HSCN Hierarchy */
++#define R8A78000_CPG_S0D1_HSCN_OTHER		196
++#define R8A78000_CPG_S0D2_HSCN_OTHER		197
++#define R8A78000_CPG_S0D4_HSCN_OTHER		198
++#define R8A78000_CPG_S0D8_HSCN_OTHER		199
++#define R8A78000_CPG_S0D12_HSCN_OTHER		200
++#define R8A78000_CPG_S0D16_HSCN_OTHER		201
++#define R8A78000_CPG_S0D24_HSCN_OTHER		202
++#define R8A78000_CPG_ZS_HSCN_OTHER		203
++#define R8A78000_CPG_ZT_HSCN_OTHER		204
++#define R8A78000_CPG_ZTR_HSCN_OTHER		205
++#define R8A78000_CPG_POSTCK_HSCN_OTHER		206
++#define R8A78000_CPG_CLK_IOSC0_HSCN		207
++#define R8A78000_CPG_RCLK_HSCN_OTHER		208
++#define R8A78000_CPG_CBFUSA_HSCN_OTHER		209
++#define R8A78000_CPG_CL16M_HSCN_OTHER		210
++#define R8A78000_CPG_HOCO_DIV20_HSCN		211
++
++#define R8A78000_CPG_S0D1_HSCN_PCI4		212
++#define R8A78000_CPG_S0D2_HSCN_PCI4		213
++#define R8A78000_CPG_S0D4_HSCN_PCI4		214
++#define R8A78000_CPG_S0D8_HSCN_PCI4		215
++#define R8A78000_CPG_S0D12_HSCN_PCI4		216
++#define R8A78000_CPG_S0D16_HSCN_PCI4		217
++#define R8A78000_CPG_S0D24_HSCN_PCI4		218
++#define R8A78000_CPG_ZS_HSCN_PCI4		219
++#define R8A78000_CPG_ZT_HSCN_PCI4		220
++#define R8A78000_CPG_ZTR_HSCN_PCI4		221
++#define R8A78000_CPG_POSTCK_HSCN_PCI4		222
++#define R8A78000_CPG_RCLK_HSCN_PCI4		223
++#define R8A78000_CPG_CBFUSA_HSCN_PCI4		224
++#define R8A78000_CPG_CL16M_HSCN_PCI4		225
++#define R8A78000_CPG_USBSSPCLK_HSCN_PCI4	226
++
++#define R8A78000_CPG_S0D1_HSCN_USB		227
++#define R8A78000_CPG_S0D2_HSCN_USB		228
++#define R8A78000_CPG_S0D4_HSCN_USB		229
++#define R8A78000_CPG_S0D8_HSCN_USB		230
++#define R8A78000_CPG_S0D12_HSCN_USB		231
++#define R8A78000_CPG_S0D16_HSCN_USB		232
++#define R8A78000_CPG_S0D24_HSCN_USB		233
++#define R8A78000_CPG_ZS_HSCN_USB		234
++#define R8A78000_CPG_ZT_HSCN_USB		235
++#define R8A78000_CPG_ZTR_HSCN_USB		236
++#define R8A78000_CPG_POSTCK_HSCN_USB		237
++#define R8A78000_CPG_RCLK_HSCN_USB		238
++#define R8A78000_CPG_CBFUSA_HSCN_USB		239
++#define R8A78000_CPG_CL16M_HSCN_USB		240
++#define R8A78000_CPG_USBSSPCLK_HSCN_USB		241
++
++#define R8A78000_CPG_S0D1_HSCN_RSW3_MFWD	242
++#define R8A78000_CPG_S0D2_HSCN_RSW3_MFWD	243
++#define R8A78000_CPG_S0D4_HSCN_RSW3_MFWD	244
++#define R8A78000_CPG_S0D8_HSCN_RSW3_MFWD	245
++#define R8A78000_CPG_S0D12_HSCN_RSW3_MFWD	246
++#define R8A78000_CPG_S0D16_HSCN_RSW3_MFWD	247
++#define R8A78000_CPG_S0D24_HSCN_RSW3_MFWD	248
++#define R8A78000_CPG_POSTCK_HSCN_RSW3_MFWD	249
++#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_MFWD	250
++#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_MFWD	251
++#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_MFWD	252
++
++#define R8A78000_CPG_S0D1_HSCN_RSW3_MAIN	253
++#define R8A78000_CPG_S0D2_HSCN_RSW3_MAIN	254
++#define R8A78000_CPG_S0D4_HSCN_RSW3_MAIN	255
++#define R8A78000_CPG_S0D8_HSCN_RSW3_MAIN	256
++#define R8A78000_CPG_S0D12_HSCN_RSW3_MAIN	257
++#define R8A78000_CPG_S0D16_HSCN_RSW3_MAIN	258
++#define R8A78000_CPG_S0D24_HSCN_RSW3_MAIN	259
++#define R8A78000_CPG_POSTCK_HSCN_RSW3_MAIN	260
++#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_MAIN	261
++#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_MAIN	262
++#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_MAIN	263
++
++#define R8A78000_CPG_S0D1_HSCN_RSW3_AES		264
++#define R8A78000_CPG_S0D2_HSCN_RSW3_AES		265
++#define R8A78000_CPG_S0D4_HSCN_RSW3_AES		266
++#define R8A78000_CPG_S0D8_HSCN_RSW3_AES		267
++#define R8A78000_CPG_S0D12_HSCN_RSW3_AES	268
++#define R8A78000_CPG_S0D16_HSCN_RSW3_AES	269
++#define R8A78000_CPG_S0D24_HSCN_RSW3_AES	270
++#define R8A78000_CPG_POSTCK_HSCN_RSW3_AES	271
++#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_AES	272
++#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_AES	273
++#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_AES	274
++
++#define R8A78000_CPG_S0D1_HSCN_RSW3_TSN		275
++#define R8A78000_CPG_S0D2_HSCN_RSW3_TSN		276
++#define R8A78000_CPG_S0D4_HSCN_RSW3_TSN		277
++#define R8A78000_CPG_S0D8_HSCN_RSW3_TSN		278
++#define R8A78000_CPG_S0D12_HSCN_RSW3_TSN	279
++#define R8A78000_CPG_S0D16_HSCN_RSW3_TSN	280
++#define R8A78000_CPG_S0D24_HSCN_RSW3_TSN	281
++#define R8A78000_CPG_POSTCK_HSCN_RSW3_TSN	282
++#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_TSN	283
++#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_TSN	284
++#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_TSN	285
 +
  #endif /* __DT_BINDINGS_CLOCK_RENESAS_R8A78000_CPG_H__ */
 -- 
