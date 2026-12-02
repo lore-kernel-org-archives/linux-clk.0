@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215842;
-	b=z0Eltnopk2lBqhjmUGYjzb40ZOYKMLB4KVU2iJHnjDNZGlEy5BLG1LMHB3tDUrqeBbOd
-	 BUuKH4meiIpDlWoR13Z0z/7Z/vdBrJ6xzBJQNzMElV6Pi74s/DF0iuk2xe7f09scMWDnv
-	 EidNlvJQXpovBggEpMyWN4aiHU/FJh6Rx1cjy9/J346w2wT1wto824f5CgfbAuylB+S6J
-	 YaWAJIwLK27JumfQ7CM74R7mJMkW6axVy/VHJ3IL6Ft64e9IYiafHw5SSLhvsnlSO0+VP
-	 8UpxF91v7qqCBT5SbKOdek0H2+h3svogK2nLgBi7K+df5s6eOkQhx3XxUWWeuMIzPKg==
+	t=1796216842;
+	b=4TSY+dq0zsFNIxay+SdzpkiKXyUL941Z+/ucDagfXupdHWQCxa2Q5G6ugwtKcSDbfixV
+	 /aV0tjlJxe9Obi6a6qFsEQdbMMGoQJ31UmUQRUe15rub2fjLXY5A6wNZW9S2fgQHPbPbI
+	 hextWdijifXt5+8wLZFkJ6U2x8P7agtRYdEaUQVkE3VZG6MZRWCxmGtuGwRlOmpqGGw4s
+	 k/X7iW+hDUnOEyCXm6zQSp68Vh/TCfwfkFCgw313mGUxV9nrIEYi5zjmUfYd5UlcCyqRG
+	 MZkx6D7bDVoqdmi/g6hUIRBKasP6KHFNRy/n4Po9pmgJUZFjXD5qzGh2SLDWL1O56XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215842;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=kYptOrZv53dzyXPjyHufRitg3BW53w13F6m0NS8KX9U=;
-	b=4Ja86+O/FT4yAs7UprMd567jG+X22k2SeUBAzL8RJUs/KUk1OjnVdKzuj3h4K26Jw0iu
-	 2rKmDQPQDpq1xpNfuIApK/1OqvXqcj2YMVkod1jNY0aFSMiaHNFwvosn3zblKo8y6rX0D
-	 t3H1Gmi/x20mDXHoRVx3fx+4IRXmK7oGt7zFx+kXxMYglXUXmVswXfPw8CROc+jhyKf2U
-	 WZ/xoan/8lYUsrno+BNRxkzou7V4Waq/xvq0ojYbkr2D+mSshOrxgeCeNDHrBGLJ4VL5I
-	 vvAowQzZ6BrpC3CL5Zjj9lrQAIh3A613EjlyTF21jMj1NOJJvibqaeMGwIFH8/Lc0YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216842;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=77hpPK1KNPEHp/E0lxP7yx6ZMN7qc0T3E80eoykOMOE=;
+	b=AbvuoQGf4aoRob4X87qPzzmzj30eN+kuKdiXoFk5KTZLkvqGhJd9QEGZapx/bsyOegWO
+	 ih1xKCzVOTj35TOrajGHwTmvjX7yn8FY9CafN/GO0TfAnptGjNHPSxIXAVt4VcHQzWk8B
+	 fgxUaREKs/ndATkXYHu2Knn9cFMs8UANX9ik2FvE2L2TbbOdsiLHrPoHuQ3f/GFNVy+fK
+	 GSMGjQKnuj/k6bdibB7d/HkcNchV/1RtR88J40rDBFXKiot1SnYsFvIdPaAKhCZvNx45B
+	 mf3rPzvvUX7RgjgWJMRcvn+Wtb9KaIVv+HcquGwOJg5ZmPFNqU7KS8N/6nv5kJoxZ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yVb3hkj6;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KB8AETq4;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FEC606A33C;
-	Wed,  2 Dec 2026 12:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FEC606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36B3606A31A
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 13:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E36B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yVb3hkj6
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfd0F72LSz8sZN;
-	Wed, 02 Dec 2026 13:50:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796215838;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kYptOrZv53dzyXPjyHufRitg3BW53w13F6m0NS8KX9U=;
-	b=yVb3hkj6BsvPkIGzJGWm/ZsD85DEGxfdlBXHAfJiXfffGMebZQB/ZOx4SdmcFu7hZ4FtyO
-	K2XPGynBDEJbZ+Rud8kd+4AjCB75c6+4qaH8JBfexTaEfwFa//osSCSxWTmh6Qg30WyunR
-	g9ixPfqFOrtSI7WNNiML8rPZAKeKhHgBuJdusjJr0P/KzkgbGuLMQdn4rvjE2VkIp8QW7/
-	udkQqLrX6H23TGbBYuX5C3HhTMEzte06Ag0RjWXyIHbP4ilGGaPElm5ZKSXIvDe855F3Kb
-	Wq4t+DkdN9pQEPE2QvBRH+zsmqbnNZoMvLE+Hdqa+0k2LFuULI+HRh9vi1Avog==
-Message-ID: <f8110a00-5983-40bd-be83-ad2a72d24002@mailbox.org>
-Date: Wed, 2 Dec 2026 13:48:39 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KB8AETq4
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f138cc0a18so13380465ad.1
+        for <linux-clk@vger.kernel.org>; Wed, 02 Dec 2026 05:07:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796216841; x=1796821641; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=77hpPK1KNPEHp/E0lxP7yx6ZMN7qc0T3E80eoykOMOE=;
+        b=KB8AETq4kpcPU2xr0922Y2MnO/5ZzXRxogY/9O7jHXO3LLH8DxMn0pGh/iHJZDfZnM
+         8FHYZF+OOLkNiQ/BZUDJr7UuBYC+6xATdLBj4EUByRVtyYOsYCIyrVKq038Qi/r51bJj
+         LmKsJSHCWSnLzTEwVV5vBwiu5lBWH7zwn7DsmM/kqhsJON2fpc1pdpSRZ1HFm0MUTaLX
+         iqAgr98ZDvIeLnA8+WAxp9FVOT+5hDuxeKpeARuPY3e6XYJV16d0d3rD5kDIy7hoax2/
+         9sTYtGT6x7Bsc+I5DVT+L4PJKizmutk9UksnxyjOMnPLBogvEteMwDiy+UlSw7GU/7m7
+         xbuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796216841; x=1796821641;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=77hpPK1KNPEHp/E0lxP7yx6ZMN7qc0T3E80eoykOMOE=;
+        b=x2by/N/z4wMc5Myw1RZTRW7AymDI2x2UbLmBu2N26HuRYkgflo0pRmgGniLIykwPWD
+         3ueEBd5aJLG/cApdzZrItCOcUhvk2QdYdh8PAK5H92AV3G9xdXinaGzlZ47o/N1hQ67H
+         X1YfeCkGXzjZmzC+7juCDBUY52nory62PHfRWEJGWcpyesdmSnfliDpfR1dxz2J6zPPV
+         5oEAljRNNGdqAJuaBC0uHwr8NaFeBDz5mJ/PwGBNXVim2QuH9Dxv/hEcSzQaswiPO2GS
+         krD8yTEVtb89M6VEijki8RNfulqqkHIh6ms7S6JQC45JqRpyVgmEaxEnULbFxeA3SQGl
+         8T0g==
+X-Forwarded-Encrypted: i=1; AL+hErEDJGSEUvpHn/pdYAY+yvDtg1zptom5ZIEXikjiuRNQkQgPaeJ0BkHyhXt3nzTz2w4w5h768At3fVo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/84OGkdobSpuBYCkSczHrJuSlK22KfPfzQ2zlTsWyGPuSoPZY3
+	iQfWs4QQK15DmhNBGjqud46DL7JZs01YCtWWByGOxtEFOJD45Pkv+pCo6ugJXMN8KtjYxGqI
+X-Gm-Gg: AZFdTZeggb3duH5JrBorepMiDcqOFoUzZ4qwKEoGI3v8gYdHYw9VdpwPgQ18N7bgKNR
+	7nfWkTCll6Jglqt/qKXyQB9lBohFbVNafOzaeQFpN4MLz/gKop3bDciMXqTFtaegjepPtTXdN7s
+	FF/MctVbSJs3qBKlwtLN5Vxywx698lTqOHs8XrEHqTA05AbhzLKXBQyc25ARzLNbA1Y9WK+qnOe
+	0r65esFqd+yGW3ZLRluwPd+fKYjCtbk2qiX30MldDfEP0cBSQJ5iu1Tr+PoRzr5Rup6fPQ8dxCS
+	A+uqSC1Lb+GMRXvV4Jhw2RhujyqAksqHBD6mdM3voUKdbnnYenZdJFdv9fpGfC6Q2rIxpm1hd3I
+	mFQ+2NZSfQGGCx0jH42fDJp6TfdY0fbRfhKJGyW1U2vgm4WG7Z6MOV+dcLwr5jiYhTmlEi2L9On
+	6KpwAA5q1qW8ANi3lrZxweXcqsm21rdtK82H6umlGTJSJGOmIQHShHc5clUJpv3Zo2/3mSfLtRd
+	NqdoO6wnXCnSZjr0G1U0GXlzSA0R01lu3gO13nT6O2F346tt2n4ftWKR6sgGqgpcBpS3YJom1fE
+	oO+ydjQ38Njjdizq4Ydyv4qXoGJBEmkhCsrQ
+X-Received: by 2002:a17:903:2984:b0:2ed:e22b:77a2 with SMTP id d9443c01a7336-2f03f1ea587mr410109805ad.55.1796216841227;
+        Wed, 02 Dec 2026 05:07:21 -0800 (PST)
+Received: from localhost ([2403:2c80:6::1032])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120769sm203363875ad.57.2026.12.02.05.07.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:07:20 -0800 (PST)
+Date: Wed, 02 Dec 2026 21:07:16 +0800
+From: Cody Kang <codykang.hk@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
+ olteanv@gmail.com
+Subject: Re: [PATCH v4 01/16] dt-bindings: display: spacemit: add K3 Saturn
+ DPU controller
+Message-ID: <6fff3e7d-fa23-46ca-a537-3c696212a731@gmail.com>
+In-Reply-To: <sashiko-outbox-239590@kernel.org>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-1-ce6cf7988202@gmail.com>
+ <sashiko-outbox-239590@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,49 +104,16 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 06/14] reset: Extract
- __reset_control_get_from_provider()
-To: Geert Uytterhoeven <geert@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
- Paul Elder <paul.elder+renesas@ideasonboard.com>,
- =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Cristian Marussi <cristian.marussi@arm.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Geert Uytterhoeven <geert+renesas@glider.be>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <336d4e8588ede24f659e070824b6981a677f8c5a.1796043912.git.geert+renesas@glider.be>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <336d4e8588ede24f659e070824b6981a677f8c5a.1796043912.git.geert+renesas@glider.be>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-META: jwr4kyn6japjq5ybk44856njza59nsfg
-X-MBO-RS-ID: a615998b3956e3a8d93
 
-On 11/30/26 2:12 PM, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> Extract the code to create a reset_control structure from a given
-> provider into its own function, so it can be reused later.
-> 
-> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+On Sun, 29 Nov 2026 12:36:55 +0000, sashiko-bot@kernel.org wrote:
+[...]
+> [Severity: Low]
+> This isn't a bug, but clocks and clock-names are normally listed before
+> interrupts and interrupt-names in the properties, required, and examples
+> sections to match the canonical property order across DT bindings.
 
-Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Won't fix: there is no such canonical order. Most in-tree DTS nodes and
+bindings list interrupts before clocks, and scripts/dtc/dt-check-style
+passes on this binding.
+
+Cody
