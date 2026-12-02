@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252020;
-	b=cr+/sMoCb8aC6p6j6rmeXMaYE7XHVqvK3N91MaKAjmzpVzFzCBkyExvayr/DDu2ULHr6
-	 ww6Y0w7/qiT+UfSQSXBmlLETSuYi1E8sPXRWZZ4lxzvb3GNdZz291DMgKKaf/Uyu1nb9E
-	 47d13maPo+MrJ/BlP2+oxGLwUm5ILN3+kogj5diN/WDg7ylOqkaELcI0AxxTdnbwjnEl9
-	 JIZ+A5ooGJDATcS4FDWb1Ecvp4oSF803LzwZkcWmXL9tbxxVu8RiCga8lUGS2VMUPSUao
-	 7Vz+ygI44zJpPWsQxwcdDSZfxgSOxC5ywlmd1i69xT3maYhZPggARZ8XyY9b4y9m5NA==
+	t=1796252273;
+	b=Yz04/CWMQKzYSQcecgdB6I/Pm3/EUMRgcaGWCjXfz7uUklUmA+n6dR9mJYGILu2ROO/u
+	 6SO+fUw4aDw/1GWxvN/4G8HkdPV7MHAdsTsk5fk/4KkhDAtJiP/r9s41GRqueSBty4Cnw
+	 unKZuu6WJuYuu0B1zdM3j+dL7XZcJy9tcNFsT64TuE5XUNyaNWAZwqib1kh71vl/TJXcp
+	 +ecR65EoJz8rUMNa67D6lGMPo1H/j5QygGg3oFoemzsalJCuQ2NqJrnGKi26VgR83Dw6I
+	 mSJOELN0OsaVLJaRtjndR/yy83do8Q4FhZlkUZRv4OgmoT7xBQqp71cYKU2IQXn/H1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252273;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=KAIcgJzIaafuvKFnyiacFY0CuyMIr77NuVinkaGHd9w=;
-	b=dkhy92BASBfb+QjgvCRVWtONnrDUozXoXh+OBD20jHRasQLGx5xXO9dYF9qBIbKZBMAT
-	 AFgXeRuzUyyy9U8sF3Zt00Vu6tWICIoi8QQ+MfhoA73nTKCenYb6SQ1OJjECL3aF5k8Xx
-	 Prbr0QiK+LDgWV/ZLsxYqbVb0QE9efYWGkVRDBpwbqPTssuc9OyHglmqMCj3FvPJHotAu
-	 p7joMmB/7RoY0r1cVY+Ugs9VCG0FRJkW9GPoqPyQxmEneWpLT9/npOcK+19hrZIoWU4tx
-	 VABs6ARSxM6Ki11DY2pgd5uii3RtVzvVK7pmMaaHJ+7rMzOJsMmQQqYviW/yVKl2zHA==
+	bh=ep5P9+mJqb7GDrZ2UnbEtuGWqJ63fmlfkVF3YS/Ps54=;
+	b=Zy/YHS67+dz66I8T3D5c+vHPaHT0kRdtQiimV3YrFv9fMNzd5fAeyla+8eZd3dUTqG6r
+	 rP5nZnk6QIhag9gWEcXn6tMZnYjDGHRsbftT/HKAG3ld2FSQEXSQSXa3cndH2fdChp4yJ
+	 AxvsLoayrgov4HxM3MMCx68BP9NGuKRm0IetM1RR9ANFflWyzm1jb2m2zNO1gkl5DC7Pe
+	 5cdHgVRFmUwOd1qAvbvDkuJu79jMaRsSPFiNl8sNQ0N2doweqWEk1CpaSpJ8DQdPcP5Cd
+	 uKr/DDjnSJijBgIJMkuvEEQM/WdvOKzSwtBxPfgG7fythKeJmNPmTcIhwUfmmFpdDFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSq8jCuo;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PEyaqit/";
+	arc=none smtp.remote-ip=74.125.227.201
+Received: from mail-pi2-f9.google.com (mail-pi2-f9.google.com [74.125.227.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EAB606A322
-	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 22:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2EAB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1AE606A322
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 22:57:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D1AE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSq8jCuo
-Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b14c80b210so2920086a91.0
-        for <linux-clk@vger.kernel.org>; Wed, 02 Dec 2026 14:53:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PEyaqit/
+Received: by mail-pi2-f9.google.com with SMTP id 41be03b00d2f7-cdd9d0d40a4so3702301a12.0
+        for <linux-clk@vger.kernel.org>; Wed, 02 Dec 2026 14:57:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796252019; x=1796856819; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796252273; x=1796857073; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=KAIcgJzIaafuvKFnyiacFY0CuyMIr77NuVinkaGHd9w=;
-        b=OSq8jCuoYlylAfVlK6qPi6mg/tDaxGyutGokwGBkvLT4oVZ87hLcL51oIIxdUbPWIU
-         a6mjOYAiVR9cPPZUb+JOs8Hc/Hl3+bmNaayWjKxsi6bDjHXm2PQDgcxV79qARCMaYcuy
-         KzmMGNLBwLnoM7nS22SUxbyzLHMLqEd5CKTpib6MYVIpVS2mAkg1tWnV8WF3rfwwFoZR
-         6Syki7vGXcVSA1wQDMDGpv0d5KMP6dZdYWsDjqqegf2apD1Qw+6yC7kNYHgBbr8c6HWZ
-         mJpcljIHEYnoEqz1B/xiniKCggdjXescljBuJxRpYISZV95tTnvZsK5ZONXYxlOZ+SC9
-         cjBQ==
+        bh=ep5P9+mJqb7GDrZ2UnbEtuGWqJ63fmlfkVF3YS/Ps54=;
+        b=PEyaqit/wU2N3r8Vb7Slg188rWHAnHg7U8YYqlDaJJL4Qkr8XCN4SubUgpA/gliOic
+         6es7wptHtEiCAaLADN1UqlL+hH/kJIUoWM309ZmO8YNYd3IRupXOqu+qmpaUnAz3x8Qu
+         67X9bIHt7/lSd2RvuxdFOf4uRn72mDEFM2xW9JHebjN8SRchP2yWJwGDcd9F14XlJPgM
+         2jT1yBK6HY1zQyGess1tCjeEYWmtBQdr/uDNlU/3J91RVuVcheWUl6e6PUtgKUHAvg24
+         eKcVAgoxRyx50I+WA1xqhbgFjHWuZX5Xa+qV2GcPtUZErd5QpeBVnUv9+rJF6Zx/yzlM
+         nu0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252019; x=1796856819;
+        d=1e100.net; s=20260707; t=1796252273; x=1796857073;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KAIcgJzIaafuvKFnyiacFY0CuyMIr77NuVinkaGHd9w=;
-        b=zQAbfU6DHMh5JxJZXugAM7qTx7DPVTFDd+XYGdg/PMJ23o8nimJSyuwn2BgnvrLBA3
-         WVC0uzFUQ/w1+gYXEpwJpVmB37OaORdDvkWFO9o44paBsQF+JrGoCRL4sC1rGvLRweJa
-         cwg5Q1Asb4qgBQGRRwthSymxdGIFg9goXr7KdwZGcvivXULlosuJGa5712OxZcZcWFTE
-         Hmt1C1tdjfClDcpY7AxbqGE2XGFS9GZTzsl45/M7fc0ReCzzvf4YNOjW/ROK0vkW1yEZ
-         cl4G8+iYeG8YnluNCQGby7zc4kAZ0TBWW4v3vcbg1wlcY79twiTvoacE+yDEhGp4NSYl
-         3nOA==
-X-Forwarded-Encrypted: i=1; AL+hErEZkfZIatu8VauB/I80PYtnktYBEGeHVc7tQW5U9MCV2KOYbTZ0YJIkd5wQGZcgXpnIMOcChyI7nsU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84UNGGe9PpR685AHaFKUm3mHSBY7if3/L6fS/seRYwX4vT2FfA
-	eaTXCVtUcZ8csbubs7DpH/+WTI/l9gvogjH3eC0hhZqV8ZkMWY6oqdPxw2vSixMkC5U=
-X-Gm-Gg: AZFdTZdr6yGrRi7SPT5gWxik3gmAlTDr3kJx9kW3iHi5TONbP6Xypj/XHwxudtBKbeM
-	fMdyGfz3wshXX38ArS+KIdE9zDV1ff91WiuxWwa2L59sgsmH+30hOFFrn77RKVw4YA4SHFs0ixI
-	wMgzMuHLBIM7QWmazYvav266Qi+nANZn1oVvoku44VNc3Jzjmhi9whrBdMGaTcHeVlZcB6BIUx7
-	zYoTSclxdw/5GEXT/0wgstFFCS5yoHCoLisRT11v69oVf4NZxpWbVvwfZq5547bvITsd07RW3X/
-	ZPwLDBu9s1R4irWXTO2VV2ugk3Rqxx/wOfd9jM+jocWE54UkhPF7hJxWpaAKuuF7qR0KSrS0gmv
-	PcpIjXyvxEwJaekU+nC8+pluCNp2I/dDUZXqhAugqJrBpK/+9esMiM/rnWpYXqDg/qcrmEjsbfE
-	moJ//RzwMCxk4Z2MqLQe8CpnjcF3KzzDUh/+rlhSEz2nvCt8XgOwktIVxe0JSMm8mNsfUZNaJKq
-	3P1TjD5kqrdEuUzAToasHIluoYlLhYzLi2iwArjGBXuOqbKQWPF4zAnZxWYHIfs4ehlrLgwznPA
-	Y1kquI+DXiu1FTO8sDUMY+Cb4glm+UfE6fk=
-X-Received: by 2002:a17:90a:c106:b0:3b5:728d:2d22 with SMTP id 98e67ed59e1d1-3b5728d2f1amr12451554a91.31.1796252019076;
-        Wed, 02 Dec 2026 14:53:39 -0800 (PST)
+        bh=ep5P9+mJqb7GDrZ2UnbEtuGWqJ63fmlfkVF3YS/Ps54=;
+        b=dnIRoH0BOLWpIBgcXskP0986OZUjf6J8H7P+Q+EAT30qxnO58yS8KZcJOQEnTeg/AX
+         bSRz2sxsC2+tfEVZIKh0HsS1kkROLqmw5C8bZnEGmh4Ri6EdNmH9JcYzr0zo9uZlzDm7
+         WoWjfEHWtKUiM15z2TDJVfFCpbs9co1zCdcX6Cs8pwSgUW95og/TaBaxqWV4sMAjmzT/
+         yPSB87jURB4kdQlQrmpkCx6s9mlbjciUil8VVLFbKToqFjv0LX8RqkUtv9TdIggYLysJ
+         hJOBFnkL1MQDou//f5h8MxDKHnKv7LQhHZptOc9s2wOHoyYU+yNJuNU3hT0phkpH65vI
+         p8hg==
+X-Forwarded-Encrypted: i=1; AL+hErHIJ5lIvYhjU3LFqj9eOk2SLPbiY0cXSZdNRuMcRYNfgolBKC+AD0sRBRi6crkCzgz9Q1w807GUxRM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PP39zxefIHrrnu4aZSCn865BvZpPy/NXEFMy2Z0jeszLCh9xO
+	rpfcqBXb/lppXVNpgUXaMtPsR57R9pPMogkyypQTrOAXNmFQ26Pck6MU
+X-Gm-Gg: AZFdTZdnzn3UshBvgs82qhSADnfc4dEsRpTO0ZmSBthoDuxMLd2suGhSb6KZqLkx+W7
+	DvfD4PVIFnwTWriCC80FOjU0tzDp/eF142VtUuqKHOiGpkl6oeLm1QBuLTCtpgzBm0WD7YRIq7/
+	romwaH70kqF19/pJ+OfwSquiolWOpW3bPCdvNdjliwI+NX0aaH9T7zeeebdZ89ooC2fwCsjcpJw
+	Pz4y9gut87pBDmHdS7MsvM2lzu5WjHu4hUeoPPy7PRQiy6EG3hFS2EU1+/EYC6Rg20laljghH7U
+	TzEBZAyc7WLH39uyr/N/I+WR7Fur6k2D4LiRg1ZXl/2ych3ooJH11HEqiUbDqXs+SWd9uoBMteo
+	OaB/OesFDMvg8f2ID0mKbhANa6c59aLeIDqWSg5ijouRtZEDn99qwVY7wsXhKwOdYOU4ITZrBQk
+	rIdBlh1jR+TTA2af7Ge9+D3LzCYtTfAy3vf5N2LEfzS55s2fZmsSviWPxRCdBzbyALycExvbpwg
+	VW6rx3wbREgppz3Ecd9DMkVVFG/mQJ0LWCSlS6YSbj8dLx6CAvCYyW88L1YJw9VWuJ9+Rm+lNF9
+	5ICmA7PG0SCo9d9jn9X/6vmMyxRkPLzjC74=
+X-Received: by 2002:a05:6a00:1820:b0:8b1:1b86:71d2 with SMTP id d2e1a72fcca58-8c87bfa766cmr41579848b3a.22.1796252272712;
+        Wed, 02 Dec 2026 14:57:52 -0800 (PST)
 Received: from localhost ([2403:2c80:6::1032])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7996864sm1163158a91.14.2026.12.02.14.53.38
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b27900sm22874159b3a.47.2026.12.02.14.57.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:53:38 -0800 (PST)
-Date: Thu, 03 Dec 2026 06:53:35 +0800
+        Wed, 02 Dec 2026 14:57:52 -0800 (PST)
+Date: Thu, 03 Dec 2026 06:57:48 +0800
 From: Cody Kang <codykang.hk@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
  olteanv@gmail.com
-Subject: Re: [PATCH v4 08/16] drm/spacemit: add Saturn DPU hardware backend
-Message-ID: <71cab97c-36c9-436d-9de3-7d4c39b611e5@gmail.com>
-In-Reply-To: <sashiko-outbox-239607@kernel.org>
+Subject: Re: [PATCH v4 09/16] drm/spacemit: add Saturn DPU KMS pipeline
+Message-ID: <bc44c8f5-f864-4ec3-ae5c-d6ae3fa40335@gmail.com>
+In-Reply-To: <sashiko-outbox-239612@kernel.org>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <20261129-k3-display-v4-8-ce6cf7988202@gmail.com>
- <sashiko-outbox-239607@kernel.org>
+ <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
+ <sashiko-outbox-239612@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -104,43 +104,55 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sun, 29 Nov 2026 12:49:11 +0000, sashiko-bot@kernel.org wrote:
+On Sun, 29 Nov 2026 12:54:45 +0000, sashiko-bot@kernel.org wrote:
 [...]
-> > +	irq_bit = saturn_hee_get_irq_bit(INT_CFG_RDY);
-> > +	if (irq_raw & irq_bit) {
-> > +		saturn_hee_clr_int_sts(a_crtc, irq_bit);
-> > +		timer_delete(&a_crtc->cfg_rdy_timer);
-> > +		a_crtc->ur_reported = false;
-> > +		saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, false);
-> > +		handled |= irq_bit;
-> > +
-> > +		/* The lists are taken: the next vblank completes the commit. */
+> > +	/*
+> > +	 * The event releases the next commit, which rewrites the other
+> > +	 * command list and points the engine at it. Hold the event until
+> > +	 * CFG_RDY says the engine has taken this commit's lists; the
+> > +	 * interrupt then arms it for the following vblank.
+> > +	 */
 
 Will fix this comment in v5. CFG_RDY and VSYNC normally come in the
-same interrupt, so the event is sent in this pass, not at the next
-vblank.
+same interrupt, so the event is sent in that pass, not at the
+following vblank.
 
 [...]
 > [Severity: High]
-> Can spacemit_dpu_online_isr() complete a_crtc->event one frame early and
-> dispatch masked interrupts?
+> Can spacemit_dpu_online_isr() arm and complete a_crtc->event before the
+> DPU has taken and scanned out the new command lists?
 
-Not a bug: the status register shows only unmasked sources, and the
-frame that starts at that vsync already shows the new buffer (both
-checked on the board).
-
-[...]
-> [Severity: Medium]
-> Can an in-flight spacemit_cfg_rdy_timer_handler() or a late INT_CFG_RDY
-> from a timed-out commit race with spacemit_dpu_run()?
-
-Will fix in v5.
+Not a bug: a leftover CFG_RDY cannot show there. CFG_RDY is masked when
+a flush starts, or, right after an enable, already acked with the
+timing generator not running yet. CFG_RDY and VSYNC in one pass is the
+case from patch 8, see my answer there.
 
 [...]
-> [Severity: Medium]
-> Does saturn_hee_cfg_ready() immediately fire on a stale underrun bit and
-> race on a_crtc->ur_mask_armed?
+> [Severity: High]
+> Does calling drm_mode_config_create_initial_state() before
+> drm_vblank_init() leave vblank enabled on the initially disabled CRTC and
+> allow spacemit_crtc_enable_vblank() to race with runtime PM?
 
-Will fix in v5.
+See my mail to Thomas in this thread [1]. I plan to swap the two calls
+in v5.
+
+[1] https://lore.kernel.org/r/e2c0b2c3-ee2a-44d6-ae2d-7e41beaee6d4@gmail.com/
+
+[...]
+> [Severity: High]
+> What completes priv->a_crtc->event and stops DPU DMA when
+> spacemit_drm_master_unbind() runs?
+
+Will fix in v5, except the runtime PM reference: unbind cannot tell
+whether the CRTC still holds it.
+
+[...]
+> [Severity: High]
+> Can sdrm->priv be dereferenced after it is freed if an open DRM file
+> outlives spacemit_dpu_remove()?
+
+Not a bug: spacemit_dpu_remove() cannot run while a DRM file is open.
+The DPU driver sets suppress_bind_attrs, and an open file pins the
+module.
 
 Cody
