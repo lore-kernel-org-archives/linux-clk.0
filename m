@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223351;
-	b=jRJKSIKUhFOyr9cCqsObGd1LtkrJMBhdkg9RERzO7sXAK/CH34SyD/VQldRiqnEOFr7a
-	 TspdVyTm0dkx6layW+oO7XnDQsPVSIYkW3tLzDW3dNW9o4IvOXW09Fk2boeDblxWdAw+7
-	 z4rVUZ0pYrhUi8rmJVDgDmJLR5rxr936Lsw2TTUGI+QvDX2ShCaD439+3vDpYXP+jIsaT
-	 M4iT9g/A/CuzT2tUphtaQkpyAp1pey4PanZFsbXWjukNewSyFdhkuSMubqsDWv3jG1qzu
-	 QYB6oQ1flGSbCdvibjh8i/3/KezB00k4+0wy63nwJrRkEWnGp0fpRlGcWDUUEyuPIuQ==
+	t=1796223359;
+	b=RCmNm/Zcoq8Vs8SbL07hkw63I+zbImh04OnWZnd4gMSSIqkAN0WbN3nUb36wPw8WX+G8
+	 WY2uzB1o7B9gN+/u8LJtJE45b4ScS4XXTbAFenQIDNQM1mbhAi4GiWH7excWO6QEzLYLL
+	 sn/m1N+YysK/gcQdb7qY1rJvQ9+bDrG//7/IzhZzSR7O66eteBcBUv/BOS/uPo8wJ+g1L
+	 l0mwQ0R7FAtzkEjn2C+5p0ukqaUDFKud5iOR3m1AF9FPmKUpFCUvBWHRQlSxJccfbboW/
+	 WKsUCEr+j1nr51jnTSutpIIW38Ue5+79EdoIquNHiiM3faphNQXb4G4Xj7XHu10ZsaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223359;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7+XJqfCf1+Jr3f4FUwJ8SwzTpOVg8L3DGrJKlqw3T2c=;
-	b=OaUlKpVI/NYRN2TBUcD1V5AKSFoCukLXK/8l2XJQ3zc8kOZssAUYW0xZUZ+TxaM+W0/f
-	 m103mmttpZq94A2vktJZ7Z3MgNF0WAz3B15/jtf+OHiWuCXL8FcoHp142xUJruSmcBDA9
-	 Jqnq4/HfFfiiUgk7K3FSlKw4k8IGyZSNNOK51AndkyyZL+fgK4iZGif5XfiOn/z/IBJJl
-	 mjgwvrOWobPyEEZxEn6t86wgLssyeu6UTiuAQuHSiaXZhWZdvw7A8Q3gdctOXjGlrN59r
-	 6nSriw6emxgQ9Z/D8XJwQ06V3JG/c4z1xLN9Y59LoDEpBE1JRbGbzGg8tlU0xYvEdSQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=O3XaTZbyKkje/96JnANwe0vOtu6adzE8Id75rJX6Gsg=;
+	b=kHlCg20ccLbTKRKV51Ku9xz9aAD0VwrGLX7xzXUH6rDdULDOPvGrS3M6v27oRmm6JV6y
+	 7CrHwcY/9SlNpLh8SXZ9Wzr63hboAlnMPUu8caZWm7mL5ARDRDzVn0GzfvKH2jYYdMCGb
+	 5EpQs4jmsHUOlZUSPPMujrUr9OEbUuK3EoVDnWZoi7BQadktaDAiDEpmLT5S3AHFGk6yr
+	 xcgbkYUIA5pX+tVx8tlZU1lGCmZJhVRJzd/DVdhdnJFuAhRSuRYvyY4FhhgxZXW5P/Wje
+	 lBVSx24widC5zIofwdspk3PDBg88AiD+U2WbAhJx4O39DYl7HslPVlxuuzCR6e0WKmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR8vPF0F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzNvKqVn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B261606A334;
-	Wed,  2 Dec 2026 14:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3125C606A322;
+	Wed,  2 Dec 2026 14:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR8vPF0F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4D51F000C1;
-	Wed,  2 Dec 2026 14:55:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzNvKqVn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97181F0089A;
+	Wed,  2 Dec 2026 14:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223350;
-	bh=7+XJqfCf1+Jr3f4FUwJ8SwzTpOVg8L3DGrJKlqw3T2c=;
+	s=k20260515; t=1796223358;
+	bh=O3XaTZbyKkje/96JnANwe0vOtu6adzE8Id75rJX6Gsg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DR8vPF0F1VpV6pncAyGkMscQiD2VxAQDRe2zg7oMIO27J50smy5QURkvMcnkTQ+rj
-	 ePoWU4zGCV+98iv6yZldgwaNo+LqvnWLdKW078IMPHJscs3nQTGtGOWktzzqYnbQjq
-	 Rco1HFtIVoL3lWCT5jWbf8CQDbY7wZ+ryR//4EltYjUi6eDqFSTOXwxPMpFElQnuKk
-	 j05m5fzbKR6rpGn4/9MJQsMu6LutYQXQD7/yJx8xbKw/b4Om6FLouRXHKfIFcKLfDh
-	 HABdXMvAg4Pnj2typamwxvGViEzpvjfefeosLB62rsbyBY1+m0UU+4NbRCmVepQ9Nm
-	 nA52f1xB33pcA==
+	b=lzNvKqVnAEy/zjovqXfKKcdn7f++aUGL4OmiNY79kdTKlCTgnudhTQ3vGofvBqteD
+	 zAbs7CyTuv43EmpClegngFvlpQ1W0SdKlRKwSWWk8NvPt2ILq36EhibiVqVAzRuNRs
+	 IMTIsSMB54mJdwfoAKYKiSod/CJg72/ZEgHwpyOUI50vQ+JVZa+44BCj4VACkTd51z
+	 IniKoei2Q6F7d5Q4mbHuhQ5kSZp5L/dtm7w8bHna99Xd7h+dy6dGTEhlvXXVg6umT6
+	 wCpEYvEZdavLIvK0PEPb1u/gvn1KGApm8X2/6MFnHUKuaxNEQSthIrSTDXJF45SY7a
+	 IddTeTYEIIq7A==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
@@ -54,9 +53,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v2 04/10] dt-bindings: clock: renesas,r8a78000-cpg: Add all HSCN clocks
-Date: Wed,  2 Dec 2026 15:55:20 +0100
-Message-ID: <81fc0d44c5d1549ea80e66a28f39e95ce9549221.1796221861.git.geert+renesas@glider.be>
+Subject: [PATCH/RFC v2 06/10] arm64: dts: renesas: r8a78000: Add PWM nodes
+Date: Wed,  2 Dec 2026 15:55:22 +0100
+Message-ID: <f77722c80ad3d7ec133bc3e46c2d4d1a80fa4bbe.1796221861.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796221861.git.geert+renesas@glider.be>
 References: <cover.1796221861.git.geert+renesas@glider.be>
@@ -69,132 +68,155 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Add all clocks in the HSCN Hierarchy, as listed in "Clock List (HSCN)"
-of attachment RCarX5H_TS_015_Clock_Controller_supplement.xlsx in the
-R-Car X5H 1.0 Series User’s Manual: Hardware Rev.0.72.
-
-Some of these are consumed by the GPIO modules.
+Add device nodes for the Pulse Width Modulation (PWM) modules and the
+16-Bit Timer Pulse Unit (TPU) on the Renesas R-Car X5H (R8A78000) SoC.
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 ---
-v2:
-  - Add all HSCN clocks, instead of just the one we need for GPIO.
----
- .../dt-bindings/clock/renesas,r8a78000-cpg.h  | 98 +++++++++++++++++++
- 1 file changed, 98 insertions(+)
+RFC, as the DT bindings haven't been accepted yet.
 
-diff --git a/include/dt-bindings/clock/renesas,r8a78000-cpg.h b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-index 9855630495609f3d..708a8fbc2bd2001d 100644
---- a/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-+++ b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-@@ -237,4 +237,102 @@
- #define R8A78000_CPG_CL16M_PERE_MAIN		194
- #define R8A78000_CPG_SASYNCCK_UFS_PERE_MAIN	195
+v2:
+  - No changes.
+---
+ arch/arm64/boot/dts/renesas/r8a78000.dtsi | 121 ++++++++++++++++++++++
+ 1 file changed, 121 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/renesas/r8a78000.dtsi b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+index af2c13c1b1e7c59d..d3a2c469a2e98fc3 100644
+--- a/arch/arm64/boot/dts/renesas/r8a78000.dtsi
++++ b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+@@ -1086,6 +1086,127 @@ hscif3: serial@c071c000 {
+ 			status = "disabled";
+ 		};
  
-+/* HSCN Hierarchy */
-+#define R8A78000_CPG_S0D1_HSCN_OTHER		196
-+#define R8A78000_CPG_S0D2_HSCN_OTHER		197
-+#define R8A78000_CPG_S0D4_HSCN_OTHER		198
-+#define R8A78000_CPG_S0D8_HSCN_OTHER		199
-+#define R8A78000_CPG_S0D12_HSCN_OTHER		200
-+#define R8A78000_CPG_S0D16_HSCN_OTHER		201
-+#define R8A78000_CPG_S0D24_HSCN_OTHER		202
-+#define R8A78000_CPG_ZS_HSCN_OTHER		203
-+#define R8A78000_CPG_ZT_HSCN_OTHER		204
-+#define R8A78000_CPG_ZTR_HSCN_OTHER		205
-+#define R8A78000_CPG_POSTCK_HSCN_OTHER		206
-+#define R8A78000_CPG_CLK_IOSC0_HSCN		207
-+#define R8A78000_CPG_RCLK_HSCN_OTHER		208
-+#define R8A78000_CPG_CBFUSA_HSCN_OTHER		209
-+#define R8A78000_CPG_CL16M_HSCN_OTHER		210
-+#define R8A78000_CPG_HOCO_DIV20_HSCN		211
++		tpu: pwm@c0720000 {
++			compatible = "renesas,tpu-r8a78000", "renesas,tpu";
++			reg = <0 0xc0720000 0 0x200>;
++			interrupts = <GIC_ESPI 23 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SGASYNCD16_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x76>;
++			resets = <&mdlc_perw 0x76>;
++			#pwm-cells = <3>;
++			status = "disabled";
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_PCI4		212
-+#define R8A78000_CPG_S0D2_HSCN_PCI4		213
-+#define R8A78000_CPG_S0D4_HSCN_PCI4		214
-+#define R8A78000_CPG_S0D8_HSCN_PCI4		215
-+#define R8A78000_CPG_S0D12_HSCN_PCI4		216
-+#define R8A78000_CPG_S0D16_HSCN_PCI4		217
-+#define R8A78000_CPG_S0D24_HSCN_PCI4		218
-+#define R8A78000_CPG_ZS_HSCN_PCI4		219
-+#define R8A78000_CPG_ZT_HSCN_PCI4		220
-+#define R8A78000_CPG_ZTR_HSCN_PCI4		221
-+#define R8A78000_CPG_POSTCK_HSCN_PCI4		222
-+#define R8A78000_CPG_RCLK_HSCN_PCI4		223
-+#define R8A78000_CPG_CBFUSA_HSCN_PCI4		224
-+#define R8A78000_CPG_CL16M_HSCN_PCI4		225
-+#define R8A78000_CPG_USBSSPCLK_HSCN_PCI4	226
++		pwm0: pwm@c0740000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0740000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_SGASYNCD16_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_USB		227
-+#define R8A78000_CPG_S0D2_HSCN_USB		228
-+#define R8A78000_CPG_S0D4_HSCN_USB		229
-+#define R8A78000_CPG_S0D8_HSCN_USB		230
-+#define R8A78000_CPG_S0D12_HSCN_USB		231
-+#define R8A78000_CPG_S0D16_HSCN_USB		232
-+#define R8A78000_CPG_S0D24_HSCN_USB		233
-+#define R8A78000_CPG_ZS_HSCN_USB		234
-+#define R8A78000_CPG_ZT_HSCN_USB		235
-+#define R8A78000_CPG_ZTR_HSCN_USB		236
-+#define R8A78000_CPG_POSTCK_HSCN_USB		237
-+#define R8A78000_CPG_RCLK_HSCN_USB		238
-+#define R8A78000_CPG_CBFUSA_HSCN_USB		239
-+#define R8A78000_CPG_CL16M_HSCN_USB		240
-+#define R8A78000_CPG_USBSSPCLK_HSCN_USB		241
++		pwm1: pwm@c0741000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0741000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_SGASYNCD16_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_MFWD	242
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_MFWD	243
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_MFWD	244
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_MFWD	245
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_MFWD	246
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_MFWD	247
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_MFWD	248
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_MFWD	249
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_MFWD	250
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_MFWD	251
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_MFWD	252
++		pwm2: pwm@c0742000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0742000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_SGASYNCD16_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_MAIN	253
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_MAIN	254
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_MAIN	255
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_MAIN	256
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_MAIN	257
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_MAIN	258
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_MAIN	259
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_MAIN	260
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_MAIN	261
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_MAIN	262
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_MAIN	263
++		pwm3: pwm@c0743000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0743000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_SGASYNCD16_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_AES		264
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_AES		265
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_AES		266
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_AES		267
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_AES	268
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_AES	269
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_AES	270
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_AES	271
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_AES	272
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_AES	273
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_AES	274
++		pwm4: pwm@c0780000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0780000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_S0ASYNCD8_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_TSN		275
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_TSN		276
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_TSN		277
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_TSN		278
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_TSN	279
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_TSN	280
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_TSN	281
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_TSN	282
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_TSN	283
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_TSN	284
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_TSN	285
++		pwm5: pwm@c0781000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0781000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_S0ASYNCD8_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
 +
- #endif /* __DT_BINDINGS_CLOCK_RENESAS_R8A78000_CPG_H__ */
++		pwm6: pwm@c0782000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0782000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_S0ASYNCD8_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
++
++		pwm7: pwm@c0783000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0783000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_S0ASYNCD8_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
++
++		pwm8: pwm@c0784000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0784000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_S0ASYNCD8_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
++
++		pwm9: pwm@c0785000 {
++			compatible = "renesas,pwm-r8a78000",
++				     "renesas,rcar-gen5-pwm";
++			reg = <0 0xc0785000 0 0x10>;
++			#pwm-cells = <2>;
++			clocks = <&cpg R8A78000_CPG_S0ASYNCD8_PERW_MAIN>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x70>;
++			resets = <&mdlc_perw 0x70>;
++			status = "disabled";
++		};
++
+ 		stcm_transport: sram@c1060000 {
+ 			compatible = "mmio-sram";
+ 			reg = <0x0 0xc1060000 0x0 0x1c00>;
 -- 
 2.43.0
 
