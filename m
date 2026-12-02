@@ -1,81 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236522;
-	b=AyWg8KM8p7SWWp68dRGAhTQqyiki/Er6gad21BZTqffYJa1n30Yj34Y9j3kf/7+IZQMI
-	 dUthbvONDTUezfdpHi3kvB3wwaT4LNmShjPZW93WwMR268LaJxdRhT9o3YFKlu4yuwdSx
-	 v1VqtPt7asnkdu4B8jTnR0VNZapM4MkDQnF4D3g+TLPwz17jFP5V0uP955iNwX75QX/ap
-	 0F73jqaAxu7+0TmdWHrUz5HbpPI5y6WK8saRg8ZYSBDVBYYrYd6JLqXFt0TDmVCs9oNru
-	 8+9wB/9NnQOLNWWjOk9lcmO5nakrS4RX8NLWyKi5ukisIQ7es66cYwYtI0HA0NwUsGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236522;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ZohoMailClient;
-	bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=;
-	b=J/nF7sWdPgdywsE6hN6W1LNtRJKCxx+3VmZRwPcrknMQlm7urrzLQt5sqCmbKb3r/Csn
-	 5ZNOwy8jFEjEznMi5CsMAXGwrirBxUNOg8yO6G/X0XMotl62ZzXowsmYfCTNm1DcoIThA
-	 AJcD6LxlTM85VEIPxxpKZtZx1pbq827ksjR+ybYq1RDR2ILgh+VAnaJ4D+g/DMAivu3a4
-	 DY+58e/Hn9xzZiHVECDGvBmhl7IxPzLE7hogHqQ1n3kHC7jp+FTBJzE5oa4cu3ECwI7cF
-	 vV7DdzlPr/++NscDxmha9vegrfH0HGsKXH/xy8BZXtokXAkI8BWCz8K7+tfhD0MYFDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Ftn45ANj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796238239;
+	b=xKtFN2GI74jHnlQhFLG849gY/3b2l8ZoPz6SC193TUqeiJwKCU5uF6+lJ4MWoYqMTdru
+	 9toTEMPRWHCeE0O3FsTO3CtNMO6DnCzzsdbCFl1AcEb4ldLq1HpCIhNstscCSLzo+7Txe
+	 UbQUx7CmDeI9hVO65JzNv0hPIsNuJy2NiPCnK7gHDtfsa+odujVsyviHLGE5p4FPdx8TD
+	 7UfObiLYxzH51blmjQJCY/EHzsH2q5fArSQIF5TQ/g30HLil4iFMfmEeqHJgC8xB3Vmc+
+	 cA2pMuto/vgGKha8TYrSxrIDBb+u9qBl642z87bcmxszSmfla3Ddu2V0gc7Kt48O8Vw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=jS4/YZazaEEtgNDlZRE+wVf6LJHEbfl3hEmHrmQMmtw=;
+	b=mLIdmk4GWVd+070SlZTt8fgoBOoII2yF6IT24jFiXcyh+TIXwEBOzXX54xnVPdLnf4oX
+	 FbmLwEuFdK3uccy0lWSkLruFfJm1Qj02w6q9WCxfZapWRVU5LcgIjhZmzHJs+1YuVsnZ7
+	 lB9CBYz0jpfqZfNjwkbUZwbcgxLY/jAXfedKKviNWLt6bxjI3xGbLv3Oe7cxe7I5gXvl2
+	 pzgAcLEZz5dSEOMxIOLgc+qdOXijcXMLs9TsX6kIl3Ox2cKIYbE4jb2cElYfgxnOeBy0f
+	 6y1YtWwWPqUvNRLkqGT9et/xW+Bt+yQbHlFVfWULCLlPgZ5oL8fM9WPuIgdwUv8WPaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JBkpnoxC;
+	arc=none smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3CE606A6A1;
-	Wed,  2 Dec 2026 18:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3CE606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BAB0606A32C
+	for <linux-clk@vger.kernel.org>; Wed,  2 Dec 2026 19:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BAB0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Ftn45ANj
-ARC-Seal: i=1; a=rsa-sha256; t=1796236458; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=E8wpmDlJWwS+pMCP2wlfLo8VcerHYIvCsJLH9UMXe6b0GuFifA3zqq6d1KkX159hVv5DVe3TNVvJllM1Zx4aGmMDLmrDktYln46m1KGXNS1riBnHkWMiWHlHShXYe9kO7gTGxRLurl8UQVxK/3VAQJSoWzhEpDrTfwfwNnlFImk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796236458; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=; 
-	b=HCsruwk4jo+UiESBKC2Ky0Ef9HMIkKBvsuGeP/+duLq8OUpG/sVB4fQ5BkZyqmoQhLYLwWoOvgSgb2XYM1EfTqhMFgX5NXh4pR7TTEFaNCnxVeYhxqJP2+LX3vJnmqs4yLo5ROhhQKiB40VM8S3Di/UdchOqP1UsfdF/7sHb7M0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=detlev.casanova@collabora.com;
-	dmarc=pass header.from=<detlev.casanova@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Ftn45ANjqALhNd8YbutPPoAcypx2WzdRJ55Liz4zKqcXoBYmXM0pmMT1+mgPzGOy5WE/aWj3ZmMkJvTvBAclAJ36sydexD2lvc1PNbLNNZo7JNaM2NF/MTZeoysfUr5+XRLkOrmE0tRBCqazmmxnlD+S+Ut8aGIbN03ZfOunKhw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179623645659827.36550352070776;
-	Wed, 2 Dec 2026 10:34:16 -0800 (PST)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Daniel Golle <daniel@makrotopia.org>
-Cc: Paul Kocialkowski <paulk@sys-base.io>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Mehdi Djait <mehdi.djait@linux.intel.com>,
- Gerald Loacker <gerald.loacker@wolfvision.net>,
- Dustin Lundquist <dustin@null-ptr.net>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-clk@vger.kernel.org
-Subject:
- Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder for the
- RV1126
-Date: Wed, 02 Dec 2026 13:34:13 -0500
-Message-ID: <LLbdZnDpR_Ocos6pPUNxeA@collabora.com>
-In-Reply-To: <aw7daSLpIzp5eKtc@makrotopia.org>
-References:
- <cover.1794666330.git.daniel@makrotopia.org>
- <aw7daSLpIzp5eKtc@makrotopia.org>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JBkpnoxC
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso16169494a12.1
+        for <linux-clk@vger.kernel.org>; Wed, 02 Dec 2026 11:03:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796238237; x=1796843037; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jS4/YZazaEEtgNDlZRE+wVf6LJHEbfl3hEmHrmQMmtw=;
+        b=JBkpnoxC/exktxzpv91AJDOTDnCRlRkILpogSw3WudfUPO5gKNVkXxGcaMrmgY0DRc
+         mmFiHwpK5c1Wm7zDhMHwbFxYI2tp8jylX1GaHo6XC32eKm/u7DdpB9SB7VexWaav9gJ8
+         Qn83HPcKGHVlj05luuAhPwenCYOQM56wQN8aj2J9JER9DwL02JLaT/ETtblZnaEQ9tqG
+         7Pys8G+HiudsltdGNzh+/6KuQsW7QwSdRT+XTS0kEW2bwhd9UrEADIvF4Z8Ch2RNNJ9v
+         Pgxoms7w/uSmU7Z+Qf7w2UZu/mkZ9529ian2qFzEdC/MnaAJqazobIZyJwNfXTWeljr/
+         88cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238237; x=1796843037;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jS4/YZazaEEtgNDlZRE+wVf6LJHEbfl3hEmHrmQMmtw=;
+        b=HVOqXITAQ2bgWz6IqVCeIPUlTU+oupgdO3PcIxwJ3znZRbOMBoEARb9xApqe77fNLS
+         Wp1lxycQr3GhFhaFkwZFdKV01FgL4piZ/j/1bC5QkTcHlii0lya7xlkraceKTjEuH6E0
+         fZ2eRDYBtv9r2+p30o6PmEFYGrCcFnBIwp3T3y006laGOQQDeIP+hc9OQ3kaDiDj5qZ5
+         dwuPMyYYDrChXdr3c0kFN4EV8BBV0BEPMqr1AEp7bNtsO+y4WlxCm4XidOPxyBhH4+Kh
+         ysLastVRUVIqW6rFM38bNlgbi+SwJtjAitBipWBaB/8V3wI1tFQPo5YZaqZ6m1b2gEIY
+         QRsA==
+X-Forwarded-Encrypted: i=1; AL+hErFRJ7pT2iq0rZ/Xp2lbl3vEn3xz+KuEP4y57LAC/qIuySuXQaUR3EwAdBbisDXKucksz8ZgXPqIvU8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ir1dWCO9HxpXr1gp5uW8tsx4eMz7YzN/BAqCv9ir7zNd9TP1P
+	u6Np5+2o9HriXQYNueQaStd3DA9Iwi8io8LAMFBN0Fdl2pgZsc75I4enVmgaDNH3T00=
+X-Gm-Gg: AZFdTZfIhMQ03Ii9F54lqN+tJOLXhhd00UPcvi1HX2jkWvjUo2UTsy6KwrYCYQY0jsE
+	e1s05MN6yCiqAa92j011Wifw44q7OaHIK0vFkixS39GEDnPlK3qOHWLP0MvD5fFwih07fpEWxhz
+	nN8eCLL88+92uh+7FsQPa71yJVFADJTFqr5t0D80hEmvGEe59/Wf7G2E9fVgLEZQXDizzZwFdE+
+	wOl0bXUCZFOQPLmkYej/fduoXIETyPWOe1Il1JNE9FMvFnGDPEHPySc4EX81qganbjiyYKT9qNM
+	Otuuq9I2+ydXzm+9Q31wdtvD8QzGSgQWo8ES5Lnacj66RuYZoL7Ty7oJ7Kxsqfp8uI2j91fSG+3
+	Z1Am0MR6Tn9ldwzT8GYNpoojng1IZwykeWeQAzOg2F25mxS3kwYQivwucNrxEVtGNE7gbnAOXYb
+	Kfr1YjTHgJS3HO4EsULbAA9xTG7NJktTudPx9harFGSxfWUUMVhjonZHEctwaeaUiQRzlfZRh7+
+	sXHz00BzBCyTn4yRjUZV4o/m5TCBwRcfnJMJbHbX47dgENL61R3hUhq9u3MQVbv9RaeOlCYgA0c
+	WdyO6cKhL04xpitADH07OwYfHa+QvP1UwYgY+y22Ivq+CgSmK/U/NUptwg6fMp+aBrcDbA==
+X-Received: by 2002:a17:906:88d:b0:c49:91a9:c7e4 with SMTP id a640c23a62f3a-c513ab0430amr2323916966b.27.1796238236837;
+        Wed, 02 Dec 2026 11:03:56 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aeca720sm1369261966b.53.2026.12.02.11.03.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:03:56 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -85,96 +89,58 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before
+ registering notifier
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Thomas Abraham <thomas.ab@samsung.com>, 
+ Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <20261130145138.GB90630@joneslee-mac.roam.internal>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-6-lee@kernel.org>
+ <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+ <20261130145138.GB90630@joneslee-mac.roam.internal>
+Date: Wed, 02 Dec 2026 20:03:48 +0100
+Message-Id: <179623822878.3767986.14190863098513127419.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=889; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=rbwLqRBFMNU7bcPH6+54Ny9ZEAnfGMh8E4lR+27hYKA=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNkC2VPtgiNfTlbLP5Qp0Cn85k1zrqHAkZcObgZBldv/v
+ Eze/vpvRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACZyhYORYUWm0sEf+uf0Dep7
+ vmrZijPt/9R+lmfK45ux65aksc9WimX4X3DvxEWemTv8J3CdY1Bo/KxTHMe3KexepVVWrcd2r7e
+ /mQA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-Hi Daniel,
-
-On Tuesday, 1 December 2026 09:44:57 EST Daniel Golle wrote:
-> Hi Nicolas, Detlev,
+On 2026-11-30 14:51:38+00:00, Lee Jones wrote:
+> On Sun, 29 Nov 2026, Heiko Stuebner wrote:
 > 
-> A follow-up on question 3 of this RFC, after reading the VEPU510
-> thread [1] again. There the deciding criterion was memory protection:
-> an encoder that can confine its DMA through an IOMMU gets the
-> DRM-style driver with Vulkan Video in Mesa, and the V4L2 stateless
-> interface is for hardware that cannot. RKVENC v1 has its own IOMMU
-> (two MMU instances, venc_mmu in patch 5/6), so by that criterion it
-> belongs on your side, not under a V4L2 interface. My cover letter did
-> not take that into account. 
+> > Am Freitag, 27. November 2026, 20:25:29 Mitteleuropäische Normalzeit schrieb Lee Jones:
+> > 
+> > nothing against this patch, but it's interesting that sashiko did not
+> > notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
+> > pattern?
 
-It is not that set in he stone, encoders with an IOMMU can have a v4l2 driver, 
-but the DRM-style driver requires an IOMMU for security reasons.
+Those and the other pre-existing issues can addressed with followups.
+The rockchip changes are the only one that would normally go through a subtree.
 
-That being said, because of how device tree influence the IOMMU subsystem, it 
-is possible that both v4l2 and DRM-style driver can't live together easily, 
-because the DRM-style driver will probably have to manage the IOMMU itself, 
-whereas the v4l2 driver can just rely on the IOMMU subsystem.
+Heiko do you prefer to handle these 2 changes yourself ? it might be best if you
+have other changes for us in this cycle. Otherwise I can pick this up directly.
 
-> So, more precisely than question 3:
 > 
-> 1. Is RKVENC v1 (RV1109/RV1126 "vepu541", RK3566/RK3568 "vepu540") in
->    scope for the DRM and Vulkan Video work, or is that limited to the
->    VEPU5xx generation (VEPU510/VEPU580) for the foreseeable future?
+> I have 59 clk fixes to work my way through.  Perhaps it's one of those?
 
-I see no reason why they wouldn't qualify for the DRM-style driver, as long as 
-they have an IOMMU.
+Awesome. Could you please group those by SoC family for submission ?
+It would help with such questions. Thanks
 
-> 2. If it is in scope: is there a branch or a description of the
->    kernel interface I could start from? The RV1126 back end (register
->    image builder, recovery, devfreq and cooling) would carry over, and
->    I would rather contribute it there than build a V4L2 driver you
->    would then have to retire. One practical point for that path: the
->    RV1126 is a Cortex-A7 camera SoC without a GPU, typically running
->    OpenWrt or Buildroot with GStreamer serving RTSP. Is a GPU-less
->    Vulkan Video device in Mesa something you expect to be practical on
->    such targets?
-
-My current working branch is at [1] (rust kernel driver) and [2] (mesa UMD).
-Make sure to always have both synced as the uAPI is not stable yet. There is a 
-preliminary Variant support (vepu580 + vepu510) in the kernel (same repo but 
-branch detlev/tyr-dev/rkvenc-variants), but not in mesa yet.
-
-Part of the work was to create the mesa vkcodec vulkan video driver, to have 
-an UMD only for video, not linked to any GPU.
-
-The kernel driver manages iommu/clock/power/reset... While mesa translates 
-Vulkan Video commands to register values for each HW.
-
-The interface allows userspace programs to send register values to the driver 
-for writing (the driver also validates values and ranges). Address registers, 
-in the uAPI are passed as BO handle + offset in that BO and the driver 
-translates that to a DMA address.
-
-Userspace is then signalled by a fence when the work is done and gets the 
-register values it requested to be read back (like the output bitstream 
-length)
-
-> 3. If it is not in scope: would a V4L2 driver be acceptable for it?
->    Paul's stateless encoder series needs a second implementation from
->    another vendor [2], and RKVENC v1 would be one; I have offered it to
->    him in that thread [3]. Your concern in [1] was that an exposed API
->    cannot be transitioned later. Without DRM work planned for this
->    block, the V4L2 driver would be its only interface, not an interim
->    one.
-
-As mentioned, there is work (close to an RFC) on the DRM side. Using the DRM 
-subsystem is more future-proof (beacuse of the move of complexity to user-
-space and simpler uAPI to maintain. e.g.: FFMpeg officially still has no support 
-for v4l2 stateless decoder)
-
-> On the rest of the RFC: the Sashiko findings and the Media CI checks
-> are being worked through, the bitstream overflow handling in
-> particular. Question 5 is settled: I have an RK3568 board and will
-> test the vepu540 variant before the next version. The next version
-> waits for your answer here, since it decides its shape.
-> 
-> Dustin, thanks for testing this on the Comet. Noted that your
-> Tested-by covers H.264 only.
-
-Detlev,
-
-[1]: https://gitlab.collabora.com/detlev/linux
-[2]: https://gitlab.freedesktop.org/detlev.c/mesa
-
+-- 
+Jerome
 
