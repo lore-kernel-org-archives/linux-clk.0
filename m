@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293606;
-	b=wyCc8QFMYa2kNdZeng/0kZhMokY6xBCa2yWYliORlQSjNELpcp+A8ZiJjEqRgwmYERBt
-	 X9GOVQVwr9vAyffIfMnUAH60vejg0PA2se9j5TjQ4gHbXCZsWfqg/P/JZE0vBH5Nckk9q
-	 wQRy4vqnb2eJ8NKkCtXvc+W/FTyN4KKv/dgECpzTFWDEVo4Z1bTVn5BrnNmWWYGNZivMb
-	 jnCIwuhJZaDNxpiBxW808HEWwovURUxw8EdbAIiAT2tg40fqIAcvKT+EGTN9Z53+4vsLz
-	 XlSswgGnIo1mkaFz8M3hAIYaNKvteNEOtlCDH9SfIQKB8oJtiANTn3IN1Gqqg6e/ppw==
+	t=1796293752;
+	b=F0Hy069JhodKAl3KRKJOTUe1nMXsRMFauXPqVR/y4GWbjMNYa9lm4fhPQuO8+Et3WIPK
+	 xE13SHFH2O2yQTSOYjEY8ZgjOaodkO3lJ5/X4GcJUwPBPJ+cjKGfrt676izaKZhhKSe52
+	 xj8xracwHqlO4fU3A9MzNoO8kV/nG9+MmsdcCPyxQrVWOBcdj36kPAFYsT4XRh7Xb2PPc
+	 5YsE3v4NtSPbXluVl+Rv/gN5XOg2pcm2kTACHiFN4F/FDvtgtdSDwadvDO+sBN8QEx1L1
+	 oCNTUV9320ZFKOxsdUEq1sAi7tiQFhgJR9G8c5iP1MWgRK5RKLf2Yi5CAEGJKeEHZiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293606;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=k0uiYjRzUVkhVQqpSZ+18wjAmOCWyU13vS/R94ZG3g8=;
-	b=S8BdQxPEyoSr3l7uBXuhx4bP4q8UO7ipz6uwUOfBycLBw0A+5euNk4Q2Zp8c1C+POYIO
-	 qTejvTbs+24uE/JP6m9QU3acV8RPHU4G8AdzEM1/SzS+SgK+4Koyeqvb2i7jnQKW/vXJ5
-	 GeEcVF8s5F8AfTsWv4QdVoL0XGBG+cRZvOKCK+XKHDcvEYNxwSyxOdm8JA54uAElilG0e
-	 2YciIJnufC30VQ30do5vGATGkdi44ud5zy3UEy6GVuIlqTBdl3AOKSv1syiwEGln+1sES
-	 Fgc2GoLTyKX5+dmBYdZxsUJHajo6xInCvd2zgGPGFbXs9w+coyS90vgY/EAEDmKnp1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293752;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:Subject:To:Cc:References:From:Content-Language:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TlscxpZeKkP0vfI5wM7mVHiwmzhKNyJkedQiF2ABKJ8=;
+	b=B8jmmeeM74w8Gmtjervf9Q0qxJWwmA5NJbAy3v0NT4RrPdBRXqB/2N2PpNjXtL8F7etE
+	 7EdOXNqlbmkunYWRAuz+iadE86ySA9ow8U0g8GKTOjXpIs3ru5wezMK2vX85Vfz+lbkqf
+	 rIi4Mu4G3ynTDst2GFdG8XKE255ZRvscquNbx6MykxHmNRCwWfHyrQqSufbdvZpRBH1Uf
+	 KWXWHwFKwLRy7X/8A3faM44Z7Cs9S74gsFIcIzl4PWFNSp8bECmzLMFbcFJDTaSRbObRE
+	 hK8Wk62m9R6+FOdU1fpslvAc3Ezq5FWeAtn+VsGMJFqq7puazPROy86QVp3tFF74lOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ChoNOuwB;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=posteo.net;
+	spf=pass smtp.mailfrom=posteo.net;
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=S6mqng62;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7663B606A32F
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 10:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7663B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D13A5606A32D
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 10:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D13A5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ChoNOuwB
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so14646180a12.1
-        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 02:26:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796293604; x=1796898404; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=k0uiYjRzUVkhVQqpSZ+18wjAmOCWyU13vS/R94ZG3g8=;
-        b=ChoNOuwBR114ihaymPMDEmuA5RuDOB52OrFF/C/KgeCePkNCAr/AI9In/pw99dQNAh
-         tYV2rlcm56hudQ0y1yy3EVQai4dIDAFR672MjY9QMvcTf0QpSIRNTcnblAsunBA6v3o2
-         of6VlUtcXhlGR0iQxlsQijMKfnXsR6nwMyogGqigSH96LzEomwEiEh5pMVyAVpiJfHzv
-         9yjx2yndNgigCj/rNJg+pl/w/I7adQsDAkCslkl4Lil4ltm0lz99g4d01bwL6xIqxiue
-         EcLDmjgYpjNxRGj7GeN9bygnAOGSFFth/HJax9hE1KdxM64Z2P3XSwoNtWbgVAnu0hI7
-         /0UA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293604; x=1796898404;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k0uiYjRzUVkhVQqpSZ+18wjAmOCWyU13vS/R94ZG3g8=;
-        b=0LE+0YQJ3Qgq1/tbnwbYoQ4kWF6TRC+0Iqb4M6DnBiwo16po1OLPv7q461qQ7b1Sou
-         GwpFDkxbHqqTCh2nxY6jp9hiNqePgPg3h4g0mhN4+dx/WceeHiuNPtLTDT+l+TPv2rQV
-         ra+9dO1wOXg79Vz7z4sKayeOpUmW0URTQwJa576hADsHPlpiaomnxE3Z6Ez9ses0aYds
-         b8Qcvupby1zBTKLFr9o1mdq9ZUgFW8F6PVMUViLE82mg98obuwMScuXL5RuqVJ3ejfi+
-         /cwTO6AXfPFgFbt/Wgcx7i6khHC9F3tQs8T/bcqw6YCwaYC3ov3DjN6DM6ZsqK2g1amS
-         le/Q==
-X-Forwarded-Encrypted: i=1; AL+hErG25eZujrijk+GFitPbrk60E1z11EdKZcaIDRohXjBWzt6vrnSzEfD6970vEmpdx3/1Xi3wr+Hew3E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8/CDKYNpDxyF2m1Qv9ijOnj07hFrPopOgjDUFtMmf1YBxo7kO
-	b8y8ozPV/cRWxFgwwaQ6m/yOAo+AsnYI8mVurqyCpU6XOT7kqrh3OgfkIZMRcTF8CP0=
-X-Gm-Gg: AZFdTZchx9X0EOiGd7kDr7FldHRA+wBSk99Xu7/ziBwBMBaKpidNVGUAJNtOn5wHooP
-	a/mVqGFqXlONP9exp6ZD52RWMjUFdGqKsQ3lzfxOyXGC8CRSig0TmLsj2YXDw7MhxbiS/JPHi7L
-	nn1WUhDtTm9SuuVoQBPBjgvV/Mw/hfVIR/GM7hMqKjwKthybsn5KRCJ6V38g9LgZcmH30ZawSqC
-	S5lG9Fkm4YTMjP+TJFGZo0ByhWnGpSISyKdUI0Lp9odcBBndKtOqH6u1TP8m5WmIM/Q6axXaVu5
-	37QmzEu8KBJCL8LkbuhV+Ejy2TxjGzh3rvZp2geQ2REOqcUGg1P8/tvGFHmJvEpw+fCQnV3FQ13
-	Q6/dpnwLKC/elLP15o0C7+ecYy9sR17EM7xx+q+pJbQ4nPgLqsUzEiQIni7LLXMIH8yHxoeCzGA
-	fqNjXSWFT1HQY6Vm+vKVLbVefr8OkvAz1iPAxpIO1869KEIRUeCVJleCxDxoxK4+giEIi3O5XVo
-	YuxFEF9dpZXl2rK4jpoyee3BtWHksXTf3Fb1XPcHU4R9lpjGoJbkodaA4pLqWQzr6cOfytjMTxg
-	xVZxZ0qiIF0WolQCS24yF+kt3BsMkspcPh629mApsYKFLN0B
-X-Received: by 2002:a05:6402:5486:b0:6bb:33c1:ccee with SMTP id 4fb4d7f45d1cf-6bb33c1cfbemr19252938a12.14.1796293603895;
-        Thu, 03 Dec 2026 02:26:43 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba6f8fa5b9sm16008302a12.37.2026.12.03.02.26.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:26:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=S6mqng62
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 70CE3240103
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 11:29:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1796293743;
+	bh=TlscxpZeKkP0vfI5wM7mVHiwmzhKNyJkedQiF2ABKJ8=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=S6mqng62BzN5ol+NZwb4+gYomUeb0T3o59QPcbguoVyqyJuJKO5eFbljvW9bKyvSK
+	 3EVGftayUd2V2VdhYLxF5dgGd7DO6X2nTqxf5I6aXF3x6A3NWMzuQyb/LufcPZA2RG
+	 B9P0BqumSnH8/If++K2DbuSiPYmmRGX2n3QTfU9yOIHx6JMclwOOM9AIOHcsOo2GDn
+	 f1QmM8KHEi7MsCwiLl7qs+9SyYb9Eab0ty8fJkk2q6ivSt7XSIVufn4uiXVRARD2QB
+	 b2R6rt7PlI2gpca+Dt1WbM0ArlDQS4MiCrNQXuMRZV42JOP26fwPTbRQJOq/sXxXXU
+	 ZkDCHgkR8xRZA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jg9pN4L4cz9rxW;
+	Thu,  3 Dec 2026 11:29:00 +0100 (CET)
+Message-ID: <cebd31b1-a246-4c58-8a97-f784a0c612dd@posteo.net>
+Date: Thu, 03 Dec 2026 10:29:02 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -89,81 +61,134 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/3] clk: allow a clk_hw to be registered again
- after unregistering it
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Joshua Covington <joshuacov@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrea della Porta <andrea.porta@suse.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, linux-clk@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <20261124231751.83938-2-joshuacov@gmail.com>
-References: <20261124231751.83938-1-joshuacov@gmail.com>
- <20261124231751.83938-2-joshuacov@gmail.com>
-Date: Thu, 03 Dec 2026 11:26:39 +0100
-Message-Id: <179629359981.3767986.8254684000680163977.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2477; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=ivvwoIBh3BHqQYwq/WZbw4vhNp0RIIWrAJY1XG7Ul9M=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCzo8M42ZVZLZFOD6cGOlsulSWe+/+Hbye2y6VfHMyE
- fLjeWbaUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgImcXcvI0Py/WbxZaOHljZO3
- WB/r/Jawecrfx/+UUi6KzJJ6Ij3zmwnDP8t7ivOes8r1Wor5TPRjm64eKB+QN/lq6YtTLGfCi9+
- X8wMA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
+ support
+To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261130170352.12853-1-jszhang@kernel.org>
+ <20261130170352.12853-8-jszhang@kernel.org>
+From: Richard GENOUD <richard.genoud@posteo.net>
+Content-Language: en-US, fr
+In-Reply-To: <20261130170352.12853-8-jszhang@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> __clk_register() sets hw->init to NULL, and clk_unregister() leaves
-> hw->core and hw->clk pointing to the clk_core and clk it is about to
-> release. A driver with statically allocated clk_hw structures can
-> therefore not register them again, e.g. when its device is unbound and
-> bound again. The second registration has no init data and oopses. A
-> clk_parent_data.hw reference to such a clk_hw also resolves to the
-> freed clk_core of the previous registration.
+Hi Jisheng,
+
+Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
+> Support the SoC and MCU reset controls exposed by the SL2610 system
+> controllers. Match the MFD-created platform devices, use the parent
+> syscon regmap and register each reset provider against the parent DT node.
 > 
-> Keep the init pointer in the clk_core, and put it back into the clk_hw
-> when the registration fails and when the clock is unregistered. Init
-> data on the stack of the registering function is gone by the time the
-> clock is unregistered, so leave hw->init NULL in that case. This has to
-> be checked at registration, as object_is_on_stack() only looks at the
-> stack of the current task. Also clear hw->core and hw->clk on
-> unregistration, so that a reference to an unregistered clk_hw is
-> treated as an orphan.
+> Handle both pulse resets and sticky resets with assert/deassert controls.
 > 
-> Fixes: 0214f33c4e0e ("clk: Overwrite clk_hw::init with NULL during clk_register()")
-> Link: https://lore.kernel.org/all/179545567027.246915.947299820828330388.b4-review@b4/
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Brian Masney <masneyb@kernel.org>
-> Signed-off-by: Brian Masney <masneyb@kernel.org>
-> Signed-off-by: Joshua Covington <joshuacov@gmail.com>
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>   drivers/reset/Kconfig        |  13 ++
+>   drivers/reset/Makefile       |   1 +
+>   drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
+>   3 files changed, 238 insertions(+)
+>   create mode 100644 drivers/reset/reset-sl2610.c
+> 
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c698a95f..981d3ec29595 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -358,6 +358,19 @@ config RESET_SUNXI
+>   	help
+>   	  This enables the reset driver for Allwinner SoCs.
+>   
+> +config RESET_SL2610
+> +	tristate "Synaptics SL2610 Reset Driver"
+> +	depends on ARCH_BERLIN || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+> +	depends on MFD_SL2610_SYSCON
+> +	help
+> +	  Support the reset controllers in the SoC and MCU system control
+> +	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset lines
+> +	  are supported.
+> +
+> +	  To compile this driver as a module, choose M here. The module will
+> +	  be called reset-sl2610.
+> +
+>   config RESET_TENSTORRENT_ATLANTIS
+>   	tristate "Tenstorrent atlantis reset driver"
+>   	depends on ARCH_TENSTORRENT || COMPILE_TEST
+> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+> index 489fafd6bbe3..d28276a4f2ea 100644
+> --- a/drivers/reset/Makefile
+> +++ b/drivers/reset/Makefile
+> @@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
+>   obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
+>   obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
+>   obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
+> +obj-$(CONFIG_RESET_SL2610) += reset-sl2610.o
+>   obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
+>   obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
+>   obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
+> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+> new file mode 100644
+> index 000000000000..dc55a05d29d8
+> --- /dev/null
+> +++ b/drivers/reset/reset-sl2610.c
+> @@ -0,0 +1,224 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (C) 2026 Synaptics Incorporated
+> + *
+> + * Synaptics SL2610 reset driver
+> + *
+> + * Author: Jisheng Zhang <jszhang@kernel.org>
+> + */
+> +
 
-I understand what you are fixing here but it feels like we are not addressing the
-actual problem here, more hiding it under more complexity. It also eats more memory
-for every single clock on every platforms, for something we could still be storing
-elsewhere.
+[...]
 
-The problem is clk_hw stores data it really should not. Because it should
-not, CCF poison it to make sure nobody does uses it afterward.
+> +
+> +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
+> +			       unsigned long id)
+> +{
+> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+> +
+> +	if (!cfg->sticky)
+> +		return -ENOTSUPP;
 
-IMO, the short term solution to the problem explained in this series is to
-stop poisoning the init data in clk_hw. The framework did not allocate the
-data, arguably it should not be wrecking it on purpose or otherwise touch it.
-Just leave it be.
+Prefer EOPNOTSUPP over ENOTSUPP
 
-We should however put clear comment/warning that provider driver should NOT
-be using that or count on it being valid.
+> +
+> +	return regmap_clear_bits(priv->regmap, cfg->reg, cfg->bit);
+> +}
+> +
+> +static int sl2610_reset_deassert(struct reset_controller_dev *rcdev,
+> +				 unsigned long id)
+> +{
+> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+> +
+> +	if (!cfg->sticky)
+> +		return 0;
+> +
+> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
+> +}
+> +
+> +static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
+> +			      unsigned long id)
+> +{
+> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+> +
+> +	if (cfg->sticky)
+> +		return -ENOTSUPP;
+ditto
 
-We could maybe teach sashiko to pick up on this in reviews
-
-The longer term solution would be stop it storing altogther. I think that
-would mean adding a new registration API that takes the init data as parameter
-and provide the clk_hw in return ... them slowly convert everything, then drop it.
-
--- 
-Jerome
 
