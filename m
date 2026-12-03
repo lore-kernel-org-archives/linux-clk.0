@@ -1,85 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315805;
-	b=4+jn4PFnAqCb3nCi5PRLWAABj5+BFzPfWoY7Qk00vrKhDb17LGdhO+29qzGo4QX2HQIZ
-	 hbvdcgA7xrhskqmNZc6dTtOr48eiG0dJpotXamjSYfZhtcGxyXQeDrD76RVxaC9gRVv1K
-	 FHq8HX2c00VPZBRh0t5bl6EkQY9c5cpDxRCs0yYcuV8FYjyF8KeaQMzW7fmNvrYiKEMfN
-	 RPBLFZTXwdZX+ASTLc5oZQxVkuWvZGumfPVOp5kqJjJWi/wEIOkIDJ8pehV7uIylnVfr3
-	 k0RwNp1NXa6FJmmBmZVddr3Cn6ug7yJsMj3BSZc8msRiDt5+uvXDBIx/00jTTHEeicw==
+	t=1796316776;
+	b=20zcYzW9Z8FV1t5tdC+cYayz4eIFtBFDhFmYj9dKEnczkJBRqjXiRJu5/jRQcfd+bI72
+	 hxlWZdYDT2XeTuTrSdxTn93FpSY4nB2omJfxttPFqvvpGxODwESNHFoife17BEhxAnMit
+	 k14tMfI6tv/EXeFvpR8Pw0SLFazEgTD1TSnKFdkmct/IyW419+LpqQBVsIJNgjNxBRTQO
+	 4bXHTuG6DzgZNI9ms4NqrvdxXW+vVxUsT3shwoygTI/KHLiV3xj68MeRH7gfVaXnNqQ9I
+	 LePtWNMs8bXvIwUBt27rPWvSKZuEZ0NVcHu68W//rItZDcXkjQP5mV6L2rwwvVmysiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315805;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=ouVv+tAgryDJVyboqIKKoBnRc6d+NaBzvkPCLgs8NHw=;
-	b=x0WgDWYrPhoNOj3+uFsyHFOUov6c8h0cASiFQSf+CM8gXXIxmPpDKzjPI6r+c8B9N9zB
-	 OVfiwQqQHUOJ8Y4a3cvIPfpYC/mr59Qn9Uj60X+0Qnn2oXgpPZOEBgWTz0nv8J8TUJpI2
-	 ViA2Ud5j/sOLYaRSe3BujTdH4gfx3PJKbuQuo8SzNqp2Rq+uNA67vmMReYA5y3a1pE/6a
-	 Omnf+o44uaOwF4Dt31ljEN3joYul/IwMo9pITLWqxEcXutgErFPt4nxwiv6L/z8zBss8q
-	 UJP7nj9fw5SS1hBXlElmRSjTQGkri08gxvH9HXLBmWSMUC2xpZTQEJWlHFWNLaDe57Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316776;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=;
+	b=dZsa/SU9+rC8OSpDygftoy5WRi/JI1ACXOWBNsAGmmahnMeKMhbz56Y7Aqe96HB2d2qe
+	 qL6sxpmW4cI758hZzOp/CKZ3zKrRDlx1H3zN7mqM93RrPD7k1chm+iSiBA+veQsxvP3hI
+	 QHNKAEt5sNO6cIUAhG95VsTE8DEx9xqxytZem/9zAAhSdBaiEA14VEyLSzJSTFLfl9d/4
+	 /staUXXQVridwTcDshhWL9lhL5bbRyHwJHAtn34x5NfYGrWU5vCCWmGCvq28KSgQ1hk76
+	 CN/OijTY58K1EimprSVXvSPwsiiqMXeZgwx2HKJpR2D3k3GEU99j/vv0fwG1qepz+xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="I/KeMoJR";
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DE8606A32D
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 16:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85DE8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705EA606A32F
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 16:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 705EA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=I/KeMoJR
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so57930f8f.0
-        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 08:36:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796315803; x=1796920603; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ouVv+tAgryDJVyboqIKKoBnRc6d+NaBzvkPCLgs8NHw=;
-        b=I/KeMoJRYEPbcyEUmPMSaQK5zyPeGrXy+IRka+8UCN3hw0E1FzP/cULOSpXGCejBK5
-         gttL5VtGvHVvbs69FNW1LDEOsLK9fvsuKLnYADFhQxFZ5xQ4QoOB7HC3eoG8M3kN40rI
-         +E/HOLUXMNJXStERo5AkJr45jqkBl0p2cqBf81MPsEGMHwi3kHdWgmEG3pgRE6Sw2X63
-         jWJ/O85nR5g12xAPuz9Hn4D3Auw1O1W2axub23lVuMa+gBt3s2uLACtGBkcKXTfbAUjk
-         hl6yjA87c3gEhS0KN03llzUuXf0zO8k3GXBUrwq2BxKLuQ+kuMET+Hg8SJOiLq6TkbHZ
-         F0bA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315803; x=1796920603;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ouVv+tAgryDJVyboqIKKoBnRc6d+NaBzvkPCLgs8NHw=;
-        b=kxhlzSrw2ZgDqotNf4R84JOgEHuTkThWp8p/dqmDMmPm+T4BC6gs0W9YXF2yG44rXd
-         /1ub20jwJm9P71jOLnNBwlgrcOdQ24FkLy5sD35gaRMYLQKy6/Onm9OO4qqOLzdcZnDb
-         E2ICypt9j9xxIPzukJljdFO4pea4XHFEq0TQi9/LISl4lzng3iJRNQV5gfKj9xpbzSKR
-         fMl1hKnp2CcJw/j0Sd44Bu3HUhGksrossGWLPXEGHGkRmqPUCxQutYgbQlBjeRYBXcF3
-         /UR3w4IutOup10QGfCNpLLfGwyGRi4kcWug3wQnntSQ1APn0ahb3fTrj7/DLu5T2lCWS
-         VoHQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAF4T1hzmwJpstHds3SSoaCoMIm/+IZt3cupTiuYGgizbsLV66vko+/x77i0fgQbvMUsN2vvfRA6c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93dRiMMFOSyJoVNtmdZ8+VqK1s5xHhyOiPT6MvAcGxaF2e+Vh5
-	iMLK3bzqVSBXe163keDsZ0tAIqBPseNBWMOGJhItDcOO46evPIEOL5+4VHgzdXGgnBk=
-X-Gm-Gg: AZFdTZdxHVfCajk5LjVHx47wsaS/sIDb8DcPSTMRj/czwlWn1G5RMJFSqtZsFHthaS3
-	KGWRjm9juDCc0nzSAJkcw6ladocsHz2/PS/kBkPZLB+gNhIW4+bnCgUfYo28r/uOc2ui/VIGJut
-	/KJDSQ7slVtSdAR3WnxF8XAYgv8o+mqBd7KB2DHuVdE5cBO/4ewQoaZ9bJoCVUm9O8WcI/f5U9F
-	N/AIYhnG78PpAwRdPnlhF6QclqfYcHfGMuLspkJFwkMNuowGWXCxnNj0BSMa20+o8sg8Rq5ECa9
-	CnVXLFW0nWt8ocB8RMglmSgYAqINdqnnJyeU98QWzEqLA2oH5T5dAhcQCQjgJIZC3yf5zn98rV4
-	L5odf0JllqKjzoM+hsDcB6v81+JsAx3AyDxvHd9/6QG0Y+3tL4NvF2tJ5qGnfT7vlIyDiaVGXEe
-	nGuARgPOW2rZfVnT2hJ64gqsqL6QWtZZH8vpDtCUPmQBOEIMNTbqi6EVSWWOwQe486FaQ7joxLH
-	mDFjNAFjjbsa+QDpAAS2I5MPTmUuMcAdGoxbcb56lTk26WSEEkiCWu2y7zM7toM/Pb8W6yJs1UN
-	zQ3zzLqo23qhyudjB99CfKlSVgNTEKGWdw==
-X-Received: by 2002:a05:600c:4f42:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bb8881c726mr1115336705e9.5.1796315802665;
-        Thu, 03 Dec 2026 08:36:42 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906cdcc1sm787713125e9.2.2026.12.03.08.36.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:36:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 81954138034D
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 11:52:55 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:52:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796316763;
+	 x=1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=
+	EnLSCWQSwZAE+DO6Ws2UrM3FNbv40eFmjGLqf98tmxerfR5+HHQ4OKNHC4ve2uaG
+	oTzMBWMOQJunF9lSOIgcGdspOeoCPIR9kEuy5ku7gWiRU6voVACKMJiK0RRoqr4p
+	K6CeJgD2FmZYjdkuJ0J5cDZqThhT4CkjifJxRuvE9VajVPBhuIY3cyogoj4VetIP
+	hBzaHnKHu89ELnBiXfDJUDaw/FuFik1ahQfYkjB793KPyWDHvCiboq53KNNnsKDO
+	z/7JCeonUrgncD9gqsveYwRhyfsiy2FsIqVOsMHgT9wKYRBK5HseqWySY4UHbkai
+	8aCrnbXa59T2862XXqA32Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796316763; x=
+	1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=v
+	XlonQ8gSAvVjFw1magjXlhswN4X0gJF6nQi9t0zuoz14XYYTzDYbaWBB2XQTkuFq
+	HdDdKN2G2HbXkdJ1cf5LaUR3/J9avUFMRHZUaI+Pe3aljmOhFxwls6LOYyNd9HSW
+	CbSchvZDZNHF04xbf/LUwbCwpwZZLzQ2C55d21jsc8jqkiIAzxCpZ9sDiGCY93x4
+	uZ84S8DBlOpV3Zw0FCF/vj3eV8vTu1dizDxb5c66Ke32a8lhASWUPv6n3s+FQmmQ
+	5/8qZvh0mhllnF7KJ6yW/CMy+tVlIfT981Z6lx3sedRp5kEPq7PuNOPgwWrEVA+7
+	TH4p4tIyuS3OvXnHAJXIQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796316763; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:FgE443cArLzRyjk/em+/WeGeqkIfo9hGwhBZ0a3AeWKktgi
+	mdLexnlzyZdXi4gUKeI2/Pl9uGuj/W6JDsAUFsGduS2mQFhnAPsNILeCiiOEPp0B
+	gdSpGID9ZYSicPpfhov/CH4WmWP8ZNmpjliOxulSaSfl1SCzQE07QMZVICWtoBDE
+	zxlszrBLEFjcoexBl6ei6MvPI9ymVsXcMVOG/yuaN1ivgHBTYus3b7VwjVBQoBbU
+	ugBIfVjNT1T6xFnos2XEa+XNyXqFghOkHcta1/cg08gRkSYUeDW6Lnx5pKfhi2NX
+	VDQHv32Vo3eh/x6S2E1H3s/SJLee5u6gPpsd2kA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:AIMNFGTctraCDECSS/N/FwJgB8JBqEVAcrz+5ZUUUUg=:sBBx2j4w0SbHmBZy0VtPXp6HNcTySQszWqBvYubR6no=;
+X-ME-Sender: <xms:U54Razaq2QwYnlRMD5KjkinPcLHW_ZXfuRHpnD85cQGPmZIVlnwcxQ>
+    <xme:U54Ra9PQ8KCdKUbMvPmTaLle1gobQGUQIPtlYza3vJbF9TMjdZ2wuCCPb8BwfV3Dw
+    mq2x0gsQ9GFZhnMBjTuxvkrZX9zqDa2pTxW7rSvspG0cIiGZuKLIEy5>
+X-ME-Proxy-Cause: dmFkZTEH7NCzc8dxVj5aI1tEGlRTxCqv9NdeSr8OJDZABVtxTddkHCZHOMW0ZuZxMtHGFr
+    Oy+4Z9DmQLDNAGSq6oS4mG2kdEDvG40YYwtsrLlkfNL7glzZp50JrFKv+zEipwXzzBzwQX
+    o6rKqy1HfVfGuBr/xSo0PTi67Bve+uETa0LxoFQyX9A8QqHK5PW3ibRV94a9cd2CwXmAiA
+    eIXee+Inrnvrl9bElC7tD4QEeZBssU1mGAxhQa6plZYWIhiaq/9DRW06c12O9RhX+bqb73
+    5idn4nlA+CrsJzLm9qnLh2GRMD9nKq0v+lAxtEbDxn2Ur/VpfL/nA5ubZLk+P3FUjkO4TN
+    DXGPYJMNpRh+sz+EsqtcoWiXGoE2xTL5UY7CyK95H9dU5s49E3/5pbPG77e6m0tV5+6cCG
+    ipcjKzaMRLx1BRp44IIcHk9viO2gum5Rk1UyKZpmS75cTn/l7O/MbhvuPMuIY4quhxGUr8
+    p7ep3el3OHI1AZIM1XqO+ZX0/aUUcg9EeyjrR+f7y4FANf0PPKBF1xcXcOFqwFPJhy1WXs
+    efbvN0zRniyTbABjgvhmvvDn8B0fr89m/0MYSrdj7AtFnKt7YNHrNwq+l6Bl4+8b2suA7C
+    cdC+9nbPaPvxVppZSXdq22izNIK7xCRg6txTW8JXWq3aCiAp/1xuJWFBeRXQ
+X-ME-Proxy: <xmx:V54Ra7BlopKpSA9OWqY5ZAauZf5wMzD2FiUr7RMGk4LfiVF0KEDqTw>
+    <xmx:V54Rayu_5PEwFeg5Gu6hLjSc2Xuu_ccdIWZBTR-N5KG2x6lz58U7cA>
+    <xmx:V54Ra3DxhOxT5yxZc8RSmNfCpxBdS3MBhCn00GhaTNf0l4jBPOxF5w>
+    <xmx:V54Ra3LwEFWx2Kn9zo988Y8oz-1m3T6FUsYkjzdFk6Qql_6-kn8iMw>
+    <xmx:W54Ra3ribcRfMmDwKBC1RL9cacrNROS9wqKse6ApeNrTNp7BLZbLTfOE>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id A5172F8009C; Thu,  3 Dec 2026 11:52:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -89,69 +115,62 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AKN9Nm8pr6Uk
+Date: Thu, 03 Dec 2026 17:52:15 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Ulf Hansson" <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ "Sudeep Holla" <sudeep.holla@kernel.org>,
+ "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
+ "Vinod Koul" <vkoul@kernel.org>,
+ "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Kevin Hilman" <khilman@baylibre.com>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
+ =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+ "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ "Cristian Marussi" <cristian.marussi@arm.com>
+Message-Id: <49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com>
+In-Reply-To: <aw_55_fD-XbwhzjA@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
+ <aw_55_fD-XbwhzjA@ninjato>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/3] clk: allow a clk_hw to be registered again
- after unregistering it
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Joshua Covington <joshuacov@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <masneyb@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrea della Porta <andrea.porta@suse.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, linux-clk@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261203151954.139565-1-joshuacov@gmail.com>
-References: <20261124231751.83938-1-joshuacov@gmail.com>
- <20261124231751.83938-2-joshuacov@gmail.com>
- <179629359981.3767986.8254684000680163977.b4-review@b4>
- <20261203151954.139565-1-joshuacov@gmail.com>
-Date: Thu, 03 Dec 2026 17:36:41 +0100
-Message-Id: <179631580115.3767986.8710364303949635390.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1649; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=ELCJjgP5INq6Zu3QPoeAmHjBPJOzIJP0LfpEoLwM53E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCs2a+/8Ief53pYvJ6FYnn7rOO3F0mvuBg7HvW72Vnf
- NI+ZTmmdZSyMIhxMciKKbLUcFeLv5PU+jJrus5tmDmsTCBDGLg4BWAi1usZGe4dNZkhtUzwx1cR
- swuyHf+OxgZrHthRJn9lUX7fpA8n2J0ZGd6cF779n++33ZmJKx5IWc7bzcf91z3b4E+DwISPtT2
- rPDgB
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On 2026-12-03 15:19 +0000, Joshua Covington wrote:
-> Hi Jerome,
-> 
-> Thanks for the review.
-> 
-> On Thu, Dec 03, 2026 at 11:26:39AM +0100, Jerome Brunet wrote:
-> > IMO, the short term solution to the problem explained in this series is to
-> > stop poisoning the init data in clk_hw. The framework did not allocate the
-> > data, arguably it should not be wrecking it on purpose or otherwise touch it.
-> > Just leave it be.
-> >
-> > We should however put clear comment/warning that provider driver should NOT
-> > be using that or count on it being valid.
-> 
-> That works for me, and it will remove the new clk_core member and the
-> object_is_on_stack() check. So far I have tried it on top of v3, with
-> __clk_register() no longer clearing hw->init. The tests for registering
-> again after unregistration and after a failed registration pass. In v4
-> I will also add to the clk_hw kernel-doc that providers must not use
-> @init after registration, as it may point to init data that is gone.
-> 
-> The other half of the patch still needs to stay, though. clk_unregister()
-> leaves hw->core and hw->clk pointing to the clk_core and clk it
-> releases. Without clearing them, a clk_parent_data.hw reference to an
-> unregistered clk_hw resolves to the freed clk_core, and KASAN reports a
-> slab-use-after-free in __clk_register() in the parent test. That part
-> costs no memory, so I would keep it.
+On Wed, Dec 2, 2026, at 11:58, Wolfram Sang wrote:
+>> > Dependencies and merge strategy:
+>> >   - A targets the renesas-clk tree,
+>> >   - C depends on B, so both target the pmdomain tree,
+>> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
+>> >     postponed.
+>> 
+>> Are you happy to take patches 6-13 through the pmdomain tree?
+>> Thanks a lot!
+>
+> Agreed, these patches are good-to-go from my side as well!
 
-I'm not too the sure the WARN() condition is needed though.
-It is very late for such a consistency check and what it is checking should
-be guaranteed by the registration code, no ? Can't we just skip the check ?
+FTR, I have queued patches 1-5 in renesas-clk for v7.5 (with a few
+more r8a78000_cpg_-prefixes added where it made sense).
 
--- 
-Jerome
+Gr{oetje,eeting}s,
 
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
