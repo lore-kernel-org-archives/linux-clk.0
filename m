@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796309808;
-	b=VQg8+LrwAGTl61Jw/brqpoNcQuxKLMWTtXL/qRUxTCJoqWJKjVyLdK+JJHGtzeVd/FLg
-	 +HcDjUUDpYnubj0mQrkr52frpuImf9c4LPAzPKZa26iPISaCYgsH7xpHwXukaoLfbXp0J
-	 EeL+vWHn7CrTvh1uw1oQzHoBTwRtSabMKeIqf0D3afLSU+j0lCWpy67vhSPXrggT6WhFV
-	 7DPS+wdROkLHMau51y3LBYeOX/jJEiEJP+Koq5/YhkatwsN/WPIIbKeR+jU+RocyJxXeK
-	 /SRBpt8VodSlOVGppV/LkwdVwQGN0JsaRv4TCCJn1D8bKrjO8/2kHF2XYtihsYVFEDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309808;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
-	b=IEZsUaRS4F/1Mej/oY+inpzbeQJ9NO/Vp6cQIcIpAIMYLNTWtnMK1fYRGAwIpucYbXwc
-	 hP2g66Q9nt6EjuB/f0cYHZT4uLaSmLY9xMWNesJmq0j/f/wwj8eVCIxaTb6Ca7m5W5Cd0
-	 m6ge7rCs6HmpNwuaef26ljloAGG5iB20jbfdIH5eWcg7UvTouta509A4Li2F9OJsBNu6b
-	 thXF+GvNR6BpdKvGUwMGkGD9JJJEVp+MKL6KG15VsWWJTuHMp1/2kkkROQD4mFmvRdr2U
-	 JWgN2qKD1tGbxakI1Exf1ZN8EiPPNksfLXyXNX0Rs1VFud6P9v6xoWSGON1SogtXhvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gdmy6HJK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796310136;
+	b=ehvhoY0hXlspFVr00odyevmbD+X8T3PTOcGpFPNWT1xfG0+bO38xWiauGTiUnwh929Py
+	 3wCMD0C0HO/PnptETHEDNr7RdVi3zzqOftxcTJLcKKGXnhCuwU9P9kIGQccYqVRj22nUx
+	 0+tuM2k6UlX1tJdM0X8kOCBwgOWoKsqkKn7k/KDc29S4lzAcRePn2pnIr0p261y9AAzt2
+	 2Xaof1ejRWgAtwF1+8VxP7Psi3C0r4ZS/dCPniSqbyZjdDnpbJgHxi0hdCpyMNVvHtNam
+	 iwULMqh4QVAa48ZX4RorrYE5sg0wXJPHr3tbKQWeGAuJLgEZ0ZdzZ6w/DaDKxoG0HVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310136;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
+	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ccOlJsaxB0b503a+eLk/szcnGJLlnjrRtOSOJkQUXVs=;
+	b=GX18KK41CFVgDMFDJQr5u+8sIA7ETDfx7nzffigmHoPerSLa/eMwVKG/ipcwrOlEbivh
+	 rnbQ5t4aYs2PoqpKkJIxshQFqVkakteOWWgtV4YeRnwK47A3GA9y5WQcqhUo09KCuBzvk
+	 kyI4MHNpuDcJi4wr+WbOhU5xjAB6cz4/V3rZLREzINi/HuzD0sWkX9KCbRV5t9eCK7gJf
+	 wwlDqHTwa0wlTVc0SW80OzP4xxuFYIDyzqKJ5uOg8x1kgcR4KX92FkD9BXT1CRDh+NpMU
+	 LL82QhShuxLIzsexsSHXKA4nbM8tmUY/li6WZVVr584Z5zoC2l6Nzwkb+qfbcu0RLEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdhjjLQc;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A741606A322;
-	Thu,  3 Dec 2026 14:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A741606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAB9606A690;
+	Thu,  3 Dec 2026 15:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EAB9606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gdmy6HJK
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C67E8201923;
-	Thu, 03 Dec 2026 15:56:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796309800;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
-	b=Gdmy6HJK+9yKsAucvpLMLOiOti8hEsqXFK+MKxYBJj92LKxGVGoZabh18zXMeccJ/gJKqp
-	kB8Xghexm/008y/sZfwAG326+Q+k1g2KM1u5AM6+y02eTxM+qDR9MSdoX+lmzYhwPN1/oI
-	Wm7Fjh8qcdhMH34agOTU9SagCf1mHmuYkUiA/ccchTQoBlCKakXQd7667pCqTQvldjhTm2
-	BR6SSYIvy5thgHJWLv7A1VALk+atQgdOsvHTbawcKk2QMd6oaDKFMepBtPPK9BEGSqHzAH
-	yJH0f3qD/wijhGis885TUugzUUKh4iVtZUqI9AvviKysUpS9V3gaZrYmgpIqQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796309800;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
-	b=QVMu3CkLllTiFb2Qf+wITTaufISOBWZS9t3mzupAG0KxBTHe+SfVb+xLNre83/AUXxbo53
-	3+CrjOTclAWeY7jEiKgLm9p4hIaKJV4+d7Vfc8PTDkwL85QaSD78lx21h8uKet0NjcPna1
-	pxsCHMOe9N8d7ssVYvC87ofzPRquvos+Sgwwh6iJu9fQoyfejD2Fjqp5PQfZXFPbA3dvHg
-	xsZqoUjVYlFmjhGXL4eONpCpiNr1OTbhJ7vI/pZ8HS5clJZJdBIV3QgsbquOGTozN1Rz2W
-	n4BchH10NLwAlXVa0eYyJidoaFEHfYFET8+m61Oq+Qy6nYf23bY8WuZQ/7qyfg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796309800; a=rsa-sha256;
-	cv=none;
-	b=MZFnmNEblmMRl2lJOXGU4BpJs/LzlDOWcGAR87AUYvG2vL1wwTzCqNhjr/KHaQLS8R5Vq1
-	VBZsEQM7g8dSsLvpLoZagiCYOOqGZXZh+dlSqocjBchlMKTJgIlgIrrJXW8LSBPu86z9ZN
-	BINQGyjT7YygUtvy1WR91JMUNC2KjzmzIY8P2+3ZckzweIYFfdVtj1Yipp9ULh4J5cG46I
-	IAU2oO0xKb4YQP+DyBK2kp2B4YmMu12BZbybr5SRF82+1EHzcXL5L3AuwLK3foy0cog9hP
-	G6ba86QpLszFitKv9VLd7hsFlKuEK8JUHwjM2fAcZmt8UzmvptfHV2Z7ITvZ2A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-Message-ID: <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
-Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
- bmasney+clk@redhat.com, 	jbrunet+clk@baylibre.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, 	andersson@kernel.org,
- konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, 
-	gregkh@linuxfoundation.org, daniel@riscstar.com,
- mohd.anwar@oss.qualcomm.com, 	lorenzo.bianconi@oss.qualcomm.com,
- fabrice.gasnier@foss.st.com, 	alexandre.torgue@foss.st.com,
- marex@nabladev.com, 	changhuang.liang@starfivetech.com,
- linux-clk@vger.kernel.org, 	devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 15:56:40 +0100
-In-Reply-To: <179630588443.3767986.11954138491151588195.b4-reply@b4>
-References: <20261201160810.2422466-1-elder@riscstar.com>
-	 <20261201160810.2422466-4-elder@riscstar.com>
-	 <177dec54772e01a5ee48feaf27fc600f7fd4708d.camel@pengutronix.de>
-	 <179630588443.3767986.11954138491151588195.b4-reply@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdhjjLQc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796310136; x=1827846136;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=Eipe5V1WNlhaa9j50Y/OVKjZGyNzcv/t7K0Pehhg/7M=;
+  b=FdhjjLQcVgM5ach1/D950zeGrEb33MdrmVuCM8IUDEJevk2B1UXbpoXz
+   Zj7P+Lk9stm2nxUawb/QX8WTmCx6JotMiwTdh2zgdScR3HZs2ojWenEJv
+   01JPADfiClRg4igLwVkpJaFPqHhnynozdoM/Qu8wCHTRTChovwq/BzJzp
+   Yr4eo07FZzcIa/Sy2A/NYbEu4fNkUniJY/hOhVqBbkXfxvbu2e1VV99bG
+   8q+RwAn0QxFughPpS4ySsTKvD85PmiEZBO+vrioc49gdecsGIE7RiJYiz
+   ZuO3fj1DUHqbz+FC6jx5DG6ClUldF+ImFe6kF99UEmMkpnCda7ifSUaRz
+   Q==;
+X-CSE-ConnectionGUID: ygs/BiSXSKScQjjzSPozjw==
+X-CSE-MsgGUID: plJcLvBUSlW+jh7tbOWTig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="16096"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="16096"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:02:14 -0800
+X-CSE-ConnectionGUID: FVPLk6hTTGms7qsldCvzOQ==
+X-CSE-MsgGUID: l0mzNf2tQ5WRbypQh+LHWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13908989"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:02:12 -0800
+Message-ID: <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+Date: Thu, 3 Dec 2026 07:02:11 -0800
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -103,92 +72,94 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Daniel Golle <daniel@makrotopia.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
+ Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
+ Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Do, 2026-12-03 at 14:51 +0100, Jerome Brunet wrote:
-> On 2026-12-01 18:11:39+01:00, Philipp Zabel wrote:
-> > On Di, 2026-12-01 at 10:08 -0600, Alex Elder wrote:
-> >=20
-> > > Define a new auxiliary device driver that manages resets implemented
-> > > by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
-> > > device, which will bind to this driver.
-> > >=20
-> > > The reset controller uses two registers to control a set of 13 resets
-> > > that can be asserted or deasserted.  Only a subset of the resets can
-> > > currently be managed.  The I2C and PCIE resets treated as CRITICAL,
-> > > meaning their state should never change (and any attempt to do so
-> > > results in a warning).
-> > >=20
-> > > The MMIO region containing the two control registers is mapped by
-> > > the clock controller driver, and passed via the auxiliary device's
-> > > platform data.
-> > >=20
-> > > The reset driver should normally be present whenever the TC9564 clock
-> > > driver is enabled, so have the COMMON_CLK_TC9564 config option *imply=
-*
-> > > the reset driver's config option, RESET_TC9564.
-> > >=20
-> > > Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-> > > Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-> > > Signed-off-by: Alex Elder <elder@riscstar.com>
-> > > ---
-> > > v4: - This is a new patch containing a new auxiliary driver for the
-> > >       reset device.  This code was previously included in the clock
-> > >       driver.
-> > >     - Checking for attempts to update "critical" resets is no longer
-> > >       done at assert/deassert time.  Instead, the reset controller
-> > >       defines a new fwnode_xlate callback to check it at "get" time.
-> > >     - The spinlock used to wrap read/modify/write updates to the
-> > >       reset control registers is now handled by guard().
-> > >=20
-> > >  MAINTAINERS                  |   1 +
-> > >  drivers/clk/Kconfig          |   1 +
-> > >  drivers/reset/Kconfig        |   7 ++
-> > >  drivers/reset/Makefile       |   1 +
-> > >  drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++=
-++
-> > >  5 files changed, 200 insertions(+)
-> > >  create mode 100644 drivers/reset/reset-tc9564.c
-> > >=20
-> > > diff --git a/MAINTAINERS b/MAINTAINERS
-> > > index aa52ede9a1aa3..8fe319f72eace 100644
-> > > --- a/MAINTAINERS
-> > > +++ b/MAINTAINERS
-> > > @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qua=
-lcomm.com>
-> > >  M:	Alex Elder <elder@kernel.org>
-> > >  M:	Daniel Thompson <danielt@kernel.org>
-> > >  S:	Maintained
-> > > +F:	drivers/reset/reset-tc9564.c
-> > >  F:	include/dt-bindings/reset/toshiba,tc9564.h
-> > > =20
-> > >  TOSHIBA WMI HOTKEYS DRIVER
-> > > diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-> > > index a3d89c55f17a5..c78c5a817adec 100644
-> > > --- a/drivers/clk/Kconfig
-> > > +++ b/drivers/clk/Kconfig
-> > > @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
-> > > =20
-> > >  config COMMON_CLK_TC9564
-> > >  	tristate "Toshiba TC9564 clock support"
-> > > +	imply RESET_TC9564
-> >=20
-> > I'd make RESET_TC9564 default COMMON_CLK_TC9564 instead.
->=20
-> That was my suggestion Philipp. Both are Ok Kconfig wise
-> The idea with imply is both reference are on single side
-> Both Kconfig and driver string are on the clock side.
->=20
-> With default, the Kconfig ref in in reset while aux driver
-> reference is still in clock. It feels a little less neat to me
+On 12/3/26 06:39, Krzysztof Kozlowski wrote:
+> On 02/12/2026 21:55, Daniel Golle wrote:
+>> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+>> URX641, are network processors built around Atom Airmont cores. They
+>> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+>> device tree to the kernel. Drivers for several of their peripherals
+>> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+>> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+>> for any board using them.
+> 
+> That's a DTS platform, so I propose it should be handled just like other
+> DTS platforms - via SoC tree. But regardless of that decision, DT
+> bindings rules are applicable, including clean dtbs_check.
 
-If you're fine with this, I won't object. I just got triggered by the
-optics of a "reset:" patch touching drivers/clk/Kconfig. Because of the
-shared dependency on patch 1, I expect this patch to go through the
-clock tree anyway.
+Do you mean the SoC being the one that funnels the code upstream? Or
+does that imply a different location in the kernel tree?
 
-> The reset needs to select the AUX BUS though
+I honestly don't have a strong feeling about it either way. Grepping
+shows only one other existing .dts file in arch/x86 and it's from 2010,
+so ancient history:
 
-Agreed.
-
-regards
-Philipp
+	arch/x86/platform/ce4100/falconfalls.dts
