@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310608;
-	b=euR6hDuziFf+vXLZdrxy1nPzugPTi9X+roWtjsdMlWFIoX6bnIYm0a+gureNHRUa04j1
-	 g8D6hVzBlbVMeli5toVn4T5Ym1Y+IzV4ZLFsygp8dDbmT/sz1FsqSOnizR90Ilw/O9P4I
-	 OyJZAeXyQgUpunMUCc/sgCxFTchet4kzfDcia8VWj+hRwevoX5V8YtFl+P52rWsFZk6k4
-	 gYgnCUlNKG5ZYKarxFiaWiOO0YRiNa68iYxG69FLr3e7S0sJKZp3Wr580WgYKA/Sbc0pR
-	 rgvuAFwNgL884d6fBhYgnMZalbZM/5ZTz5M6+NiI8786pZ3lIpVLOpXUPDLwicfNlWA==
+	t=1796310612;
+	b=dJ+oU6u9rZgv5U+px20hIEZUXa5X9ZWqKzRzkQV4YcbFKnTFfBvGk5MdhB0yB43JMkKv
+	 PnmWB5PGMM2KSbk/U6laTxRdgGbdqo7k3WJsAAEUqX63r7agH1o5BpWKFMwF1HugRgaGf
+	 1miRga7jRTbvvX9OS4PFG/baDXiXl+3m9ViuT7+d88xhWrykl0hWwC9zYoE9BSduPpMNE
+	 X7vthcD3bwpdTNdf16cqMyHnxUzZwlHrpVuHaWPXLeK16KDuRyMmpkrfz3rta7nEx7eul
+	 aZXw+OIquEWffa5x9XxIb5cTeiQZZ9720T/zzycwtdtbLiSd/+1AFT2IJiQGZMJ+Snw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310608;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
-	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=NTw6KKgTuJFoHincb1qRCGxegGRyM67Mpy7tBhgClpc=;
-	b=XUbC4fcIwyA8615pxvf+nd58cZXX8fCmpVrA60IaVTf7ELeIeiDp4pzpTVnXbw3KkIvl
-	 gcBm+CM8UZfSToozvHZNL3dYX0857Gjy1e01gA7cxOBX2IZzTfmig2g0OrLdKqsyjJaIA
-	 TYdURUH4PCx7nBXMReR6G2BVXR2mvi2323GE500duGgvfZ82YgFxNURKvA+Tv5CqeWhVN
-	 GMRZhrVfSzz00MdkvX3+3c+iQ9QQEpZPZhn0fCBfBI1L+ZdfPVP+r2pAENpkxdXodTrlc
-	 0NeXm7NfINYmBSc+CBT5zNtGbJovimXfGRxZBea/fjUyz//wbI+jIBEdHWEwm/5Se/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
+	b=y6jwJgabksqMBPTb4rIghQ+GvteGgnPliznD8Vq9EXkNI5RdV/WeRHJ+cpdzHC+pdP9+
+	 EvL9z+KM7pB4Qcv7+5KAz1L0jFMVD14A+UQUkGnV0VtEHleLO+I3vW9mA4l9Gvgwth/QI
+	 v6BMjq44PTFzXdxQxnTKLKaj9lPmhJ4EomxeKqHhjfklTxgNKq6JchuVIm7o9FOEY/Uwv
+	 tUfwCYzx7tUXY2M+7NRvmu95fnTP/FvhG1f8bImhOZIGllTOIpgOUpYUgEUvY3RbB4fPI
+	 KgpnsrHMGJE85y+nI0OoMrkSa1Gl9KqzU5YasyR3q933eO0trzcKP8AFWM/+SFQc3nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hh6+X62n;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=C0XcdrrG;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625C8606A685
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 625C8606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC12F606A32C
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC12F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hh6+X62n
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261203151005epoutp02bd8ae67fd4016a8b675366fe9ab1eab0~txvqJP_go2401924019epoutp02Y
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:10:05 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261203151005epoutp02bd8ae67fd4016a8b675366fe9ab1eab0~txvqJP_go2401924019epoutp02Y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796310605;
-	bh=NTw6KKgTuJFoHincb1qRCGxegGRyM67Mpy7tBhgClpc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hh6+X62nlb5xQU/JV75yBpjvYBEcCp8YynQW4F+hs3euM+2aeAYvOr2QO4URpwbMy
-	 oF+Vah3YpNvccM5lLoSrrEpzjVVEC+7gDKfMskhXEFBAngOC0YSpgbkR+UdSjZMGo0
-	 /8znytoKWciH3ao3ACrh+RyZiL8Xj2RyaKChv3/8=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261203151004epcas5p249a95eae4b833610f5db8fce0f75b230~txvpZkjwC2116421164epcas5p2A;
-	Thu,  3 Dec 2026 15:10:04 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.89]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jgJ2h1zllz2SSKX; Thu,  3 Dec
-	2026 15:10:04 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145325epcas5p4cbe000c2566285b42739adc780ed2812~txhGUDkFE2112921129epcas5p4w;
-	Thu,  3 Dec 2026 14:53:25 +0000 (GMT)
-Received: from bose.samsungds.net (unknown [107.108.83.9]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145322epsmtip139e692b30264d2d3ea1cdbd47e94c934~txhD8pGGg3144431444epsmtip1i;
-	Thu,  3 Dec 2026 14:53:22 +0000 (GMT)
-From: Raghav Sharma <raghav.s@samsung.com>
-To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	conor+dt@kernel.org, raghav.s@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
-	pokala.reddy@samsung.com
-Subject: [PATCH v4 05/14] clk: samsung: clk-pll: Add support for pll_4313
-Date: Thu,  3 Dec 2026 20:40:37 +0530
-Message-Id: <20261203151046.1562399-6-raghav.s@samsung.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=C0XcdrrG
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2469524866b.3
+        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 07:10:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796310610; x=1796915410; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
+        b=C0XcdrrGecs6RgiPQTR9+R0vYa+vml5/3tK/mnrHv6flv+Uskf+frpboGm/K0anSa4
+         CGMnGh8zGeKRCO/tYu/NwbmUVjrMEFVBF0ox2+wItfDzuhkG9uW0Gc9s0DuJCEoDgi8+
+         7Hi8zkDtenMq2kuPdViv8ybHLDALk/Q1H0trAG2JO+KWGWitRK5lilr2HPvopWyhLZwR
+         Xv+rwZ51C9Vv67Q2PfNVcdfxLGdcLzKbBlClCaQ/cton+FOEfINt4mtyyc6gYbam+Gqm
+         a4quleqUrcEH46i7MHe/9pQyvXzaFhHQYwDZpJeKONFTMNAJD/CBAxzuyHbF9Z02uIu2
+         Ni7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796310610; x=1796915410;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
+        b=arwuurS229elguhYuJJtss1jCFQtYYt0ZOSEMQMgRVudKN80NzfaAXbmheY8krS+OO
+         L8+okkfjl9USIwxbOy5jBRzwY4SuEKpok90Xfv5OiKXbsge+I23U1r3ZgWck3jmY3LMX
+         XSyaKL3E2YO6uUqi2JT0Gf7SLmKOKGFraBLK6RYI1O4OE4UGkTG5Y2rwaDoH6VceNqnn
+         lGu4Vlw/dQGbrNcdPMhf5LaXYjDjCcDKCk/5aIdvwOtlM/ecdWTK4VTGlNKpubOssf/o
+         JEiLAg3muIeKM+69Tw8H+3QZwJbs5snRm2oJW+GYOGJj7dDl0PJwrqWO+hefDIsZH2Jm
+         ir8Q==
+X-Forwarded-Encrypted: i=1; AL+hErE/lj8SG/YtcN9bR7uxXbX61/ToXrbxuuZOSWIeQPLEi/fezP7jTDSv6lqq2Kt3dAsKFIWyzF3QO8Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oGHNtJ2+Mj/UySgEghiwX7po/yZ64golD9KZwYaJcHZLeSKRY
+	Ty6ipqr5W70ZowzYlpAXeU8d2bBCNDxw/TO5bczdk1Hm6kwLT8siyLiD6xjS7deVCLc=
+X-Gm-Gg: AZFdTZe8YGyJpST6abeg/1aCGZDICBfMM4g9QoX3nY20PJgzVwML2Mq06Fj50ov/i0q
+	iV2dKoObtMeMmk8poNKzYqvEP/rxvemTygchd3xcR5QMWGg3JwanY/TjnhgTsCm3zY7DO6y7BDM
+	hrphxuWygkDYYwywmMMUkIDhvK1kKPf8Dgo6H60QnIrPwDebIeWbwihzfy4KTN1bLgOVv0Kmj3O
+	zHG1rWDLdPBQglPlddZAVkSV3nrKc4bJIqj1YhF0MH4HhHYiGFiUOXoyov5c9nk4b2JKRXKE9UY
+	BV5YjaKqdVpsAeGyZ+hanJCfnc9xefDFBntJAs6alSz+7PEWdVSWA8XiC/YWNxbG7CMalCoJ5A7
+	BuzOMpJAx1eFFUNVIW2HYzqahdixkqXkxye6nDoL696jjKZQSaRzjk4YpCPDDG4m0hsZ3uhELIs
+	M64lmWNsbUz+o1DRGsu7PBhLmRRIq2C9/EaLXUGwej7QPUxYbB+3O5kQL13oBLK4d4zoP0pfJFV
+	bBYdAgnv9ZbgLZVbRi62UOQIfWjK4X2pXhS9mPlktyrf9b7HyyAmm0mez5mdD0dTQl9XWrJoLMf
+	fdFUlDap3ItG7hcSz/K6HtEn8kOh1QOAUaYCUjEsM7mk1+4AzO+DaeVFLbccExFlQyHfmg==
+X-Received: by 2002:a17:906:115a:b0:c3e:ee86:d2c with SMTP id a640c23a62f3a-c513a866684mr3062993466b.27.1796310610250;
+        Thu, 03 Dec 2026 07:10:10 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm839554466b.14.2026.12.03.07.10.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:10:09 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,73 +89,75 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203145325epcas5p4cbe000c2566285b42739adc780ed2812
-X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-cpgsPolicy: CPGSC10-543,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261203145325epcas5p4cbe000c2566285b42739adc780ed2812
-References: <20261203151046.1562399-1-raghav.s@samsung.com>
-	<CGME20261203145325epcas5p4cbe000c2566285b42739adc780ed2812@epcas5p4.samsung.com>
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC RFT v3 07/13] clk: meson: gxbb: Model the PLL
+ pre-divider as a divider clock
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-clk@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+ robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <77c5295f-f5f9-4b43-b4ab-265300d0897a@amlogic.com>
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-7-f85a4460fd80@amlogic.com>
+ <sashiko-outbox-242942@kernel.org>
+ <77c5295f-f5f9-4b43-b4ab-265300d0897a@amlogic.com>
+Date: Thu, 03 Dec 2026 16:10:08 +0100
+Message-Id: <179631060852.3767986.14591587256472203348.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1631; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=axFR7zdkciRRa1Ocm0N02zwQSIR694+00B+fL7uNq3Q=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCbQFVf/4dCJHj/vRzx7crMXneUsyP0oPX6AhkVyy+c
+ /J+UvG1jlIWBjEuBlkxRZYa7mrxd5JaX2ZN17kNM4eVCWQIAxenAEwkK5CR4VnrX/3uuPSZwa7/
+ N7gbeV6yLIx+UZ07qUlVKPb1Vc11HQz/gzbdN9v7802Ntk6nMEcXg+qkh49zViZFJW7jz7tXwr6
+ LGQA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-From: Alim Akhtar <alim.akhtar@samsung.com>
+On 2026-12-02 17:19:31+08:00, Jian Hu wrote:
+> On 12/1/2026 5:16 PM, sashiko-bot@kernel.org wrote:
+> 
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [High] clk: meson: gxbb: accidental revert of gxbb_cts_encp_sel mux
+> >    shift to 20
+> > - [Medium] clk: meson: gxbb: missing zero-divisor flag on gxbb and gxl
+> >    hdmi_prediv
+> > --
+> >
+> > commit 3ea24038e4185d59261a086515637e35e0fcb1ea
+> > Author: Jian Hu <jian.hu@amlogic.com>
+> >
+> > clk: meson: gxbb: Model the PLL pre-divider as a divider clock
+> >
+> > This commit models the GXBB and GXL PLL pre-dividers as separate divider
+> > clocks parenting the DCOs and replaces the GP0 PLL parameter tables with
+> > multiplier ranges.
+> >
+> > [ ... ]
+> > [ ... ]
+> > [Severity: Medium]
+> > Should gxbb_hdmi_prediv and gxl_hdmi_prediv also set
+> > CLK_DIVIDER_INVALID_ZERO?
+> >
+> > Previously, meson_clk_pll_recalc_rate() returned 0 when the pre-divider n
+> > field read 0.  With only CLK_DIVIDER_ONE_BASED, if HHI_HDMI_PLL_CNTL[13:9]
+> > is 0 at boot before the display driver initializes the HDMI PLL,
+> > divider_recalc_rate() triggers a WARN() during clock registration and
+> > returns the parent rate instead of 0 Hz.
+> 
+> Unlike G12A, the HDMI PLL on GXL and GXBB is pre-initialized by firmware.
+> The divider register reads back as 1 rather than 0 at clock registration 
+> time,
+> so we do not need `CLK_DIVIDER_INVALID_ZERO` and no WARN will be triggered.
+> 
+> 
+> I will add comment for hdmi_prediv in v3.
 
-PLLs 4313 are found in the Exynos8855 SoC and it is similar
-to pll_531x except for PLL_CON8 offset, so re-using code for
-pll_4313.
+I think it is safer to follow sashiko advice on this
 
-Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
----
- drivers/clk/samsung/clk-pll.c | 11 ++++++++++-
- drivers/clk/samsung/clk-pll.h |  1 +
- 2 files changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
-index 3d837bd74355..7b0756127306 100644
---- a/drivers/clk/samsung/clk-pll.c
-+++ b/drivers/clk/samsung/clk-pll.c
-@@ -1306,7 +1306,15 @@ static unsigned long samsung_pll531x_recalc_rate(struct clk_hw *hw,
- 	u64 mdiv, fout = parent_rate;
- 
- 	pll_con0 = readl_relaxed(pll->con_reg);
--	pll_con8 = readl_relaxed(pll->con_reg + 20);
-+	if (pll->type == pll_4313) {
-+		/* Offset for PLL_CON8 which hold FDIV different for PLL_4313
-+		 * which is PLL_LOCKTIME_OFFSET - 0x4
-+		 */
-+		pll_con8 = readl_relaxed(pll->lock_reg - 4);
-+	} else {
-+		pll_con8 = readl_relaxed(pll->con_reg + 20);
-+	}
-+
- 	mdiv = (pll_con0 >> PLL531X_MDIV_SHIFT) & PLL531X_MDIV_MASK;
- 	pdiv = (pll_con0 >> PLL531X_PDIV_SHIFT) & PLL531X_PDIV_MASK;
- 	sdiv = (pll_con0 >> PLL531X_SDIV_SHIFT) & PLL531X_SDIV_MASK;
-@@ -1729,6 +1737,7 @@ static void __init _samsung_clk_register_pll(struct samsung_clk_provider *ctx,
- 	case pll_309:
- 	case pll_531x:
- 	case pll_4311:
-+	case pll_4313:
- 		init.ops = &samsung_pll531x_clk_ops;
- 		break;
- 	case pll_1031x:
-diff --git a/drivers/clk/samsung/clk-pll.h b/drivers/clk/samsung/clk-pll.h
-index 2457cf47c109..4825e1f5b9db 100644
---- a/drivers/clk/samsung/clk-pll.h
-+++ b/drivers/clk/samsung/clk-pll.h
-@@ -49,6 +49,7 @@ enum samsung_pll_type {
- 	pll_0718x,
- 	pll_0732x,
- 	pll_4311,
-+	pll_4313,
- 	pll_1017x,
- 	pll_1031x,
- 	pll_a9fracm,
 -- 
-2.34.1
+Jerome
 
