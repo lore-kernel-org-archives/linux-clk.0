@@ -1,81 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310785;
-	b=GdFXftA9G4LwrMRy9OLIV/4F3uktRJtyGjVE0Xvq+tC+H6TS+k7nL4fdCFnYaqtEj/VX
-	 M2RCkiPQiNwXAzban6P1Zr/l6JAom68vsOjaMS1YNmFBrIX+0N3p8IRx9sWmae1uRg8Wx
-	 hG6xth4h9MdyQDDfHkFy52PPiFpwhhcVqhrYaPAhWkLURyfDPdd+EO/q+iW0VBfiW0AV8
-	 mtBKRHkofl77jhBGyUanDotxOWMYGgBxS7jJpFZl0vN/chYVgGlncu/FNZ+8D4lAGrI1T
-	 zuBST9xReVxbdz3tjrwZikA8yBQE/1m1pLKz0jG2hyIGjgikTVH2CQzj0mtnI2H73Qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310785;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
-	 X-Hop-Count:X-CMS-RootMailID:References;
-	bh=7khDgVk4tNRziNMY5QAGkKQIuiGOralDj9PnWbNKwrk=;
-	b=gcaUfAwabt/EJMqGitT7jKcbUIjV/ZpOucExnOg1tlVH3I1HJxW6MLVfho2PndnlpKL1
-	 20Hv8BidjoGXgYGuGh/GbKxlqU6AXO5lkmXn5odNFZK316kUDUec04qsfF8FLmZ6TqVKK
-	 wP8utZ4VXnepFEBsgbHNnRzsi/O1dEo161mu+ldnFshSC99nbyLknUj8dQ1Wq7W8ySH/v
-	 gEMkg/+1r9max6N3lMGl7AIlgxL107gTwkvQ0Jp3ZfRvGCqI7v1A+8VZ7wR7mU3WS/pae
-	 tK5GshbBCw/AeCptkEK/GaBs82ZMl/x3YYyfiAS/im+xhkGLkvGXUtm8/Czup+gPiOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kezRDVR7;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796310782;
+	b=sF5uled6BBimM/HQEootPBMBeKBYAAH2WzpiJp0EtNKWaxHmyc0CyL20Ovl+7GFb9ch0
+	 IBWXyC4p7S7vNYAEPAebdRFhClMzDluSA910S1QR7JXode1ad27di1JL4Tt8AiDwiRMBF
+	 m997rYCjzSu71QhDpb7a3eK4kNcCZ36xp+EKrjAqdRFbE9aLbbDUroEH3zUkF+WZCPZnB
+	 cOpkkIcXEjJd1kpnsqsnWNNNN/ZMcecX2mtKt+W/0HsTPLf80bVwYY0kV/1e+gpvpYVZO
+	 SumZS3cU2LobAhfkZCD/bkrOLti9zK8Ca1pASqvTOZ7zt/Po6WrEIfY97B1P/YEYimg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310782;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
+	b=1xg44BlDnLg737ZLB51a1+CA0jkSV/8wVswAp84Xnqy7lIHf2HAIZTE1gUBS/zgR4Muz
+	 ytraWsAAzHMonfhLFRYo5N2N0/qEJ/MYVs/6Xtj1Cj2IMu0W7L/c46mhcNNiQ9PGJzr61
+	 UZLDXP6M/dKG1wdPS8/myrFvUQJEn9OGLgy2PX+uIaJDAomOXRoaskPmQdlatGlmd1ePD
+	 znCC+/NUH2xb0Rz7gm+/VhrRFB4+AXyupI5eNk3wmEo3LATOqZ7oLZsjauQcZphir0pWw
+	 /GVHqtj3Ncrr04+WzK7Mky63lTwzoI/pdMMtCpOV2AUTDqKx+KNLSfSfD5J6VW0Bw8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XskFlzfL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D037B606A33E
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:13:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D037B606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6139C606A680;
+	Thu,  3 Dec 2026 15:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6139C606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kezRDVR7
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261203151303epoutp04280bce210ee3c592c04021f6167fd135~txyPf2-mb3194331943epoutp045
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:13:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261203151303epoutp04280bce210ee3c592c04021f6167fd135~txyPf2-mb3194331943epoutp045
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796310783;
-	bh=7khDgVk4tNRziNMY5QAGkKQIuiGOralDj9PnWbNKwrk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kezRDVR7oooDaaGJx9BGUPrqSVCu4y6/sV+Kf+/wAIdz7h/eqPqq1snoNEHqjprf/
-	 BFRM7egTZnqpoN8eUjBoPt/BLx/GNrzUpvwj0R3++8O1K4hGLtPq7owTlofXAYQuCJ
-	 i9hbOHVnugVs/R9Kb2re51pQznprtEWYYyG3gwXs=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261203151302epcas5p111b1101ad1854ffd8f6e17bc40e43568~txyOns3xq2111321113epcas5p11;
-	Thu,  3 Dec 2026 15:13:02 +0000 (GMT)
-Received: from epcpadp2new (unknown [182.195.40.142]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jgJ6629p1z3hhT7; Thu,  3 Dec
-	2026 15:13:02 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae~txhEH1aRi0583205832epcas5p3u;
-	Thu,  3 Dec 2026 14:53:22 +0000 (GMT)
-Received: from bose.samsungds.net (unknown [107.108.83.9]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145319epsmtip1b3bb6116806d21626a0e848e2e14db7c~txhBPy-OG3161331613epsmtip1R;
-	Thu,  3 Dec 2026 14:53:19 +0000 (GMT)
-From: Raghav Sharma <raghav.s@samsung.com>
-To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	conor+dt@kernel.org, raghav.s@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
-	pokala.reddy@samsung.com, Krzysztof Kozlowski
-	<krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 04/14] dt-bindings: clock: exynos8855: add usb clock
- definitions
-Date: Thu,  3 Dec 2026 20:40:36 +0530
-Message-Id: <1653986196.21796310782299.JavaMail.epsvc@epcpadp2new>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XskFlzfL
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9F8EF205AF7;
+	Thu, 03 Dec 2026 16:12:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796310776;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
+	b=XskFlzfLzN2urknHvh+pTtvQBOrlJm8cUOGuWqtS+O7yiGI9J734IQSyzF1B6ORkZjwRjI
+	KzbG7sA94m9JdSKERGRU4iwrzArw0t/EFChs8g/pNTVxQ+9t2hRk3QkAist/S8oFHy499f
+	Z+5Kp53Lyw6SEmNA7zzJt3K6sj1yQ8jW3F3XBRgrZa96JteiPYfij2grLiyMtVa8oucv5J
+	OxIv0jnWdcZXNihSPapO3E6+JJps2Ok626DKn2XMbwteM9+kbPNE3B1K8QfsOFCeT1H84T
+	13kcZQaG7X/H6t6lM5Kzv12X9Ki2K4TwH9h4NvrCUGQ35293Ob6uz1dHxZ793A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796310776;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
+	b=I+z4Fmri2hIvzZgpof8jcGtgmYEHdjXCf0a80HkNADOrhuAgkwEzbSXpKEsd/HQepmlpPH
+	oNgKEwFWu63mbP2I5F2A0xi3LNjUr1ei4Rnr7T9j7HvSLeKBYi5c4P2pt3/h9C6NoljXdr
+	4jG9lg8co6ILlu1Ur04rakpFtVfAsZ2LDpMURf6aqQGAwXROEyW/SSjxa34cj8Cbqj9FUe
+	3+aOYPz0CA+lToVaKfHKE+BSbKLpV7gR6bw4Jyr26Xgio+POq5agYdplm0nUcnMiZ3b7Vo
+	hMCs9rpQGnU/RMrssRCT/NkVZyRmxZZTxOi8mLkS9zvFNMEJ4tZ4ZFycMqmTqA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796310776; a=rsa-sha256;
+	cv=none;
+	b=Lp4fcKvAkfnUsTmzx+3K8wVCDDwuNrD15LBD7yxv0///Q5/zOJNcbzgLNCwjzpWrZ5I/+H
+	TGOCJY78lfnTmF/PHuDoZEjAfCUwXa9kknESpnsZ+cTFPoazryoOlJe9uyvRmOtpcNZ4pf
+	94Us7iluJK9IyJ6WQ69/uwcql6LkOyu6buFmTx22hiH2QGDUq2CWndU16Om5HZHTvCNj9S
+	8iU7g1RTMHxbY53+uw+wtxlgYayOea/25K/wsRBQwz4XniuBwzEbR8ZxUTUQwAPMHW2r8M
+	c0862vr/bmVxebwi4qe40JS0wCJxid5Ht59aJfe1NMPS3gxAxGxLiQUKbVw9uQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+Message-ID: <1bee7e96f479523462498c698d9341f1f006f246.camel@pengutronix.de>
+Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
+ support
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Catalin Marinas	 <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland	 <mark.rutland@arm.com>, Sebastian Hesselbarth
+ <sebastian.hesselbarth@gmail.com>,  Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
+ Linus Walleij <linusw@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Date: Thu, 03 Dec 2026 16:12:56 +0100
+In-Reply-To: <20261130170352.12853-8-jszhang@kernel.org>
+References: <20261130170352.12853-1-jszhang@kernel.org>
+	 <20261130170352.12853-8-jszhang@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -85,100 +101,38 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-X-Hop-Count: 3
-X-CMS-RootMailID: 20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae
-References: <20261203151046.1562399-1-raghav.s@samsung.com>
-	<CGME20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae@epcas5p3.samsung.com>
 
-Add device tree clock binding definitions for CMU_USB
+On Di, 2026-12-01 at 01:03 +0800, Jisheng Zhang wrote:
+> Support the SoC and MCU reset controls exposed by the SL2610 system
+> controllers. Match the MFD-created platform devices, use the parent
+> syscon regmap and register each reset provider against the parent DT node=
+.
+>=20
+> Handle both pulse resets and sticky resets with assert/deassert controls.
+>=20
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>  drivers/reset/Kconfig        |  13 ++
+>  drivers/reset/Makefile       |   1 +
+>  drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
+>  3 files changed, 238 insertions(+)
+>  create mode 100644 drivers/reset/reset-sl2610.c
+>=20
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c698a95f..981d3ec29595 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -358,6 +358,19 @@ config RESET_SUNXI
+>  	help
+>  	  This enables the reset driver for Allwinner SoCs.
+> =20
+> +config RESET_SL2610
+> +	tristate "Synaptics SL2610 Reset Driver"
+> +	depends on ARCH_BERLIN || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+> +	depends on MFD_SL2610_SYSCON
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
----
- .../clock/samsung,exynos8855-clock.yaml       | 21 ++++++++++++++++++
- .../dt-bindings/clock/samsung,exynos8855.h    | 22 +++++++++++++++++++
- 2 files changed, 43 insertions(+)
+Why does this depend on MFD_SL2610_SYSCON?
 
-diff --git a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-index 21928235d131..c68a64eb35c5 100644
---- a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-+++ b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-@@ -32,6 +32,7 @@ properties:
-       - samsung,exynos8855-cmu-peric
-       - samsung,exynos8855-cmu-peris
-       - samsung,exynos8855-cmu-top
-+      - samsung,exynos8855-cmu-usb
- 
-   clocks:
-     minItems: 1
-@@ -143,6 +144,26 @@ allOf:
-       required:
-         - samsung,sysreg
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: samsung,exynos8855-cmu-usb
-+
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: External reference clock (76.8 MHz)
-+            - description: CMU_USB NOC clock (from CMU_TOP)
-+            - description: CMU_USB USB20DRD clock (from CMU_TOP)
-+
-+        clock-names:
-+          items:
-+            - const: oscclk
-+            - const: bus
-+            - const: usb20drd
-+
- required:
-   - compatible
-   - "#clock-cells"
-diff --git a/include/dt-bindings/clock/samsung,exynos8855.h b/include/dt-bindings/clock/samsung,exynos8855.h
-index 164d93de4654..b14e6d36bffb 100644
---- a/include/dt-bindings/clock/samsung,exynos8855.h
-+++ b/include/dt-bindings/clock/samsung,exynos8855.h
-@@ -371,4 +371,26 @@
- #define CLK_GOUT_HSI_UFS_EMBD_IPCLKPORT_I_FMP_CLK 15
- #define CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI       16
- 
-+/* CMU_USB */
-+#define CLK_MOUT_USB_NOC_USER              1
-+#define CLK_MOUT_USB_USB20DRD              2
-+#define CLK_MOUT_USB_USB20DRD_USER         3
-+#define CLK_DOUT_USB_NOC_DIV3              4
-+#define CLK_GOUT_USB_CMU_USB_PCLK          5
-+#define CLK_GOUT_USB_SYSREG_USB_PCLK       6
-+#define CLK_GOUT_USB_D_TZPC_USB_IPCLKPORT_PCLK   7
-+#define CLK_GOUT_USB_PPMU_D_USB_IPCLKPORT_ACLK   8
-+#define CLK_GOUT_USB_PPMU_D_USB_IPCLKPORT_PCLK   9
-+#define CLK_GOUT_USB_S2MPU_S0_PMMU0_USB_IPCLKPORT_CLK 10
-+#define CLK_GOUT_USB_S2MPU_S0_USB_IPCLKPORT_CLK  11
-+#define CLK_GOUT_USB_S2PC_USB_IPCLKPORT_PCLK     12
-+#define CLK_GOUT_USB_SPC_USB_IPCLKPORT_PCLK      13
-+#define CLK_GOUT_USB_URAM_IPCLKPORT_ACLK         14
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_EUSB_CTRL_PCLK 15
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USBLINK_ACLK 16
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USBSUBCTL_APB_PCLK 17
-+#define CLK_GOUT_USB_AS_APB_EUSBPHY_USB_IPCLKPORT_PCLKM 18
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_EUSB_APB_CLK 19
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USB20DRD_REF_CLK_40 20
-+
- #endif /* _DT_BINDINGS_CLOCK_EXYNOS8855_H */
--- 
-2.34.1
-
-
+regards
+Philipp
