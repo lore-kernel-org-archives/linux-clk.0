@@ -1,69 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269744;
-	b=QFwmrcTj1NiqM9W6nz3f/jEQl55ujnU4GQS81f2cJgE++SVVx2XzF5d/YsD8oWEp2W/5
-	 XRBmmJ4SPTBEabnospIcMt232rz+mIcevLUOxOZ5JFRd3EDRGBcAEZwA4VvBwObNucEal
-	 CpxvbS29ZdPno3bzXOeTt5ToSnOx59NH95nC4sw8mmTxg+9gU2v5d7Li09w0fLF37WCxd
-	 usFR7zFbrd7Cj2umNMvuLTHtBl1a2TTu2kiOhpnOeQJvg7U9rrCT8BuE/ibKEubRnawPV
-	 aZVehhgBVyMpDswwUsjIITKhJsTwyFa+Lc/lpLMPdL/t0e6US8VT4WhbNs2y3EtzjAg==
+	t=1796269752;
+	b=V/23d3PDsMVG478LBr1rMLVdO0TEYRNJOWDvBXBcKfCs9cej9jvZVrVKCnVnYVg7BuJK
+	 aXPD6sLZBFDY1s4apg+NMBSQ1RQjcoDgEqwSbORIQyBUoFpfo1AlNhNgJH2oBRTew5mzk
+	 +h7ibEok1OKX4N1stTt+32jYmbl+6QLwP2azBlMHHB9g2ZUT/yAUs+Eu+hOSL1w1bnHox
+	 gK06/0qETBo/2ulnl7AA1IrT0wFICOlGFZ8k4HrTxkBbopIzZrr2nwWxus/AjkQssThHi
+	 hbHCUJhFtsfykHL+4TeGthoL0hTGqCdV42RLyxLidDGp+LVBN2LAJSXKVdejGtMqXwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
-	b=nyyhC7OsAqYUiyoRF3AFzaO5sD/l51q870cmixoy1gp/PPoATYw8y+EfHAPmeqFVtlWj
-	 YlJuE7jhtiziYFdldhOXWTRV1suHhVHRj5jv1YjtSEO+ltg4V+yfxjdahN5Pp7BD5EgRt
-	 Akj+AT9pZ3m1pwMvgjlblcsig3B31JR4L0HJZmtT/uQZxrJBvAh3cT3xvNfrFrbnwXjnV
-	 V5Je2tzMYWmnsx6yzS4DByreTSxhHM4ZmT05gmvRjOLMLI1FMS+1Y6sUfWiWzmgaone9S
-	 U4LiD3eMqvsiBVlV77VhjsVN7uyv+DQXX1z+HG/YHSmIy4/G7kQDSXbC8ZUCj4pWJnQ==
+	bh=g/zsYqxibywoa6JESGRyVyFRhmKRJ8CW2VZzmAfuMlY=;
+	b=1hJG1dVW12e59L4UrWRdnMYt0epQLBG3gZsPHTwD71CdeWVo+3XA6pEsgOoGU7xkBAFZ
+	 aVOQrqH5vFNYgHWWmhQIh+D8M6tMgZumG0mQTYy0eTCG0F9XzUZuESBcafCftrieDKnoR
+	 c71T57izeMcBdpXSg4dk5tGQtE9fA6IWZmvoc7yHQ6jVeaqPk5XIZwQ1bPjFW9LkXXsmz
+	 CoL+2KQ8BFbcPB5KvfueFfW9D4UwoKm1oN0mJ32ULjeSqAycvAc0MeHLJ9obOcpBsaQH3
+	 CWX/qOIS7W2hUeBvrZFa458QGQUilysSBPyFVLqjUMMhpqEI/O9cDoUhIRg4RQkFV5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUfcscFq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51D5606A68F;
-	Thu,  3 Dec 2026 03:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D903C606A6A2;
+	Thu,  3 Dec 2026 03:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94B1E1F00924;
-	Thu,  3 Dec 2026 03:49:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUfcscFq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C58D1F0092F;
+	Thu,  3 Dec 2026 03:49:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269743;
-	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
+	s=k20260515; t=1796269752;
+	bh=g/zsYqxibywoa6JESGRyVyFRhmKRJ8CW2VZzmAfuMlY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U2Eem9WmMj1jCuTETGz8kqASfENG+eAK8+nDRmmDNxVlWrLZgnXe7OUmhZAIH0xH0
-	 rO4b5c8k+pqWxxhMJTuC5gwDZxTT5mv3Wg6MlewglicEshQ00STxv1F6mTvO27Zgtk
-	 sCaET3IEWtwZZqNQqD/SpiIpNsOgtwCdAfk4ae/jO1ic+/CykcwkuPKvqDvv9lW/wh
-	 mlDYS8b4TPTze3Svl5KOSGY6vhhNSBWBssmYXVSwzomcMVqtHSESyXHOyuGSPSh05o
-	 wsk8ZAtaCi63rvEY56ogFc3N7ryKgvRIytvXrcgrgpGivjDMJ/sHfV82vJJ/6x5djO
-	 rFK05A/NA6h8A==
+	b=PUfcscFqIKVTV1ZelPYAxJyzq+uI+lm72t8J0awvYHezRZ0aPJmsSyTejqipeIPCo
+	 F2HbQsxT70+mKTZy2KldD5UDZFWLs/Uffv/Hs5Bc05qAkeHSmm1NBSjrXhVPYiDvUl
+	 0sg5sTFyf8BDS/No166PcjnnkGrgHUIMVzE/N2mzEaukwY8DUhaZR9zUBlvRKmpnz1
+	 SIwbXeovhRQVYKcTW2qlLnFrSj6L3CZjsOs6qP8hHQH6aPbnyIsbmi8O83orayuOww
+	 Q76IWrSXstP9p36EDU+jeeWJiTrPR33OAbnYz5rkzzgZ/lElppNK0Apnu0qKUF/dwK
+	 7/KtCUaHbQmQg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
+To: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: abel.vesa@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	taniya.das@oss.qualcomm.com,
+	konrad.dybcio@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/5] Add RPMh and global clock controller support for Qualcomm Halliday (SXR2250P)
-Date: Wed,  2 Dec 2026 21:48:32 -0600
-Message-ID: <179626972580.564856.7802941155052286252.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/4] clk: qcom: Add LPASS clock controllers for Glymur
+Date: Wed,  2 Dec 2026 21:48:41 -0600
+Message-ID: <179626972540.564856.9724686092948959567.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
-References: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
+In-Reply-To: <20261125131757.1163466-1-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261125131757.1163466-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -77,29 +75,30 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 16 Nov 2026 21:24:18 +0000, Stanislav Aleksandrov wrote:
-> Add the RPMh clocks and the Global Clock Controller of the Qualcomm
-> Halliday SoC.
+On Wed, 25 Nov 2026 13:17:53 +0000, Srinivas Kandagatla wrote:
+> This series adds the two LPASS clock controllers found on Glymur:
+> LPASS AUDIOCC (SoundWire RX and WSA1..4 resets) and LPASSCC (the TX
+> SoundWire reset). Q6DSP owns most LPASS clocks via Q6PRM, so only
+> resets are exposed here -- enough for the LPASS audio macros and the
+> SoundWire compute-mode controller to leave reset.
 > 
-> The GCC has the clkref_en gates on the outputs of the QREF block, whose
-> supplies are shared with the UFS PHY. Patch 4 lets drivers built on
-> qcom_cc_desc register clk_ref clocks next to their other clocks, so
-> that the GCC can vote for those supplies.
+> The programming model is a near-exact match for the existing SC8280XP
+> controllers, so patches 1 and 2 extend qcom,sc8280xp-lpasscc.yaml with
+> the two Glymur compatibles instead of creating a new YAML file (per
+> Krzysztof's v1 review).
 > 
 > [...]
 
 Applied, thanks!
 
-[1/5] dt-bindings: clock: qcom: document the Halliday RPMh Clock Controller
-      commit: 46653387085fd0278ca5db65a56dbebcba27ef49
-[2/5] clk: qcom: rpmh: Add support for RPMh clocks on Halliday
-      commit: 98032aa6f852e180e15c25d6524836e21293b649
-[3/5] dt-bindings: clock: qcom: document the Halliday Global Clock Controller
-      commit: a22bd550656a48914e7099dd3884233803a821be
-[4/5] clk: qcom: common: Register clk_ref clocks from qcom_cc_desc
-      commit: bd5d4cb7ebeeddd37254ae5754c34b59283b1ede
-[5/5] clk: qcom: Add support for Global clock controller on Halliday
-      commit: 5a1d8fd8370a1d2609e3721ce3a16472b40754f5
+[1/4] dt-bindings: clock: qcom: Add LPASS AUDIOCC reset controller for Glymur
+      commit: aa7e12b70e4fa7f9341ca7845ad2367991cbe9aa
+[2/4] dt-bindings: clock: qcom: Add LPASSCC reset controller for Glymur
+      commit: 2b00cbd28ef7ac6f8f42828a24269e1fc3a28dda
+[3/4] clk: qcom: Add lpass audio clock controller driver for Glymur
+      commit: 7d20ac157dafab436e7d0a4ee4e3cfcfdcd4cb18
+[4/4] clk: qcom: Add lpass clock controller driver for Glymur
+      commit: a26a282a432eafd0c37420f176b1ea293708d8e3
 
 Best regards,
 -- 
