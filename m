@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269760;
-	b=J1zJ2yXkrHsDB6tpeHjD95CIwE6H90Zaeg9uNY1dzBr8+tAtHsbq1g3NSOKEephb9R0k
-	 sqQr3S1uDYhnXfz974EWokXBkKiRTpmKidHjA3BBPpDpbYe5C2S/WUVr2yy4e4+JCw4Rw
-	 YvKg+yeHwW9LVUwZ+JWDX+RFmi2Pd/cybOmxmwLorWMJI+Gi8CuWvE41eDYW5bBVaW9iE
-	 q7wLhlT7oNV0yFHVfOXeyhfVzjntsBQzcV/L2FBWsrnLzwG6n+zfchZE1YEsKk58gbLrn
-	 rBlzLzaGSM8GvQ+1AtjmieshtQYCtc68ZOGIc6CpdY3/xB0PGYptg+ovpxZwkxJXivg==
+	t=1796269755;
+	b=O32SHbsDoJtGdc6RXZMaxcj3WsHsm1i+VdFRzsi1BuvCfALsEV4a6L/fBROe4w54Wa56
+	 fRLS1wDnDAu6xwh+aqWTcSaMok2+0UiktSRlENa80pEVrwu8P2kNWQfDrSDeYu2ufMZLB
+	 Bt0FUj6SP6pol7zcGARWVCyJicHkTQOMOqoqacXmmpXdjA9arO2O+O2I/AbO2mzE//wjK
+	 W6+7peluVYvQB1+Qz/hkBjaprO6M+6QRWjBm3SS+I81ia4blKlMjx6ZoZ+b1OT2eRYedL
+	 DkEfL2gFP9lazcl3yN0ogcc29wzWbETVGoxtuVYz4mobfcj7eHjTnL4c3y7FmcM9o3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
-	b=da2jXDDyUAEnWpUjtD5TbFCmx85gLm4CAmoWxYCoQKwOGD68FXldRF67ithwIplzXePz
-	 2JOl8HBTogZ1rFYhGvPF/J4wOs2+Ps3Yejo7XO+D97zWmnbYeDgCJ53BvuckzWYPQ/j2N
-	 sWNTx1H3/8K9L18i7FVOEgekz8pW3cfJWDFosG0Ac9xJe08LdKcfmCpIAmJrsgmbBUcY6
-	 8ysxgqpYqo78uL+qoZaS5Em9Nmk4macupB9vLxlvYrOgLUPyEyo5PTZZ/ZejAxSDWpABi
-	 lPSk+nu6GZYUZasBNv04rqTPOleh2m9Y8/dK1dc50dtgK1LoK6jXs91mrJyUkvmzeGg==
+	bh=KS08r1efEzw/952NjEydTUYTEBtSwXG7EimE511AcLk=;
+	b=WfMTJcxGz6nGZWGp+dVadeLEkVPeMC8N+Z+pl2mMUGqt93m/hgGz11bcNU1o3ZZ0fDGC
+	 fk7xj7eDBwmGfTwnbQnC/IDhdmRhxN1uGykMvVsmUmlcbygi8mM7IHWnakuOlfYBz/2by
+	 RFSwbTR5Ko+cE3nB/E4WMRC9IVkLjHDJIU9xyKsJOgxPVOvcJYAvOKA+eVG5+wPELVjhI
+	 hLlEzZfzR2YRQ5ioH4n8qSqGiYtfJFKMXP74AJFO7W/ZsZyqtUmr1+K1+cyps/B8YE833
+	 ConKQFWydE9AGb/37CPmBCpcPEd1Ke7Jf52mqAodoOEcnJQzCxk8wWy88QXTYb/xD9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLYVIV+L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC2606A69C;
-	Thu,  3 Dec 2026 03:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EEB60A3802;
+	Thu,  3 Dec 2026 03:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882611F0093A;
-	Thu,  3 Dec 2026 03:49:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLYVIV+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621EA1F00899;
+	Thu,  3 Dec 2026 03:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269760;
-	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
+	s=k20260515; t=1796269755;
+	bh=KS08r1efEzw/952NjEydTUYTEBtSwXG7EimE511AcLk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bPafd63qQvhOZ4bu3NP60438y7Nu9VKBzF9DWHep8TmTw2DfxmCCNNl22vkYIgxhq
-	 +zaakWEjK8SZBt9JaV0+9Y2nc4UCbtx0UDQkXlfr7hbo+6H6xGc2/bcpNcFn0nVmwc
-	 mwzOHF7FS38RtyOV2blBTcGNwECMn5EtTy1IpGAsX38ClrmtIPPkFeiHsijFhLXPnN
-	 WFhk+GwsTbMsteGREFA1YD8wMb0APRsdmxUiqiNS+Q0OoxUMii5HC60RIF0E2ELfbQ
-	 z9Vkm/wsffviJXuOhYpIlf11yeddMMthEbk+Un7OQYEzpuz56k4z3IxCqTXk1gCzRx
-	 9c7yaNNM8TMjg==
+	b=WLYVIV+Lih2MYPUkL28rfLo6f4IqmlF0NoSuR1MeMdSYlXhB054EKbrI+e+TuUb20
+	 m7xvjHFZe5W0Tn7mxzM79SlxP26gwfu7cT0g0hNW6yUnmlTubLYsUdO9V+9o6ZOAZX
+	 4EYSGN3dJGfvSvgGkbe+ryDWueNVEwN1kuV96z0h71951RBuoLQTe4R/7OiR6LX4Pw
+	 1lzzZNB7Z9y8Z5SLSkboa8JtVa9FGRWBWdmzzFNdNhNWNk+AxDT6SEz/WhVNvdVRqH
+	 kc16Lk5OkbuJCXElyHYZRCggC12Og8edlfemYaHxVawmWQOJuoh2zMYbj4dI4VODVP
+	 Ixt+ICpilE5uQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: Taniya Das <taniya.das@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Melody Olvera <melody.olvera@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: (subset) [PATCH 1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
-Date: Wed,  2 Dec 2026 21:48:47 -0600
-Message-ID: <179626972537.564856.10901384943219848611.b4-ty@b4>
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: gcc-sm8750: Use retention for USB power domains
+Date: Wed,  2 Dec 2026 21:48:43 -0600
+Message-ID: <179626972593.564856.15320260596788234086.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
-References: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261110213346.1359-1-tvlad744@gmail.com>
+References: <20261110213346.1359-1-tvlad744@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -69,25 +72,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 26 Nov 2026 09:40:23 +0200, Vladimir Zapolskiy wrote:
-> The always-on parent data of the CPUSS AHB RCG lists GPLL0 twice, while
-> gcc_parent_map_0 describes mux input 6 as the GPLL0 AUX2 output, which is
-> modelled by the gpll0_out_aux2_div fixed divider clock, and the non
-> always-on gcc_parent_data_0 refers to it accordingly.
+On Tue, 10 Nov 2026 23:33:46 +0200, Vladyslav Tymoshchuk wrote:
+> The USB controller does not expect to lose its state in system suspend.
+> The controller node is a wakeup source, so in host mode dwc3 keeps the
+> core initialized across suspend, while genpd still powers the USB GDSCs
+> off. With a USB stick on the port, the xHCI comes back from s2idle with
+> an SMMU fault and is given up:
 > 
-> The RCG frequency table has only the XO entry, so the kernel never selects
-> the GPLL0 AUX2 input itself, however if a bootloader leaves the RCG on it,
-> then the clock framework takes GPLL0 as the parent, and the RCG rate is
-> reported twice higher than the actual one.
+>   arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x669fd3200, fsynr=0x370011, cbfrsynra=0x40, cb=5
+>   xhci-hcd xhci-hcd.3.auto: WARNING: Host System Error
+>   xhci-hcd xhci-hcd.3.auto: xHCI host not responding to stop endpoint command
+>   xhci-hcd xhci-hcd.3.auto: xHCI host controller not responding, assume dead
+>   xhci-hcd xhci-hcd.3.auto: HC died; cleaning up
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
-      commit: 32aed78d4990b18353e7811608a0ae409442d62a
-[2/2] clk: qcom: camcc-sc8280xp: Remove unused PLL2 AUX parent of MCLK RCGs
-      commit: c89917243fb82eeb5c7823ed4481793e875e34d1
+[1/1] clk: qcom: gcc-sm8750: Use retention for USB power domains
+      commit: a884b889eed9b479e77608259a66268a52c41d9c
 
 Best regards,
 -- 
