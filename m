@@ -1,103 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319749;
-	b=YR3DqvNvn3Y0L8j+Dd3uhxTu/wutMjo4pOHtORSFBzm1H7qGRruWM4PyMXF/uC2RdiwC
-	 LS2JElm/ptXP2ZyzWOy8uKHOC+s9Tgsw9Rd/q+kfMz5UXBAKdheUMZ3PYt5Vd2TPPoKo8
-	 p1zDk0tsXpHd2HZDuOG9GXSXChzpQO/JeKOk9kHB7yFFuVnHUK0PYV77qQt6jDyR4SAtm
-	 UeF2+Htt6jDzs0PjBPl8mujJZrD35npaFZw7BXo52KK6HVF4b3l299coK2baE7mFanSVF
-	 tYoywYlcdS62FHPwr7n85vx/BrqxI5zCv2DecGLQI9yzFK5wKif9C/j61nv9UlETkVw==
+	t=1796320475;
+	b=KYZ/nFdhCz0SxqMNisV9Ku/VnGcHh85yaSAdNPXXZcI4v5MsNyUPnU9xENh/g9SHfVX7
+	 sgkFG8yodY8fmTTG3/96QhaWyjdOGP4zjLVATpwP6KuPfC93+N8bVVEKIgavmxdzVaHEV
+	 JPFNOp4EFNiszPHPWZMCUUULRugsPAF0kiUYLorzoyzcex6dFeyHcXrfkL4jMhV44sRjq
+	 Sn/Fpy8xRzeBmX4QeB6y39YLp8t4KLCtv1PrcmTuoE5LHAPekJ8q0hhrj/tAQca9qJl31
+	 iBdn/qqJ0Wa/Th95h7BcPLcjcwxO6oncqK8jtPHXVcQLvzGogHz6DZ6xCouzQvBr+nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319749;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oRrTcMH64k32hXc1N2I+V4t32m41ZKLVZb0MTJXIeIg=;
-	b=yuoGdquNT67Ef8oxbvJIIhDAgdbpiMUGte6fR1UGOIfk8kkm7pvLClYC++qAOWy9ao9P
-	 EV80zMsefZen2ZfAlDEhvYWysu+NNSYwiWpRpgYoKMa7BzmcgHAE1NWg4ASVijWy17zZE
-	 PLEkn8DXOshUOQEF4rlnDoLsZZQOIGevI7jahBnIWv3TIjClOSbhjaIpwgoeFfplIbmJF
-	 LTFkumMRV4tv3UsP0msxUVlFU2ghj7NFg+pniwbwZvjkQy3PZjmLM8jPaAYFWXfcFswdT
-	 zz+scwZlbHOtTCcGWW2P0r2ypCMVDGNQkeDIvPChjyz8SlyLFDYlEwcSCAqtwNxyC+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320475;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2g0j8nq1irdIsjtFO5Sx2wXC+i4uET3GonIkSBhcMPk=;
+	b=vRIomU4F/wtdlX46eSYA6ZCQQtW3XjMPnXTTRT+Oom0Wb4kOTJNsGPcBwl+W7lJKQ8a1
+	 52//vxI3gcg0DU0dymWtFjSrBcXlOIRkmg1O2H4q+7jhNHT4JxJ01ES4WcJZN8+LE/kjP
+	 7sFHBr+N6lPPGW/fWFYg+XQzJELX7dVJoaljaNE+hawyaYa7dhV4oSh2Rjkcgt7X71ij9
+	 2tQa+HYfJoL+DJ71MpPPgA2AvWlhVF/m60isVswbo2a9/zMZT9f78Tc2XLZXUAn0jW8cq
+	 eYdzd/4sqbjaDSz+Zv22kuJIB+y0oE8PYfZqMizM04grmVzMEyLGOxy0xaUpB5VojMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgyY4eqg;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bhfezbor;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QO5DXdp4;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6396A606A32D
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 17:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6396A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC53606A322
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 17:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC53606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgyY4eqg
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-49412eb1474so75169f8f.3
-        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 09:42:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bhfezbor;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QO5DXdp4
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FmKRm3444743
+	for <linux-clk@vger.kernel.org>; Thu, 3 Dec 2026 17:54:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2g0j8nq1irdIsjtFO5Sx2wXC+i4uET3GonIkSBhcMPk=; b=bhfezborr4ItBNkn
+	PLRZyrton3VR1cXhhxfOMKngi2Q98WfVztX75NUyxuJuubq2xiKKqE15K0WToNxP
+	s7mpRu+fHCm4mu2nLPmq02HcVXC3H/0JvUASrjUJnby+7twKegbbUh0xYUmTgWy9
+	LSzUBZ0ZWgp37Derf9rjpTFYRu5NxnldJpbVcyF49aM8NSix8bf2+tocqcMYZHof
+	q6SAM453RDhbzX1cyucFYZuteyuEXaUp+sX/PQqdICOoOg0GWJNHMMYjlVj8sXiN
+	nFCmjjXcCchMXJnynxgkV1U2lkFOfCsvxyhtyS742T5E299JblsOz7JtAyBDAct5
+	h4nDJA==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28gb77a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 17:54:34 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-382af5cfc58so27918eec.0
+        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 09:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796319748; x=1796924548; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oRrTcMH64k32hXc1N2I+V4t32m41ZKLVZb0MTJXIeIg=;
-        b=VgyY4eqgzXnohq0bxTXMXigHCjG5Q4QFgyCZySAqjWgaXn7IsyVeuC88WDNp79fFKY
-         aEpTKhuMj8JZfT8CKIsPmQpPlF03hD7YCqQ/HoJWTkiY7QxtWh/zSuHnaE+K/LC3rx+2
-         eI4jK5mLU9XnTUPch+3x4OHD1ibmGUeoLxzApbtKmpEGy6Du/Bq1OK2cMow32iITw4MS
-         2UkP/4mbrFGOmcHu8m0Jid21DABY6RtECanRsKzAL1dsk+/V2g/oF9WzchotjaGPEHAv
-         WwU9hq9vv4WgN4FDafYYVhHW6igaXzUaGbw70T66SfgMKY8jPbcemZLXqg0jT+a8Ty1x
-         oXFg==
+        d=oss.qualcomm.com; s=google; t=1796320474; x=1796925274; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2g0j8nq1irdIsjtFO5Sx2wXC+i4uET3GonIkSBhcMPk=;
+        b=QO5DXdp4XNJqIOxwpdHsN5nm8ufnQ1z4+XLGWgPfv8UH3cHRwlFhW1a152EF62JBwE
+         7c0QdIN0T6Syw4MfykKpFMsjc+h/3zKGUG51OHaTkmJYD5moDygAK+aabmeFPGE2AfSs
+         FKp1Orh+R8yoYiI1GBRWI2km6c3n/IWnPnWNLWAjAvkkICFT84EH19pWmu+DMBByQkMP
+         m8PrR88XKO+wmNO2dyFM7+8azCXWPUgv2muANVYsCTvdlIwZBnMRLsO7CuQOqZcQ7YCF
+         BD9R0EuqLKzxg4BZ5ZT4aItBdGttDzx30/NzXL3+d0PYL7BRvVR/flN6e32L65QtBgjb
+         KF8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319748; x=1796924548;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oRrTcMH64k32hXc1N2I+V4t32m41ZKLVZb0MTJXIeIg=;
-        b=nO9WGrtsUpIpAxJ+W8BZA4NLvcsxDtEXt4Zqv0KPdIcmoUUypFZT6SL5+C/mnrReWG
-         vbRlMYBu9BCXFXJJZaTbg/BSvA+iO6dGmUzs23lgZRyOLAGzx12Cca/cg/cfqTc3LAxI
-         eEHsI8L19y34JAvLh76HgZaINCRrScZY/CVmFtDRSY/Gb1eSpdg3rl+aSV208qG7xK5V
-         f0LVQJUSTgdhPl5kL0owI3U8cOkgEi1g1iWLV7xTBxXQrszTogu38iGGJMJ4YCyuVH09
-         +uU9DJ7TgJgoDo+gja61HOdgB10cC5neIXuuff3veQBUedFKRNNs1NZDAfoFD9PNM2LG
-         2P6g==
-X-Forwarded-Encrypted: i=1; AL+hErETQd3V1XP0+d9U7vbHjCYwOfVYpKTnUvVDLpRGeo5IkBRBG8ohhrMuB0Jpki0I8IVQWr49sylzFIs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DnKIOh8yff4DCtgR3RRbbXkDbqCc9ZS5vjXHYkjdni/NVKDzP
-	W8xXrZkzBIpwQos/aexlX7AxM8L3OjAw9reR2p+7QiVq5NC+1AxywoZz
-X-Gm-Gg: AZFdTZdHH/lGOvvXMA3A7NUKklg6/ZcwOLi3j4zVXhOdoZv1EQUdFwAQrcH2mmQrAxf
-	hPuEa3LFQGQ+vCIvAp9EeyUkoipMIwIVaBVwd25XqXJeZDS1kYs70b/KET7jSAFzgygusUxSHip
-	Ngp7f8v7Wpg7BZ/RTnOQeKS2mPIIYxhXFZL8R02kyLXFX1d05lovSkfjS2uef86dDX8qF9VlhlV
-	6/EmDi4qrv/r5VIN4cRS3tubMHnS5AOAw1cH62FWlsq99JtZz9MczIPfOfAl8SCAPmo6TZgNBsz
-	kTm9saAsWmzSpcfHyGRXD6SEBbF6LZGi9CmCk3LTq0wLSzsXaqLFKfu+GrhYKCwn+jWfppDXtkB
-	wQsB89lVeGvgVACzBo9QzrjlOn+qrPjDeXIJF2etnoB8Klvte4TtSyWjcIBUwNGyJE55DkFRfIM
-	Zq+53eLaedkYneF8st4SKur+xd7QxaKCk+KqcvKPhlLrAomuLAuqAaYPJV7xJt11TynI6qCqyPG
-	T52i+H2yVTTYV7Ns8rBMeOyJK2F0HxsheZ7Q81PKNlt4P/5IYc9r3P9UJRAndCYnjGq3OlAKQp1
-	Ef6H33SryyRksUJxtwwNKi4Sy3Hl3r1Q3zDRGg49Jzw/Da7p6FYR2v7srzXJOd5vVA26E7wI
-X-Received: by 2002:a5d:64c4:0:b0:48e:7b12:ac9f with SMTP id ffacd0b85a97d-4abb5fa17f2mr92268682f8f.40.1796319747611;
-        Thu, 03 Dec 2026 09:42:27 -0800 (PST)
-Received: from localhost-live.home.vlan10 (053da82f.dynamic.tele-ag.de. [5.61.168.47])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm443976f8f.32.2026.12.03.09.42.26
+        d=1e100.net; s=20260707; t=1796320474; x=1796925274;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2g0j8nq1irdIsjtFO5Sx2wXC+i4uET3GonIkSBhcMPk=;
+        b=tTHW04PO0RbrQlUJ30TqyPOYwjRNIBlCTDhHRuwOLGTf0906K4NI9L/LcBC1NUQEB6
+         EwkjanzJ3nZ9Skd5ZpeiY/vRVfETPwm2XTG+idMn5J3HgE66yqZcb/JmwWCovZvArZqb
+         EOMy56UoDfHLQmPCnHn3I+vER8C41nusF+paWFd71sDkrmZGEU5YMqpy3BaNvUlJvovO
+         SIcFoKoH66IeTYenb/H8n4xNVnzdBM+r6xPAdS6+YetkwHZ5ny0VPS3FVfhQOi+ZyDO5
+         uknBGOlI4ZFr8w9GqRs4ML0ACPBPv0tXhKpPmNDUQMEuVzs3UlhAugWWJ2Rr/GjAxgjd
+         EyIg==
+X-Forwarded-Encrypted: i=1; AL+hErFNsT6menPKcfExvkixzJMomehFEwS/npLWovfiFA/EgHnrD7hj4cUqkRLgJPrAI+EvEuCKdvtnook=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QcxBfSW1pYRwjfr2iX+CDzcRlLaN5gw27Su7EyTea40qIRb5p
+	h9XeIIYQB5l+Ks/GYH7Pf4hZfCTxgsYUqdNxnlFHH93A68Vo531X5rRZZirTbAB5H8fFUFsG/o6
+	EEW0Y4jGiyijCLQY3oD9B+BtTPWd9fZToUxxoe8kg3BJ3hZDMyKdrHBu+88dkU2Y=
+X-Gm-Gg: AZFdTZden5fnB6Hvkb4Djr9SJpNJ2Y1LVy+8TL4fJFN4jO0iTc1uV6Zef0Tvs0i2K6A
+	fEKLbM0RqRYV3W1z5prOnKiUnRdjGbLtn+HyCEkMY5Nd8cJOXkvg/XEwMR3/IGCKimW98J28uok
+	aMeUDc+O4JQ/IGyuf6NUdsE95mv1TmVurwfpnx0gZWMpCgqxZndJUjsluRrv6V5ueR7a1oWpMYI
+	6kLq7wvKnNJnkQjzKbvcJ0VMTtfvpxABD+c4EGGfHzsMO/5unflVeMpChebEzfrCXv+kFnFJSOz
+	uqdD9sfIgVf7WSuc2vEKAu6IlENVYr6b7jTGsW+hechM+2us0P8CZdIUXe4BVpqkDh26N6NEUfu
+	qJWtOPPiMQb9WPVaNB4y0Bk6X378wVD2Fib9pBoYUQU9PILZFZT+nZnTjPht7vXqxJSk=
+X-Received: by 2002:a05:7300:cf84:b0:386:ebc5:3dfe with SMTP id 5a478bee46e88-386ebc53ea7mr20942818eec.22.1796320473797;
+        Thu, 03 Dec 2026 09:54:33 -0800 (PST)
+X-Received: by 2002:a05:7300:cf84:b0:386:ebc5:3dfe with SMTP id 5a478bee46e88-386ebc53ea7mr20942799eec.22.1796320473150;
+        Thu, 03 Dec 2026 09:54:33 -0800 (PST)
+Received: from localhost ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm90552149eec.0.2026.12.03.09.54.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:42:27 -0800 (PST)
-From: Joshua Covington <joshuacov@gmail.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Joshua Covington <joshuacov@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <masneyb@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	linux-clk@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] clk: allow a clk_hw to be registered again after unregistering it
-Date: Thu,  3 Dec 2026 17:42:18 +0000
-Message-ID: <20261203174218.142726-1-joshuacov@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179631580115.3767986.8710364303949635390.b4-reply@b4>
-References: <20261124231751.83938-1-joshuacov@gmail.com> <20261124231751.83938-2-joshuacov@gmail.com> <179629359981.3767986.8254684000680163977.b4-review@b4> <20261203151954.139565-1-joshuacov@gmail.com> <179631580115.3767986.8710364303949635390.b4-reply@b4>
+        Thu, 03 Dec 2026 09:54:32 -0800 (PST)
+From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, prasad.kumpatla@oss.qualcomm.com,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+Subject: Re: [PATCH v15 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse clock
+Date: Thu,  3 Dec 2026 23:24:30 +0530
+Message-Id: <20261203175430.2640854-1-sarath.ganapathiraju@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <6ebd7ef7-beac-49e5-b24f-0ea1d6a2baf8@oss.qualcomm.com>
+References: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com> <20261130-master-v15-2-274a1526c9d8@oss.qualcomm.com> <6ebd7ef7-beac-49e5-b24f-0ea1d6a2baf8@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -107,25 +129,54 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: AtCni36PVSF1NYSgeIcgbLr4ZyF4aW4D
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3MSBTYWx0ZWRfX+akMp6+R49Rp
+ WwWYxFWDLkmb714zznnY5EZBuTo/6HHHgcKDJpA59CQ1hHlu3gWUL61P8GsH1/Ec5Fid3rMLdnF
+ 9W/opGGR52at4fmraW0MdPaiXJCzhnDTPvocgjWZwJocXTc1AfZjzU9t4APopMwmc5w9ylmxMrh
+ 7niwNGgD3kUbJJY8B/dtSze1QyNZT2vSBnJyQVQYaieO+IN1UiV8b3S4me9eiPv0UAj/6zj4e+u
+ qdYlxSEdzkyDjg4mTOn1sQFr5IKKEcZNBE6SXNcPcNdehTR4wDbfodM/2vuopZ888glXmsNCd5C
+ GeihMRtJMIvR8I4zBLargu8r0zKNGaEe8PqzzTS7S7Im3rM4R5DGoTPH8fGlRM2lkndLffpI15y
+ v8cdKmdKUUGsyR0UIZgU1ZZnT1FC6OS0XPvm2fIBq5xSzhlF7/cCOyJ8xvprKnLfoQj/Q2eth2S
+ xh5zKYtw+P1kwVBptrg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3MSBTYWx0ZWRfXy3Ds+PqM7uzN
+ vfLXAKfCOsPFbN0AsuBsdK5lUXoeRvQewkwcvBPnDdJDgMr4xxl5gJZG38FOtJv7bQkTf18pWoG
+ Jx0IWpih4gO7an+kfBr25ROUnCtcaO4=
+X-Proofpoint-GUID: AtCni36PVSF1NYSgeIcgbLr4ZyF4aW4D
+X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b11acda cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=idjqLwiCjBA9pFW0ahoA:9 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030071
 
-On Thu, Dec 03, 2026 at 05:36:41PM +0100, Jerome Brunet wrote:
-> I'm not too the sure the WARN() condition is needed though.
-> It is very late for such a consistency check and what it is checking should
-> be guaranteed by the registration code, no ? Can't we just skip the check ?
+On Wed, Dec 02, 2026 at 07:13:49AM +0000, Srinivas Kandagatla wrote:
+> s/lpass_heartbeat_pulse/lpass-heartbeat-pulse
 
-Right. I took the check over from Brian's proposal, and it never
-triggered in my testing, neither in the KUnit runs nor on the CM5.
+Thanks, I will rename the registered clock to lpass-heartbeat-pulse in
+the next revision.
 
-__clk_register() sets both pointers and clears them again if the
-registration fails, so for the clk returned by the registration the
-check always passes. The only case it would catch is if
-clk_unregister() is being called with some other clk of the same clock,
-e.g. one from clk_hw_get_clk(), which clk_unregister() has never checked
-for either.
+> Pl get the data here.
+> data = of_device_get_match_data(dev);
+> you should never have this error because your dirver will never be
+> probed without the matching compatiblity.
 
-Brian, unless you had a specific case in mind for it, I will drop it in
-v4 and clear hw->core and hw->clk unconditionally.
+I will move the match-data lookup after allocation and drop the
+unreachable missing match-data error path.
+
+> may be just add err label here and goto from the two err cases.
+
+I will use a shared error path for the runtime PM put after
+pm_runtime_resume_and_get().
 
 Thanks,
-Joshua
+Sarath
