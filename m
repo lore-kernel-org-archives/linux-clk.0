@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796311871;
-	b=vdbTc88hpnFk0p1zipFChqnYpe8fBVmZqQqowffEGeY5kWYw7NThzPXXSYgE56+u7TNq
-	 q3fhQbPqJvniuqzq03l0OvZzHKWogVXq5Qxfw5RyqpUX5XkGhsHMlj0RBmh2NRts0/gls
-	 MI81MFeBRaS0K0xgHG/DCi6rRtNm/3KZG3FKNIjMX8iuXxRyewciABobn9CQKKTtRKFWS
-	 7y0etbULwkrGxfFbHlNp1/3DjvHbGbcuWIJaWZ8oUEGVOEzLMTh8iQ7fqVNgcGsOZvQpa
-	 A03fRMfyvKNpUHqPm2pSoTw24wnQeHfcnikfmxj8aa2VkHAwU3TPZpqEaTcnYEaCUAQ==
+	b=0pTDiYYbjizxBRhK0VEy0xU08jialezkFh/dLJHazooH18UAeOCBHSVCB0ZlDEiZBJTo
+	 naroYCTLTV/Rnz1WJlVGqN5JnjlwE/7IbflHYTaJij97h1NTa6ZrZiwLDtzD4fBCZsL+n
+	 Jg0L4922YPjGb0d/CLAWTVidmVWapvClCbnZtDSc7WLsER9iwJZD/aRGZ4x7Fov/1vp+I
+	 7FMebskHeJ6xv8DhZeUcLRNc7easqzj4QCyyANeKRBq2pEIxNtaufgvhxUlhMG8WywLBX
+	 PiVA+KKNCw7hL7migu0ian+RDmLW6qY4R/zXUasxr+XCHQuQETzxpkrP2eBhFCBouzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796311871;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
@@ -13,73 +13,73 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=X3PGrvqSsOKG/weJVBZ/eJWccqB//LFdL7H/fcb31tE=;
-	b=wXgtUutTC/b/Fv23mk0rifC7rdzfS0e79wngXXYKpsV3O95R9Ry3squgW4G9VbzS5fR1
-	 qdXXCGAnUF9DKRugKmjXUehb0KuhhiUaQNeH9nH1YiFGoyMccHhV9tKoJaoD5Jp6ICUM4
-	 gz+k7foD/NKuNObH5FW0HV/M+RYjvU1SfUk4sZ4wJErRDOmMhMt9L8lTRYPzn76yf6q7r
-	 wtHGBt8gkRXRhvbeEPK/S91nSN+1dyKnJggaZe/JswRr5T9CK2WQOjE32GCfxVo3pCXt7
-	 HgzbLxchfqxXgVySVaOPZJct7p/9Kh3IiKP0q1D0sTij6wCRT5st6JzNU7+hjZjQkfQ==
+	bh=X7y10kKK5avppYK4gZb5omdkCit1VOX/sKNyz8cJ4k0=;
+	b=gAPalj27JB+aRkE+3HAZ7pxF7rES10RKVlrFbb12VyvwaPYQHwexM2alL6o190gG3LTN
+	 Nfi0GBKYb2VBMPtANNzKnvvCqgNXeoaMwmoMaqJZvht6kuAfPD3Z2s/DyioDaF5x6kNof
+	 0fTbYMA6Qmh3KEGVKOHZzlXnALES1gIzksw9DaiQnCf0mPbczBAf28jPWKP73Dhe6oZL4
+	 YfRRAlBl3ZG7Wo6Fa14Oh3ebzM9Vh8CL7MtvgmupDmAg2ePAeCLJr27QEtpU2BF3R7owz
+	 U5bk5Z+/zUaC3OcF18BZunl17t9PU+tPVhKqAp07WmcBiwbPkRW8++ilkw5N2q3l8uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=P002e9+s;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LFTpYeQ+;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A897606A32D
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A897606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879AE606A334
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 879AE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=P002e9+s
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so129187295e9.2
-        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 07:31:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LFTpYeQ+
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso752122f8f.1
+        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 07:31:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796311869; x=1796916669; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796311870; x=1796916670; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=X3PGrvqSsOKG/weJVBZ/eJWccqB//LFdL7H/fcb31tE=;
-        b=P002e9+seK3kKdXpY/d35W6oXYu96F31zz3HnKwhfXgEW/AbNkj4S1pkRr9UydjTct
-         F/bEgn5rdP8EKut6DDm4QSr8bys2Bnn/a/t3Uu0Ll3j5C1FE+9yQuN83dx1IxptQkeCq
-         KVp+WNSP15c08y7k6QaGcMPldSfB0yUorXG0aE3uwhEkrO1DfNOO/o5uaMWEX+TxUQ3k
-         9cUZasvrLG8qsb5ypSI7O1/AgQOf+ZP8sPUA9UIyX3B7l/jiu1kYN43Wa0VjUoNOGJKT
-         9iHWbJARWTEYKFNJnoElAEJr8Wdo+wCXPGy+ZDK1PysSoMGvYY32AWKhnWiCLtWeByL4
-         A3sQ==
+        bh=X7y10kKK5avppYK4gZb5omdkCit1VOX/sKNyz8cJ4k0=;
+        b=LFTpYeQ+eNnTh/kd4mTncRzuekT5oCrt/3hO4CFcLNegd456Adin31o3DaRJYJ6ZBb
+         /5rbhY7Tr7Tl7vDSVAyF16DVpQxQE2jENAai7Udko43Nqv/SMNKNJxuBrEklr772dZhr
+         U9MNiwSjG8PFZCV/6cfkv0gjgbFWHwcq7NUgIc1urvOgPT6HnnUYNFBJUve6EGfKGcnF
+         xllVGKcZAtvGR/pC25k4gl5mPSebJxwtGJbsNckcyNQ0eqYc7h84GTYBRJJSoaPAfz5E
+         2VeluBzk6oPlKKPYxUK24Jj5CMBCaikdG5qylw8YKnxgcPI7rhs/zhZaFg6/Tvrveb+c
+         wTbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796311869; x=1796916669;
+        d=1e100.net; s=20260707; t=1796311870; x=1796916670;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=X3PGrvqSsOKG/weJVBZ/eJWccqB//LFdL7H/fcb31tE=;
-        b=eomA5rnQAq/XAZzNaxri7glWyvfB953CM4IxUin6CskJFcdgs6Zjr74YZ91aYZdrab
-         9vZw2U0xGqNkEvCU7Bx8a6WefdSjN4yEaSdxso53qeVmSg1NCu2lmE3Z6sKCtcE19htX
-         ixH57CVQzGVJp7WzvCEkL/cj/jgdBk4YuUenmaG9NDHdTdHg7RxJt21T3wKfmjR0BuGO
-         iUHlsZS7X8ZHEADLfbcwZfzCUFneJYl3dDKLyDBhQSx8Dfjf/zhNYi7N0zrwHDnH3ipz
-         SuNcNEzxgzIKg8WoKUYey8DqVHaPgFtwYKeDb6KKqhpX0sJH95a85R+Bu4EpG0tMS2KQ
-         MRBg==
-X-Forwarded-Encrypted: i=1; AL+hErHBOwJHEzGODlxzKuqgvFPNfN0jEkMNemPvqY3+CVBWAxEZ9u2vfTzNUBvBXXCZVEywNFWZrkwcQj4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z98REckTNUvqrPy+lrUvkGySdispHwpYR4BaKMeEzNyEY3QoEER
-	EHqdldPeG9CfqwuK10+r2VIkCT4GFcrylThoDm145vzB+2Rv5xGlK7OfiAHXpNFO2Ak=
-X-Gm-Gg: AZFdTZd9qBr9fawGN3q9IRDDZYH+VMkkLZrEb5Y/HkRnOL1IpyK4igy30XzNIXVkPrQ
-	F96bwo+f9cw2TNoyQRn71nROJ4QuZ95Wfw2Ew+4qyCegKtkNd/szHlyXOE4glqAhNitrnmNCbjz
-	008knx7U9+p4r/5XxvYrRgj8jLdcyfWoOg8PE/Y+ZVu1UT2A6t+hiaALBWzvbNFiUHqW+SGHbss
-	R9hjLS4NxIlu8Bc7RGflhFeFdr3K0We5FLeQzJMdQ5dN3g7qxQPMhHhaVs4iyAWAEElhWnjdUDk
-	dduDMwJfTxdTne6DDNGaJVGiEd6lOLtRQwTzGnLRDi5WgiMyaBwiAJAdwWTzHwXGq9KrgJt3hfq
-	UjKiTMn0KH9Zgy+/4zqOk67TZ7B0Kb9khSIo2/0VSw5qJ0aREy0K4fRsGLxhc5qXUAWvL++l1TL
-	62vWohl/vcKbpx0Vv6TrMvnCJFb4U7ABZ7G8MHWr/EKR7ubQYojkrqYXY6giGtzZpll/Y8g9A4+
-	c8oXcn2eIgiwo4QZRFtZvEgzaL+9UtoiqoajZPCm7/spKQaZdhMiSzvM/ZITH7GB5JCvCbLl2AC
-	gcPYN2LStnurmOr75jZvSPFLgUljPE5h/ev3k6jNdp0Ooo5mDcFLSUrubUZKeJuNXxmMMg==
-X-Received: by 2002:a05:600c:4689:b0:4bb:d8f0:20a4 with SMTP id 5b1f17b1804b1-4bbd8f021b1mr96518265e9.26.1796311868581;
-        Thu, 03 Dec 2026 07:31:08 -0800 (PST)
+        bh=X7y10kKK5avppYK4gZb5omdkCit1VOX/sKNyz8cJ4k0=;
+        b=x8KAgaeHAw6Jcq03rn9EY1rZrcXuN5n1W8dn3KJ/0VnRkS4gpcT5rUYD5BqOFqnYbo
+         Jqqx2lLkdRC85RxPUup5tPw3eTZI9dUgYhfeJpjfCpHUGuLyRf4kjMsG9IQvjuwKLV62
+         suQP76rwL4W0SQ4kX84Y/P38Qu4D80NuiHOPgeRen13ftrg/aoTAoWSL7CrQ0dFqvPvH
+         RcdDhYJzp/fjf9Si/lE8N97WQyJR9sR8Lo055CKGeZL0xt9Mv5aU4JWPGakpAmTDddXS
+         Q5T7UrFG7vsZceif+jMv0n64wm49cWSFWNA/0Q08UOQfg5QMwzbKHx1WBOkbDhIxsvcw
+         Jvaw==
+X-Forwarded-Encrypted: i=1; AL+hErELR4ncRDMbhwwu3NaFZVzG7AX2xCU+8JRYCgCPRZ8ffCx4fOwVXg3J2AnnjP4la0l9IuseHC5qC/Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80zXcA5IGrwddEw0ywWS5hcsTHozoTKjQOauoDsECtbEwe8X9u
+	aSo6dJt5tjmQfuhznzN9jpZ8vfh3J4nUZWdRdXofLKhIubBLt/qFffEXJmGDABRxjBc=
+X-Gm-Gg: AZFdTZdAqbCt2cqI3n5bIeua2MONh+FJ5TkEJ1Uo6UGv+BuiYP83qfNzFAF6M+Cc65P
+	1J57hKZ9OrPFr8hvDi40DNEJMEKUvvbwNQ5yLW2Gfiiewdnl5wv1RLE+dSGYHIZzCSAN3jKxtxD
+	+qVCvDt51ZYXHN3u4Okh4d9EvKB0bIGofINl3SrIp72mTAIi3vS3M63NhOLTRaOFgjSdN74SXac
+	E/+lt/zESu/1kqvOwTLBpJ3PvgIpyhxgHlWxZnrKAkI/ldTtyQ7ZA4sWz2CaENSlWX+XroIY4vX
+	gPvaTcGGzJCdgshp6xzKdwNzsE2DQ94CThsSyWxe47yFoIfkq7fWcuikZbi3TQYl5XEO4jdQ+LD
+	Sg04bitLfZEIrULrziqoPbYQ+aB6jmg4QIjH0M41WzGXbGcQ61Cvvc/BXny+hFdbVtNiXwVLmps
+	5mSKYH6laaF25FbRbEHHE/gsEaWo39RRjsrLuLFm5NQ+i9TtZJyEfRAXzHioTeF6iw9XcV9jgwT
+	cTYt2hBXQtwouoUpQgjEdrqk+o6jQ1wF6hccXS5dW7OPw1VpsP5netQJmHw7M9QuxaR8cfa/IAq
+	z6heRoaP+ZfMjw/VtodU2mLQUP+R8aK/5dXbroIuVFGaDTAjSw==
+X-Received: by 2002:a05:6000:1446:b0:4ce:6b61:1405 with SMTP id ffacd0b85a97d-4cf4461487cmr5608940f8f.1.1796311870089;
+        Thu, 03 Dec 2026 07:31:10 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm91009205e9.14.2026.12.03.07.31.07
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm97527832f8f.14.2026.12.03.07.31.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:31:07 -0800 (PST)
+        Thu, 03 Dec 2026 07:31:09 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC RFT v3 01/13] clk: divider: Add
- CLK_DIVIDER_INVALID_ZERO flag
+Subject: Re: [PATCH RFC RFT v3 04/13] clk: meson: axg: Model the PLL
+ pre-divider as a divider clock
 From: Jerome Brunet <jbrunet@baylibre.com>
 To: Jian Hu <jian.hu@amlogic.com>
 Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -105,50 +105,32 @@ Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
  linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  devicetree@vger.kernel.org
-In-Reply-To: <20261201-meson_refactor_n-v3-1-f85a4460fd80@amlogic.com>
+In-Reply-To: <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
 References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-1-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
 Date: Thu, 03 Dec 2026 16:31:04 +0100
-Message-Id: <179631186462.3767986.11395022103142864090.b4-review@b4>
+Message-Id: <179631186463.3767986.3442138496590879190.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1281; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=4pQBtQyrL4Ien+n4DVVIisDdPXpMKyLpo8BuATMSa0U=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3VZ9VqZGxWVafj16G2/OOdUZMqVUr2JLrHCPhm7qh
- j06G490lLIwiHExyIopstRwV4u/k9T6Mmu6zm2YOaxMIEMYuDgFYCJKbxn+yn7kmytZ2/Cw25lJ
- sLC4vHL7h0sbdu5d8IBl4+JHt1v2yDP8r814ceKz2iQtq+qeA7IsqQdW7d4VcKnhUqhu5q/1P/d
- z8QMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=422; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=QoltHJlAZ6oI7PsJJGXKPstQD4D6TdGAHNVz5elaNNw=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3VY//ER7DnekLzhXpby7YvbW5ktt02bmzS9+06xQt
+ bJQQX1eRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACaytprhf1Vc47+jq/xVP+zf
+ ZLHsyLQ/053Ucm+Izanesl6PMbfnx19Ghv+93/WFH1aray+K5N2R8SrBurtZbNeMeVsOuS1/nnV
+ pBTsA
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-> When a divider register reads zero, divider_recalc_rate() currently
-> emits a warning (unless CLK_DIVIDER_ALLOW_ZERO is set) and returns
-> the parent rate.
+> The pre-divider is currently described by a dedicated n parameter,
+> although it is a plain divider between the input clock and the DCO.
 > 
-> This behaviour assumes a zero divisor acts as a pass-through, which
-> does not apply to all hardware. Some dividers, for example PLL
-> pre-dividers on Amlogic SoCs, come out of reset with a zero value
-> that does not produce a usable clock. Returning the parent rate
-> hides this fault behind an incorrect, plausible value.
+> Model it as a regular divider clock and make it the parent of the DCO.
 > 
-> CLK_DIVIDER_ALLOW_ZERO only suppresses the warning while still
-> reporting the parent rate, so it cannot represent this hardware
-> behaviour.
-> 
-> Add CLK_DIVIDER_INVALID_ZERO for dividers where a zero divisor value
-> is invalid. When this flag is set, recalc_rate() returns 0, making
-> the faulty state visible to the clock framework rather than hiding it
-> as a pass-through.
-> 
-> Return -EINVAL when the decoded divisor is zero in
-> divider_ro_determine_rate, rather than dividing by zero or reporting
-> a rate which does not exist.
->
+> The GP1 PLL table lists contiguous multipliers, describe it with a
+> pll_mult_range instead of a table.
 
-Suggested-by: Jerome Brunet <jbrunet@baylibre.com>
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+Fix the description
+
 Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-
-Brian, could you let us know what you think about this ?
 
 -- 
 Jerome
