@@ -1,57 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293948;
-	b=saq9eg7+qzpz/a8QkCLJOK2eak5NjBlmLdLrdD0UxF08QynTAaY+onpKvO6MCyRbx8s6
-	 4385vYLDwc55oW1C6mL6VhmMCt6jnD3ybjfc87eIsfXrxkjHOHTdWaKevJVRnW4JMNico
-	 DK5i0fggnGJpfL6sp4zifMYow7l/vkQf8oq8N61j4VyZd45iBMomhDGBNZmkJkLgL+nTL
-	 Pfos95aOGCkc5jJFKru6ZpDd24tVbpHfQ1bzXLBDBB2fHpVKvGaoBOsasTCdLZV9krXNP
-	 hylkcoKERTV70RV2IRnAjX1IIRwg+FZf4PPxRPrGKUjbn5Vdlp4xoczB4rmFIqCZRWA==
+	t=1796295342;
+	b=jUw1BM5W4pCkkyNbE+TJcVZxmQPMuELOPLKnNsPdsRvk97vqM+//SAKVa8avyjTDnfi/
+	 dxTCBHUqMC3mdZbzkqdnZs2ck0cLl94j0JJkAAYT/gJjRQCXhxQx+KvKZDL06xXSvzTA8
+	 ImZqGa0VeH209PdS5/lyQhqEJxND0SiCi/VgYRgbiuc3DE4eS9M2YjyXbCfSoUf/E2+jF
+	 8V0xThNVyCWKkTz+oSEhpaEsdH1SBXeR82cycMhf/EmtV8Y6aTMcMFU/yxMCwI/rFo68i
+	 UpKYpnZ0e3l+oZebtoEUdxs7mulD0YxPKYG4osVvR7aHy6iJumjEfJTAPZ3aTyxqNkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293948;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:Subject:To:Cc:References:From:Content-Language:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=VaMn2TTkeBEnZagRfobdMeMjVIBLVvL+isD4hNJebfQ=;
-	b=ex3hEeBPw+zAJDGD9LOvEPFDrAMj65dtTEA7X7Cg7T7aYwjbcxMYlvxQ/9COOcPzA/Rk
-	 nhlW5y6LFw3+Grl05gC2q2koNk/AxVCAxPecQnfbE8lvKtlVanDhCSRliBQwcjuZ6+QpL
-	 P6cPSk64EeYJ4VrnyYVqPsx2lfb2f5zhTvXGih6KHgPfKe6DWD42elLYKOfp3j+N9+bY6
-	 Ra15RamxAEIeUlEk/6pag1VBVSh9Xc50aNT+1p3DhFqv7YEEzsdNmGOlH7zK+jd7Fv9O5
-	 k7BrLz6rX2JN2HCp5lHiHg0a9et7MTBvYHFPzRg/HCfLkChjNhJXrpbX+HEhqziVGoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295342;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=PHq42ITy1INRUi/SGtHL1564FDkC8/jlaNZHCfEkEaoSZHGqFOx4hQpt3jEC2tQiWBwV
+	 NYackFXJFcYcuBkdHFHUpL/v2DHyCnMVCrvOaR0oUU13N86P9xqKBq6JBnSR0s5tmCTnA
+	 OceANFGdV7xhP3DMVB82jH1UkQCJ4sAbUbjJBn5mw37fAcM/5FR+SrJzMwQYIdmo0YIMm
+	 L6Izyup37EE0sbtPMWg7S2/Aun3l5O3dNnogWIuRbQsP+j+m3Rf8+2EAzHlv5LHA1R7pW
+	 LGrqk2GZfpXdvT3xXDqH/+hN8+7Ol+Wvj/ydkhg9MxghUb2QwjR3YbWi1mywcFRdlmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.net;
-	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=YKi1Y23L;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120EB606A32C
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 10:32:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120EB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAE5606A322;
+	Thu,  3 Dec 2026 10:55:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AAE5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=YKi1Y23L
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 83C64240101
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 11:32:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1796293946;
-	bh=VaMn2TTkeBEnZagRfobdMeMjVIBLVvL+isD4hNJebfQ=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=YKi1Y23LxZNwjLYh4tGvlZXHKe0pDIVY05eEqEK73GsvroTOTO1aNf0ZG9kJE5hwM
-	 GW1b17lxfSkj6P4gTYkHIMEAFSskqc9SdVyw3ON7kW7nhPd5f72GVGnBwlYRk9HHGN
-	 uUHn+WWKpjxfzNaBSdBcMXkwIv+pmOu0pUmsecn77r8ZhOwifgr21QR599Zq5vaJhX
-	 MlP5zQyViu58Fl5Zx3WOPb7L08GLrPfmzyoJCI+vEisYd6CrXzQIG9zmmfU15afb8P
-	 yHfRFmnoELOYIslELEelDPYcnq+m4Jnh/Huh8bLOOiiFrIBAeYYRYl39qwdmpGYsd0
-	 49029enup48GA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jg9tH6T1wz9rxV;
-	Thu,  3 Dec 2026 11:32:23 +0100 (CET)
-Message-ID: <9647c127-392e-46e0-87b5-502e05c61e58@posteo.net>
-Date: Thu, 03 Dec 2026 10:32:25 +0000
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 575C92214F;
+	Thu,  3 Dec 2026 10:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=OUU01L6d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B10CD134F6;
+	Thu,  3 Dec 2026 10:55:31 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 7Yd3H6NKEWuAPAAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:55:31 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: [PATCH v17 4/8] dt-bindings: thermal: lmh: Document SM7250 LMh
+Date: Thu,  3 Dec 2026 11:55:28 +0100
+Message-ID: <20261203105528.226068-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,158 +139,63 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 03/13] pinctrl: berlin: enable module build support
-To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261130170352.12853-1-jszhang@kernel.org>
- <20261130170352.12853-4-jszhang@kernel.org>
-From: Richard GENOUD <richard.genoud@posteo.net>
-Content-Language: en-US, fr
-In-Reply-To: <20261130170352.12853-4-jszhang@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 575C92214F
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-10.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[26];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.51
 
-Hi Jisheng,
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+---
+ Documentation/devicetree/bindings/thermal/qcom-lmh.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
-> For Android GKI + vendor_dlkm deployments, where vendor-specific
-> drivers must be kept separate from the GKI vmlinux and loaded as
-> modules from the vendor partition, we need to enable module build
-> support for berlin pinctrl drivers.
-> 
-> To acchive this goal:
-> 
-> 1.Use devm_* APIs to alloc memory, so that we don't need to care free when
-> unloading.
-> 
-> 2.Export two symbols which will be used by SoC pinctrl drivers.
-> 
-> 3.Add MODULE_LICENSE and MODULE_DESCRIPTION
-> 
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-> ---
->   drivers/pinctrl/berlin/berlin.c | 27 ++++++++++++++-------------
->   drivers/pinctrl/berlin/berlin.h | 15 +++++++++++++++
->   2 files changed, 29 insertions(+), 13 deletions(-)
-> 
-> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
-> index 8a612ce2d1d3..a0ae75b1d705 100644
-> --- a/drivers/pinctrl/berlin/berlin.c
-> +++ b/drivers/pinctrl/berlin/berlin.c
-> @@ -215,7 +215,8 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
->   	}
->   
->   	/* we will reallocate later */
-> -	pctrl->functions = kzalloc_objs(*pctrl->functions, max_functions);
-> +	pctrl->functions = devm_kcalloc(&pdev->dev, max_functions,
-> +					sizeof(*pctrl->functions), GFP_KERNEL);
->   	if (!pctrl->functions)
->   		return -ENOMEM;
->   
-> @@ -230,13 +231,11 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
->   		}
->   	}
->   
-> -	new_functions = krealloc(pctrl->functions,
-> -				    pctrl->nfunctions * sizeof(*pctrl->functions),
-> -				    GFP_KERNEL);
-> -	if (!new_functions) {
-> -		kfree(pctrl->functions);
-> +	new_functions = devm_krealloc(&pdev->dev, pctrl->functions,
-> +				      pctrl->nfunctions * sizeof(*pctrl->functions),
-> +				      GFP_KERNEL);
-> +	if (!new_functions)
->   		return -ENOMEM;
-> -	}
->   
->   	pctrl->functions = new_functions;
->   	/* map functions to theirs groups */
-> @@ -257,20 +256,17 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
->   				function++;
->   			}
->   
-> -			if (!found) {
-> -				kfree(pctrl->functions);
-> +			if (!found)
->   				return -EINVAL;
-> -			}
->   
->   			if (!function->groups) {
->   				function->groups =
->   					devm_kzalloc_objs(&pdev->dev,
->   							  *function->groups,
->   							  function->ngroups);
-> -				if (!function->groups) {
-> -					kfree(pctrl->functions);
-> +
-> +				if (!function->groups)
->   					return -ENOMEM;
-> -				}
->   			}
->   
->   			groups = (const char **)function->groups;
-> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
->   
->   	return 0;
->   }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
->   
->   int berlin_pinctrl_probe(struct platform_device *pdev,
->   			 const struct berlin_pinctrl_desc *desc)
-> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
->   
->   	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
->   }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
-> +
-> +MODULE_LICENSE("GPL v2");
+diff --git a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+index ce72347e2..e1d5cb871 100644
+--- a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
++++ b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+@@ -21,6 +21,7 @@ properties:
+       - enum:
+           - qcom,sc8180x-lmh
+           - qcom,sdm845-lmh
++          - qcom,sm7250-lmh
 
-checkpatch reports that GPL should be used over "GPL v2"
-cf commit bf7fbeeae6db ("module: Cure the MODULE_LICENSE "GPL" vs. "GPL 
-v2" bogosity")
+Obviously correct.
 
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 
-> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
-> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
-> index 7e7096842eda..8ff70d682593 100644
-> --- a/drivers/pinctrl/berlin/berlin.h
-> +++ b/drivers/pinctrl/berlin/berlin.h
-> @@ -20,6 +20,8 @@ struct berlin_desc_group {
->   	u16				offset;
->   	u8				bit_width;
->   	u8				lsb;
-> +	u16				conf_offset;
-> +	u8				conf_bits;
->   	struct berlin_desc_function	*functions;
->   };
->   
-> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
->   	unsigned			ngroups;
->   };
->   
-> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
-> +		_conf_offset, _conf_bits, ...)				\
-> +	{								\
-> +		.name = _name,						\
-> +		.offset = _offset,					\
-> +		.bit_width = _width,					\
-> +		.lsb = _lsb,						\
-> +		.conf_offset = _conf_offset,				\
-> +		.conf_bits = _conf_bits,				\
-> +		.functions = (struct berlin_desc_function[]){		\
-> +			__VA_ARGS__, { } },				\
-> +	}
-> +
->   #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
->   	{								\
->   		.name = _name,						\
-
+Kind regards,
+Petr
