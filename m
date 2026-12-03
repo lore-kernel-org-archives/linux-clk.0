@@ -1,136 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293316;
-	b=KBWGVdaQPxJIMqN1yL6HlzZP9rHbV9D3fMa8Vr1h82sLm+XyPqKMxBkZdT2Eqn8zsKsD
-	 2yUzwODua6KOiALryekyCOCal4suZ+56yxLXls3BXbVr2VvPKlBbec246qQM6ubTKwKhI
-	 seQDvWvy3x5m3px2p67b363YnUz6lnlkClzeJCQiuiR/cHkG2iAjL3sEKyjm2N5Iu1Glm
-	 UgMRgOdjTlbgQhBYcbwB6kCJbJP0oJY/cPGE/ztFoPdJvGPawTAZ1OYK4KA+89S+2/QhA
-	 WtJbOXiAhFc9kNoVRZcJXR9sByPI26pbiS2VXZa+p0uBV0MIgD5RPeKW33IXvhRsA5w==
+	t=1796293446;
+	b=0A42Ox9fwDdOFLpJLuNlpYKOK/btkfsmXEWnSt+47jcbHTe4aNLtbpSMCOuxaAVTsS/8
+	 jlEucaH4i9Ws1n43aMAIRui2pDzWSNiENhevM5Ri708wVCl9eVtFly2sHQ9Iy7ZG1IWlU
+	 Ca1Famf5wXzLMemP7lIPRlaxj8dd41SQZInluYRRCy6/wJ2xRwaglMu0lEU4I99333omM
+	 2uaMjSLclrASZU5jwY0bU3/WnnwpydpT43ZA9NfusRXOzYTLNm//4PAfTt0sqQKPmoOyA
+	 H07GHAHvEPUllJY4E5SkgerNWufGp7ta8gDiD77my55UP9Fv7TSPvVcqGhqsBCeKnDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293316;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=AaTy1sbWu6Wn618YhRayduYopBNV6aXHKbOo3pwdY98lWolydRaLU9ZZ6WL4bUPZdxcK
-	 9HS8/hAzMU3b3lYH9aAOQwAAeyIptbS1ga3KV8rHNCeWHP0N+KVDkNI7HBPLGtiAfPTux
-	 nOG4ydRhGjPcYapBvkS51nCNEGKk0DNXAA22MlL2hiRE881ArT9nf7s2ggU2zQI7DOuM7
-	 gUYiQ+0Qzhni35o3TuGUp6Vd7C7SA/ywvjoRck3XBqB+5gYKENPvw0reieyMfHsJf0wiT
-	 aFmsThGWV7NBLrlC39yxDZAWJkThUkc8g24aYPlOdmsBZKEskGF61Api7CqsefW2R9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293446;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=i0RzC1FSrRMrfkOK9aKDwjkE8P6UY8I82M9tV4qlS0A=;
+	b=Xu8p+XVOS9mU8TkYZW1CS1thHINU89Lkurecawyp7tz6uCyCaImcMshw/+8hkBQUfgOX
+	 Ez5cFwiys1TFrQPdaotz8Pr4tuHfrhqNE/R//f7Ilmxpc7/TnfmQPL4HXbSbz7SFkdAiQ
+	 jqJ5k6stYfGO/cgmW+42+UQPbFLwc2d7DId3JfznwuuRogATXhXslLajWxBpYPEWeLI95
+	 Qo6H1PSkf0ZEJsjR8M8ykhjnCDNfkCieHvLGvIP8cE2vubNz96NCXNMkjyoC446fdLtf5
+	 OkiG2bRaR4V3uaGa/JYKoStykK4v8bXR0WCj4Ty4FjytiXZETohsdCB263dBx/StLkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="oXc/nAew";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="oXc/nAew";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.181
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F862606A32C;
-	Thu,  3 Dec 2026 10:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F862606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oXc/nAew;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oXc/nAew
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 90A9434423;
-	Thu,  3 Dec 2026 10:21:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796293306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=QAfGztXvptxeYIfXhklJyszOkvzZFGW9ynKnLzGgpDi5JLX174f2YMzUCN+1gjrczNjU1d
-	pqySPHILiV78tFrNwtwsAhohJr8uEJKw5IGER/D5HriMMT7+4VswyBz6jw84Ht20kUtSib
-	ct0LtB6b8ry6EqiyeaLgzuR3qWyOinQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796293306;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=oXc/nAewuTfXX8pZvjUCDatRy29Y1bNW7utXrPi6Av7I3sWtKpPA+vHbT8riG5MziCnQiz
-	d+8esNPt1vqfOXDQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="oXc/nAew"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796293306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=QAfGztXvptxeYIfXhklJyszOkvzZFGW9ynKnLzGgpDi5JLX174f2YMzUCN+1gjrczNjU1d
-	pqySPHILiV78tFrNwtwsAhohJr8uEJKw5IGER/D5HriMMT7+4VswyBz6jw84Ht20kUtSib
-	ct0LtB6b8ry6EqiyeaLgzuR3qWyOinQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796293306;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=oXc/nAewuTfXX8pZvjUCDatRy29Y1bNW7utXrPi6Av7I3sWtKpPA+vHbT8riG5MziCnQiz
-	d+8esNPt1vqfOXDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C7402134F6;
-	Thu,  3 Dec 2026 10:21:45 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id pcAkKblCEWu+GQAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:21:45 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: sreeshankar0910@gmail.com
-Cc: abelvesa@kernel.org,
-	amitk@kernel.org,
-	andersson@kernel.org,
-	bmasney+clk@redhat.com,
-	conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	jbrunet+clk@baylibre.com,
-	konrad.dybcio@oss.qualcomm.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux@gurudas.dev,
-	lukasz.luba@arm.com,
-	mani@kernel.org,
-	rafael@kernel.org,
-	robh@kernel.org,
-	robimarko@gmail.com,
-	rui.zhang@intel.com,
-	sboyd@kernel.org,
-	thara.gopinath@gmail.com,
-	viresh.kumar@linaro.org,
-	Petr Vorel <pvorel@suse.cz>
-Subject: Re: [PATCH v17 3/8] thermal/qcom/lmh: Switch to match data for SoC
-Date: Thu,  3 Dec 2026 11:21:34 +0100
-Message-ID: <20261203102134.220936-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm7250-v17-3-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-3-1477c54422e1@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB3B606A33E
+	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 10:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB3B606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f0111935d4so164034e0c.1
+        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 02:24:06 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796293445; x=1796898245;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=i0RzC1FSrRMrfkOK9aKDwjkE8P6UY8I82M9tV4qlS0A=;
+        b=aTNn1Np6/7NKTz57rk7qFjT0Q+4II+/pzUM7WFwMITerRqfqR8GL65mymR64WHMlqt
+         6FEsHLyk6n6XcKh/nrThqbV9J65Lhl97fduf30wZAQxolJvYICyLisCJaw1UYtN3NckR
+         yARByBknH+YWZLgBLHGtlo3PwmzaEk3Rk7h62QfgYG7WVi7CKaWvxH7oYy6GYKbmuW3Y
+         wqTWg3vR4vdcxtqy+1BlvxgereC/sneJkNJuSIPzNqdTKHawpaBHexeGYynU6QSOYMNu
+         fP/Ae3G7zl31E1JKUMVgLg/lxafmFXXaZrJi/0b1P1nYwr0FqprfTRRXfJHevKdHbhka
+         gxew==
+X-Forwarded-Encrypted: i=1; AL+hErE6PiClRdGwDz+YKMSCtntUA9x3kMi2w79+uhtx/VQ3R13JsWONcfOpjep50fH3Xv1o7tkd9wnwDCA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/g8J/nw7+SibvaaLVm0aBBZ0FV9/VTWW+L/2AmHworyqUNQ//e
+	HnNw+JX1JStLH/VnYlLdLv0TxcfBIi3nbCOfG9/grGfaq+TrAOa5JpVDWveAXV41
+X-Gm-Gg: AZFdTZcxvxT8uo9eqADfE5M9xZEvd3JrP44RgD0frqYK9Lu6FeMibbZ72Y7NrWEp/Y1
+	Tc6pzmjF5LE3n6G1aUJNXycFIDAaXp1nSJOtMV3mm0PX6po1DfaVFWewf4bK6+h4nVTSZ/lkwyA
+	4Jmh+dFFtjCQPeLFOxbhkUStv6TgbqEBt2Gi+iYVPDp6cRrEHbQjcN2HJAQs9sJ73coxBvwIDZq
+	IleDviv6fE7VF5+RessTb7xxI8w7m/kbXUjDbI9ymNTHDOXd4o5IVlqjywkiMF2ZbblV7kq+MMp
+	1qvMQbto/wbyB+8S7nX1HWRbJ+zlMW0rO/b3hvMvvFKowBe/PoDI3CePmHXnWX2n9QBS0jHqRy1
+	QB/TG8yokepU4uPQlx+I/5IqmDqiJqoSmNUem1Aum8ORzb1xcGmfZkWwdsn7n/06cX9FiOofUw0
+	/qCsj/nQSI3PFfbkVvWqFatN2/iNEpW8yoSuulwnqjkYFHqII1GFacS0Dz6F5iOfnguX7AJ7vin
+	HoKBe8QGbyx18uYXYQgYeWtp27f9E0Sd2zGTih31JZ1LR08UtL9m/mswzUk7Lr7kUDd7dtKfymh
+	hZydEAZBq+KgfkCpnlD14wA9FRv84fxU2Ufyq2WHG9XQko8/ZViJMpsyKpFxo8asVQ==
+X-Received: by 2002:a05:6122:1902:b0:5f0:ff6:683 with SMTP id 71dfb90a1353d-5f00ff60812mr822228e0c.20.1796293445186;
+        Thu, 03 Dec 2026 02:24:05 -0800 (PST)
+Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com. [209.85.217.44])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b635d0fsm41633453e0c.15.2026.12.03.02.24.03
+        for <linux-clk@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 02:24:03 -0800 (PST)
+Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7cc53938a8fso9951495137.2
+        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 02:24:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEQHJkyDIh80ASAPNBDL0ovQkd9GnRBj1UWmneIVKSOgaQWvc+LVIHCL0BPGcIdzQ+hPZuaXm1371k=@vger.kernel.org
+X-Received: by 2002:a05:6102:508f:b0:7cc:174b:f7c3 with SMTP id
+ ada2fe7eead31-7d739674d2fmr28027763137.30.1796293443435; Thu, 03 Dec 2026
+ 02:24:03 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -140,48 +80,46 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[99.99%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[27];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,oss.qualcomm.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim];
-	TAGGED_RCPT(0.00)[clk,dt];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -10.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 90A9434423
+References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
+In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Thu, 3 Dec 2026 11:23:52 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdWGYuuaJREsN79te=qUMMxfgvCpw7DSCT27vEXMOq+3Wg@mail.gmail.com>
+X-Gm-Features: Aa3M54qT18zfl4eQLR7zy5Phf2tR0JCfsL5YIQMWsxliGAxVsUR5ej5HuY0rFkY
+Message-ID: <CAMuHMdWGYuuaJREsN79te=qUMMxfgvCpw7DSCT27vEXMOq+3Wg@mail.gmail.com>
+Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
+ selecting I3C power source
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Linus Walleij <linusw@kernel.org>, linux-i3c@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-LGTM.
+On Mon, 26 Oct 2026 at 12:37, Diogo Ivo <diogo.ivo.sx@renesas.com> wrote:
+> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
+> pin controller provides a register to select between these two options.
+> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
+> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
+> power source on RZ/G3L SoC.
+>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 
-Reviewed-by: Petr Vorel <pvorel@suse.cz>
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Kind regards,
-Petr
+Gr{oetje,eeting}s,
+
+                        Geert
+
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
