@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312560;
-	b=OU7uLgMu58zHH+KEB1wRHrapmRYht/ROZ/zipFjZkbKfkhNox5eaUv3pXTvRK8QnLHIs
-	 8qkOGe2Y/iwrcNWe9WvapMo9mhWHJs323b56ynJpd+hAxulk5cf8dGN5HiNIx8ncVlIHk
-	 yblAOaYiQiPb6gRbF8KG8F7dIAk5i6wUoHmasU770GJAuKsXOatUHhJjjL4KPYpb3bNoq
-	 q81XQVSPQw3TnTTn0lGaHSJDsBszQOz9ee1kNGXAbDbtL1iqfRkRlkqUDUgQnbxRSPi2X
-	 u8y8y+pNHVCOqIKLqnAP6MG7Ij3tRPTvc5zpQowz0S0Vz7Ysw0AdHY57YDCZ5lZcgWw==
+	t=1796312646;
+	b=oguegi/RROu5qrWLafngZTi+DuQNX0bvAzXed7dJjiy3jowicn14/ILFpMIOGqBqJxm1
+	 PJZUc95uLYx19a3WL6Stl784qXVHE5hv0/BPk4KWozi98jlUP1Aa/eSSd3UWTvnLSqz75
+	 l9RVBI9WXYDz784tC7sQBVFkT+BLQoIaxt2zXLm4fXpzjbZ38VotKe+BlEpGF2yodQpYz
+	 8AKcy8YNR1CcoDG8sFf8jR2sO2tMwzaP6JkYuRYldwLasX6y+8TcoX7YEaSQ6ZUVz8xYT
+	 id9sEuh8ayG+gc8qdV0+p5Oe4ID9E+ObH/0FFvzHZ2gznf0XXpLxi9PBteuGE3w9TTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-	b=JuAToEJb91nX82PdIdLJ7Raczjsh8LNHeFoFMdR9SR367CSuWyCvG9nQsWE4Bt8xRZSA
-	 HAfefhVLQrE0gCuhpkbQrBQ4K/gKrdKnYDfH8EmNdzRR2zU2RnPOPvvST1Zo7jCh8ZNu2
-	 ri2QzJeGW7FT97FN+p1ezWWmuyO2dUpmV82ouIhCXiSY8JK8nfTw4/ahbDCf/gQW0Eb0L
-	 k9D6D06O6tEhnf15wIOwIJCIW3i8YnOyxLdS7OKGLgcHktqeBxZ7+AtbOfdTB1pGsXN6X
-	 P8xb5rJRMVT52EiV3XLEwcbF2EmNKcdElODl1rjPY1I7oQt4ZPj9otw0OOFvSWVCqVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312646;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SmP923msmeCFvNJ1/2eZU+d1Nrx7R+CSC3/FrsVuYRM=;
+	b=X0MxuX3jFiCN8ZRcVgYNxTM3Wrg+q/VehVCt8o6uvOgHjz4be8gw290izwv0xTF+KNoO
+	 x/LE/qCOXMRuOhSwkLdYyJNgXy40+ksbXq7bZkcCRQAqHoi3+fqTegRUwCzjGgrQRZtRu
+	 oXUzNUL133vAcIyZ2DvAqKlPG/ToFx8vXbHbB4aUnKllEjZI++4z5iupGxB/rrGmJ0jJr
+	 Bi4XhcZPfrRT9nCBcsZ5MW6pvHxOSiFCDuJbgvu5KZDmjWQcoq3MAcqZQtKmn5BZsw9kE
+	 3fk4LPXkJi4TW3gOJU4LusWD5VFWEglzZgo7TAUVAkd5nNjygPs4fsseJzj7xM8sI1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ePMnGAXb;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfVCdbcr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4299606A322
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:42:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4299606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924C3606A322;
+	Thu,  3 Dec 2026 15:44:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ePMnGAXb
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so133706245e9.2
-        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 07:42:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796312558; x=1796917358; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-        b=ePMnGAXbpvAHsJubyN2tUCYQMiB/vlTTD1+1Q5n1YkUdV12QFgIG2u8FyFZQ88m61/
-         fe1O6fiteY5qijlIXS6235LzFaNpMlrY0DsW8fGUQxntGxF1Prx+SjekMHV5cd9Lnnlh
-         3RrJBk+9bBxQId+5pzPOMlSkgWss14SLGoOysCc8NlLEf16yu3BP+70e/UK3EHTUe8WY
-         UsIJsBfvJp8M1wfRhhZXWWrdv1e++AlpNUywSEzBxmmgXDSX2B31tcSgMqOssaBM9/0J
-         bMApHT2Uw8sIUjOehBJKafDZ953hNj/Ru/wRduBCAt5bfAgMLrVPGyHhSjbs0v/Ls1KD
-         JP1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312558; x=1796917358;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-        b=19+F5C93WZDOcYIPNrAiGItTSAVkn0VVPaYx2oHGbwAlKK4RFCPI0B+2/a24lE3n9T
-         TC/hdMyRswgbgAJmART7KklLZPl/pm1/15qtiKEvVkCvPftRWglSw5e/N1VdZTjN2q+w
-         NwK1iOj1xqo/XtIGyaFQwvJAACD0lW2YXTqDZX6lHh6f2R4HsZEQpwpuYuvSw0QBmNAI
-         E3pogBdkUlW43UbQ1DnVKQUOmvy30vPpea7F+NUBbBncleQa6g378Zljpixa6VRHFKSx
-         KlQWZv8uUva2hYkw+Z5ctjjJBBuyWU+ayF08L/39PRn4VaDfZM9j/kAEMC3uVTMbQpD9
-         dHmw==
-X-Forwarded-Encrypted: i=1; AL+hErFyJOCmDsNgEZhGrpDThIA5kIZjs7uzV/ZexgpXyH8AKH3eE3TmVT4uVbo90RRYdhL99caXwZ6GZ9k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tghTpyU6TesJHyBs60WFMae+f4QtYYcuVjAoq8Sk/4Tid5Mc8
-	ROGlEw4kd82mibaoMJzGB4K4U+E7tZHONnX08hln+0W/1dyXSQw9zKkqhVN70yci1AU=
-X-Gm-Gg: AZFdTZdF25FyASsfQ+UJ8BL8tW3WhWUo0RFD6tU2tqznfxSG/baMZ50UWBewiDczfXf
-	YOnq/Nre1TAt4Tw4hBrInxLQOZ73MkUBNqY0cthWhN0C1V4C66JsIdSZD0LKW2KiGSsbBxNqXkt
-	Leh1+Z9qvbtUOcast55uNoFPHZLymZzYrYBGXLnT+li4BBlpZbEYQOhv22nf/nykkKB17GI2i5k
-	uCIZ9ETlzkGGVcmbpw3CgeLt1XQIQNPWt30kL0Hnc59ISiUlKv9k6O0Lxi58nVX33VzK6rAkN++
-	LTF4WCqd1mjPi/rgwl0N4cpiq7KCUMRrkapYGP0HvKTTObYLNnG0IrMFR3qwUI2NSJ7NeuSLwk1
-	sAmOkEKDRFy8fsqXUxOJOcvhdGyprmbjyNjeXObvnyC+pfpEzlHnD/1W+10uvzdPkxnRa99qsqQ
-	GuJlroptBhAKxv5yiwLbg0ZrPMxN/i6dnTW/u0IgHScg6adpiFY6ofHGoWlxAqT1BApBAMahiZ+
-	dA8DnjgjpN530gEfGopV2dq0TUIvBVfJjxaEMjF36zk7+amM9CqaM251JH6JtUr5dMUs/NzYnss
-	3Ct2XI8i0ZJAD+9t3C8ZRLN8zmfNMMRp5Rk1LEQI8z7nHqy+qA==
-X-Received: by 2002:a05:600c:5307:b0:4a7:9025:5c3b with SMTP id 5b1f17b1804b1-4bb88921468mr836466035e9.19.1796312558324;
-        Thu, 03 Dec 2026 07:42:38 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm81403225f8f.56.2026.12.03.07.42.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:42:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfVCdbcr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B561F000C1;
+	Thu,  3 Dec 2026 15:44:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312646;
+	bh=SmP923msmeCFvNJ1/2eZU+d1Nrx7R+CSC3/FrsVuYRM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mfVCdbcrs2JSANTbrlsBWoBScvoOu9C8EzraTZKekZ0cmQcgdjuIH/ytxkjZlRj1d
+	 eIaQKNcx8YoAfYAe95+ph51N8ECIBCkLFoV/+55ASG2oSgxeyDAPGaysOeSpiSiZIK
+	 +x8alYeLqC3dB55N7PjPS1h5l+GF4sQRgiw2+lhK8dZ7kbWGqemGhLu7RW1+C+cGn3
+	 q+5So8lF82PNih2VvjLtvBcJiUEWHFelTSPp0cEInW3YHQjQSBidFd63jJB9bHvTRa
+	 UDdb1RQTlnlAmaz3pPaaaXFywh+vQ5kuMbHlwpx6Brc+hgSanz7nyeEW0uAdLIb0+5
+	 mbG1/nq1iQTYw==
+Message-ID: <sashiko-outbox-248138@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 07/14] clk: samsung: exynos8855: add block peric
+ clock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Raghav Sharma" <raghav.s@samsung.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203151046.1562399-8-raghav.s@samsung.com>
+References: <20261203151046.1562399-1-raghav.s@samsung.com>
+ <CGME20261203145330epcas5p332fdabee390cab483d23aa1a83ef5855@epcas5p3.samsung.com>
+ <20261203151046.1562399-8-raghav.s@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:44:05 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -88,68 +61,115 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] clk: npcm7xx: Mark the dividers read-only
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Tomer Maimon <tmaimon77@gmail.com>
-Cc: "William A. Kennington III" <william@wkennington.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>, 
- Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
- Benjamin Fair <benjaminfair@google.com>, linux-clk@vger.kernel.org, 
- openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-In-Reply-To: <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
-References: <20261130090802.714600-1-william@wkennington.com>
- <179603344431.3767986.8615044740354238245.b4-reply@b4>
- <20261130214633.4152707-1-william@wkennington.com>
- <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
-Date: Thu, 03 Dec 2026 16:42:36 +0100
-Message-Id: <179631255656.3767986.10531041529023754732.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=vTLjW+JymY8c74ZJcKSVDIAtCxJUA5RHnYnucIXVp0g=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCvW/e3lh7v7Jba+0W5VWVk4SfzPhp1fUxpOTlK0Zhy
- 7pXWvZGHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZjIin2MDI/EuMJ3p/gvkPJr
- FanddKvAY433pgN7/C7/9ec2NNkaIc7IcK7vfn1I0tLVdl2Htsfd1RG1nim2PTrxr9ijRS8aT2n
- OZAQA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On 2026-12-03 11:54:37+02:00, Tomer Maimon wrote:
-> Hi Jerome and William.
-> 
-> 
-> On Mon, 30 Nov 2026 at 23:46, William A. Kennington III
-> <william@wkennington.com> wrote:
-> 
-> > On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
-> >
-> > My bad, we have been carrying this a while and when I first glanced at it
-> > I thought it would be a good idea to just send as-is. You are right, I
-> > don't see a good reason to keep it.
-> >
-> > Unless Tomer knows of a hardware constraint I missed, let's drop this
-> > patch. Thanks for the review.
-> >
-> > William
-> 
-> This is a platform design decision, not a hardware limitation.
-> On NPCM7xx, BootBlock is intended to own clock configuration,
-> including the SPI clocks that feed the FIU.
-> BootBlock selects rates that meet the board and flash requirements,
-> and Linux reads and uses those rates without reprogramming the
-> dividers.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] clk: samsung: exynos8855: wrong parent for
+  CLK_GOUT_PERIC_UART_DBG_PERIC_PCLK
+- [Medium] clk: samsung: exynos8855: missing CLK_SET_RATE_PARENT on
+  PERIC MMC/USI clocks
+- [Low] clk: samsung: exynos8855: typo in
+  CLK_GOUT_PERIC_SYSREG_PERIC_PCLK name
+- [Low] clk: samsung: inconsistent gate clock naming in peric_gate_clks
+--
 
-Are you sure it applies to *ALL* the clocks in this series ?
+commit 4b050255623eea61177d8075078a7fbd095bce80
+Author: Alim Akhtar <alim.akhtar@samsung.com>
 
-I mean AHB I understand but SD, EMMC, SPI or even GFX are all stuff
-that tend to change rate at runtime. That is not ever needed on your platform ?
+clk: samsung: exynos8855: add block peric clock
 
--- 
-Jerome
+This commit adds the CMU_PERIC clock definitions and registers the
+"samsung,exynos8855-cmu-peric" compatible in the Exynos8855 clock driver.
 
+> diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/c=
+lk-exynos8855.c
+> index 3fade1d1155f9..e5b3e4f03b31a 100644
+> --- a/drivers/clk/samsung/clk-exynos8855.c
+> +++ b/drivers/clk/samsung/clk-exynos8855.c
+
+[ ... ]
+
+> @@ -1439,6 +1441,720 @@ static void __init exynos8855_cmu_top_init(struct=
+ device_node *np)
+
+[ ... ]
+
+> +/* ---- MUX ---- */
+> +static const struct samsung_mux_clock peric_mux_clks[] __initconst =3D {
+> +	MUX(CLK_MOUT_PERIC_IP_USER, "mout_clkcmu_peric_ip_user",
+> +	    mout_clkcmu_peric_ip_user_p, PLL_CON0_MUX_CLKCMU_PERIC_IP_USER, 4, =
+1),
+> +	MUX(CLK_MOUT_PERIC_MMC_CARD_USER, "mout_clkcmu_peric_mmc_card_user",
+> +	    mout_clkcmu_peric_mmc_card_user_p, PLL_CON0_MUX_CLKCMU_PERIC_MMC_CA=
+RD_USER,
+> +		4, 1),
+
+[Severity: Medium]
+Should CLK_MOUT_PERIC_MMC_CARD_USER,
+CLK_GOUT_PERIC_MMC_CARD_IPCLKPORT_SDCLKIN, and the USI functional IPCLK
+gates (CLK_GOUT_PERIC_USI*_IPCLKPORT_IPCLK) set CLK_SET_RATE_PARENT?
+
+Because peric_cmu_info sets auto_clock_gate, these gates have no rate ops,
+and MUX() omits CLK_SET_RATE_PARENT.  Without it, clk_set_rate() from
+dw_mci_exynos_adjust_clock() and s3c64xx_spi_config() returns 0 without
+updating the upstream dividers, breaking SD/MMC and SPI frequency scaling.
+
+[ ... ]
+
+> +/* ---- GATE ---- */
+> +static const struct samsung_gate_clock peric_gate_clks[] __initconst =3D=
+ {
+> +	GATE(CLK_GOUT_PERIC_CMU_PERIC_PCLK, "gout_peric_cmu_peric_pclk",
+> +	     "dout_clkcmu_peric_nocp",
+> +	     CLK_CON_GAT_BLK_PERIC_UID_CMU_PERIC_IPCLKPORT_PCLK,
+> +	     21, 0, 0),
+> +	GATE(CLK_GOUT_PERIC_SYSREG_PERIC_PCLK, "gout_preic_sysreg_peric_pclk",
+> +	     "dout_clkcmu_peric_nocp",
+> +	     CLK_CON_GAT_BLK_PERIC_UID_SYSREG_PERIC_IPCLKPORT_PCLK,
+> +	     21, 0, 0),
+
+[Severity: Low]
+There is a typo in the clock name string: "gout_preic_sysreg_peric_pclk"
+should be "gout_peric_sysreg_peric_pclk".
+
+> +	GATE(CLK_GOUT_PERIC_UART_DBG_PERIC_PCLK, "gout_peric_uart_dbg_peric_pcl=
+k",
+> +	     "dout_clkcmu_peric_uart_dbg",
+> +	     CLK_CON_GAT_BLK_PERIC_UID_UART_DBG_IPCLKPORT_PCLK,
+> +	     21, 0, 0),
+
+[Severity: Medium]
+Should CLK_GOUT_PERIC_UART_DBG_PERIC_PCLK be parented to
+"dout_clkcmu_peric_nocp" instead of "dout_clkcmu_peric_uart_dbg"?
+
+Its gate register (0x2064) sits in the NOCP bus gate block where all other
+PCLK gates use "dout_clkcmu_peric_nocp", while the separate functional
+clock gate CLK_GOUT_PERIC_UART_DBG_IPCLKPORT_IPCLK (0x20c4) is already
+under "dout_clkcmu_peric_uart_dbg".
+
+With the current parent, clk_get_rate() and enable refcounts for the
+UART_DBG PCLK track the UART functional divider instead of the PERIC NOCP
+bus clock.
+
+> +	GATE(CLK_GOUT_PERIC_USI_PERIC_PCLK, "gout_peric_usi_peric_pclk",
+> +	     "dout_clkcmu_peric_nocp",
+> +	     CLK_CON_GAT_BLK_PERIC_UID_USI00_USI_IPCLKPORT_PCLK,
+> +	     21, 0, 0),
+> +	GATE(CLK_GOUT_PERIC_MMC_CARD_IPCLKPORT_SDCLKIN,
+> +	     "gout_peric_mmc_card_ipclkport_sdclkin",
+> +	     "mout_clkcmu_peric_mmc_card_user",
+> +	     CLK_CON_GAT_BLK_PERIC_UID_MMC_CARD_IPCLKPORT_SDCLKIN,
+> +	     21, 0, 0),
+
+[Severity: Low]
+As reported by Peter Griffin on v1 [1], these gates do not follow the
+clk-gs101.c convention of stripping _IPCLKPORT and _RSTNSYNC from gate
+names and DT IDs.  The first four entries in peric_gate_clks strip
+_IPCLKPORT, while the other 67 keep it and 12 also keep _RSTNSYNC.
+
+[1] https://lore.kernel.org/r/CADrjBPrBMea9kmYG-=3D0w=3DgA6xZYk1+1uFNvjqJUe=
+NXeRaxaHZA@mail.gmail.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203151046.1562=
+399-1-raghav.s@samsung.com?part=3D7
