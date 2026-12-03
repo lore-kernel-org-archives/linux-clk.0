@@ -1,69 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269735;
-	b=J236qJxP+P3vDPN4cP9PFKKn2FuBZRjwFW9ML4/GDnd6uUhHoiLMgs4IxMn1fkW9tWBt
-	 +1ZB7esnPYhRipflPG67v43rOwVV2e6nxFIcH0Ps8Cs8Se2BLZVngWEYAGrW9PoiPaeYV
-	 gIlcczplzts3+1qgSjXOa7iAh61+loHK9NQayRNIriFf5XBodwHAsMKzZNY/12Lsez3k+
-	 b/2CvgD85ET+asAn9I9L8t1rFOwRJCEjytEgpoQUThsdUKeMmvRt+vOMgz01PSWWSJi5P
-	 2YHNBvVnqIGxs/Ye//gohb6hofr0Bh0e2QJCnhjmuLS2H6vkXe9PL9MT6Wgm88n4RYA==
+	t=1796269741;
+	b=ayl1+awJgMZIhn/9gf68VOy4usjXrAJF9Nae7mVKOjHXcYQJjWFr/fQbazc4euynK8Ht
+	 GEFJIrcrJfa1JFxjRosJlvn4rdgs3dF4/nJpIiykFqp7IXbnoxeSJ/G1zI7R6QZ1zxAo7
+	 58QfH84FRHL5HNHJBVgYBDS9YHHCKfOeuSlcGhTkc8ehdQ4PHS6ZLJV60rn34ZpwX8tav
+	 oOs51I65vLD2P7a/NVvpu33FP4Gf6gQm74m/nZ72/nmH4EqTAJXNStOiCc8uDCa2+SpaU
+	 pR+T08kUlrdwYzypjtTigPn/13pdwOBPNynh9NUT5SLxtv/D7u2mSS2zC05P65L6Bgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=z1ZPNJWv3F7dSNiXu+h5UKbips6EGoB+gynIdkp1o/Q=;
-	b=qf6XpERmxcwu2TcqAbH8sgZoRrpYQQJMQF0pqsbFuMjjIAZp4RrxEKR9H0NVPrwNKhI5
-	 KADcHjTvNbMA2d6qcgSimK2AC0plLaI4NmBvyEIXVj1McqzQD3KEWeTqKUP/tADCwLKSz
-	 RjTmWbIEbQOs+oJD7YyYUma2zjZnPdXAmrCp97l5HKPS6lAxRzcGCB3G1cvVMYc+g7Pvk
-	 OTZsrCLv0s1L4O4X8UrYnKJU9nrVw7qyMuXBugBdcW6qal/ssR8oaKqmbJcWpznqJ7DXK
-	 4zcjntyfi6ZCCl/yM3t/Jie1Y7q2oCeUi+9SCBnseUVPCddHd44Sj1S9FehyDgny8Cw==
+	bh=FEj7YyiLDEx6Rr6XB7ghFpLQh6fwjANFM2V81PZaigw=;
+	b=GOiqZBv1rM3aaDDsDwxqLmpeD9Bivot+LLLz/hphIHkmR5NQ6QKIgocPKDahgMGoEmDQ
+	 +TyiUbnhcHPXLgSHtdS3DrrHztizONxB2NoSNu4xLP9vaVjxsFWHb1mhMf4QcVNEWxalm
+	 YR5IPOVbUt1priBomFCUPKdp+bOs4Ax6Hiwq4aLsrrk5FOtC4jsD0d4MLP67z8cTbDpPz
+	 RdPS3wsFfIPwzYAQwasrYI+c/WyJEGwjyy5C08QeuuTKpANwLsP26c/ntwf7/sv9OgaPc
+	 U5c+ZCOdE2UANeBh44kjR48AKsr6obX5NN26cqTnVxFY1DvPNO/FGq8mQ+/c8XshFzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOlPdv6I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsoL6rY8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F303606A33D;
-	Thu,  3 Dec 2026 03:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFECE606A6AC;
+	Thu,  3 Dec 2026 03:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOlPdv6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147811F00898;
-	Thu,  3 Dec 2026 03:48:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsoL6rY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6B21F0092A;
+	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269735;
-	bh=z1ZPNJWv3F7dSNiXu+h5UKbips6EGoB+gynIdkp1o/Q=;
+	s=k20260515; t=1796269741;
+	bh=FEj7YyiLDEx6Rr6XB7ghFpLQh6fwjANFM2V81PZaigw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AOlPdv6Ib3yGfjLqUKCgjlv+LwFJ58TuUDItBK3rX+BPPIANM/DT7jn1iSGLYNQ+y
-	 /yVQF3viVZYe/O45dAahc/rVmeQJzkZd1V6btyfBXb2skoWtAAmuSZXz6dwlGqg+bN
-	 jDYFFq7IrRRyjfJB/LR34s+OwtJnSDWEyVCLvOEvJbOGKUkYsJUsyqqBC6DSD/Hict
-	 nGgDGX+W8bSQseJjgcONo1MrAyzdQr6ZrQDo6opPDBkwanYKHkNBallE1gpn+aLALw
-	 mn4srm9rbk8kJ+/LeKslQ7RqF2uw6FSfTB5Lz8V0c5tnAsFlgd+c8b0mjIwfYpkn/F
-	 p225fnyuCfFmQ==
+	b=OsoL6rY85OiuWI0DEd/K2b2OBj4B6GAtMjOgnjZ7+m0JmDznwToGIHtjksv22BFmX
+	 HoWXfCd6httXSx93/j6ILTYP89VIWvmjv5vOS5SS/ZK6JwU38+bprjlowynhvAZ/Mm
+	 1dZhIOLLNgdxqRbClTnZv0mughLdLSSflldUxAf/JtodONHFFVBxYHCQX7vxuQ+pVz
+	 dKkCn3sMH+uwId2BbxJQYTTl4i6GsdSuU68lIPMID8VZsVqpc/yADcUn3icrR2h6FU
+	 615ubjLfVD0yHeIYn5q+O26VQaKhMdJp15JcxcILCcpsHeYF5XZvTZHY5oLhH1xC28
+	 Bs32OGS5Dm0Bw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Abel Vesa <abelvesa@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Tyler Baker <tyler.baker@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/6] clk: qcom: add clock drivers for Qualcomm Seca
-Date: Wed,  2 Dec 2026 21:48:23 -0600
-Message-ID: <179626972535.564856.11604588601293204058.b4-ty@b4>
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] clk: qcom: Unify KConfig choices between clk, pinctrl and interconnect
+Date: Wed,  2 Dec 2026 21:48:30 -0600
+Message-ID: <179626972548.564856.5193784121649564090.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202-seca-clocks-v2-0-31319fd8ccb7@oss.qualcomm.com>
-References: <20261202-seca-clocks-v2-0-31319fd8ccb7@oss.qualcomm.com>
+In-Reply-To: <20261123-qcom-kconfig-unify-v2-0-fe56c8fd15bf@oss.qualcomm.com>
+References: <20261123-qcom-kconfig-unify-v2-0-fe56c8fd15bf@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -77,30 +67,30 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 02 Dec 2026 12:28:02 +0100, Bartosz Golaszewski wrote:
-> Qualcomm Seca is an automotive SoC with 12 Oryon CPU cores that's a
-> slightly less powerful cousin of the Nord SoC.
+On Mon, 23 Nov 2026 08:38:10 +0100, Krzysztof Kozlowski wrote:
+> Changes in v2:
+> - Patch #4: Restrict msm8996 to arm64 only, a few more drivers for both
+>   msm8996 and sar2130p
+> - Link to v1: https://patch.msgid.link/20261122-qcom-kconfig-unify-v1-0-6abaa7faf1c9@oss.qualcomm.com
 > 
-> Add the negcc, tcsrcc and nwgcc clock drivers along with bindings
-> documenting the hardware and update the RPMh clock driver with Seca
-> clocks.
+> Recent commits adding defaults to clock, pinctrl and interconnect
+> drivers left a options inconsistent between them, e.g. SDX65 clock
+> driver not enabled by default but its pin controller enabled. This
+> should be a consistent choice - we want by default all critical drivers
+> enabled.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/6] dt-bindings: clock: qcom: document the Seca Global Clock Controller
-      commit: 363e61d127d52c993a289c676317cfdbc7c8c40e
-[2/6] clk: qcom: add the Global Clock Controller driver for Seca
-      commit: 74c233cdfeb7b0b2d1d02dbc8d40dae9ef1e3790
-[3/6] dt-bindings: clock: qcom: document the Seca TCSR Clock Controller
-      commit: 2606a05944a6185871a367a6202200e916fc7153
-[4/6] clk: qcom: add the TCSR Clock Controller for Seca
-      commit: a222eaf811c92a143a2fadc58d0a055c89017799
-[5/6] dt-bindings: clock: qcom,rpmhcc: document the RPMh clock controller on Seca
-      commit: b26745aae313a9b2030bdd82b760360e2ee3df4d
-[6/6] clk: qcom: rpmh: add RPMh clocks for Seca
-      commit: 7e7c44eaf47a824430ca1400653c3e7b0d47c075
+[1/4] clk: qcom: Enable MSM8917 GCC by default
+      commit: 8078fbed703c87c0144b79464001fd506609fdf9
+[2/4] clk: qcom: Consistently enable MSM8939, MDM9615, SAR2130P and SDX65
+      commit: 2ae7c380e9a1df87825da42bd141c963794734d0
+[3/4] clk: qcom: Drop redundant ARM and ARM64 dependency on IPQ_GCC_5018
+      commit: 6191dca2e1ac6949daffeaf2a47340f87e2b243a
+[4/4] clk: qcom: Consistently handle MSM8996 and SAR2130P
+      commit: efbc532e451e5c7aa8427d83461883dd88b9e1ba
 
 Best regards,
 -- 
