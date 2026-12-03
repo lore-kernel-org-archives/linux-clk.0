@@ -1,69 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269756;
-	b=YPdS9PdSE0FmvFhXkjU24vd7RfHRJtdq38VhKx4kWBRe27LUtkozViySGzZc2SLU2mtn
-	 F9wxfdTIqLj855yNDsRUJtpyfdoACygyjeIBE4KFAwuEYX5nkDlolI6kH1OvtDL8PMug2
-	 awprtdmAyp1NK0aRIXuBXTg2pTbict1AUfXdck1S2c0cjZWnoW+Tew91FGsKRVlZKbyfK
-	 p/oZ97Wfx7AXapEmq/Jjn+ePYJ54OMC2+hDoEbs7pi21KcwdmTt1HlfkfE0Lo/H64P8Ar
-	 B54bISgpGcf3G7vi5R3iLA5jD1g16nzUZAH+MMqn79cIe4MJllOgD3a2BpyNgmvsdsg==
+	t=1796269760;
+	b=J1zJ2yXkrHsDB6tpeHjD95CIwE6H90Zaeg9uNY1dzBr8+tAtHsbq1g3NSOKEephb9R0k
+	 sqQr3S1uDYhnXfz974EWokXBkKiRTpmKidHjA3BBPpDpbYe5C2S/WUVr2yy4e4+JCw4Rw
+	 YvKg+yeHwW9LVUwZ+JWDX+RFmi2Pd/cybOmxmwLorWMJI+Gi8CuWvE41eDYW5bBVaW9iE
+	 q7wLhlT7oNV0yFHVfOXeyhfVzjntsBQzcV/L2FBWsrnLzwG6n+zfchZE1YEsKk58gbLrn
+	 rBlzLzaGSM8GvQ+1AtjmieshtQYCtc68ZOGIc6CpdY3/xB0PGYptg+ovpxZwkxJXivg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Sh/UBJG3Y3ZemfvCQBzZrMbbDl0yLsBAStTTmevW+y4=;
-	b=I0MIaUe66B8Usvk3VYqdhhS8er7MprPgRVTgacpJ274hpVOU2GEWvKUgp1syNik8iHPp
-	 yVLrwLTGKh5rkG/km+rgK0iMguYOx28bgJIyYLH5PayCH2dYbvW1tIReQ1Rc5AZYui8e0
-	 mVlIajKhNJQ8pljNE8Zr8r5fXGRAVo9Fp2cOKKZeOzbjZ6BCwZukma+P3zfoLyE5nPBry
-	 pZ3/+eIxCS1o8nBpZLEFb/gjalqyeKW2ZgDy3bEILFpOtnEn+6RySsKgH2Xk15MASpBvr
-	 UOYNPaBDU2c1pfFqlBq6j2LcJLTxCzBgiWxz2c0fNaaB4NZe2K0z3F87k7uhHbxSQgQ==
+	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
+	b=da2jXDDyUAEnWpUjtD5TbFCmx85gLm4CAmoWxYCoQKwOGD68FXldRF67ithwIplzXePz
+	 2JOl8HBTogZ1rFYhGvPF/J4wOs2+Ps3Yejo7XO+D97zWmnbYeDgCJ53BvuckzWYPQ/j2N
+	 sWNTx1H3/8K9L18i7FVOEgekz8pW3cfJWDFosG0Ac9xJe08LdKcfmCpIAmJrsgmbBUcY6
+	 8ysxgqpYqo78uL+qoZaS5Em9Nmk4macupB9vLxlvYrOgLUPyEyo5PTZZ/ZejAxSDWpABi
+	 lPSk+nu6GZYUZasBNv04rqTPOleh2m9Y8/dK1dc50dtgK1LoK6jXs91mrJyUkvmzeGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQe74rl1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C3E606A68F;
-	Thu,  3 Dec 2026 03:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC2606A69C;
+	Thu,  3 Dec 2026 03:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQe74rl1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E5EE1F0089B;
-	Thu,  3 Dec 2026 03:49:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882611F0093A;
+	Thu,  3 Dec 2026 03:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269756;
-	bh=Sh/UBJG3Y3ZemfvCQBzZrMbbDl0yLsBAStTTmevW+y4=;
+	s=k20260515; t=1796269760;
+	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TQe74rl1MBJJN7dRBEUQyVtUMpuXUAMXFV58szvfKdpmyc31mD7wCzAX61pdBD2sy
-	 XfqofcfiRK1TA9wC+UyLIoPCZB0x9YH4ZA3cqChAqqZ2YqYZzZLlo95HADh7/FLyCm
-	 otK26sYql5KVE3cxsdm9JPj5vvFT8ggNYZP/OgmMMq5HSTjrIoisF+L69nMVa1eyvK
-	 5fIuzdV2wWBiDERTvuHVlnRrO60ovYCO5A2kOEYwS06gmqrnPrJqkRg2q7WVMDVPxz
-	 58/ZCt3SCl6GKPD5MPYtCZoXjodbxwW3/N9UFAQXgExtROj5wdEltEOwxYAnCl35y8
-	 LkET7zBgfOyYQ==
+	b=bPafd63qQvhOZ4bu3NP60438y7Nu9VKBzF9DWHep8TmTw2DfxmCCNNl22vkYIgxhq
+	 +zaakWEjK8SZBt9JaV0+9Y2nc4UCbtx0UDQkXlfr7hbo+6H6xGc2/bcpNcFn0nVmwc
+	 mwzOHF7FS38RtyOV2blBTcGNwECMn5EtTy1IpGAsX38ClrmtIPPkFeiHsijFhLXPnN
+	 WFhk+GwsTbMsteGREFA1YD8wMb0APRsdmxUiqiNS+Q0OoxUMii5HC60RIF0E2ELfbQ
+	 z9Vkm/wsffviJXuOhYpIlf11yeddMMthEbk+Un7OQYEzpuz56k4z3IxCqTXk1gCzRx
+	 9c7yaNNM8TMjg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Abel Vesa <abelvesa@kernel.org>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: Taniya Das <taniya.das@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/2] clk: qcom: Add the Molokai GPU clock controller
-Date: Wed,  2 Dec 2026 21:48:44 -0600
-Message-ID: <179626972560.564856.6518879301036766698.b4-ty@b4>
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: (subset) [PATCH 1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
+Date: Wed,  2 Dec 2026 21:48:47 -0600
+Message-ID: <179626972537.564856.10901384943219848611.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261120-molokai-gpucc-v2-0-e84a0869693f@yahoo.com>
-References: <20261120-molokai-gpucc-v2-0-e84a0869693f@yahoo.com>
+In-Reply-To: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
+References: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -77,23 +69,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 20 Nov 2026 21:22:31 +0530, Venkat Yadlapati wrote:
-> The graphics clock controller of the Qualcomm Molokai (SM8845) SoC is the
-> Kaanapali one, except for the PLL0 CONFIG_CTL_HI value and three branch
-> clocks that sit one register further. This documents a compatible for it
-> and handles it in the Kaanapali driver.
+On Thu, 26 Nov 2026 09:40:23 +0200, Vladimir Zapolskiy wrote:
+> The always-on parent data of the CPUSS AHB RCG lists GPLL0 twice, while
+> gcc_parent_map_0 describes mux input 6 as the GPLL0 AUX2 output, which is
+> modelled by the gpll0_out_aux2_div fixed divider clock, and the non
+> always-on gcc_parent_data_0 refers to it accordingly.
 > 
-> The SoC devicetree that uses it is sent separately in "Add support for
-> the Qualcomm Molokai (SM8845) and the Motorola Signature".
+> The RCG frequency table has only the XO entry, so the kernel never selects
+> the GPLL0 AUX2 input itself, however if a bootloader leaves the RCG on it,
+> then the clock framework takes GPLL0 as the parent, and the RCG rate is
+> reported twice higher than the actual one.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: clock: qcom: sm8450-gpucc: Add Molokai GPU clock controller
-      commit: c02aa8190961412c36e79be68a3f19f65d398210
-[2/2] clk: qcom: gpucc-kaanapali: Add support for Molokai
-      commit: ea3583e498d8b8a5dd46344e7134e6df6dac9828
+[1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
+      commit: 32aed78d4990b18353e7811608a0ae409442d62a
+[2/2] clk: qcom: camcc-sc8280xp: Remove unused PLL2 AUX parent of MCLK RCGs
+      commit: c89917243fb82eeb5c7823ed4481793e875e34d1
 
 Best regards,
 -- 
