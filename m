@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269447;
-	b=ZUt9ab4X5gOyT+ePIKR5olVOQg7HbbB6AGGr8LPzJnlNYyMedb9rL6SXdtis0H5TxEEn
-	 17np8rnq6KRWoGYCgareM+g0sDcOGmQab/s7bXw82opH8u8phrFTNu9BGscXutBoGoR1h
-	 oHp/wzBLefix9SMH5zxGxY3rnJzwJmTxkioGqU0OV2HIyMC2vKYIr4ZD2ahtKyVUBkPA3
-	 SuOVWLJc5GukMlbKsTAQREv9hPUS70yNgQ3X+C4g9LGUI3gBDPt7zqU3AqrhiLW8QDDz0
-	 f7GFKknYcQIcr574QKu8M0al6MQH+ZGJc88jrD+uYgJ/dWKqrhJZXH1g04wKi+QVwQg==
+	t=1796269735;
+	b=J236qJxP+P3vDPN4cP9PFKKn2FuBZRjwFW9ML4/GDnd6uUhHoiLMgs4IxMn1fkW9tWBt
+	 +1ZB7esnPYhRipflPG67v43rOwVV2e6nxFIcH0Ps8Cs8Se2BLZVngWEYAGrW9PoiPaeYV
+	 gIlcczplzts3+1qgSjXOa7iAh61+loHK9NQayRNIriFf5XBodwHAsMKzZNY/12Lsez3k+
+	 b/2CvgD85ET+asAn9I9L8t1rFOwRJCEjytEgpoQUThsdUKeMmvRt+vOMgz01PSWWSJi5P
+	 2YHNBvVnqIGxs/Ye//gohb6hofr0Bh0e2QJCnhjmuLS2H6vkXe9PL9MT6Wgm88n4RYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269447;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=2/izZKA4QzRfE0SpaN4rTbYAeBa/mAfxGOpWHutdQik=;
-	b=m6hNs2vELckOGt4oVCRR254bbqnlpwOTHvRkbrM8uPUwISuzi0d8/tygRWHJpCMsvECD
-	 wyRSqh373Hg/fmzICBikv4AN2qixvG49YpgnZX9nyiW7NG1iJOvjsPhwoPluPTpr5NFw2
-	 /FJfxFJAg68BjKSyiHie6TQ16kh8ygtJsXe7vRkjsY4K2JkbkTRDKFjdL/p5ghPsVgG8u
-	 kXDR9aP0aAwMut1zxinkTPwHLGB/mIKODaonEoDIBemVa9YUk0EwDiTbTjO6hPfMOcysH
-	 I4RqwcV2ZJgkii1tAVo6Lv3eDbHlTWiC8qnM6h8fw2a0f5YgoO23QQjWM9zdqSKnl9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269735;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=z1ZPNJWv3F7dSNiXu+h5UKbips6EGoB+gynIdkp1o/Q=;
+	b=qf6XpERmxcwu2TcqAbH8sgZoRrpYQQJMQF0pqsbFuMjjIAZp4RrxEKR9H0NVPrwNKhI5
+	 KADcHjTvNbMA2d6qcgSimK2AC0plLaI4NmBvyEIXVj1McqzQD3KEWeTqKUP/tADCwLKSz
+	 RjTmWbIEbQOs+oJD7YyYUma2zjZnPdXAmrCp97l5HKPS6lAxRzcGCB3G1cvVMYc+g7Pvk
+	 OTZsrCLv0s1L4O4X8UrYnKJU9nrVw7qyMuXBugBdcW6qal/ssR8oaKqmbJcWpznqJ7DXK
+	 4zcjntyfi6ZCCl/yM3t/Jie1Y7q2oCeUi+9SCBnseUVPCddHd44Sj1S9FehyDgny8Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c5y9ipap;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOlPdv6I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FB8606A322;
-	Thu,  3 Dec 2026 03:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7FB8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F303606A33D;
+	Thu,  3 Dec 2026 03:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c5y9ipap
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=2/izZKA4QzRfE0SpaN4rTbYAeBa/mAfxGOpWHutdQik=;
-	b=c5y9ipapOK0rd5nOmagXan3rZl0Xg6kSRdmufTNT0rTZBIPV8pPEOYBbzPCiqK
-	8uGhRycv3jae79/d/CHcq0ugnolHgJ8P2Wif7uNBnR0SrefwHNlhFussWFUwi/18
-	GghmsvYsGJJJ8bRE3Ia6ZxGgaoIBuw8ib4kVQ7HaZeL4g=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354ZX5RBr4vjKMA--.23645S2;
-	Thu, 03 Dec 2026 11:43:20 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Stephen Boyd <sboyd@kernel.org>
-Cc: Pengpeng Hou <hppiscas@163.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOlPdv6I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147811F00898;
+	Thu,  3 Dec 2026 03:48:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796269735;
+	bh=z1ZPNJWv3F7dSNiXu+h5UKbips6EGoB+gynIdkp1o/Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AOlPdv6Ib3yGfjLqUKCgjlv+LwFJ58TuUDItBK3rX+BPPIANM/DT7jn1iSGLYNQ+y
+	 /yVQF3viVZYe/O45dAahc/rVmeQJzkZd1V6btyfBXb2skoWtAAmuSZXz6dwlGqg+bN
+	 jDYFFq7IrRRyjfJB/LR34s+OwtJnSDWEyVCLvOEvJbOGKUkYsJUsyqqBC6DSD/Hict
+	 nGgDGX+W8bSQseJjgcONo1MrAyzdQr6ZrQDo6opPDBkwanYKHkNBallE1gpn+aLALw
+	 mn4srm9rbk8kJ+/LeKslQ7RqF2uw6FSfTB5Lz8V0c5tnAsFlgd+c8b0mjIwfYpkn/F
+	 p225fnyuCfFmQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>,
-	Chen-Yu Tsai <wens@kernel.org>
-Subject: [PATCH v2] clk: sunxi-ng: a523: export the MCU CCU OF module alias
-Date: Thu,  3 Dec 2026 11:43:17 +0800
-Message-ID: <20261203034317.62287-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset="utf-8"
+	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/6] clk: qcom: add clock drivers for Qualcomm Seca
+Date: Wed,  2 Dec 2026 21:48:23 -0600
+Message-ID: <179626972535.564856.11604588601293204058.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202-seca-clocks-v2-0-31319fd8ccb7@oss.qualcomm.com>
+References: <20261202-seca-clocks-v2-0-31319fd8ccb7@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -70,44 +73,35 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD354ZX5RBr4vjKMA--.23645S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF15trWfXr4fXFyUXw15twb_yoW8GF4xpF
-	W7CFy5Krs3GF4fKF47XFn7WFWFgasxWFyjg3y5Jay5Z3s3XF13JF4fK34Utr15ZF9akr1a
-	vrsFyr1fCFyDZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRCtCOUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RhuN2sQ5VgjIQAA3o
 
-The A523 MCU CCU driver uses sun55i_a523_mcu_ccu_ids for OF matching.
-Export that table so an OF modalias can load the module for the MCU
-clock controller.
 
-Fixes: 598e4b6713b5 ("clk: sunxi-ng: add support for the A523/T527 MCU CCU")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-Changes since v1:
-Use the author's full name.
-Previous version: https://lore.kernel.org/r/20260905133527.64811-1-hppiscas@163.com
+On Wed, 02 Dec 2026 12:28:02 +0100, Bartosz Golaszewski wrote:
+> Qualcomm Seca is an automotive SoC with 12 Oryon CPU cores that's a
+> slightly less powerful cousin of the Nord SoC.
+> 
+> Add the negcc, tcsrcc and nwgcc clock drivers along with bindings
+> documenting the hardware and update the RPMh clock driver with Seca
+> clocks.
+> 
+> [...]
 
-Codex assisted with patch preparation and the changelog.
-Current review: Codex (Assisted-by: gpt 5).
-Static review only; this revision was not built.
+Applied, thanks!
 
- drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c | 1 +
- 1 file changed, 1 insertion(+)
+[1/6] dt-bindings: clock: qcom: document the Seca Global Clock Controller
+      commit: 363e61d127d52c993a289c676317cfdbc7c8c40e
+[2/6] clk: qcom: add the Global Clock Controller driver for Seca
+      commit: 74c233cdfeb7b0b2d1d02dbc8d40dae9ef1e3790
+[3/6] dt-bindings: clock: qcom: document the Seca TCSR Clock Controller
+      commit: 2606a05944a6185871a367a6202200e916fc7153
+[4/6] clk: qcom: add the TCSR Clock Controller for Seca
+      commit: a222eaf811c92a143a2fadc58d0a055c89017799
+[5/6] dt-bindings: clock: qcom,rpmhcc: document the RPMh clock controller on Seca
+      commit: b26745aae313a9b2030bdd82b760360e2ee3df4d
+[6/6] clk: qcom: rpmh: add RPMh clocks for Seca
+      commit: 7e7c44eaf47a824430ca1400653c3e7b0d47c075
 
-diff --git a/drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c b/drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c
-index 197844f0fe4eea3ed7e25333655a0c99072b35b3..f5f0f87cc3fe25d535063d2e9464867c9426c4d1 100644
---- a/drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c
-+++ b/drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c
-@@ -453,6 +453,7 @@ static const struct of_device_id sun55i_a523_mcu_ccu_ids[] = {
- 	{ .compatible = "allwinner,sun55i-a523-mcu-ccu" },
- 	{ }
- };
-+MODULE_DEVICE_TABLE(of, sun55i_a523_mcu_ccu_ids);
- 
- static struct platform_driver sun55i_a523_mcu_ccu_driver = {
- 	.probe	= sun55i_a523_mcu_ccu_probe,
-
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
