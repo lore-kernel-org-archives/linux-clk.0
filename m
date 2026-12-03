@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796310782;
-	b=sF5uled6BBimM/HQEootPBMBeKBYAAH2WzpiJp0EtNKWaxHmyc0CyL20Ovl+7GFb9ch0
-	 IBWXyC4p7S7vNYAEPAebdRFhClMzDluSA910S1QR7JXode1ad27di1JL4Tt8AiDwiRMBF
-	 m997rYCjzSu71QhDpb7a3eK4kNcCZ36xp+EKrjAqdRFbE9aLbbDUroEH3zUkF+WZCPZnB
-	 cOpkkIcXEjJd1kpnsqsnWNNNN/ZMcecX2mtKt+W/0HsTPLf80bVwYY0kV/1e+gpvpYVZO
-	 SumZS3cU2LobAhfkZCD/bkrOLti9zK8Ca1pASqvTOZ7zt/Po6WrEIfY97B1P/YEYimg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310782;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
-	b=1xg44BlDnLg737ZLB51a1+CA0jkSV/8wVswAp84Xnqy7lIHf2HAIZTE1gUBS/zgR4Muz
-	 ytraWsAAzHMonfhLFRYo5N2N0/qEJ/MYVs/6Xtj1Cj2IMu0W7L/c46mhcNNiQ9PGJzr61
-	 UZLDXP6M/dKG1wdPS8/myrFvUQJEn9OGLgy2PX+uIaJDAomOXRoaskPmQdlatGlmd1ePD
-	 znCC+/NUH2xb0Rz7gm+/VhrRFB4+AXyupI5eNk3wmEo3LATOqZ7oLZsjauQcZphir0pWw
-	 /GVHqtj3Ncrr04+WzK7Mky63lTwzoI/pdMMtCpOV2AUTDqKx+KNLSfSfD5J6VW0Bw8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XskFlzfL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796311029;
+	b=5h8FfjChqjthITiwZ184VW2KQdor+gAJWDWUKqlthl8o9QrBXQc+tu8vK7qVhF8eBujR
+	 T+0VphImp3sPsuvj9tjfR4wxiT3adAd2rYS04Ot0s9lrXmOgdWWQpZAFRHWsVOCt3K1dt
+	 h4+otVWQ0jXgY4WFyMUGhbzVjRyVYrXP6K1R+XA3qAl1dw99CUPlrwve0sY+bcz6Wn+b8
+	 5Iv2zLe6l8r0Ay6JjAI00cFF407lIq4JESrc6xYz3H9iqoY8bgWtF1MJ8SJo7TckNRMNV
+	 a1bdlME6MUNsmpZRY6lIq/E+fxm2n0kyWYvoStMPAphClK5Hq6vCpDwBaqPFtJIQ4tA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311029;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
+	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Q/Gf32SXsFxCctBmA2mOP8Wuv1OXgZuTKQe0PV5QKpM=;
+	b=V81niY2UyHLnUb5hFLWZw5T+8dqout6Oew1G4tRGAxO/IozrvGM9yLLFabkAAW/4k+db
+	 3pm1iegQNo3AkIBOqM05pkRczF5bU1ATMeta+VFhrvIocMj3fwotOuGowu5RJj82VpyUg
+	 jq2E0qL8VXGPWSnseWuUb5VQX2ljxBpSjzvIy3RsJbkbD6Egx/Oaf+AWRAm/zhC+i5IJv
+	 yEP9paJTb/F8cnpQor9v2xJjfgSkN1Dr3UKDewaHEW9OGKbCc2M5Y8y6HgXHnDiEIaPLB
+	 lnAMz4Z+mttpw0Muclfw6PyezWEsIpb6iF6ji9EEhfdX8OEAyyzjS6x8My97fryLDLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxyt1Zjm;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6139C606A680;
-	Thu,  3 Dec 2026 15:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6139C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A8D606A32C;
+	Thu,  3 Dec 2026 15:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A8D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XskFlzfL
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9F8EF205AF7;
-	Thu, 03 Dec 2026 16:12:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796310776;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
-	b=XskFlzfLzN2urknHvh+pTtvQBOrlJm8cUOGuWqtS+O7yiGI9J734IQSyzF1B6ORkZjwRjI
-	KzbG7sA94m9JdSKERGRU4iwrzArw0t/EFChs8g/pNTVxQ+9t2hRk3QkAist/S8oFHy499f
-	Z+5Kp53Lyw6SEmNA7zzJt3K6sj1yQ8jW3F3XBRgrZa96JteiPYfij2grLiyMtVa8oucv5J
-	OxIv0jnWdcZXNihSPapO3E6+JJps2Ok626DKn2XMbwteM9+kbPNE3B1K8QfsOFCeT1H84T
-	13kcZQaG7X/H6t6lM5Kzv12X9Ki2K4TwH9h4NvrCUGQ35293Ob6uz1dHxZ793A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796310776;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
-	b=I+z4Fmri2hIvzZgpof8jcGtgmYEHdjXCf0a80HkNADOrhuAgkwEzbSXpKEsd/HQepmlpPH
-	oNgKEwFWu63mbP2I5F2A0xi3LNjUr1ei4Rnr7T9j7HvSLeKBYi5c4P2pt3/h9C6NoljXdr
-	4jG9lg8co6ILlu1Ur04rakpFtVfAsZ2LDpMURf6aqQGAwXROEyW/SSjxa34cj8Cbqj9FUe
-	3+aOYPz0CA+lToVaKfHKE+BSbKLpV7gR6bw4Jyr26Xgio+POq5agYdplm0nUcnMiZ3b7Vo
-	hMCs9rpQGnU/RMrssRCT/NkVZyRmxZZTxOi8mLkS9zvFNMEJ4tZ4ZFycMqmTqA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796310776; a=rsa-sha256;
-	cv=none;
-	b=Lp4fcKvAkfnUsTmzx+3K8wVCDDwuNrD15LBD7yxv0///Q5/zOJNcbzgLNCwjzpWrZ5I/+H
-	TGOCJY78lfnTmF/PHuDoZEjAfCUwXa9kknESpnsZ+cTFPoazryoOlJe9uyvRmOtpcNZ4pf
-	94Us7iluJK9IyJ6WQ69/uwcql6LkOyu6buFmTx22hiH2QGDUq2CWndU16Om5HZHTvCNj9S
-	8iU7g1RTMHxbY53+uw+wtxlgYayOea/25K/wsRBQwz4XniuBwzEbR8ZxUTUQwAPMHW2r8M
-	c0862vr/bmVxebwi4qe40JS0wCJxid5Ht59aJfe1NMPS3gxAxGxLiQUKbVw9uQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-Message-ID: <1bee7e96f479523462498c698d9341f1f006f246.camel@pengutronix.de>
-Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
- support
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Catalin Marinas	 <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland	 <mark.rutland@arm.com>, Sebastian Hesselbarth
- <sebastian.hesselbarth@gmail.com>,  Stephen Boyd <sboyd@kernel.org>, Brian
- Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
- Linus Walleij <linusw@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Date: Thu, 03 Dec 2026 16:12:56 +0100
-In-Reply-To: <20261130170352.12853-8-jszhang@kernel.org>
-References: <20261130170352.12853-1-jszhang@kernel.org>
-	 <20261130170352.12853-8-jszhang@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxyt1Zjm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796311029; x=1827847029;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=Q/Gf32SXsFxCctBmA2mOP8Wuv1OXgZuTKQe0PV5QKpM=;
+  b=nxyt1ZjmAcjG2L22Lvt0OKGfoMB6jMSh6dVTlO9tXybrkN4B5C15jd/f
+   8yYsc6c9egqlftGNI6S/gGPDtOwTc+o/RZdpMuhDH4gZsx4VthcFImdbo
+   sjvZsuqGlflLMHVlMHv5gpUnb4ZkOxKVqXC0wadiI75p8hqVn95Fqe+zq
+   r4YNORWVNHGe0rMyq3c9vmCU+hVO3k5/Cmf2a1tJTk+9UMLYEeVpduhdl
+   k1JatK89IJFH51PFUoLNOiOI4piLwuViLuSK0cpOGrrHCIbci69QendLb
+   O/swE3XS8d9fKIXGJfI/WUbJ9uXOFQicPPrDPQ8PNHpYiiK1KyMGKWCqT
+   A==;
+X-CSE-ConnectionGUID: cZIX50RJQcCxn4tlShxngQ==
+X-CSE-MsgGUID: qL1HA7RpS9Szl81KLay2yA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5247149"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5247149"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:17:08 -0800
+X-CSE-ConnectionGUID: WMRHFitwSxi+dX8wY+r/rA==
+X-CSE-MsgGUID: ZhrzaT6uSj2XNfhrXqfbEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="14035165"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:17:03 -0800
+Message-ID: <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+Date: Thu, 3 Dec 2026 07:17:02 -0800
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -101,38 +72,93 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Daniel Golle <daniel@makrotopia.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
+ Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
+ Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Di, 2026-12-01 at 01:03 +0800, Jisheng Zhang wrote:
-> Support the SoC and MCU reset controls exposed by the SL2610 system
-> controllers. Match the MFD-created platform devices, use the parent
-> syscon regmap and register each reset provider against the parent DT node=
-.
->=20
-> Handle both pulse resets and sticky resets with assert/deassert controls.
->=20
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-> ---
->  drivers/reset/Kconfig        |  13 ++
->  drivers/reset/Makefile       |   1 +
->  drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
->  3 files changed, 238 insertions(+)
->  create mode 100644 drivers/reset/reset-sl2610.c
->=20
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index eda9c698a95f..981d3ec29595 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -358,6 +358,19 @@ config RESET_SUNXI
->  	help
->  	  This enables the reset driver for Allwinner SoCs.
-> =20
-> +config RESET_SL2610
-> +	tristate "Synaptics SL2610 Reset Driver"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	depends on OF && HAS_IOMEM
-> +	depends on MFD_SL2610_SYSCON
+On 12/3/26 07:06, Krzysztof Kozlowski wrote:
+>> Do you mean the SoC being the one that funnels the code upstream? Or
+>> does that imply a different location in the kernel tree?
+> The first, SoC tree handling the patches.
 
-Why does this depend on MFD_SL2610_SYSCON?
+I'm fine with that in principle.
 
-regards
-Philipp
+>> I honestly don't have a strong feeling about it either way. Grepping
+>> shows only one other existing .dts file in arch/x86 and it's from 2010,
+>> so ancient history:
+>>
+>> 	arch/x86/platform/ce4100/falconfalls.dts
+> Thanks for pointing this - it should be moved to the same place, e.g.
+> arch/x86/boot/dts... or this code here should be moved to
+> arch/x86/platform/. The first option is however more common across
+> entire kernel.
+
+Are we asking Daniel to move it, and then basically follow the pattern
+that X86_INTEL_CE uses?
