@@ -1,88 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313577;
-	b=PKY+SAwTwqqOGo8Q5pxO4cp/FhCdxE0I35YNZ/MCKF0i4pRGgss16jJCPs1gRqBzNAkj
-	 HVsatA+puKH+TA1CilYzp74JSFpEJGW2779nS7E2wqtq3k0qrVvCm3NlJZ1qZw7o7Qk4S
-	 p/cGLxXqI0pgDLAVhMYMdQkZGG4eDCLY+axrQG9s5Rj+6Es7jmkNxLGeG2oAmtngs1Jce
-	 jkufPTNQhihZtJAwHiXylNLHdCwjkdWm68cnDHCHbAHw6naEJMpgJLrcjvwh8nQSx8EtQ
-	 YPP+gMHgcBVhqppHckq6Oxzo3LsVqv0Lfni0hcA0ninqqf1Lt9X/TarnoWoZKeI9v7g==
+	t=1796314346;
+	b=FN/jSycIdGjVaRTyOpwbq+JPiUTkLmehUg0Wkq7PTdlJiyYDTVgj7wtQXh3xyWmukAob
+	 4NPondsIKm9MmhJ+lyHrtB9EcGKJK1EsOUIqmQaovkI/KjZeEdz9xz85Op3a29pRfPRba
+	 vh4BbrayPObSepgFHm61U048u+ykW1sQ4UNF5SjtaFrOXf6v2lbAbgaTginHoLQUoBHzg
+	 08KHFpfGelpeFXPHasGJqDuc6Vn+3r9E5Q4ULGMOimfEoiARGF67H0B0NTNExDUQjyI3h
+	 iAM0cbMGOKEYAB1jkdEeuc2c1Q2WlAvvGpwgaZBeGASzRJ6T5u/Ah9g9oxe0gLDpKMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KHPXOqy0r60IjBdv1Oca7co6zFFckV+iCVuhMRfZEZI=;
-	b=YImvzMbhtNWBFGGFHYm02/6WugbUQ4iY1/aP5VywVOHflTGF8REo4ndrV5ealMCQzfEN
-	 NgkGSgNCbAnZyqy1XKsjfyr+2cvYQ/eFQ0BCMff5AqNpzrwRQHC+qnGSPTmImaDNYuW3d
-	 soj0zTkaYJQkxEQMamdkMHRt4bhEuwUWq6m08kB+mYb/iW+8ehTG9fTu21ssKegb1MskY
-	 nAezbh5N4e/8qkCcj6clc/bCJU5qTApHNeFLBBu8tPofTeSG9RlFZUGsIe03bZNU5ACuA
-	 romw6nNCFrrovZ2hDvt0Z1vONtbne30c2Z/pa6BjaUNMb6Vi/fFif7DlF6rj0t265/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314346;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=oOl+oMlNEQI4bJwl35hjPGEPuFQj5cQWV9MMW6SL5Es=;
+	b=LGgoSYRwDBVBLJg5ORnLtwNj/mxJVnybOzsX5SuU75oWyu070dBUuTpIxy+rL5bJXu3L
+	 TfdRWqc2jhMeUs94lmqbsUlAih9UVqszjchUsweUyz7ApTuaFbF3yqw/G4Fz/Zwx+cbVy
+	 UP9wlNZVtTlLzIw9Yos3vNQCNqW0XuzxtJRggpI+4Gx86EjyYwdXTWCdUE3haKEuNySN2
+	 LtRYsu2xFQvxCwgq70OR+TCAY5JNCeL+is4tryJzhS9eFBJJ0v+D95MuYEuCChrSqocbD
+	 sT5coDK42CLPbaF2CQK5ppNlrCAIt82Sm78e0nCrxNRouwIdm9uCtaYHKNWM9nT2Nyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=si7Zf5bO;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRal+juJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB9A606A33C
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB9A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435E7606A322;
+	Thu,  3 Dec 2026 16:12:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=si7Zf5bO
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862b3a39d0dso3131a34.3
-        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 07:59:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796313576; x=1796918376; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KHPXOqy0r60IjBdv1Oca7co6zFFckV+iCVuhMRfZEZI=;
-        b=si7Zf5bOlKx3DIuWzurlrDT7mWYJpfDu3vqGtsFX0eezSLMjiQn8bwtuVUDqNwHULF
-         K+z7GK1D7V9gEK7acfZ7mAhJp81LVgpsirQZWdoP5svg3Ci5KtSgEdvtjO2u6+ITMVjP
-         6a3XyfnJQM5PD/MWq/70IkXl5xqcMkie1SiEjuskCN2PHyCblwgX3VA65s3Ah1zbw5ug
-         Gv/228lGLscxB3QkxLzZ9rusUMyFUOTK5nc8wSczfME5VcLiGjSWxNoO4xCDFm9sQTNS
-         nt0X7AOJ8G81mtcLyQRCc8pOpsDOZut0IRn3dAnT/WGe2KMy21hpndiMwbUUkHgh1q6q
-         rmJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313576; x=1796918376;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KHPXOqy0r60IjBdv1Oca7co6zFFckV+iCVuhMRfZEZI=;
-        b=Oxv4zIQAvyV6TPNamzCvrY+qmFzSAy3GjrMJUfjUEHkZGyQ78GwthBLorD0h8ZqMSZ
-         +RG5aTvIkDDiIXGGM9iYzjXsE7oUHToRXVzdfSbDgJTVBvie90CfJ2SuhW7G8+rr+PdB
-         tltxR1bUm9HZ08zySLKk2u5eQcZgjNugI6R/p54MFdibqYBrataLeC4YsXtEz6oG/eJP
-         e1mQTGOLwrJoFhZcKWZxMFY0VO4eXLIbEcS/umfNvmEK2EnC6z+Kl5xYsjxqOuQMf91f
-         fY74HnCyeItWFh7T4lPM9MEie3uwTCXQGo3++elKCyT0hNyMp35ajYf7vitpm9y0dRqE
-         TDGQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMBfJBxdnKvn/C0TS9FtqjeDJJb+sPZL9owYly1ls6HK7WJGd3N6iTTs91PbVL9+fzYerKK0sXKUw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Zr5BvcQQsm6uJKkF8Z73P7MpRH0fM/Y2sLUyjrzJh5OtZR5HW
-	8Sr8GCG0VKddHqXvFxwoeLKYvTP7RWZdnl9HfvPV9Dj6BPTBLAT8Vn605FzgqAurRNs=
-X-Gm-Gg: AZFdTZdo64DfU3Ax6fTr2BOWk8WME7GPoN6z9I3ygOJmGwfY9hIWzqrnO4wDhB1fubS
-	82crDbLcj73PN3/KKjsssb+7ASXBnMZahp1xau05VtgT14tByKvSe2LrFgO95LMnLoYx6nKDiHu
-	22EvoS/7LagId360u896g4Q5/jUJkum8/f2tyH9jG7qpe+LN6R6dnAF/emfarkYB+VxdYXHmSZt
-	KIfhC10YZ8ZnQJcuoWa5v4/pEXbAvhcmiGkNpqLB5LQSXcbx+pxoKbEIlhNwS3RaQ01sNSCGinI
-	lT2JqsmoKvQw4i2viQGm8Hh+QiOAziQlOaVONlwwmeTwL80yu4J/uVRhR7YQv7oWj/Dd3h6FkpG
-	xBsdq8EGRMy/VkzQCkFsW6BwxJmeufLp+zsJWcKyM1nA4YTMfTs0SXdXQOu83QC04pjglfCEYv1
-	4RrSvXpmXd+j8zMxV/wNXDiAhsGfsd8TSF4Hpq6fnSIZpPF7zOa8Y5GKEmxmld5nD/F7s9Dd3EM
-	Ms0K/dDKDCJpLBhs1gDyajqpCm7xB98cPavYOG5HNMZu+d6659FQV1bCaZUaD+F1Aj8sR5R4o9/
-	C0O+HLwQxsjKBSz4peShCdDBSP81vxU=
-X-Received: by 2002:a05:6830:6e4f:b0:863:a0e2:39b2 with SMTP id 46e09a7af769-863a0e23b21mr19436797a34.3.1796313576230;
-        Thu, 03 Dec 2026 07:59:36 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639242b7eesm16687448a34.24.2026.12.03.07.59.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 07:59:35 -0800 (PST)
-Message-ID: <6810ccef-042e-4e5b-a0a6-2a0696583b3a@riscstar.com>
-Date: Thu, 3 Dec 2026 09:59:34 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRal+juJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BC91F000C1;
+	Thu,  3 Dec 2026 16:12:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796314345;
+	bh=oOl+oMlNEQI4bJwl35hjPGEPuFQj5cQWV9MMW6SL5Es=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=NRal+juJ82ux4s3f3Njad4ZeaLbYDqbLWIv+x9JOy31h4sAoU7KMRUg5Od8Db7sKm
+	 LHPcEJ7s9byr90FRuIbsot33oyURGK1bLGcH5fTyBBS/OgyqFM64AXBm38LrYLqYK6
+	 PTDjH5SNecma19E7a97HAZiv+wlFuJDZy7AAa0d7NKgRwCVJYVQxzLTJ53HyZzTibk
+	 U3wn0l2gAPrttvNPtn6MK0KmkY4P/+91Xtc2D3x5Nb0GnX36C0QOmXm6238pDQ4aUP
+	 RcN97AVEITIf5s4gWFq/hZe6fAgnvw021fMoN5und44nS4CteDL/tr5QQ8L1+iu1ol
+	 z7d47Av5IIskQ==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -91,122 +48,112 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
-To: Philipp Zabel <p.zabel@pengutronix.de>,
- Jerome Brunet <jbrunet@baylibre.com>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
- arnd@arndb.de, gregkh@linuxfoundation.org, daniel@riscstar.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
- marex@nabladev.com, changhuang.liang@starfivetech.com,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201160810.2422466-1-elder@riscstar.com>
- <20261201160810.2422466-4-elder@riscstar.com>
- <177dec54772e01a5ee48feaf27fc600f7fd4708d.camel@pengutronix.de>
- <179630588443.3767986.11954138491151588195.b4-reply@b4>
- <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 17:12:17 +0100
+Message-Id: <DNB8AEF8FZAL.2BM2TS3G55AMO@kernel.org>
+Subject: Re: [PATCH v6 5/7] rust: clk: add devres-managed clks
+Cc: "Jerome Brunet" <jbrunet@baylibre.com>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ "Viresh Kumar" <viresh.kumar@linaro.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Drew
+ Fustini" <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
+ <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, <linux-pm@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-riscv@lists.infradead.org>, <linux-pwm@vger.kernel.org>,
+ <linux-clk@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Boris
+ Brezillon" <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
+ <20261013-clk-type-state-v6-5-a5e9977b3509@collabora.com>
+ <DMYELN5M09W3.1SYPKW7DZ70E1@garyguo.net>
+ <189F36A9-D1C1-478A-A195-F94D037E4376@collabora.com>
+ <179580269373.2809466.3866997464599192193.b4-reply@b4>
+ <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
+In-Reply-To: <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
 
-On 12/3/26 8:56 AM, Philipp Zabel wrote:
-> On Do, 2026-12-03 at 14:51 +0100, Jerome Brunet wrote:
->> On 2026-12-01 18:11:39+01:00, Philipp Zabel wrote:
->>> On Di, 2026-12-01 at 10:08 -0600, Alex Elder wrote:
->>>
->>>> Define a new auxiliary device driver that manages resets implemented
->>>> by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
->>>> device, which will bind to this driver.
->>>>
->>>> The reset controller uses two registers to control a set of 13 resets
->>>> that can be asserted or deasserted.  Only a subset of the resets can
->>>> currently be managed.  The I2C and PCIE resets treated as CRITICAL,
->>>> meaning their state should never change (and any attempt to do so
->>>> results in a warning).
->>>>
->>>> The MMIO region containing the two control registers is mapped by
->>>> the clock controller driver, and passed via the auxiliary device's
->>>> platform data.
->>>>
->>>> The reset driver should normally be present whenever the TC9564 clock
->>>> driver is enabled, so have the COMMON_CLK_TC9564 config option *imply*
->>>> the reset driver's config option, RESET_TC9564.
->>>>
->>>> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
->>>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
->>>> Signed-off-by: Alex Elder <elder@riscstar.com>
->>>> ---
->>>> v4: - This is a new patch containing a new auxiliary driver for the
->>>>        reset device.  This code was previously included in the clock
->>>>        driver.
->>>>      - Checking for attempts to update "critical" resets is no longer
->>>>        done at assert/deassert time.  Instead, the reset controller
->>>>        defines a new fwnode_xlate callback to check it at "get" time.
->>>>      - The spinlock used to wrap read/modify/write updates to the
->>>>        reset control registers is now handled by guard().
->>>>
->>>>   MAINTAINERS                  |   1 +
->>>>   drivers/clk/Kconfig          |   1 +
->>>>   drivers/reset/Kconfig        |   7 ++
->>>>   drivers/reset/Makefile       |   1 +
->>>>   drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++++
->>>>   5 files changed, 200 insertions(+)
->>>>   create mode 100644 drivers/reset/reset-tc9564.c
->>>>
->>>> diff --git a/MAINTAINERS b/MAINTAINERS
->>>> index aa52ede9a1aa3..8fe319f72eace 100644
->>>> --- a/MAINTAINERS
->>>> +++ b/MAINTAINERS
->>>> @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
->>>>   M:	Alex Elder <elder@kernel.org>
->>>>   M:	Daniel Thompson <danielt@kernel.org>
->>>>   S:	Maintained
->>>> +F:	drivers/reset/reset-tc9564.c
->>>>   F:	include/dt-bindings/reset/toshiba,tc9564.h
->>>>   
->>>>   TOSHIBA WMI HOTKEYS DRIVER
->>>> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
->>>> index a3d89c55f17a5..c78c5a817adec 100644
->>>> --- a/drivers/clk/Kconfig
->>>> +++ b/drivers/clk/Kconfig
->>>> @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
->>>>   
->>>>   config COMMON_CLK_TC9564
->>>>   	tristate "Toshiba TC9564 clock support"
->>>> +	imply RESET_TC9564
->>>
->>> I'd make RESET_TC9564 default COMMON_CLK_TC9564 instead.
+On Fri Nov 27, 2026 at 8:04 PM CET, Gary Guo wrote:
+> On Fri Nov 27, 2026 at 6:04 PM GMT, Jerome Brunet wrote:
+>> On 2026-11-18 11:47 -0300, Daniel Almeida wrote:
+>>>=20
+>>>=20
+>>> > On 18 Nov 2026, at 11:24, Gary Guo <gary@garyguo.net> wrote:
+>>> >=20
+>>> > On Tue Oct 13, 2026 at 6:07 PM BST, Daniel Almeida wrote:
+>>> >> Many drivers only need a clock running for as long as the device is
+>>> >> bound and never touch it afterwards. In C, devm_clk_get_enabled() an=
+d
+>>> >> devm_clk_get_optional_enabled() cover this case.
+>>> >>=20
+>>> >> Add devm_enable(), devm_enable_optional() and
+>>> >> devm_enable_optional_with_rate(), which wrap the C helpers. They ret=
+urn
+>>> >> no handle, so the driver keeps nothing in its data and cannot change=
+ the
+>>> >> state of the clock. The clock is disabled, unprepared and put when t=
+he
+>>> >> device is unbound.
+>>> >>=20
+>>> >> This mirrors regulator::devm_enable() and devm_enable_optional().
+>>> >>=20
+>>> >> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+>>> >> Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
+>>> >=20
+>>> > Given all the device resource lifetime changes, do we still need this=
+ now, or
+>>> > would putting a guard in driver private data to be dropped automatica=
+lly upon
+>>> > unbind be sufficient?
+>>>=20
+>>> I think we should still provide this. Many drivers only care that the c=
+lock be
+>>> enabled at a given rate, and do not care about the handle. I think this=
+ has
+>>> little to do with C or Rust and should be supported in Rust too.
+>>>=20
+>>> =E2=80=94 Daniel
 >>
->> That was my suggestion Philipp. Both are Ok Kconfig wise
->> The idea with imply is both reference are on single side
->> Both Kconfig and driver string are on the clock side.
->>
->> With default, the Kconfig ref in in reset while aux driver
->> reference is still in clock. It feels a little less neat to me
-> 
-> If you're fine with this, I won't object. I just got triggered by the
-> optics of a "reset:" patch touching drivers/clk/Kconfig. Because of the
-> shared dependency on patch 1, I expect this patch to go through the
-> clock tree anyway.
+>> Gary, is this OK with you ? if it is, I can take as it is.
+>
+> It's a bit against the trend that we're doing elsewhere where things that=
+ are
+> managed APIs are changed to become guards that gets embedded in drivers (=
+so the
+> lifetime relationship is tracked by the type system). That said, clk/regu=
+lators
+> usually don't interact with other device resources, so probably keeping d=
+evm is
+> fine, so not a blocking concern from me.
+>
+> That said, I'd like to hear Danilo's thought on this one.
 
-I can do it either way, but the way I currently understand
-this, Jerome is suggesting using "imply" as originally done,
-so that's what I plan to do.
+For clk and regulators specifically it is not a huge concern for me to have
+devm_* helpers, but in general I don't want to add more of them.
 
-					-Alex
+I'd rather want to get rid of devres in Rust, as it can lead to subtle orde=
+ring
+issues with the lifetime design we have for device resources.
 
-> 
->> The reset needs to select the AUX BUS though
-> 
-> Agreed.
-> 
-> regards
-> Philipp
+So, if we don't think they add a lot of benefit, let's just avoid them so w=
+e
+don't give people ideas. :)
 
+Independent from that, both the clk and regulator APIs should be constraine=
+d by
+the lifetime of their corresponding Device<Bound> they are associated with.
+
+I'm fine if this is done as a follow up though.
+
+Thanks,
+Danilo
