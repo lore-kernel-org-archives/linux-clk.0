@@ -1,85 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310612;
-	b=dJ+oU6u9rZgv5U+px20hIEZUXa5X9ZWqKzRzkQV4YcbFKnTFfBvGk5MdhB0yB43JMkKv
-	 PnmWB5PGMM2KSbk/U6laTxRdgGbdqo7k3WJsAAEUqX63r7agH1o5BpWKFMwF1HugRgaGf
-	 1miRga7jRTbvvX9OS4PFG/baDXiXl+3m9ViuT7+d88xhWrykl0hWwC9zYoE9BSduPpMNE
-	 X7vthcD3bwpdTNdf16cqMyHnxUzZwlHrpVuHaWPXLeK16KDuRyMmpkrfz3rta7nEx7eul
-	 aZXw+OIquEWffa5x9XxIb5cTeiQZZ9720T/zzycwtdtbLiSd/+1AFT2IJiQGZMJ+Snw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310612;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
-	b=y6jwJgabksqMBPTb4rIghQ+GvteGgnPliznD8Vq9EXkNI5RdV/WeRHJ+cpdzHC+pdP9+
-	 EvL9z+KM7pB4Qcv7+5KAz1L0jFMVD14A+UQUkGnV0VtEHleLO+I3vW9mA4l9Gvgwth/QI
-	 v6BMjq44PTFzXdxQxnTKLKaj9lPmhJ4EomxeKqHhjfklTxgNKq6JchuVIm7o9FOEY/Uwv
-	 tUfwCYzx7tUXY2M+7NRvmu95fnTP/FvhG1f8bImhOZIGllTOIpgOUpYUgEUvY3RbB4fPI
-	 KgpnsrHMGJE85y+nI0OoMrkSa1Gl9KqzU5YasyR3q933eO0trzcKP8AFWM/+SFQc3nw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=C0XcdrrG;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796310682;
+	b=x6jGN9Y596kLzzxU7bf7519R6kb31ym6E9DsAmw1niU1itT+MXakndWj415eOLzRRCIZ
+	 227DPYyOEw1Yb4Wssk9OSqFpZP7b+4RyiY1AwLgFxyJRUfDBKN0rXrAzhPu1Nud3W7nfN
+	 ZxCnVAtPIEUSY302xUq+EZ69VDMDr63F4fhhDtBuvbYXZIBrxDm3+AyA9jAqCSoNuhQE6
+	 CC1JzX3mxBMbl8hisW87oHivCjTJikZRMCh6Q0vAZhIxWpuSfjUirqBShY6++kY4HNgLq
+	 6tBpHS4jylwDdBCQusHOKcDw8lZhQ0Kkpw1hpdB6rBPevB+fXrvS0NC1XmWE3cvOX3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310682;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=fJXtsqJsg0KtDIgzoCv4AuoZ6pWzV62KP9/46GgGu2w=;
+	b=pQOp5sMlE6I7KcCP5myULvMouAJ/Gu1PpOrbMyogmm68ZPcJu2qBZcvOBqmGOJ4DHNpQ
+	 cwltxg1KV4mRv2ZOf/hpVhizK3kYzA8y0ygL7yeLbhjJnpy1n8CSgZpPuYy/C+zY2HxUB
+	 q1OmNxe/Cc8qc26WEMhtT/sIQmlW1z8dI3dw2GB2z7mLAgZLwnJTL6RUOEir+1VEIWb06
+	 r6ILvz4bu52gMFYhEi+HOtgT/R6RkyycaylcI+/TiBwkC4DMUkJ8Osodg6DmYAeikydOd
+	 Wn0szFde2c8YDVDJhfehlLa5l9mCwWp6nIAuLjomrZLy+jInzYJkTCif15xuaH87yFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GGbXONsX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC12F606A32C
-	for <linux-clk@vger.kernel.org>; Thu,  3 Dec 2026 15:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC12F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08253606A322;
+	Thu,  3 Dec 2026 15:11:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08253606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=C0XcdrrG
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2469524866b.3
-        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 07:10:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796310610; x=1796915410; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
-        b=C0XcdrrGecs6RgiPQTR9+R0vYa+vml5/3tK/mnrHv6flv+Uskf+frpboGm/K0anSa4
-         CGMnGh8zGeKRCO/tYu/NwbmUVjrMEFVBF0ox2+wItfDzuhkG9uW0Gc9s0DuJCEoDgi8+
-         7Hi8zkDtenMq2kuPdViv8ybHLDALk/Q1H0trAG2JO+KWGWitRK5lilr2HPvopWyhLZwR
-         Xv+rwZ51C9Vv67Q2PfNVcdfxLGdcLzKbBlClCaQ/cton+FOEfINt4mtyyc6gYbam+Gqm
-         a4quleqUrcEH46i7MHe/9pQyvXzaFhHQYwDZpJeKONFTMNAJD/CBAxzuyHbF9Z02uIu2
-         Ni7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310610; x=1796915410;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
-        b=arwuurS229elguhYuJJtss1jCFQtYYt0ZOSEMQMgRVudKN80NzfaAXbmheY8krS+OO
-         L8+okkfjl9USIwxbOy5jBRzwY4SuEKpok90Xfv5OiKXbsge+I23U1r3ZgWck3jmY3LMX
-         XSyaKL3E2YO6uUqi2JT0Gf7SLmKOKGFraBLK6RYI1O4OE4UGkTG5Y2rwaDoH6VceNqnn
-         lGu4Vlw/dQGbrNcdPMhf5LaXYjDjCcDKCk/5aIdvwOtlM/ecdWTK4VTGlNKpubOssf/o
-         JEiLAg3muIeKM+69Tw8H+3QZwJbs5snRm2oJW+GYOGJj7dDl0PJwrqWO+hefDIsZH2Jm
-         ir8Q==
-X-Forwarded-Encrypted: i=1; AL+hErE/lj8SG/YtcN9bR7uxXbX61/ToXrbxuuZOSWIeQPLEi/fezP7jTDSv6lqq2Kt3dAsKFIWyzF3QO8Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oGHNtJ2+Mj/UySgEghiwX7po/yZ64golD9KZwYaJcHZLeSKRY
-	Ty6ipqr5W70ZowzYlpAXeU8d2bBCNDxw/TO5bczdk1Hm6kwLT8siyLiD6xjS7deVCLc=
-X-Gm-Gg: AZFdTZe8YGyJpST6abeg/1aCGZDICBfMM4g9QoX3nY20PJgzVwML2Mq06Fj50ov/i0q
-	iV2dKoObtMeMmk8poNKzYqvEP/rxvemTygchd3xcR5QMWGg3JwanY/TjnhgTsCm3zY7DO6y7BDM
-	hrphxuWygkDYYwywmMMUkIDhvK1kKPf8Dgo6H60QnIrPwDebIeWbwihzfy4KTN1bLgOVv0Kmj3O
-	zHG1rWDLdPBQglPlddZAVkSV3nrKc4bJIqj1YhF0MH4HhHYiGFiUOXoyov5c9nk4b2JKRXKE9UY
-	BV5YjaKqdVpsAeGyZ+hanJCfnc9xefDFBntJAs6alSz+7PEWdVSWA8XiC/YWNxbG7CMalCoJ5A7
-	BuzOMpJAx1eFFUNVIW2HYzqahdixkqXkxye6nDoL696jjKZQSaRzjk4YpCPDDG4m0hsZ3uhELIs
-	M64lmWNsbUz+o1DRGsu7PBhLmRRIq2C9/EaLXUGwej7QPUxYbB+3O5kQL13oBLK4d4zoP0pfJFV
-	bBYdAgnv9ZbgLZVbRi62UOQIfWjK4X2pXhS9mPlktyrf9b7HyyAmm0mez5mdD0dTQl9XWrJoLMf
-	fdFUlDap3ItG7hcSz/K6HtEn8kOh1QOAUaYCUjEsM7mk1+4AzO+DaeVFLbccExFlQyHfmg==
-X-Received: by 2002:a17:906:115a:b0:c3e:ee86:d2c with SMTP id a640c23a62f3a-c513a866684mr3062993466b.27.1796310610250;
-        Thu, 03 Dec 2026 07:10:10 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm839554466b.14.2026.12.03.07.10.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:10:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GGbXONsX
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2804120071A;
+	Thu, 03 Dec 2026 16:11:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796310674;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fJXtsqJsg0KtDIgzoCv4AuoZ6pWzV62KP9/46GgGu2w=;
+	b=GGbXONsXVtkDaJSK3tFmaI5d20bfCEgXleZYm+sogxfHbggtW2mU2+aHQcBw1CNtVcJADS
+	QBHOVuXbDbAbf274PreWP8WCbvmhnfEc5gLZfMYlbH1iZ7fKgqqQryOsBW2zEO4pxJK6zq
+	xkmFEJ4yQ+oXhMh9mNdeI8Sp7uJ+RslHVNdMeQnE7TTGCyXHvkQF1p77FPaZDe29qDJcaV
+	hW6REjJ9Af+NZgE66ND6RWIXZ9VnprNp8lN+kr6tewMvBR1qCyts1ED3UPSCplxaQFGXEb
+	qTfPfkAhVeCayrXQKGILjo0ACRAiS0R2Ms4TzQ7AYGXsdH6LJyCByAlP/XTqXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796310674;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fJXtsqJsg0KtDIgzoCv4AuoZ6pWzV62KP9/46GgGu2w=;
+	b=OU9QbArv8CAW++O6Wlgp4LNGT6qbfw+GVPElv7B/O93eTlMvxBD7VrftfyJ/S6SStugKDJ
+	xS39qNvbZNNlqWkBj9109KDl3i2FodjRkxcf61WRjqHJ8ZU2ZdjvwWO89IYPjZdpJ7DpdV
+	yUvFfTvrhXytUJNy72dQCppTeExLmvDfo93nMCBaKqtvmaPuuNotbVl0AQB9VLuOa6Sb5O
+	I/Q8dljmYVFWo0hPHc8EC8d9t32vdhtN8f4zmu5tXCVZkv2NB2RIrmIeMnVSp7WvlZo2Xl
+	desAt2zw4jDdPfQ1gkbpYAh4PRcMyc/8Hk1+sl39eXoWRwzykXIGZHoHmy9/Nw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796310674; a=rsa-sha256;
+	cv=none;
+	b=HZ2kI04usKe5pYw0rpT0BcYkgoDPCUH74DYPMywEJKo8JydYa5y4ZR6RC7PBrr0KkxaK7k
+	/d4dpuhHm9xX3JlrcsI63XoRJd9Qx3aIxtF0LS5MQmpdrc92B57sKJTakr77BpMnlRpAWc
+	5CbcM2jcgElBQNITqohzyFstWB2ojkyCDn+NZm3GNd8gQsO5qK2bmKzzd2zekBlXzhbsRj
+	51sa+YhS9ENyLO+GMemlCC+d1lej9mMfHG6q2DlIVK45b9hbZ99QY97beg5cRGUsv0cODy
+	f5ELhzCt8W78AzXpM1R43pMUKbOuvaZQ5+2ZtvISfvtm5fIY4oQw5nIx3aCEKQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+Message-ID: <28907f7771b114d200baca6dec48d171fe54e0cf.camel@pengutronix.de>
+Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
+ support
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Jisheng Zhang <jszhang@kernel.org>, Richard GENOUD
+	 <richard.genoud@posteo.net>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon	 <will@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Sebastian Hesselbarth	
+ <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Linus Walleij	 <linusw@kernel.org>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-clk@vger.kernel.org, 	linux-gpio@vger.kernel.org
+Date: Thu, 03 Dec 2026 16:11:14 +0100
+In-Reply-To: <axFLENpRAYMS7omd@xhacker>
+References: <20261130170352.12853-1-jszhang@kernel.org>
+	 <20261130170352.12853-8-jszhang@kernel.org>
+	 <cebd31b1-a246-4c58-8a97-f784a0c612dd@posteo.net>
+	 <axFLENpRAYMS7omd@xhacker>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -89,75 +104,109 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC RFT v3 07/13] clk: meson: gxbb: Model the PLL
- pre-divider as a divider clock
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-clk@vger.kernel.org, 
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, 
- Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <77c5295f-f5f9-4b43-b4ab-265300d0897a@amlogic.com>
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-7-f85a4460fd80@amlogic.com>
- <sashiko-outbox-242942@kernel.org>
- <77c5295f-f5f9-4b43-b4ab-265300d0897a@amlogic.com>
-Date: Thu, 03 Dec 2026 16:10:08 +0100
-Message-Id: <179631060852.3767986.14591587256472203348.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1631; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=axFR7zdkciRRa1Ocm0N02zwQSIR694+00B+fL7uNq3Q=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCbQFVf/4dCJHj/vRzx7crMXneUsyP0oPX6AhkVyy+c
- /J+UvG1jlIWBjEuBlkxRZYa7mrxd5JaX2ZN17kNM4eVCWQIAxenAEwkK5CR4VnrX/3uuPSZwa7/
- N7gbeV6yLIx+UZ07qUlVKPb1Vc11HQz/gzbdN9v7802Ntk6nMEcXg+qkh49zViZFJW7jz7tXwr6
- LGQA=
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On 2026-12-02 17:19:31+08:00, Jian Hu wrote:
-> On 12/1/2026 5:16 PM, sashiko-bot@kernel.org wrote:
-> 
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [High] clk: meson: gxbb: accidental revert of gxbb_cts_encp_sel mux
-> >    shift to 20
-> > - [Medium] clk: meson: gxbb: missing zero-divisor flag on gxbb and gxl
-> >    hdmi_prediv
-> > --
-> >
-> > commit 3ea24038e4185d59261a086515637e35e0fcb1ea
-> > Author: Jian Hu <jian.hu@amlogic.com>
-> >
-> > clk: meson: gxbb: Model the PLL pre-divider as a divider clock
-> >
-> > This commit models the GXBB and GXL PLL pre-dividers as separate divider
-> > clocks parenting the DCOs and replaces the GP0 PLL parameter tables with
-> > multiplier ranges.
-> >
-> > [ ... ]
-> > [ ... ]
-> > [Severity: Medium]
-> > Should gxbb_hdmi_prediv and gxl_hdmi_prediv also set
-> > CLK_DIVIDER_INVALID_ZERO?
-> >
-> > Previously, meson_clk_pll_recalc_rate() returned 0 when the pre-divider n
-> > field read 0.  With only CLK_DIVIDER_ONE_BASED, if HHI_HDMI_PLL_CNTL[13:9]
-> > is 0 at boot before the display driver initializes the HDMI PLL,
-> > divider_recalc_rate() triggers a WARN() during clock registration and
-> > returns the parent rate instead of 0 Hz.
-> 
-> Unlike G12A, the HDMI PLL on GXL and GXBB is pre-initialized by firmware.
-> The divider register reads back as 1 rather than 0 at clock registration 
-> time,
-> so we do not need `CLK_DIVIDER_INVALID_ZERO` and no WARN will be triggered.
-> 
-> 
-> I will add comment for hdmi_prediv in v3.
+On Do, 2026-12-03 at 18:57 +0800, Jisheng Zhang wrote:
+> On Thu, Dec 03, 2026 at 10:29:02AM +0000, Richard GENOUD wrote:
+> > Hi Jisheng,
+> >=20
+> > Le 30/11/2026 =C3=A0 18:03, Jisheng Zhang a =C3=A9crit=C2=A0:
+> > > Support the SoC and MCU reset controls exposed by the SL2610 system
+> > > controllers. Match the MFD-created platform devices, use the parent
+> > > syscon regmap and register each reset provider against the parent DT =
+node.
+> > >=20
+> > > Handle both pulse resets and sticky resets with assert/deassert contr=
+ols.
+> > >=20
+> > > Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> > > ---
+> > >   drivers/reset/Kconfig        |  13 ++
+> > >   drivers/reset/Makefile       |   1 +
+> > >   drivers/reset/reset-sl2610.c | 224 ++++++++++++++++++++++++++++++++=
++++
+> > >   3 files changed, 238 insertions(+)
+> > >   create mode 100644 drivers/reset/reset-sl2610.c
+> > >=20
+> > > diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> > > index eda9c698a95f..981d3ec29595 100644
+> > > --- a/drivers/reset/Kconfig
+> > > +++ b/drivers/reset/Kconfig
+> > > @@ -358,6 +358,19 @@ config RESET_SUNXI
+> > >   	help
+> > >   	  This enables the reset driver for Allwinner SoCs.
+> > > +config RESET_SL2610
+> > > +	tristate "Synaptics SL2610 Reset Driver"
+> > > +	depends on ARCH_BERLIN || COMPILE_TEST
+> > > +	depends on OF && HAS_IOMEM
+> > > +	depends on MFD_SL2610_SYSCON
+> > > +	help
+> > > +	  Support the reset controllers in the SoC and MCU system control
+> > > +	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset line=
+s
+> > > +	  are supported.
+> > > +
+> > > +	  To compile this driver as a module, choose M here. The module wil=
+l
+> > > +	  be called reset-sl2610.
+> > > +
+> > >   config RESET_TENSTORRENT_ATLANTIS
+> > >   	tristate "Tenstorrent atlantis reset driver"
+> > >   	depends on ARCH_TENSTORRENT || COMPILE_TEST
+> > > diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+> > > index 489fafd6bbe3..d28276a4f2ea 100644
+> > > --- a/drivers/reset/Makefile
+> > > +++ b/drivers/reset/Makefile
+> > > @@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) +=3D reset-scmi.o
+> > >   obj-$(CONFIG_RESET_SIMPLE) +=3D reset-simple.o
+> > >   obj-$(CONFIG_RESET_SKY1) +=3D reset-sky1.o
+> > >   obj-$(CONFIG_RESET_SKY1_AUDSS) +=3D reset-sky1-audss.o
+> > > +obj-$(CONFIG_RESET_SL2610) +=3D reset-sl2610.o
+> > >   obj-$(CONFIG_RESET_SOCFPGA) +=3D reset-socfpga.o
+> > >   obj-$(CONFIG_RESET_SUNPLUS) +=3D reset-sunplus.o
+> > >   obj-$(CONFIG_RESET_SUNXI) +=3D reset-sunxi.o
+> > > diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl261=
+0.c
+> > > new file mode 100644
+> > > index 000000000000..dc55a05d29d8
+> > > --- /dev/null
+> > > +++ b/drivers/reset/reset-sl2610.c
+> > > @@ -0,0 +1,224 @@
+> > > +// SPDX-License-Identifier: GPL-2.0
+> > > +/*
+> > > + * Copyright (C) 2026 Synaptics Incorporated
+> > > + *
+> > > + * Synaptics SL2610 reset driver
+> > > + *
+> > > + * Author: Jisheng Zhang <jszhang@kernel.org>
+> > > + */
+> > > +
+> >=20
+> > [...]
+> >=20
+> > > +
+> > > +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
+> > > +			       unsigned long id)
+> > > +{
+> > > +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
+> > > +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
+> > > +
+> > > +	if (!cfg->sticky)
+> > > +		return -ENOTSUPP;
+> >=20
+> > Prefer EOPNOTSUPP over ENOTSUPP
+>=20
+> The reset core use ENOTSUPP, so I follow its style.
+>=20
+> Hi Philipp,
+>=20
+> which do you prefer?
 
-I think it is safer to follow sashiko advice on this
+I'd prefer ENOTSUPP for consistency.
 
--- 
-Jerome
+I'm not against transitioning to EOPNOTSUPP, but that should also
+include the reset core, the reset-simple and reset-ti-syscon drivers,
+and all callers that depend on the specific error code, such as i2c-
+rcar and stmmac.
 
+regards
+Philipp
