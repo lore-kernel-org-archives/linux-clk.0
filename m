@@ -1,59 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269741;
-	b=ayl1+awJgMZIhn/9gf68VOy4usjXrAJF9Nae7mVKOjHXcYQJjWFr/fQbazc4euynK8Ht
-	 GEFJIrcrJfa1JFxjRosJlvn4rdgs3dF4/nJpIiykFqp7IXbnoxeSJ/G1zI7R6QZ1zxAo7
-	 58QfH84FRHL5HNHJBVgYBDS9YHHCKfOeuSlcGhTkc8ehdQ4PHS6ZLJV60rn34ZpwX8tav
-	 oOs51I65vLD2P7a/NVvpu33FP4Gf6gQm74m/nZ72/nmH4EqTAJXNStOiCc8uDCa2+SpaU
-	 pR+T08kUlrdwYzypjtTigPn/13pdwOBPNynh9NUT5SLxtv/D7u2mSS2zC05P65L6Bgw==
+	t=1796269744;
+	b=QFwmrcTj1NiqM9W6nz3f/jEQl55ujnU4GQS81f2cJgE++SVVx2XzF5d/YsD8oWEp2W/5
+	 XRBmmJ4SPTBEabnospIcMt232rz+mIcevLUOxOZ5JFRd3EDRGBcAEZwA4VvBwObNucEal
+	 CpxvbS29ZdPno3bzXOeTt5ToSnOx59NH95nC4sw8mmTxg+9gU2v5d7Li09w0fLF37WCxd
+	 usFR7zFbrd7Cj2umNMvuLTHtBl1a2TTu2kiOhpnOeQJvg7U9rrCT8BuE/ibKEubRnawPV
+	 aZVehhgBVyMpDswwUsjIITKhJsTwyFa+Lc/lpLMPdL/t0e6US8VT4WhbNs2y3EtzjAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FEj7YyiLDEx6Rr6XB7ghFpLQh6fwjANFM2V81PZaigw=;
-	b=GOiqZBv1rM3aaDDsDwxqLmpeD9Bivot+LLLz/hphIHkmR5NQ6QKIgocPKDahgMGoEmDQ
-	 +TyiUbnhcHPXLgSHtdS3DrrHztizONxB2NoSNu4xLP9vaVjxsFWHb1mhMf4QcVNEWxalm
-	 YR5IPOVbUt1priBomFCUPKdp+bOs4Ax6Hiwq4aLsrrk5FOtC4jsD0d4MLP67z8cTbDpPz
-	 RdPS3wsFfIPwzYAQwasrYI+c/WyJEGwjyy5C08QeuuTKpANwLsP26c/ntwf7/sv9OgaPc
-	 U5c+ZCOdE2UANeBh44kjR48AKsr6obX5NN26cqTnVxFY1DvPNO/FGq8mQ+/c8XshFzw==
+	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
+	b=nyyhC7OsAqYUiyoRF3AFzaO5sD/l51q870cmixoy1gp/PPoATYw8y+EfHAPmeqFVtlWj
+	 YlJuE7jhtiziYFdldhOXWTRV1suHhVHRj5jv1YjtSEO+ltg4V+yfxjdahN5Pp7BD5EgRt
+	 Akj+AT9pZ3m1pwMvgjlblcsig3B31JR4L0HJZmtT/uQZxrJBvAh3cT3xvNfrFrbnwXjnV
+	 V5Je2tzMYWmnsx6yzS4DByreTSxhHM4ZmT05gmvRjOLMLI1FMS+1Y6sUfWiWzmgaone9S
+	 U4LiD3eMqvsiBVlV77VhjsVN7uyv+DQXX1z+HG/YHSmIy4/G7kQDSXbC8ZUCj4pWJnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsoL6rY8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFECE606A6AC;
-	Thu,  3 Dec 2026 03:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51D5606A68F;
+	Thu,  3 Dec 2026 03:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsoL6rY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6B21F0092A;
-	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94B1E1F00924;
+	Thu,  3 Dec 2026 03:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269741;
-	bh=FEj7YyiLDEx6Rr6XB7ghFpLQh6fwjANFM2V81PZaigw=;
+	s=k20260515; t=1796269743;
+	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OsoL6rY85OiuWI0DEd/K2b2OBj4B6GAtMjOgnjZ7+m0JmDznwToGIHtjksv22BFmX
-	 HoWXfCd6httXSx93/j6ILTYP89VIWvmjv5vOS5SS/ZK6JwU38+bprjlowynhvAZ/Mm
-	 1dZhIOLLNgdxqRbClTnZv0mughLdLSSflldUxAf/JtodONHFFVBxYHCQX7vxuQ+pVz
-	 dKkCn3sMH+uwId2BbxJQYTTl4i6GsdSuU68lIPMID8VZsVqpc/yADcUn3icrR2h6FU
-	 615ubjLfVD0yHeIYn5q+O26VQaKhMdJp15JcxcILCcpsHeYF5XZvTZHY5oLhH1xC28
-	 Bs32OGS5Dm0Bw==
+	b=U2Eem9WmMj1jCuTETGz8kqASfENG+eAK8+nDRmmDNxVlWrLZgnXe7OUmhZAIH0xH0
+	 rO4b5c8k+pqWxxhMJTuC5gwDZxTT5mv3Wg6MlewglicEshQ00STxv1F6mTvO27Zgtk
+	 sCaET3IEWtwZZqNQqD/SpiIpNsOgtwCdAfk4ae/jO1ic+/CykcwkuPKvqDvv9lW/wh
+	 mlDYS8b4TPTze3Svl5KOSGY6vhhNSBWBssmYXVSwzomcMVqtHSESyXHOyuGSPSh05o
+	 wsk8ZAtaCi63rvEY56ogFc3N7ryKgvRIytvXrcgrgpGivjDMJ/sHfV82vJJ/6x5djO
+	 rFK05A/NA6h8A==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Abel Vesa <abelvesa@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] clk: qcom: Unify KConfig choices between clk, pinctrl and interconnect
-Date: Wed,  2 Dec 2026 21:48:30 -0600
-Message-ID: <179626972548.564856.5193784121649564090.b4-ty@b4>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Cc: Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/5] Add RPMh and global clock controller support for Qualcomm Halliday (SXR2250P)
+Date: Wed,  2 Dec 2026 21:48:32 -0600
+Message-ID: <179626972580.564856.7802941155052286252.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-qcom-kconfig-unify-v2-0-fe56c8fd15bf@oss.qualcomm.com>
-References: <20261123-qcom-kconfig-unify-v2-0-fe56c8fd15bf@oss.qualcomm.com>
+In-Reply-To: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
+References: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,30 +77,29 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 08:38:10 +0100, Krzysztof Kozlowski wrote:
-> Changes in v2:
-> - Patch #4: Restrict msm8996 to arm64 only, a few more drivers for both
->   msm8996 and sar2130p
-> - Link to v1: https://patch.msgid.link/20261122-qcom-kconfig-unify-v1-0-6abaa7faf1c9@oss.qualcomm.com
+On Mon, 16 Nov 2026 21:24:18 +0000, Stanislav Aleksandrov wrote:
+> Add the RPMh clocks and the Global Clock Controller of the Qualcomm
+> Halliday SoC.
 > 
-> Recent commits adding defaults to clock, pinctrl and interconnect
-> drivers left a options inconsistent between them, e.g. SDX65 clock
-> driver not enabled by default but its pin controller enabled. This
-> should be a consistent choice - we want by default all critical drivers
-> enabled.
+> The GCC has the clkref_en gates on the outputs of the QREF block, whose
+> supplies are shared with the UFS PHY. Patch 4 lets drivers built on
+> qcom_cc_desc register clk_ref clocks next to their other clocks, so
+> that the GCC can vote for those supplies.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/4] clk: qcom: Enable MSM8917 GCC by default
-      commit: 8078fbed703c87c0144b79464001fd506609fdf9
-[2/4] clk: qcom: Consistently enable MSM8939, MDM9615, SAR2130P and SDX65
-      commit: 2ae7c380e9a1df87825da42bd141c963794734d0
-[3/4] clk: qcom: Drop redundant ARM and ARM64 dependency on IPQ_GCC_5018
-      commit: 6191dca2e1ac6949daffeaf2a47340f87e2b243a
-[4/4] clk: qcom: Consistently handle MSM8996 and SAR2130P
-      commit: efbc532e451e5c7aa8427d83461883dd88b9e1ba
+[1/5] dt-bindings: clock: qcom: document the Halliday RPMh Clock Controller
+      commit: 46653387085fd0278ca5db65a56dbebcba27ef49
+[2/5] clk: qcom: rpmh: Add support for RPMh clocks on Halliday
+      commit: 98032aa6f852e180e15c25d6524836e21293b649
+[3/5] dt-bindings: clock: qcom: document the Halliday Global Clock Controller
+      commit: a22bd550656a48914e7099dd3884233803a821be
+[4/5] clk: qcom: common: Register clk_ref clocks from qcom_cc_desc
+      commit: bd5d4cb7ebeeddd37254ae5754c34b59283b1ede
+[5/5] clk: qcom: Add support for Global clock controller on Halliday
+      commit: 5a1d8fd8370a1d2609e3721ce3a16472b40754f5
 
 Best regards,
 -- 
