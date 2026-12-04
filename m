@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384170;
-	b=S4f96X5bemu4nlTwDDg+24eTUyFTzSt8v0b6B8fCUdsfB8gFRqVl3P8XJ473ipT4atR1
-	 4mr3RYO+3Ta8uHYtbFPFGR91kcLrmadYkdTcV+7z3KIeRQk8sc5H2/FJJagTd30wzA7SP
-	 tXR8GY37assm7FqaQKuiINzt2IZB//4NFWMSiW7iUViVLoC8QCxTA+gmVaWvpaMfwMlMX
-	 D3UJmSSYBbyHM5tIme4tbvJPjzidK2rOU0XR3muruPl5AB10vEosSmD9ynjBvgXCq/qUk
-	 Z4Ov77DsXsnCQBSEg30PEMeQVDnxlPpq5DO6r7tLhLzRtO76feYD5zYC6biLlDKaEMQ==
+	t=1796384817;
+	b=YxwQXJ02fIBJWzdLW1wvP03/Hf1+VtHMUlDIbdYpA1uhMibnte4EYUQtpyec9KLjlSpj
+	 O0Ne68vufKZ9B5RhC7PZlLkgib9A5Ptp1M1hd9u6hrSrMW0hDIoy0P3qSYSJp2ZOS50O7
+	 sqarbNDeVmoIOcM7kWFvUvWUjq+bKWA/UQMJWUd82Tho9FjMuiDN59RVkJu3Rnqabj+jH
+	 zr8+hO9isbEqQpxBFrNBUBtNUM3lNoLV/+OkMo+EoCuE9ACFgse2yO6Dprusef3z176SE
+	 pwkVLzHFmWwOuC9WiSyazNdbhFz0eSILkEpqyGR3MV814SkX+qqWGEt6I5uUwsbeXlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384170;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384817;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BUV454BhBhwPFye+RifQvjOSEAYTNz66Dka8oUVtDQQ=;
-	b=NRSO7FuGvL7FlbtQ74a1hp2sM9xKPeuyVf1HtDzDPc1jUPCpCB4gHdHoNnedgWJCtr01
-	 NwF1tKwcRR53w3yFmUsThV0QPBE4SW1xhb4PQXg7OHXFCCVlp+D8aZUhXC0LKjtJNP1j0
-	 pHfoeYJezG5dZEb3K3su09F5loEz7wjVTLNSXpHnIKj28Jeak1HNjGHPM8YDv1wybVs+N
-	 yDbiIWiyXt5+BnEJmE7B1c/S2ZbfJVCJhUaolyWagvvEiwTPMfRHg7zbPxugBQGnGi3AU
-	 D3bOzeLyZuvLxfxUSgqnDfJn4cXgIaM18uHyum1S5XXa8hyxCGEg3TJkrq+Ejdh4juw==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=0yQdBx/wOj5FiRzq9/POzu0iqHg9Vb0StZLC4JQp850=;
+	b=1eT48Wc6DUgK+H1rWmz9s+pMxX1TcmzuhPR3rkPXoq9qMsIPRkwiuzNYvr7GldRgnqqX
+	 CbeffMkKvaOhfBvpcMeFRP2Mw72NOGK7SbIzShwIF1MuH6tsWy1ZtjWJ/8fkNeDjwbdzz
+	 lC2fULgMzzScc0MgXRyPPAnnyTFU5SvnDuMEx7OSYvgR42n/DtskWc9Rqaz1eOpdljiGt
+	 SflNIYX1Ba76At6+MLFBbmcO1fbvRAVa5qP5A+0lpkR3G71bf1NSSH4Qrx04kBWF73VOk
+	 AXoYfzzcz52OqDE2QuLZuiglov1KFyKDG8PyB16zodCvlv2aVTet5idJi5zKpZVyskA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lKHPVLRF;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E67C606A32C;
-	Fri,  4 Dec 2026 11:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E67C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PcSvyuFm;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA70606A332;
+	Fri,  4 Dec 2026 11:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA70606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lKHPVLRF
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EAE831655;
-	Fri,  4 Dec 2026 03:36:06 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 95B503F632;
-	Fri,  4 Dec 2026 03:36:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796384169; bh=plintFvleb35D3Zm1+oLCCfg0W30RI80SpEZCrC3nC4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=lKHPVLRFiQahhMPhzohJsuKEld1xaAbTnZRYCRfse0mKcDa8v1migR1Kmi9tTyQlq
-	 39gi6rcS7p3lMUVpgEN3aesD77xIreVUzcQDwPcl4MBWv6oBPopiG+28tmkkUSs0We
-	 xXTBigAjw3883i8KZHNDiwpkp5EUFag2mSpb1Tls=
-Date: Fri, 4 Dec 2026 11:35:57 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PcSvyuFm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796384817; x=1827920817;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0yQdBx/wOj5FiRzq9/POzu0iqHg9Vb0StZLC4JQp850=;
+  b=PcSvyuFmpaSzb7JlS1O6S01yGzYF5AiyV1gT3HCqi7/IzBvPuiCM7ou4
+   Aa+EBJXCIxacpjMaoGjZxtBpOhZ9oZvXVDvRVs5XOFW8YKgdkBKw0E4Tm
+   BG1DivuTVzqgNp61Jyw4+iPiMB5pLn/MEX4VwKRDO48UWTAmyGZlZmmhy
+   Lty0bYB71r+ibVS84FE29DqAz0qPksmkCAkS8Gwhn33V4Thm5w3csmDS4
+   amJLIlICLvfmT6FbSfsP1RQOhcQ9Jz27JkDDngfF/V7NjRWos0lu+E0OM
+   uCx/WViVSxno2u8YgmGyCfqzoGYDksXlqKKUqBW4cfAQ6HVCHfWuee2Ni
+   g==;
+X-CSE-ConnectionGUID: HtE8VphmToy2W6u2/C6Rkw==
+X-CSE-MsgGUID: 81fu7Y76RF2DwzndpYsXxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5250588"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5250588"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:46:56 -0800
+X-CSE-ConnectionGUID: 3wp2CLFvT6qR1Zp+uIloyw==
+X-CSE-MsgGUID: BtSNwKP3T+++nyUs6i6gvA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15817206"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:46:50 -0800
+Date: Fri, 4 Dec 2026 13:46:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Dave Hansen <dave.hansen@intel.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	linux-doc@vger.kernel.org, Alberto Ruiz <aruizrui@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
-	Eric Chanudet <echanude@redhat.com>,
-	Enric Balletbo <eballetb@redhat.com>,
-	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
-Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
- every clock at boot
-Message-ID: <axKlnR6Mz6wt-Edn@pluto>
-References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
- <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+	Kees Cook <kees+treewide@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Yi xin Zhu <yzhu@maxlinear.com>,
+	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+Message-ID: <axKoKL6pQkHmxc85@ashevche-desk.local>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+ <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+ <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -73,82 +105,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+In-Reply-To: <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 02, 2026 at 10:04:15AM +0200, Ghennadi Procopciuc wrote:
-> On 11/13/2026 3:27 PM, Ghennadi Procopciuc via B4 Relay wrote:
-> > Hi all,
-> > 
-> > At probe, the SCMI clock protocol and clk-scmi discover and register
-> > every clock the platform reports, whether or not a Linux consumer
-> > references it. On platforms that report hundreds of clocks, this can
-> > add tens of milliseconds or more to every boot.
-> > 
-> > This is sent as RFC to get feedback on the direction before a final
-> > version. The questions are listed at the end.
-> > 
-> > The problem
-> > ===========
-> > 
-> > For each clock, probe sends a fixed number of messages:
-> > 
-> >   - CLOCK_ATTRIBUTES, in scmi_clock_protocol_init()
-> >   - CLOCK_GET_PERMISSIONS, if the platform supports it
-> >   - CLOCK_DESCRIBE_RATES, at least once even with the bounded iterators
-> >   - CLOCK_POSSIBLE_PARENTS_GET and CLOCK_NAME_GET, when applicable
-> >   - CLOCK_RATE_GET, from __clk_core_init() at registration
-> > 
-> > The total cost is about N_clocks x messages_per_clock x message_latency.
-> > It grows with the number of clocks the platform reports, not with the
-> > number of clocks Linux uses. Three properties make it worth addressing:
-> > 
-> > 1. It is paid on every boot. The result does not change between boots
-> >    with the same firmware, but nothing is cached. Every cold boot, warm
-> >    reboot or kexec pays it again, and so does every VM that has its own
-> >    SCMI clock provider.
-> > 
-> > 2. It is on the critical path. scmi_clocks_probe() runs synchronously
-> >    and registers the provider only at the end. Every consumer of an SCMI
-> >    clock waits for the whole set to be discovered, and through fw_devlink
-> >    so do the devices that depend on those consumers. A storage controller
-> >    that needs one clock to mount the root filesystem waits for hundreds.
-> > 
-> > 3. Most of the work is for clocks Linux has no use for. SoCs that run
-> >    several agents or partitions on one SCMI server often report the full
-> >    clock space to every agent. An agent may have only a dozen clocks
-> >    referenced in its device tree, and may not even be allowed to control
-> >    the others, but it still discovers and registers all of them.
-> > 
-> > clk_disable_unused() adds to this. It walks every registered clock and,
-> > for clocks with an is_prepared op, sends CLOCK_CONFIG_GET for each one,
-> > including clocks Linux can never disable.
+On Fri, Dec 04, 2026 at 11:35:28AM +0100, Arnd Bergmann wrote:
+> On Thu, Dec 3, 2026, at 16:17, Dave Hansen wrote:
+> > On 12/3/26 07:06, Krzysztof Kozlowski wrote:
+> >>> I honestly don't have a strong feeling about it either way. Grepping
+> >>> shows only one other existing .dts file in arch/x86 and it's from 2010,
+> >>> so ancient history:
+> >>>
+> >>> 	arch/x86/platform/ce4100/falconfalls.dts
+> >>
+> >> Thanks for pointing this - it should be moved to the same place, e.g.
+> >> arch/x86/boot/dts... or this code here should be moved to
+> >> arch/x86/platform/. The first option is however more common across
+> >> entire kernel.
+> >
+> > Are we asking Daniel to move it, and then basically follow the pattern
+> > that X86_INTEL_CE uses?
 > 
-> Hi Sudeep, Cristian, Stephen, Brian,
+> We could also consider removing Sodaville/CE4100 altogether.
+> I looked at the platform a while ago while doing some patches for its
+> serial port and noticed that it was never actively maintained after
+> the initial merge and support for Groveland/CE4200 follow-up
+> never got merged. The later Evansport/CE5300 is a PC-style platform
+> rather than using fdt.
 > 
+> The only references I can find to Sodaville in products are for
+> the 2011 Google TV, which predates the upstream fdt port, so it
+> appears that neither Google/Sony/Logitech nor the aftermarket
+> hacks ever used what we have upstream.
 
-Hi,
+There are few consumer electronic devices were available on the market based on
+this SoC. I even have a device, but it uses some signed kernel and there is
+some way to work it around, but I haven't had time to actually do something
+about it. I have heard that there were platforms with easier way to run custom
+kernels on it. If somebody finds a device, I would be ready to check what's
+going on there.
 
-this seems to me in general a good optimization for a known issue in
-the scenario you described; the concern, and the source of never-ending
-debate around this kind of SCMI issues, is usually WHY the FW is exposing
-such a huge set of clock to the SCMI agent for no use ?
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Ideally the SCMI point of view is that a clock (or any other SCMI
-resource in these regards...this has really been raised before for other
-protocols) that is not supposed to be used at all in any capacity by a
-specific agent should be hidden by the SCMI platform server from the view
-of that agent, since the SCNI server is supposed to present a per-agent
-view of strictly the resources needed by each agent....
-....this has been usually ignored on a number of FW implentation to
-ease the implementation itself, but is means basically that you are
-presenting a set of non-contiguosly numbered IDs for such resources...
 
-...so if we are gonna allow programatically such partially out-of-spec
-behaviour and employ this optimization, we have to reason about what
-could go wrong while doing that, since most of the protocol enumeration
-logic across all the SCMI stack has been originally written assuming a
-set of contiguos resources...I am not saying that is necesarily broken
-all over the place but it is worth considering...
-
-Thanks,
-Cristian
