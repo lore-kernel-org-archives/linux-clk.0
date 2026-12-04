@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427402;
-	b=fNvfwNZcgZlbnYHQwOIXS5idPCO27ThlZT+Ug4liFht8XhXn4N9GjXtUHzCd0td3b1tM
-	 I8maAFHcf/516qTOSU6GE6Vtiis2J1VDFwhmiZcK4v9NdmYycmb7OmaRBbMIhBjLeT6YH
-	 ZyXON5jZsFH5F7xLXQnwCzqXueSLxmnGVc7Y43349FUnCnsr9p4YUfZX8W2q8zJJf8eZs
-	 S63ieY+Qa25BmMnSN3yzscB8BC7Q+WqUhWtOr+jW867FyM+PMtCsEcnG6rGX2kYmioyB/
-	 rrc8gvFEL5sgVRKTM+XDsAApb5gBoGOLk3I15QOYtWeUv17ENbJu7KTjStrySWYr7aA==
+	t=1796427407;
+	b=0uIOIfUu7uCKaJOxHiLFdDOAJvMQSeA4uQ4JPc99ZAm//n9NZrAb0Shr9SYzeS5Wd+vh
+	 Y4pQWhfwbCpEctSzY8Bz8eA7XPvp445q5nTsSRaaCti7FJ2RKIb/8ZsXXKGkFiAFDSG7q
+	 X9qaa8VekDtOzS3j/rnJadQJmgtVpgYL35Akmx5JGTe2IMVrpQovmnROZ6Q8+W2g3B9+8
+	 Q9y/tXXhm3RIXbuNdA755UrTHymuNQomN5P4icAtjt0I1TFI8uRd7dStytkQ48zvaXk2/
+	 poSFStFrubwAa4vO4DcwYyAIvN3zza9bdxvzV+XhfjXPAFrePBFGvsbRN21hF7udUzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1gfwk2dBp3NbBYEyLOf80gloeqaV/tI5s3PpAHCpJg4=;
-	b=qgLjtlR9cGmYSfugWS7exKeXfBDZBTaj78CSzlFSFmeb0MXseFkDD67YedpGM8KWw6Yn
-	 EML8APnnlzMF1/91TnaGu8zN/CgadwSLssZcsl7Uflvy019iv02xu36ZXZMNAMgydszO4
-	 E/iL/Yj61J0+TBi8Nv0qknO7da4RMFgGJJ44z5/jBZ51/1eEC6n+Y4+9i4nDx9S2gys/v
-	 ttQj9//4DIn7JhkpmIGrIPksVvD7o68faglslJB2/Ym6ajTT8tRZ4N8FZh629dKq9BGGk
-	 vY4G0orRfQxfki3FBk8InXJzj1Rm118MX8WGWHoXgz43c62/Yav8lJ2QkOaBt0L/jCg==
+	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
+	b=UQqzjaouC7puVOzVhxJepjiX2VMN0lDAiPSLJQduZ8G9dH+XxJ9YnsZpL5hTrgrkzgSd
+	 tqOif7eIOeAxsIuk7hwH3as4XVUxb8vyfnaKGGAx3wYZaYwXsoxftP/Qs4tlU4+FTBCGa
+	 LwF0JCBlIGZe3C2x6aWV/BLgPZtKPeFYkf4/xs4+mM9dmCWupwuQiQP0s1qyvsVtK7yKb
+	 SzglcV60DY40ZA8Apo2VSdRmA1D934HLb4zOcaDt7ExMvZkD4PuwtXDtfkNNM/pWHu6uP
+	 FaMSY13lszIlMYRTaOkAUkquXJokc++eSME+tnDSAiaVRU7UNkUTFsZvoZJRnBtwcaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Au3Gs7/8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhoiQonj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB87606A698;
-	Fri,  4 Dec 2026 23:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DB6606A32F;
+	Fri,  4 Dec 2026 23:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Au3Gs7/8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 896001F00A12;
-	Fri,  4 Dec 2026 23:36:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhoiQonj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 770C31F00936;
+	Fri,  4 Dec 2026 23:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427402;
-	bh=1gfwk2dBp3NbBYEyLOf80gloeqaV/tI5s3PpAHCpJg4=;
+	s=k20260515; t=1796427407;
+	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Au3Gs7/88D08fRyrjTFsFMdvm5yVLPVaaTWHjM4Ou6h8uBnqRZ9SDsU+Q2Qgo9Oxg
-	 j21eeH5HpOFAywEcjTgae4cm/3HAHulZER/YqyiIbeiQSzxv3wMSvoM/URlpscvRXR
-	 3RvKQaIV31yF3faVgEoH+K+R6YBJGnVfgu5+4XX8bt3ir/Rbx74KU7kJwrEtR1/2wU
-	 brhPaCbGHZJxXo4atUIPf6PqwOFCwO5gWk0AEpq/kbA9sGiFuW5Gev4p9nUqwDyiD0
-	 6M02AmwZHGVCnxrM/Ufr+Qd1vg0jT56SHxxX5a0FVfpjvv0smHDK+ZcM7APf4sVzFO
-	 WHjoZdbHjIeng==
+	b=mhoiQonjGAhHjhZmPckHRZMdrgkPEOpHkTSZkX+zwFljPKXHtwNTc2JErRiTviWPi
+	 xEoBGbkOuV8AmjisicSbWijes9US4oKUKMBvd96ZkA2m5gtOMUFcAepcrY2fcXT1qC
+	 XZ+51HB02AI3I6dynBVJh8CoXwZ57aLdUyNZSjeWlGzz9T4qGUkp9U0rECrpdMaJxV
+	 sMWo1eal2dDoskcKne6Dn3yR7sxfZ8Cp+KDJa1UbweyFySuXzSmEN4E596AyUA55K7
+	 3LVQiOyQvNUCENUVC17WKxU9yKmsmm8bwqCwATHpKVUsgjfNDiGSUMOCXDKozYK/4a
+	 x53EPLN64Wy9Q==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Roman Linev <admin@mswin.me>
-Cc: Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Fabricio Akio <fabricioakio@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Craig Tatlor <ctatlor97@gmail.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: dispcc-sm8250: Don't park mdp_clk_src at registration
-Date: Fri,  4 Dec 2026 17:36:02 -0600
-Message-ID: <179642739297.1649732.17845524447176885102.b4-ty@b4>
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
+Date: Fri,  4 Dec 2026 17:36:07 -0600
+Message-ID: <179642739343.1649732.18114426051226675212.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261122024001.375239-1-admin@mswin.me>
-References: <20261122024001.375239-1-admin@mswin.me>
+In-Reply-To: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
+References: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -68,24 +70,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 22 Nov 2026 05:40:01 +0300, Roman Linev wrote:
-> Parking disp_cc_mdss_mdp_clk_src at registration time breaks the EFI
-> GOP framebuffer on the HUAWEI MateBook E Go 2022 (gaokun2, SC8180X):
-> the panel goes dark as soon as dispcc-sm8250 probes and stays dark,
-> while simpledrm keeps rendering into the framebuffer.
+On Thu, 03 Dec 2026 22:29:17 -0300, Fabricio Akio wrote:
+> The QUP SPI driver sets each transfer's speed as the rate of its core
+> clock, and the SPI core takes that speed as a maximum. These clocks
+> round a request up to the next rate in their table instead, so a device
+> whose spi-max-frequency is 26 MHz is clocked at 50 MHz, the rate after
+> 25 MHz.
 > 
-> Use clk_rcg2_shared_no_init_park_ops for disp_cc_mdss_mdp_clk_src, as
-> was done for sc8280xp and x1e80100, so registering the clock no longer
-> reconfigures it. The firmware framebuffer then keeps working until the
-> display driver takes over, as long as its other resources (MDSS_GDSC,
-> the MDP branch and the display PLL) stay enabled.
+> Use floor ops for them, as is done for the SDCC clocks.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] clk: qcom: dispcc-sm8250: Don't park mdp_clk_src at registration
-      commit: da435413e63682318f38651c436d2e95eb39008e
+[1/1] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
+      commit: 4c2e4f42d53e425b90f07dc4c78e7b89aa2e0081
 
 Best regards,
 -- 
