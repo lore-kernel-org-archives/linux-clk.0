@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394499;
-	b=ur+rblbgXkNv30p/4NeAEVP6DB2s2SD8R1ZuFV0rzd8+Or8i2dRijl23FBpmqK/Qe44e
-	 Vzopru1cWxEG6S2SnF7YE4J9ephPSFeSv/wEU7A/9OztZHGnagpNZjMGTbWY3R7nfHFwC
-	 dzmYog+uunUlzkStQGApp8DCMoxP4c0pUocygulpzGMy0MTiyOz0AUgRkhvKBCH9QANhP
-	 edFF2GMf8Skmmhmn9Cx7fZ8haA+RMEFUdjI0z0urel3uQxRn/tKQg+zs417CQrpycAqSw
-	 0f6tGbeh+j87syu+OAbInwe6YawKwscSvwY+OdGYi7ybqHzOQ2KCkYhPAvzweXfiRXg==
+	t=1796394506;
+	b=Dc2tYPlQbFwcIty5kjePTH2ZrCVsxvhZjnkBJaLV0MToToLqRRoiVsZiVPOCaxeoPAbe
+	 KhPOZF1SfTa6Om2D/TfTp/I0oe6hd68bPUVJm+/+8x4nNDuLYawZ51i2piTtMX8g8fT7y
+	 1/QgFj89RV1geMyuu2gmJYF2LBvUSDWTrH6auJqWsnHpDfiru0sPA29kVPki2Mbr/txLY
+	 2uqAJIQptMy7ZdT60B2JvVonapyTzUoMIgJiOmHoRnwXbVLvcveRG+FLIrAn+aOCvM6f+
+	 ODnCyTy8tRY1BmRPdlpWfqz5IPp7bEMC8f9U0pygOwsZA/ocgtZLsPMowntr5wfbTOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394506;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LgpKPTPt2v1GQ59XxfCUusZOWf9yG2jLBa/vEqduB2w=;
-	b=HLm/zPLnUwA0eyjJGPfI0gZq01bX35w6VfwWLchgwvxaLz/0Eu1en9KYfDIqdMhNlJVu
-	 c6mgqJ+gjvXcxnjgm0sB2SSCkvoZLQhhmTKZR+4sdIXuZXc+dlukLd+X95ZT7GGohT8WM
-	 bYVXOB0OXte/b2UDq14Hs4bYxBthOV1IWcAJJuhVRWxPzr1zG1DrbDBcrTqnd+16wcAPL
-	 sjVNBG3eTs53aE387UXVm9GiVvzguqk/syD4IxK/B8xc+0Ll4rCi7Jy8RGoq72mkuw+oS
-	 QqS/rR9ODmjGLgHlRf77IKGz0FTxZ4DaVMAJanWpA4L/0KlHRBxail9opcIlfNlWP0w==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Pgqe5PZnhQj898V0uXobwEif6lfTcjJ+v1exkQJGAew=;
+	b=quNhbFNqVzEdllpIxjlWaaHpfe3Q5LlZQvea+Td5k+eYfPGHEKCOwKSt6But/GNs2nGb
+	 +E9G8QhD/dubo7hMZ+EWAOz5VGk72shA3OAzXr0g2csDfs44lpLe14Dzs2YEwuct05Jfl
+	 ICvMff/VoosjSqRomethufPZwQAkTL/+6JUTH+KfUgjN7D/q2xaR6ooLe+79a3J9ks397
+	 G+crV1L+4ByybzFIAVHCnlxlTk1DNeBBcogkJEzPzhOZXKvaFxjHZKQvOtOe1lSGNapfm
+	 Ykw9NV2M3bpVcQkr/BUH18W8r2dAnY0jgnVcuz0LUTxsaspZDYwLOIjNNRLLu2mUfDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTykzOjj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHEdqgcS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD92606A334;
-	Fri,  4 Dec 2026 14:28:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DAC606A336;
+	Fri,  4 Dec 2026 14:28:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTykzOjj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37F4A1F0092C;
-	Fri,  4 Dec 2026 14:28:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHEdqgcS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AFAD1F00897;
+	Fri,  4 Dec 2026 14:28:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394499;
-	bh=LgpKPTPt2v1GQ59XxfCUusZOWf9yG2jLBa/vEqduB2w=;
+	s=k20260515; t=1796394506;
+	bh=Pgqe5PZnhQj898V0uXobwEif6lfTcjJ+v1exkQJGAew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QTykzOjj57mJgx8WlJFP+0vSs++5s7Pq7JyJrhdJHoj371TN6Tjx0Z/s/pLjmA0ts
-	 CYLEmkAcF0LtzLfMm1/nNyCKB3gdR6knKoEYdxgTVRDlm/x7g01y3pVSpLx4ZjuEct
-	 b0tZGdh9RW4FkMMEzYkj+1QthOZ7iEFiVTMoWx78JuxmEtXFAlDqGPEBeTVPjbWDS4
-	 Hc2gMT3SuIXdKq3W3l2V1ets9x0hoOHlwhshSIc14TFN9DBC+a/kW61Wy0Cx7tEq62
-	 65U4gZgg+OWkkvJoT1anf1b1xckt1Ob1Zw6CExKiiNSyAtUoaUjsOvGjY/+WTIerOa
-	 S7lZhJsNybVmg==
+	b=CHEdqgcSIXQnFMwOwibIBJqaFU/o18qERHw/MrxGSfKK/UyQqPc4dYSC1zPge8rQU
+	 DXKZufrcYD9SehZYfu2ScmI/xJ1rUcsIpiNz26rSJ1lnZ8ZFPeQm6JF/koxAjKg1Hm
+	 DnYShy9WOajvn8kITGejsn9ZqE9ymEynwT3B1/BjvgLUEBDJYLfw8eitjPBKwRIJYP
+	 Xp9gayeq/KpuKLrHaH19us+nKI6J73iwEmI0ftI6/ZTw47s6gxHE7SxtReUj/NSDHj
+	 4Md//A9cFe2w+c4bcpfRaeo9ZFTDbtLbDktB6f+nbCeV390ze/Kr9U8x66Q658ws9Y
+	 KolqtVdiazeDg==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -60,9 +61,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	mfd@lists.linux.dev,
 	Richard GENOUD <richard.genoud@posteo.net>
-Subject: [PATCH v4 03/13] pinctrl: berlin: enable module build support
-Date: Fri,  4 Dec 2026 22:07:16 +0800
-Message-ID: <20261204140732.31223-4-jszhang@kernel.org>
+Subject: [PATCH v4 04/13] pinctrl: berlin: add optional pinconf support
+Date: Fri,  4 Dec 2026 22:07:17 +0800
+Message-ID: <20261204140732.31223-5-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
@@ -75,133 +76,325 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Android GKI + vendor_dlkm deployments, where vendor-specific
-drivers must be kept separate from the GKI vmlinux and loaded as
-modules from the vendor partition, we need to enable module build
-support for berlin pinctrl drivers.
-
-To acchive this goal:
-
-1.Use devm_* APIs to alloc memory, so that we don't need to care free when
-unloading.
-
-2.Export two symbols which will be used by SoC pinctrl drivers.
-
-3.Add MODULE_LICENSE and MODULE_DESCRIPTION
+Add pin configuration support for newer Synaptics SoCs.
 
 Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
- drivers/pinctrl/berlin/berlin.c | 27 ++++++++++++++-------------
- drivers/pinctrl/berlin/berlin.h | 15 +++++++++++++++
- 2 files changed, 29 insertions(+), 13 deletions(-)
+ drivers/pinctrl/berlin/Kconfig  |   1 +
+ drivers/pinctrl/berlin/berlin.c | 228 +++++++++++++++++++++++++++++++-
+ 2 files changed, 225 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kconfig
+index 9b1644d1d4ea..abb1c912b9ba 100644
+--- a/drivers/pinctrl/berlin/Kconfig
++++ b/drivers/pinctrl/berlin/Kconfig
+@@ -3,6 +3,7 @@ if (ARCH_BERLIN || COMPILE_TEST)
+ 
+ config PINCTRL_BERLIN
+ 	bool
++	select GENERIC_PINCONF
+ 	select PINMUX
+ 	select REGMAP_MMIO
+ 
 diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
-index 8a612ce2d1d3..9337de1973af 100644
+index 9337de1973af..82215c36b856 100644
 --- a/drivers/pinctrl/berlin/berlin.c
 +++ b/drivers/pinctrl/berlin/berlin.c
-@@ -215,7 +215,8 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+@@ -7,12 +7,15 @@
+  * Antoine Ténart <antoine.tenart@free-electrons.com>
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/io.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/of_device.h>
++#include <linux/pinctrl/pinconf-generic.h>
++#include <linux/pinctrl/pinconf.h>
+ #include <linux/pinctrl/pinctrl.h>
+ #include <linux/pinctrl/pinmux.h>
+ #include <linux/platform_device.h>
+@@ -20,9 +23,24 @@
+ #include <linux/slab.h>
+ 
+ #include "../core.h"
++#include "../pinconf.h"
+ #include "../pinctrl-utils.h"
+ #include "berlin.h"
+ 
++#define PINCFG_DS_10BIT		GENMASK(3, 0)
++#define PINCFG_IE_10BIT		BIT(4)
++#define PINCFG_PE_10BIT		BIT(5)
++#define PINCFG_PS_10BIT		BIT(6)
++#define PINCFG_SL_10BIT		BIT(7)
++#define PINCFG_SPU_10BIT	BIT(8)
++#define PINCFG_ST_10BIT		BIT(9)
++#define PINCFG_DS_8BIT		GENMASK(2, 0)
++#define PINCFG_IE_8BIT		BIT(3)
++#define PINCFG_PD_8BIT		BIT(4)
++#define PINCFG_PU_8BIT		BIT(5)
++#define PINCFG_SL_8BIT		BIT(6)
++#define PINCFG_ST_8BIT		BIT(7)
++
+ struct berlin_pinctrl {
+ 	struct regmap *regmap;
+ 	struct device *dev;
+@@ -56,6 +74,8 @@ static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
+ 	struct property *prop;
+ 	const char *function_name, *group_name;
+ 	unsigned reserved_maps = 0;
++	unsigned long *configs = NULL;
++	unsigned int num_configs = 0;
+ 	int ret, ngroups;
+ 
+ 	*map = NULL;
+@@ -75,11 +95,19 @@ static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
+ 		return -EINVAL;
  	}
  
- 	/* we will reallocate later */
--	pctrl->functions = kzalloc_objs(*pctrl->functions, max_functions);
-+	pctrl->functions = devm_kcalloc(&pdev->dev, max_functions,
-+					sizeof(*pctrl->functions), GFP_KERNEL);
- 	if (!pctrl->functions)
- 		return -ENOMEM;
++	ret = pinconf_generic_parse_dt_config(node, pctrl_dev, &configs,
++					      &num_configs);
++	if (ret < 0) {
++		dev_err(pctrl->dev, "%s: could not parse node property\n",
++			node->name);
++		return ret;
++	}
++
+ 	ret = pinctrl_utils_reserve_map(pctrl_dev, map, &reserved_maps,
+-					num_maps, ngroups);
++					num_maps, ngroups * (num_configs + 1));
+ 	if (ret) {
+ 		dev_err(pctrl->dev, "can't reserve map: %d\n", ret);
+-		return ret;
++		goto exit;
+ 	}
  
-@@ -230,13 +231,11 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+ 	of_property_for_each_string(node, "groups", prop, group_name) {
+@@ -88,11 +116,22 @@ static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
+ 						function_name);
+ 		if (ret) {
+ 			dev_err(pctrl->dev, "can't add map: %d\n", ret);
+-			return ret;
++			goto exit;
++		}
++
++		if (num_configs) {
++			ret = pinctrl_utils_add_map_configs(pctrl_dev, map,
++					&reserved_maps, num_maps, group_name,
++					configs, num_configs,
++					PIN_MAP_TYPE_CONFIGS_GROUP);
++			if (ret < 0)
++				goto exit;
  		}
  	}
  
--	new_functions = krealloc(pctrl->functions,
--				    pctrl->nfunctions * sizeof(*pctrl->functions),
--				    GFP_KERNEL);
--	if (!new_functions) {
--		kfree(pctrl->functions);
-+	new_functions = devm_krealloc(&pdev->dev, pctrl->functions,
-+				      pctrl->nfunctions * sizeof(*pctrl->functions),
-+				      GFP_KERNEL);
-+	if (!new_functions)
- 		return -ENOMEM;
--	}
- 
- 	pctrl->functions = new_functions;
- 	/* map functions to theirs groups */
-@@ -257,20 +256,17 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
- 				function++;
- 			}
- 
--			if (!found) {
--				kfree(pctrl->functions);
-+			if (!found)
- 				return -EINVAL;
--			}
- 
- 			if (!function->groups) {
- 				function->groups =
- 					devm_kzalloc_objs(&pdev->dev,
- 							  *function->groups,
- 							  function->ngroups);
--				if (!function->groups) {
--					kfree(pctrl->functions);
-+
-+				if (!function->groups)
- 					return -ENOMEM;
--				}
- 			}
- 
- 			groups = (const char **)function->groups;
-@@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
- 
- 	return 0;
+-	return 0;
++exit:
++	kfree(configs);
++	return ret;
  }
-+EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
  
- int berlin_pinctrl_probe(struct platform_device *pdev,
- 			 const struct berlin_pinctrl_desc *desc)
-@@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
- 
- 	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
- }
-+EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
-diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
-index 7e7096842eda..8ff70d682593 100644
---- a/drivers/pinctrl/berlin/berlin.h
-+++ b/drivers/pinctrl/berlin/berlin.h
-@@ -20,6 +20,8 @@ struct berlin_desc_group {
- 	u16				offset;
- 	u8				bit_width;
- 	u8				lsb;
-+	u16				conf_offset;
-+	u8				conf_bits;
- 	struct berlin_desc_function	*functions;
+ static const struct pinctrl_ops berlin_pinctrl_ops = {
+@@ -177,6 +216,186 @@ static const struct pinmux_ops berlin_pinmux_ops = {
+ 	.set_mux		= &berlin_pinmux_set,
  };
  
-@@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
- 	unsigned			ngroups;
- };
- 
-+#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
-+		_conf_offset, _conf_bits, ...)				\
-+	{								\
-+		.name = _name,						\
-+		.offset = _offset,					\
-+		.bit_width = _width,					\
-+		.lsb = _lsb,						\
-+		.conf_offset = _conf_offset,				\
-+		.conf_bits = _conf_bits,				\
-+		.functions = (struct berlin_desc_function[]){		\
-+			__VA_ARGS__, { } },				\
++static int berlin_pinconf_group_get(struct pinctrl_dev *pctrl_dev,
++				    unsigned int group, unsigned long *configs)
++{
++	enum pin_config_param param = pinconf_to_config_param(*configs);
++	struct berlin_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctrl_dev);
++	const struct berlin_desc_group *group_desc = pctrl->desc->groups + group;
++	bool enabled;
++	u32 val;
++	int ret;
++	u8 conf_bits = group_desc->conf_bits;
++
++	if (!conf_bits)
++		return -EOPNOTSUPP;
++
++	ret = regmap_read(pctrl->regmap, group_desc->conf_offset, &val);
++	if (ret)
++		return ret;
++
++	switch (param) {
++	case PIN_CONFIG_BIAS_DISABLE:
++		if (conf_bits == 10)
++			enabled = !(val & PINCFG_PE_10BIT);
++		else
++			enabled = !(val & (PINCFG_PD_8BIT | PINCFG_PU_8BIT));
++		val = 0;
++		break;
++	case PIN_CONFIG_BIAS_PULL_DOWN:
++		if (conf_bits == 10)
++			enabled = (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) == PINCFG_PE_10BIT;
++		else
++			enabled = val & PINCFG_PD_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_BIAS_PULL_UP:
++		if (conf_bits == 10)
++			enabled = (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) ==
++				  (PINCFG_PE_10BIT | PINCFG_PS_10BIT);
++		else
++			enabled = val & PINCFG_PU_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_DRIVE_STRENGTH:
++		enabled = true;
++		if (conf_bits == 10)
++			val = FIELD_GET(PINCFG_DS_10BIT, val);
++		else
++			val = FIELD_GET(PINCFG_DS_8BIT, val);
++		break;
++	case PIN_CONFIG_INPUT_ENABLE:
++		if (conf_bits == 10)
++			enabled = val & PINCFG_IE_10BIT;
++		else
++			enabled = val & PINCFG_IE_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
++		if (conf_bits == 10)
++			enabled = val & PINCFG_ST_10BIT;
++		else
++			enabled = val & PINCFG_ST_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_SLEW_RATE:
++		if (conf_bits == 10)
++			enabled = val & PINCFG_SL_10BIT;
++		else
++			enabled = val & PINCFG_SL_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	default:
++		return -EOPNOTSUPP;
 +	}
 +
- #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
- 	{								\
- 		.name = _name,						\
++	*configs = pinconf_to_config_packed(param, val);
++	return enabled ? 0 : -EINVAL;
++}
++
++static int berlin_pinconf_group_set(struct pinctrl_dev *pctrl_dev,
++				    unsigned int group, unsigned long *configs,
++				    unsigned int nconfigs)
++{
++	struct berlin_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctrl_dev);
++	const struct berlin_desc_group *group_desc = pctrl->desc->groups + group;
++	u8 conf_bits = group_desc->conf_bits;
++	u32 mask = 0, val = 0;
++	int i;
++
++	if (!conf_bits)
++		return -EOPNOTSUPP;
++
++	for (i = 0; i < nconfigs; i++) {
++		enum pin_config_param param =
++					pinconf_to_config_param(configs[i]);
++		u32 arg = pinconf_to_config_argument(configs[i]);
++
++		switch (param) {
++		case PIN_CONFIG_BIAS_DISABLE:
++		case PIN_CONFIG_BIAS_PULL_DOWN:
++		case PIN_CONFIG_BIAS_PULL_UP:
++			if (param != PIN_CONFIG_BIAS_DISABLE && arg > 1)
++				return -EINVAL;
++
++			if (conf_bits == 10) {
++				mask |= PINCFG_PE_10BIT | PINCFG_PS_10BIT |
++					PINCFG_SPU_10BIT;
++				val &= ~(PINCFG_PE_10BIT | PINCFG_PS_10BIT |
++					 PINCFG_SPU_10BIT);
++				if (param != PIN_CONFIG_BIAS_DISABLE && arg) {
++					val |= PINCFG_PE_10BIT;
++					if (param == PIN_CONFIG_BIAS_PULL_UP)
++						val |= PINCFG_PS_10BIT;
++				}
++			} else {
++				mask |= PINCFG_PU_8BIT | PINCFG_PD_8BIT;
++				val &= ~(PINCFG_PU_8BIT | PINCFG_PD_8BIT);
++				if (param != PIN_CONFIG_BIAS_DISABLE && arg)
++					val |= param == PIN_CONFIG_BIAS_PULL_UP ?
++						PINCFG_PU_8BIT : PINCFG_PD_8BIT;
++			}
++			break;
++		case PIN_CONFIG_DRIVE_STRENGTH:
++			if (conf_bits == 10) {
++				if (arg > FIELD_MAX(PINCFG_DS_10BIT))
++					return -EINVAL;
++				mask |= PINCFG_DS_10BIT;
++				val |= FIELD_PREP(PINCFG_DS_10BIT, arg);
++			} else {
++				if (arg > FIELD_MAX(PINCFG_DS_8BIT))
++					return -EINVAL;
++				mask |= PINCFG_DS_8BIT;
++				val |= FIELD_PREP(PINCFG_DS_8BIT, arg);
++			}
++			break;
++		case PIN_CONFIG_INPUT_ENABLE:
++			if (conf_bits == 10) {
++				mask |= PINCFG_IE_10BIT;
++				if (arg)
++					val |= PINCFG_IE_10BIT;
++			} else {
++				mask |= PINCFG_IE_8BIT;
++				if (arg)
++					val |= PINCFG_IE_8BIT;
++			}
++			break;
++		case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
++			if (conf_bits == 10) {
++				mask |= PINCFG_ST_10BIT;
++				if (arg)
++					val |= PINCFG_ST_10BIT;
++			} else {
++				mask |= PINCFG_ST_8BIT;
++				if (arg)
++					val |= PINCFG_ST_8BIT;
++			}
++			break;
++		case PIN_CONFIG_SLEW_RATE:
++			if (conf_bits == 10) {
++				mask |= PINCFG_SL_10BIT;
++				if (arg)
++					val |= PINCFG_SL_10BIT;
++			} else {
++				mask |= PINCFG_SL_8BIT;
++				if (arg)
++					val |= PINCFG_SL_8BIT;
++			}
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
++	}
++
++	return regmap_update_bits(pctrl->regmap, group_desc->conf_offset, mask, val);
++}
++
++static const struct pinconf_ops berlin_confops = {
++	.is_generic = true,
++	.pin_config_group_get = berlin_pinconf_group_get,
++	.pin_config_group_set = berlin_pinconf_group_set,
++};
++
+ static int berlin_pinctrl_add_function(struct berlin_pinctrl *pctrl,
+ 				       const char *name)
+ {
+@@ -286,6 +505,7 @@ static const struct pinctrl_desc berlin_pctrl_desc = {
+ 	.name		= "berlin-pinctrl",
+ 	.pctlops	= &berlin_pinctrl_ops,
+ 	.pmxops		= &berlin_pinmux_ops,
++	.confops	= &berlin_confops,
+ 	.owner		= THIS_MODULE,
+ };
+ 
 -- 
 2.55.0
 
