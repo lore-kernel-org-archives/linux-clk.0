@@ -1,79 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796347758;
-	b=RSp/BBiRGA4IjlaAaZtOwaqiJJF85nkz4p6tDe6Z73IkKO0v5wr+n4e4BJj9R457soy5
-	 mt4QH01zp10Z2ncT2srbI/bmHwp2v9wuDW4wfcYb45jiFpqij28Ek9++3RXbhiX/VM8Na
-	 IqRREsWGD4gt3/AdxsFmbqEI6iUJuZ4iZNWOkvySqYr6LWtt6gfms0Lfqis54LdUjwyyX
-	 AzSIlxy6rJ6bSi2dvzkqBL8bA0uA7cRDJ6lhbET7HQP+9fKiUfibGwRqxoD+Q2AXeYAzV
-	 dLSmgccL0hyHtDS5BEwiWrArD5x4/ACiLjQ1AvcmEIG6JZX9PoD6XPk1ouhqB1QtX6Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347758;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QishiDcS3LL00zbfbOAtDP03L9lIJvHZzRVMhigxE2w=;
-	b=pgZagcUhl1sbnKTFCTt1k0Zy5209zsD3k7tWj6rM33a6AgKRnyjk/28VxXU9dfcGJQIc
-	 VTuvHccPOv7o1d03PQLhcGSoSule/ycVrtKo6pq97yyVtPG5/5DYxwI2Dzh6EJBcKFSM9
-	 iMikR475SUUm3LaWiK6v1KsdMcb9ERpiguq6/3zvtWY6890jpnNuQNG5noO9soXoUAVVr
-	 PRNH54F3ORNvTjif1cIVwKEsTmOksC/VuP+6TmsWB3SpLx+flEb9i+fFXWQEjZJw3/+vU
-	 NkGuXFWhirY1aE2V7rB7b57BfzCyopfRPxLahHMW+PipJ1ZrOp30AD5Q1kGQOZL7kug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wwzbs+1R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78A6606A322;
-	Fri,  4 Dec 2026 01:29:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wwzbs+1R
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796347758;
-	b=YyZfLY/JcxcVQwA2RxlbN64/9kCRa5voiSz37jJUyxA4zcDLd92r+rBOIJ+0Z9EROdHp
-	 l5Z9lmqDIgwMcWwuRwomZF2zUQQWNzg+2GpiRG9MA31L6m1XofxES6v5H+gHoumuGrXB4
-	 dNc+XIQOC5bkZxhEca8ILPOTsTnQq8jPsWoG6RDnWf/U3lf+GE0OX0B8c4yPdSRO91rA5
-	 8AKIjUN8UHcNKc0dytitWPSgJpv+yLgM6nxYaNIYO1i8kFdZ+COu2NwiYJU1hF+yqc281
-	 m0fg3ORLCEODzZ2GkAYOCfMtTpEldYMQafBg1IYu1mXmMwjV249BMnjrjhJ/driM9/g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796347758;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QishiDcS3LL00zbfbOAtDP03L9lIJvHZzRVMhigxE2w=;
-	b=vcnutGS3r1xSZ6e+qlwfBoNo2v0kxx1q8yHRfLB51h62H7ib75JtJ5ahC2nyOMQXRU7V
-	 yI/Z6pgvN97ZpU1FvCp8kOyIJqKdfmwEimEolB02t0k7fPxxC1SP8DNzY93q3haQIWEbH
-	 H+qEHOOXS22otoaJBL+n5IAo/h6eXCpbOXD7tB9olB1jaGYGgAwV9mApYdP0CktL8+MSs
-	 lFskSh4gfyVoShKjzyTYrEDdVU6UcJjfO1x+9f1cJ3aHvgp/jaTsK9oWjopd1jzJJiLYn
-	 f2wI1QEO/Au/2Ty/w3N7agcC8MgwIYAwpXVB736zyOtLhA+DsSzbutWTvXUIBRosuFQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796352178;
+	b=k+wRCTSmQu3ZqRUpjN55Zdel7ekxIq6zcuLmC/chJJBj5nGHR2yto8n6GCOp/xztucQM
+	 x4/Bt+AvmNaoT4FxzxCcI6n7XU0M0lnet4amTqrzr2E+/hTvIkKk/Luv8gafuwG2GMLe7
+	 pU3z5ebo3Ty7ll/++GXNCfpaZpMTHLg17J0IvO7raO/FVs6lHGwe72PjINQ1iyt1kaaZB
+	 nBUtaEqSS8Sz6dUe75pbL2yn5nUiIzIY5wHCAVtZvD3p6EEPTzbAfhnkdIYrPZpwsT8B8
+	 H0T5orbhD/Vw34dIknRznkuowXPljH4EKY0MkVyn6YvpO9ddqM8R8iVhE6ltifq+Q0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352178;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MnPuS4v45rtiXNsonuP97G/1UlnPTFvNgGvgsyUSlHc=;
+	b=uGu/Tvr13shLKiaqM6t2qm5zc3bhSQYJOcbePiSBvsaGQblarkY+SyP1Xa8rq5Loh42g
+	 V8HHZycKOapJvSEFWkvwBKvhIp64+bXi6ZFlA1JpDaqOcVwezaaqd0tvXNkw6eEdCvByF
+	 n1PPIS5nRVOrsaMLAzXcvbyHIVkOWCJTl3dexDU74+x7xxe60kGiKBhmGJgjtYRv20PfH
+	 +Pv6nLktIfyQwPn2n456dToN3/vKvcaMdocDdHv/JM2ef8DBA3rq20l7tSuSRAWLvzG8c
+	 jwp5uDOG2ihKuyus3mv8fkE2KKIaPBKyrK3tGGcn/go6Yh7nriT1k4CjHpDkoKu+vcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=InxJpo5f;
+	arc=none smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF1171F000C2;
-	Fri,  4 Dec 2026 01:29:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796347758;
-	bh=QishiDcS3LL00zbfbOAtDP03L9lIJvHZzRVMhigxE2w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Wwzbs+1RZdpc98PzlYT62EGo7OEknKeP1dV8JClbIiX+D3WWcxyuWz2lIgfLcY6eE
-	 LE3Pdws3YzW36/aGZKbMUWIqW4qsxzCv2gCeeE4LQd7RkzE62yo5cuuzNo5G7YdpBI
-	 l09GYmyNxHEuS+mtx1u3z+CUn4kprtA9UAdVWtMkociXKB9a17VrByo3om4jdRr11L
-	 E1hCcaCjbkCYcfR7fI6H2Z5tuj0UM4Hry9z+xPlbCeRjM2RFsZkuUICMvux/BzIwGL
-	 beAe44cgZ3HQXvpls70+tYSLhAqiJJ5US00SymeiFNDiNKTaA0CXkahnE7FLocufdt
-	 CcvFeRk2iOcww==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3953641DAB;
-	Fri,  4 Dec 2026 01:29:17 +0000 (UTC)
-From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 22:29:17 -0300
-Subject: [PATCH] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI
- clocks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2278606A330
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 02:42:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2278606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=InxJpo5f
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-55650fe1f0dso315892b6e.2
+        for <linux-clk@vger.kernel.org>; Thu, 03 Dec 2026 18:42:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796352176; x=1796956976; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MnPuS4v45rtiXNsonuP97G/1UlnPTFvNgGvgsyUSlHc=;
+        b=InxJpo5fwVxii7o3CMw2WlXU72spCyo4mnm1DG0kB+/uCLTjZuXyLSp46ABFg6HTJM
+         8iTP3TF8L4pZQYhCxZMQNSvKc+AHR+fxHjFLtcS4z67RPYCKFbf79Amthi1x8koVCBkv
+         3tTfX6JiTNkkKyZ5q/z9cHy/D6mtMWfUGdojJL4uTmpS6PWCHVgyB/BrK86wse8BgzyQ
+         rcviCc7oiRSTjbws0GYnSQNNhPYEBCdHZ5DD9JxbJLUDPNRVFSV2QkhEn7NpemWf6Y3r
+         dd4sOg9Wg3w5ipNJp/RZ0bo5zM0c06C5473KUdmFmnHE3cAIG5+raT0aRNpxHhumvCcd
+         necA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796352176; x=1796956976;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MnPuS4v45rtiXNsonuP97G/1UlnPTFvNgGvgsyUSlHc=;
+        b=FB5sWrjnctUTU9qjB9v4Cj2/pGBdyF1N6U1jLmiVax2sDyXyKynWS2k6SecmfpwMa8
+         lrPNRu2tcKbqKVSHRDeR05KCfgdcCUSSW9xOrbTjtuFGSfNb7E7oes1DwtgnAliglPYZ
+         8dMdVUT5iIJQX7UwT6ZEX9b8oJNoCHTBKqwfVdqJsHSFC7A63vzh4YfnXdxa8SjGYhUd
+         8se6BUAaIKQ42jkTBp+trSaZnojm6dRg/4IPpHPd5ISmtKRQK2u6tQKXBHNwb+xkCsyK
+         bauIBraKhvAhsauKR88AKV8nmaXsZ5AHomH+bIY183PPNf8DuRsk0h9JcP0ceCHTOd0I
+         8BPA==
+X-Gm-Message-State: APuU4Z/PS1c7GZinXVuqIKg8FyXdJO2JcgTjPVyAO67mojuu3LPibNyC
+	PD2BDOT0omp+mTqd0gkxgWe/dpK3xFv7ZTJ5FZhV7Q1xlEtiU+cwfHKXGlhgcBh/NyU=
+X-Gm-Gg: AZFdTZeh/mFWg4wyrYyIma5+LPWF51/iAOW+/3wcK4KzkYoR/HLufRZzWMGjEedKdf2
+	xgw7pg9VZexpVsC6kAZs2eFPBa5iFQNnpBRheiX207ZdmRTP97182Ah69n4ObxmCQkM2+0RNWjq
+	iqlZJ+gmuVOAaaASZFJiRYKjaSP3TtNGHPGtCDQG7rbck6VKux1yJp436rgtzMnpd4eRTsN9WLK
+	vxq+QVwkNy3/WW6UgJqheMG9MhZQyhDwtp2h7lzF0wftYPl+rowYDlIGbUO5KLHYc3gxnq09kdW
+	x3/QkDMF7VfilqZGjZdHiWFmjGlNwFwep0OATLDvzegyUc6czZlQ3FYZZOb0DpIGT7+hRfFY9A/
+	60chWgfaEh+1zmMDIFCXG2svYAL2YR6bMxjehJmYf7r9GcNoNePFDBy2y3K8Qhd+STAg/X+VsWi
+	wEA88CJ4+QzzOtDqg02EiAfc634mokC1UR18WdLkfOO2mfT/ks9wa7GqdyGb8ASPrf540yuNy64
+	Wc/NHBO1qT/7yp1qrNti6Mwum24+u5X1N0WkeR14XhruPqKSSb6Rqv+Nltg1g8hGe2iDebTKfR8
+	8Y/+erOjCvhyKdRjsahu3V3v14O7If0=
+X-Received: by 2002:a05:6808:3199:b0:53b:87e5:8c9a with SMTP id 5614622812f47-57f2075368amr700823b6e.17.1796352176595;
+        Thu, 03 Dec 2026 18:42:56 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a74e8sm572711b6e.7.2026.12.03.18.42.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 18:42:56 -0800 (PST)
+Message-ID: <00279b9d-8e3b-41c2-a1b7-7a73bd7b3092@riscstar.com>
+Date: Thu, 3 Dec 2026 20:42:55 -0600
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,145 +90,63 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTtJW6SNXMW4wDKVIUJrB4wJ4
- e5WXL7F/xsIZSaBttog05uF41ygTxX4oZsfhNwXg1HGaqNqlH6yVuFrTSiJMTxjzGjOnXeNcsH
- pC5Q0ZQr8ObbX29+y3kfyy+8F+/4FjxKX03gAAAA=
-X-Change-ID: 20261203-sdm660-qup-spi-floor-24ac7507f719
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Rob Herring <robh@kernel.org>, Craig Tatlor <ctatlor97@gmail.com>, 
- Taniya Das <taniya.das@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
- linux-clk@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796347756; l=4459;
- i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=zFiBo6GtIZ+HPtCEe8NnyRl/6y19t+kmFUsPvMnOwyc=;
- b=97WQ/sl84aE2hB+F10zU9yEIYxSEG7zJxOLtGi9XDlcvi/0zGe26XblpXD5yynMAEXkOHaDRr
- 6iIpkWQbKnDAas2cRXUsu58DYf0eMfuzUL0epCwp13jaFFzgGcOf1D8
-X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
- pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
-X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
- auth_id=1076
-X-Original-From: Fabricio Akio <fabricioakio@gmail.com>
-Reply-To: fabricioakio@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/4] dt-bindings: toshiba: introduce
+ toshiba,tc9564-clock.yaml
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261203200948.1595470-1-elder@riscstar.com>
+ <20261203200948.1595470-2-elder@riscstar.com>
+ <sashiko-outbox-248615@kernel.org>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <sashiko-outbox-248615@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Fabricio Akio <fabricioakio@gmail.com>
+On 12/3/26 2:18 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] dt-bindings: clock: stale critical clock claim in
+>    toshiba,tc9564-clock.yaml
+> --
+> 
+> commit 4d0e4fae8599dbb4b32f9fb34cb179cf3508509a
+> Author: Alex Elder <elder@kernel.org>
+> 
+> dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
+> 
+> This commit adds the Device Tree binding schema, clock and reset ID
+> headers, and MAINTAINERS entries for the Toshiba TC9564 clock and reset
+> controller.
+> 
+>> diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>> new file mode 100644
+>> index 0000000000000..2217eaea05e21
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+> 
+> [ ... ]
+> 
+>> +  The clock controller exposes a set of simple gated clocks, which are
+>> +  controlled by two registers.  Each is derived from one of the internal
+>> +  fixed-rate clocks.  A total of 21 gated clocks are implemented within
+>> +  the chip, but support for enabling and disabling only a subset of them
+>> +  is provided at this time.  Two clocks (I2C and PCIE) are marked critical
+>> +  to make it clear that they should never be disabled.
+> 
+> [Severity: Low]
+> Should this last sentence about the I2C and PCIE clocks be removed or
+> reworded?  After the v5 update, neither this schema nor
+> include/dt-bindings/clock/toshiba,tc9564.h marks TC9564_CLK_I2C or
+> TC9564_CLK_PCIE that way anymore, leaving the description stale.
 
-The QUP SPI driver sets each transfer's speed as the rate of its core
-clock, and the SPI core takes that speed as a maximum. These clocks
-round a request up to the next rate in their table instead, so a device
-whose spi-max-frequency is 26 MHz is clocked at 50 MHz, the rate after
-25 MHz.
+Yes, this sentence should have been removed when the comments
+in the header file about these clocks being "critical" was
+removed.  Easy fix.
 
-Use floor ops for them, as is done for the SDCC clocks.
+					-Alex
 
-Fixes: f2a76a2955c0 ("clk: qcom: Add Global Clock controller (GCC) driver for SDM660")
-Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
----
-Found on a Motorola Moto X4 (SDM630), whose board file is not in
-mainline yet, on sdm660-mainline's kernel: its CS47L35 codec, with
-spi-max-frequency at 26 MHz, was clocked at 50 MHz,
-gcc_blsp2_qup3_spi_apps_clk reading 50000000; with this patch it reads
-25000000, and the codec's register map, read back over SPI 1000 times,
-does not change. Only that clock was exercised; the other seven have the
-same table.
-
-The vendor's kernel runs that bus at 25 MHz, its SPI driver picking the
-highest rate at or below the request:
-https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/spi/spi_qsd.c#L235-L283
-and the codec's limit in its device tree:
-https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/arch/arm/boot/dts/qcom/sdm660-moto-audio.dtsi#L239
----
- drivers/clk/qcom/gcc-sdm660.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/clk/qcom/gcc-sdm660.c b/drivers/clk/qcom/gcc-sdm660.c
-index 5d00f1fd4d53..8ef4bed8ec3c 100644
---- a/drivers/clk/qcom/gcc-sdm660.c
-+++ b/drivers/clk/qcom/gcc-sdm660.c
-@@ -307,7 +307,7 @@ static struct clk_rcg2 blsp1_qup1_spi_apps_clk_src = {
- 		.name = "blsp1_qup1_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-@@ -335,7 +335,7 @@ static struct clk_rcg2 blsp1_qup2_spi_apps_clk_src = {
- 		.name = "blsp1_qup2_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-@@ -363,7 +363,7 @@ static struct clk_rcg2 blsp1_qup3_spi_apps_clk_src = {
- 		.name = "blsp1_qup3_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-@@ -391,7 +391,7 @@ static struct clk_rcg2 blsp1_qup4_spi_apps_clk_src = {
- 		.name = "blsp1_qup4_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-@@ -466,7 +466,7 @@ static struct clk_rcg2 blsp2_qup1_spi_apps_clk_src = {
- 		.name = "blsp2_qup1_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-@@ -494,7 +494,7 @@ static struct clk_rcg2 blsp2_qup2_spi_apps_clk_src = {
- 		.name = "blsp2_qup2_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-@@ -522,7 +522,7 @@ static struct clk_rcg2 blsp2_qup3_spi_apps_clk_src = {
- 		.name = "blsp2_qup3_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-@@ -550,7 +550,7 @@ static struct clk_rcg2 blsp2_qup4_spi_apps_clk_src = {
- 		.name = "blsp2_qup4_spi_apps_clk_src",
- 		.parent_data = gcc_parent_data_xo_gpll0_gpll0_early_div,
- 		.num_parents = ARRAY_SIZE(gcc_parent_data_xo_gpll0_gpll0_early_div),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_floor_ops,
- 	},
- };
- 
-
----
-base-commit: 799dd936553182df5770dde7f38d94c8337df75a
-change-id: 20261203-sdm660-qup-spi-floor-24ac7507f719
-
-Best regards,
---  
-Fabricio Akio <fabricioakio@gmail.com>
 
 
