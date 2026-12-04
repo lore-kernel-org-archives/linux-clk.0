@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420427;
-	b=uTAwN9m4v0tqF1sAF1moHMGcyZZ/OeaYPuN9TlreC66jjyurER6xNHg8KANanzvBhUzX
-	 PolfJ0DUQ4RB/AIhJ8kbchGWXAIXGpCwXWmk+0qKHn2rnpEKTneTkygmQE7CtdeOAPuRg
-	 wP1d+lcIJceTlXss+J5xGNx8dnbbcBqSULLvff9+dG4svD5KEt6yilSthgZydswN3mN6g
-	 CM6nc3Qt10H4kV5Cwz6SZ3xdrDz8s0xzYTyMO1HvzjRyDOTtLx+ud5vaZ1hVjCqARGow3
-	 dxi1ZELj19fe8go5BS/bfEwPtCzLKoCO2raKCzKiQIzmU3fsxtI5p3RBqx6Xk1yZLNA==
+	t=1796420429;
+	b=fwSzYfmEOLx/ebN5ftVsTl/E0oRzfP2f+1ZLNR0jWPBaVFEmKw6N9UWkcFlzMsTJK0Ts
+	 AKG59KJnhfciY2Sa0mm5DH1My/7MQ4MUQqkeveXn9stE8tXYCWpc/PegwjGz4XnMyJlN1
+	 FGSPG8v6mXoGr+uhFOkmbtPKeD2SmvJBbtws+0vxPhTlDuY7PUFS17rXAGW5o0kCtNIyv
+	 Vwsj9ku/0MK2Lv1u624tND20xiIXZEfwKkqCf70X4uLA5A3pIhjXzflMl4sKjF9n/sc9Z
+	 NKC1YyL+ZqTtdc6ffYlcYU8wn7Rs9W6agKOX+B+1Jlbicsi9UF8BZEgqz8NIEWaCHGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420429;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bH4kp4/WDpPgjZSeQEDFI8KJ73Id6bpeQEw7OcqlvYg=;
-	b=Bw+huujSGKma0iDEkaE0wFHwbxHF5zVw+xK+YEtw4U3FnR1UsW+p2e7JRiJ3S37wM/rx
-	 Z79k3Y3gZhMr4qCKNhXOMaZdMxdzkkaxi63b7Sr+OgqY+2M2RdP1teJEr0xLmjMt2okyT
-	 G1/8J3x5zgfkY2gSlaqbQZ+vFK62LvQHNA8B43G0tC49cnbfrxE9jMAHb5StS+2zU94xI
-	 W+XRZq/X6oLd1HKbxMzjG80u9TBFynqsvqzPWcG+V+0YKgLxMBDDpWNvlgUzTXxCO5tsS
-	 +keTfIxd2ZnYLpC4493NEiGuEbJ5iLkbtZSHSsJklhSMoBqAAwo/qbNzoEry3p/uptw==
+	bh=K+NOqHxjCJdaY2NMiMLEXpRMN6OoZgDxdDNbIS8UCn0=;
+	b=3KLf8Hz422/9jb0vggYYUrLG7cCePBj+R4UIM1BlSytzVcmXkZY1Cb0guuqDczlvqEq2
+	 Ds0/y/e3/5qsDjQkuzQ4bA8SRfeYljV1gu5vs4515/sHbro2iqMFb7qekZTWFvZb3/hcW
+	 odGzw3iqjX7GjWo2f6jP+5DAIaR2sf9uHMtFyByqaqTJB9l32+aXWMgODT+iWKymHnqwq
+	 Z1HJuQkmJBwM2J3/9Re9Y92+LX8SWOfufxlwmGND1ol7X6Pr5MI4VW6fi4yydJymiJMJ/
+	 snLp5HKvLooaeK43JYZeT/P/zGyjmhEj6ALtfpi5EbRLDqvCv+YJ0xWVd1WnFnlfDtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gWB/lorE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLMNkxCC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC21606A32D;
-	Fri,  4 Dec 2026 21:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473C260A2621;
+	Fri,  4 Dec 2026 21:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWB/lorE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C394E1F00A17;
-	Fri,  4 Dec 2026 21:40:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLMNkxCC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4851F00A12;
+	Fri,  4 Dec 2026 21:40:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420427;
-	bh=bH4kp4/WDpPgjZSeQEDFI8KJ73Id6bpeQEw7OcqlvYg=;
+	s=k20260515; t=1796420429;
+	bh=K+NOqHxjCJdaY2NMiMLEXpRMN6OoZgDxdDNbIS8UCn0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gWB/lorEUkScQuZy2hy5QwhVNk/UXevCqNbw78YmxioC72Nljg+bU/nalP4zN8lLL
-	 F4RrEcYkah89+ERjyO9b8+RurkH/27fiL034V1eH5Pt99oaEF4q7pzhQqdSEsFnQYh
-	 Wlcc1oSapTRje1rLgD19IWqFv5/MwiC7iF9h72Qi7c5ljsnfSWZIIF8uNlIVXEER+4
-	 5PGLVnvX9Dzbsm7a1v6aUAqRNjuGBStrCRvjhWeNv2EtdM7qg5BmMQOwheIdb7jmS/
-	 Uq8dNdPCa76iXMhwrNZJNZeGyLeOM/nvbBJN8IwpH7PPmrmZpm5ffMwwGUY+MhhYdG
-	 bzz2TDXvvx7hg==
+	b=KLMNkxCC9QkrmV+OlS1Vb5zrSXRVl+pWW22WXNQBdcq6Pu4YODfWhGb7AOsaKw+Da
+	 Axthf4mQi99E1VPXhiJL215RjX5q5RwlmDfGO21BBp5cZJEWMYa1xOnd8kwgTo4llQ
+	 20yMAoh5fA1aAfx6aRhWJKmmzmiVPC35O54jr6ccn4NgffXpDgkHwYy9ySZxZwinr2
+	 xZ9en5q7gIHl8B8kH4+eoN3eL8BXOiJzvOlxsbUrPphkeYRT2o9YvGtvp0G08v7lhG
+	 wqv8cLfBewZM2a8cvAuL43tC2zV0jmK6gcA1QVvRc4p01ZDrPPpPVmIe0PtA3neitD
+	 JxQf9KCCa/hqA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Abel Vesa <abelvesa@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -48,22 +48,20 @@ To: Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Demeter Barna <me@fromdisposition.org>
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Imran Shaik <quic_imrashai@quicinc.com>,
+	Ishu Brar <patches@brar.si>
 Cc: linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/7] arm64: dts: qcom: sm8350: Add SoundWire and LPASS
-Date: Fri,  4 Dec 2026 15:39:49 -0600
-Message-ID: <179642032004.1328189.11892719310973304939.b4-ty@b4>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH RESEND v3 0/2] clk: qcom: Add SM7250 graphics clock controller
+Date: Fri,  4 Dec 2026 15:39:51 -0600
+Message-ID: <179642032066.1328189.2094204934931862420.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261104-b4-sm8350-sound-v1-0-4c872df294fa@fromdisposition.org>
-References: <20261104-b4-sm8350-sound-v1-0-4c872df294fa@fromdisposition.org>
+In-Reply-To: <20261116-gpucc-sm7250-v3-0-df68449f0e36@brar.si>
+References: <20261116-gpucc-sm7250-v3-0-df68449f0e36@brar.si>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -77,24 +75,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 04 Nov 2026 18:07:08 +0000, Demeter Barna wrote:
-> SM8350 has the ADSP audio services in its dtsi but none of the LPASS
-> codec macros or SoundWire controllers, so boards can't describe their
-> codecs and DMICs yet. This series adds the RX, TX and VA macros with
-> their SoundWire controllers, and the SM8350 sound card compatible.
-> 
-> Patches 1-2 go through clk, 3-5 and 7 through ASoC, 6 through qcom
-> arm64. The macros use the data the drivers already have: RX that of
-> SM8250, TX that of SM8450, VA that of SC7280.
+On Mon, 16 Nov 2026 11:51:31 +0530, Ishu Brar wrote:
+> Add the graphics clock controller (GPU_CC) of the Qualcomm SM7250 SoC
+> (Snapdragon 765/765G/768G): a binding patch with the header, and the
+> driver. It provides the GMU clock with its Lucid PLL, the GPU CX and GX
+> power domains and the GPU SMMU vote clock. The driver is written in the
+> current style of the qcom gpucc drivers; the PLL settings, frequency table,
+> register offsets and GDSC data come from the downstream driver of the
+> platform.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/7] dt-bindings: clock: qcom,sc8280xp-lpasscc: Add SM8350 LPASS audio CSR
-      commit: c9f4f015ed3ca4a6c68706784d23b6291e679f78
-[2/7] clk: qcom: lpassaudiocc-sc7280: Add SM8350 audio CSR resets
-      commit: 59f859363ec1bd4f1a743ef601d31f9337a2a6a9
+[1/2] dt-bindings: clock: qcom: Add SM7250 graphics clock controller
+      commit: 26400296db453528b5c4bebe8582d7452d967936
+[2/2] clk: qcom: Add SM7250 graphics clock controller driver
+      commit: 04a485772080bd265b37b0cd6c969e7c1138c027
 
 Best regards,
 -- 
