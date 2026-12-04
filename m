@@ -1,85 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372637;
-	b=EJKxF5CWz7dfTDXCWaXCO4dqeH6NnOqmzqIN5dtRBXyrNr9CdSA5zC/ma+dND3GU7bKc
-	 /VmZBKiIPWNLNYkH8F49D9QAX4es5wxYa0P8Z048GMTaxsBg+SbTXWBW1pMYz9l9hOK23
-	 qrkjqpCUKrKPtwI0U8/qrOzWEb/tNHgG9ZVaivoRyGEoNlXvbLALbBchli034hgQI2Ds0
-	 NjUL2W1WVA4w20MLMXStoxxdAIvAzldzsmlo+4wASkYnY2vbNn7Om4plhPn8tX3LGKViR
-	 dQ4/ZjQoLeTQv5ViJOigWPjSSQoyXc6ctE1eT+UO/b5wunQ42hUb4DJ289lC3pZ6Maw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=gHF7GAOA4BxqsbooW//XeNyIZEBlezU4LJ7vdxdcKDY=;
-	b=Alwp3+POhn7xnLI6ePlQD1/9tsxNJerRLHOe945zeNT2ECsUWn4sIvUSEoJPfUqQlyb0
-	 6rVQkDIKSaabA5IUIzN7N7LJMOdPMbrmy9qGBW2MRSU9jzguEeTeJED92icHU/CW8pEx7
-	 DnwRrw5n0BRDEwNWI2NiFaQm77TPcADIJRLV+rB8B+McYzQFsnVhuNg2dQeorp5v0sVtY
-	 3YybmmXbMtmloB9y6Du61BIP3edaUS2OqDou6WT+n186OjZta/LRNueokh3yMLnuIUMWE
-	 OM9rg6A3J3MO5rt5QorsWfCsfYnOvzIHjrH6EuZajn53AtpNRWPJxnAZdr08l7g8ShQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=I36xIY0r;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.125
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796374146;
+	b=l0ZcItTIZ9BK3W9rGUJqskb1H1aq3UPq3NaNe9yPV+2XN1wGSB6xP5TXagrujMJa8Muu
+	 e5rkS+LDO0FnjInyJ0KoDnMZ9xUnYQ3a2oITdCF2jexlTL3CpFuQDxKdFk+X2WcyEEp4P
+	 X9ZIz1/MrFnY0VVPiU9242YrBI/75odaRjJWEVgJypuz9vQgiuhBKWUv+eaYQIHoysA2f
+	 lTovmtCAYCXwWWp0CZO+STOVdPj1mVK7rf6K+ph1Th6M1ncM8uK8L+ZMo3Fz/AsNdxZV3
+	 kZZKS4Gbb4mKhSNbRabOLILHa8qQhL3dbSVJVgA3K2XfmhuctsJq2DMCv1o79vcoBrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374146;
+	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0s2JLM0GUukmPAHcrCAyGvuPGo6FJdC8s65/pF3KUSw=;
+	b=SOo5wFN1ID7dYvpkwmoWdhcF2sC29qgohh6d3ObnNIacgMtzeyjcizhur/rYpJLWdS5l
+	 8l4Ux4B7e+7DudXXOlgPfJHdbAzFQsX40ntgITfZE1lvPhQ9Z5nQMZ1BBJMWYgNadJnbL
+	 yNgTHK2obFiAVHWCZJfVSiGPVBLjqste+r43tO3Nk3oLJbCP7NorntJbr2pRlmczFNCgY
+	 QjXZQlJkDmZ7ei0cms0Or8Ej6Cxf6csQGWFixInKPPmkyEl0wf9pBEKMKcJ/vXbDNDJLX
+	 7YxaMalFiG2aC+zQztFPvJxIcXzmTxBdHedC+jliM4epSq7Oz7qX+8TVPGPmOPOhEug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.125
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023125.outbound.protection.outlook.com [52.101.127.125])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AAE606A322
-	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 08:23:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7AAE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=I36xIY0r
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso732882f8f.0
-        for <linux-clk@vger.kernel.org>; Fri, 04 Dec 2026 00:23:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796372635; x=1796977435; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gHF7GAOA4BxqsbooW//XeNyIZEBlezU4LJ7vdxdcKDY=;
-        b=I36xIY0rorM7oAROJ2MgwkU/Vp+X7mVxEFXx82bkIjvGiTGTSFAXkkuvJCUEyr1eTt
-         wBJGYCEhFz+bcVN+wEUUr1AyJONNKfoloNSOswAT9Ca9Ixu3doRuOgukTXaiC+dpS2iQ
-         oaFCR0/gbsv6/MdeQjJfk5YS53pjsoCCKvb6YAedRGNgO22oToel6cm2xkA8Kt3LIv5E
-         jlcOK/yLnQhB+HlXF7SjAirHXIG7GLcv5IVaIbPefGqzwxPGf69PtLj8954mwpAiu3En
-         G4e5xGTXgfdYPxCJAq9U/+ipyLiSS3UOqbUNFWhYMloLWxOxbWEz0VmEkXTulpYc4ao6
-         JJvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372635; x=1796977435;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gHF7GAOA4BxqsbooW//XeNyIZEBlezU4LJ7vdxdcKDY=;
-        b=VX4aLt8GbuxmkGCr+fCfVZjHrQRYTW+/Slu58UUf5PS84zExRAcRbYnGxYBRDINpl3
-         WKEdHDbLVNmHH26wiXJHYZkE0caMYUppy0xJmRItFte4kRrufucDE+IbxwW8pAcsWjTF
-         J7m6TQBxWE8P4tVH0khR3xSjyDCBClo08D9bJBKFh2o1dzU6nGEuavntTqFkmOkhZUPI
-         laKrRoGHKrP/gK1Th7PDjFzCN7cyfeNHUAE4cwlyNHVv5KhWuhU88VH7B4sQbW5hkSJh
-         G9ciNzNIOQ32EDYhdFz3knZG0daWuEqFRABzjnFCASCO0JHcl/5zT+OHhL4EmfbwCLyn
-         yljg==
-X-Forwarded-Encrypted: i=1; AL+hErEJW4EcDnWgJ50fDSE8R4tOwwuowhBON2K6B84OQsDAtVKUrtSZya2HpYo4c/CBtPM4B9iNgARF3F4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+saq/wUtTdk47rSX2NdYh9dBX8Te5nPD00wOgrDRT6cGL9B3ae
-	u0aDOea/QWWnAxnZAB351jTXMrOOh7Xa9uDghWh9xSBUrKk55G5uDUToUuS0R3oLFLE=
-X-Gm-Gg: AZFdTZcEssMxPdQQgIwA37NRCLA9ip/yXpQEP06a6BeDwpa03baW1qWySKFm/gUUgrz
-	Lh+6dus4dZMD5ZMZxnlG9VnGPmpaYojTny4/oZPQDR8MqZ5jy4fCgOOaQj0Cnzevyc/ouQ08F/X
-	yZD8i6clrrNbR9UG5CFCDPNbvok/+niSjOOzMZWpSJq31pjMTVEwgc/7veFE6Uyp0LGyizF4Xf3
-	Oh66bvuFz9MIpSExIznIDIsJCigLI+1DCi6L/q9jtI/bE/bFML//LDs4GVhAxHPfdq9qcO6BT97
-	9V8lWo+TExd++/WdA9Rop/KkvKNaWq89twX0pUnQSSWGj5RM9QAjfsAue7TS3UfKk+SpA7pemEy
-	CctUcYyAI95aSNN1Ev71VRRpMCTTAwyVchgLT4LKn5i9V5z0WAssRKJevGYUyRf2GFXwWPMaFdD
-	AO8grtaG8HSss4TfdP8MExcjjEPDxAAH2iAr1hxPh3Kc3LnKdjeKZXYiEfvUKGZ72Vc5mPelLED
-	PVxmkIqWog3FJBYsDs6l3YEgqBS3O33G/zkWF8v0z5mCcUOwAbM/5CPu1W4//M+69wOtuM0UG6S
-	z1d8zdnBJhX1N8hQlsFCvrToR4eWufkaP+HbZy2NJysMfTenVeiFfYGSEqq27kjGzht9oQ==
-X-Received: by 2002:a05:600c:1384:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bbeb8b930emr22744215e9.18.1796372635226;
-        Fri, 04 Dec 2026 00:23:55 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm41491785e9.14.2026.12.04.00.23.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:23:54 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DF4606A681;
+	Fri,  4 Dec 2026 08:49:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DF4606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lnem4XzrCYYfe1G67EIAA4LVZgmtzxluduWwcLXMkUiGvRoGXVKuzoQowLNARve7l/rqfqIYhywiFfKUKsr9irEjtJHqUkx/q5gALB7SOnqV9z91LZiW+2JwTcoaXkFIcED6icCpFQ149jmWtdou6iiv8eli8DPMI4/bSdbGRa97XflIWH/nPg+eVprwIwRuZciD926I1s+ka2gwF35h+niYtVCWTqNsaX31POdS3n1U33Y5deBTX5ek7Jvn/1jgkqfq6r5jo1x11QhNEWlwURdP+uE3dhAdMDAxPAa319ptk9yLZpbi1BStYu6l67YDkVQltqJs/QEqjcmDCYIFQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0s2JLM0GUukmPAHcrCAyGvuPGo6FJdC8s65/pF3KUSw=;
+ b=ar7L/5TUh8QF+zPLtGZk0wbLE2gWMXldZwtULQYizZuo7s/verl/iqhwg3lPQxmniA18CT/6ZkYIvs8fRvpur6Sj43aHuATofsg8uYMS34ITahOM/tXuFifvL+X7M6ijobp5Ycib2StU2qGm+7RnDKZXM7XQ413+XmOHaBxX/BqZKN9Hw1Uj2QJU+sz0CEYSf+LjiCJHStR06FBgfiXgo7eHpMJjJYsZczGT33qTTZXaopDBXjzUG1GD2kPVEHWMKj6rl/a1YwCCd4lABi06GeJuQbaY/9OR5EnCtYApwlmUf9b8aCH349c0pFV9QV5gntExhKY7aQiun2tUi2VYRg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from PUZPR02CA0028.apcprd02.prod.outlook.com (2603:1096:301:14e::15)
+ by SEZPR06MB6197.apcprd06.prod.outlook.com (2603:1096:101:f3::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
+ 08:48:59 +0000
+Received: from TY2PEPF0000AB85.apcprd03.prod.outlook.com
+ (2603:1096:301:14e:cafe::22) by PUZPR02CA0028.outlook.office365.com
+ (2603:1096:301:14e::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 08:48:58 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ TY2PEPF0000AB85.mail.protection.outlook.com (10.167.253.5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:48:58 +0000
+Received: from ubuntu (unknown [172.20.64.99])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 7327C427EFC0;
+	Fri,  4 Dec 2026 16:48:56 +0800 (CST)
+Date: Fri, 4 Dec 2026 16:48:55 +0800
+From: Jelly Jia <Jelly.Jia@cixtech.com>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
+	sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+	devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+	joakim.zhang@cixtech.com, radu@rendec.net
+Subject: Re: [PATCH v5 2/6] irqchip: Add the Sky1 AUDSS auxiliary interrupt
+ controller
+Message-ID: <axJ+d02+au/pMKxO@ubuntu>
+References: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
+ <20261120053529.371923-3-Jelly.Jia@cixtech.com>
+ <87ecc0q2im.ffs@fw13>
+ <axAQ8Yw7TW0U7p9r@ubuntu>
+ <87h5guoey9.ffs@fw13>
+ <87bj72obgu.ffs@fw13>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -89,122 +106,105 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] clk: bm1880: Release clocks before unmapping their
- registers
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: mani@kernel.org, sboyd@kernel.org, bmasney+clk@redhat.com, 
- jbrunet+clk@baylibre.com, linux-arm-kernel@lists.infradead.org, 
- linux-clk@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <20261130-7242f82796-u06-0@mail.sdu.edu.cn>
-References: <20261130-7242f82796-u06-0@mail.sdu.edu.cn>
-Date: Fri, 04 Dec 2026 09:23:44 +0100
-Message-Id: <179637262495.3916230.8575397708031870219.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3249; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=GlQLTiCokZRDZ+mfeaLVCY28BDpGUbRpHMSiMn+G3HM=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNlCFZP+NjpZTLnwap/3Cp7nAp+r92YKZ1UoFGkmV+7Jn
- OUn02bWUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgInobGL4X3FhT0by7SV3DuZO
- eKX6s51f6JHkpbK5x7pvL2+0W3px3VpGhvbdHwT3xB40nvKsR+qeeKuDbmuctoDmjLCkD1t6RX8
- HswEA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87bj72obgu.ffs@fw13>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY2PEPF0000AB85:EE_|SEZPR06MB6197:EE_
+X-MS-Office365-Filtering-Correlation-Id: 87a79053-f009-40b4-4a72-08df51e36fd0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|36860700016|82310400026|1800799024|261022105027099003|56012099006|10067099003|261026121527099003|261009223027099003|261022075727099003|261026140227099003|261028144727099003|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	/hc/Zu8pN272yGnRVAHt6qT00lIyedzyMXyGjRVzZ7sa3Pu8kP5WyZXd57P81WapiqbA0DaJ06zqTMwdENnIcTlD9A6kFs9L+AHJapLUmbB5oXtDh23iz10Q/fKee/8Lx7YohNoJnPw7NKooafTnBIIDsyKdKPeNrP3EiaSShYvEy7q6OwgK7ww6QT5+Fm2cO8W5Fq3Kf7dbEjsYK3sgWFqrk9dcc/UT9W6wyYBVkSEFY2MXEH5LKILlLO0aAvjd+s1Eelnwa16xJuPvmQZR//H5eKiHiuJcUdU5OxDkoKz0Wx+HNlqiGfgIzxpTiGIRhiZhwlzhrFsuvcNG7sZaZXb4W9iqT1bfUCiia7lSDAxvobuvT3ahdHLwQDq1IVWJ/ak0PpqSoCanyrEN8+M6T4xqbU83gvPWYzMRN6yHMqJ7uqmOtGnzHDEJZHJgx+uxsw18yUYY0a0dPKsFCbexf2uPEMQlC7dBR70AAb5VnmGONDjv+hKi7IVxq4vaE0+JGxPkGjDleMsONJ5fR9pEp8vMjzripDNyCS0DSVIwGMP82hq39lkfE3EeGYX61CPoivPfABWRaGLI9UmMok0BRf9evfbzYBZ+II0YRQZ0tfOiSW2dfkEE8WAk88st1YnV3ZuewsJv5UA3BC5/Q3lFBKK6sXbEdNiENSz+ShxQ7mzWAPnPDE8LGzn6qA49EdWUzRHN4TO9Soq3lsUt6sISFA==
+X-Forefront-Antispam-Report:
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(36860700016)(82310400026)(1800799024)(261022105027099003)(56012099006)(10067099003)(261026121527099003)(261009223027099003)(261022075727099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	9acR5mx+oJL+WlmVlJUJprq4DxQGpy3ALoeepVntVh/w5nWKl36pWqpfKfIBh55ArCi6ljq6HyrvESbIcB/qfCNh4CMorQrZKNUcKp5UBb7aRG4Tv6lWuz9E+Vls27dZDPZxCjCRITJJzQzIeGC/6ZGfDVqxh1XBqnZe0IE4+htLgtmMBlVkmJxN0KpCv4m+xfyzuT03oOBFT8NoQC3g9u52YhhXY6roRyyqPZt6wdJHCLpzMqQuO+T7m+/t6LlerzN3LuzkgpiXQsDia7Akl7hXIXklaZCoARTY9btbzPoDkYaC9EMabSHBGgMLFoyNsS4W3W57utfN5qZJSmtTY5QTT8xSx5fLpspaUH5yi0muYEtR82zFJa0dbMCLfQUFac97G+njo7RGbkVf3dSplABlfjPncsYWgSc5vy/0fJSIHldvp602oZmgbZTsKZ8j
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:48:58.2829
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87a79053-f009-40b4-4a72-08df51e36fd0
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	TY2PEPF0000AB85.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB6197
 
-> BM1880 registers clocks against device-managed register mappings but
-> never removes the clocks on unbind or provider registration failure. A
-> remaining clock can then read the unmapped registers.
-> 
-> Manage the registrations and composite clock parts with the device, and
-> unwind the entire set if a registration fails. Keep the PLL and divider
-> initialization data available for a subsequent bind.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 1ab4601da55b ("clk: Add common clock driver for BM1880 SoC")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/clk/clk-bm1880.c | 188 +++++++++++++++++----------------------
->  1 file changed, 83 insertions(+), 105 deletions(-)
+Hi Thomas,
+
+On Thu, Dec 03 2026, Thomas Gleixner wrote:
+> On Thu, Dec 03 2026 at 11:07, Thomas Gleixner wrote:
+>> On Wed, Dec 02 2026 at 20:37, Jelly Jia wrote:
+>>>>> +static int sky1_audss_irq_request_resources(struct irq_data *d)
+>>>>> +{
+>>>>> +	return try_module_get(THIS_MODULE) ? 0 : -ENODEV;
+>>>>> +}
+>>>>> +
+>>>>> +static void sky1_audss_irq_release_resources(struct irq_data *d)
+>>>>> +{
+>>>>> +	module_put(THIS_MODULE);
+>>>>> +}
+>>>>
+>>>> What's the point of this exercise?
+>>>
+>>> These callbacks pin the IRQ driver module while a child IRQ is
+>>> requested, preventing the provider from being unloaded while a DMA
+>>> consumer still owns an IRQ. Runtime PM references do not pin the module.
+>>> This follows the same pattern as irq-pruss-intc.c.
+>>
+>> Ok. I wonder if this should be made generic as that's a general life
+>> time problem for all modular interrupt chip drivers. Let me think about
+>> it.
 >
-> diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
-> index 122e57176c1c..30e7c519b199 100644
-> --- a/drivers/clk/clk-bm1880.c
-> +++ b/drivers/clk/clk-bm1880.c
-> @@ -59,6 +59,7 @@
->  static DEFINE_SPINLOCK(bm1880_clk_lock);
->  
->  struct bm1880_clock_data {
-> +	struct device *dev;
+> It's worse. module_get() on interrupt request is not sufficient because
+> there still might be an interrupt mapped, even if not requested.
+>
+> But that's not a driver level problem. This needs to be addressed in the
+> generic infrastructure.
 
-It is not necessary to store that, just make it an argument to you register functions
+Understood. An IRQ mapping can exist without a requested handler,
+so these callbacks do not cover the full lifetime of the mapping.
 
->  	void __iomem *pll_base;
->  	void __iomem *sys_base;
->  	struct clk_hw_onecell_data hw_data;
-> @@ -99,7 +100,7 @@ struct bm1880_div_hw_clock {
->  	void __iomem *base;
->  	spinlock_t *lock;
->  	struct clk_hw hw;
-> -	struct clk_init_data init;
-> +	const struct clk_init_data *init;
->  };
->  
->  struct bm1880_composite_clock {
-> @@ -133,7 +134,7 @@ struct bm1880_pll_hw_clock {
->  	struct bm1880_pll_clock pll;
->  	void __iomem *base;
->  	struct clk_hw hw;
-> -	struct clk_init_data init;
-> +	const struct clk_init_data *init;
+Also, regarding the other points in your earlier reply:
 
-If the problem fixed is re-registration, please follow the discussion here and adjust
-https://lore.kernel.org/linux-clk/20261124231751.83938-1-joshuacov@gmail.com/
+>> INFO_AP_IRQC at offset 0x54 is an enable register, not a pending register.
+>> The hardware documentation defines bits 0-7 as read/write AP DMA channel
+>> interrupt enables, with a reset value of zero.
+>
+> Misread that.
+>
+>> We therefore dispatch all enabled channels and let each DMA handler
+>> check its actual status. IRQ_IS_POLLED avoids spurious-IRQ accounting
+>> for the expected IRQ_NONE returns. I'll clarify this in the comments.
+>
+> Yes, please.
 
->  };
->  
->  static const struct clk_ops bm1880_pll_ops;
-> @@ -174,7 +175,7 @@ static const struct clk_ops bm1880_clk_div_ops;
->  		.pll.id = _id,						\
->  		.pll.name = _name,					\
->  		.pll.reg = _reg,					\
-> -		.hw.init = CLK_HW_INIT_PARENTS_DATA(_name, _parent,	\
-> +		.init = CLK_HW_INIT_PARENTS_DATA(_name, _parent,	\
->  						    &bm1880_pll_ops,	\
->  						    _flags),		\
->  	}
-> @@ -188,7 +189,7 @@ static const struct clk_ops bm1880_clk_div_ops;
->  		.div.width = _width,					\
->  		.div.initval = _initval,				\
->  		.div.table = _table,					\
-> -		.hw.init = CLK_HW_INIT_HW(_name, _parent,		\
-> +		.init = CLK_HW_INIT_HW(_name, _parent,		\
->  					  &bm1880_clk_div_ops,		\
->  					  _flags),			\
->  	}
-> @@ -506,15 +507,16 @@ static const struct clk_ops bm1880_pll_ops = {
->  };
->  
->  static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_clk,
-> -					      void __iomem *sys_base)
-> +					      struct bm1880_clock_data *data)
->  {
->  	struct clk_hw *hw;
->  	int err;
->  
-> -	pll_clk->base = sys_base;
-> +	pll_clk->base = data->pll_base;
->  	hw = &pll_clk->hw;
->  
-> -	err = clk_hw_register(NULL, hw);
-> +	hw->init = pll_clk->init;
-> +	err = devm_clk_hw_register(data->dev, hw);
->  	if (err)
->  		return ERR_PTR(err);
+I'll make the enable-versus-pending distinction explicit in the comments
+and explain why we dispatch all enabled channels.
 
-... passing the whole data was not really needed then
+>> My understanding is that this waits until the resource accesses have
+>> finished before suspend or teardown continues. This relies on GICv3's
+>> ACTIVE-state support.
+>
+> So it works by chance and not by design.
+>
+> I don't think so, but this needs a big fat comment....
 
--- 
-Jerome
+I'll add a prominent comment explaining the dependency on the parent
+GICv3 ACTIVE-state synchronization. It will also document that all CRU
+accesses and child IRQ dispatches must finish before chained_irq_exit()
+deactivates the parent interrupt.
 
+The next revision will also include the tabular alignment and line-break
+fixes discussed earlier.
+
+Thanks for taking a closer look.
+
+Best regards,
+Jelly
