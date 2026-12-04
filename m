@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415933;
-	b=ErLHTpXXf0sHs18UbeKPpXfsNc3BJgoJCGFlbVzF70q6LRToDYaNjIGTLJi4W+rp8ift
-	 rF1wlG+CCb6vSvZEYgwHTUCprsy93Jigv19NCcz9E4edQR9BjWdsIj+6r78L90LKwYrIX
-	 Qhu8n8JLxzetMgmVQP+AT9lRJgWgZO2OPMgYGeVjOGxklntB03NeJa9wCisi5gav4T3wt
-	 oivM6xeTPYsCNmle2tq0bQI4gFtl92iAyNMhU372VY9uJkgr0DWwv3/5/rWImcDnou+ZG
-	 +mXj6AcP4pImd1LUzHMQM/stZ8SOr8fArJ2CMGeT7f9usmjB1JysoXwqT4MDBBPk+ag==
+	t=1796420114;
+	b=G9N6XjjO6kAG/xdZDaM8Z43Q7N5nTtAxaC037JzRHJM8gI76ZAGx4Eeb6oPyVIrd5TX/
+	 oe15TYxgyhb/KXg8Wa8zu+wbkeZKKaz0++eDsiNtdouOnqGXN4E9LAdWFeMjpSj7Ok78a
+	 GvGrYYW8XnI+U4xlu6+4MUjPa5uEzwf8pBlUyhUecA3AMywAmOnpTJ6Pf3v8r1em71HZJ
+	 UWvk+wKCk0RUbNaRMRepMTir9xk6FxjhHQi7KgJkpp4JlpvOO/ezWAtOuJZ7787R4Qb4q
+	 a78/HHFVwESiOzNodlfgvoWglkVK6SmeTkWEy7IQOF6HmvkAeON0uETqKK1lYaOAqRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420114;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
-	b=cjuMqn6IbsMXcR/98SwN75pkhHEeMPZjVMoSOHLqOyyDpWUWsQw3PW4HvaRWysV+d7w4
-	 AsEIWAhRstl3SOuO5oYuOI+zVMZCyWLky2R8sPWuE5HvIKrFX/z4eWJHoJPOmyt4SeBG2
-	 q30gOdHtOw+WpJ/pNIb5zJTRJZZx6x1sLbzobbal5pvcK1R08r2NqL/dPBdJtaZhOlVyu
-	 GDBKc4xntvFWDPwWT9xxjbNAUzbQkfx0zV0Qs9xIJyZgpb69Jt2EkTsILL7Gw+Jjyeioj
-	 xHaaTG2Byp/1DHgNhPDtwIgYjQfhEIzeQRZkrcVt6hvuVAti6N523AseZIpv0n2HWaw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=P0hlY7xJ8jDXmAdRERssrW99dLzKVf8oHtaxvbah9CE=;
+	b=Z5+eYQkzmUloJCrrlq219yKMvaGEQ6D5QHqKP5hQnNbqLLvioS03ZryYwdO3L0UeB2B5
+	 AIdiZXQ/R1zG979uc+Lmv+vlEuMGvGETfctfWkHTAOgqS+wPucHp4Trm0cfPIpmSzsL60
+	 1krMSraY9PVvCOTQRlJjfrbqS+c6vKnr2bmcJqfWVesXqtxjnsmE7JNZyUFQC3VV6YdBJ
+	 qHH0MJklgLK2Q/zo/lvSuzrlyC99uWBA6DrHQnBzCpNPEpg5lE2PHhNRQdv56DsjPdFSu
+	 leDc/obOXWg0cIW3XERI3KoiloO0/Rxft7GWsjhp56PcmPmX+wxcMZonsKHn5MvOsQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nDzXFil/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB640606A32C;
-	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB744606A322;
+	Fri,  4 Dec 2026 21:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CBE1F00A06;
-	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDzXFil/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCCF51F00A10;
+	Fri,  4 Dec 2026 21:35:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415932;
-	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
+	s=k20260515; t=1796420114;
+	bh=P0hlY7xJ8jDXmAdRERssrW99dLzKVf8oHtaxvbah9CE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gg4Pr0mai+KMLdSC7TyGwaqIdSyCp76dJwHknC51TBSCQgle1bgEtNVO+3miBl8Fq
-	 v/GlPayPB7YvUX2aV7j6duh+bEUm5iUfuXoPC9pjQq4bd2faL3hThuAHAAIarQCE2v
-	 VkrH7Borl4HVESOrmwbLCjLdcRrQ+a8ahk9au3dPfmuzT7lfViWCr+ymI0uLIH3NEf
-	 zyhc0wEtJlxB2Uoa57U787QIRwgHAHUq7uyl2JcW8Z33OC8o8f8dvI3a3NB77/d2GP
-	 d8n+vp5mdmZFK/dIxDddf+9iTrSJ08pEYVWG8hgt7doURkC1roEw5oncLVL+pRj3qL
-	 plrzVGGWLm9/g==
-Date: Fri, 4 Dec 2026 14:25:30 -0600
-From: Rob Herring <robh@kernel.org>
+	b=nDzXFil/3gy0GBR9J1XTWpHhup2wHb3NJJwEC339czUCSVEAIiDf+gj76pK+yfThB
+	 DjqicEDP2FRyL8FCFEiQ4cmPC8gJzreP6n5FFBTrg1WlmX98LnaOQXx663QT+q1kRg
+	 1Cz1zO/6Kh7Fky4SlFV4/7dSpOJfqu+sPkWw+ST2d/gJNigqaI4X9wQyyLFeSkUpF+
+	 e6C699SXSpOkYJzQ/NGflml1dOkgzmCGXCJymeLki72z9MAwHhR1Scc4CTkhv/PHlY
+	 q36DLVpvc2R5opRZnGgfzWbMJV8cgZ1DMRmy3EJnxYdJa/i9PqxRczy84noKpmIF3u
+	 qZ76ItcQ0v3fg==
+Date: Fri, 4 Dec 2026 22:35:11 +0100
+From: Thierry Reding <thierry.reding@kernel.org>
 To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
-	Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Chen Wang <unicorn_wang@outlook.com>,
-	Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, sophgo@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
- enabled
-Message-ID: <20261204202530.GA1014287-robh@kernel.org>
-References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
- <179579169278.2788166.8963233310700352675.b4-review@b4>
- <20261202145034.GA768275-robh@kernel.org>
- <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
- <axGvtPcYNBXVHOtK@pie>
- <179632286978.3916230.15353016991874586858.b4-reply@b4>
+Cc: Lee Jones <lee@kernel.org>, Prashant Gaikwad <pgaikwad@nvidia.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Rosen Penev <rosenp@gmail.com>, linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
+ provider failure
+Message-ID: <axMx__RDiBnn0QGB@orome>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-3-lee@kernel.org>
+ <axK0ZvI1fnH-XuBL@orome>
+ <179639463448.3916230.786064231456402771.b4-reply@b4>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -72,87 +63,75 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="htpdod6ojt6umhhn"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632286978.3916230.15353016991874586858.b4-reply@b4>
+In-Reply-To: <179639463448.3916230.786064231456402771.b4-reply@b4>
 
-On Thu, Dec 03, 2026 at 07:34:29PM +0100, Jerome Brunet wrote:
-> On 2026-12-03 18:06 +0000, Yao Zi wrote:
-> > On Thu, Dec 03, 2026 at 12:29:33AM +0800, Icenowy Zheng wrote:
-> > > 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
-> > > > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
-> > > > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
-> > > > > > flash for its own image and EFI variables. Both sit behind clock gates
-> > > > > > shared with devices Linux drives, so runtime PM on the Linux side can
-> > > > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
-> > > > > > 
-> > > > > > Let firmware list such gates in protected-clocks on the clkgen node,
-> > > > > > and keep them enabled.
-> > > > > > 
-> > > > > > qcom, the only current user of protected-clocks, does not register such
-> > > > > > clocks at all. That would break the I2C controllers Linux uses, as the
-> > > > > > DesignWare driver needs the clock rate, so here they stay registered and
-> > > > > > are only kept on. I'm not sure this fits the intended use; suggestions
-> > > > > > welcome.
-> > > > > > 
-> > > > > > Tested on Milk-V Pioneer.
-> > > > > > 
-> > > > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > > > > > ---
-> > > > > > Changes in v2:
-> > > > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
-> > > > > > - Use protected-clocks instead of scanning reserved nodes under /soc
-> > > > > >   (Krzysztof)
-> > > > > 
-> > > > > Hey Krzysztof,
-> > > > > 
-> > > > > Using protected-clocks in the way proposed in this series would give it a different
-> > > > > behavior/meaning compared to what introduced it in Qcom:
-> > > > > 
-> > > > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
-> > > > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
-> > > > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
-> > > > >   reference won’t turn off the hardware gate.
-> > > > > 
-> > > > > Having different meaning for the same property is not ideal, is it ?
-> > > > > Eventually that might be something we could fold into the framework, but that can only
-> > > > > happen if the meaning is consistent.
-> > > 
-> > > Well in fact the purpose isn't the same on QCOM and SG2042 here:
-> > > 
-> > > - On Qualcomm platforms, all resources specified as "protected" in DT is
-> > > really protected by the TEE. If Linux even dare to touch these resources,
-> > > the TEE will consider this as tamper of TEE security and hang the system,
-> > > so these resources should never be touched by Linux.
-> > > - On SG2042, there's no security enforcement on these resources, and Linux
-> > > has the permission to access them. However this will render some part of
-> > > the EFI runtime service unavailable, so for the sake of EFI runtime service
-> > > availability these resources need to be kept on by Linux.
-> > > 
-> > > These two behaviors are not possible to be unified, although the latter
-> > > isn't restricted to SG2042 and is common on EFI-booted embedded systems.
-> > > 
-> > > Maybe a new name (instead of protected-*) could be chosen for the latter
-> > > behavior. Considering it would behaves like the `assigned-clock*` family
-> > > when in the clock framework, maybe something like `assigned-clock-on = <0>
-> > > /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
-> > > */;` ?
-> > 
-> > If we are introducing a property to protect clocks used by firmware,
-> > it should probably protect all its states from changing, e.g., rate.
-> > 
-> > The firmware might expect a specific rate for the clock, and if its rate
-> > is changed by requests to sibling clocks sharing the same parent, the
-> > firmware wouldn't be able to restore the expected state without racing
-> > with the kernel.
-> > 
-> > assigned-clock-rates/parents aren't a solution here, since they're only
-> > initial settings and not exclusive.
-> 
-> Maybe something on the same model as gpio-hog ? the use-case looks very similar.
 
-gpio-hog tells the kernel to configure a GPIO a certain way when there 
-is no consumer to configure it. Doesn't seem similar to me.
+--htpdod6ojt6umhhn
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
+ provider failure
+MIME-Version: 1.0
 
-Rob
+On Fri, Dec 04, 2026 at 03:30:34PM +0100, Jerome Brunet wrote:
+> On 2026-12-04 13:41 +0100, Thierry Reding wrote:
+> > On Fri, Nov 27, 2026 at 07:25:26PM +0000, Lee Jones wrote:
+> > > tegra_bpmp_clk_register() registers every clock with
+> > > devm_clk_hw_register(), and tegra_bpmp_register_clocks_one() records
+> > > ERR_PTR values in bpmp->clocks[i] whenever an individual clock fails =
+to
+> > > register.  If of_clk_add_hw_provider() fails,
+> > > tegra_bpmp_unregister_clocks() unconditionally dereferences
+> > > bpmp->clocks[i] and calls clk_hw_unregister(), crashing on any error
+> > > pointer and double-unregistering clocks when devres subsequently unwi=
+nds
+> > > on probe failure.
+> > >=20
+> > > Remove tegra_bpmp_unregister_clocks() and rely on devres to unregister
+> > > the clocks cleanly.
+> > >=20
+> > > Fixes: ca6f2796eef7 ("clk: tegra: Add BPMP clock driver")
+> >=20
+> > Not sure it's really worth porting this back to 10 years worth of stable
+> > trees since there's not been a single report of this ever happening. But
+> > it's also not a very big patch, so might as well leave it here.
+> >=20
+> > Brian, do you want me to take this via the Tegra tree? I already have
+> > that "clk: tegra: bpmp: Do not cache the EMC clock rate" patch in that
+> > tree, and while I don't think it's going to cause any conflicts, seems
+> > reasonable to keep them all together.
+>=20
+> Hi Thierry,
+>=20
+> I already applied it. Send what you have. I'd deal with the conflict if
+> there is one.
+
+No problem, thanks.
+
+Thierry
+
+--htpdod6ojt6umhhn
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEiOrDCAFJzPfAjcif3SOs138+s6EFAmsTMg0ACgkQ3SOs138+
+s6EL9Q/+OcJFiuCU0nKEOBBrp43vX5rZc+jLo3tcutXk5830GTJGcKZU46B4t2Vb
+zOV/F6+W/ioUtJ/wRPESwDdFaVvE9THObhDVdP0mxFtLRGVErLlu+rUus67ycHLg
+Fno1Ak3U9bk5mmJN2e3kEaMbz/bLflXkIRfg/QgziqqAu5TJ/911kZhrATTBffQK
+/fFxgxF7rq494QVZ9+taAwubsEAJaD5YIB3atSr8ncWV1mgChazLqmIaT27TJ+sM
+Z//HSn2zRlyRjfmUCAVgQMZLZHFjEmM8COuaTB9nBDXY4T7Z0XsUWuZU4e1NU5Zx
+hzOMUn+AaE1toptgb32yxPH+Q/M2PF3431MpchstII7KiTTv1MFkB+4t4GutWCWs
+1l6GuHsg8FeztbfXWygFrH/ft9gczsZgKTgzWK3+ladSDGYRKBQoY51co7gJQWm4
+0Gpc1XgYFIHT/s5sYo9IBIZ8aZ61XZKdhBKLfS5Mtmf9U4/PrUVJvfyJk6xIjLd4
+gX4aj3bjoI9FYAwzOe3zkGgZEUYk0QZHoTFK3H6a5ynSOoBWmJ/EFOr+VqZSgrd8
+r2TqVG/Dzv5mt+nHNUAqafKCsdKNz4MW+fBVtL1Wxck62NlbkCQQXy6veKs79ubg
+0xSjGDMpEiWMDcLwWQPofMgED7G0aMOGcUIZzHBlAOU9E00gkx0=
+=eC86
+-----END PGP SIGNATURE-----
+
+--htpdod6ojt6umhhn--
