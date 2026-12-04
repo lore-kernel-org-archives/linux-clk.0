@@ -1,69 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427421;
-	b=D7N53R1sYHM0mZ7UKwxKl3oExDQUPF563MRa4YtxbjDfNW826hKwLJM467YXJfl5lPTc
-	 KCh+i7hunmGUW1M4d7HN5lYhpzc8GM1/MVaz4b6ejgrfdg5DMfPikZzsct2JZy1Y92r/E
-	 Qb5gDZmXjIOsfQ2s14W72Yb9bB3tvXlTShxfhn3wgMeHEuZ5SPwCu3RXMRubtpGLCv7wA
-	 jMZuNVdVcfmI7nUNnCF8k8mFQ98JCjWiZKUE1gI8mfEFzB7ymFcNHBSV7OzxhQO30P2K0
-	 vYH08V16VaL1AMCUo/CB7gzMG700xdgreHSpF1TvpCXE12kFVR/mV1cfapzwGlVDshw==
+	t=1796428164;
+	b=IKJHXRrCIwtPIhAQq7xRSSmOYjm7W6Sw2BIyFDn8mGPZEeRndkxaDLnANwUQEHRXF6TS
+	 xnUQjm5nOfu0qwV+KUxqk2R8+MUOmttdU+afs/fRG2N4EesnUGSh6IZ1ph0kdc8wLmlox
+	 QB9tNWmq4ZmiQJT3iBFlvd6unszFmRi8qqRRDGcjrLxiq5hCa7WJ96d9Jpzbv1iPRWp6z
+	 mVXVCOH/rTfC/+Amdb/3hFs49q9Ne8TPETUlvpoJf94Nq/IyjUNpFz/cHbztgfOp/3nOc
+	 rbq0i6DdJ5Zb05d14kapQDGBPJhtcVuv/9HyVLu0nmbtJx+uwux/5zXWyfMzvyCGefg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427421;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
-	b=aRkX/sTM1Y7ximBdEzjnmraob54VgQxsK5XGbY3EMVhkWEKF6NBG3hDRUshl269Wzz2h
-	 5UlEw9rs3wsHOKraUpAgCAVUfTkeUuLODrtX9ySDZ4T35pYVeYfrDmRIJSz3SxnYQGPE4
-	 0e7G1qg5zlT24k5l8j0pUT/ArluJ6tK5wmveffCO7TVZNQMLy+8DxX6PSja1EKq6fLtDE
-	 92sV4Bb7EtlvkB5EZCup7xJfnI53gUPnSSzpRlQuhoDyeCrQHPr8FREyyUL3yzywoxDPp
-	 ursCOkBGLLPmIC/7WJdHRW7sODbgD3oH2YKGYJUJHrawbb7yzIS/XAq2gHtav+4knOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428164;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3MlylO08OQSvlmz9rCnPK2ODQgOLxGiKXL8VBk7VQs4=;
+	b=PAsHUKQj4AFy4ciI7oeAJ0HaQgsiIVeG129w0gs8ecEnYhyeaSaIwvPZkCNieQpY1zbL
+	 MCtgCyTumCqqTWSTG6Z5IATCQB4pmsYnMbvPTU6uyimYM40t6sebJHl/f8dccweJ6Bfgy
+	 atOyZDHL8ViVeDOgZI/sgYfdrOxfN3fRI99NavBzgafVwsM2y0NWbyTo8d8lTthIOvAfk
+	 WcPhSX8imYvsqX1IqWdG0e2NHn2wKGSOzTedXkAGRFBJ+qatxFWw4Y5qCfjlqpvQdnPth
+	 ju0+6nMqAyTCojdjI63ilGwziAfR9nWoPq1TbwzK1Rzm5LYqtRpf2gfQFlEG/JvJ9rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxjE5/P1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqI++S5Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C803B606A333;
-	Fri,  4 Dec 2026 23:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8DB606A322;
+	Fri,  4 Dec 2026 23:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxjE5/P1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4A71F00A1E;
-	Fri,  4 Dec 2026 23:36:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqI++S5Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938641F00936;
+	Fri,  4 Dec 2026 23:49:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427421;
-	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lxjE5/P18wETJ2jTZ+BrueZdgp4VEqL08CO3jBbAwAoL+CGhGWZNhmOw1KTQbTH9/
-	 ptqMXKopTxFDW0MhNKqiz58RHWLwbD6+7hCMnhbY8HVin6axh6wiNsCGnehPEcagW2
-	 d+S+UJ+dxe0kkpzIhmrPpVsxvGn9I+5a3uhZZWkhm8XNkrlj4JeiUlzakb5+Ij0bBj
-	 nItZxXLcWgXNRzr3VP3wVQzvVQ4V4zJPH4PXIflZ7PdehuFPMeUNEGbg0qNQTR0Uf+
-	 WdXtjaTQkdb5mP4SsQp5TFzvlujCD6AvOpaWkghUrQTL6Ust8hq4x8O9dEgjWuXbuI
-	 U2lVeghcJJwRw==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	s=k20260515; t=1796428164;
+	bh=3MlylO08OQSvlmz9rCnPK2ODQgOLxGiKXL8VBk7VQs4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eqI++S5Z1JUgSL/TIONBwK/BBAQCNoA5kYVZ9lPeZr/hEjlBkNCUkr30lvha5bu2k
+	 ntqiG/X2KejwIO30VXV9LN7l0pmSOiFgb1EjIJz4+wOZN3xFuORPQ8uHXjLxlWWXGo
+	 tQvDvM3YpEwDyUup73wMeBpVUg50rWnAyd01heLxCPTx2tZpKCIiPCcaBJTWHXAiQb
+	 ml02IBIQkvbMkcRfQGP9YWTFpcBgLPSm6iGhvCR27kKgeo44p99HuxBXJJCWwxBsFN
+	 Afg2hHUA525VcGr6aNiJM9Em7VcH5HPyeZLybbiCUGelHx2b/C8MirADQNtHnju/8g
+	 7imtR1cKBm9mA==
+Date: Fri, 4 Dec 2026 15:49:24 -0800
+From: Kees Cook <kees@kernel.org>
+To: Ben Cressey <ben@cressey.dev>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Michal Simek <michal.simek@amd.com>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ilia Lin <ilia.lin@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Drop DT bindings with IDs
-Date: Fri,  4 Dec 2026 17:36:19 -0600
-Message-ID: <179642739310.1649732.16200048724164511077.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
-References: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
+	Paul Walmsley <pjw@kernel.org>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Emil Renner Berthing <kernel@esmil.dk>,
+	Hal Feng <hal.feng@starfivetech.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-riscv@lists.infradead.org, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org,
+	Harry Austen <hpausten@protonmail.com>,
+	Changhuang Liang <changhuang.liang@starfivetech.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 00/11] clk: Set __counted_by counts before filling the
+ arrays
+Message-ID: <202612041547.9D0124861D@keescook>
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -73,27 +77,27 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 
+On Thu, Dec 03, 2026 at 04:15:38PM -0800, Ben Cressey wrote:
+> Ten clk drivers access an array annotated with __counted_by while its
+> count is still zero. CONFIG_UBSAN_BOUNDS reports those accesses, and
+> CONFIG_UBSAN_TRAP can stop the boot or the probe on them. In v7.4-rc5,
+> this affects Clang 20 and 21, where CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF
+> keeps the flex allocators from setting the count. Nine of the drivers
+> are also affected in older releases.
 
-On Mon, 23 Nov 2026 23:12:09 +0100, Krzysztof Kozlowski wrote:
-> Changes in v2:
-> - Fix order of QCOM_ID_IPQ5404 and QCOM_ID_QCS9100
-> - Keep QCOM_ID_QRB5165 and QCOM_ID_SM7225, as these are the last ones
->   allowed to use that DT ABI
-> - Commit msg fixups
-> - Link to v1: https://patch.msgid.link/20261122-qcom-socinfo-id-dt-bindings-v1-0-eeee0ffa25da@oss.qualcomm.com
-> 
-> [...]
+I was considering moving the Clang version support for counted_by up to
+where counted_by_ref isn't broken, as that would "fix" this too, and be
+"future proof". But it removes coverage for old Clang builds.
 
-Applied, thanks!
+I'm fine either way: if the clk patches are tolerable, we can do that.
+I'm just worried there will be more instances of this problem sneaking
+in.
 
-[1/2] soc: qcom: socinfo: Copy new SoC IDs from bindings
-      commit: d7875a9f4dbbfc4a37e612ac51c7f9ac5907b10d
-[2/2] dt-bindings: qcom: qcom,ids: Remove unneeded ID constants
-      commit: 8186173ce76b80dc4f5de1a90993bf08a846b853
+-Kees
 
-Best regards,
 -- 
-Bjorn Andersson <andersson@kernel.org>
+Kees Cook
