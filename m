@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395921;
-	b=5fkeuiutKTLMuecUK1Yy1R8fQFW7+KjkNCJoBSYCp4iYqJAk82AA27C4yx4VBNJ0plUZ
-	 y4cacUrqco+4HkwXref7xSecS7DkalxwZclESABzP8vg9433Ak14Gsnw8UTdgSSfhpVgj
-	 sccd9q1cxyYnwsFF5Cuq6QfaElrD3SQysWyRWYGMaxU8aWs5uZi6fxFqHJy76pwp1LYGP
-	 yFbI9KEPFZYhcqmvyUU0ekKw6ET2q6XUYnuMJfKcRWRF/JlmQnAyGnBhcu6jgpcK8Ts77
-	 qXRhK+Sz1NVaW3rK3eG1UrXVDWESzn4yQrN0eyYJKj6pDFUeEHZXKehH5QebS73W2gg==
+	t=1796396587;
+	b=ekA7WdmgcCtbO/M/5ahu7hjazDwK7wM+NPnh4fczTYooTaG4AVv78ZHHJPNzkNY7jpMh
+	 RgFGk4dGYog4zXMt3/h6IJL8MnM+Wy84ofyMyRnwsWTYtdUlvWTX9vELC4DpAvs85ueBP
+	 NjtAIJ1D+Egg/AHv7PAYs+H9veQp8ME5dhfbtCvt43n+gFvllGpY0bMSQfENPrgyKYrFG
+	 IPewPWl9ZSB7fC4UFNK2xmeK/nq299xfia2SU2g0SoSlrNC7INZF8Ya2sfBZVnyuqQJqw
+	 KiXZIlyLt/TbaaR/pJbZ87aRzfFePTS6EMdbqX8MuqxPfMXLYCxze7WXTkOwcmEXs7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396587;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2MXZnkEwcjpN92vV1ZXrsxQzRlxXj/02oLsVqLH2fZw=;
-	b=Rq84k/tywLbBe8b19CpGvK06LsAVQMF1ixtV3EQAm6cemjQDO8ttO9UMPhW3eL0svIB/
-	 kn4EyXB/iMHmZjqWbXz0k4FySXe6B7IvHTOJtoVhaL1KmjlUSUJNx+5+WkJkzt8pmo44I
-	 AZHNtsZQM373CyIUoVgM8q0/RzJKDVu57uP0QWSQwmZ2J+lRtth20SM9igEDfmTIuOW7J
-	 1+VgKZKEPd1UcXOQqYYk1bGLTW/kWd6OZ3sAI/L5+hg9dsPoap5u9V+OJtFY35fwGEWQt
-	 8CDTayog12YgGk1P2Rod4TsFdqqWuZqPD/k9eSR5KbD1mOXg8OIhKOPgsDLN32Y2hnQ==
+	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
+	b=ZnnkeLiPs5KpO7hAwJVJ2gFuacuR1KneFBB3sPTZKOTUWS+0iJN4piw6EUVtOQPmVX0B
+	 O7cVEH5vRv4mnFh3Awa72yNjd0NUkx/O0uJMynu7glbRinwct8wX4ftOCPHeclJ6JJKPn
+	 pQdySh/VQoOtQ3LrcYiOUI+4GsGOn33mC5n/32FQeKGcsybMWdiK4ronZozQpjzDmVDav
+	 VPlp0Yw0q/O3T4k4Y+SErTKDb2XiPJ5PbU2RfEIzUXxyGFVUCDcO00zqTexeGvoAoxWH/
+	 4Bcrw3MhdSbEpZrFnBhoCYmcIQwVTbA3iF/b9BEVTIdklcdJA/NjFpkQ6RjfA3ImlHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IADOYhEq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04A1606A32F;
-	Fri,  4 Dec 2026 14:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0624E606A322;
+	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IADOYhEq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16F171F000CE;
-	Fri,  4 Dec 2026 14:52:01 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F711F000C2;
+	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796395921;
-	bh=2MXZnkEwcjpN92vV1ZXrsxQzRlxXj/02oLsVqLH2fZw=;
+	s=k20260515; t=1796396586;
+	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IADOYhEqwT6FzhZe6VXHDGMDVikRUgnIV9lWsWiFytNxToXDhK4vSSPCphmN1p63A
-	 4cpMdbXDO+OAemH7ZIDU+NZ7e3rb68ogUgXBV7XMciaHsR734e7PETeMZfVgCZ9E3m
-	 ZZWwTSn4mIu8mOPRTECBNoLGYhbgQgm6+2AL142WNXHW/jyLWyvqYHgUWWw2FVQqGO
-	 kDtlpaf3g6qZ3nLGYiLu9PkjZ4kveUYhdyVJxnyQs6WoOp1BwVG1HPZbpCxeIp+RlA
-	 0ZfwB1MgHxj+X7Kzy+hoxMtyXpeFXhKWqpN3wLn0hWqU/Ft58LWzyR/43XLWr2NBDs
-	 MW+AGVCU0s5dQ==
-Message-ID: <sashiko-outbox-250023@kernel.org>
+	b=coqGR7cXK4tY/pPHIbArXCY130dr4y/iEgoVf3ePBwi+yRbJ9WkL57/Vy7YxqJoyK
+	 RJmx/cJFfcT6pJCcwBrDlsOZvQtKUyeJFzGCxk76ICbilIQN9LpNXzrcb9t1WKnC0J
+	 UA0AJpEH4y1OfY2vAKfMfgLrLqesJDL1kcX7HzlYp8upnJZ1LKEGQ7X2iRWxyn86hP
+	 o+CcrZCvbqO+mJ4jdyzcbJBTcmxxAhOooy4ufvDKb8aYMR1OIXq4L7EKQ9XD/Zm3uP
+	 6Mll6garnvvPcA5XF/nn+keFFZ+ocjCLlSivMej8a7F0fphFWQS5vi4dkzdTJzzj9j
+	 ra+47Od45XUfg==
+Message-ID: <sashiko-outbox-250051@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] clk: mediatek: mt8196: Add clocks needed for
- Ethernet
+Subject: Re: [PATCH v4 03/13] pinctrl: berlin: enable module build support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaud Ferraris" <arnaud.ferraris@collabora.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-mt8196-net-clocks-v1-2-c23567b55dff@collabora.com>
-References: <20261203-mt8196-net-clocks-v1-0-c23567b55dff@collabora.com>
- <20261203-mt8196-net-clocks-v1-2-c23567b55dff@collabora.com>
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-4-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-4-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:52:00 +0000
+Date: Fri, 04 Dec 2026 15:03:05 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,89 +60,116 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] clk: mediatek: mt8196 gmac_125m uses 1/5 divider net1pll_d5
-  instead of 1/10
-- [Low] clk: mediatek: duplicate SGMII parent arrays in
-  clk-mt8196-topckgen.c
+- [Medium] pinctrl: berlin: PINCTRL_BERLIN remains bool and built via
+  obj-y
+- [Low] pinctrl: berlin: unrelated pinconf changes mixed into module
+  build commit
+- [Low] pinctrl: berlin: pinctrl patches not split out as requested by
+  maintainer
 --
 
-commit a6333bb8a54b98bb2785eda186ab22038a6646f2
-Author: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+commit 3e5d5d3d1e00faf42d4508d236eb2eb377780414
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-clk: mediatek: mt8196: Add clocks needed for Ethernet
+pinctrl: berlin: enable module build support
 
-This commit adds the fixed-factor dividers and topckgen/vlpckgen muxes
-needed for the MT8196 Ethernet MAC and HSGMII PHYs.
+This commit converts berlin_pinctrl_build_state() allocations to devm_*
+helpers, exports berlin_pinctrl_probe() and berlin_pinctrl_probe_regmap(),
+and adds module metadata to drivers/pinctrl/berlin/berlin.c.
 
-> diff --git a/drivers/clk/mediatek/clk-mt8196-topckgen.c b/drivers/clk/med=
-iatek/clk-mt8196-topckgen.c
-> index 6ace11ef6b694..90d03bdd426b7 100644
-> --- a/drivers/clk/mediatek/clk-mt8196-topckgen.c
-> +++ b/drivers/clk/mediatek/clk-mt8196-topckgen.c
+> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
+lin.c
+> index 8a612ce2d1d36..9337de1973af9 100644
+> --- a/drivers/pinctrl/berlin/berlin.c
+> +++ b/drivers/pinctrl/berlin/berlin.c
 
 [ ... ]
 
-> @@ -612,6 +630,48 @@ static const char * const sflash_parents[] =3D {
->  	"univpll_d6_d8"
->  };
+> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_devic=
+e *pdev,
 > =20
-> +static const char * const sgmii0_ref_325m_parents[] =3D {
-> +	"clk26m",
-> +	"sgmiipll"
-> +};
-> +
-> +static const char * const sgmii0_reg_parents[] =3D {
-> +	"clk26m",
-> +	"mainpll_d7_d4"
-> +};
-> +
-> +static const char * const sgmii1_ref_325m_parents[] =3D {
-> +	"clk26m",
-> +	"sgmiipll"
-> +};
-> +
-> +static const char * const sgmii1_reg_parents[] =3D {
-> +	"clk26m",
-> +	"mainpll_d7_d4"
-> +};
+>  	return 0;
+>  }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
 
 [Severity: Low]
-This isn't a bug, but sgmii1_ref_325m_parents and sgmii1_reg_parents
-duplicate the sgmii0 arrays verbatim.  Could these share
-sgmii_ref_325m_parents and sgmii_reg_parents to match spu_parents and
-tl_parents in this driver?
+As reported by Linus Walleij on v2 [1], should the pinctrl patches be split
+out and sent separately for the pinctrl tree?
 
+The core Berlin pinctrl patches have no build-time dependencies on the rest
+of the series, and commit "pinctrl: berlin: add Synaptics SL2610 pin
+controller support" only references MFD_SL2610_SYSCON in Kconfig.
+
+>  int berlin_pinctrl_probe(struct platform_device *pdev,
+>  			 const struct berlin_pinctrl_desc *desc)
+> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
+> =20
+>  	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+>  }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
 > +
-> +static const char * const gmac_312p5m_parents[] =3D {
-> +	"clk26m",
-> +	"net1pll_d4"
-> +};
-> +
-> +static const char * const gmac_125m_parents[] =3D {
-> +	"clk26m",
-> +	"net1pll_d5"
-> +};
-> +
-> +static const char * const gmac_rmii_parents[] =3D {
-> +	"clk26m",
-> +	"net1pll_d5_d5"
-> +};
+> +MODULE_LICENSE("GPL");
+> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
 
 [Severity: Medium]
-Should gmac_125m use a 1/10 divider (such as net1pll_d5_d2) instead of
-net1pll_d5?
+Can berlin.c actually be built as a loadable module with these changes?
 
-gmac_312p5m uses net1pll_d4 (1/4) and gmac_rmii uses net1pll_d5_d5
-(1/25), which both require net1pll to run at 1250 MHz.  At 1250 MHz,
-net1pll_d5 (1/5) produces 250 MHz rather than 125 MHz.
+PINCTRL_BERLIN in drivers/pinctrl/berlin/Kconfig is still bool, so selecting
+it from a modular SoC driver such as PINCTRL_SL2610 forces berlin.o into
+vmlinux instead of building berlin.ko.
 
-Because CLK_TOP_GMAC_125M uses mtk_clk_mux_determine_rate(), which calls
-clk_mux_determine_rate_flags() with flags =3D 0, only parents at or below
-the requested rate are considered.  A 125 MHz clk_set_rate() call on
-gmac_125m will therefore reject net1pll_d5 and fall back to clk26m.
+In addition, drivers/pinctrl/berlin/Makefile still uses obj-y +=3D berlin.o
+instead of obj-$(CONFIG_PINCTRL_BERLIN) +=3D berlin.o.  When PINCTRL_BERLIN=
+ is
+tristate, drivers/pinctrl/Makefile descends via obj-m and drops obj-y, so
+berlin.ko is never built and modular SoC drivers fail to link.
+
+> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
+lin.h
+> index 7e7096842eda0..8ff70d682593a 100644
+> --- a/drivers/pinctrl/berlin/berlin.h
+> +++ b/drivers/pinctrl/berlin/berlin.h
+> @@ -20,6 +20,8 @@ struct berlin_desc_group {
+>  	u16				offset;
+>  	u8				bit_width;
+>  	u8				lsb;
+> +	u16				conf_offset;
+> +	u8				conf_bits;
+>  	struct berlin_desc_function	*functions;
+>  };
+> =20
+> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
+>  	unsigned			ngroups;
+>  };
+> =20
+> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
+> +		_conf_offset, _conf_bits, ...)				\
+> +	{								\
+> +		.name =3D _name,						\
+> +		.offset =3D _offset,					\
+> +		.bit_width =3D _width,					\
+> +		.lsb =3D _lsb,						\
+> +		.conf_offset =3D _conf_offset,				\
+> +		.conf_bits =3D _conf_bits,				\
+> +		.functions =3D (struct berlin_desc_function[]){		\
+> +			__VA_ARGS__, { } },				\
+> +	}
+> +
+>  #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
+>  	{								\
+>  		.name =3D _name,						\
+
+[Severity: Low]
+Do these pinconf additions belong in commit "pinctrl: berlin: add optional
+pinconf support" instead?  conf_offset, conf_bits, and
+BERLIN_PINCTRLCONF_GROUP are unrelated to module build support and are not
+mentioned in the commit message.
+
+[1] https://lore.kernel.org/r/CAD++jL=3DTE0pF60vR-Y=3D=3Dz2LDfs4n2rvfZ5FMOu=
+EoFsD2PwMXhw@mail.gmail.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-mt8196-net=
--clocks-v1-0-c23567b55dff@collabora.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D3
