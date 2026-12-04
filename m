@@ -1,65 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420437;
-	b=wvdkZnu6Z4nXlbSWGpzd59NIha3D7XfGephJGrAmaDYFdfT+1+qCGeqgifk2wVMGFCMJ
-	 afRVzvVmaSexxyU/AkpvP4h3aR53G6RrjuNXHygV+eqtDagfzv4Fk4l/WxNi9kAIACOK7
-	 F16Y3xLL317zCMj4AGunY4NG3eGSVLhA/a9mVKkJR5B6eq8BEP82RcIZ4qeCwgU8rGPyd
-	 Bp5lk9ALXiZLkFw7Pn5qAPBE/tTUzn9GlJ0fM2uRtr1MDJns0DUBLypM0PshLj3FryGuU
-	 bNnaXwsGE3SQ0Hanv017VosAkIOAJChHwNzCK1WnvesrIjXNzS9UrZ7TPtiUvKvGgbQ==
+	t=1796424169;
+	b=BZUiC5C/wbgQlqmAL6+LQba4LVBZ+zP3Cbz2mb4wKe73FS7stTLvtQMmxpPdgIz1DrYN
+	 P60ct+wivd2FpTFTpbFnb0PXav9RPdmuyBGcvaM/cf3vk3Y0s7YshoYJEMm0BSQZdVCGX
+	 iDBYxEvgb8HJqaRem51RpNDN8rhqkRAnvRTjb8RDgGm2MmWAToeQITAhTGx5ylJE0D+vf
+	 h3OriXkiOn7rQbH0vR7H8dhhbh4qUWU6CODF4mkKlUn6pjZ1jxJvw4zAawu9nNtyP6uTg
+	 qWjBHGr0oEhc2BGVtavtSrUX8/AHknse7oxOwLRXnp7AeXKA5Zx6i7ycSfmWy/Qp8MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420437;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=v9Dtto/3AxjJ/RCXe1UMdou6bLThPtMU5xtVE5rMVb8=;
-	b=QDx5WCoau6piw4LaLLaR1Ity4NO1tCRiy78S8Aa9ch4xH/GJgNCHS3XdYY8CHbZH00l5
-	 gP1Fg+jLtu0sKfPJu4i/nwkdIy9jKG3hMUkA1ADm59c81KWeRBFJp+QEABdC7LNz7AVc9
-	 kA3ejuVYXd253IqIOUhaYwr26OGrSFBtyCDkTUjqguYBHz3OFKGDipvKXyMh1eF4paqa8
-	 qSQbrj8fBwnsr1634nIZlZMcZtH3y+VRMY+6sJAiXX3Ciyz4bOg61lrF7I9tofyN5CdhR
-	 PlvSSAGnJIjBkLg0kTPgrLw2PvUacnXHlfHJY8n4nMkEjimeM1sW0PoxZmNk65bRZQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
+	b=xCikqoKDQaWHNDVMnBmTgqJZ0v4OKenlI8U3MRI5Chrg3sbyIXXDruy1z/ZurGGpoMC4
+	 x/OIRKpGxcepHRzuCuY/3nV3dAKG/zgdATQXgjiIrjM/gwMTQ8g0TXjFvgSQ8ZYt6Ie00
+	 zrlnervdn5PX0afXDifxb5F0lMlEm8XidCGxGoT80xXA89GXJPvwgtDxXMGAEqDUcnNNA
+	 Kf6dg35uKEXlgV9CcLwkWvO77JLpEdG3UGg3ElAAhxNXRAbiJHfJ5vAdH8QmmEJ5635MK
+	 D5QZ/qt7SrxjC12TItjnva5NLO6bY8i7qwKyBlNBcMVBVTk9eOxlqETZ04cUwvo5u6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7Kz+AAv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D608F606A6B2;
-	Fri,  4 Dec 2026 21:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E903606A322
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 22:42:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E903606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7Kz+AAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F1CD1F00A13;
-	Fri,  4 Dec 2026 21:40:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420437;
-	bh=v9Dtto/3AxjJ/RCXe1UMdou6bLThPtMU5xtVE5rMVb8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O7Kz+AAv5UvPuhSx04MogSjwbodMSKqqMNkCtjYWqZuMxvVpxz1nDqXi5jtAndvRG
-	 3g5aXC6JnYK07lZi3F35bYbqSEkwYGrxh9kl7m8tfw7L8+1sru5foPySpIVgPIbfMP
-	 7FoY8zF3n+9Z7hSQQVLHKmgJZ7tz5kCgDK+TicI1J8XdeQfc6BphxMOeGDo+Gn5azb
-	 4G4nqbL0xEYvBQVIxKBjpfHUz2uiwDXWMZ6LGFZhj35cmOdTjxsVGZFh6RyZ/jiql9
-	 07vIUWiBrEgj8crqbJ/tLgy+hvxC9lKluDfD/WHis+zY5s63GUlOq8v3gYdbz9g2tJ
-	 /g7KHobvP2sqg==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Vladimir Zapolskiy <vz@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] clk: qcom: Add SM8350 camera clock controller
-Date: Fri,  4 Dec 2026 15:39:58 -0600
-Message-ID: <179642032019.1328189.3608362323980070606.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107173621.3538964-1-vz@kernel.org>
-References: <20261107173621.3538964-1-vz@kernel.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so11789605e9.3
+        for <linux-clk@vger.kernel.org>; Fri, 04 Dec 2026 14:42:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796424167; x=1797028967; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
+        b=u+Oag4YAkcr18XF0BaFWeYTpY/3IWAq4DmjRvjuREEvCAoqiu3adyYmK0pDvgc80EX
+         WMsYOWdC6Bk5F7fZ3FSaCt0VIOQUg5CkSLg82Rnnn1j2WlWnV67vaGlUHhh0uUEpYKwd
+         lq0IcZ8eXtkQmz6mxHIrOP8J2lzXupv1NtfqoCMNdKdS9HvFtohJsCg33c7/Z7GP9/8l
+         UPE7ZEXMcUK3zstKh0SD7BJN1r2kV+FRhmdOaCvOxwONqpioaSVXZEuo95n8htKPC9Ox
+         rj1hZDS58Z3q+QRGrEiBIssRDB75k+4kxgGJD8HA+cwUzRyGulzbUoWPsPtc9osnVK2X
+         nfSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796424167; x=1797028967;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
+        b=rP9UyvpiLMgH9T6wYguPOzTUDos2yPGLU70a1kM+5qq1EYL6h45/CKb0P5SCxt574x
+         P0XH0advbpJ38aD3YT3Gfqqs8fAE/jTrWQpd+OgMIX27EYcmaEFFtYAGc3zhjtiK0ok5
+         MFWsNzEE3Jx3kbf6lv8N3DJPC4c5K42KDEiFnyEtUr1/aYatPzh7wr0pI5Fhvpy8y61Q
+         63h7U0bXY3P9skb3GnBWxi1ITxoukp4ZiqByiwgppSFpYESgWMtV5Sl9T6pIMVed6kXR
+         ZeINCy4xTO+T8dVae9gYD0bX/2MdzqTeuVr4BcxgWDSmUbz3uWwFMp/+uPndxGMoPdfN
+         8pkw==
+X-Forwarded-Encrypted: i=1; AL+hErGfSbHeU0CPqveVQlquis/z4kEc4MpfPy2EKK2EwZlcsLoUblKlom2GSsquJgJcvG86U+h3A/XCi54=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84tOjfnpY8qu0B3DvF9Sod0NPyMG4UggLiirVAZf7o+EPeyqcx
+	ZaynUEPsbXnSaHTkb+9pEorWDXfgRP42ZkhKiLDxjG5jSZ+hiKcnLImF9546gQDgmGU=
+X-Gm-Gg: AZFdTZdhCKZAOl9JinJSmbY4l0qaCbi9Im/HIlaqZeXb5avb36Q5qyIJZOw7hROgVmw
+	+5DTxj9HoS+bguOJxsaFZAhAmjQ+MGeTkxq8b6XabjrGxFlMGuGZ5d25uT0SMMPpMtfhehRbcYP
+	Imn9zAFUteFyxEBL6v/SGp4cSILf/2lkFbKn9MHuruWxnAPAZagZb2TCUKwT0+m2vtz3lN6OEO0
+	uHdVgKBX7XOQmgmQn16kQJyrY3KOrvN8eCt0bF/GZf89ev9z8ebODx9WmstBoz4I2cM4WzRikUc
+	l1GYaKQ0zppyMC697Dg/KubyYB7JJpINXKbDCp02fewucQgY7xFZf1CPwfw3GK4YOOXCpBLmrgw
+	oOTOLEzWO1ksNHcRbHq0qisqocmuaiJWWncH3w5cCt8rrCAjm537lKz24bkGOE14xrBLhw94EZK
+	97AslsDpH1dp9j9B85lYLE0sKT00AATSgHXcpZ5nS0aNm9fi2NaZq9Mx6liYRdqHW+vB2hrJgIv
+	CbooRSGsbtrZtaISPVtJv++nUsGFKfRBADo0Kkr90zSCiiYvZU5lJ1WlhA3ovb0DfjQJxMzGaOs
+	z8C7r2admcAgNuAH9xVwLZpOwsK1RSP7N1rr6bn+
+X-Received: by 2002:a05:600c:a0c:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bbeb8c97camr67023875e9.16.1796424167408;
+        Fri, 04 Dec 2026 14:42:47 -0800 (PST)
+Received: from [192.168.0.167] ([51.37.247.239])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm180852025e9.15.2026.12.04.14.42.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 14:42:46 -0800 (PST)
+Message-ID: <ab5b9790-26f7-4cb5-a278-5f54657e36b9@linaro.org>
+Date: Fri, 4 Dec 2026 22:42:44 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -69,35 +90,54 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/3] clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src
+ 100MHz parent
+To: Hikmah Gumelar <hikmahgumelar@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
+ Tuan Kiet Huynh <huynhtuankiet33@gmail.com>, linux-arm-msm@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
+ <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-
-On Sat, 07 Nov 2026 19:36:17 +0200, Vladimir Zapolskiy wrote:
-> Add the camera clock controller (CAMCC) for Qualcomm SM8350 SoC, the
-> clock configuration was taken from camcc-lahaina.c from msm-5.10.
+On 04/12/2026 13:49, Hikmah Gumelar wrote:
+> The 100 MHz entry in ftbl_csi_phytimer_clk_src selects P_GPLL0_DIV2
+> with a divider of 4, leaving gcc_camss_csi0phytimer_clk stuck off on
+> MSM8953 platforms.
 > 
-> CAM_CC_PLL0 runs at 1200MHz, which requires the SVS_L1 level of the MX
-> rail, so it is set as the MX performance state in the device tree node.
+> Switch the 100 MHz parent to P_GPLL0 with a divider of 8 (800 MHz / 8 =
+> 100 MHz), matching the downstream MSM8953 GCC clock table and verified
+> on MSM8953 hardware with CAMSS CSIPHY enabled.
 > 
-> Changes from v1 to v2:
-> * removed linux/mod_devicetable.h explicit include per ask (Uwe),
-> * PLL2 AUX2 input cannot be used in a meaningful way, removed it (Sashiko bot),
-> * Lucid 5LPE PLLs should not fallback to Trion configuration (Sashiko bot).
+> Fixes: 9bb6cfc3c77e ("clk: qcom: Add Global Clock Controller driver for MSM8953")
+> Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
+> ---
+>   drivers/clk/qcom/gcc-msm8953.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> [...]
-
-Applied, thanks!
-
-[1/4] dt-bindings: clock: qcom: Add SM8350 camera clock controller
-      commit: eae7c36453de419228aac43a36daeaa11bae40c1
-[2/4] clk: qcom: clk-alpha-pll: Add Lucid 5LPE PLL type
-      commit: 28b9b6dc65f548c2f78759c0e8c5cd8555e0eb22
-[3/4] clk: qcom: Add SM8350 camera clock controller driver
-      commit: 989a5b91ab4726143b1ab70ec20cd971739279ce
-[4/4] arm64: dts: qcom: sm8350: Add camera clock controller
-      (no commit info)
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+> diff --git a/drivers/clk/qcom/gcc-msm8953.c b/drivers/clk/qcom/gcc-msm8953.c
+> index 8fe1d3e421440c42e50fdee1ccfc8cc91794707e..8aec5600e8375752a7882f15fb978bad5309da28 100644
+> --- a/drivers/clk/qcom/gcc-msm8953.c
+> +++ b/drivers/clk/qcom/gcc-msm8953.c
+> @@ -964,7 +964,7 @@ static struct clk_rcg2 csi2p_clk_src = {
+>   };
+>   
+>   static const struct freq_tbl ftbl_csi_phytimer_clk_src[] = {
+> -	F(100000000, P_GPLL0_DIV2, 4, 0, 0),
+> +	F(100000000, P_GPLL0, 8, 0, 0),
+>   	F(200000000, P_GPLL0, 4, 0, 0),
+>   	F(266670000, P_GPLL0, 3, 0, 0),
+>   	{ }
+> 
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
