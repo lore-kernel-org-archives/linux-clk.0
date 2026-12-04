@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387412;
-	b=bg+QeemolHjzn4kt1TYFe8clPcZ7g2jzCqUNDHNvZwPdsv1XiOjJPfi84YW1FZOMwz39
-	 BUQYa3AfQqz3xixtV+WcZ57SUlmYD3yxUpgj0odxY0aaulpr2q8h3Jw8+nmMcvc/CPJHd
-	 vJ5G0OlvzbOjCU/+shOeJUbdWwSO7CUDXk17yrI7E87j+WKxB8bwBUb24mt5M9cDljsge
-	 rNPv/QHfBL2KzRzfnjrAsbRYSPbitJMKvYyVV2dLHxtFz+dy0wwEPF1VxlbAgJot6dqgp
-	 vc8Sh+CzFRJ6L+som34CF9lH2pB6HCZAd6bdskFAbLZfv6E2Ot5Z/zSxjONk2Kie10A==
+	t=1796387641;
+	b=gytPPQhRITIsEyrEE439YKyMHQhTNiCrJD/e59RoVfErG0fvgAzmtbWK1VkjkM0fFGex
+	 cdVt6cPdEah3xbo6Z3lMb9FTPu8cMhoh4yQBCSnp7B7jdB3lRB6LTcJ3qQmL3HxO2PerD
+	 +czAj5p2B/xDa7qyusf3zVrcdmrRp6mXfTWEyJqAa5R1anqADRG9i6ua5OXEOZPiWo0FI
+	 uEmiZ0gI+rI1Y3j0kYEEEDRN9vzub7uGOhzg2TLL9FTju/MRetGE2ylYOOLQ3aEHNeGFd
+	 kwonYl4p2Vg3+KwKEyglLrckwRjoHKDWg6Ay3AMYjihjSY8e2m44ZIBi8+h8nHeekgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387412;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=;
-	b=vSn+RqzDLDST2hdBiE4g6+CTxIKtRWvzMjkVj3Z9yWkredS8mRFNvSwHOY5kRfHRyUBb
-	 cF3PgpQKhXOv31TfC1VKNz50OPRrsgM/g20FUa+5yHhmsmyyvj4xpHoCL8VrQ0HBzHveN
-	 vJtYS7itDkqv9AEYHWMxse6ReZXbdjyVf16WmHPMbS+dfJaHc8UNhvdChyIzLZ6/YaoFR
-	 uPUVu3VkxYVvbopwiJPWXsrPjfeNcRjqcox7Jxis54xh6cnjAhm88ue30uaEXmUzwwiOv
-	 j8iz2i0+1ia2YipMopXDImQP9IUsFDKyOVSImcJmJjuWlFoJ40Tr91k0r7/jmxlMFzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387641;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=PE8mChxNGmuOfj9bO8k4Crs//K8VteHwGC+JFd8A/Tk=;
+	b=gKwpgx152RV6oncH/U/+PlgjHXIoyCke2jklWljoc9ZCEK3uElsiTTkMJh/A9tmcGVe9
+	 bfsrA/NADcCyfi8WPqmFe+e0mMtCGvH8tff8D7VWTHilIvWhswFOaSVwCRt/pEzuMO3oK
+	 dTTertXLroTBeVW8UsJodJVQuLdXZwS4siIEXMM7P/QOXUc4lmMcGA5QUDs5EKg1+uzho
+	 kFMXO6LCogILGFLGIG9eQ3bv0IuG4l3Gp21AuaQFNLv3gYCRmLJ/avwYQpOzZzo3RiNWs
+	 8mGxInG7mAHpXYBd9vcxnfTZ0M5SzZfX6SWmRjVb/9UFkQecKnsIDQdnub6CfQ3rquQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHB5r14A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E06E606A335
-	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 12:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E06E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D895E606A333
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 12:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 645D97A01C1
-	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 07:30:11 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 07:30:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796387394;
-	 x=1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=
-	R34qsJLVRe5tEuCRz3JwnfEFQ531dRVy8nBYIqdQY8/wrpbnPrzP4gisEH0qNZFf
-	u8dZGEk/hCT5KTHtusQ1OTu8nPsY2zurcoDMG6zBZwOEUGwE81ybIU6xDbou5ccR
-	4oi4bK1RuJyH540pGewf6rsd6CrjzuUwmVi9m3y3LHz7PPMYm2nlfs4ZThGW2+vb
-	bI1LZgpAybJCZljSA9+IEtNak7iRhhqCIpAmuVOTHTmz4vt3SlsQ915KaNSwSPiP
-	KnockGNljPuTuMbdEahI/r4B0jolcdim4j3K6HNzq3VwVGf/oEQcA3pIBdMKbi8R
-	4Bw2gmuu0t65t8YVmFwVlA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796387394; x=
-	1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=F
-	4GdZfdpXivATq93vdBBTCsKARTx9yfbS7k4kcb7ZQZDvax6whQYqKM4vDMCKUloc
-	xM1kg75JklMfvH6OfENgOzq64qhSBV9DI0HwoKkKG+6Oij3OBq0+j/VsaBufb6Ew
-	BmMJgRbX31qGx0LQtrj1v6V5EOTivu4YezBbAgmlM91FA7ZYf3YLfmxtUq3TQjDP
-	H8WFCaL6LYlCPi8SjtNM9CpzYOdifrndwND1sZ9ioMQI6PpHP4IGjD6Snxj/V7KM
-	efROr2PR56zejRHotwIzgGEhEy0QA6idpn4hJxhkxghl9KLoedf2yS7KRnapU6WO
-	h68nVsP0xqkgXEHrYv7Iw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796387394; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:qz/rgMsEyFxCrq2MhOV+Jm2MD8zmxTjsgA1rBT/XUo5F4hT
-	9MUpodCTe88Os0S0NV5qgivTT5KK3L+zJnvHpPe6HI85Nmjvb0YfOM2bDig59PYw
-	GBAQFgVMDMgohXyVw31IjKfWBPNZDjj5galNauBD1LifNtLZKpf58CjZQeZb8LIt
-	JKuEQohQjG7dob4pXREG1cZ+vryzsCMln3jgejssRkRsEAzuaihdIwCStEKT2aiI
-	tRnTtAseYvZSA7fZ4g1Mf5GG2CpbHb9Xd6vdBTqnDutGWSlq0F1jlaAhPiEQmphn
-	y43wmbQhLz+VqIH1heb9OrRDKgvEDhTkqJ4qlKA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Bm92WeYb5Mqxw+ImyrDDeperVJ9HO2dtxAAxXMzQWl0=:vL1TqQHGKT8IMtHrQ4NeGofUdsGH9wMxdRgSCcFHHQA=;
-X-ME-Sender: <xms:O7ISa6ckCaXOksmJVy-iQRnhG8EFL7XvIXJbxOEW84vmcujqA2LStw>
-    <xme:O7ISa_B4VfP7PsS2Ogybp3n4DTNCY3Jz4zZAKbAs-PK08_QdWhVweuQ2b8KL2A0v-
-    uyRq0xsgbssqm6p-S02SmGcIvBBTBwSSJZzl6R7xY6tfLoTqB__NrNu>
-X-ME-Proxy-Cause: dmFkZTGDt6GbndPsD+zGYf3QqO8z4r/Uok3IHkCzVXdjwDYZQH+dstm6R5kGFFjGeUiia9
-    vGcw9ADPsdJvYyHl4U4SBxkcgc9xhfIcONmi78Wes//yzleIq5I3SiTxV19CL+W4tjEkjl
-    in6h/bcErpSyDdwAHUf3I6e8rq6qHsYxujhlf+dinfegnE5Waze+ll/e2hcwZlP9GbVO84
-    4zi1Kt4K0rX78sp7BWHnXlTzCRV7BRxNYiSP24H/tGvwfADp9a1rtBncBe38JhVKVeCNBS
-    lpDszl4O34U5lAoaKVJ46FCUBBXW54fNnSYO4mbuO40sWd9MsDwl0ZdNQRc+vPWkUO1WJL
-    itdjUjFz/YuHtTKKb0VB4GmA5SuYLkM5BGbMAhtpc2sm30DnVdMTfF2BH8NnWeUfCJzeFO
-    bKsQT2JFsJ2l48svF1ZvvxIhBvHnqgK0DTeR5PHYdO/uS5Hfsy+qIahEnSGYJu1db5xXDq
-    WYM/sWH9kNA924rj2R/r7g5DI1OJrn4PR8gxfymgM2Rp0ai5h9KTfBcmkun0+fhBax8jgK
-    fh80sNFvA7WIx8zIMVUoxQGUaNgOYnGdiXeVW1/Cvchvd0EkHBHRidFb51MUxN8/7ExnQK
-    s9qv2wHdVBa9ZX63xgX8s1bfhL+J/MBXD8G6o/bNIZT9F6bxGWDxIPOqxGPA
-X-ME-Proxy: <xmx:P7ISa2kB9SpW55Kmy_FOFQZ1ceXfUQW1b93Z-jbRpSPO_1A5f1kLHg>
-    <xmx:P7ISawqbIlA75L8mvGyBlUS85rlBocqwuCKPwfaHHNtSVSqwpcVDOg>
-    <xmx:P7ISa3YIshAu7Ptq3qkBlrRe2kK39G56BaxGy931fS9U_YX984DDhA>
-    <xmx:P7ISa-HN9F3FeF5bN-mz1WIbHT6tNjhr8j6Mz1qm27PeNNiBsbKfcA>
-    <xmx:QrISa7dDElOz3du607v_Pz2xrPG7--r3z2ztih_YXfIWA1aAJKbADQ3W>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B491632A0099; Fri,  4 Dec 2026 07:29:47 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHB5r14A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06DC1F00897;
+	Fri,  4 Dec 2026 12:34:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387641;
+	bh=PE8mChxNGmuOfj9bO8k4Crs//K8VteHwGC+JFd8A/Tk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UHB5r14AYJYHPjBMoRSUaHOuvWFEXVEYP2xPSdAjgXuoezGzxR/CNPHNRP+iufIIC
+	 NGsAlM2y2qDNz10W0lBz1V7xl87LTWQBsiSXcx2H7RnTKtnrartrhD7dlwKrkohYQp
+	 MXKdPENOlTbgqXuZUeKcOn0layaQ9VVrrYV0Cd8uJ0DfzfbMHVArrSrM952ac76bzf
+	 X6/4UZxi0tq3ZTPgBn8uHZFZOGUxg6qEB3GP3LooJzJYE98HI3aT4csaOLtZ/WPuAW
+	 U3RUm0EcKSKDj1JtrGZ0wKFO6pcmzWhbx4R0XuBKJOW680bcitv1ryeQtgtLRhxXB2
+	 5cNYbE3f97AJQ==
+Message-ID: <sashiko-outbox-249805@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/5] mailbox: document direct synchronous transmit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anup Patel" <anup.patel@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261204111504.3362889-5-anup.patel@oss.qualcomm.com>
+References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
+ <20261204111504.3362889-5-anup.patel@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:34:01 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -114,62 +59,168 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AU7bKarcy32Z
-Date: Fri, 04 Dec 2026 13:28:22 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
-Cc: "Dave Hansen" <dave.hansen@intel.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>,
- "Daniel Golle" <daniel@makrotopia.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
- "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
- "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org,
- "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Message-Id: <c892940b-d6ac-48b5-b7d8-382c21cf9d3f@app.fastmail.com>
-In-Reply-To: <20261204120238.1mXwomoY@linutronix.de>
-References: <cover.1796234065.git.daniel@makrotopia.org>
- <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
- <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
- <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
- <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
- <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
- <20261204120238.1mXwomoY@linutronix.de>
-Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 4, 2026, at 13:02, Sebastian Andrzej Siewior wrote:
-> On 2026-12-04 11:35:28 [+0100], Arnd Bergmann wrote:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] mailbox: doc: spinlock_t in my_send_data_sync() violates
+  PREEMPT_RT contract
+- [Low] mailbox: doc: unreachable c->busy check and per-channel lock in
+  example
+- [Low] mailbox: doc: inaccurate deadlock and RX lock note for
+  guard(irqsave)()
+--
 
->> We could also consider removing Sodaville/CE4100 altogether.
->> I looked at the platform a while ago while doing some patches for its
->> serial port and noticed that it was never actively maintained after
->> the initial merge and support for Groveland/CE4200 follow-up
->> never got merged. The later Evansport/CE5300 is a PC-style platform
->> rather than using fdt.
->
-> I've been told by some folks that they (at the time) use "forks" of
-> Sodaville and are glad to have device-tree support on x86. Also others
-> (unrelated to Sodaville) mentioned they use DT for their own designs.
-> So maybe keep the device-tree support on x86 since there might be usage.
+commit 7ea9fb48824dc119ecfc567b53c0fe80f89a4389
+Author: Jassi Brar <jassisinghbrar@gmail.com>
 
-The context here is adding another DT based platform, so we'd keep
-at least one of them around either way. We probably don't need to worry
-too much about consistency between the two though, and could remove
-the old one if it gets in the way of the new one.
+mailbox: document direct synchronous transmit
 
-     Arnd
+This commit documents the three mailbox transmit models, controller and
+client contracts for direct synchronous transmit, interaction rules with
+existing mailbox APIs, and example controller implementations.
+
+> diff --git a/Documentation/driver-api/mailbox.rst b/Documentation/driver-=
+api/mailbox.rst
+> index d46c60bd5df64..bbb800d88428a 100644
+> --- a/Documentation/driver-api/mailbox.rst
+> +++ b/Documentation/driver-api/mailbox.rst
+
+[ ... ]
+
+> +Example: atomic-safe controller
+> +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> +
+> +.. code-block:: c
+> +
+> +    struct my_chan {
+> +        void __iomem *tx_reg;
+> +        spinlock_t lock;	/* protects this controller's registers */
+> +        bool busy;
+> +    };
+> +
+> +    static int my_send_data_sync(struct mbox_chan *chan, void *data)
+> +    {
+> +        struct my_chan *c =3D chan->con_priv;
+> +        unsigned long flags;
+> +        u32 status;
+> +        int ret =3D 0;
+> +
+> +        /*
+> +         * The framework does not serialize direct callers and does not
+> +         * disable IRQs.  This controller shares one register block acro=
+ss
+> +         * all CPUs, so it uses its own IRQ-safe lock.
+> +         */
+> +        spin_lock_irqsave(&c->lock, flags);
+
+[Severity: Low]
+Should this example use raw_spinlock_t instead of spinlock_t?
+
+send_data_sync() is documented as safe from hardirq context, but on
+CONFIG_PREEMPT_RT spin_lock_irqsave() acquires a sleeping rt_spin_lock()
+without disabling hardware interrupts.  A driver modeled on this example
+would sleep in hardirq context and fail to block same-CPU hardirq re-entry.
+
+Using raw_spinlock_t with raw_spin_lock_irqsave() and
+raw_spin_unlock_irqrestore() (or noting that spinlock_t is not hardirq-safe
+on PREEMPT_RT) would match the documented contract.
+
+> +        if (c->busy) {
+> +            ret =3D -EBUSY;
+> +            goto out;
+> +        }
+> +
+> +        c->busy =3D true;
+> +        writel(*(u32 *)data, c->tx_reg);
+> +        if (readl_poll_timeout_atomic(c->tx_reg + MY_STATUS, status,
+> +                                      status & MY_DONE, 1, 1000))
+> +            ret =3D -ETIMEDOUT;
+> +        c->busy =3D false;
+> +    out:
+> +        spin_unlock_irqrestore(&c->lock, flags);
+> +        return ret;
+> +    }
+> +
+> +    static const struct mbox_chan_ops my_ops =3D {
+> +        .send_data_sync =3D my_send_data_sync,
+> +        /* .send_data may be NULL if every channel is direct-only. */
+> +    };
+> +
+> +    static int my_probe(struct platform_device *pdev)
+> +    {
+> +        ...
+> +        for (i =3D 0; i < MY_NUM_CHANS; i++)
+> +            mbox->chans[i].sync_caps =3D MBOX_CHAN_CAP_SYNC_ATOMIC;
+> +        ...
+> +        return devm_mbox_controller_register(dev, &mbox->controller);
+> +    }
+
+[Severity: Low]
+Can the c->busy check ever be reached here?
+
+c->busy is only set and cleared while c->lock is unconditionally held, so
+the -EBUSY path is dead code and concurrent callers spin on c->lock for up
+to 1 ms instead of failing fast.  To show -EBUSY rejection, the example
+would need a trylock such as raw_spin_trylock_irqsave() (or drop c->busy).
+
+Also, the comments describe a single controller-wide register block shared
+across CPUs, yet lock lives inside per-channel struct my_chan while
+my_probe() registers MY_NUM_CHANS channels, leaving distinct channels with
+separate locks.
+
+> +Example: per-CPU shared-memory controller
+> +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> +
+> +A controller that hands a per-CPU buffer to firmware must guard the whole
+> +copy/firmware-call/copy sequence, not just the copy:
+> +
+> +.. code-block:: c
+> +
+> +    static int my_send_data_sync(struct mbox_chan *chan, void *data)
+> +    {
+> +        struct my_msg *msg =3D data;
+> +        int ret;
+> +
+> +        /*
+> +         * The firmware uses per-CPU scratch memory.  A hardirq on this =
+CPU
+> +         * could otherwise re-enter and clobber it between the copy and =
+the
+> +         * firmware call.
+> +         */
+> +        guard(irqsave)();
+> +        memcpy(this_cpu_ptr(&my_buf)->data, msg->tx, msg->len);
+> +        ret =3D my_firmware_call(this_cpu_ptr(&my_buf)->phys, msg->len);
+> +        if (!ret)
+> +            memcpy(msg->rx, this_cpu_ptr(&my_buf)->data, msg->rx_len);
+> +        return ret;
+> +    }
+> +
+> +Every user of the per-CPU buffer must take the same guard.  Attribute
+> +queries, notification fetches, MSI programming, and non-mailbox users th=
+at
+> +share the buffer are all part of the same critical section.  Delivering =
+RX
+> +through ``mbox_chan_received_data()`` while holding that guard can deadl=
+ock
+> +if the client sends from ``rx_callback``; release the guard first or use=
+ a
+> +separate RX lock.
+
+[Severity: Low]
+Does calling mbox_chan_received_data() while holding guard(irqsave)()
+actually deadlock?
+
+guard(irqsave)() maps to local_irq_save(), which is re-entrant on the same
+CPU.  If a client sends from rx_callback, my_send_data_sync() re-enters and
+silently overwrites this_cpu_ptr(&my_buf) instead of deadlocking (a
+deadlock only happens with a non-recursive lock like raw_spinlock_t).
+
+A separate RX lock is also not a safe alternative to releasing the guard
+when RX shares the per-CPU buffer, as it will not stop my_send_data_sync()
+from clobbering my_buf during rx_callback.  The controller needs to copy
+out the RX data and release the guard (or use a separate RX buffer) first.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204111504.3362=
+889-1-anup.patel@oss.qualcomm.com?part=3D4
