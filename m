@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796345956;
-	b=lw81LTGtQVbcBjQyybQqgdKeNeUtzhAqzgSP/EPmeTaB8E5AfVdgNXTJarTlPT5bO2s2
-	 PmLUOhyJ6BI7CbpRAXDy//ObhQuXd2rU0BgBqy3OGOFqYC6lwuA00jJAcUsF8tjpb54fd
-	 Yhkw1ZCUac2XAXix/D6Swe4hr6y9pE2GDIJnXNkGF9M+2KvDXKgxh0PDzrkqosLcfGZyH
-	 hUltB5I7fgTqBIRHqV7oQt0JJKSMOBj+mx2s8skAYNq0cWr9/9CYXB/S+ytawZedMG2lE
-	 3DlPrrxlsTd3FnLMiw+St6vNeBHZtRWBJ0n3DqWhI6RlEZFnB8C1JZDV/pHnYiUcqlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345956;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oJmMgit1Xdj0pUtMurV383iUO0XPDL7uJg0Ie+cUAXg=;
-	b=Ah6Z6Mf43DfFqkDHnEuTp8W3z4gXnJqJgO0TTfZyWGT0vqmtxTuiHUNoG2sw+rp3Zc/D
-	 AuGHqxdX9Jz84lkrD2NH3DdCKVgOqBJHmntHlVd+k9NkBrGNRx4tkoDJoVyipIDCtiUgi
-	 kMD5K8Pm/vK2ZbUE7FvYG0yV3bUrr0SzXHWN84xcLeOyUzkw8AtXqggtXSBKSWqrnSXwe
-	 Glt74+QRgmBfM62iuiM3frQ9Lp/y6kkaLODnCAcIVMWrWFjjxhuyu88YgCS6U9bxKl604
-	 UYpBDaTfhEKmgxQ+ZV8OsELKeQIARoQOirOeeH4OOGT04h6KQtOaHYuJbphtnANHhEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2emykCG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796346701;
+	b=UfABun2lDrViULN08H3uEsBfwjSWNZxVlZvoRxmiMrvJUKXDs8aIfENW1yRRmRR0Twk7
+	 2u7nuj7l1droHmpgSh87WsfJjaJE956wKRbmtCXtJ8t1/LE50Oux9E28wJb9rOLVCjJs8
+	 5E7oXTRio/NNo4H1VWJWe18+AXiAgSUzvPXukAgq5ank7o2sUkwcN7kb4V8QYF+WeuJun
+	 TQ8INJDbgS1N0ZfpdHwsLeYhKUKiBvScCQwhG3xCEmNL+dLGle/ivrFngZYKJcy24KrI6
+	 u8dmvNee8itWz1GERgoseScLJ2vvWM3MJpW85kM+St/tmsWJlxQVAchC96X5j7B2d2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346701;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ELmKobltOEOK7cB/OsqP5tQBZ1lg7CY8WsE/cLzj8lM=;
+	b=Gf857yB9X0gu6GMPyNo10/p7/1gXcpTi+gi6FJj+pgzg1OXC3W+1fkaFVk/gVuSxUUx/
+	 SyB3RQI+ax9cVMonbLFuVPfoLmFHzQwacy2i+quR3voOfD+Uqqk7/QajscpkQuNqfDCNY
+	 HF/rtDaZ5FZPu4Nm0D5VwD+cW4XMfZVV98OXdjOZoxjTffjzxmIz6LStARtWUH72iarlm
+	 umv2gDODM0x+HBQb9SfYbWy3xfLvzmcaWCqG5vQhF83dt+56UjpYjQ44YuCRhIq/E7Cw/
+	 AJGw3l6kwnnIqCGtFe94OXVJQIgNEJHPBe5i+W+2fPvPCIENQzUOQ7q6wdupgqaLeIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV9zUkug;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504A5606A322;
-	Fri,  4 Dec 2026 00:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A1D606A32C
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 01:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2emykCG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796345955;
-	b=3BdKG6WFXF5pzda1RRm9g3mbNEMOfdWOZd5afynnyem30yw9Pszsa+qrwer7lmJv/WZU
-	 7cxn0hWn/8y0nUae9gSPAyS2YutvXDnHaYsIditKJSMRwB091hidHrR5LuGstVqkw1W0q
-	 15/KWHDEGvFGjYG8u1bo347QbXvdCJvqzIW5yXd2MDs3aUBcU3AtQmh7gxfS7lpcM+3Xu
-	 7gHu7jl2XvrSQ233hGeAGQGKyxB8BpsHWO4zRPTTk5z5gAGY77LhpjBBIvFfypdD3jY+s
-	 Ke7ISbooG2+dwjNOk1EFeinpHcFby0CVOAru2NpJ85dsn8zgWrXGu5q+NO73ZjVz+WQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796345955;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oJmMgit1Xdj0pUtMurV383iUO0XPDL7uJg0Ie+cUAXg=;
-	b=0zMqse2Pvw5IaGYsmGpnuRwIqpAqZuvBki1aRuRvazxxRyqa10LtatI3vTZNSiEZODsj
-	 RldVdBZXbGRjy453lyB5ad/dgZ+1+oRdCegWJ1ZYG5qH/nCISHIjJvkeIqF+He9VRys3Z
-	 xPPwjTRpfJdAABJQId5v14VVPwyoy1JsgMO2CytP7WHuh0L5GWioMR8F2EpOfKV1+JZh1
-	 ISiPhwAmfUFsiTbEmDolqCW0fVXL0Sgeinvnfd6FC6at5XL0YakFTMki7GqKuE6MlvU5r
-	 0Cp97dISjR6ZJiARMy84g/iQCCeZ/lXr2JvCszkMSqvBYxbeVN510A4fbxURqExDWDQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4A39A1F000C2;
-	Fri,  4 Dec 2026 00:59:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV9zUkug
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735911F000CE;
+	Fri,  4 Dec 2026 01:11:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796345955;
-	bh=oJmMgit1Xdj0pUtMurV383iUO0XPDL7uJg0Ie+cUAXg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=G2emykCGMi4LxAScm7UQCWYUjyMFs4iIqQpcZcePE7cb0yOMaELif3yw1QLjopgFb
-	 XOX62mukteG3Fj1rCKecuiBCgeslTLzfhBVlc2xbNi+6ubv9qJhnvYxRCmtoYIE7LS
-	 HfImIzfzu78b4e83RMPcRChk4MpLW8iEX/GAZxTGGoDFojVJRagjJHfDV5T6mm2m/z
-	 TqjWnngl41lTB5CMbqwgh5z/7phg+ayR14QHnfaRvLx2ISEAE/RO2HepNbyvHG76il
-	 r7frQXGUkZUFkZ7vqE9Le2AJ29m1IZqhxPQKjULd8dORJTUQOB8V4XvYFJ2/kC4P8t
-	 y+PKd05io3tjg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CC60641352;
-	Fri,  4 Dec 2026 00:59:14 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Thu, 03 Dec 2026 18:59:15 -0600
-Subject: [PATCH] clk: vt8500: Return the error from
+	s=k20260515; t=1796346701;
+	bh=ELmKobltOEOK7cB/OsqP5tQBZ1lg7CY8WsE/cLzj8lM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FV9zUkugtkARzJ7VxQj1v1y+Hg5oHsWYGEGZHhaxaT7liATcodmYntqYE5l7zQmO6
+	 k50o/jXX7WfGy2Ii5mQUo1/Pgo+x+j55CLmv4ZLmWQ04qKWW/JfQyiZ9K2gudZRqFH
+	 l4JCNdz61HP97iT9qjVbA1Hlvw3rHCMS4tUNsFCSFduJ7gzKW+qdF+WxHzyMGJOXOB
+	 LPax6AA1m2u9UyzCc56JUREyW/VoSbikxG8Ho+lZTPTUpZtn50MNPWgYzz0I+KOAB7
+	 cPMzrPuahiiXaDauXWOy3CljkqtNtRwOvfhs77JZ/v3YCMfxFz/ZTyLRAweJ/LXNZV
+	 GmII72ROh/Xkw==
+Message-ID: <sashiko-outbox-248877@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clk: vt8500: Return the error from
  vtwm_pll_determine_rate()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Weidong Wang" <weidongw@illinois.edu>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261203-kbug-l1923-v1-1-590e67d6beaa@illinois.edu>
+References: <20261203-kbug-l1923-v1-1-590e67d6beaa@illinois.edu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 01:11:40 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -82,81 +59,40 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-kbug-l1923-v1-1-590e67d6beaa@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAGIQEmsC/yXMTQ5AMBBA4avIrDXRaervKmJBDQZBWkQi7q5Yf
- ov3LnBkmRzkwQWWDna8zB4yDMD01dyR4MYbMMJYYqTEWO+dmGSGSmSNToxWaYpKgg9WSy2f36w
- of7u9Hshs7wHu+wF9CoOObgAAAA==
-X-Change-ID: 20261203-kbug-l1923-9d57c5388231
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>
-Cc: Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796345954; l=1511;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=rHQQKKj/rFiG0TjBe1MTi35CeFNpZIGyFjj4am6p5Bc=;
- b=bqB/mEXT/Z8jXsELuZcFOIfCxUmGbw5jOkjos6uLNJQ2aszCegHYEJtumD9Ug/D2sk858E2LM
- /UhEQ376sn7C2FFM7biPO5QGej8Wah3fSOFZvPRXlagIZAia2zU61NI
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] clk: vt8500: commit message misstates clk_round_rate() error
+  behavior
+--
 
-When a *_find_pll_bits() helper rejects the requested rate,
-vtwm_pll_determine_rate() stores the negative errno in the unsigned
-req->rate and returns 0. The clock core then treats the request as
-successful and clk_round_rate() reports a bogus rate near ULONG_MAX
-instead of an error.
+commit 3e95563f4a638d437e597748764ec4139a458886
+Author: Weidong Wang <weidongw@illinois.edu>
 
-Return the error as the old round_rate() op did, and only set req->rate
-on success.
+clk: vt8500: Return the error from vtwm_pll_determine_rate()
 
-Found by a static analysis tool.
+This commit changes vtwm_pll_determine_rate() to return the error from
+the *_find_pll_bits() helpers instead of assigning it to req->rate and
+returning 0.
 
-Fixes: ff03cca71ebd ("clk: vt8500: convert from round_rate() to determine_rate()")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+> When a *_find_pll_bits() helper rejects the requested rate,
+> vtwm_pll_determine_rate() stores the negative errno in the unsigned
+> req->rate and returns 0. The clock core then treats the request as
+> successful and clk_round_rate() reports a bogus rate near ULONG_MAX
+> instead of an error.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/clk/clk-vt8500.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/clk/clk-vt8500.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Severity: Low]
+Does clk_round_rate() actually report a rate near ULONG_MAX here?
 
-diff --git a/drivers/clk/clk-vt8500.c b/drivers/clk/clk-vt8500.c
-index 581ac00c31bc..4624b902f82c 100644
---- a/drivers/clk/clk-vt8500.c
-+++ b/drivers/clk/clk-vt8500.c
-@@ -637,9 +637,9 @@ static int vtwm_pll_determine_rate(struct clk_hw *hw,
- 	}
- 
- 	if (ret)
--		req->rate = ret;
--	else
--		req->rate = round_rate;
-+		return ret;
-+
-+	req->rate = round_rate;
- 
- 	return 0;
- }
+clk_round_rate() returns signed long, so converting the negative errno
+stored in unsigned long req->rate back to long still yields the negative
+errno.
 
----
-base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
-change-id: 20261203-kbug-l1923-9d57c5388231
+The callers that see a bogus rate near ULONG_MAX or treat the failed
+request as successful are clk_hw_round_rate() (which returns unsigned
+long) and clk_set_rate() via clk_calc_new_rates().  Updating the commit
+message to cite those instead would make the changelog accurate.
 
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-kbug-l1923=
+-v1-1-590e67d6beaa@illinois.edu?part=3D1
