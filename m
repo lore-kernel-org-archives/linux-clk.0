@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387217;
-	b=FkBpVAEDmRrVUcn/kxkj3WJyoz+g2vBILEkJtzni3q/ASHg32NSUvKLKfxW6b96/3lVW
-	 ybau9i1uNSsj1dKNc+IDERGymaKSVwvdHqApspRW9+hYOe/o6akKm0W80Nn+P0UGIQDyA
-	 aYePpFwsJVq/+CZqt62PUyzx0tmIQe5RgSphFKCcegiS+PEZVrhNG1L9urGAQwYrZgZ+j
-	 2PiaJ3eJDkKX9XmrY74n0b3n0g400LpUtBT7ZYylwmidyAwAElpsxxRjgThuwdZDVFq5k
-	 lb9PUVrq5SxrKRMVEQYUF8fyjstbQ6DVBqguxoGhgNBO4h27m7PkGJsbyTLBGsRXQow==
+	t=1796387412;
+	b=bg+QeemolHjzn4kt1TYFe8clPcZ7g2jzCqUNDHNvZwPdsv1XiOjJPfi84YW1FZOMwz39
+	 BUQYa3AfQqz3xixtV+WcZ57SUlmYD3yxUpgj0odxY0aaulpr2q8h3Jw8+nmMcvc/CPJHd
+	 vJ5G0OlvzbOjCU/+shOeJUbdWwSO7CUDXk17yrI7E87j+WKxB8bwBUb24mt5M9cDljsge
+	 rNPv/QHfBL2KzRzfnjrAsbRYSPbitJMKvYyVV2dLHxtFz+dy0wwEPF1VxlbAgJot6dqgp
+	 vc8Sh+CzFRJ6L+som34CF9lH2pB6HCZAd6bdskFAbLZfv6E2Ot5Z/zSxjONk2Kie10A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387217;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=C8u5CHUmBMsQjI1nq7aHi+YamPn0iN7inViVWgVsZEY=;
-	b=13wFxi5OZiA0tcH0zLYZsDsaHupHOsHjddETMR7Ktd1gyBQEMXACJ6lnSsOTO3qUB6de
-	 oUt9FohAa2eLIeARKHgUOYTQekYV4JQTJZpRooO2RUeDIDpMA3n1o40t5rZLjo3naIYCe
-	 kchRWYblXTgUCKq9TK7NofYb0xLyZiA67k07xH8ok1zYLt7qumHgGLys9LlpAQ3Zlvrg3
-	 4P8hSPcbPTasim/uGSgx/NLKB+xjtz7G6geDhB2NRflEZIL+q+z6VH3AALNDLVZdQ18bU
-	 KZJJobEKl3FLsSMnsSoO98opByV1Nb6rejj+5jLW1rPcQ+otMi0WKYtNo2a8IRq5p8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387412;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=;
+	b=vSn+RqzDLDST2hdBiE4g6+CTxIKtRWvzMjkVj3Z9yWkredS8mRFNvSwHOY5kRfHRyUBb
+	 cF3PgpQKhXOv31TfC1VKNz50OPRrsgM/g20FUa+5yHhmsmyyvj4xpHoCL8VrQ0HBzHveN
+	 vJtYS7itDkqv9AEYHWMxse6ReZXbdjyVf16WmHPMbS+dfJaHc8UNhvdChyIzLZ6/YaoFR
+	 uPUVu3VkxYVvbopwiJPWXsrPjfeNcRjqcox7Jxis54xh6cnjAhm88ue30uaEXmUzwwiOv
+	 j8iz2i0+1ia2YipMopXDImQP9IUsFDKyOVSImcJmJjuWlFoJ40Tr91k0r7/jmxlMFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd3InPTX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3739B606A322
-	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 12:26:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E06E606A335
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 12:30:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E06E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd3InPTX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDBF1F00897;
-	Fri,  4 Dec 2026 12:26:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387216;
-	bh=C8u5CHUmBMsQjI1nq7aHi+YamPn0iN7inViVWgVsZEY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fd3InPTXcKqePfdSFrlpevAWMDOUe5jX8Tfi/jku3Av0JLjXZHlqxk0QlSESRz3+6
-	 YqUdYUl9K8YGeh7401fyG3WTUJRzL29njHSpbtstUyx4K/H3E69WyGGUTvuDTTvJ42
-	 OvIDEKRbviOn3sVRmFJ+6u1/TxSfsWYRru+DYnoRaGEApjwS75OnktEHXuPTI+CyW+
-	 /o5Zo5Nf+Ht4XGP3ylCmFjZRkuxxLGsEoKhOP7fhnUWBMt+Ee60c7Byo0hJB9pM9dt
-	 b/EdsyxO1j6hKmSuiRp3nv2b3Clnf1F2eQRshEeP0rp+bKv30/9fCYn7K8pqps++7G
-	 8JoEuxoIjCW/g==
-Message-ID: <sashiko-outbox-249788@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/5] mailbox: add direct synchronous transmit API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anup Patel" <anup.patel@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261204111504.3362889-4-anup.patel@oss.qualcomm.com>
-References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
- <20261204111504.3362889-4-anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:26:56 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 645D97A01C1
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 07:30:11 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 07:30:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796387394;
+	 x=1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=
+	R34qsJLVRe5tEuCRz3JwnfEFQ531dRVy8nBYIqdQY8/wrpbnPrzP4gisEH0qNZFf
+	u8dZGEk/hCT5KTHtusQ1OTu8nPsY2zurcoDMG6zBZwOEUGwE81ybIU6xDbou5ccR
+	4oi4bK1RuJyH540pGewf6rsd6CrjzuUwmVi9m3y3LHz7PPMYm2nlfs4ZThGW2+vb
+	bI1LZgpAybJCZljSA9+IEtNak7iRhhqCIpAmuVOTHTmz4vt3SlsQ915KaNSwSPiP
+	KnockGNljPuTuMbdEahI/r4B0jolcdim4j3K6HNzq3VwVGf/oEQcA3pIBdMKbi8R
+	4Bw2gmuu0t65t8YVmFwVlA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796387394; x=
+	1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=F
+	4GdZfdpXivATq93vdBBTCsKARTx9yfbS7k4kcb7ZQZDvax6whQYqKM4vDMCKUloc
+	xM1kg75JklMfvH6OfENgOzq64qhSBV9DI0HwoKkKG+6Oij3OBq0+j/VsaBufb6Ew
+	BmMJgRbX31qGx0LQtrj1v6V5EOTivu4YezBbAgmlM91FA7ZYf3YLfmxtUq3TQjDP
+	H8WFCaL6LYlCPi8SjtNM9CpzYOdifrndwND1sZ9ioMQI6PpHP4IGjD6Snxj/V7KM
+	efROr2PR56zejRHotwIzgGEhEy0QA6idpn4hJxhkxghl9KLoedf2yS7KRnapU6WO
+	h68nVsP0xqkgXEHrYv7Iw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796387394; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:qz/rgMsEyFxCrq2MhOV+Jm2MD8zmxTjsgA1rBT/XUo5F4hT
+	9MUpodCTe88Os0S0NV5qgivTT5KK3L+zJnvHpPe6HI85Nmjvb0YfOM2bDig59PYw
+	GBAQFgVMDMgohXyVw31IjKfWBPNZDjj5galNauBD1LifNtLZKpf58CjZQeZb8LIt
+	JKuEQohQjG7dob4pXREG1cZ+vryzsCMln3jgejssRkRsEAzuaihdIwCStEKT2aiI
+	tRnTtAseYvZSA7fZ4g1Mf5GG2CpbHb9Xd6vdBTqnDutGWSlq0F1jlaAhPiEQmphn
+	y43wmbQhLz+VqIH1heb9OrRDKgvEDhTkqJ4qlKA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Bm92WeYb5Mqxw+ImyrDDeperVJ9HO2dtxAAxXMzQWl0=:vL1TqQHGKT8IMtHrQ4NeGofUdsGH9wMxdRgSCcFHHQA=;
+X-ME-Sender: <xms:O7ISa6ckCaXOksmJVy-iQRnhG8EFL7XvIXJbxOEW84vmcujqA2LStw>
+    <xme:O7ISa_B4VfP7PsS2Ogybp3n4DTNCY3Jz4zZAKbAs-PK08_QdWhVweuQ2b8KL2A0v-
+    uyRq0xsgbssqm6p-S02SmGcIvBBTBwSSJZzl6R7xY6tfLoTqB__NrNu>
+X-ME-Proxy-Cause: dmFkZTGDt6GbndPsD+zGYf3QqO8z4r/Uok3IHkCzVXdjwDYZQH+dstm6R5kGFFjGeUiia9
+    vGcw9ADPsdJvYyHl4U4SBxkcgc9xhfIcONmi78Wes//yzleIq5I3SiTxV19CL+W4tjEkjl
+    in6h/bcErpSyDdwAHUf3I6e8rq6qHsYxujhlf+dinfegnE5Waze+ll/e2hcwZlP9GbVO84
+    4zi1Kt4K0rX78sp7BWHnXlTzCRV7BRxNYiSP24H/tGvwfADp9a1rtBncBe38JhVKVeCNBS
+    lpDszl4O34U5lAoaKVJ46FCUBBXW54fNnSYO4mbuO40sWd9MsDwl0ZdNQRc+vPWkUO1WJL
+    itdjUjFz/YuHtTKKb0VB4GmA5SuYLkM5BGbMAhtpc2sm30DnVdMTfF2BH8NnWeUfCJzeFO
+    bKsQT2JFsJ2l48svF1ZvvxIhBvHnqgK0DTeR5PHYdO/uS5Hfsy+qIahEnSGYJu1db5xXDq
+    WYM/sWH9kNA924rj2R/r7g5DI1OJrn4PR8gxfymgM2Rp0ai5h9KTfBcmkun0+fhBax8jgK
+    fh80sNFvA7WIx8zIMVUoxQGUaNgOYnGdiXeVW1/Cvchvd0EkHBHRidFb51MUxN8/7ExnQK
+    s9qv2wHdVBa9ZX63xgX8s1bfhL+J/MBXD8G6o/bNIZT9F6bxGWDxIPOqxGPA
+X-ME-Proxy: <xmx:P7ISa2kB9SpW55Kmy_FOFQZ1ceXfUQW1b93Z-jbRpSPO_1A5f1kLHg>
+    <xmx:P7ISawqbIlA75L8mvGyBlUS85rlBocqwuCKPwfaHHNtSVSqwpcVDOg>
+    <xmx:P7ISa3YIshAu7Ptq3qkBlrRe2kK39G56BaxGy931fS9U_YX984DDhA>
+    <xmx:P7ISa-HN9F3FeF5bN-mz1WIbHT6tNjhr8j6Mz1qm27PeNNiBsbKfcA>
+    <xmx:QrISa7dDElOz3du607v_Pz2xrPG7--r3z2ztih_YXfIWA1aAJKbADQ3W>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B491632A0099; Fri,  4 Dec 2026 07:29:47 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,162 +114,62 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: AU7bKarcy32Z
+Date: Fri, 04 Dec 2026 13:28:22 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
+Cc: "Dave Hansen" <dave.hansen@intel.com>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>,
+ "Daniel Golle" <daniel@makrotopia.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
+ "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
+ "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org,
+ "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+Message-Id: <c892940b-d6ac-48b5-b7d8-382c21cf9d3f@app.fastmail.com>
+In-Reply-To: <20261204120238.1mXwomoY@linutronix.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+ <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+ <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
+ <20261204120238.1mXwomoY@linutronix.de>
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mailbox: appending sync_caps bloats struct mbox_chan and
-  causes false sharing
-- [Low] mailbox: struct mbox_client kernel-doc omits tx_prepare and
-  tx_done
-- [Low] mailbox: lockdep_assert_not_held() false positive on PREEMPT_RT
-  hardirq
---
+On Fri, Dec 4, 2026, at 13:02, Sebastian Andrzej Siewior wrote:
+> On 2026-12-04 11:35:28 [+0100], Arnd Bergmann wrote:
 
-commit 710773999a3f8b3a62dd32451d8d433420cb359f
-Author: Jassi Brar <jassisinghbrar@gmail.com>
+>> We could also consider removing Sodaville/CE4100 altogether.
+>> I looked at the platform a while ago while doing some patches for its
+>> serial port and noticed that it was never actively maintained after
+>> the initial merge and support for Groveland/CE4200 follow-up
+>> never got merged. The later Evansport/CE5300 is a PC-style platform
+>> rather than using fdt.
+>
+> I've been told by some folks that they (at the time) use "forks" of
+> Sodaville and are glad to have device-tree support on x86. Also others
+> (unrelated to Sodaville) mentioned they use DT for their own designs.
+> So maybe keep the device-tree support on x86 since there might be usage.
 
-mailbox: add direct synchronous transmit API
+The context here is adding another DT based platform, so we'd keep
+at least one of them around either way. We probably don't need to worry
+too much about consistency between the two though, and could remove
+the old one if it gets in the way of the new one.
 
-This commit adds an opt-in per-channel direct synchronous transmit path
-(mbox_send_message_sync() and mbox_send_message_sync_sleepable()) that
-bypasses the queued TX ring buffer and txdone state machine.
-
-> diff --git a/drivers/mailbox/mailbox.c b/drivers/mailbox/mailbox.c
-> index efacd24a085d1..0cc7d2eed7cff 100644
-> --- a/drivers/mailbox/mailbox.c
-> +++ b/drivers/mailbox/mailbox.c
-
-[ ... ]
-
-> @@ -308,6 +328,78 @@ int mbox_send_message(struct mbox_chan *chan, void *=
-mssg)
->  }
->  EXPORT_SYMBOL_GPL(mbox_send_message);
-> =20
-> +/**
-> + * mbox_send_message_sync - directly transmit a message from atomic cont=
-ext
-> + * @chan: Mailbox channel assigned to this client.
-> + * @mssg: Client specific message typecasted.
-> + *
-> + * Directly invoke the controller's atomic-safe synchronous transmit
-> + * operation.  The operation runs in the caller's context, without
-> + * chan->lock and without touching the queued state machine, and returns
-> + * the controller's per-call result.  This function does not sleep and m=
-ay
-> + * be called from any context in which the controller's send_data_sync()
-> + * operation is safe, including hardirq context.
-> + *
-> + * The message buffer must remain valid until this function returns; the
-> + * controller must not retain it afterwards.  The caller is responsible =
-for
-> + * serializing this call against mbox_free_channel() and driver removal.
-> + *
-> + * Return: 0 on success, -EINVAL for invalid arguments, -EOPNOTSUPP if t=
-he
-> + * channel does not support atomic-safe direct transmit, or another
-> + * negative errno from the controller.
-> + */
-> +int mbox_send_message_sync(struct mbox_chan *chan, void *mssg)
-> +{
-> +	if (!chan || !READ_ONCE(chan->cl) || mssg =3D=3D MBOX_NO_MSG)
-> +		return -EINVAL;
-> +
-> +	lockdep_assert_not_held(&chan->lock);
-
-[Severity: Low]
-Can lockdep_assert_not_held(&chan->lock) trigger a false-positive
-WARN_ON on CONFIG_PREEMPT_RT when called from hardirq context?
-
-mbox_seq_show() takes chan->lock with spin_lock_irqsave() on every
-channel, including active direct channels.  Because chan->lock is a
-spinlock_t, spin_lock_irqsave() maps to rt_spin_lock() on PREEMPT_RT
-and leaves hardware interrupts enabled while chan->lock is recorded in
-current->held_locks:
-
-mbox_seq_show()
-  spin_lock_irqsave(&chan->lock)   (PREEMPT_RT: IRQs stay enabled)
-  <hardirq>
-    mbox_send_message_sync(chan, ...)
-      lockdep_assert_not_held(&chan->lock)  <-- false-positive WARN_ON
-
-__lock_is_held() checks current->held_locks without filtering by
-irq_context, so a hardirq preempting mbox_seq_show() on the same CPU
-hits a spurious lockdep splat (and panics under panic_on_warn).
-
-[ ... ]
-
-> diff --git a/include/linux/mailbox_client.h b/include/linux/mailbox_clien=
-t.h
-> index e5997120f45cf..49b778aa4b9ab 100644
-> --- a/include/linux/mailbox_client.h
-> +++ b/include/linux/mailbox_client.h
-> @@ -16,11 +16,13 @@ struct mbox_chan;
->   * struct mbox_client - User of a mailbox
->   * @dev:		The client device
->   * @tx_block:		If the mbox_send_message should block until data is
-> - *			transmitted.
-> - * @tx_tout:		Max block period in ms before TX is assumed failure
-> + *			transmitted.  Ignored on direct channels.
-> + * @tx_tout:		Max block period in ms before TX is assumed failure.
-> + *			Ignored on direct channels.
->   * @knows_txdone:	If the client could run the TX state machine. Usually
->   *			if the client receives some ACK packet for transmission.
->   *			Unused if the controller already has TX_Done/RTR IRQ.
-> + *			Ignored on direct channels.
->   * @rx_callback:	Atomic callback to provide client the data received
->   * @tx_prepare: 	Atomic callback to ask client to prepare the payload
->   *			before initiating the transmission if required.
-
-[Severity: Low]
-Should @tx_prepare and @tx_done (just below in struct mbox_client) also
-be documented as ignored on direct channels?
-
-Neither mbox_send_message_sync() nor mbox_send_message_sync_sleepable()
-invokes tx_prepare() or tx_done().  Marking @tx_block, @tx_tout, and
-@knows_txdone as ignored while leaving @tx_prepare and @tx_done
-unannotated suggests they are still called like @rx_callback.
-
-[ ... ]
-
-> diff --git a/include/linux/mailbox_controller.h b/include/linux/mailbox_c=
-ontroller.h
-> index 26a238a6f941c..34724bfc683d7 100644
-> --- a/include/linux/mailbox_controller.h
-> +++ b/include/linux/mailbox_controller.h
-
-[ ... ]
-
-> @@ -127,6 +157,8 @@ struct mbox_controller {
->   * @msg_data:		Hook for data packet
->   * @lock:		Serialise access to the channel
->   * @con_priv:		Hook for controller driver to attach private data
-> + * @sync_caps:		Per-channel direct transmit capabilities, immutable
-> + *			after registration.  Zero means a queued channel.
->   */
->  struct mbox_chan {
->  	struct mbox_controller *mbox;
-> @@ -139,8 +171,14 @@ struct mbox_chan {
->  	void *msg_data[MBOX_TX_QUEUE_LEN];
->  	spinlock_t lock; /* Serialise access to the channel */
->  	void *con_priv;
-> +	unsigned int sync_caps;	/* MBOX_CHAN_CAP_SYNC_* */
->  };
-
-[Severity: Medium]
-Can appending sync_caps here grow struct mbox_chan from 256 to 264 bytes
-on 64-bit SMP and introduce cross-channel false sharing?
-
-Every queued and direct transmit or txdone hot path reads chan->sync_caps
-alongside chan->mbox and chan->cl.  Putting sync_caps at the end puts it
-on a fifth cacheline, and in contiguous mbox->chans[] arrays (such as in
-tegra_hsp_probe()) the 264-byte stride breaks 64-byte channel alignment so
-chans[i].lock shares a cacheline with chans[i + 1]'s mbox and cl fields.
-
-Moving sync_caps directly after txdone_method fills an existing 4-byte
-padding hole on cacheline 0, keeping sizeof(struct mbox_chan) at 256 bytes
-and avoiding both the extra cacheline load and cross-channel bouncing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204111504.3362=
-889-1-anup.patel@oss.qualcomm.com?part=3D3
+     Arnd
