@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392228;
-	b=OWe2CjKF6rAtRy66UCAhUyMFPp/zdt2pAoebC2E2VkEyFneb/oqz4R/qQzl3a+rx+GLh
-	 ZzEgVl092BFpOjunc/QOVTuzAjC8aDYwE3iWZhrDUI3QdzVmAL0KbYuo2OtRDVSgHitf1
-	 agkUbyLleBt8yC6un3ZrhdzVEVDtvba16cfrhD3MwYbveb2eR9ce4UDbA3DKEJ3SvfeDx
-	 nZBa0HvqUJuAYGSCH4yVuF63TylLV0YGY5eXJSvc9tPMUXtiFHH3SDks0dewVsRlbG6l1
-	 v6Qce7dm4RToIfp7FKaINIPHk6Pi2kyV/L7otDT3OqFGBGLQ+eHdsT1uTXNBGsp5IJw==
+	t=1796392233;
+	b=JMGv1fCwG2yBE/qXd3aNF1nrphCbHzhkO3vXLUU7rKpUFGrwbWjLuRtlYmBolTUz59yy
+	 SCq+2730lsf2VYdGQogiUsvwusGm6ndZHfpzknFw41Ep9UTdaH41W6Jh8IKoYG+swwJbr
+	 PKlc3evlPsl2CGX5hKxGlGEGNvW10mcPXBsS0pwt3/U3Cqtfc2UVTwGUM7kETdvpicY2K
+	 BHIUoyKO+L89lt9qndFuftffH9V8YHzoRnDknZ9Megkl0YIdR7B3qQdUAmCs/f2kHG/Qc
+	 mUQRt68SjH5/q7z0boaeFvmqMeTND3ulLaKueSZ9Tf+uXnMeHvQciWqzoJzzs48cNdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7LYhrgWg5Uvrfd1BPhTtnO5rtsHm3Mjc9XbrCznNXDg=;
-	b=Wn8RhIW9YhSrgGL55fpRHDih/eAkGw91vAMeu4B+hhuADit+tYbxjyb1mLMB6p5fGjG3
-	 0CpCSA/V1CKXqWu2VDW9ujHstZx8yQkqRUDuzRiVIV+TyjTEum1ry9QshuWiVuP3KomhN
-	 6YZLMUCnJ+af9zDK91MdAu7EGdAeKVJeGgH/MOZYgVz/zNbviRgYqh2uuviu5c36jyNHB
-	 svsX732ZsolHobgGJ97AklOVhYbaOVNogL1phrcO0AXz6vrjd4IMDqRRucreYK4EllRCp
-	 0AHXHMavjtdo/jOuQdHq86ExrQxgrgck9wXZwBGO7FPwCj1lxAJuHXDRsyE2CG2oVxg==
+	bh=0tFTq9TekcgIQTQYsXDV1nUFzMyimDU3WVZGtKtb368=;
+	b=l/KYzoTcjuaTvtbhe+Jsn/cRbvjyVZ20inPTrqqwW2JrXIT7e4XOr9+psAK3LyI24x6C
+	 /nQqDXbTT6+Kik4xs3velmZvY+pbdn6alh7Cu9s9Bk9IYV6JxVrskOgGvVAatGuDrp6J0
+	 CbkZZOQ8XGoQv1Y3OCu2L1JK8OuBEOy4CYLWC7/Iezb+vPaFL7u+NcZdTVY77ZamW0aUs
+	 X7NP0CkdXZv9AxzsQPTGXQjAcPTogFk6sUyIPARO6mH3OYmQdH+VS0vdw7g7mibaRWDaV
+	 gG1u53sO8HEX3cfxm3tqf8Cmx2QIAEWfipIUGR/nFVcC43pPma2t2t9tpd969u0zSJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGLBy0K+;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2OV0blO;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873F9606A682
-	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 13:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873F9606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7D2606A33F
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 13:50:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7D2606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGLBy0K+
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b0e0e65adbso484121a91.3
-        for <linux-clk@vger.kernel.org>; Fri, 04 Dec 2026 05:50:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2OV0blO
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so448190b3a.0
+        for <linux-clk@vger.kernel.org>; Fri, 04 Dec 2026 05:50:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796392224; x=1796997024; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796392232; x=1796997032; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7LYhrgWg5Uvrfd1BPhTtnO5rtsHm3Mjc9XbrCznNXDg=;
-        b=GGLBy0K+sLUDRo9mRHXffL7WupoSqL74XBDYUi/SGiW2iHzDGzYAMZpP9IsMw3ECA0
-         1e2nz30oA0P6pJohMDK9s9fVHLApMLAN1ZSi69bJfC6wYqa4lHB168p5LObtnhi4v+Un
-         e/nAMbmaVvCpKM3kGdTQhmIYcEcg8xUP7Yx7ExRHGOv6FaGZ0iZvN9Coi5gKD0M/DoTM
-         K+UnEobvy3O4pe60nsJG8FKSztSqelGxx7RQaayRrcJVtkQec+MZq26ZfiVi6wby10kg
-         7zAY1SXZovQF8ZJnFqxfMoA8MOHqlzFbR/cPaiyVRRvbNXCgKvZ+Siu6ftcYxgLp7OTZ
-         k0eg==
+        bh=0tFTq9TekcgIQTQYsXDV1nUFzMyimDU3WVZGtKtb368=;
+        b=K2OV0blOmh+qQ//QiyapN8vUTyMOLA5zF8jgpVcy5/PJ3gtjrc3ZsEnUsTAB7z8aXH
+         T3UjO0rvKIDaWg8HD5u6v012v9c68ESpsIDpZ2hEN8wT9wUnVNJNrRKtS8rjfSZ1tRlJ
+         aL9tbcL80Ybjv2QBvGSaLsSkbDj4WcXlOCkvkQnTHnv+RRUWrJknsIlicWH+jhPolJeV
+         GJkO/3+zdj5H3AV1a+Khcjhk+SSSv1YY/TRy5wdN8dNKIZ6IrVBJckxQkPakUtgidG4b
+         21JbtLc4EAjoiD1GssAL+paRHJOm0N3ABK5XwjPUlVazvupHSKItAIGIMIyST9F1gU+K
+         3bEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392224; x=1796997024;
+        d=1e100.net; s=20260707; t=1796392232; x=1796997032;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7LYhrgWg5Uvrfd1BPhTtnO5rtsHm3Mjc9XbrCznNXDg=;
-        b=gQQKofapSrr1pro3N4jNQDRlqWmmNHcWoI++3myhf7iuOMRkcUUkUy6dVN7mk1voI5
-         LcP/UTS22xgNgDfX4vcyq9ZVYQfnELFfP8o33kTI4rHd7JvAB2UrjLYZbId0Kbx4xQqx
-         sC7GHEaF9IUCVlQUOmNqlNUGZ1bPDnoPYXmd6A7UXQCOcNHYTBnNfNztpuj8mpmYrnKd
-         zkSYQA/ZBgRaKXUOb7qGOhvTvrqKRAAZ6q6NndZCOUVaJCT/jEAD+oED0Mt0e+CIFfc5
-         D6CFWaHA66C+/w5Y5svXlEB26gdBwU2M8mRGxERCgDPS2QLIWe1VB2TcITZYLlgB7bTf
-         4K7A==
-X-Forwarded-Encrypted: i=1; AL+hErGe5GA4WEJfk5TWXuByHmirK1Y2nNtuIV+tH7fCE3V3f732+gLuuwxi1TGgsOI672icS/b1ghRocho=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLxpyIMgSpHEoFP5V2imEjSV45/Gl2468dFCvWaDrxwUr1VjsQ
-	xeF2H3hl0fQGC/Gob503CNqjl3qyw2cybhUfFm+/B8G0CGRV0/NP9w1X
-X-Gm-Gg: AZFdTZcm8pOiq5NRxRtIg4MeuS4c0LyweHVCWdFX8WiL5MnCW+q1cvwZV3PrCtfZESa
-	YkHZhndqSjwoW9GQe2EqzTlr4ZcXjrkO8gAwE2sO4dIkezxI9/c7gX3UqKwTXQn6JnO6WWvWi4J
-	+lDBR6xgqNNa23uB7z3JPPEtKCdVz+V37De0Zm89bgaXfERh6t1m1+ORr6CeK8pXOXOCWbDLISH
-	zq/wBhDQFoflfszQ/vw5MroUK4YR4jMl9/gsq1r1LKCHx9p84ecLbAbc/cBukZjY59ANUPC7Wd8
-	fQWqS19L0wk3eDagR+vLlUE1w3mhdbca9q4i7cLOiwbEc8N6XJ81sw/1iLkzF72eFy8y/Lm2eGA
-	TXQvsvVKYJQrfGkBvK2Ydl9oRAt1CQVILF6DQYdKkBob0mEj98Cbf2vzooss2rJC26Hw60nNPbI
-	mqWGv9Y7FWwgZJszHAKZJbRgjuJDVcHATunSvM8fGurNtGXTvqL1SXojUykcg/WXPP9Iuf3JD2B
-	DaGn3dSNY4FAYPJjKp8S0nBgIw+B6i9SVMPwrea8FvaPjEKLfS1eW+UH2QV2mGXp9YNjrute4+v
-	v8hoHFyuz24o/vV3WNbiTMEq/RzOjExIxfd1eTXvQ7En4FAsZMl0HNI=
-X-Received: by 2002:a17:90b:3990:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b5e0687e3cmr1783297a91.63.1796392223731;
-        Fri, 04 Dec 2026 05:50:23 -0800 (PST)
+        bh=0tFTq9TekcgIQTQYsXDV1nUFzMyimDU3WVZGtKtb368=;
+        b=qwx42DklCId5l2dCbT4PYM2GouHc1mAZKBjCjIOWPQyuhy7Xcvs8pntkb3PCDY0I6K
+         SW82wDEexATvyMYTv3R56vFlQ41jJN7k7Pk8mYDBgaiD8QTxoUxfmozgAq+UoPmT2pfg
+         k7tV1YgiltBv/0eV1zDA3IDqmMqp9zhDJURQMx4EDdHryE/8Vi7gFxqu9VEk6rJZWBPz
+         ZEkqwtug03QMUyX5HwrPyEfU/t5pkuumcU9+OJphhj2L8rKWS0UuWEU4Xwotx/SZ+AjX
+         uHLGzuaNbeTGQPI9E1igTsjgQTPC5bfKdC2vVcdGs9S7wFNuKW1c0mgmN5YMcTwxgNUM
+         KWIw==
+X-Forwarded-Encrypted: i=1; AL+hErFb0wksfOyvqqjiCu7H3EbHmq2vWjAcLfvh6Ze7cfs1n6cIOG/yweE0C0o1i+0Gxeutpvw4TU3be60=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1FfBSaqM/b4uLxqbuEKXeJ/KBzhmaQggnoF+jU0oG3xMcGXuX
+	MnKeVM3UUi4nJrOrs6nzCQFJ2GnyIwKZD7IKzgL0hOJEcQ5Sull7HS3EUREj4QQzNBM=
+X-Gm-Gg: AZFdTZcSmQv16ydqIMjXoYxZoVL27c9gVvmR+E8ZxDH082GVHCfnoTXUjjOeT/qpPcA
+	IBQ9Qj1TsIxumqD7LkxOuAeGmJ8zB6mC69qSWPRNZZvJtnJYlPzEtUNoFX+22iqIcnHZFUboJ0S
+	ZcKf2lk0cXJaCJObSdimXMw03ZLzO495N1z1BkYmmcKYxe1+T/fvsm9dzEwOLsNrARw2j822b4Q
+	3FoRu0Xptp2Fb7MFAWv9VKpoNDhjXMHwPRS4ZHLu2yOc2xtymHYxdj3CYKw4h6HnMBcwSBMLvE0
+	rtT6h1/ZLAyGk4J7PsKvv/sOOyk64RR/uippTpkEkbFX3DA23brq7WjT4kCVB91lnvJU9ui9ATd
+	sHfBiVLznoPwtOy5UvzV9Oxq0VdPNMpzIOTyBFriVmNpVB4nrTp8n+z/FXHMH13fOQOzUcSwkvc
+	+3kZmgfhQrX7N48O1VP3jkYFByZj28unRY+D9NO754cwpN1Lgohsvt7YtaiTkyJo/hF2gXZhHQ1
+	+EOelfUkDGKMMLYhHnHgvqgVYAYCeJ+VrdKGMyJCLBkHVIqn2x0u7dIMdS26/Re+byBGeVNE9uc
+	QQZJL+DOrnYXPUhlWhGWu8lvTa2bsKeuaQ==
+X-Received: by 2002:a05:6a00:2d85:b0:8a0:70ff:aaf0 with SMTP id d2e1a72fcca58-8de2e5cd379mr1743482b3a.49.1796392232314;
+        Fri, 04 Dec 2026 05:50:32 -0800 (PST)
 Received: from [127.0.1.1] ([2404:c0:aa07:ccec:f361:9a05:2119:fd16])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm1588796b3a.48.2026.12.04.05.50.15
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm1588796b3a.48.2026.12.04.05.50.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:50:23 -0800 (PST)
+        Fri, 04 Dec 2026 05:50:31 -0800 (PST)
 From: Hikmah Gumelar <hikmahgumelar@gmail.com>
-Date: Fri, 04 Dec 2026 20:49:53 +0700
-Subject: [PATCH v6 1/3] clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src
- 100MHz parent
+Date: Fri, 04 Dec 2026 20:49:54 +0700
+Subject: [PATCH v6 2/3] arm64: dts: qcom: msm8953: add CAMSS node and MCLK
+ pinctrl states
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
+Message-Id: <20261204-xiaomi-tissot-lkml-v6-v6-2-385bf76f42d5@gmail.com>
 References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
 In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -111,33 +111,177 @@ Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
  Hikmah Gumelar <hikmahgumelar@gmail.com>
 X-Mailer: b4 0.14.2
 
-The 100 MHz entry in ftbl_csi_phytimer_clk_src selects P_GPLL0_DIV2
-with a divider of 4, leaving gcc_camss_csi0phytimer_clk stuck off on
-MSM8953 platforms.
+Add the camera subsystem (CAMSS) node and MCLK0/1/2 pin control states
+to the Qualcomm MSM8953 SoC Devicetree.
 
-Switch the 100 MHz parent to P_GPLL0 with a divider of 8 (800 MHz / 8 =
-100 MHz), matching the downstream MSM8953 GCC clock table and verified
-on MSM8953 hardware with CAMSS CSIPHY enabled.
-
-Fixes: 9bb6cfc3c77e ("clk: qcom: Add Global Clock Controller driver for MSM8953")
 Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
 ---
- drivers/clk/qcom/gcc-msm8953.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/qcom/msm8953.dtsi | 145 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
 
-diff --git a/drivers/clk/qcom/gcc-msm8953.c b/drivers/clk/qcom/gcc-msm8953.c
-index 8fe1d3e421440c42e50fdee1ccfc8cc91794707e..8aec5600e8375752a7882f15fb978bad5309da28 100644
---- a/drivers/clk/qcom/gcc-msm8953.c
-+++ b/drivers/clk/qcom/gcc-msm8953.c
-@@ -964,7 +964,7 @@ static struct clk_rcg2 csi2p_clk_src = {
- };
+diff --git a/arch/arm64/boot/dts/qcom/msm8953.dtsi b/arch/arm64/boot/dts/qcom/msm8953.dtsi
+index 753167c3f861903dfe6168ea672b8e487f7e6813..396472ba8f2805696f44d280873e699e7ca10c8e 100644
+--- a/arch/arm64/boot/dts/qcom/msm8953.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8953.dtsi
+@@ -753,6 +753,27 @@ i2c_6_sleep: i2c-6-sleep-state {
+ 				bias-disable;
+ 			};
  
- static const struct freq_tbl ftbl_csi_phytimer_clk_src[] = {
--	F(100000000, P_GPLL0_DIV2, 4, 0, 0),
-+	F(100000000, P_GPLL0, 8, 0, 0),
- 	F(200000000, P_GPLL0, 4, 0, 0),
- 	F(266670000, P_GPLL0, 3, 0, 0),
- 	{ }
++			camss_mclk0_default: camss-mclk0-default-state {
++				pins = "gpio26";
++				function = "cam_mclk";
++				drive-strength = <2>;
++				bias-disable;
++			};
++
++			camss_mclk1_default: camss-mclk1-default-state {
++				pins = "gpio27";
++				function = "cam_mclk";
++				drive-strength = <2>;
++				bias-disable;
++			};
++
++			camss_mclk2_default: camss-mclk2-default-state {
++				pins = "gpio28";
++				function = "cam_mclk";
++				drive-strength = <2>;
++				bias-disable;
++			};
++
+ 			cci0_default: cci0-default-state {
+ 				pins = "gpio29", "gpio30";
+ 				function = "cci_i2c";
+@@ -1214,6 +1235,130 @@ mdss_dsi1_phy: phy@1a96400 {
+ 			};
+ 		};
+ 
++		camss: camss@1b00020 {
++			compatible = "qcom,msm8953-camss";
++
++			reg = <0x1b00020 0x10>,
++			      <0x1b30000 0x100>,
++			      <0x1b30400 0x100>,
++			      <0x1b30800 0x100>,
++			      <0x1b34000 0x1000>,
++			      <0x1b00030 0x4>,
++			      <0x1b35000 0x1000>,
++			      <0x1b00038 0x4>,
++			      <0x1b36000 0x1000>,
++			      <0x1b00040 0x4>,
++			      <0x1b31000 0x500>,
++			      <0x1b10000 0x1000>,
++			      <0x1b14000 0x1000>;
++			reg-names = "csi_clk_mux",
++				    "csid0",
++				    "csid1",
++				    "csid2",
++				    "csiphy0",
++				    "csiphy0_clk_mux",
++				    "csiphy1",
++				    "csiphy1_clk_mux",
++				    "csiphy2",
++				    "csiphy2_clk_mux",
++				    "ispif",
++				    "vfe0",
++				    "vfe1";
++
++			clocks = <&gcc GCC_CAMSS_AHB_CLK>,
++				 <&gcc GCC_CAMSS_CSI0_CLK>,
++				 <&gcc GCC_CAMSS_CSI0_AHB_CLK>,
++				 <&gcc GCC_CAMSS_CSI0PHY_CLK>,
++				 <&gcc GCC_CAMSS_CSI0PIX_CLK>,
++				 <&gcc GCC_CAMSS_CSI0RDI_CLK>,
++				 <&gcc GCC_CAMSS_CSI1_CLK>,
++				 <&gcc GCC_CAMSS_CSI1_AHB_CLK>,
++				 <&gcc GCC_CAMSS_CSI1PHY_CLK>,
++				 <&gcc GCC_CAMSS_CSI1PIX_CLK>,
++				 <&gcc GCC_CAMSS_CSI1RDI_CLK>,
++				 <&gcc GCC_CAMSS_CSI2_CLK>,
++				 <&gcc GCC_CAMSS_CSI2_AHB_CLK>,
++				 <&gcc GCC_CAMSS_CSI2PHY_CLK>,
++				 <&gcc GCC_CAMSS_CSI2PIX_CLK>,
++				 <&gcc GCC_CAMSS_CSI2RDI_CLK>,
++				 <&gcc GCC_CAMSS_CSI_VFE0_CLK>,
++				 <&gcc GCC_CAMSS_CSI_VFE1_CLK>,
++				 <&gcc GCC_CAMSS_CSI0PHYTIMER_CLK>,
++				 <&gcc GCC_CAMSS_CSI1PHYTIMER_CLK>,
++				 <&gcc GCC_CAMSS_CSI2PHYTIMER_CLK>,
++				 <&gcc GCC_CAMSS_ISPIF_AHB_CLK>,
++				 <&gcc GCC_CAMSS_MICRO_AHB_CLK>,
++				 <&gcc GCC_CAMSS_TOP_AHB_CLK>,
++				 <&gcc GCC_CAMSS_VFE0_CLK>,
++				 <&gcc GCC_CAMSS_VFE0_AHB_CLK>,
++				 <&gcc GCC_CAMSS_VFE0_AXI_CLK>,
++				 <&gcc GCC_CAMSS_VFE1_CLK>,
++				 <&gcc GCC_CAMSS_VFE1_AHB_CLK>,
++				 <&gcc GCC_CAMSS_VFE1_AXI_CLK>;
++			clock-names = "ahb",
++				      "csi0",
++				      "csi0_ahb",
++				      "csi0_phy",
++				      "csi0_pix",
++				      "csi0_rdi",
++				      "csi1",
++				      "csi1_ahb",
++				      "csi1_phy",
++				      "csi1_pix",
++				      "csi1_rdi",
++				      "csi2",
++				      "csi2_ahb",
++				      "csi2_phy",
++				      "csi2_pix",
++				      "csi2_rdi",
++				      "csi_vfe0",
++				      "csi_vfe1",
++				      "csiphy0_timer",
++				      "csiphy1_timer",
++				      "csiphy2_timer",
++				      "ispif_ahb",
++				      "micro_ahb",
++				      "top_ahb",
++				      "vfe0",
++				      "vfe0_ahb",
++				      "vfe0_axi",
++				      "vfe1",
++				      "vfe1_ahb",
++				      "vfe1_axi";
++
++			interrupts = <GIC_SPI 51 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 52 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 153 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 78 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 79 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 315 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 55 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 57 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 29 IRQ_TYPE_EDGE_RISING>;
++			interrupt-names = "csid0",
++					  "csid1",
++					  "csid2",
++					  "csiphy0",
++					  "csiphy1",
++					  "csiphy2",
++					  "ispif",
++					  "vfe0",
++					  "vfe1";
++
++			iommus = <&apps_iommu 0x14>;
++
++			power-domains = <&gcc VFE0_GDSC>,
++					<&gcc VFE1_GDSC>;
++			power-domain-names = "vfe0", "vfe1";
++
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++		};
++
+ 		cci: cci@1b0c000 {
+ 			compatible = "qcom,msm8953-cci";
+ 			reg = <0x1b0c000 0x4000>;
 
 -- 
 2.47.3
