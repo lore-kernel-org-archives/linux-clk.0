@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404425;
-	b=NOFS7Lh7fvw87ZYRud+5rS1qa5VGuOS+aIZkMRQtZ9Nu/chbFKaPijSynz4A3b8qstmt
-	 EhrSYiZRciR5RIoQvFv82lM9QaGS7EsrVNHPL6rIXca2EuiLeP8EMcKyQ9HlvqZ2Fvjcl
-	 ApKwi57X+cb2lbNqsp3HXh70HGwTj3g4eL7fbBNl4wiAdgpodwMejBJUjLxrOWgs7oA7s
-	 5pnzyJyMOhltqz9CZk+/Q/wMRE/rmZ7+McltumRvePCBMc/9qAH7S5u4xR9sxUo1dLm6r
-	 E5/7oG/ISa66cYQPa2OJoNpvj1kby870gvreF+romrVOAsKNdKH8tBgDbUqxAx+r3YA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404425;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pfQGy7NfKYTjaZm4xq46i4oe2tAXai7Q0+D+i4b5+kg=;
-	b=rUzWeZ7aTcXcxX/7X9HP6ZXQsrEZVM/UAfj8SwxRPjZQL8INSCrI5lxdd8g27OhhiuA/
-	 eTlNSsws3afuue6b1U8jGgjRv6gt3d+coXwUi528DUQN/0GSsKe57kYajPzAsJW1LY4jk
-	 uwcX+U7VOyCIiQr2cay2sSrsdGaxwSEIw0+r57C6B0H2avy0vJ/HqUuWg3tDgPPLeznWp
-	 rS2AlKG5pj8U+lRcWRkTZyoRT82ZtyM7D61J1ygW5I3u2XegwMZlDyg2EbyaKIWD9hGn1
-	 4XBunVTPaeGkzUzUkZIDX2TpH9Nk+oae7djxPcNeYq4KvOUsSFQFh7DPCeBl7pFI2LA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dupJR+Yr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796404804;
+	b=ao3J0XrK+PytIoyo/nRJ1OXtYj22BqELgnIimBJ/qWWcUP1xWD7O2ABbp/0F5MPi3sAi
+	 Rt+QKcb/nPpLUaockYnCTZkrywMsRL7Zv/8EqzXebc+EErGAwAMM7zk3VaJrDDHEqpO9G
+	 l4sifFL41BerpWRlqt0yDrR7Usmm40iKaYoOVPil3nOpNsVBtuF+ISDJCRNKU9mj8A5vc
+	 wImUpJY72ApZQ7ZP73Npmko58axnbLuGaAZqDRGzevnaAykMnX+DCs6PCoDB20kBsm2nn
+	 TwTulgqSWdBeFF3MCNPJWLhkYrOMbVsEV1oRpJiXf5Byz8rpem+M8/doPMf3W7M93Fw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404804;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+	b=goG0uxHJK8U0bwwqoEK3xzNmUjIJUPajoSI+glta5SMkBlTOhOoZx15a0Txmf+KQ/olG
+	 vxA1DnCgX/n+NL7EURAL4KcIGGkU0oaXXtnMz4VowLFtuAutZ92gdefTArXgjlgdtkRyN
+	 qw+CHED9zo+r/GC7uhXd2lLKTbrkybLoz3HfHz8vwJ8gsCMjPbMlcTleROj0npEg4N+sp
+	 MBFDqtn6lBZpswvgDYJyC+uCtYVP09yFGamKEjW/MNLSbd6B4Hww2q0HaOUuD6Ib2Zsy5
+	 dzMZgoLxCIZgyw+Jx/PVd9cMq30a+QeNU+X9avaXVHkHvR7afSKcAsiyYI3MTkLSHlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PcFHP9CW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8486606A322;
-	Fri,  4 Dec 2026 17:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B80606A338
+	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 17:20:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B80606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dupJR+Yr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56BB61F00A1D;
-	Fri,  4 Dec 2026 17:13:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404425;
-	bh=pfQGy7NfKYTjaZm4xq46i4oe2tAXai7Q0+D+i4b5+kg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dupJR+YrGarNLy/fsGUeLrOdfnjB2TlvghprqXMfBypGR1PjJkC5rZ5myPN6nWg09
-	 2PLr06TGCLSos7WhTfX9gygyk+ocZHFp+i2AisfVLUEEgMEidrxNQfib2qarQciePQ
-	 MixXbslmmZBGzDSKoWHCMHyXOExY+V0Vw8Kie0HLHkY/UoDSkrhYZoych/lIFlZFUi
-	 w4N3FMS1CJ6I40OxdV3DERa+poOmm+HgJL1qvxhwoZ7ES/WwcLiBpfzfben6itekg7
-	 MiByAcUCuOX2Btha7CoaMhdf1nxIVIh5OMN3Qd2rlSlv7hsajsfQohor8f5/Io3DsG
-	 NZA1DbNNlLuqA==
-Message-ID: <sashiko-outbox-250282@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 09/13] clk: berlin: add Synaptics clock controller
- helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-10-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-10-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:13:44 +0000
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PcFHP9CW
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so1233055a12.0
+        for <linux-clk@vger.kernel.org>; Fri, 04 Dec 2026 09:20:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796404802; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LIMwOQH+7tMf1p8BJ++UyukaSPrv90NwHUOtwmZhaTb4Ywhana2TFUuOTEPmCcYNL4
+         CEUlL/2dWsTGeJrkMJ/9oh1BO8Z3smliZ5GGxIuH89dnnggcosHqcQAHgkoCgJB20/Zc
+         PAyUu/y/OXPW2eyXRIQZ4XGY0/wMU8g/q/aSVSqmYYrbtRDTNmv/9LvRNRWRKh5upZDk
+         nt00niaCzsNrgNv+pwFk346/0Za3Cl8PtuBCiXB9ra4mWxM8mCa7zQNjltYNgVM0ZLPn
+         UnL47qWC0/EI15mRQ7CBm1X0DUC9M9BdOE//2HgR/eA+LMJDt/TqAin9TfBMef6ata7l
+         SNEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+        fh=kYa6RyApT+LOL+DxpXS33Osfoe4rGw+F2Var+4I7ugk=;
+        b=hB++XMWc8deXI1vvdWjyNHL6vdnjmawllxumUIjh8Oa7wRpL5s+ZrUc4m6jPcfq+ju
+         r6BWDVPXPkEOcBUcfZBPJdxbnadmpLv0go6BiBLtCj5EY5LDe/lhmcEjgcDaFU0g1tLI
+         ldSimmfeUhV1SM9cUTq7Vb0SlFTxQGRTC8GgAlFYKZZjD9BkMUS/lamKj9pk1OiiTs0L
+         hupJFTCjKgGKGqrNb8lO5dlBWSfEat2bFlYTV5MZkaQsUjOu3R7MRpWgnKMrWU48gZXk
+         lXpIW33SmJvlF5HSszDqZOGA0I0ycAo7DImnT4JRqvLUDlSqvn3Hj9ilZC1BcqFO+r16
+         BItg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796404802; x=1797009602; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+        b=PcFHP9CWj2NP1iKplgqqmg6tdWOuhxKkvccsQZPVt2flZld7n5DWcViqYpyVx67r6i
+         QxDqZqhhj8AKJfh5T3K1z88nCHAEJkW37wkZJXrDof9X2jXfIQJZIo8XvxJ/gOSeSDcv
+         ZssTFaxURjJf9IHXkBdAvEQd/wqCfazufCv7ynwOI6kwOQCK5Ds4/LJrRtn7dl2YGP8M
+         RzEkjVxh0snsA4IZZGGusN98hePbmo0qDnB/ZnuOm5Zn4A2UfvojXtKva+P6eqfnDbQl
+         wj1E9nkl59NWdGiYoKC2NYp2i8ge9W84CSv1p6uYHzV/tg1lo7IpwQa07P7775GjlEv8
+         lVMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404802; x=1797009602;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+        b=ERvEE7PtpXHEWydnb8G6//kaG8i7x21+jpMutSIi77mqPgXm62BnjRB8scD7xPIfzv
+         CpKrePCbVj8Y/1oGtoXDPnIgHEItWdbs+lUzs8IOcmnHcOASvKKlxbLCDvuoW3TStS8A
+         509Z0HMCShsZyEnnKsx55wiv2ZPGLIi44dVbkBSTxYhkLD3Vq0Aj1zPx8sx9z2wHUib4
+         fi43VbsW/y9+/HqQvFBpE7GmCIym9VnIY6tyPDTzNzqSwWc7Xfr+UQu8QMgAcDR+7yTj
+         yDFWCEWPlfVctJKYPgNb9Vd6VgIn6k3XTb+EdYlcJakKdCR1UdOjM+Lokt+EyXMxJv2j
+         pEMg==
+X-Forwarded-Encrypted: i=1; AL+hErEChsaYSYWkoweYpim0s8v9fXSIneyyi4vhXAv8yUVD2cJyarSfjyXbDRug7mTYNFKN3isbIOs0qyA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sIdwI4HNRlEqdQn+tzXUZPnuL48ekIauIeTeCtf0lZfX0Gvna
+	EaBTslG3kIPzyt7pAMTxhR/glEj+Hc17Xsvtu3cWAtOtRwmfx51mXEODPuMUAfZg4bbfjyBmO4M
+	qEaFm975EOabOH+/4V2dvA0jsRvJRYekjwp1aRGKEoQ==
+X-Gm-Gg: AZFdTZfseBsj2Vd5WdzfDyYOxxDDegCcoUo6Dae7qWYb2Q4zx+yevDGs6tM3i9zG+ej
+	BoRpTGvqG32nODaHEVee59X7P6gcLeVF1CkJvAHAudSqBuAArpp5O254D+KjDNTY+itB8zU6Dlj
+	keOPJ4FXdZl2k+rx6Iic/rz978L9/C/l5aJaQLOIIYpCV+zDA2hvfCpEAUd2N2zx6rsySlJCOLD
+	pHoJsQYtFL0h+22a+iI4MdrCsu6yUzvV7fGx8QqqJZTP50Gr4++4LzGXoe6BCX9VBuP/VRRgkP5
+	u0MCbeHNQK1rMQseQX1k+sdMS+VN++vg8tQmG2LxyKfzXSWZU4/790QVAxMzPg2K/5WwPoB/nN4
+	P1Dhw0SDbXUF5lNS3aPt/6L8ZpgX3pG/EAgDtaFjSu9UcRE3Gx3jU/hdHNhjXOBmLibHGgpda
+X-Received: by 2002:a05:6402:5d2:b0:6bb:db98:d963 with SMTP id
+ 4fb4d7f45d1cf-6bcc135670emr1763122a12.7.1796404801861; Fri, 04 Dec 2026
+ 09:20:01 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,348 +102,152 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <CGME20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2@epcas5p1.samsung.com>
+ <20261203151046.1562399-1-raghav.s@samsung.com> <20261203151046.1562399-10-raghav.s@samsung.com>
+In-Reply-To: <20261203151046.1562399-10-raghav.s@samsung.com>
+From: Peter Griffin <peter.griffin@linaro.org>
+Date: Fri, 4 Dec 2026 17:19:49 +0000
+X-Gm-Features: Aa3M54qIf3opMFUC4rRDRHP3-Ml8ORH5OAmPCN9xbzyzS2Cg7yE2FM6VlA-Qf4I
+Message-ID: <CADrjBPpt+LngE_8VKbHHeGuDi9wQB7tBBfVc7bbUHos=j8fh1w@mail.gmail.com>
+Subject: Re: [PATCH v4 09/14] clk: samsung: exynos8855: add block hsi clock support
+To: Raghav Sharma <raghav.s@samsung.com>
+Cc: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com, 
+	alim.akhtar@samsung.com, sboyd@kernel.org, bmasney+clk@redhat.com, 
+	jbrunet+clk@baylibre.com, robh@kernel.org, conor+dt@kernel.org, 
+	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com, 
+	pokala.reddy@samsung.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] clk: berlin: IRQ-unsafe spinlock in sl_sysmgr_gateclk_ops
-- [Medium] clk: berlin: uninitialized struct clk_init_data in
-  sl-sysmgr-clk.c
-- [Medium] clk: berlin: sl_clk_determine_rate() ignores min_rate and
-  max_rate
-- [Medium] clk: berlin: sl_clk_get_parent() returns 0 on unsupported
-  selector
-- [Medium] clk: berlin: sl_sysmgr_clk_ops and gateclk ops omit .disable
-  callback
-- [Medium] clk: berlin: sl_sysmgr_clk_setup() ignores descriptor flags
-- [Medium] clk: berlin: sl_clk_value() maps DIV_SEL 0, 6, 7 to 0 instead
-  of 1
-- [Low] clk: berlin: sl-sysmgr-clk.h is not self-contained and has
-  unused items
---
+Hi Raghav,
 
-commit 7ae4f8ba2e3b37f62f72f67fa5bfa73fb4501645
-Author: Jisheng Zhang <jszhang@kernel.org>
+On Thu, 3 Dec 2026 at 15:12, Raghav Sharma <raghav.s@samsung.com> wrote:
+>
+> Register compatible and cmu_info data to support clocks.
+> CMU_HSI, this provides clocks for HSI
+>
+> Co-developed-by: Alim Akhtar <alim.akhtar@samsung.com>
+> Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
+> Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+> ---
+[..]
 
-clk: berlin: add Synaptics clock controller helpers
+> +static const struct samsung_gate_clock hsi_gate_clks[] __initconst = {
+> +       GATE(CLK_GOUT_HSI_CMU_HSI_PCLK, "gout_hsi_cmu_hsi_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
 
-This commit adds the shared configurable divider/gate clock driver
-(sl-clk.c) and the MCU system manager clock helper (sl-sysmgr-clk.c) for
-Synaptics SL SoCs.
+This patch doesn't seem to follow consistent name mangling. The above
+gate looks consistent with gs101,  in that "ipclkport" was dropped
+from CLK_GOUT_HSI_CMU_HSI_PCLK and gout_hsi_cmu_hsi_pclk.
 
-> diff --git a/drivers/clk/berlin/sl-clk.c b/drivers/clk/berlin/sl-clk.c
-> new file mode 100644
-> index 0000000000000..e212320a0637d
-> --- /dev/null
-> +++ b/drivers/clk/berlin/sl-clk.c
-> @@ -0,0 +1,279 @@
+> +       GATE(CLK_GOUT_HSI_SYSREG_HSI_PCLK, "gout_hsi_sysreg_hsi_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_UFS_EMBD_ACLK_HSI, "gout_ufs_embd_aclk_hsi",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_D_TZPC_HSI_IPCLKPORT_PCLK,
+> +            "gout_hsi_d_tzpc_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
 
-[ ... ]
+However, "ipclkport" is present here and in many of the other gates.
+Can you please make the name mangling consistent throughout the
+driver?
 
-> +static unsigned int sl_clk_value(u32 val)
-> +{
-> +	static const u8 div_table[] =3D { 0, 2, 4, 6, 8, 12, 0, 0 };
-> +
-> +	if (val & SL_CLK_DIV3_SWITCH)
-> +		return 3;
-> +	if (!(val & SL_CLK_DIV_SWITCH))
-> +		return 1;
-> +
-> +	return div_table[FIELD_GET(SL_CLK_DIV_SEL, val)];
-> +}
-> +
-> +static unsigned long sl_clk_recalc_rate(struct clk_hw *hw,
-> +					unsigned long parent_rate)
-> +{
-> +	struct sl_clk *clk =3D to_sl_clk(hw);
-> +	unsigned int divisor =3D sl_clk_value(readl_relaxed(clk->reg));
-> +
-> +	if (WARN_ON_ONCE(!divisor))
-> +		return 0;
-> +
-> +	return parent_rate / divisor;
-> +}
+I prefer following gs101 and drop ipclkport part (leaving it only for
+the register offset macro).
 
-[Severity: Medium]
-Should div_table[] map SL_CLK_DIV_SEL encodings 0, 6, and 7 to 1 rather
-than 0?
+Thanks,
 
-This register layout matches BERLIN2_SINGLE_DIV in berlin2-div.h, where
-berlin2-div.c maps those encodings to divide-by-1 in clk_div[].  If reset
-or firmware leaves SL_CLK_DIV_SWITCH set with SL_CLK_DIV_SEL in {0, 6, 7},
-sl_clk_recalc_rate() triggers WARN_ON_ONCE(!divisor) and reports 0 Hz for
-the clock and its children.
+Peter.
 
-> +
-> +static unsigned int sl_clk_best(unsigned long parent_rate,
-> +				unsigned long rate)
-> +{
-> +	unsigned long best_diff =3D ULONG_MAX;
-> +	unsigned int best =3D 1, i;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(sl_clk_values); i++) {
-> +		unsigned long candidate =3D parent_rate / sl_clk_values[i];
-> +		unsigned long diff =3D candidate > rate ? candidate - rate :
-> +							     rate - candidate;
-> +
-> +		if (diff < best_diff) {
-> +			best_diff =3D diff;
-> +			best =3D sl_clk_values[i];
-> +		}
-> +	}
-> +
-> +	return best;
-> +}
-> +
-> +static int sl_clk_determine_rate(struct clk_hw *hw,
-> +				 struct clk_rate_request *req)
-> +{
-> +	struct clk_hw *parent =3D clk_hw_get_parent(hw);
-> +
-> +	if (!parent)
-> +		return -EINVAL;
-> +
-> +	req->best_parent_hw =3D parent;
-> +	req->best_parent_rate =3D clk_hw_get_rate(parent);
-> +	req->rate =3D req->best_parent_rate /
-> +		    sl_clk_best(req->best_parent_rate, req->rate);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does sl_clk_determine_rate() need to respect req->min_rate and
-req->max_rate?
-
-sl_clk_best() picks the closest divisor across sl_clk_values[] without
-checking rate bounds.  For example, with a 1200 MHz parent and
-req->max_rate =3D 360 MHz, it selects divisor 3 (400 MHz) instead of
-divisor 4 (300 MHz), causing clk_calc_new_rates() to reject the rate and
-fail clk_set_rate() with -EINVAL even though a valid in-range divisor
-exists.
-
-Filtering candidates to [req->min_rate, req->max_rate] and returning
--EINVAL if none fits avoids this.
-
-[ ... ]
-
-> +static u8 sl_clk_get_parent(struct clk_hw *hw)
-> +{
-> +	struct sl_clk *clk =3D to_sl_clk(hw);
-> +	u32 val =3D readl_relaxed(clk->reg);
-> +	u8 selector;
-> +	unsigned int index;
-> +
-> +	if (!(val & SL_CLK_PLL_SWITCH))
-> +		return 0;
-> +
-> +	selector =3D FIELD_GET(SL_CLK_PLL_SEL, val);
-> +	index =3D selector + 1;
-> +	if (index < clk_hw_get_num_parents(hw))
-> +		return index;
-> +
-> +	dev_warn(clk->dev, "%s: unsupported parent selector %u\n",
-> +		 clk_hw_get_name(hw), selector);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should sl_clk_get_parent() return an out-of-range index instead of 0 when
-hardware has an unsupported parent selector?
-
-Returning 0 makes __clk_init_parent() attach the clock to parent 0 even
-though SL_CLK_PLL_SWITCH is still set to the invalid selector.  Any later
-clk_set_parent() targeting parent 0 then short-circuits in
-clk_core_set_parent_nolock() because core->parent already matches, leaving
-hardware stuck on the unsupported selector.
-
-Returning index (or clk_hw_get_num_parents(hw)) lets
-clk_core_get_parent_by_index() treat the clock as orphaned until
-reparented.
-
-[ ... ]
-
-> diff --git a/drivers/clk/berlin/sl-sysmgr-clk.c b/drivers/clk/berlin/sl-s=
-ysmgr-clk.c
-> new file mode 100644
-> index 0000000000000..f3cf921fc3c1a
-> --- /dev/null
-> +++ b/drivers/clk/berlin/sl-sysmgr-clk.c
-> @@ -0,0 +1,241 @@
-
-[ ... ]
-
-> +static DEFINE_SPINLOCK(sl_sysmgr_gateclk_lock);
-> +
-> +#define to_sl_sysmgr_gateclk(hw)	container_of(hw, struct sl_sysmgr_gatec=
-lk, hw)
-> +#define to_sl_sysmgr_clk(hw)		container_of(hw, struct sl_sysmgr_clk, hw)
-> +
-> +static int sl_sysmgr_gateclk_enable(struct clk_hw *hw)
-> +{
-> +	u32 val;
-> +	struct sl_sysmgr_gateclk *clk =3D to_sl_sysmgr_gateclk(hw);
-> +
-> +	guard(spinlock)(&sl_sysmgr_gateclk_lock);
-> +
-> +	val =3D readl_relaxed(clk->base);
-> +	if (!(val & BIT(clk->bit_idx))) {
-> +		val |=3D BIT(clk->bit_idx);
-> +		writel_relaxed(val, clk->base);
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int sl_sysmgr_gateclk_is_enabled(struct clk_hw *hw)
-> +{
-> +	u32 val;
-> +	struct sl_sysmgr_gateclk *clk =3D to_sl_sysmgr_gateclk(hw);
-> +
-> +	guard(spinlock)(&sl_sysmgr_gateclk_lock);
-> +
-> +	val =3D readl_relaxed(clk->base);
-> +	val &=3D BIT(clk->bit_idx);
-> +
-> +	return val ? 1 : 0;
-> +}
-
-[Severity: High]
-Can acquiring sl_sysmgr_gateclk_lock without disabling interrupts cause a
-hardirq deadlock?
-
-clk_core_enable() calls sl_sysmgr_gateclk_enable() while holding CCF's
-hardirq-safe enable_lock, whereas clk_summary_show_one() calls
-sl_sysmgr_gateclk_is_enabled() in process context with interrupts enabled
-and without enable_lock:
-
-CPU0                              CPU1
-----                              ----
-lock(&sl_sysmgr_gateclk_lock)
-                                  lock(&enable_lock)
-                                  lock(&sl_sysmgr_gateclk_lock)
-<hardirq>
-  lock(&enable_lock)
-
- *** DEADLOCK ***
-
-CPU0: clk_summary_show_one() -> clk_core_is_enabled() ->
-      sl_sysmgr_gateclk_is_enabled()
-      <hardirq> clk_enable() -> clk_core_enable_lock()
-CPU1: clk_enable() -> clk_core_enable_lock() ->
-      sl_sysmgr_gateclk_enable()
-
-A hardirq enabling a SysMgr gate clock on the same CPU also self-deadlocks
-on sl_sysmgr_gateclk_lock.  Since sl_sysmgr_gateclk_is_enabled() only
-performs a single 32-bit readl_relaxed(), dropping the lock there and
-using guard(spinlock_irqsave) on the write path avoids both the deadlock
-and unnecessary global contention.
-
-> +
-> +static const struct clk_ops sl_sysmgr_gateclk_ops =3D {
-> +	.enable		=3D sl_sysmgr_gateclk_enable,
-> +	.is_enabled	=3D sl_sysmgr_gateclk_is_enabled,
+> +       GATE(CLK_GOUT_HSI_ECU_HSI_IPCLKPORT_PCLK, "gout_hsi_ecu_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_GPIO_HSI_UFS_IPCLKPORT_PCLK,
+> +            "gout_hsi_gpio_hsi_ufs_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_ACLK,
+> +            "gout_hsi_ppmu_d_hsi_ipclkport_aclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_PCLK,
+> +            "gout_hsi_ppmu_d_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_S2MPU_S0_HSI_IPCLKPORT_CLK,
+> +            "gout_hsi_s2mpu_s0_hsi_ipclkport_clk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
+> +            "gout_hsi_s2mpu_s0_pmmu0_hsi_ipclkport_clk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_S2PC_HSI_IPCLKPORT_PCLK, "gout_hsi_s2pc_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_SPC_HSI_IPCLKPORT_PCLK, "gout_hsi_spc_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
+> +            "gout_hsi_ufs_embd_ipclkport_i_fmp_clk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI, "gout_ufs_embd_unipro_hsi",
+> +            "mout_clkcmu_hsi_ufs_embd_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
+> +            21, 0, 0),
 > +};
-
-[Severity: Medium]
-Why do sl_sysmgr_gateclk_ops and sl_sysmgr_clk_ops omit .disable?
-
-Without .disable, clk_disable() and clk_disable_unused() cannot gate
-these clocks off in hardware once enabled.  In addition,
-clk_is_enabled_when_prepared() checks !(ops->enable && ops->disable) and
-falsely returns true, causing pm_clk_acquire() to misclassify these
-clocks as enabled when prepared.
-
-Separately, sl_sysmgr_gateclk duplicates devm_clk_hw_register_gate(), and
-struct sl_sysmgr_gateclk_desc duplicates struct sl_gateclk_desc in
-sl-clk.h.
-
 > +
-> +static int
-> +sl_sysmgr_gateclk_register(struct device *dev, struct sl_sysmgr_gateclk =
-*gclk,
-> +			   const char *name, const char *parent_names,
-> +			   u8 bit_idx, void __iomem *base)
-> +{
-> +	struct clk_init_data init;
-> +
-> +	init.name =3D name;
-> +	init.ops =3D &sl_sysmgr_gateclk_ops;
-> +	init.parent_names =3D &parent_names;
-> +	init.num_parents =3D 1;
-> +	init.flags =3D 0;
-
-[Severity: Medium]
-Does leaving init uninitialized here and in sl_sysmgr_clk_register() pass
-uninitialized stack memory into clk_core_populate_parent_map()?
-
-Neither function initializes init.parent_data or init.parent_hws, which
-clk_core_populate_parent_map() reads unconditionally during clock
-registration, triggering KMSAN warnings.  Zero-initializing with
-struct clk_init_data init =3D {}; (as sl_clk_register() does) avoids this.
-
-[ ... ]
-
-> +	for (i =3D 0; i < gclk_n; i++) {
-> +		ret =3D sl_sysmgr_gateclk_register(&pdev->dev, &priv->gclks[i],
-> +						 gdescs[i].name, gdescs[i].parent_name,
-> +						 gdescs[i].bit_idx, base + gclk_offset);
-> +		if (ret)
-> +			return ret;
-> +
-> +		id =3D gdescs[i].id;
-> +		clk_data->hws[id] =3D &priv->gclks[i].hw;
-> +	}
-> +
-> +	for (i =3D 0; i < clk_n; i++) {
-> +		ret =3D sl_sysmgr_clk_register(&pdev->dev, &priv->clks[i],
-> +					     descs[i].name, descs[i].parent_name,
-> +					     descs[i].div_bits, base + descs[i].offset);
-
-[Severity: Medium]
-Should sl_sysmgr_clk_setup() pass gdescs[i].flags and descs[i].flags to
-the registration helpers?
-
-Both struct sl_sysmgr_gateclk_desc and struct sl_sysmgr_clk_desc expose a
-flags field, but sl_sysmgr_gateclk_register() and sl_sysmgr_clk_register()
-hardcode init.flags =3D 0, silently discarding flags such as
-CLK_IS_CRITICAL or CLK_IGNORE_UNUSED.
-
-[ ... ]
-
-> diff --git a/drivers/clk/berlin/sl-sysmgr-clk.h b/drivers/clk/berlin/sl-s=
-ysmgr-clk.h
-> new file mode 100644
-> index 0000000000000..5ccf388bcccbd
-> --- /dev/null
-> +++ b/drivers/clk/berlin/sl-sysmgr-clk.h
-> @@ -0,0 +1,44 @@
-
-[ ... ]
-
-> +#ifndef __SL_SYSMGR_CLK_H
-> +#define __SL_SYSMGR_CLK_H
-> +
-> +struct sl_sysmgr_clk_desc {
-> +	const char	*name;
-> +	const char	*parent_name;
-> +	u32		id;
-> +	u32		offset;
-> +	u8		div_bits;
-> +	unsigned long	flags;
+> +static const struct samsung_cmu_info hsi_cmu_info __initconst = {
+> +       .mux_clks               = hsi_mux_clks,
+> +       .nr_mux_clks            = ARRAY_SIZE(hsi_mux_clks),
+> +       .gate_clks              = hsi_gate_clks,
+> +       .nr_gate_clks           = ARRAY_SIZE(hsi_gate_clks),
+> +       .nr_clk_ids             = CLKS_NR_HSI,
+> +       .clk_regs               = hsi_clk_regs,
+> +       .nr_clk_regs            = ARRAY_SIZE(hsi_clk_regs),
+> +       .sysreg_clk_regs        = dcrg_memclk_sysreg,
+> +       .nr_sysreg_clk_regs     = ARRAY_SIZE(dcrg_memclk_sysreg),
+> +       .clk_name               = "bus",
+> +       .auto_clock_gate        = true,
+> +       .gate_dbg_offset        = EXYNOS8855_HSI_GATE_DBG_OFFSET,
+> +       .option_offset          = CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
+> +       .drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
+> +       .memclk_offset          = EXYNOS8855_MEMCLK_OFFSET,
 > +};
-
-[ ... ]
-
-> +int sl_sysmgr_clk_setup(struct platform_device *pdev,
-
-[Severity: Low]
-Can sl-sysmgr-clk.h be included standalone?  It uses u32, u8, and struct
-platform_device without including linux/types.h or forward-declaring
-struct platform_device, which fails to build if included before those
-headers.
-
-In sl-sysmgr-clk.c, linux/version.h and DIV_CHNG_EN are also unused.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D9
+> +
+>  static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+>  {
+>         const struct samsung_cmu_info *info;
+> @@ -2344,6 +2516,9 @@ static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+>
+>  static const struct of_device_id exynos8855_cmu_of_match[] = {
+>         {
+> +               .compatible = "samsung,exynos8855-cmu-hsi",
+> +               .data = &hsi_cmu_info,
+> +       }, {
+>                 .compatible = "samsung,exynos8855-cmu-peric",
+>                 .data = &peric_cmu_info
+>         }, {
+> --
+> 2.34.1
+>
