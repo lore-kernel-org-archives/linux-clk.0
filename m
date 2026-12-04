@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397780;
-	b=liS3PnnHM0tgR7yML7aDgTdeZArSaY3GhTlN1GdKTbqeAzzbQHjil1ZQ7r3I4desTeaT
-	 DdYHl7zcXisXLul4EjvkOvf5ERAUub4+XVCyhJgcUShNRghwdKVBlMe0YC8TouXb9ve4k
-	 ssdHv/PEU533p2pD72Sczw87Z+b7btekD9FAnWg/jYXy5WhuAEAR7mCaZiWomZEL+hfOg
-	 5yPn2j+yN3Mlm/yBIQwn6xDG2B6GIiG67auVIJSapsqRkL8/x8LTQuzYHV89ZWoq6IU+z
-	 IaX8gvm7+cK1Y0ug7gYS/yDAD9w49gq8jxewIc3jkD9m/j4aXsdrR9TL5IRhgjTR9zg==
+	t=1796398883;
+	b=qAuehaU/ijrrHZUcvkYr2ZjcDWIQrb5Bl1hyPwVjEdJSalTvvJXzlpA6KvhIo2QvEPE/
+	 6/MZB57tmALAM/bPaL6CTlyXgaYuPP940du8vjbesSspmEq2i9kX5HRGe79mTXXLIL5gm
+	 TfAmx2dfec7/5habZzFNJHvov5B0iwZzawzvoeq17SZ6i5qbuGAEK0qKKYu3VmyinVCJr
+	 /7CMv4ZslkWmaKPMvXOoiNqexVlSIzvrHp2gsZ8eFft2kd7pOkapewnVUAAVNgUChZ056
+	 JyCNT5RJuIMhRU8ND46MbHsHZT98uONZZYezNUSEChNs4k53SMdwsm/aFdEgG1mcopw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398883;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Z4VjPvKYn4ul7KTDhMb5YosDDnwS3PRMtLxS6bGJQ40=;
-	b=m/rF5GtzVFnVoLaSCh3Sib25HLZAjcidKDLtaVr0tMZeno9RdZp/2Bz3z402aaB51O4t
-	 bGLXXH9C5OwjT6VSaUcahHfinQM2XiAUu8hZGEIkEEeJLWxby/1C6pXigPG8Kf1sk3e4t
-	 bxayteOYbv4u96DDr6hemFheF4B//6LEasli+7vRxtqm/707Mbgk+uugbn4L/vCp2yg/X
-	 ONttvBbAPaSTwPmCH/3s6fYS5z9klt5j1hUr8ruxPpXnXgVQJ1w8VOlqmdGJBNXsGYGeS
-	 u2mhBY9tr5+mnaSpeVhpdtBNQyt+IgcwGJD5tEu0vf9VRw2B6yphgvvJsZNyJcmekOA==
+	bh=d3awRhXH3/NJwC+odg12Bxn1B3rq11ayPVB8XraZ0tw=;
+	b=44bFTLtgjceqylr6iKZ3kywdm8BCB8OwmNbCYBCnv9hGkPNOvSnWWYH6+gx8qr1r2Oto
+	 vcNuHiWTGhLHIqGAmGXOe46ibgBtzOlXU8281Q0Yw1NGikUs8cRt7XmcbEtuSC9YFnRfq
+	 rg40qlXdqgADE2TaEfzQ/UDadyd9x7W42K9GDFdOOzx/fcDQtm8NLkHXDqGrcVEJBPZD2
+	 CxpuhxbOUoPGZzuDD4hYO8HpBX9fgkBIesvP5humXzqWNXdOy+PQHF0+iY5UGX+/U3rnC
+	 FK4BM186nkmsFF6Nw0OWK4++D3PdaDMf417prOzNS02lN1Xs6hm8gLwl6c9t092/vaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=indNqz9+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dcw1569K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD185606A322;
-	Fri,  4 Dec 2026 15:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F7C606A333;
+	Fri,  4 Dec 2026 15:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=indNqz9+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E7F1F00897;
-	Fri,  4 Dec 2026 15:23:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dcw1569K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5BB1F00935;
+	Fri,  4 Dec 2026 15:41:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397780;
-	bh=Z4VjPvKYn4ul7KTDhMb5YosDDnwS3PRMtLxS6bGJQ40=;
+	s=k20260515; t=1796398883;
+	bh=d3awRhXH3/NJwC+odg12Bxn1B3rq11ayPVB8XraZ0tw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=indNqz9+d9fkldyMbv+zA2RkPRe7z7GJ58LsTqV1Fwp9bC4KPR8q2nsp8wddT7Vw0
-	 ODYrnp0W+R7V8Bm8r9uxfMhmOFEJcUSx7CljIi0AFYtdWmNYyhqOl3r4fVR42e5qHK
-	 NSHVkDfC9G7nGH1eeDA1D4BVhawo4S8doMc74dzBqIbfIzTXnWa2vmel96UWwOKkmd
-	 mzkF/mjX4uQfsevRhS12Q+r7SlxA+oudMj3+4GZpyZfIaj7DXWpT6UCZOgMYFIGz3R
-	 Mlb63q3t69u3M8nutDBIrgii41MRCtAnm0/ccoGBuqFwVe0k7AUmiahpOpn8UK/wEV
-	 DQEqargRPBFIg==
-Message-ID: <sashiko-outbox-250087@kernel.org>
+	b=Dcw1569Kwml3Sro3/KDXmcaY3hjqnMm5PttJTnMrfrloEbu9stldM0ZivAdB3Cmim
+	 TldjkY1N/Rjd+WUwS4jDRtQtmlUvqDIbvoAocj0xunE/XygEtlDJvb+nlW+3ZJFISX
+	 isqG3ut1jM8F+kKJ9Pczhcsg+ZtBDpwG74KKwGh0FYHKfeaJmAR7632Zbs+rYrTPWX
+	 YOMpvlsy43hvRqjPjXP3gYzLFinMr/rSO/Mc8oGOt4mNjv9cMTI/6tZn1jtlLQHtTx
+	 Q6mlJGz8DN8sYmyNG+PUkgdWK+OdIeqEX2wG8GTpAuXZ2ijHCuKKElexPdo5e+JCMh
+	 Xdp/cdgKGGhCA==
+Message-ID: <sashiko-outbox-250125@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 04/13] pinctrl: berlin: add optional pinconf support
+Subject: Re: [PATCH v4 05/13] dt-bindings: soc: synaptics: add SL2610 system
+ controllers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jisheng Zhang" <jszhang@kernel.org>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-5-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-6-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-5-jszhang@kernel.org>
+ <20261204140732.31223-6-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:22:59 +0000
+Date: Fri, 04 Dec 2026 15:41:22 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,200 +61,192 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] pinctrl: berlin: wrong errno -EOPNOTSUPP in
-  berlin_pinconf_group_get()
-- [Medium] pinctrl: berlin: map memory leak on error in
-  berlin_pinctrl_dt_node_to_map()
-- [Medium] pinctrl: berlin: raw DS register values used for
-  PIN_CONFIG_DRIVE_STRENGTH
-- [Low] pinctrl: berlin: map over-allocation in
-  berlin_pinctrl_dt_node_to_map()
-- [Low] pinctrl: berlin: berlin_pinctrl_dt_node_to_map() duplicates core
-  helper
-- [Low] pinctrl: berlin: berlin_pinconf_group_get() ignores
-  PINCFG_SPU_10BIT
+- [Medium] dt-bindings: soc: synaptics: omit #clock-cells in
+  syna,sl2610-avio-syscon
+- [Medium] dt-bindings: soc: synaptics: overly permissive pinconf
+  subnode schemas
+- [Medium] dt-bindings: synaptics: redefine bias-pull-up/down Ohm arg as
+  0/1 toggle
+- [Low] dt-bindings: clock: sl2610: driver-internal MAX count macros in
+  ABI header
+- [Low] dt-bindings: soc: synaptics: place CPU and AVIO clock bindings
+  under clock/
 --
 
-commit feaf1efaaaf2673c7dd44e0c2079579524261efa
+commit ee4f371b16e854cca706c6c17171162fafc77e8d
 Author: Jisheng Zhang <jszhang@kernel.org>
 
-pinctrl: berlin: add optional pinconf support
+dt-bindings: soc: synaptics: add SL2610 system controllers
 
-This commit adds optional generic pinconf support to the Berlin pinctrl
-driver, extending DT node-to-map parsing and adding group get/set callbacks
-for 8-bit and 10-bit pad configuration registers.
+This commit adds Device Tree binding schemas for the Synaptics SL2610 AVIO,
+CPU, MCU, and SoC system control blocks, along with their clock and reset ID
+headers.
 
-> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
-lin.c
-> index 9337de1973af9..82215c36b856a 100644
-> --- a/drivers/pinctrl/berlin/berlin.c
-> +++ b/drivers/pinctrl/berlin/berlin.c
-
-[ ... ]
-
-> @@ -75,11 +95,19 @@ static int berlin_pinctrl_dt_node_to_map(struct pinct=
-rl_dev *pctrl_dev,
->  		return -EINVAL;
->  	}
-> =20
-> +	ret =3D pinconf_generic_parse_dt_config(node, pctrl_dev, &configs,
-> +					      &num_configs);
-> +	if (ret < 0) {
-> +		dev_err(pctrl->dev, "%s: could not parse node property\n",
-> +			node->name);
-> +		return ret;
-> +	}
-> +
->  	ret =3D pinctrl_utils_reserve_map(pctrl_dev, map, &reserved_maps,
-> -					num_maps, ngroups);
-> +					num_maps, ngroups * (num_configs + 1));
-
-[Severity: Low]
-Does this over-allocate the pinctrl_map array when a node has more than one
-pinconf property?
-
-pinctrl_utils_add_map_configs() stores all num_configs items in a single
-struct pinctrl_map entry per group, so each group needs at most two slots
-(ngroups * (num_configs ? 2 : 1)). Because dt_remember_or_free_map() keeps
-the allocated array without shrinking it, the excess slots remain allocated
-for the lifetime of the mapping.
+> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
+avio-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2=
+610-avio-syscon.yaml
+> new file mode 100644
+> index 0000000000000..92e64f53524cc
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-avio-sy=
+scon.yaml
+> @@ -0,0 +1,44 @@
 
 [ ... ]
 
-> @@ -88,11 +116,22 @@ static int berlin_pinctrl_dt_node_to_map(struct pinc=
-trl_dev *pctrl_dev,
->  						function_name);
->  		if (ret) {
->  			dev_err(pctrl->dev, "can't add map: %d\n", ret);
-> -			return ret;
-> +			goto exit;
-> +		}
-> +
-> +		if (num_configs) {
-> +			ret =3D pinctrl_utils_add_map_configs(pctrl_dev, map,
-> +					&reserved_maps, num_maps, group_name,
-> +					configs, num_configs,
-> +					PIN_MAP_TYPE_CONFIGS_GROUP);
-> +			if (ret < 0)
-> +				goto exit;
->  		}
->  	}
-> =20
-> -	return 0;
-> +exit:
-> +	kfree(configs);
-> +	return ret;
->  }
+> +description: |
+> +  The SL2610 AVIO system control block contains the audio PLLs. The
+> +  external reference clock supplies the PLL input. This binding does not
+> +  expose clock specifiers for this block.
+
+[ ... ]
+
+> +additionalProperties: false
 
 [Severity: Medium]
-Does the error path leak *map and any previously duplicated per-group
-configs?
+Should this binding expose #clock-cells for the audio PLL outputs?
 
-If pinctrl_utils_add_map_configs() fails with -ENOMEM in kmemdup_array() (or
-pinctrl_utils_add_map_mux() fails), jumping to exit frees only the temporary
-configs buffer. dt_to_map_one_config() does not call dt_free_map() when
-dt_node_to_map() returns a negative error, so pinctrl_utils_free_map() is
-needed on the error path.
+This block takes an external reference clock and provides audio PLLs, yet
+#clock-cells is omitted and forbidden by additionalProperties: false.
+Without it, DT consumers cannot reference the PLLs via clocks phandles,
+which forces hardcoded clock names and creates DT ABI churn later.
 
->  static const struct pinctrl_ops berlin_pinctrl_ops =3D {
-
-[Severity: Low]
-Now that PINCTRL_BERLIN selects GENERIC_PINCONF, can
-berlin_pinctrl_ops.dt_node_to_map use pinconf_generic_dt_node_to_map_group()
-directly instead of maintaining berlin_pinctrl_dt_node_to_map()?
-
-The core helper already handles group-based mux and generic pinconf mapping
-with exact map reservation and pinctrl_utils_free_map() cleanup on failure.
+> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
+cpu-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl26=
+10-cpu-syscon.yaml
+> new file mode 100644
+> index 0000000000000..25af41f158e0e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-cpu-sys=
+con.yaml
+> @@ -0,0 +1,58 @@
 
 [ ... ]
 
-> @@ -177,6 +216,186 @@ static const struct pinmux_ops berlin_pinmux_ops =
-=3D {
->  	.set_mux		=3D &berlin_pinmux_set,
->  };
-> =20
-> +static int berlin_pinconf_group_get(struct pinctrl_dev *pctrl_dev,
-> +				    unsigned int group, unsigned long *configs)
-> +{
-> +	enum pin_config_param param =3D pinconf_to_config_param(*configs);
-> +	struct berlin_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctrl_dev);
-> +	const struct berlin_desc_group *group_desc =3D pctrl->desc->groups + gr=
-oup;
-> +	bool enabled;
-> +	u32 val;
-> +	int ret;
-> +	u8 conf_bits =3D group_desc->conf_bits;
+> +$id: http://devicetree.org/schemas/soc/synaptics/syna,sl2610-cpu-syscon.=
+yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +	if (!conf_bits)
-> +		return -EOPNOTSUPP;
+> +title: Synaptics SL2610 CPU clock controller
 
-[Severity: Medium]
-Should berlin_pinconf_group_get() and berlin_pinconf_group_set() return
--ENOTSUPP instead of -EOPNOTSUPP here and in their default branches?
+[Severity: Low]
+As reported by Krzysztof Kozlowski on v2 [1], should
+syna,sl2610-cpu-syscon.yaml and syna,sl2610-avio-syscon.yaml be placed
+under Documentation/devicetree/bindings/clock/ instead of bindings/soc/?
 
-struct pinconf_ops requires -ENOTSUPP for unsupported configurations, and
-pinconf_generic_dump_one() only treats -EINVAL and -ENOTSUPP as legal
-errors. Because berlin_confops is registered unconditionally with
-is_generic =3D true, reading debugfs pinconf-groups prints
-"ERROR READING CONFIG SETTING" for unsupported parameters and for every
-group on older Berlin/AS370 SoCs where conf_bits is 0.
+Unlike the multi-function SoC and MCU syscon bindings, both schemas describe
+dedicated clock/PLL controllers.  Moving them to bindings/clock/ (or
+documenting any non-clock syscon roles in their titles and descriptions)
+avoids path and $id churn later.
+
+> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
+mcu-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl26=
+10-mcu-syscon.yaml
+> new file mode 100644
+> index 0000000000000..9902908a57988
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-mcu-sys=
+con.yaml
+> @@ -0,0 +1,97 @@
 
 [ ... ]
 
-> +	case PIN_CONFIG_BIAS_DISABLE:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D !(val & PINCFG_PE_10BIT);
-> +		else
-> +			enabled =3D !(val & (PINCFG_PD_8BIT | PINCFG_PU_8BIT));
-> +		val =3D 0;
-> +		break;
-> +	case PIN_CONFIG_BIAS_PULL_DOWN:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) =3D=3D PINCFG=
-_PE_10BIT;
-> +		else
-> +			enabled =3D val & PINCFG_PD_8BIT;
-> +		val =3D enabled ? 1 : 0;
-> +		break;
-> +	case PIN_CONFIG_BIAS_PULL_UP:
-> +		if (conf_bits =3D=3D 10)
-> +			enabled =3D (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) =3D=3D
-> +				  (PINCFG_PE_10BIT | PINCFG_PS_10BIT);
-> +		else
-> +			enabled =3D val & PINCFG_PU_8BIT;
-> +		val =3D enabled ? 1 : 0;
-> +		break;
-
-[Severity: Low]
-Should these 10-bit bias cases also check PINCFG_SPU_10BIT?
-
-berlin_pinconf_group_set() includes and clears PINCFG_SPU_10BIT alongside
-PINCFG_PE_10BIT and PINCFG_PS_10BIT on bias writes, but
-berlin_pinconf_group_get() ignores it. If reset defaults or firmware leave
-PINCFG_SPU_10BIT set before a kernel write, reading pinconf-groups can
-misreport the pad as bias-disabled or pull-down instead of pull-up.
-
-> +	case PIN_CONFIG_DRIVE_STRENGTH:
-> +		enabled =3D true;
-> +		if (conf_bits =3D=3D 10)
-> +			val =3D FIELD_GET(PINCFG_DS_10BIT, val);
-> +		else
-> +			val =3D FIELD_GET(PINCFG_DS_8BIT, val);
-> +		break;
+> +patternProperties:
+> +  '-(pmux|pins)$':
+> +    type: object
+> +    description: Pin group mux and electrical configuration.
+> +    allOf:
+> +      - $ref: /schemas/pinctrl/pinmux-node.yaml#
+> +      - $ref: /schemas/pinctrl/pincfg-node.yaml#
+> +    properties:
+> +      groups:
+> +        $ref: /schemas/types.yaml#/definitions/string-array
+> +      function:
+> +        $ref: /schemas/types.yaml#/definitions/string
+> +      bias-pull-up:
+> +        description: |
+> +          Enable the default pull-up with a boolean or 1, or disable it =
+with 0.
+> +          Pull resistance is not selectable.
+> +        oneOf:
+> +          - type: boolean
+> +          - $ref: /schemas/types.yaml#/definitions/uint32
+> +            enum: [0, 1]
+> +      bias-pull-down:
+> +        description: |
+> +          Enable the default pull-down with a boolean or 1, or disable i=
+t with 0.
+> +          Pull resistance is not selectable.
+> +        oneOf:
+> +          - type: boolean
+> +          - $ref: /schemas/types.yaml#/definitions/uint32
+> +            enum: [0, 1]
 
 [Severity: Medium]
-Does PIN_CONFIG_DRIVE_STRENGTH need conversion between milliamps and the raw
-3-bit/4-bit DS register field in berlin_pinconf_group_get() and
-berlin_pinconf_group_set()?
+Should bias-pull-up and bias-pull-down be restricted to type: boolean here
+and in syna,sl2610-soc-syscon.yaml (including dropping bias-pull-up =3D <1>
+from its example)?
 
-Both PIN_CONFIG_DRIVE_STRENGTH and pincfg-node.yaml define drive-strength in
-mA, and pinconf_generic_dump_one() prints the returned value with an mA
-unit. Passing the raw selector through directly reports values like 0 mA in
-debugfs, rejects valid mA values above 15 (or 7 for 8-bit pads) with
--EINVAL, and risks locking raw register selectors into the SL2610 DT ABI.
+In pincfg-node.yaml, the optional uint32 argument specifies pull resistance
+in Ohms on hardware that supports selectable resistance, while disabling
+bias uses bias-disable.
+
+Both pincfg-node.yaml and parse_fw_cfg() also treat all bias properties as
+mutually exclusive regardless of value, so redefining 0/1 as a toggle
+conflicts with generic DT semantics and fails if combined with another bias
+property.
+
+> +    required:
+> +      - groups
+> +      - function
+> +    unevaluatedProperties: false
+
+[Severity: Medium]
+Can this pin configuration subnode (and the identical one in
+syna,sl2610-soc-syscon.yaml) list only the supported properties with
+additionalProperties: false instead of unevaluatedProperties: false?
+
+Using unevaluatedProperties: false against pinmux-node.yaml and
+pincfg-node.yaml lets dtbs_check silently accept unsupported properties that
+berlin_pinconf_group_set() rejects with -EOPNOTSUPP, while leaving supported
+pad properties like drive-strength and slew-rate unconstrained.
+
+Also, groups and function redundantly restate $ref types already inherited
+from pinmux-node.yaml.
+
+[ ... ]
+
+> diff --git a/include/dt-bindings/clock/syna,sl2610.h b/include/dt-binding=
+s/clock/syna,sl2610.h
+> new file mode 100644
+> index 0000000000000..c563a2b5ed064
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/syna,sl2610.h
+> @@ -0,0 +1,131 @@
+
+[ ... ]
+
+> +#define CLK_APBDMA		62
+> +#define SL2610_CLK_MAX		63
+> +
+> +/* cpuss */
+> +#define CLK_CPU0		0
+> +#define CLK_CPU1		1
+> +#define CLK_DSU			2
+> +#define SL2610_CPU_CLK_MAX	3
+
+[Severity: Low]
+Should SL2610_CLK_MAX and SL2610_CPU_CLK_MAX be dropped from this DT binding
+header and kept internal to the clock driver?
+
+Neither macro is a hardware clock specifier ID, and exposing driver array
+sizes in the binding header means adding any clock ID later breaks the
+stable DT ABI.
+
+[1] https://lore.kernel.org/r/20261123-bold-neat-albatross-e92a2b@quoll
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D4
+3-1-jszhang@kernel.org?part=3D5
