@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398883;
-	b=qAuehaU/ijrrHZUcvkYr2ZjcDWIQrb5Bl1hyPwVjEdJSalTvvJXzlpA6KvhIo2QvEPE/
-	 6/MZB57tmALAM/bPaL6CTlyXgaYuPP940du8vjbesSspmEq2i9kX5HRGe79mTXXLIL5gm
-	 TfAmx2dfec7/5habZzFNJHvov5B0iwZzawzvoeq17SZ6i5qbuGAEK0qKKYu3VmyinVCJr
-	 /7CMv4ZslkWmaKPMvXOoiNqexVlSIzvrHp2gsZ8eFft2kd7pOkapewnVUAAVNgUChZ056
-	 JyCNT5RJuIMhRU8ND46MbHsHZT98uONZZYezNUSEChNs4k53SMdwsm/aFdEgG1mcopw==
+	t=1796399926;
+	b=tN49PxJR4OwA9g4j8OMh9F6rAL352EeEEDTUW6nFuWTMFy2z3uwcVQl2oA1Zf/Yx7oaw
+	 sTO5bqHQxlHbmfD47vT4woQ0C82lXiKxd1Fn6e9d28p0KFY4f3GrilqOC693tClweQDYe
+	 gVduT/1gJ+ka2mSADB+Y68W5SXmxYcmUYE1mynNMzcpYU666aXxsjhF0vJov8AGhpSWyv
+	 91Vaqb+WfIR4xGk/fY+t5CM9Z5bafONNq2ESIQNQB7aHXffLhkb7lTWDB0+Y19gCrKvmE
+	 tiuCfyz30f8AUJZp9ZUs0BP7S8OQSsCHJOnuTcvzvjdjZEVgjYC4v/3FzlQCZS7/r6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399926;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=d3awRhXH3/NJwC+odg12Bxn1B3rq11ayPVB8XraZ0tw=;
-	b=44bFTLtgjceqylr6iKZ3kywdm8BCB8OwmNbCYBCnv9hGkPNOvSnWWYH6+gx8qr1r2Oto
-	 vcNuHiWTGhLHIqGAmGXOe46ibgBtzOlXU8281Q0Yw1NGikUs8cRt7XmcbEtuSC9YFnRfq
-	 rg40qlXdqgADE2TaEfzQ/UDadyd9x7W42K9GDFdOOzx/fcDQtm8NLkHXDqGrcVEJBPZD2
-	 CxpuhxbOUoPGZzuDD4hYO8HpBX9fgkBIesvP5humXzqWNXdOy+PQHF0+iY5UGX+/U3rnC
-	 FK4BM186nkmsFF6Nw0OWK4++D3PdaDMf417prOzNS02lN1Xs6hm8gLwl6c9t092/vaQ==
+	bh=B00npC94IVlivUoK1Kp3/ZwqNktKwFnoBpt3thtcr/M=;
+	b=m9N9EiWRL1tUXoA4Y6dRAYQhpmP5c5Ed/4UZSgwYgL8VH7CUa8W/eOCt7sh1Axc/gRtI
+	 2p8HlsZkDImKp4Bv18qlWObcEOvk1xlvT0kSiA80ruIro+UpsS2HhJKU+kXu7VmEg9mOg
+	 Q3zlS4Nw93MRnUnSLHtyYkd8KuJlo3kPMO2P/wkNwT6/yvbZrPS0JU11Z/cs/vh9+3O1a
+	 0mYpBBS0xCDUc67X6wy/hA1pLMFQsgaF/cs6rmfXQI5x8K+YcFL58R3vuDGWyFh+F4y5V
+	 ec5lu2UqgzktSMI/WXt5yn4i4tqXSuC7yPmQ4UaZTRY/zzLR+3zIT5O5jiTq56IjFIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dcw1569K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3Nb7ccg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F7C606A333;
-	Fri,  4 Dec 2026 15:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77E3606A322;
+	Fri,  4 Dec 2026 15:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dcw1569K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5BB1F00935;
-	Fri,  4 Dec 2026 15:41:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3Nb7ccg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08A81F000C2;
+	Fri,  4 Dec 2026 15:58:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398883;
-	bh=d3awRhXH3/NJwC+odg12Bxn1B3rq11ayPVB8XraZ0tw=;
+	s=k20260515; t=1796399926;
+	bh=B00npC94IVlivUoK1Kp3/ZwqNktKwFnoBpt3thtcr/M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Dcw1569Kwml3Sro3/KDXmcaY3hjqnMm5PttJTnMrfrloEbu9stldM0ZivAdB3Cmim
-	 TldjkY1N/Rjd+WUwS4jDRtQtmlUvqDIbvoAocj0xunE/XygEtlDJvb+nlW+3ZJFISX
-	 isqG3ut1jM8F+kKJ9Pczhcsg+ZtBDpwG74KKwGh0FYHKfeaJmAR7632Zbs+rYrTPWX
-	 YOMpvlsy43hvRqjPjXP3gYzLFinMr/rSO/Mc8oGOt4mNjv9cMTI/6tZn1jtlLQHtTx
-	 Q6mlJGz8DN8sYmyNG+PUkgdWK+OdIeqEX2wG8GTpAuXZ2ijHCuKKElexPdo5e+JCMh
-	 Xdp/cdgKGGhCA==
-Message-ID: <sashiko-outbox-250125@kernel.org>
+	b=n3Nb7ccgKx0jHSD3j0yHndtojdmsEdx7KoX5a3WiYBkibasLSqmJWUilEmdoo1Qkb
+	 l2N/5rxq+xRe3//L+sgpJ+Nf/EFY/3QPvjhBJ7J15/TKF5jivevvNWCl20Heupia3l
+	 6c1bnmHCSV0l7hOSEL1CvFF8jtzFf5mYdkM79IttR5XN/tAfQkNsdEsMfUS5LVbocz
+	 BhIGt2oMD5YFK5uGApmuMQ5dQvp5iIzWngs5oL5l3mxHwuRW+yD+ubnL7hYQVVCHfI
+	 NsoOXj400bPV3is3F9ubXKWNQx2Wov3LfHh2bPv0MtRpcvoXDus6+GDC+Xw/fJUMN+
+	 9X6l4AnuyyZXA==
+Message-ID: <sashiko-outbox-250145@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 05/13] dt-bindings: soc: synaptics: add SL2610 system
- controllers
+Subject: Re: [PATCH v4 06/13] mfd: synaptics: add SL2610 system controller
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jisheng Zhang" <jszhang@kernel.org>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-6-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-7-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-6-jszhang@kernel.org>
+ <20261204140732.31223-7-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:41:22 +0000
+Date: Fri, 04 Dec 2026 15:58:45 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -63,190 +63,114 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] dt-bindings: soc: synaptics: omit #clock-cells in
-  syna,sl2610-avio-syscon
-- [Medium] dt-bindings: soc: synaptics: overly permissive pinconf
-  subnode schemas
-- [Medium] dt-bindings: synaptics: redefine bias-pull-up/down Ohm arg as
-  0/1 toggle
-- [Low] dt-bindings: clock: sl2610: driver-internal MAX count macros in
-  ABI header
-- [Low] dt-bindings: soc: synaptics: place CPU and AVIO clock bindings
-  under clock/
+- [Medium] mfd: sl2610-syscon: unchecked NULL from
+  device_get_match_data() in probe
+- [Low] mfd: sl2610-syscon: single-function AVIO and CPU blocks wrapped
+  in MFD
+- [Low] mfd: sl2610-syscon: pass enum ID instead of mfd_cell arrays in
+  match data
+- [Low] mfd: sl2610-syscon: commit subject violates MFD prefix and
+  capitalization
+- [Low] mfd: sl2610-syscon: mfd_cell arrays in match data and unchecked
+  dereference
 --
 
-commit ee4f371b16e854cca706c6c17171162fafc77e8d
+commit 7c12564f7c07b048184bd552b6f9d7507c32b275
 Author: Jisheng Zhang <jszhang@kernel.org>
 
-dt-bindings: soc: synaptics: add SL2610 system controllers
+mfd: synaptics: add SL2610 system controller support
 
-This commit adds Device Tree binding schemas for the Synaptics SL2610 AVIO,
-CPU, MCU, and SoC system control blocks, along with their clock and reset ID
-headers.
+This patch adds an MFD driver for Synaptics SL2610 system controller
+blocks to register platform devices for their clock, reset and pin
+controller sub-functions.
 
-> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
-avio-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2=
-610-avio-syscon.yaml
-> new file mode 100644
-> index 0000000000000..92e64f53524cc
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-avio-sy=
-scon.yaml
-> @@ -0,0 +1,44 @@
-
-[ ... ]
-
-> +description: |
-> +  The SL2610 AVIO system control block contains the audio PLLs. The
-> +  external reference clock supplies the PLL input. This binding does not
-> +  expose clock specifiers for this block.
-
-[ ... ]
-
-> +additionalProperties: false
-
-[Severity: Medium]
-Should this binding expose #clock-cells for the audio PLL outputs?
-
-This block takes an external reference clock and provides audio PLLs, yet
-#clock-cells is omitted and forbidden by additionalProperties: false.
-Without it, DT consumers cannot reference the PLLs via clocks phandles,
-which forces hardcoded clock names and creates DT ABI churn later.
-
-> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
-cpu-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl26=
-10-cpu-syscon.yaml
-> new file mode 100644
-> index 0000000000000..25af41f158e0e
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-cpu-sys=
-con.yaml
-> @@ -0,0 +1,58 @@
-
-[ ... ]
-
-> +$id: http://devicetree.org/schemas/soc/synaptics/syna,sl2610-cpu-syscon.=
-yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Synaptics SL2610 CPU clock controller
+> mfd: synaptics: add SL2610 system controller support
 
 [Severity: Low]
-As reported by Krzysztof Kozlowski on v2 [1], should
-syna,sl2610-cpu-syscon.yaml and syna,sl2610-avio-syscon.yaml be placed
-under Documentation/devicetree/bindings/clock/ instead of bindings/soc/?
+MFD commit subjects follow the "mfd: <driver>: <Capitalized description>"
+format.  For this driver, that would be "mfd: sl2610-syscon: Add Synaptics
+SL2610 system controller support".
 
-Unlike the multi-function SoC and MCU syscon bindings, both schemas describe
-dedicated clock/PLL controllers.  Moving them to bindings/clock/ (or
-documenting any non-clock syscon roles in their titles and descriptions)
-avoids path and $id churn later.
-
-> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
-mcu-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl26=
-10-mcu-syscon.yaml
+> diff --git a/drivers/mfd/sl2610-syscon.c b/drivers/mfd/sl2610-syscon.c
 > new file mode 100644
-> index 0000000000000..9902908a57988
+> index 0000000000000..c6fc2955ac0de
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-mcu-sys=
-con.yaml
-> @@ -0,0 +1,97 @@
+> +++ b/drivers/mfd/sl2610-syscon.c
+> @@ -0,0 +1,84 @@
 
 [ ... ]
 
-> +patternProperties:
-> +  '-(pmux|pins)$':
-> +    type: object
-> +    description: Pin group mux and electrical configuration.
-> +    allOf:
-> +      - $ref: /schemas/pinctrl/pinmux-node.yaml#
-> +      - $ref: /schemas/pinctrl/pincfg-node.yaml#
-> +    properties:
-> +      groups:
-> +        $ref: /schemas/types.yaml#/definitions/string-array
-> +      function:
-> +        $ref: /schemas/types.yaml#/definitions/string
-> +      bias-pull-up:
-> +        description: |
-> +          Enable the default pull-up with a boolean or 1, or disable it =
-with 0.
-> +          Pull resistance is not selectable.
-> +        oneOf:
-> +          - type: boolean
-> +          - $ref: /schemas/types.yaml#/definitions/uint32
-> +            enum: [0, 1]
-> +      bias-pull-down:
-> +        description: |
-> +          Enable the default pull-down with a boolean or 1, or disable i=
-t with 0.
-> +          Pull resistance is not selectable.
-> +        oneOf:
-> +          - type: boolean
-> +          - $ref: /schemas/types.yaml#/definitions/uint32
-> +            enum: [0, 1]
-
-[Severity: Medium]
-Should bias-pull-up and bias-pull-down be restricted to type: boolean here
-and in syna,sl2610-soc-syscon.yaml (including dropping bias-pull-up =3D <1>
-from its example)?
-
-In pincfg-node.yaml, the optional uint32 argument specifies pull resistance
-in Ohms on hardware that supports selectable resistance, while disabling
-bias uses bias-disable.
-
-Both pincfg-node.yaml and parse_fw_cfg() also treat all bias properties as
-mutually exclusive regardless of value, so redefining 0/1 as a toggle
-conflicts with generic DT semantics and fails if combined with another bias
-property.
-
-> +    required:
-> +      - groups
-> +      - function
-> +    unevaluatedProperties: false
-
-[Severity: Medium]
-Can this pin configuration subnode (and the identical one in
-syna,sl2610-soc-syscon.yaml) list only the supported properties with
-additionalProperties: false instead of unevaluatedProperties: false?
-
-Using unevaluatedProperties: false against pinmux-node.yaml and
-pincfg-node.yaml lets dtbs_check silently accept unsupported properties that
-berlin_pinconf_group_set() rejects with -EOPNOTSUPP, while leaving supported
-pad properties like drive-strength and slew-rate unconstrained.
-
-Also, groups and function redundantly restate $ref types already inherited
-from pinmux-node.yaml.
-
-[ ... ]
-
-> diff --git a/include/dt-bindings/clock/syna,sl2610.h b/include/dt-binding=
-s/clock/syna,sl2610.h
-> new file mode 100644
-> index 0000000000000..c563a2b5ed064
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/syna,sl2610.h
-> @@ -0,0 +1,131 @@
-
-[ ... ]
-
-> +#define CLK_APBDMA		62
-> +#define SL2610_CLK_MAX		63
-> +
-> +/* cpuss */
-> +#define CLK_CPU0		0
-> +#define CLK_CPU1		1
-> +#define CLK_DSU			2
-> +#define SL2610_CPU_CLK_MAX	3
+> +struct sl2610_syscon_data {
+> +	const struct mfd_cell *cells;
+> +	unsigned int num_cells;
+> +};
 
 [Severity: Low]
-Should SL2610_CLK_MAX and SL2610_CPU_CLK_MAX be dropped from this DT binding
-header and kept internal to the clock driver?
+Is this wrapper struct needed?  New MFD drivers avoid passing mfd_cell
+arrays via match-table .data; storing a non-zero enum ID in .data and
+switching in sl2610_syscon_probe() avoids both these wrappers and the
+unchecked match-data dereference on non-OF binds.
 
-Neither macro is a hardware clock specifier ID, and exposing driver array
-sizes in the binding header means adding any clock ID later breaks the
-stable DT ABI.
+[ ... ]
 
-[1] https://lore.kernel.org/r/20261123-bold-neat-albatross-e92a2b@quoll
+> +static const struct mfd_cell sl2610_avio_cells[] =3D {
+> +	MFD_CELL_NAME("sl2610-avio-clk"),
+> +};
+> +
+> +static const struct mfd_cell sl2610_cpu_cells[] =3D {
+> +	MFD_CELL_NAME("sl2610-cpu-clk"),
+> +};
+
+[Severity: Low]
+Should the AVIO and CPU blocks be handled by this MFD driver at all?
+
+Both blocks only instantiate a single clock child, and their DT bindings
+describe single-function clock controllers rather than multi-function
+devices.  The clock driver can match syna,sl2610-avio-syscon and
+syna,sl2610-cpu-syscon directly while keeping generic syscon access.
+
+The commit message also states that each block implements clock, reset and
+pin controller devices, which does not hold for AVIO and CPU.
+
+[ ... ]
+
+> +static int sl2610_syscon_probe(struct platform_device *pdev)
+> +{
+> +	const struct sl2610_syscon_data *data =3D device_get_match_data(&pdev->=
+dev);
+> +
+> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
+> +				    data->cells, data->num_cells, NULL, 0, NULL);
+> +}
+
+[Severity: Medium]
+Can device_get_match_data() return NULL here and cause a NULL pointer
+dereference on data->cells?
+
+sl2610_syscon_driver does not set suppress_bind_attrs, so binding a
+non-OF platform device via sysfs driver_override and bind invokes
+sl2610_syscon_probe() without an OF match.  Checking if (!data) and
+returning -ENODEV prevents the oops.
+
+> +
+> +static const struct of_device_id sl2610_syscon_of_match[] =3D {
+> +	{ .compatible =3D "syna,sl2610-soc-syscon", .data =3D &sl2610_soc_data =
+},
+> +	{ .compatible =3D "syna,sl2610-mcu-syscon", .data =3D &sl2610_mcu_data =
+},
+> +	{ .compatible =3D "syna,sl2610-avio-syscon", .data =3D &sl2610_avio_dat=
+a },
+> +	{ .compatible =3D "syna,sl2610-cpu-syscon", .data =3D &sl2610_cpu_data =
+},
+> +	{ }
+> +};
+
+[Severity: Low]
+Should sl2610_syscon_of_match store enum or integer IDs in .data instead
+of pointers to mfd_cell wrapper structs?  MFD convention for new drivers
+is to put an ID in .data and pick the static const mfd_cell array with a
+switch in probe.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D5
+3-1-jszhang@kernel.org?part=3D6
