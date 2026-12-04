@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405955;
-	b=aZnWE8V0GOGjH2IECPUcuzHuZXFG6STSB0W7qGET337qdZyiWHXGXXyBEye6P1dDQIxV
-	 KT2BEvEX0WviY9TDibNMm66Ab6IS5wgV/rCIz+sdmbnUD9HB0zbfG8W9rUI5QEMA0aInB
-	 nzn5J147exgAFQ8od+o08Gh9TaeijQvx/4Mc6RfI0qyrcbsCocE7LK+pgABm0rgZaBYIU
-	 kNeEx5nlswm2FnRaHaozvgPq7LP1VV00YqUZAmrksZVOauD1UZoBZqtE73HBeytfjGrbz
-	 Qk4NyASJJv3GZqlRGgpN2GqbqsnLCh5WNIrIKdWADJl9/nCSiY+koBzD8NXXwS8JN/w==
+	t=1796406030;
+	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
+	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
+	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
+	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
+	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405955;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=c73jSv+Ca4ie5A74ZvoUfETk7Nxw7mDiMfVsFJ6CuG8=;
-	b=OXOnISL2Us1QvsHr9EOCXxMFiENMsi9neQvJUoRL1tydHtGJt3+7Tk4JKbrUa/zGzffL
-	 G0hG55nocVHT87Ro22L82JsBHV/P63j/5TZYOnxmhn8ivrUA7APaCcn2giQZsKr0RrbGa
-	 bDVzjaA6TdZ77yFkg/DHPnqbXagyVTs8IlPG0374BCLBhLO/Aa6hg7FW1arcaw8M3dGUb
-	 0kYA09hjXngtwIP3tyOuesqnAZdRgFxjQ5us5Eh4buIqG/f6SFYztX7upVDF/r/UcvPxT
-	 39wzQd4xZD6e+5iYVcRRJfe66NWZgLoLkuCaPUxQN1ETDvW2TIz6jmCSN1qWtu2OLPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
+	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
+	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
+	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
+	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N74URSAa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735C4606A322;
-	Fri,  4 Dec 2026 17:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
+	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N74URSAa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0E1A1F00936;
-	Fri,  4 Dec 2026 17:39:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
+	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405955;
-	bh=c73jSv+Ca4ie5A74ZvoUfETk7Nxw7mDiMfVsFJ6CuG8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N74URSAaOef0QVKBdCH2J4QSFW6E11CaRGgdhRTvTJJZ5qfirWxf8WXknipi/KH0w
-	 /JdobQSAl6awwWvg80KrMyfJInAzgj4KphWHc0pEUE/z8J+v5YQ+UcYHI6ixNoNzdR
-	 1CmHBpNAvUTu47ExgbYsePUhROssk+BjH5gd1eGcCrkzXHf8xMg8zNgKrtSjja5jmZ
-	 UJQQ7GTrDu7VOVVM2Lxs8YjabD0EHScLDChfntWSyVaBjrINdqMCGxlCASINPvzPLK
-	 sCXelzCscXlG653WMmM/E52/UF7SSX4eKIDjVSzLggv/GgmYp0M1oFl5Nvj8Is3hBo
-	 i/gAJL6/YMnhg==
-Message-ID: <sashiko-outbox-250330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 10/13] clk: berlin: add Synaptics SL2610 clocks and
- PLLs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-11-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-11-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:39:14 +0000
+	s=k20260515; t=1796406030;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
+	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
+	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
+	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
+	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
+	 c12A3oehcgwOA==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,241 +48,148 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:40:13 +0100
+Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
+ default
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
+ <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
+ <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
+ Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
+ <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
+ <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
+ <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
+ <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
+ <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
+ Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
+ <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
+ "Mathieu Poirier" <mathieu.poirier@linaro.org>,
+ <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
+ "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
+ <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
+ Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
+ <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
+ <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
+ Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
+ "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
+ <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
+ <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
+ Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
+ "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
+ "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
+ <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
+ Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
+ "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
+ =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
+ Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
+ "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
+ <xinmengs@nvidia.com>, <qat-linux@intel.com>,
+ <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
+ "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
+ "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
+ "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
+ <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+ <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
+ <s.nawrocki@samsung.com>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] clk: berlin: hardcoded osc parent breaks ge0 and ge1 ptp
-  refclks
-- [Medium] clk: berlin: IRQ-unsafe sl_sysmgr_gateclk_lock risks hardirq
-  deadlock
-- [Medium] clk: berlin: external clk_hw stored in clk_parent_data.hw
-- [Medium] clk: berlin: unchecked platform_get_device_id() in
-  sl2610_clks_probe()
-- [Low] clk: berlin: misspelled gate clock names apbuart3lck and
-  apbi2c1lck
-- [Low] clk: berlin: unused SL2610_APLL macro and struct forward
-  declarations
-- [Low] clk: berlin: ARCH_BERLIN gate in drivers/clk/Makefile breaks
-  COMPILE_TEST
-- [Low] clk: berlin: dereference of dev before NULL check in
-  sl2610_pll_register()
---
+On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
+> Danilo Krummrich wrote that he expects a stable branch won't be needed
+> and just taking the whole patch set via driver-core should be fine. I'd
+> give him the responsibility to judge if the patches without maintainer
+> feedback should be picked, too. If you're such a maintainer, an ack
+> would be helpful for sure. That would be:
 
-commit b1f80cb9b6c334b2a4faa23585bae12adc210391
-Author: Jisheng Zhang <jszhang@kernel.org>
+On this point, I think it makes sense to provide some general context.
 
-clk: berlin: add Synaptics SL2610 clocks and PLLs
+For a treewide series that is a consequence of a subsystem API change, and =
+given
+that the changes are sufficiently trivial or purely mechanical, it should
+usually be fine if not all of the patches have explicit ACKs (and as always=
+ this
+is also a case by case consideration).
 
-This commit adds the Synaptics SL2610 PLL and clock controller drivers,
-registering the SoC, CPU, AVIO, and MCU clocks via MFD platform devices.
+In my opinion it is more important to make sure the underlying change (whic=
+h is
+often the more interesting one) has enough visibility to the other affected
+subsystems and drivers and that people have enough time to have the chance =
+to
+chime in.
 
-> diff --git a/drivers/clk/berlin/Kconfig b/drivers/clk/berlin/Kconfig
-> index 8f71d4c7a478b..88760ad0af5b9 100644
-> --- a/drivers/clk/berlin/Kconfig
-> +++ b/drivers/clk/berlin/Kconfig
-> @@ -5,3 +5,29 @@ config SL_COMMON_CLK
-> =20
->  config SL_SYSMGR_CLK
->  	bool
-> +
-> +config SL2610_PLL
-> +	tristate "Synaptics SL2610 PLL Driver"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	default n
-> +	help
-> +	  Support the integer and fractional PLL outputs used by the SoC,
-> +	  CPU and audio clock controllers on Synaptics SL2610 SoCs.
-> +
-> +	  To compile this driver as a module, choose M here. The module will
-> +	  be called sl2610-pll.
-> +
-> +config SL2610_CLK
-> +	tristate "Synaptics SL2610 Clock Driver"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	depends on OF && HAS_IOMEM
+IOW, the interesting part is not necessarily the one that touches another
+subsystem's files. This patch series is a great example of this: It is the =
+first
+patch of the series which touches driver-core code that is a change for eve=
+ry
+bus that uses the driver-core's driver_override feature, whereas the other =
+10
+patches are purely mechanical to preserve the existing behavior in some pla=
+ces.
 
-[Severity: Low]
-Will SL2610_PLL and SL2610_CLK actually be built when COMPILE_TEST is
-enabled without ARCH_BERLIN?
+That said, I do of course prefer to gather as many explicit ACKs as possibl=
+e and
+I usually send a few reminders before picking up treewide series (which the
+driver-core has regularly).
 
-drivers/clk/Makefile still gates descent into the directory on
-obj-$(CONFIG_ARCH_BERLIN) +=3D berlin/, so Kbuild silently skips
-drivers/clk/berlin/ when ARCH_BERLIN is disabled.  Switching that entry to
-obj-y +=3D berlin/ would also require gating the unconditional berlin2-*.o
-objects in drivers/clk/berlin/Makefile.
+(For this series, you already did this in your cover letters; thanks for do=
+ing
+this!)
 
-> diff --git a/drivers/clk/berlin/clk-sl2610.c b/drivers/clk/berlin/clk-sl2=
-610.c
-> new file mode 100644
-> index 0000000000000..b51d3523028de
-> --- /dev/null
-> +++ b/drivers/clk/berlin/clk-sl2610.c
+With regards to routing, my experience has been that (most) people consider=
+ it
+unnecessary noise to have to pick up trivial or mechanical changes that
+originate from another subsystem changing its API (contract).
 
-[ ... ]
+When I generalized the subsystem-specific driver_override implementations i=
+n the
+driver core, I offered to route the conversions through the corresponding
+subsystem trees, since some were not entirely trivial.
 
-> +	{ "apbuart3lck",	"apbcoreclk",	CLK_APBUART3,		13 },
-> +	{ "apbi2c0clk",		"apbcoreclk",	CLK_APBI2C0,		14 },
-> +	{ "apbi2c1lck",		"apbcoreclk",	CLK_APBI2C1,		15 },
+I remember that Linus questioned whether splitting them across those trees =
+had
+any advantage, given that they were adaptations to a driver-core interface
+change, and indeed, nobody seemed interested in picking them up themselves.
 
-[Severity: Low]
-apbuart3lck and apbi2c1lck appear to be typos for apbuart3clk and
-apbi2c1clk, which exposes misspelled names in debugfs and breaks any
-name-based lookup for those clocks.
+> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+>   Bjorn Helgaas <bhelgaas@google.com>
+>
+> - patch #7: vfio: Allow untainted use of driver_override
+>   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+>   given he is the author of the patch)
+>
+> - patch #8: uio: Allow untainted use of driver_override
+>   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+>
+> - patch #9: clk: imx: scu: Allow untainted use of driver_override
+>   Stephen Boyd <sboyd@kernel.org>
+>   Brian Masney <bmasney+clk@redhat.com>
+>   Jerome Brunet <jbrunet+clk@baylibre.com>
+>
+> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
+de
+>   Srinivas Kandagatla <srini@kernel.org>
+>
+> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+>   Liam Girdwood <lgirdwood@gmail.com>
+>   Mark Brown <broonie@kernel.org>
+>   Jaroslav Kysela <perex@perex.cz> (?)
+>   Takashi Iwai <tiwai@suse.com> (?)
 
-[ ... ]
+I'll pick this up soon and give it a few more days in driver-core-testing w=
+ith
+ACKs (and of course objections) still welcome.
 
-> +static const char * const ge_ptp_refclk_parent_names[] =3D {
-> +	"osc",
-> +	"apll0_outf",
-> +	"syspll1_out",
-> +	"syspll0_out",
-> +	"clk_mcu_axi",
-> +};
-
-[Severity: Medium]
-Can ge0_ptp_refclk and ge1_ptp_refclk end up orphaned at 0 Hz when parent
-index 0 is selected?
-
-The DT binding passes the external reference clock by phandle without
-requiring it to be globally named "osc".  In sl2611.dtsi, the fixed-clock
-node is named clock-osc without clock-output-names, so
-_of_fixed_clk_setup() registers it as "clock-osc" rather than "osc".
-Resolving the reference clock from dev->parent->of_node or using
-clk_parent_data would avoid the mismatch.
-
-[ ... ]
-
-> +static int sl2610_sysmgr_clk_setup(struct platform_device *pdev)
-> +{
-> +	return sl_sysmgr_clk_setup(pdev, sl2610_sysmgr_fixeds, ARRAY_SIZE(sl261=
-0_sysmgr_fixeds),
-> +				   sl2610_sysmgr_gates, ARRAY_SIZE(sl2610_sysmgr_gates),
-> +				   CLK_GATE_CTRL0,
-> +				   sl2610_sysmgr_clks, ARRAY_SIZE(sl2610_sysmgr_clks));
-> +}
-
-[Severity: Medium]
-Can registering these MCU gate clocks trigger a hardirq deadlock on
-sl_sysmgr_gateclk_lock?
-
-In drivers/clk/berlin/sl-sysmgr-clk.c, both sl_sysmgr_gateclk_enable() and
-sl_sysmgr_gateclk_is_enabled() acquire sl_sysmgr_gateclk_lock with plain
-guard(spinlock) without disabling interrupts.  Reading
-/sys/kernel/debug/clk/clk_summary calls sl_sysmgr_gateclk_is_enabled() in
-process context with IRQs enabled, which can deadlock if a hardirq enables
-a gate clock on the same CPU:
-
-clk_summary_show_one()
-  clk_core_is_enabled()
-    sl_sysmgr_gateclk_is_enabled()
-      guard(spinlock)(&sl_sysmgr_gateclk_lock)
-      <hardirq>
-        clk_enable()
-          sl_sysmgr_gateclk_enable()
-            guard(spinlock)(&sl_sysmgr_gateclk_lock)  <-- spins forever
-
-It also creates an ABBA lock inversion with CCF's global enable_lock across
-CPUs.  Using guard(spinlock_irqsave) in sl_sysmgr_gateclk_enable() (and
-either guard(spinlock_irqsave) or a lockless readl_relaxed() in
-sl_sysmgr_gateclk_is_enabled()) avoids the inversion.
-
-[ ... ]
-
-> +static int sl2610_clks_probe(struct platform_device *pdev)
-> +{
-> +	int (*clk_setup)(struct platform_device *pdev);
-> +
-> +	clk_setup =3D (void *)platform_get_device_id(pdev)->driver_data;
-> +
-> +	return clk_setup(pdev);
-> +}
-
-[Severity: Medium]
-Can platform_get_device_id(pdev) return NULL and cause a NULL pointer
-dereference here?
-
-If an unbound platform device is bound to sl2610-clk via sysfs
-driver_override, platform_match() returns early on
-device_match_driver_override() without calling platform_match_id(), leaving
-pdev->id_entry NULL.  Checking for a NULL id and returning -ENODEV prevents
-the oops.
-
-> diff --git a/drivers/clk/berlin/sl2610-pll.c b/drivers/clk/berlin/sl2610-=
-pll.c
-> new file mode 100644
-> index 0000000000000..62c5d2d19c362
-> --- /dev/null
-> +++ b/drivers/clk/berlin/sl2610-pll.c
-
-[ ... ]
-
-> +#define SL2610_APLL
-> +struct sl2610_pll {
-
-[Severity: Low]
-SL2610_APLL is an unused leftover macro.  In addition, sl2610-pll.h
-contains unused forward declarations for struct clk_hw_onecell_data and
-struct device_node.
-
-[ ... ]
-
-> +int sl2610_pll_register(struct device *dev, void __iomem *ctrl,
-> +			const char *out, const char *outf)
-> +{
-> +	struct device_node *np =3D dev->parent->of_node;
-> +	struct clk_parent_data parent =3D {};
-> +	struct clk_init_data init =3D {};
-> +	struct sl2610_pll *pll;
-> +	struct clk *input;
-> +	int ret;
-> +
-> +	if (!dev || !ctrl || !out || !outf)
-> +		return -EINVAL;
-
-[Severity: Low]
-Does the initializer for np dereference dev before the !dev check?
-
-Initializing np after validating dev (and dev->parent and np if defensive
-checking is intended) avoids the dead NULL check and prevents an oops if a
-caller ever passes a NULL dev.
-
-> +	input =3D of_clk_get(np, 0);
-> +	if (IS_ERR(input))
-> +		return dev_err_probe(dev, PTR_ERR(input),
-> +				     "failed to get PLL reference clock\n");
-> +	parent.hw =3D __clk_get_hw(input);
-> +	ret =3D devm_add_action_or_reset(dev, sl2610_pll_put_clk, input);
-> +	if (ret)
-> +		return ret;
-> +
-> +	pll =3D devm_kzalloc(dev, sizeof(*pll), GFP_KERNEL);
-> +	if (!pll)
-> +		return -ENOMEM;
-> +	pll->ctrl =3D ctrl;
-> +
-> +	init.name =3D out;
-> +	init.ops =3D &sl2610_pllout_ops;
-> +	init.parent_data =3D &parent;
-> +	init.num_parents =3D 1;
-> +	init.flags =3D CLK_GET_RATE_NOCACHE;
-> +	pll->pllout.init =3D &init;
-> +
-> +	ret =3D devm_clk_hw_register(dev, &pll->pllout);
-
-[Severity: Medium]
-Can storing __clk_get_hw(input) in parent.hw cause a use-after-free if the
-external reference clock provider is unregistered?
-
-clk_parent_data.hw is only valid for provider-internal clocks, and holding
-the struct clk from of_clk_get() does not prevent an external provider from
-unregistering and freeing its struct clk_hw.  On unregistration,
-clk_core_evict_parent_cache() clears entry->core while leaving entry->hw
-set, so a later clk_core_fill_parent_index() dereferences entry->hw->core
-on the freed clk_hw.  Since clk_hw_register() already attaches
-dev->parent->of_node, initializing parent with { .index =3D 0 } lets CCF
-resolve the DT parent directly without of_clk_get() or storing an external
-clk_hw pointer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D10
+Thanks,
+Danilo
