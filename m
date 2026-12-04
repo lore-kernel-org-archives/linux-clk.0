@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343488;
-	b=xN6AWtoLU1VycHaoDAxquQVmdh6BKDzHb4QnJ6SEBMfHGpskdIF4T/NrX/WJf9J9/KrI
-	 wLb2rpyoz+E0vP2n76cOMuZcXomBl4nDclsEueKpAHle0OWc+KEr96rYrsbe+n/qqjmSO
-	 i8RQid5AqANeuWLr07ACn5lxOAaVY4qHy/4EKMa0L4/5wW0iVI63/nSKuNPUBlWuz5JUk
-	 egGa9KFtz9L9gaGWaiHQ/1xdZ8gmmI4MbzzKNSPlzOoaQg2zg3DZxYCD1YRv1MhIPIRc0
-	 HHl/AQznzxgSlsfOwYsTX/QOl0NlACBiknzy0s3JuI6mdJPNxXLVtDSEnwWq1kNK+bg==
+	t=1796345322;
+	b=u9CzCmphm2rh6Dz8e1cNfNIJQnjrEiUIFWOaGx7VBF+RMQ6zgLWFU6VSQqHk14HFxOdb
+	 DOdASbGv/EJ2m7qB6Xjc+OpF8SbqBwNPgeOk/7/OYKye5w0VeBLoflO1NGjk0xjLNZUSG
+	 6xBvWPCjSWKMr2S3ZgWkcOZGpk2Rn0DUfTdo/bSKnIHisuxf65OWSWw9OlDfzn1FQvE5C
+	 5VZFul+HbF2qN34/YyCSi57sLMvweivATX8ZXbeq72LIeDkSVngiYVqre367OQJMZsVcU
+	 X2KPx1P9BhuIKHEhxP81dkKXouhNe3FOEgTkTIX5GXme0d9MvUTLHkZE7XHOUEkdcJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343488;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:To:Cc:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id:
-	 In-Reply-To:References;
-	bh=IN5oX0cDWCH3S7V5E3zkoJXEGmhbTbd+IaJ1IZew/AY=;
-	b=GkUSl3zmhHTCqdz34KPZiAk4pvJWXy+RicCUSa+I6DuH97CMiyL5vQUKoJZZ7wSyba0S
-	 dt+FC6C0lFGbukwPyMBa3CEd5SCbvMnhNGfaonLCPV1UmV8GXhbfOMKA225m83meMVBn8
-	 xHrChJ95IzNLFLA0j+Rp2FXtIBk+BOYJEEvPPps6mAiGdFO8Z2Iy9CVxvJPIs4JnP0FEt
-	 wrcQItSZhHABAQCi5jK4AWu/+g+O4LoudKQ1cwifpTXwX5tlThXnEsLROuy9+r/1ODdlm
-	 sbBe5zOHjQQk4P15q3lVDPeMShg3BgQuW7zbwdKzIbbTSNRlLFjQBEggoZJ0qI+Z3Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345322;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=Y688yjLtrzWFrL8iR3eN0r654RST/HHNP8tJTl5S43I=;
+	b=SVwx+zURwy+lKI+5vuKty2OD7jGMhbkt8NyRfTS5jvlqAib55C5pi+ligpRc0FFj4QBG
+	 X8N1h/aVSxnyVBClk/GtOWgD9VSeq3HI1J/cjcZwdyfvn9QFD4FxUSLe/MkmAfLC4mvHS
+	 lyikCVAHXwTZZh3XrqLBZ53idnT6MWZnJhVcunNgj8sy4TwEwZJjPhTypCqtC3b4gpgWt
+	 fG4SGf3u1DcQTva192Wnwfz7+IB04GMdk/N2GmX00QoWlXiyz5VOBKH2vyTlCDgKzqg6u
+	 Y+AtIlaqgkDYb8ecATmkORD2Yv0UAMPi+XOBzP/fh6+0/q47tm6iL/4Z5cpv3bqYkeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=lVXjk2qt;
-	arc=none smtp.remote-ip=95.215.58.58
-Received: from mta1.migadu.com (out-58.mta1.migadu.com [95.215.58.58])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixZUDFXp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA05606A32F
-	for <linux-clk@vger.kernel.org>; Fri,  4 Dec 2026 00:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA05606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537B2606A322;
+	Fri,  4 Dec 2026 00:48:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=lVXjk2qt
-X-Envelope-To: linux-clk@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4nnbaKxQaTLgvYoCPNe6XbdCFGSlfEhNBKtagRMP1ls=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343485; v=1; x=1796948285;
- b=lVXjk2qtw4oIW/0hmhzMXcL1EDW7hUIuf3IrQ7xlj/uEjns24LTszFqquHsXEQWhWDSrzuXB
- iDFsssnyVsBtFF5UkgAohWfESMSc0x5cTADj6Rw6J17JepdKNqZ/YrB58KOwBCkNB9GP2H9dzq9
- aGep8UyEPX0vazY0feHUnS165hzpdDdEKA3HGrqzUysHQKVz7sAq/pEloaXjMnal9yHlLpoeCul
- vY/sEEfJ/JeX4qKO7cxxvACo8zKrSBGDZ88aFrghrVWH++NPn778ua7HSQ0JcOIQ2oiU2FltxZu
- hZG2wLWRRvRF0Wcz4u3DHQFqwAvMJCJtwS+BEGguBh//w==
-X-Envelope-To: linux-clk@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b78d2cd71d4e1bf4;
-	Fri, 04 Dec 2026 00:18:05 +0000
-X-Mizu-Trace-ID: b78d2cd71d4e1bf4
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 11/11] clk: zynqmp: Assign .num before accessing .hws
-To: Junhui Liu <junhui.liu@pigmoral.tech>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
- Kees Cook <kees@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
- Changhuang Liang <changhuang.liang@starfivetech.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixZUDFXp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D6E1F00897;
+	Fri,  4 Dec 2026 00:48:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796345322;
+	bh=Y688yjLtrzWFrL8iR3eN0r654RST/HHNP8tJTl5S43I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ixZUDFXpOP/yIecmoU1gMKA83H5yOE6ua9tFm+a8OareqXnQi6dqHCGmK0E3KDSrR
+	 HetQHxGTU+k7em9NP/QnMsgDhTHtHPu1zwS5oWFPrwVLOT8YZQDpG1YNTYhvx64oKW
+	 Vd/ACSCkboB34MoPNR9iDj9SrWI34pFIwRbcFZXs+B7VwhEs9O/3wQxp1vdISvb11I
+	 HDktBCWZkLpM2wHYvrwcWtBOFtKyn1ciw4SQhpXIlAT12YRTYsO+G0oAEDpaKP5DYa
+	 1qBs6U+amvlIN0z0u/XAKnA1Zk32rWmiIwKbxJJuzcfmZWDxfd+jvhaUi7JO/hEv/M
+	 T+In9/FGee/ng==
+Date: Thu, 3 Dec 2026 19:48:36 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Joshua Covington <joshuacov@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrea della Porta <andrea.porta@suse.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	linux-clk@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] clk: allow a clk_hw to be registered again after
+ unregistering it
+Message-ID: <axIN5CQpNIX30a9y@x1g10>
+References: <20261124231751.83938-1-joshuacov@gmail.com>
+ <20261124231751.83938-2-joshuacov@gmail.com>
+ <179629359981.3767986.8254684000680163977.b4-review@b4>
+ <20261203151954.139565-1-joshuacov@gmail.com>
+ <179631580115.3767986.8710364303949635390.b4-reply@b4>
+ <20261203174218.142726-1-joshuacov@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -79,52 +69,30 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Thu, 03 Dec 2026 16:15:49 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-11-2b0e4e8d9ea6@cressey.dev>
-In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203174218.142726-1-joshuacov@gmail.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-hws[] is annotated with __counted_by(num), but zynqmp_register_clocks()
-fills it before zynqmp_clk_setup() sets num. The count is still zero
-with Clang 20 and 21, where kzalloc_flex() does not set it, and on v6.6
-to v6.19, which use kzalloc(). With __counted_by enabled,
-CONFIG_UBSAN_BOUNDS reports the accesses and CONFIG_UBSAN_TRAP makes the
-first one trap during probe.
+On Thu, Dec 03, 2026 at 05:42:18PM +0000, Joshua Covington wrote:
+> On Thu, Dec 03, 2026 at 05:36:41PM +0100, Jerome Brunet wrote:
+> > I'm not too the sure the WARN() condition is needed though.
+> > It is very late for such a consistency check and what it is checking should
+> > be guaranteed by the registration code, no ? Can't we just skip the check ?
+> 
+> Right. I took the check over from Brian's proposal, and it never
+> triggered in my testing, neither in the KUnit runs nor on the CM5.
+> 
+> __clk_register() sets both pointers and clears them again if the
+> registration fails, so for the clk returned by the registration the
+> check always passes. The only case it would catch is if
+> clk_unregister() is being called with some other clk of the same clock,
+> e.g. one from clk_hw_get_clk(), which clk_unregister() has never checked
+> for either.
+> 
+> Brian, unless you had a specific case in mind for it, I will drop it in
+> v4 and clear hw->core and hw->clk unconditionally.
 
-Set num right after the allocation.
+Yes that sounds good.
 
-Found by an LLM-assisted check of __counted_by users.
-
-Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ben Cressey <ben@cressey.dev>
----
- drivers/clk/zynqmp/clkc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
-index d62f1901d0ab5..88d1281c284b8 100644
---- a/drivers/clk/zynqmp/clkc.c
-+++ b/drivers/clk/zynqmp/clkc.c
-@@ -762,6 +762,7 @@ static int zynqmp_clk_setup(struct device_node *np)
- 	zynqmp_data = kzalloc_flex(*zynqmp_data, hws, clock_max_idx);
- 	if (!zynqmp_data)
- 		return -ENOMEM;
-+	zynqmp_data->num = clock_max_idx;
- 
- 	clock = kzalloc_objs(*clock, clock_max_idx);
- 	if (!clock) {
-@@ -772,7 +773,6 @@ static int zynqmp_clk_setup(struct device_node *np)
- 	zynqmp_get_clock_info();
- 	zynqmp_register_clocks(np);
- 
--	zynqmp_data->num = clock_max_idx;
- 	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, zynqmp_data);
- }
- 
-
--- 
-2.56.0
-
+Brian
