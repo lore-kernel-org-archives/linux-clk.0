@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388108;
-	b=zKmjtxViVtsySKtid4V5lwUbrP+L0VDWfFfpWRcU025nngzWJ79mxmAR0NOIglAnbO0a
-	 AOvD78UQW429rkEX8Xp+d2BPcrawrq+qvAiwdtCnDuBCYNv56gL/zFwRsTqe0sYaPvZCJ
-	 C8NAZ47WFpdyUa3KWaoIVZa8VB9Q3LeFTbLtVfTDAihqJV4HRNSXStmLjisTM5MpqqPV9
-	 JSAlkjEkrHl3mydwvQYVhvpUDrBq1nqIE7P7yw4PuOyGFNu82yYTEHUoQp0apJURZYu5Q
-	 9JZ5yhDmGdrqFo9z7+wGSJaQtwH5iG1wD9lm86C3g3UAavhsZfnNjHeEOcCpGFrB9OQ==
+	t=1796390188;
+	b=XJuHpXlN75llu+vvYyhsDKPQet8v+lBPR77ngmGPvPKRKUoF5sA4reUxvCRqdJBFXPc9
+	 aqCe8E4mPA3DdbGxagVzN9UNq53GiQzWP+AL7SXc6dbhj+yXqYiQP4/YtRb5tZ0zoPTxq
+	 0PbWhG/QFbV0SXiow2RcdX5uXscFRSaVQVR6WrrHXboMIjpB9kq+23lf8N/etqEGzNxjm
+	 lxouOumb4UP2QjDo2iCVMD5Yter+FiAhpNKl1DyGhwzX10J05ooZxTPCWMzQTena7snQS
+	 inuR7NlsbKBMb2V03MCza3L04UV1OP1dYi/tOdXVi1IJRwlig7EJN++wWfGEEZE6Yxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390188;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h8hvPj34rQwVSAH2TieJ1/EkqkqOKq1JqHnD9T7jLsI=;
-	b=fKL2uDAv5d7iGp5O52xIdxI1bnYRbr5JsPFJRs1ZsD76ENgdYwiXaZtYlQsT6GkeOCv0
-	 BVEBMF8nVjrchKcfJ/lXm2XWT2yEtQzF48q09pw2H2NOh/l5o+42dklE7xf3rshvvIxEi
-	 RFSqkLiD3jT8teXjR8E09XM7T4iunC49bewa5yKg3q2urKHk5nJ944O6vXTqKRWLlEA1D
-	 23dATeqKlLwhlPvE6TKJtDU5Q0HLf4s9zGsVgaDO95mHWygcua5A0VIY7QFZgFoiVwMr8
-	 rnFiujHZOEt99JXNf4J1dLAOggyOD6rldi/MDV7RQ0eSgPlpxgUMVrdchTogrOUoNBw==
+	bh=dOTnnfvl9m30HdAdkYxTW9AeeBfN2g9AQel43JbYQBo=;
+	b=fKIFGBAMceJmDmgfT1nWX9XHvaEyxJtn6YWiJrAJeaPwt+5PScQ/1/rF/T/vc+dV260w
+	 CXD24xYrieGOuweiCD5kUa7X6YVZ5VXqbX4thLqapQZMR/cYS6ZsgNcg9ELCYEAJGdw3v
+	 75QhfnjUHKwN61185SiFmqrSn4E0Aa8wqaycI8AVpRAIgNsvu0SAnNr4a7Zq+xN/Zpyhz
+	 lcz/mMhc5rcUbC9nvqF5lp9ndb4qflhnTpHLYCCZIC/BXpKgX8rm9CwusNQ9QS2Uk+0Ut
+	 B3etXW4UrutRGYxf1irycq9RBa6SQqoNHcWhl3F2mUNI3E8Gz2cZLcyY584IN6dGlDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdhTE+KS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fev8/LL9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C23606A322;
-	Fri,  4 Dec 2026 12:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A88606A322;
+	Fri,  4 Dec 2026 13:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdhTE+KS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21BC41F000C2;
-	Fri,  4 Dec 2026 12:41:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fev8/LL9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C501F000C2;
+	Fri,  4 Dec 2026 13:16:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388107;
-	bh=h8hvPj34rQwVSAH2TieJ1/EkqkqOKq1JqHnD9T7jLsI=;
+	s=k20260515; t=1796390187;
+	bh=dOTnnfvl9m30HdAdkYxTW9AeeBfN2g9AQel43JbYQBo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PdhTE+KSmXKwuuJ0iSk6CQOTA692vDMK6dNc+flCf7jPuNzumizGr91CZbWSNRQpd
-	 A4WQQ+5yUw7vrA03aw1JNuDmQqeqr9KZYEpVnTsmfsO9YhGuabpPGCr7XSFkVHE9kE
-	 /mlzAFjO8/HEUFOJ0MHCpX3UA0ZBGkIEQDedEEdsnXzoQy/GCQfhUcV3GUMzEZ1hC+
-	 duQf7DSoX9QlHCIOIAGoDdxFkzvTl6zK+04nnGaJdQGJUgHq6cj7gbRK+/yfkztfBB
-	 hQmRRDqF56nwmL+sCg3BC+Bhj7/9K0UbIDC1jy4pmTshdx9ZKOHS6yIPbyt5Vk9CeN
-	 QVphtHwFViNpw==
-Date: Fri, 4 Dec 2026 13:41:45 +0100
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Prashant Gaikwad <pgaikwad@nvidia.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Rosen Penev <rosenp@gmail.com>, linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
- provider failure
-Message-ID: <axK0ZvI1fnH-XuBL@orome>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-3-lee@kernel.org>
+	b=fev8/LL9oF7FhWvPRe+VJ1CbJF4WgcDpJ/iXV/mCSraXvsEwWWH9/tP6h2L8YFStV
+	 anNtUkv+alMhqWgEUHJwot3tnaZAcZ2WZstEJWNXL1p7XKrJ2817vZThlFEAP9rxWU
+	 BgEQumc5UqpUK4MZD2gc6L4FP+NMGmrJfsxWVfXlB7P/jzuWWbo2nxStGr2h4ngYbN
+	 M8u2XucShetB28vTPA0C4x6HBx0526GMz0/fAkD3Impl1O4L4ocSRaXR5smI2PdTAQ
+	 dQQiVQWjWOq+yHMZEhaXBQ1JzzzdltoncIo0YjhyZCg+RKyukvCJQHf+ARdVC/Y5By
+	 M9M6KwoYn2sXw==
+Date: Fri, 4 Dec 2026 07:16:25 -0600
+From: Rob Herring <robh@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
+	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+	arnd@arndb.de, gregkh@linuxfoundation.org, daniel@riscstar.com,
+	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
+	marex@nabladev.com, changhuang.liang@starfivetech.com,
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/4] dt-bindings: toshiba: introduce
+ toshiba,tc9564-clock.yaml
+Message-ID: <20261204131625.GA2353294-robh@kernel.org>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-2-elder@riscstar.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,64 +65,53 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tq5txyq53vylukww"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127192620.3443537-3-lee@kernel.org>
+In-Reply-To: <20261201160810.2422466-2-elder@riscstar.com>
 
+On Tue, Dec 01, 2026 at 10:08:06AM -0600, Alex Elder wrote:
+> Define the binding for the clock and reset controller present in the
+> Toshiba TC9564 SoC.
+> 
+> Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Alex Elder <elder@riscstar.com>
+> ---
+> v4: - Reset IDs are now defined in a separate header file
+>     - Clock and reset ID symbols now have a "TC9564_" prefix.
+>     - A missing space in a guard #endif has been added
+> 
+>  .../bindings/clock/toshiba,tc9564-clock.yaml  | 74 +++++++++++++++++++
+>  MAINTAINERS                                   | 15 ++++
+>  include/dt-bindings/clock/toshiba,tc9564.h    | 26 +++++++
+>  include/dt-bindings/reset/toshiba,tc9564.h    | 24 ++++++
+>  4 files changed, 139 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>  create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
+>  create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
+> 
+> diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+> new file mode 100644
+> index 0000000000000..0f55d18c61193
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+> @@ -0,0 +1,74 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/clock/toshiba,tc9564-clock.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Toshiba TC9564 Clock and Reset Controllers
+> +
+> +maintainers:
+> +  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> +  - Alex Elder <elder@kernel.org>
+> +  - Daniel Thompson <danielt@kernel.org>
+> +
+> +description:
 
---tq5txyq53vylukww
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
- provider failure
-MIME-Version: 1.0
+Paragraphs need '>' modifier to be preserved.
 
-On Fri, Nov 27, 2026 at 07:25:26PM +0000, Lee Jones wrote:
-> tegra_bpmp_clk_register() registers every clock with
-> devm_clk_hw_register(), and tegra_bpmp_register_clocks_one() records
-> ERR_PTR values in bpmp->clocks[i] whenever an individual clock fails to
-> register.  If of_clk_add_hw_provider() fails,
-> tegra_bpmp_unregister_clocks() unconditionally dereferences
-> bpmp->clocks[i] and calls clk_hw_unregister(), crashing on any error
-> pointer and double-unregistering clocks when devres subsequently unwinds
-> on probe failure.
->=20
-> Remove tegra_bpmp_unregister_clocks() and rely on devres to unregister
-> the clocks cleanly.
->=20
-> Fixes: ca6f2796eef7 ("clk: tegra: Add BPMP clock driver")
-
-Not sure it's really worth porting this back to 10 years worth of stable
-trees since there's not been a single report of this ever happening. But
-it's also not a very big patch, so might as well leave it here.
-
-Brian, do you want me to take this via the Tegra tree? I already have
-that "clk: tegra: bpmp: Do not cache the EMC clock rate" patch in that
-tree, and while I don't think it's going to cause any conflicts, seems
-reasonable to keep them all together.
-
-Thierry
-
---tq5txyq53vylukww
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEiOrDCAFJzPfAjcif3SOs138+s6EFAmsStQYACgkQ3SOs138+
-s6Gi4RAAtBBpntiyVZ6FVA12ENm4DpCGrvWWhMTDVYVAFO6Gwz0GbX/zP4OjJ0Ue
-VB934jbqLvy+32n9J2LDve5xI6S/nTQrE4XpdCJhURMxaOqAEYmBvPhaC4t/MVpm
-DAHpgmKZGMGzahhisKFB7kzK5T7J5nLi/GHNimP2l/5Nhw/A29fscgF+iV+ypE9K
-QF5VKgSrOQJG+Z1CC9p20ZzWJKDcZpwky6slu42OsA1Lo2aCaVE+rEnPz0O4l3F+
-MW829TtdJfuCdRtV9ps2lqe0JLd3LEY9ZnogaEo3U8WeSA22P2SRb1QGyChit55c
-lwW9SCEKiXx8zjtP9SG2wmF1UEvOX47UquQ9N1wOO5D5pMsY5mbzEsgoqBI/+hLP
-bZbDYv/NAVBhImfne/hYwZqYETdH3sGWcULfalwuktqvpXlKJvuNoZN+Tlt5JAfT
-JkSLBW0//V59qJPcvbPof1/77JnHWwYJwfJxSeYx+OjD8HEHYhfcdfXXSoP8lJek
-mYLx302ynS3NxZwotV2Dzu7/gD1WCCU2ROep29ZWXX31H3YBg+KNEUKlOCzIFldE
-UqLZjQFhP8HmGS247iS1y+2pqQ2IBeqiASyHTSx6/E0WMWmPA8H7Oy7AxKuxCff2
-iwjWbq3W5mZMsOiClYUoEX0TJI3Ypgsg4h8156t3yJfc80EjtX0=
-=EJQH
------END PGP SIGNATURE-----
-
---tq5txyq53vylukww--
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
