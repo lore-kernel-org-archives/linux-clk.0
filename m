@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396587;
-	b=ekA7WdmgcCtbO/M/5ahu7hjazDwK7wM+NPnh4fczTYooTaG4AVv78ZHHJPNzkNY7jpMh
-	 RgFGk4dGYog4zXMt3/h6IJL8MnM+Wy84ofyMyRnwsWTYtdUlvWTX9vELC4DpAvs85ueBP
-	 NjtAIJ1D+Egg/AHv7PAYs+H9veQp8ME5dhfbtCvt43n+gFvllGpY0bMSQfENPrgyKYrFG
-	 IPewPWl9ZSB7fC4UFNK2xmeK/nq299xfia2SU2g0SoSlrNC7INZF8Ya2sfBZVnyuqQJqw
-	 KiXZIlyLt/TbaaR/pJbZ87aRzfFePTS6EMdbqX8MuqxPfMXLYCxze7WXTkOwcmEXs7g==
+	t=1796397780;
+	b=liS3PnnHM0tgR7yML7aDgTdeZArSaY3GhTlN1GdKTbqeAzzbQHjil1ZQ7r3I4desTeaT
+	 DdYHl7zcXisXLul4EjvkOvf5ERAUub4+XVCyhJgcUShNRghwdKVBlMe0YC8TouXb9ve4k
+	 ssdHv/PEU533p2pD72Sczw87Z+b7btekD9FAnWg/jYXy5WhuAEAR7mCaZiWomZEL+hfOg
+	 5yPn2j+yN3Mlm/yBIQwn6xDG2B6GIiG67auVIJSapsqRkL8/x8LTQuzYHV89ZWoq6IU+z
+	 IaX8gvm7+cK1Y0ug7gYS/yDAD9w49gq8jxewIc3jkD9m/j4aXsdrR9TL5IRhgjTR9zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397780;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
-	b=ZnnkeLiPs5KpO7hAwJVJ2gFuacuR1KneFBB3sPTZKOTUWS+0iJN4piw6EUVtOQPmVX0B
-	 O7cVEH5vRv4mnFh3Awa72yNjd0NUkx/O0uJMynu7glbRinwct8wX4ftOCPHeclJ6JJKPn
-	 pQdySh/VQoOtQ3LrcYiOUI+4GsGOn33mC5n/32FQeKGcsybMWdiK4ronZozQpjzDmVDav
-	 VPlp0Yw0q/O3T4k4Y+SErTKDb2XiPJ5PbU2RfEIzUXxyGFVUCDcO00zqTexeGvoAoxWH/
-	 4Bcrw3MhdSbEpZrFnBhoCYmcIQwVTbA3iF/b9BEVTIdklcdJA/NjFpkQ6RjfA3ImlHw==
+	bh=Z4VjPvKYn4ul7KTDhMb5YosDDnwS3PRMtLxS6bGJQ40=;
+	b=m/rF5GtzVFnVoLaSCh3Sib25HLZAjcidKDLtaVr0tMZeno9RdZp/2Bz3z402aaB51O4t
+	 bGLXXH9C5OwjT6VSaUcahHfinQM2XiAUu8hZGEIkEEeJLWxby/1C6pXigPG8Kf1sk3e4t
+	 bxayteOYbv4u96DDr6hemFheF4B//6LEasli+7vRxtqm/707Mbgk+uugbn4L/vCp2yg/X
+	 ONttvBbAPaSTwPmCH/3s6fYS5z9klt5j1hUr8ruxPpXnXgVQJ1w8VOlqmdGJBNXsGYGeS
+	 u2mhBY9tr5+mnaSpeVhpdtBNQyt+IgcwGJD5tEu0vf9VRw2B6yphgvvJsZNyJcmekOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=indNqz9+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0624E606A322;
-	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD185606A322;
+	Fri,  4 Dec 2026 15:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F711F000C2;
-	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=indNqz9+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E7F1F00897;
+	Fri,  4 Dec 2026 15:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796396586;
-	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
+	s=k20260515; t=1796397780;
+	bh=Z4VjPvKYn4ul7KTDhMb5YosDDnwS3PRMtLxS6bGJQ40=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=coqGR7cXK4tY/pPHIbArXCY130dr4y/iEgoVf3ePBwi+yRbJ9WkL57/Vy7YxqJoyK
-	 RJmx/cJFfcT6pJCcwBrDlsOZvQtKUyeJFzGCxk76ICbilIQN9LpNXzrcb9t1WKnC0J
-	 UA0AJpEH4y1OfY2vAKfMfgLrLqesJDL1kcX7HzlYp8upnJZ1LKEGQ7X2iRWxyn86hP
-	 o+CcrZCvbqO+mJ4jdyzcbJBTcmxxAhOooy4ufvDKb8aYMR1OIXq4L7EKQ9XD/Zm3uP
-	 6Mll6garnvvPcA5XF/nn+keFFZ+ocjCLlSivMej8a7F0fphFWQS5vi4dkzdTJzzj9j
-	 ra+47Od45XUfg==
-Message-ID: <sashiko-outbox-250051@kernel.org>
+	b=indNqz9+d9fkldyMbv+zA2RkPRe7z7GJ58LsTqV1Fwp9bC4KPR8q2nsp8wddT7Vw0
+	 ODYrnp0W+R7V8Bm8r9uxfMhmOFEJcUSx7CljIi0AFYtdWmNYyhqOl3r4fVR42e5qHK
+	 NSHVkDfC9G7nGH1eeDA1D4BVhawo4S8doMc74dzBqIbfIzTXnWa2vmel96UWwOKkmd
+	 mzkF/mjX4uQfsevRhS12Q+r7SlxA+oudMj3+4GZpyZfIaj7DXWpT6UCZOgMYFIGz3R
+	 Mlb63q3t69u3M8nutDBIrgii41MRCtAnm0/ccoGBuqFwVe0k7AUmiahpOpn8UK/wEV
+	 DQEqargRPBFIg==
+Message-ID: <sashiko-outbox-250087@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 03/13] pinctrl: berlin: enable module build support
+Subject: Re: [PATCH v4 04/13] pinctrl: berlin: add optional pinconf support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jisheng Zhang" <jszhang@kernel.org>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-4-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-5-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-4-jszhang@kernel.org>
+ <20261204140732.31223-5-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:03:05 +0000
+Date: Fri, 04 Dec 2026 15:22:59 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,116 +60,200 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] pinctrl: berlin: PINCTRL_BERLIN remains bool and built via
-  obj-y
-- [Low] pinctrl: berlin: unrelated pinconf changes mixed into module
-  build commit
-- [Low] pinctrl: berlin: pinctrl patches not split out as requested by
-  maintainer
+- [Medium] pinctrl: berlin: wrong errno -EOPNOTSUPP in
+  berlin_pinconf_group_get()
+- [Medium] pinctrl: berlin: map memory leak on error in
+  berlin_pinctrl_dt_node_to_map()
+- [Medium] pinctrl: berlin: raw DS register values used for
+  PIN_CONFIG_DRIVE_STRENGTH
+- [Low] pinctrl: berlin: map over-allocation in
+  berlin_pinctrl_dt_node_to_map()
+- [Low] pinctrl: berlin: berlin_pinctrl_dt_node_to_map() duplicates core
+  helper
+- [Low] pinctrl: berlin: berlin_pinconf_group_get() ignores
+  PINCFG_SPU_10BIT
 --
 
-commit 3e5d5d3d1e00faf42d4508d236eb2eb377780414
+commit feaf1efaaaf2673c7dd44e0c2079579524261efa
 Author: Jisheng Zhang <jszhang@kernel.org>
 
-pinctrl: berlin: enable module build support
+pinctrl: berlin: add optional pinconf support
 
-This commit converts berlin_pinctrl_build_state() allocations to devm_*
-helpers, exports berlin_pinctrl_probe() and berlin_pinctrl_probe_regmap(),
-and adds module metadata to drivers/pinctrl/berlin/berlin.c.
+This commit adds optional generic pinconf support to the Berlin pinctrl
+driver, extending DT node-to-map parsing and adding group get/set callbacks
+for 8-bit and 10-bit pad configuration registers.
 
 > diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
 lin.c
-> index 8a612ce2d1d36..9337de1973af9 100644
+> index 9337de1973af9..82215c36b856a 100644
 > --- a/drivers/pinctrl/berlin/berlin.c
 > +++ b/drivers/pinctrl/berlin/berlin.c
 
 [ ... ]
 
-> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_devic=
-e *pdev,
+> @@ -75,11 +95,19 @@ static int berlin_pinctrl_dt_node_to_map(struct pinct=
+rl_dev *pctrl_dev,
+>  		return -EINVAL;
+>  	}
 > =20
->  	return 0;
->  }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
-
-[Severity: Low]
-As reported by Linus Walleij on v2 [1], should the pinctrl patches be split
-out and sent separately for the pinctrl tree?
-
-The core Berlin pinctrl patches have no build-time dependencies on the rest
-of the series, and commit "pinctrl: berlin: add Synaptics SL2610 pin
-controller support" only references MFD_SL2610_SYSCON in Kconfig.
-
->  int berlin_pinctrl_probe(struct platform_device *pdev,
->  			 const struct berlin_pinctrl_desc *desc)
-> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
-> =20
->  	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
->  }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
-> +
-> +MODULE_LICENSE("GPL");
-> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
-
-[Severity: Medium]
-Can berlin.c actually be built as a loadable module with these changes?
-
-PINCTRL_BERLIN in drivers/pinctrl/berlin/Kconfig is still bool, so selecting
-it from a modular SoC driver such as PINCTRL_SL2610 forces berlin.o into
-vmlinux instead of building berlin.ko.
-
-In addition, drivers/pinctrl/berlin/Makefile still uses obj-y +=3D berlin.o
-instead of obj-$(CONFIG_PINCTRL_BERLIN) +=3D berlin.o.  When PINCTRL_BERLIN=
- is
-tristate, drivers/pinctrl/Makefile descends via obj-m and drops obj-y, so
-berlin.ko is never built and modular SoC drivers fail to link.
-
-> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
-lin.h
-> index 7e7096842eda0..8ff70d682593a 100644
-> --- a/drivers/pinctrl/berlin/berlin.h
-> +++ b/drivers/pinctrl/berlin/berlin.h
-> @@ -20,6 +20,8 @@ struct berlin_desc_group {
->  	u16				offset;
->  	u8				bit_width;
->  	u8				lsb;
-> +	u16				conf_offset;
-> +	u8				conf_bits;
->  	struct berlin_desc_function	*functions;
->  };
-> =20
-> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
->  	unsigned			ngroups;
->  };
-> =20
-> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
-> +		_conf_offset, _conf_bits, ...)				\
-> +	{								\
-> +		.name =3D _name,						\
-> +		.offset =3D _offset,					\
-> +		.bit_width =3D _width,					\
-> +		.lsb =3D _lsb,						\
-> +		.conf_offset =3D _conf_offset,				\
-> +		.conf_bits =3D _conf_bits,				\
-> +		.functions =3D (struct berlin_desc_function[]){		\
-> +			__VA_ARGS__, { } },				\
+> +	ret =3D pinconf_generic_parse_dt_config(node, pctrl_dev, &configs,
+> +					      &num_configs);
+> +	if (ret < 0) {
+> +		dev_err(pctrl->dev, "%s: could not parse node property\n",
+> +			node->name);
+> +		return ret;
 > +	}
 > +
->  #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
->  	{								\
->  		.name =3D _name,						\
+>  	ret =3D pinctrl_utils_reserve_map(pctrl_dev, map, &reserved_maps,
+> -					num_maps, ngroups);
+> +					num_maps, ngroups * (num_configs + 1));
 
 [Severity: Low]
-Do these pinconf additions belong in commit "pinctrl: berlin: add optional
-pinconf support" instead?  conf_offset, conf_bits, and
-BERLIN_PINCTRLCONF_GROUP are unrelated to module build support and are not
-mentioned in the commit message.
+Does this over-allocate the pinctrl_map array when a node has more than one
+pinconf property?
 
-[1] https://lore.kernel.org/r/CAD++jL=3DTE0pF60vR-Y=3D=3Dz2LDfs4n2rvfZ5FMOu=
-EoFsD2PwMXhw@mail.gmail.com
+pinctrl_utils_add_map_configs() stores all num_configs items in a single
+struct pinctrl_map entry per group, so each group needs at most two slots
+(ngroups * (num_configs ? 2 : 1)). Because dt_remember_or_free_map() keeps
+the allocated array without shrinking it, the excess slots remain allocated
+for the lifetime of the mapping.
+
+[ ... ]
+
+> @@ -88,11 +116,22 @@ static int berlin_pinctrl_dt_node_to_map(struct pinc=
+trl_dev *pctrl_dev,
+>  						function_name);
+>  		if (ret) {
+>  			dev_err(pctrl->dev, "can't add map: %d\n", ret);
+> -			return ret;
+> +			goto exit;
+> +		}
+> +
+> +		if (num_configs) {
+> +			ret =3D pinctrl_utils_add_map_configs(pctrl_dev, map,
+> +					&reserved_maps, num_maps, group_name,
+> +					configs, num_configs,
+> +					PIN_MAP_TYPE_CONFIGS_GROUP);
+> +			if (ret < 0)
+> +				goto exit;
+>  		}
+>  	}
+> =20
+> -	return 0;
+> +exit:
+> +	kfree(configs);
+> +	return ret;
+>  }
+
+[Severity: Medium]
+Does the error path leak *map and any previously duplicated per-group
+configs?
+
+If pinctrl_utils_add_map_configs() fails with -ENOMEM in kmemdup_array() (or
+pinctrl_utils_add_map_mux() fails), jumping to exit frees only the temporary
+configs buffer. dt_to_map_one_config() does not call dt_free_map() when
+dt_node_to_map() returns a negative error, so pinctrl_utils_free_map() is
+needed on the error path.
+
+>  static const struct pinctrl_ops berlin_pinctrl_ops =3D {
+
+[Severity: Low]
+Now that PINCTRL_BERLIN selects GENERIC_PINCONF, can
+berlin_pinctrl_ops.dt_node_to_map use pinconf_generic_dt_node_to_map_group()
+directly instead of maintaining berlin_pinctrl_dt_node_to_map()?
+
+The core helper already handles group-based mux and generic pinconf mapping
+with exact map reservation and pinctrl_utils_free_map() cleanup on failure.
+
+[ ... ]
+
+> @@ -177,6 +216,186 @@ static const struct pinmux_ops berlin_pinmux_ops =
+=3D {
+>  	.set_mux		=3D &berlin_pinmux_set,
+>  };
+> =20
+> +static int berlin_pinconf_group_get(struct pinctrl_dev *pctrl_dev,
+> +				    unsigned int group, unsigned long *configs)
+> +{
+> +	enum pin_config_param param =3D pinconf_to_config_param(*configs);
+> +	struct berlin_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctrl_dev);
+> +	const struct berlin_desc_group *group_desc =3D pctrl->desc->groups + gr=
+oup;
+> +	bool enabled;
+> +	u32 val;
+> +	int ret;
+> +	u8 conf_bits =3D group_desc->conf_bits;
+> +
+> +	if (!conf_bits)
+> +		return -EOPNOTSUPP;
+
+[Severity: Medium]
+Should berlin_pinconf_group_get() and berlin_pinconf_group_set() return
+-ENOTSUPP instead of -EOPNOTSUPP here and in their default branches?
+
+struct pinconf_ops requires -ENOTSUPP for unsupported configurations, and
+pinconf_generic_dump_one() only treats -EINVAL and -ENOTSUPP as legal
+errors. Because berlin_confops is registered unconditionally with
+is_generic =3D true, reading debugfs pinconf-groups prints
+"ERROR READING CONFIG SETTING" for unsupported parameters and for every
+group on older Berlin/AS370 SoCs where conf_bits is 0.
+
+[ ... ]
+
+> +	case PIN_CONFIG_BIAS_DISABLE:
+> +		if (conf_bits =3D=3D 10)
+> +			enabled =3D !(val & PINCFG_PE_10BIT);
+> +		else
+> +			enabled =3D !(val & (PINCFG_PD_8BIT | PINCFG_PU_8BIT));
+> +		val =3D 0;
+> +		break;
+> +	case PIN_CONFIG_BIAS_PULL_DOWN:
+> +		if (conf_bits =3D=3D 10)
+> +			enabled =3D (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) =3D=3D PINCFG=
+_PE_10BIT;
+> +		else
+> +			enabled =3D val & PINCFG_PD_8BIT;
+> +		val =3D enabled ? 1 : 0;
+> +		break;
+> +	case PIN_CONFIG_BIAS_PULL_UP:
+> +		if (conf_bits =3D=3D 10)
+> +			enabled =3D (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) =3D=3D
+> +				  (PINCFG_PE_10BIT | PINCFG_PS_10BIT);
+> +		else
+> +			enabled =3D val & PINCFG_PU_8BIT;
+> +		val =3D enabled ? 1 : 0;
+> +		break;
+
+[Severity: Low]
+Should these 10-bit bias cases also check PINCFG_SPU_10BIT?
+
+berlin_pinconf_group_set() includes and clears PINCFG_SPU_10BIT alongside
+PINCFG_PE_10BIT and PINCFG_PS_10BIT on bias writes, but
+berlin_pinconf_group_get() ignores it. If reset defaults or firmware leave
+PINCFG_SPU_10BIT set before a kernel write, reading pinconf-groups can
+misreport the pad as bias-disabled or pull-down instead of pull-up.
+
+> +	case PIN_CONFIG_DRIVE_STRENGTH:
+> +		enabled =3D true;
+> +		if (conf_bits =3D=3D 10)
+> +			val =3D FIELD_GET(PINCFG_DS_10BIT, val);
+> +		else
+> +			val =3D FIELD_GET(PINCFG_DS_8BIT, val);
+> +		break;
+
+[Severity: Medium]
+Does PIN_CONFIG_DRIVE_STRENGTH need conversion between milliamps and the raw
+3-bit/4-bit DS register field in berlin_pinconf_group_get() and
+berlin_pinconf_group_set()?
+
+Both PIN_CONFIG_DRIVE_STRENGTH and pincfg-node.yaml define drive-strength in
+mA, and pinconf_generic_dump_one() prints the returned value with an mA
+unit. Passing the raw selector through directly reports values like 0 mA in
+debugfs, rejects valid mA values above 15 (or 7 for 8-bit pads) with
+-EINVAL, and risks locking raw register selectors into the SL2610 DT ABI.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D3
+3-1-jszhang@kernel.org?part=3D4
