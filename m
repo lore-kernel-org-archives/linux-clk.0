@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406030;
-	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
-	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
-	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
-	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
-	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
+	t=1796407548;
+	b=bc/0qEmchjvUwhRJ1vG7fYhyYGTnMRFM1oAFSoSBccwxJslFHNN3Csp0mrJsad+mRp86
+	 +MplFH28kFOCTZ0wXVNbskBlvEeOFDkY8IUuPOMy2pxzftbwADrylqN4sckfl1Nd5MPs6
+	 KrpWjDKUwltsrvCG8u6WWCnPgmARNCeSm96U5O5F2ID9mlIlMnx2+5xfQDhYge2Z9NIEI
+	 5p7wyXkSW2GIgRbpQmoVbnbr6PDkHyPVM8W/N6MdiXQOvuGR0FBeBLe36prW+El6AtlqK
+	 pqVs7k0VxeIaEgF1dnz6XbORy8H8R4+o1xtFRKjAefNI/njOSXvg8DxS/zksizf1dyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
-	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
-	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
-	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
-	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407548;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
+	b=dLTlONeSHvh+IfSf2awkCfCUjRBWMxYmInlvqEdLDkg1TLmthHRCebaB4enKCKdor48F
+	 y3iE/UCd01qVKugSdgnHGuGTN+lVOaZA8hzoXF24KaNdVs1EH1HTjRIso6N7fn1mdB0vh
+	 VjhrFtwFMk37Ur1hSItS/Tfb9cLsDA4Pb8Y83YE3aLdZEUrDb9u8q7Q8UDkrP6iNBuHDL
+	 Qje/EzWCsmEYr8I3d+CmsQal3YW5qJc16evzCsDxpcwoICrP1N1h+xr3OUXGun4vDe0iE
+	 yrEllvJO7BJu0PNLXdjnAh7/OM9OgR+Qjm0VyLuZSzyj8+AAHwoMSK0OEApJrhcs/VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
-	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE091606C719;
+	Fri,  4 Dec 2026 18:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
-	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51D51F00A25;
+	Fri,  4 Dec 2026 18:05:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406030;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
-	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
-	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
-	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
-	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
-	 c12A3oehcgwOA==
+	s=k20260515; t=1796407548;
+	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Upo1cxJm6pNUgKWMvg2kgIwpK4weVt8TozT7kUKfQnxbkOKFXsv1BLoX67fcMIbrl
+	 AsJ76ZzVQPr9Azb9lc9UZ/QsToQGOCp59vGJASZ5iyyVL92F0AlsiBRCeDQzlgSBz2
+	 pKSDSCd5yjwojFkIZjC9k2vWVbtQ5xTBuHVVi3hqOjU+/P4AUXtR1wsSeiE9xrsVkS
+	 w0jrYhS6kVYE7WRZMTumk8RVBoGq0Oj02TQ1Lssim72fTD7qOPzw17aKvLYNldWRr3
+	 t59//VvD8dJLllDII9t7hpzpr3dwN5XkO9AN7W+J5fq+GXYpTMG5jR+xiG34TCguCj
+	 AGbndb1+MVrDQ==
+Message-ID: <sashiko-outbox-250368@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 12/13] arm64: dts: synaptics: add SL2610 family SoCs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-13-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-13-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:05:47 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -48,148 +59,228 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:40:13 +0100
-Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
- default
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
- <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
- <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
- <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
- <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
- <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
- "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
- <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
- Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
- <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
- Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
- "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
- <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
- Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
- "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
- <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
- "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
- "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 
-On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
-> Danilo Krummrich wrote that he expects a stable branch won't be needed
-> and just taking the whole patch set via driver-core should be fine. I'd
-> give him the responsibility to judge if the patches without maintainer
-> feedback should be picked, too. If you're such a maintainer, an ack
-> would be helpful for sure. That would be:
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] arm64: dts: synaptics: missing clock-output-names on
+  clock-osc node
+- [Medium] arm64: dts: synaptics: missing sticky resets on SL2610 MCU
+  UART nodes
+- [Low] arm64: dts: synaptics: optee node placed under root instead of
+  /firmware
+- [Low] arm64: dts: synaptics: 4-CPU PPI mask used on 1-core and 2-core
+  SL2610 SoCs
+- [Low] arm64: dts: synaptics: non-generic sm-bus node name in
+  sl2611.dtsi
+- [Low] arm64: dts: synaptics: duplicated cpu1 and pmu nodes in
+  sl2615/17/19.dtsi
+- [Low] arm64: dts: synaptics: missing root compatible property in
+  sl2619.dtsi
+--
 
-On this point, I think it makes sense to provide some general context.
+commit 9e9c29c7ff9d5fff145a2b154951b9695d30488a
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-For a treewide series that is a consequence of a subsystem API change, and =
-given
-that the changes are sufficiently trivial or purely mechanical, it should
-usually be fine if not all of the patches have explicit ACKs (and as always=
- this
-is also a case by case consideration).
+arm64: dts: synaptics: add SL2610 family SoCs
 
-In my opinion it is more important to make sure the underlying change (whic=
-h is
-often the more interesting one) has enough visibility to the other affected
-subsystems and drivers and that people have enough time to have the chance =
-to
-chime in.
+This commit adds Devicetree source files for the Synaptics SL2610 family
+SoCs (SL2611, SL2613, SL2615, SL2617, and SL2619), describing their
+CPUs, GIC, system controllers, and on-chip peripherals.
 
-IOW, the interesting part is not necessarily the one that touches another
-subsystem's files. This patch series is a great example of this: It is the =
-first
-patch of the series which touches driver-core code that is a change for eve=
-ry
-bus that uses the driver-core's driver_override feature, whereas the other =
-10
-patches are purely mechanical to preserve the existing behavior in some pla=
-ces.
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2611.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2611.dtsi
+> new file mode 100644
+> index 0000000000000..03859bae07bda
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl2611.dtsi
+> @@ -0,0 +1,466 @@
 
-That said, I do of course prefer to gather as many explicit ACKs as possibl=
-e and
-I usually send a few reminders before picking up treewide series (which the
-driver-core has regularly).
+[ ... ]
 
-(For this series, you already did this in your cover letters; thanks for do=
-ing
-this!)
+> +	osc: clock-osc {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +	};
 
-With regards to routing, my experience has been that (most) people consider=
- it
-unnecessary noise to have to pick up trivial or mechanical changes that
-originate from another subsystem changing its API (contract).
+[Severity: Medium]
+Does this node need clock-output-names =3D "osc"?
 
-When I generalized the subsystem-specific driver_override implementations i=
-n the
-driver core, I offered to route the conversions through the corresponding
-subsystem trees, since some were not entirely trivial.
+Without clock-output-names, _of_fixed_clk_setup() registers the clock
+under the node name ("clock-osc"), because the DTS label is discarded by
+dtc.
 
-I remember that Linus questioned whether splitting them across those trees =
-had
-any advantage, given that they were adaptations to a driver-core interface
-change, and indeed, nobody seemed interested in picking them up themselves.
+In drivers/clk/berlin/clk-sl2610.c, ge_ptp_refclk_parent_names[] looks
+up parent index 0 by the literal name "osc".  Without a matching clock
+name, CLK_GE0_PTP_REF and CLK_GE1_PTP_REF remain orphaned at 0 Hz and
+sl_clk_determine_rate() returns -EINVAL when parent 0 is selected.
 
-> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
->   Bjorn Helgaas <bhelgaas@google.com>
->
-> - patch #7: vfio: Allow untainted use of driver_override
->   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
->   given he is the author of the patch)
->
-> - patch #8: uio: Allow untainted use of driver_override
->   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->
-> - patch #9: clk: imx: scu: Allow untainted use of driver_override
->   Stephen Boyd <sboyd@kernel.org>
->   Brian Masney <bmasney+clk@redhat.com>
->   Jerome Brunet <jbrunet+clk@baylibre.com>
->
-> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
-de
->   Srinivas Kandagatla <srini@kernel.org>
->
-> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
->   Liam Girdwood <lgirdwood@gmail.com>
->   Mark Brown <broonie@kernel.org>
->   Jaroslav Kysela <perex@perex.cz> (?)
->   Takashi Iwai <tiwai@suse.com> (?)
+[ ... ]
 
-I'll pick this up soon and give it a few more days in driver-core-testing w=
-ith
-ACKs (and of course objections) still welcome.
+> +	optee {
+> +		compatible =3D "linaro,optee-tz";
+> +		method =3D "smc";
+> +	};
 
-Thanks,
-Danilo
+[Severity: Low]
+Should this optee node live under a /firmware container node instead of
+directly under the root node?
+
+Documentation/devicetree/bindings/arm/firmware/linaro,optee-tz.yaml
+places optee under /firmware, and of_platform_default_populate_init()
+populates /firmware children ahead of general root devices.
+
+[ ... ]
+
+> +		sm-bus {
+> +			compatible =3D "simple-bus";
+> +			ranges;
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <1>;
+> +			dma-ranges =3D <0xa0000000 0x00000000 0x10000000>;
+
+[Severity: Low]
+This isn't a bug, but Devicetree convention prefers generic node names
+such as bus (for example sm_bus: bus) rather than subsystem-prefixed
+names like sm-bus.
+
+[ ... ]
+
+> +			sm_uart0: serial@e5030000 {
+> +				compatible =3D "syna,sl2610-uart", "snps,dw-apb-uart";
+> +				reg =3D <0xe5030000 0x100>;
+> +				clocks =3D <&sm_clk CLK_SER_UART0>, <&sm_clk CLK_CFG_UART0>;
+> +				clock-names =3D "baudclk", "apb_pclk";
+> +				interrupts =3D <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+> +				reg-shift =3D <2>;
+> +
+> +				status =3D "disabled";
+> +			};
+
+[Severity: Medium]
+Are sm_uart0 through sm_uart3 missing their resets properties for the
+sticky PRST and SRST lines in sm_rst?
+
+drivers/reset/reset-sl2610.c defines RST_SM_UART{0..3}PRST and SRST in
+SL2610_SMGBL_STICKYRST0, and commit ac04a6daa030 ("dt-bindings: serial:
+snps-dw-apb-uart: Add Synaptics sl2610 uart") allowed two resets for
+syna,sl2610-uart.  Sibling sm_i3c0 also declares its pair from sm_rst.
+
+Without resets, dw8250_probe() cannot deassert them, so any MCU UART
+left asserted in reset by hardware defaults or firmware (such as
+non-console ports like sm_uart1) will fail to operate or fault on
+register access.
+
+[ ... ]
+
+> +		gic: interrupt-controller@f7e59000 {
+> +			compatible =3D "arm,gic-400";
+> +			reg =3D <0xf7e59000 0x1000>,
+> +			      <0xf7e5a000 0x2000>,
+> +			      <0xf7e5c000 0x2000>,
+> +			      <0xf7e5e000 0x2000>;
+> +			#interrupt-cells =3D <3>;
+> +			interrupt-controller;
+> +			interrupts =3D <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HI=
+GH)>;
+> +		};
+
+[ ... ]
+
+> +	timer {
+> +		compatible =3D "arm,armv8-timer";
+> +		interrupts =3D <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LO=
+W)>,
+> +			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
+> +	};
+
+[Severity: Low]
+Should these PPI interrupts use GIC_CPU_MASK_SIMPLE(1) here and
+GIC_CPU_MASK_SIMPLE(2) in the dual-core SoC files instead of a 4-CPU
+mask?
+
+sl2611 and sl2613 are single-core SoCs and sl2615, sl2617, and sl2619
+are dual-core.  While Linux masks off bits [15:8] in
+gic_irq_domain_translate(), other DT consumers receive an inaccurate
+4-CPU PPI mask.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2617.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2617.dtsi
+> new file mode 100644
+> index 0000000000000..17f8ea9f2a44b
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl2617.dtsi
+> @@ -0,0 +1,46 @@
+
+[ ... ]
+
+> +	cpus {
+> +		cpu1: cpu@100 {
+> +			device_type =3D "cpu";
+> +			compatible =3D "arm,cortex-a55";
+> +			reg =3D <0x100>;
+> +			cpu-idle-states =3D <&cpu_sleep_0>;
+> +			d-cache-line-size =3D <64>;
+> +			d-cache-sets =3D <128>;
+> +			d-cache-size =3D <32768>;
+> +			enable-method =3D "psci";
+> +			i-cache-line-size =3D <64>;
+> +			i-cache-sets =3D <128>;
+> +			i-cache-size =3D <32768>;
+> +			next-level-cache =3D <&l2_1>;
+> +
+> +			l2_1: l2-cache {
+> +				compatible =3D "cache";
+> +				cache-level =3D <2>;
+> +				cache-line-size =3D <64>;
+> +				cache-sets =3D <256>;
+> +				cache-size =3D <65536>;
+> +				cache-unified;
+> +				next-level-cache =3D <&l3>;
+> +			};
+> +		};
+> +	};
+> +
+> +	pmu {
+> +		interrupt-affinity =3D <&cpu0>,
+> +				     <&cpu1>;
+> +		interrupts =3D <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
+> +	};
+
+[Severity: Low]
+Can sl2617.dtsi and sl2619.dtsi include sl2615.dtsi (or a shared
+dual-core dtsi) and override only the root compatible property, the way
+sl2613.dtsi includes sl2611.dtsi?
+
+Right now the same cpu1, l2_1, and pmu definitions are duplicated
+verbatim across sl2615.dtsi, sl2617.dtsi, and sl2619.dtsi.
+
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2619.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2619.dtsi
+> new file mode 100644
+> index 0000000000000..6539c5a3dce04
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl2619.dtsi
+> @@ -0,0 +1,44 @@
+
+[ ... ]
+
+> +#include "sl2613.dtsi"
+> +
+> +/ {
+> +	cpus {
+
+[Severity: Low]
+Is compatible =3D "syna,sl2619" missing from the root node here?
+
+Because sl2619.dtsi includes sl2613.dtsi without overriding compatible,
+it inherits "syna,sl2613" instead of "syna,sl2619", unlike sl2615.dtsi
+and sl2617.dtsi.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D12
