@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399926;
-	b=tN49PxJR4OwA9g4j8OMh9F6rAL352EeEEDTUW6nFuWTMFy2z3uwcVQl2oA1Zf/Yx7oaw
-	 sTO5bqHQxlHbmfD47vT4woQ0C82lXiKxd1Fn6e9d28p0KFY4f3GrilqOC693tClweQDYe
-	 gVduT/1gJ+ka2mSADB+Y68W5SXmxYcmUYE1mynNMzcpYU666aXxsjhF0vJov8AGhpSWyv
-	 91Vaqb+WfIR4xGk/fY+t5CM9Z5bafONNq2ESIQNQB7aHXffLhkb7lTWDB0+Y19gCrKvmE
-	 tiuCfyz30f8AUJZp9ZUs0BP7S8OQSsCHJOnuTcvzvjdjZEVgjYC4v/3FzlQCZS7/r6Q==
+	t=1796401451;
+	b=nFzWZP+/UOmbpyNcgUNjr3rT5r40gk7+IHc/bAHCMuo19jGCr5fwWXB52fbzEs7dTwnZ
+	 WiHuS7lvrMo9q8ltzDZOMngpOGYI/sX0VxJ21bINLygIrvJaybUsZ8eUCcJr4ZyDnIo8J
+	 klRKQluskgPbANxX8x7Wwze+1CZK4D35K8iVfOvj+Av3qwDUNLNOIXG40F/+0gYGbcm/f
+	 8yNo0Se4Zn4UUEXqlQTVQ5Peza6HnhiOkSDW6KXOUdLVuaokRmrBN5iMwEMdVmSELXfr3
+	 r4N7NytK3BjjBVOp5Ao62y2w3rWAyy9ddJ0iMfoenMQB3+090e9JffcLgZAvGRJGyvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401451;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=B00npC94IVlivUoK1Kp3/ZwqNktKwFnoBpt3thtcr/M=;
-	b=m9N9EiWRL1tUXoA4Y6dRAYQhpmP5c5Ed/4UZSgwYgL8VH7CUa8W/eOCt7sh1Axc/gRtI
-	 2p8HlsZkDImKp4Bv18qlWObcEOvk1xlvT0kSiA80ruIro+UpsS2HhJKU+kXu7VmEg9mOg
-	 Q3zlS4Nw93MRnUnSLHtyYkd8KuJlo3kPMO2P/wkNwT6/yvbZrPS0JU11Z/cs/vh9+3O1a
-	 0mYpBBS0xCDUc67X6wy/hA1pLMFQsgaF/cs6rmfXQI5x8K+YcFL58R3vuDGWyFh+F4y5V
-	 ec5lu2UqgzktSMI/WXt5yn4i4tqXSuC7yPmQ4UaZTRY/zzLR+3zIT5O5jiTq56IjFIA==
+	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
+	b=KjL6b1Z4YHwFZuXPnXourdwd+JJZMpwZoeoyjQZEYqcK3vUuBmKUxkqVPaKEQT4y5mks
+	 thE775Kao196s5Wh/UUJPmxTItngscVYgsi/O1UP1+kJBXc7mKNcJgI2BtLpymow1JJZU
+	 TpRBukBpuvDUc6ksrIiMtt6EmlAiLaqsDm/1vco9YRIU+AgB+52Azms83qGlMBxq2Cxyy
+	 LDiMadrwnTzJP/97++7CpIv1qXkPNlhw3RHrgG6HWWUsn1XWw3U4Lmj8Inx15D2gb4XxA
+	 GdMzmzEm50+JcabgutwLNS2Y119EnQgzQymh6YLMBNqpRNLzxa5LvoEZKIQHTQoCFXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3Nb7ccg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77E3606A322;
-	Fri,  4 Dec 2026 15:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401EC606A322;
+	Fri,  4 Dec 2026 16:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3Nb7ccg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08A81F000C2;
-	Fri,  4 Dec 2026 15:58:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894041F000C2;
+	Fri,  4 Dec 2026 16:24:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796399926;
-	bh=B00npC94IVlivUoK1Kp3/ZwqNktKwFnoBpt3thtcr/M=;
+	s=k20260515; t=1796401450;
+	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n3Nb7ccgKx0jHSD3j0yHndtojdmsEdx7KoX5a3WiYBkibasLSqmJWUilEmdoo1Qkb
-	 l2N/5rxq+xRe3//L+sgpJ+Nf/EFY/3QPvjhBJ7J15/TKF5jivevvNWCl20Heupia3l
-	 6c1bnmHCSV0l7hOSEL1CvFF8jtzFf5mYdkM79IttR5XN/tAfQkNsdEsMfUS5LVbocz
-	 BhIGt2oMD5YFK5uGApmuMQ5dQvp5iIzWngs5oL5l3mxHwuRW+yD+ubnL7hYQVVCHfI
-	 NsoOXj400bPV3is3F9ubXKWNQx2Wov3LfHh2bPv0MtRpcvoXDus6+GDC+Xw/fJUMN+
-	 9X6l4AnuyyZXA==
-Message-ID: <sashiko-outbox-250145@kernel.org>
+	b=OslqIiTlrUlsFPZElBtVRb+qrw6mjnp3GO/7/PpORSFBQinSx9JpOZVSFUT7FPDTa
+	 iQE2iY612lsqViDxrj76rGrTfd+5WlwUvGfy6LRpeD3qTzsTjrvMT/NYSFlRyjajzB
+	 nsHAme9rEr3YXJDJPJuaa6mcYkr3ChCZhyuG9Cp42Z6gNmYhp4aOA+EUqbnH37Nplm
+	 I/AiP4Pyi0crkTpcAGsvZZoNwHWxb2ZaiBgyRNB6ys0DvoRhsdjkBJSw53NncjJ0j7
+	 +nXpjKVOnzrNWeO/wgDdJyAqlHyGTKgvcby6fKIUctK0we97HNKyO7hE1ZTUEKKn8U
+	 5k+OqHi7X9RuQ==
+Message-ID: <sashiko-outbox-250182@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/13] mfd: synaptics: add SL2610 system controller
+Subject: Re: [PATCH v4 07/13] reset: add Synaptics SL2610 reset controller
  support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jisheng Zhang" <jszhang@kernel.org>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-7-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-8-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-7-jszhang@kernel.org>
+ <20261204140732.31223-8-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:58:45 +0000
+Date: Fri, 04 Dec 2026 16:24:10 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,116 +61,77 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mfd: sl2610-syscon: unchecked NULL from
-  device_get_match_data() in probe
-- [Low] mfd: sl2610-syscon: single-function AVIO and CPU blocks wrapped
-  in MFD
-- [Low] mfd: sl2610-syscon: pass enum ID instead of mfd_cell arrays in
-  match data
-- [Low] mfd: sl2610-syscon: commit subject violates MFD prefix and
-  capitalization
-- [Low] mfd: sl2610-syscon: mfd_cell arrays in match data and unchecked
-  dereference
+- [Medium] reset: sl2610_reset_reset() uses regmap_set_bits() RMW on
+  pulse reset bits
+- [Medium] reset: sl2610_reset_probe() dereferences NULL
+  platform_get_device_id()
 --
 
-commit 7c12564f7c07b048184bd552b6f9d7507c32b275
+commit ce7199e60b6a12fd2ab39a73fe98cf4ce93b1945
 Author: Jisheng Zhang <jszhang@kernel.org>
 
-mfd: synaptics: add SL2610 system controller support
+reset: add Synaptics SL2610 reset controller support
 
-This patch adds an MFD driver for Synaptics SL2610 system controller
-blocks to register platform devices for their clock, reset and pin
-controller sub-functions.
+This commit adds a reset controller driver for the Synaptics SL2610 SoC and
+MCU system controllers, handling both pulse and sticky reset lines via the
+parent syscon regmap.
 
-> mfd: synaptics: add SL2610 system controller support
-
-[Severity: Low]
-MFD commit subjects follow the "mfd: <driver>: <Capitalized description>"
-format.  For this driver, that would be "mfd: sl2610-syscon: Add Synaptics
-SL2610 system controller support".
-
-> diff --git a/drivers/mfd/sl2610-syscon.c b/drivers/mfd/sl2610-syscon.c
+> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
 > new file mode 100644
-> index 0000000000000..c6fc2955ac0de
+> index 0000000000000..dc55a05d29d89
 > --- /dev/null
-> +++ b/drivers/mfd/sl2610-syscon.c
-> @@ -0,0 +1,84 @@
+> +++ b/drivers/reset/reset-sl2610.c
+> @@ -0,0 +1,224 @@
 
 [ ... ]
 
-> +struct sl2610_syscon_data {
-> +	const struct mfd_cell *cells;
-> +	unsigned int num_cells;
-> +};
-
-[Severity: Low]
-Is this wrapper struct needed?  New MFD drivers avoid passing mfd_cell
-arrays via match-table .data; storing a non-zero enum ID in .data and
-switching in sl2610_syscon_probe() avoids both these wrappers and the
-unchecked match-data dereference on non-OF binds.
-
-[ ... ]
-
-> +static const struct mfd_cell sl2610_avio_cells[] =3D {
-> +	MFD_CELL_NAME("sl2610-avio-clk"),
-> +};
-> +
-> +static const struct mfd_cell sl2610_cpu_cells[] =3D {
-> +	MFD_CELL_NAME("sl2610-cpu-clk"),
-> +};
-
-[Severity: Low]
-Should the AVIO and CPU blocks be handled by this MFD driver at all?
-
-Both blocks only instantiate a single clock child, and their DT bindings
-describe single-function clock controllers rather than multi-function
-devices.  The clock driver can match syna,sl2610-avio-syscon and
-syna,sl2610-cpu-syscon directly while keeping generic syscon access.
-
-The commit message also states that each block implements clock, reset and
-pin controller devices, which does not hold for AVIO and CPU.
-
-[ ... ]
-
-> +static int sl2610_syscon_probe(struct platform_device *pdev)
+> +static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
+> +			      unsigned long id)
 > +{
-> +	const struct sl2610_syscon_data *data =3D device_get_match_data(&pdev->=
-dev);
+> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
+> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
 > +
-> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
-> +				    data->cells, data->num_cells, NULL, 0, NULL);
+> +	if (cfg->sticky)
+> +		return -ENOTSUPP;
+> +
+> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
 > +}
 
 [Severity: Medium]
-Can device_get_match_data() return NULL here and cause a NULL pointer
-dereference on data->cells?
+Can regmap_set_bits() skip the pulse reset or reset sibling peripherals her=
+e?
 
-sl2610_syscon_driver does not set suppress_bind_attrs, so binding a
-non-OF platform device via sysfs driver_override and bind invokes
-sl2610_syscon_probe() without an OF match.  Checking if (!data) and
-returning -ENODEV prevents the oops.
+regmap_set_bits() calls regmap_update_bits_base() with force =3D false, so
+_regmap_update_bits() skips the write when cfg->bit already reads as 1 and
+returns 0 without pulsing the reset.
 
-> +
-> +static const struct of_device_id sl2610_syscon_of_match[] =3D {
-> +	{ .compatible =3D "syna,sl2610-soc-syscon", .data =3D &sl2610_soc_data =
-},
-> +	{ .compatible =3D "syna,sl2610-mcu-syscon", .data =3D &sl2610_mcu_data =
-},
-> +	{ .compatible =3D "syna,sl2610-avio-syscon", .data =3D &sl2610_avio_dat=
-a },
-> +	{ .compatible =3D "syna,sl2610-cpu-syscon", .data =3D &sl2610_cpu_data =
-},
-> +	{ }
-> +};
+It also writes back orig | cfg->bit, which re-triggers any sibling peripher=
+al
+bit in SL2610_GBL_PERIFRESET or SL2610_GBL_APBPERIFRESET that currently rea=
+ds
+as 1.  Using regmap_write() with cfg->bit (as in berlin_reset_reset()), or
+regmap_write_bits() if other bits must be preserved, avoids both issues.
 
-[Severity: Low]
-Should sl2610_syscon_of_match store enum or integer IDs in .data instead
-of pointers to mfd_cell wrapper structs?  MFD convention for new drivers
-is to put an ID in .data and pick the static const mfd_cell array with a
-switch in probe.
+[ ... ]
+
+> +static int sl2610_reset_probe(struct platform_device *pdev)
+> +{
+> +	struct device_node *parent_np =3D pdev->dev.parent->of_node;
+> +	struct sl2610_reset_priv *priv;
+> +	const struct sl2610_reset_data *data =3D
+> +		(void *)platform_get_device_id(pdev)->driver_data;
+
+[Severity: Medium]
+Could platform_get_device_id(pdev) return NULL here?
+
+When a platform device is bound via sysfs driver_override, platform_match()
+returns early via device_match_driver_override() without calling
+platform_match_id(), leaving pdev->id_entry NULL and causing a NULL pointer
+dereference.  Check platform_get_device_id(pdev) for NULL and return -ENODE=
+V.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D6
+3-1-jszhang@kernel.org?part=3D7
