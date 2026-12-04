@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394485;
-	b=ZeTp7bUNJS20iX3Vr3zywxkhePN6MRSnYPoVVuxZNDbuTdrmNOEmolWpNTdRHyQXTVwa
-	 qNR5Db9txEDBg0enXiP/pT1YJr4tfi8i1AZWwEj4IqZ42k0LSV2GkEvw/YJq+DNr0dXSI
-	 lBvhfizFCGVPLzz4EGUo/ysdJaSo4C1SanMZo05XObtMz04zQoK368LrIAd+m3CrdYPD9
-	 IpG5jPpTmJFzs+rgzVF7tDFORfFeXRer8YrEB7CwUtXt9XxKDRlqVTbFhsCa88n/EK+0V
-	 V54v/pH5Qd00bjhJnvTdZif6fxjFNszR6vbCYvzZXe0fqUGbhP9Wx/T1YFkmEIBV2Tg==
+	t=1796394494;
+	b=E+lOll7DOoFjbDFAf130w195ybmxm9B5DDgWWZo4vIEeGd00gVDpFRR+ya2wT9Cjq85Y
+	 GFtJfgh2kP7k5XYPHavw+xrzUnNR07TQ6OOP0tw6l0wf25Whjiw7cg3dRc2GGNOnkYOwq
+	 bdC/U04oqqf/LpC04kTeHgrLJPf7gs93CRCcWb7UV3MsyW47xbIvjH4jngKvrigEnlY1N
+	 Y5J37Q3KuQ4NeXCRW/QfTWvX3kuVyyzkkAdI1B/pXYmm25BjwhEkHfRnRtmExY3zGr1eo
+	 8Bf+lqZ5gswOH5SAYy+p4WTiKVKwLXAybYU6rgQbGWq+aUM4ybL8JR4GRaAobNiHSjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=63pVHVdLZ/AAb6QhX+KkOYKHoBRqlXz1mx2wQQLYHRU=;
-	b=LN2USToKyNAFhliFH8HsYE2OoUxlon9UsY4cLkUWAP3iUxZVAcPUsfiEixV5LXUI64BV
-	 XLZWQFj2YBzEQ8gzk233oOW8oa/JKm3gaonhl2h9CTEitWkUP84ip1JHPEdQZXkvXIRau
-	 dgFn8gY7r5SuK0Kqj/TYHBducVSVtksJq6LZeBxt46InoTjTM0fVssgHdsgCYzU5bvete
-	 5RatrKDst17B8hSCdZ+2uFbpPd8qJgXBK1JQIsdj25rM1t6b+IYGRxeOA1mwtLH+zjB3w
-	 uF5RV3tklF6HXBpkx9jDST/eW6Uhg8sNVfssVpow2lEBDFYmmigfikaP9LOQ1Uxi0pg==
+	bh=dlyM8LZ8160Xk/WGiZ4OTZ6xlqG6xxxO9wME58yDA7Y=;
+	b=WvSpezv93KKoxdm30GBbu7FI9Hc2hRbkKCnZEv5yGOETlPtgnnOUL6q81FNUA39+IUxj
+	 k4wDidHoJh6Oihbmr0DT8BJCkHOLRfNTFg/eCDZIGff95Pz5ou8lOaW/CogOtOFw53K1d
+	 yxiApsrYcQRxNIf9M3Pwdt3e2S5gVjeZZUwLHxI8XNJpjhdfYXVmiGjNE7kJpQkGn4dLW
+	 Nf3V/Ct2vq8uw1n/lT6LhlYm/dcpZSxmQU0KRkiYEG0vyzZt5l+HA7gxHFizpUApYxwGO
+	 kiOKgi01MiOfuWX0oaOw2cFvL+yU1WPgMBhKiLA6VeaqsK5EbhowtLPXenogPn6aJ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ml4SJWG9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I20+jTSG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ABB606A334;
-	Fri,  4 Dec 2026 14:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218D0606A333;
+	Fri,  4 Dec 2026 14:28:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ml4SJWG9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40CF91F000C2;
-	Fri,  4 Dec 2026 14:27:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I20+jTSG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F9F1F00897;
+	Fri,  4 Dec 2026 14:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394485;
-	bh=63pVHVdLZ/AAb6QhX+KkOYKHoBRqlXz1mx2wQQLYHRU=;
+	s=k20260515; t=1796394493;
+	bh=dlyM8LZ8160Xk/WGiZ4OTZ6xlqG6xxxO9wME58yDA7Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ml4SJWG95LoZkZO8WYmTLOlour5v8O8VzR9L6qlhSDXHZtIf+5vdSH78IHPl9rHLY
-	 h4+1mW8IkG8ATfbUrzhGtw4wKR6PQdigeAkYLEoXizjwHH83X15nZkIfXJwx85ejLR
-	 5Exb+yMvwEcCyEW1DdrhnskjCR5ehz4TlMQby0xd450mdxtFSlCtobKMCkNbhoRVN3
-	 EUT8DbKPQIRWK/GrujF2foQS6K2z0mnEwT9W8a7TKy9Y6rfUmIAALbf8jB3ptD/6mX
-	 To2mfrmiWpssCfh1Vq+dn5ScoBYUc3gSNIhcwO8aCJ13+AdCRu1NwWmZt4dyYG/i2P
-	 nqql71HjwQ+Uw==
+	b=I20+jTSGK6dioKvsWbB1ztthDbIuGR5tAo9okSSB0P2XL3AIsnULCKFb8NHCh/NZy
+	 ttRXRvzsnQaaUZagmkJtzP8w5/GEQtFYe8H9kAPZhk3s+1O8Qxn/MRH8EjsbVUWY7d
+	 QlX/dwADbSwjMnokstxJS+Xaimjt2ixn5Vu1jZjKTKBHSs3YG1peuHHH5diGMz8HRy
+	 IvVd4YY2VkHmtUvaT9oscLoq+8WaKqv9nofNhNG2/OXYM6c0ot/3CGGul8ckjONHmm
+	 cnBsrgVnG4fIXCa8Mha8MpVIps639IzJC1F/DWbhsNpqU5Nem0nzRcTLTkfLL22Ahu
+	 9aiQGD0VQGZbg==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -60,9 +60,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	mfd@lists.linux.dev,
 	Richard GENOUD <richard.genoud@posteo.net>
-Subject: [PATCH v4 01/13] arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
-Date: Fri,  4 Dec 2026 22:07:14 +0800
-Message-ID: <20261204140732.31223-2-jszhang@kernel.org>
+Subject: [PATCH v4 02/13] pinctrl: berlin: use u16 instead of u8 for the offset
+Date: Fri,  4 Dec 2026 22:07:15 +0800
+Message-ID: <20261204140732.31223-3-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
@@ -77,33 +77,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extend ARCH_BERLIN to cover Synaptics arm64 SoCs.
+The u8 may not be enough for newer Synaptics SoCs.
 
 Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
- arch/arm64/Kconfig.platforms | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/pinctrl/berlin/berlin.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
-index 49dcd7be82ce..b830161fe68b 100644
---- a/arch/arm64/Kconfig.platforms
-+++ b/arch/arm64/Kconfig.platforms
-@@ -108,13 +108,13 @@ config ARCH_BRCMSTB
- endif
+diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
+index 231aab61d415..7e7096842eda 100644
+--- a/drivers/pinctrl/berlin/berlin.h
++++ b/drivers/pinctrl/berlin/berlin.h
+@@ -17,7 +17,7 @@ struct berlin_desc_function {
  
- config ARCH_BERLIN
--	bool "Marvell Berlin SoC Family"
-+	bool "Synaptics/Marvell Berlin SoC Family"
- 	select DW_APB_ICTL
- 	select DW_APB_TIMER_OF
- 	select GPIOLIB
- 	select PINCTRL
- 	help
--	  This enables support for Marvell Berlin SoC Family
-+	  This enables support for Synaptics SoCs or Marvell Berlin SoC Family
- 
- config ARCH_BITMAIN
- 	bool "Bitmain SoC Platforms"
+ struct berlin_desc_group {
+ 	const char			*name;
+-	u8				offset;
++	u16				offset;
+ 	u8				bit_width;
+ 	u8				lsb;
+ 	struct berlin_desc_function	*functions;
 -- 
 2.55.0
 
