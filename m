@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453932;
-	b=awFe7DnnkdRlzClrU8J+ie9vYIpyHirJtBQQhcpIKWacRORxeWVDg6zNaTZuUOBjpVNl
-	 aBW6PXH27ZieeJDfbXxK1ft1ZmxrldykL2Xbo6wCwcuv3gGRPZnVrPN4TZqf3H/duykBv
-	 6zUnlh5ePnipiOUNq10J4tS4h3HHwxFwRDr6No+4zFNWR9lHoUj/gzSk9kwjg9HCqVxBl
-	 jISc0+u9yV0tI/5QOjhOihefiaamX2hlGMf6P586m1Do9YQvnT130RZ1OH8nsQEfI/kcL
-	 dBmSXkUZMf1LrJcf6sNBD7FSGFNY9sNL+b/Wd8ki6lzC6FFJrPQnyLOcV5aCh3hwctQ==
+	t=1796458870;
+	b=ECQp3OrQxcS+DCMIpBPvjjSQA0T1jQdjpM5aJmGW+HN4/h9ajLCC11HJp05P+BqM94lT
+	 /dtt6olzDmTWLOjOHSuuKhBc8dSdZXXxw6hcI8jKWpdxDvUEx27mz1NQZQDSeZ8Iyu/Mp
+	 UIkj72Z+J7nK27oxhM3y1WHTbG+BOlTweU0sHEHcm9WO5PaxMSlEpTYohqoQtnGvm3Hxg
+	 IUMeeKQy/TPQSxUVjVvjQ2KSdbvDslN7ytpu1HA5IpWbz8WsjIz7GHDXCbjR65Vnhs4yg
+	 fQhjChO8QrB6gQKUA5wCfelPeBRQQzio7OH9/XNUjVaAu/BoIl4crvnA68Yc6QQX2yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453932;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=629ia/xO6tLX/DFr+mAs170iHXapp2t9lKcU2zyVyR8=;
-	b=ewMHAolUXt44QMiDinU9eo6akr4oLKNnONpU0XLgcY17qXsOAJUV1OVmPzC/lgdAfWQE
-	 b5ty7/AnFkJSLdhKnSzOon1cjJt5V9PCCcvg018AkvYo7XypQ2h5X0dcvyADHMoVVi9M3
-	 zOEN0n/PZSFlrrAPehNg0XvFO7YGsTK3AVd/28FkoXQspt+pANCncsQPu4AK1+JQy1wRn
-	 QZBsB+FcgYEVcjnNzMjz/ipEOt77e716vqLZr7PL8g9oZr2EAMEvsRyFNEBEt/4MrthbL
-	 IqiGliS8dL5HYAas2SBCHz3Djvfq+j/gyOPdI/JS4GK0HMtQjekr9a/L0d3roBj6HKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458870;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5aQn4q+qEl8OSFNdwXpp6JKbQzpZUX2VQxcyQRcOzqY=;
+	b=WbLpoX2LR931xcUdKt9edzruP+5XpM3fq1n1GqDa4wGWbcoHTIpzkj1Y44HLztm89rZ4
+	 ePRBM1yXomyhZiA/tQTfXbikUQxg+QnZBgD9EQWgHX4vHsZx+TXrASWCKwvqI3sVgJbjM
+	 OencTtIEgthWkqrzNlPV5CgTGk3IS/X1eYY/xRMdkMwOXfGXSdamK3OgPu71nQBd9/I4l
+	 dbv4FjIBmOhNN7alSD2siyAUQ9HAVOyFmIBEmoWpGRJtObnHqL0kpHNOdfZTgGBJRD/Uw
+	 UZ++nSRo18LLXTyDCXtxDnnYjAJ5Ou425XGzG0o7ZmwPye/jppIRpmaA3Xcm2A1wwUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RN0+/P+q";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oi0DeXuT;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53693606A322
-	for <linux-clk@vger.kernel.org>; Sat,  5 Dec 2026 06:58:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81266606A690
+	for <linux-clk@vger.kernel.org>; Sat,  5 Dec 2026 08:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81266606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RN0+/P+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCDD41F00A07;
-	Sat,  5 Dec 2026 06:58:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453932;
-	bh=629ia/xO6tLX/DFr+mAs170iHXapp2t9lKcU2zyVyR8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RN0+/P+qW1FeAbEQyaTbro0T9IUkoc3hMZyofKrFzcLboskoRigdAhNNiGWaE4X2h
-	 L88GzCx1bPT8zKbOKP0Wo5gyfSEraxVR++SIjb9rTTPGhnJFRZnbPA0f9aTmMVRBXO
-	 2jvd+JRcCJTORB9WPPbwvKX6WY57lx8keaUFDoODsHOcRHWd7YP4tYDAa2Bju6BjpZ
-	 RmYa5MO5IZba8qbBWwwv0jB6a/DWPZ6ndpyhgl8gLGbxCHoueyH/IIgXeXrOYkyddV
-	 ADKJ1I4dskPYD+1JBUEkzuOCB7UjgACRN9gdwPGQvyj/bEl3YAzzQDo0FAkrnbDmgr
-	 Inous7HiWA5tg==
-Message-ID: <sashiko-outbox-251172@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: rockchip: Skip PLL lock wait when GRF regmap is
- unavailable
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261205064016.2525825-1-praneethb2002@gmail.com>
-References: <20261205064016.2525825-1-praneethb2002@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:58:51 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oi0DeXuT
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38747f42472so2823957eec.0
+        for <linux-clk@vger.kernel.org>; Sat, 05 Dec 2026 00:21:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796458870; x=1797063670; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5aQn4q+qEl8OSFNdwXpp6JKbQzpZUX2VQxcyQRcOzqY=;
+        b=oi0DeXuTHKYdxr61ebRofuKkx56pwnEDdbM51efv6wPCmD5CtlaxsUWlf66ls/NWDB
+         k78tTS3s9dghBeiWvEsZWWiZ+WycoSyxyfZawpQMJK3tb+VFN4OtJG4Rneihe1bbQs0X
+         wskrMLcvWxTGrlqcT539qnylmYRXHeeePc1R1HjZugvMo4ayY9h9cfHIxqhT1a59MbpU
+         vH/yeIergJF9lZxX4qbB/ICxCF5SBIx17XaB6cl+NnkMKGuu8BMpFj9Hj26qF3GQlhOY
+         7Ply71V8IlsJYJbgeU59UWBLjVTotCcNwtLh7oUFj8Cpgt9//ddRPV+8koZVDs8TpkNG
+         51hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796458870; x=1797063670;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5aQn4q+qEl8OSFNdwXpp6JKbQzpZUX2VQxcyQRcOzqY=;
+        b=CrnG1Mj0B2aNQDAODRGPDpTwX2Q3lJMXRV3CLYfWYtL4rslHHw4/rQz+T+qkCokgl/
+         Sl9tePkB1xxkT+TSPNhyhAo0a40dpg1SUclbPvplJBIN2OECH166uPyHaULUcbBFTBNo
+         hkayrGki4sZh/E/SF0yDzHiCTfmscsRv2P8SLlNdWblJuzXXgw8sfsUOqHHm1Hn/wmJS
+         gDnSHZOqMYP3D0QVDMcG5gyj7jMc4tTmDrTSuFK7To6JGWmvo244/G5ExkzyV2Diq7Iy
+         7tlg608ryqH0AaZdtB7vwRiCaoQbjP7mXm4T8ZZBvhY1naNQqGgcT42XZc/bvNoPNGSF
+         mF6Q==
+X-Forwarded-Encrypted: i=1; AL+hErGuYscr/0o6e26NTewDVChVR9r8zaSqP+QziCZ3AmCG73xkX+aFFx8qXiNxIZlPwOCUvLD602p5yY4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGtunM1lA2chQSLWd/SmnIrG71Qxe8IFOyHmPEndZAaqMXe1ZM
+	zy9Tpj+n/WIHyMML5TEpG7dvKDfLNicRl+7y3rtDYj87mTAwyW+w2q/M
+X-Gm-Gg: AZFdTZfucvHZEqSRCoHIqzJL3m3/+aecEPvaTWnyw4MSD6zxPTrwW5LZ6vKzPjVmjaQ
+	XYFuYX5h//WcgmQURAqFjuUE3LRWKYasHKbOlZbysRIsnyC1PIfhKtXP4XpDZ94+Hsw8v71pifI
+	N02wuCP83bggoXbgEVWQ3B99DPErMHfGC6u4SbZ98wymS4WTkiL/o/2Sg9NGDydszDpThKjr+pO
+	EgwTDE23XxHOFqiEgPlweqcO8e31Arsj/awDA4XOKzhT2S9Pc3Ac8uVLOR7WBk/qOEwZyPp6E+H
+	1WJgKGUQufMI05iSTqGsE/+0dk6pF6AioNeTcYUTNqaTRFVm/8CYZQ8f/VaDike+CJ6ZbzX3eVL
+	Q9HODThydXhocP9jiGuUnRsvDfPHm+earxg3OaBJQluWeCF3qlTs4xqABWEmEZz8TU42JFkmPVe
+	E0wVinTzNKyhdkucsKTMIdSfUzRGjeljamJgkXkGxhNGFYXPXPSVKRcvTlCwGBLotyaUMmM4H64
+	4slFvw2B96RPriUNCtlhM2HlOtIIIRNedHHostHibnljsdYtfzV/edqd8zJ/OFMcdeYbpWTlMt9
+	IMeY0BxB1+NOG8iUOHL75NUBgToEVhNxlb2O+7p96ENyDtrNfDDw8k5LECZ9gbhKFKA=
+X-Received: by 2002:a05:7301:5f8a:b0:387:4e3b:1f69 with SMTP id 5a478bee46e88-38752139c13mr5683608eec.14.1796458869570;
+        Sat, 05 Dec 2026 00:21:09 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm22511426eec.7.2026.12.05.00.21.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:21:09 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] clk: rockchip: Skip PLL lock wait when GRF regmap is unavailable
+Date: Sat,  5 Dec 2026 00:21:07 -0800
+Message-Id: <20261205082107.2597142-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <sashiko-outbox-251172@kernel.org>
+References: <20261205064016.2525825-1-praneethb2002@gmail.com> <sashiko-outbox-251172@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,105 +102,21 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] clk: rockchip: rockchip_pll_wait_lock() skips lock delay when
-  GRF is missing
-- [Low] clk: rockchip: stale comment above rockchip_pll_wait_lock()
-- [Low] clk: rockchip: Fixes tag cites 90c590254051 instead of
-  9be83448951a
-- [Low] clk: rockchip: inaccurate function name and DT claim in commit
-  message
---
+On Sat, 05 Dec 2026 06:58:51 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can returning 0 immediately here let downstream consumers run on an
+> unlocked PLL?
 
-commit d3bc6bdc7581ec5ff20f428e879a18138c494ca0
-Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Yes. Please do not apply this version. Without the GRF there is no way
+to see the lock bit, so v2 does not let Linux gate these PLLs at all.
+It adds rk3066 PLL ops with only .recalc_rate and .is_enabled and uses
+them when the GRF is missing. The PLL then stays as the bootloader left
+it. I did not use a fixed delay, since I could not find a lock time to
+base it on.
 
-> clk: rockchip: Skip PLL lock wait when GRF regmap is unavailable
->
-> When the DT node for a CRU has no rockchip,grf phandle,
-> syscon_regmap_lookup_by_phandle() stores an error pointer in ctx->grf.
-> For rk3066-type PLLs the registration code then selects the no-rate ops.
-> Those ops still install the .enable callback. rockchip_pll_enable()
-> calls rockchip_pll_wait_lock(), which passes the error pointer to
-> regmap_read_poll_timeout().
->
-> The only way to reach this state is a DT error, so the harm is limited
-> to robustness against a broken DT. Add an IS_ERR() check on the GRF
-> regmap in rockchip_pll_wait_lock() and return 0 when it is missing.
-> Without the GRF the lock bit cannot be polled, so the PLL is assumed to
-> lock after the powerdown bit is cleared. The set_rate path that also
-> uses the GRF is already excluded by the ops selection.
-
-[Severity: Low]
-Two small inaccuracies in the commit description: the callback is named
-rockchip_rk3066_pll_enable(), not rockchip_pll_enable().  Also, omitting
-rockchip,grf is not a DT error: the RK3188, RK3288, and RK3368 CRU
-bindings all list rockchip,grf as optional, so a schema-valid DT can hit
-this path at boot.
-
-> This was found by an LLM-based audit that checks code against the rules
-> stated in kernel comments.
->
-> Fixes: 90c590254051 ("clk: rockchip: add clock type for pll clocks and pl=
-l used on rk3066")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
-
-[Severity: Low]
-Should this Fixes: tag cite 9be83448951a ("clk: rockchip: add
-pll_wait_lock for pll_enable") instead?  In 90c590254051 ("clk: rockchip:
-add clock type for pll clocks and pll used on rk3066"),
-rockchip_pll_wait_lock() was only called from
-rockchip_rk3066_pll_set_rate() after checking IS_ERR(grf); 9be83448951a
-("clk: rockchip: add pll_wait_lock for pll_enable") added the unguarded
-call in rockchip_rk3066_pll_enable().
-
-> diff --git a/drivers/clk/rockchip/clk-pll.c b/drivers/clk/rockchip/clk-pl=
-l.c
-> index d371c66800df6..88bced1915e6b 100644
-> --- a/drivers/clk/rockchip/clk-pll.c
-> +++ b/drivers/clk/rockchip/clk-pll.c
-> @@ -95,6 +95,9 @@ static int rockchip_pll_wait_lock(struct rockchip_clk_p=
-ll *pll)
->  	unsigned int val;
->  	int ret;
-> =20
-> +	if (IS_ERR(grf))
-> +		return 0;
-
-[Severity: Medium]
-Can returning 0 immediately here let downstream consumers run on an
-unlocked PLL?
-
-When ctx->grf is unavailable, rockchip_rk3066_pll_clk_norate_ops still
-installs rockchip_rk3066_pll_enable() and rockchip_rk3066_pll_disable().
-An unprotected PLL such as npll on RK3288 can be powered down via
-RK3066_PLLCON3_PWRDOWN when its consumers disable it; on re-enable,
-rockchip_rk3066_pll_enable() clears PWRDOWN and relies solely on
-rockchip_pll_wait_lock() to wait for stabilization, risking peripheral
-malfunction or bus hangs if the clock is used before lock.
-
-Consider either waiting a conservative fixed delay when grf is unavailable
-or omitting .enable/.disable when IS_ERR(ctx->grf) so PLLs are not powered
-down without a lock check.
-
-[Severity: Low]
-The comment immediately above rockchip_pll_wait_lock() now contradicts
-this change:
-
-drivers/clk/rockchip/clk-pll.c (above rockchip_pll_wait_lock()):
-/*
- * Wait for the pll to reach the locked state.
- * The calling set_rate function is responsible for making sure the
- * grf regmap is available.
- */
-
-Because rockchip_pll_wait_lock() now handles IS_ERR(grf) directly and is
-also called by rockchip_rk3066_pll_enable(), this comment should be
-updated to reflect the actual contract when GRF is unavailable.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205064016.2525=
-825-1-praneethb2002@gmail.com?part=3D1
+v2 also fixes the comment above rockchip_pll_wait_lock(), cites
+9be83448951a in Fixes, names rockchip_rk3066_pll_enable() and says that
+rockchip,grf is optional in the bindings.
