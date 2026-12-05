@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.254.168.205
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469868;
-	b=oLjB/BpJkIO1J9L5JvI/1syj3aiytQO9mPP1ShKR7NXyXIBlILKB6S9LDSKA4l25Rlm/
-	 we/2MJLU3MKUC8pGPnIHRjfisDBF/jvV/TwL6qN0AKeMhFEcSETB8oxsjcb81gEzQ4ST0
-	 KlQZUNtMwFNhp/6LmGqYp3u3D42QLvHkH6+BWY9dn6YY23zZftfqpre8I+8BeySBPuWaK
-	 Bf5iQxgqeqeYje7uRT8jOA/AJdMuIFSnwBd2logfx3g9gHUfopHKZmY3ES5HNx6NKe3J0
-	 j9lWHXO7NFQK4+P3TIcCrnU+0fb1oRfyHJVAStO//SaF8806wF/JPfhoIjCH7RnFYkg==
+	t=1796478232;
+	b=LKCo1/jWahaMbeRcMuUy4Gtvepu71lUdJvvZ1uLPzhW+tMZEEgvDdUCBCgiyDCBw6Iew
+	 MCko9rTV15A+F3eZDxTvYzn4+2Cx4/VPGCIVLvDwltktvrExXbKLJJ53QnpHVdvPAP3Yg
+	 0Mvobssl5YJrod7pYyTd8vJV4Q9EUZbjKgkoZhv74Nb2YrQ7ntALdaq4CfhKAQ6GLMELo
+	 2c8wM632ELGKL46ggvZ151yCKTPhbmkSaFSiNCRcpJ/din1i1Aog+ErWTQgQfpQCaQbqa
+	 WA7N32KAicJ1KvIWP4yZAtJ1R7BejPVvt1tmukoCE9WnuyFAynlFLZPqtyDpbmYyVfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469868;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nrLnG4DADtQ6CQlWWWmYog5UYVzkiBMxOc4Thkhdibs=;
-	b=xQBai0hwXIEGzosLFwX3aBLB7mRpNTzcpKMNPyfAygWjKDYcXlKUHBou5yHQDm+EuGJu
-	 pGklzW5UWptnbpT4NH+9NwvWI6MphttjMA+BOuYLvmuf2x0XJ+Y2v8m8r0ryrLBL70a6a
-	 /IBQTHV1FVdO3udeX3Emfnnoj3RwtpRCkPvAAr9XCUQItxqejSVJXH4MFCwFZAN78JsV6
-	 JJQBkHCVv7NalFHbYxGFMmMa1s4qKXEubFV5NMZcGaBpY6MEXis/F2CIrB0DnaQeEfLrl
-	 CZ9dMRBnQ6FN9u+BW/rUarFVBFw1DJfQu9bvu9QX5bcGJewDRac1EK/UZQfdm+K1aKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478232;
+	h=DMARC-Filter:Received:Received:Received:X-Authinfo:
+	 X-Hiworks-Remote-IP:X-Hiworks-User:X-MailFrom-INFO:Received:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Aw2Nfbs+ntbeEMmDaafL8ehnzABOKGM77IezV3lfuQI=;
+	b=S+2tsRh3nj0vgfMrVH7R08oKPDh4EdKZzpvz0eMfHu5MF7NRaHw7m8Ies3trvG0tiOV1
+	 Z6YVx5ePSReBi0pLgSMU7DFsLBrszkL0aW7fs3EDYm2fXank+1djeY/9s4mH1MUlJoOz2
+	 TGEH6Fj1x7P5+JckPAEDDVeBkczSrKrZiNOBT3uzAJDCQ0R1DQTTKEnrXlPYb2UjVX3ld
+	 10R3Imxic+T59EVSNgtRszBPxUZoExEt97mBBmVDKGUBkgQXl6Iv7F/Q1dhf59RPreKnR
+	 ofuQBkllQLFxmpaI4QM16LXFoZmq0ApOwVkpG644uHgcRo5goryjKys40uIy7c6l1NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQYtLmDl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=nirvanahyj.com;
+	spf=pass smtp.mailfrom=nirvanahyj.com;
+	arc=none smtp.remote-ip=121.254.168.205
+Received: from smtp3.hiworks.co.kr (smtp3.hiworks.co.kr [121.254.168.205])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE107606A322
-	for <linux-clk@vger.kernel.org>; Sat,  5 Dec 2026 11:24:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQYtLmDl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11E671F00936;
-	Sat,  5 Dec 2026 11:24:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796469868;
-	bh=nrLnG4DADtQ6CQlWWWmYog5UYVzkiBMxOc4Thkhdibs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kQYtLmDl0KepCLL4t92g2XNpxtJco5nV0PFrv02rP0gX6eRgdZInJZBhPYQG3Bdrb
-	 zy8EV/XeyasD0N7tMARdfHDAi34O3ic7pLqEe+xHrxLa2ZE5wTo/BGcXht7+Y11rb9
-	 uNVz64ufHtZFjTWIGrZLdsJTLeCrYhDDAmhjIgeiDjUtJfQoGZk8WkgCCI08oXiAlo
-	 nyoAeGSlpahB6LMzIna69wfQWrbnRcIDGHber7OfL7Qx84YqLl9Xpgr/SSvAYnkHv1
-	 wTAW0uXDS2u0e8VCPvAfL32TosdIaxP9K4w2UoRafIINppCXfQwlM3LWURQV3YlQDz
-	 zsdSTzbWPl5sA==
-Message-ID: <sashiko-outbox-251464@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: qcom: dispcc-sm8750: Stop disp_cc_mdss_mdp_clk_src
- from getting parked
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhendong Liu" <yzddmr6@gmail.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261205-upstream3-dispcc-sm8750-mdp-no-park-v1-1-0747375c5896@gmail.com>
-References: <20261205-upstream3-dispcc-sm8750-mdp-no-park-v1-1-0747375c5896@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 11:24:27 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD6A606A333
+	for <linux-clk@vger.kernel.org>; Sat,  5 Dec 2026 13:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD6A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nirvanahyj.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nirvanahyj.com
+Received: from hi-smtp-node4 (unknown [172.18.0.2])
+	by smtp3.hiworks.co.kr (Postfix) with ESMTPS id 4jhV2702g7zYlJhY
+	for <linux-clk@vger.kernel.org>; Sat,  5 Dec 2026 22:43:43 +0900 (KST)
+Received: from hi-smtp-node1 (unknown [192.168.71.167])
+	by hi-smtp-node4 (Postfix) with ESMTP id 4jhV266kYSzQL3F2
+	for <linux-clk@vger.kernel.org>; Sat,  5 Dec 2026 22:43:42 +0900 (KST)
+Received: from hi-total-node2 (amphora-3294b420-308a-4b9e-8a1d-bf25580dae1f.openstack.gabia.io)
+ 	by hi-smtp-node1 with ESMTP id z23jn2fpv5mmoqox;
+ 	Sat, 05 Dec 2026 22:43:42 +0900 (KST)
+X-Authinfo: HIWORKS SMTP authenticated <nirvanah@nirvanahyj.com|114.203.237.180|nirvanah@nirvanahyj.com|261205224342_6643571495>
+X-Hiworks-Remote-IP: 114.203.237.180
+X-Hiworks-User: (SASL_USER) nirvanah@nirvanahyj.com
+X-MailFrom-INFO: <country_code:KR|rbl_level:0>
+Received: from localhost.localdomain (unknown [114.203.237.180])
+	(Authenticated sender: nirvanah@nirvanahyj.com)
+	by hi-total-node2 (Postfix) with ESMTPSA id 4jhV2535WfzSqQry;
+	Sat,  5 Dec 2026 22:43:41 +0900 (KST)
+From: Young-Jun Hong <nirvanah@nirvanahyj.com>
+To: Henrik Grimler <henrik@grimler.se>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700 and 750 MHz
+Date: Sat,  5 Dec 2026 22:43:40 +0900
+Message-ID: <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201094226.GA817@localhost>
+References: <20261201094226.GA817@localhost>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,61 +76,64 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: qcom: dispcc-sm8750: clk_disable_unused() turns off PLL
-  under active RCG
---
+From: Young-Jun Hong <young.j.hong@kaist.ac.kr>
 
-commit d3a7d13de7c0040239480860fbbc22b7f0c6564c
-Author: Junhao Xie <bigfoot@radxa.com>
+Hi Henrik,
 
-clk: qcom: dispcc-sm8750: Stop disp_cc_mdss_mdp_clk_src from getting parked
+Thanks for the feedback.
 
-This commit switches disp_cc_mdss_mdp_clk_src from clk_rcg2_shared_ops to
-clk_rcg2_shared_no_init_park_ops so the bootloader-configured MDP clock is
-not parked onto XO at registration time.
+You asked for either a reference or a Samsung ACK for the divider and
+multiplier choices.
 
-> diff --git a/drivers/clk/qcom/dispcc-sm8750.c b/drivers/clk/qcom/dispcc-s=
-m8750.c
-> index 3205ce5c1ad9e..5e6151de81047 100644
-> --- a/drivers/clk/qcom/dispcc-sm8750.c
-> +++ b/drivers/clk/qcom/dispcc-sm8750.c
-> @@ -697,7 +697,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src =3D {
->  		 * It is not clear whether such approach should be taken instead
->  		 * of manual control.
->  		 */
-> -		.ops =3D &clk_rcg2_shared_ops,
-> +		.ops =3D &clk_rcg2_shared_no_init_park_ops,
->  	},
->  };
+I do not have access to an Exynos5420/5422 user manual that documents
+the valid VPLL operating range, and I do not currently have a Samsung
+ACK for these settings.
 
-[Severity: Medium]
-Can this allow clk_disable_unused() to turn off disp_cc_pll0 while
-disp_cc_mdss_mdp_clk_src is still active and muxed to it?
+The values are not new numbers. Each M/P pair comes from an existing
+Samsung PLL row already present in the same file, with only the divider
+stage being adjusted where needed (the 700 MHz row is identical).
 
-When dispcc-sm8750 is built in and no simple-framebuffer node holds
-DISP_CC_MDSS_MDP_CLK at late_initcall_sync (such as on upstream sm8750-mtp
-with DRM_MSM=3Dm and without clk_ignore_unused), clk_disable_unused_subtree=
-()
-walks disp_cc_pll0 -> disp_cc_mdss_mdp_clk_src -> disp_cc_mdss_mdp_clk.
+Specifically:
 
-Unlike most sibling drivers cited in the commit message,
-disp_cc_mdss_mdp_clk uses clk_branch2_aon_ops (no .disable or
-.disable_unused), so its branch stays enabled in hardware and keeps the RCG
-active.
+- 650 MHz uses the same M/P pair as the existing 1300 MHz PLL entry
+  (325, 6, 0), changing only S from 0 to 1.
+- 700 MHz uses the same values as the existing 700 MHz entry
+  (175, 3, 1).
+- 750 MHz uses the same M/P pair as the existing 1500 MHz PLL entry
+  (250, 4, 0), again changing only S from 0 to 1.
 
-Because clk_rcg2_shared_no_init_park_ops omits .is_enabled,
-clk_core_is_enabled() returns 0 and skips parking the RCG.  disp_cc_pll0
-uses clk_alpha_pll_taycan_elu_ops without CLK_IGNORE_UNUSED, so
-clk_disable_unused_subtree() shuts it down under the active RCG.
+Like the APLL and KPLL that use `exynos5420_pll2550x_24mhz_tbl`,
+the VPLL is also registered as a `pll_2550` PLL, so the output rate
+is derived from the same formula:
 
-As noted in clk_rcg2_shared_init(), turning off a parent PLL under an
-active unparked shared RCG can leave the RCG stuck on.  Once
-genpd_power_off_unused() collapses mdss_gdsc, a later gdsc_enable() when
-msm probes (before msm_mdss_enable() enables clocks) can wedge mdss_gdsc.
+    Fout = 24 MHz * M / (P * 2^S)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-upstream3-=
-dispcc-sm8750-mdp-no-park-v1-1-0747375c5896@gmail.com?part=3D1
+The registers were also rechecked on my ARTIK 10 board. The VPLL
+register values matched the table entries (325,6,1 / 175,3,1 /
+250,4,1), all three configurations reported PLL lock, and 1200 GPU
+OPP transitions under load completed without a lock loss or GPU fault.
+I reviewed these results, but I agree that this is still evidence from
+a single board.
+
+For context, I previously worked on products based on the ARTIK 10
+platform, although I was not involved in Exynos clock or PLL design
+and I do not have access to internal documentation today. The
+references above are therefore limited to the public kernel sources
+and measurements from my board.
+
+LinkedIn:
+https://www.linkedin.com/in/young-jun-hong-09101922/
+
+Given the lack of a public user manual, I would appreciate input from
+the Samsung maintainers on whether VCO frequencies of 1300, 1400 and
+1500 MHz with these settings are considered valid for VPLL on
+Exynos5420/5422.
+
+I will hold v2 until there is feedback from the Samsung side.
+
+Best Regards,
+YJ
