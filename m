@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526334;
-	b=y67qK4g+3abU/KOyWsf77O1THQctHlzfY5HOFt6OJiMntYQJQS7m/WpYb0c2o9XBbgyW
-	 L5ACBxGUpNKvA5rcTTqMPOY19kbrJ2p5DHJhtBRNPLiuIw2a4N5xmuQSP3bRdzlWR1TBA
-	 VQA7j7Sv+dUR8RXailwsOpplEFoyMKPhy8QK3Oq9YGKgd1Y8xLT8WVCMSsF5XLpGiJM3m
-	 FEN2SeOvnjQqHp+9mSXvKusrTQHvPp0SDEwz5Nz+85PTwYrUtIMDs2XnCOmHbOtz8nIMu
-	 Sc1RIDTDTXE/hLyBmgiLw6CfxHkhT2rB799lwWzD34TuIQI3TwQD6QQlG33nzCdc7jQ==
+	t=1796534126;
+	b=AOAO1qPjn3LPLZkPrmZFxDA6plRJ6ulZNVwOCxhKuK97s0sToDNbIO7EDpxY+3xJSPOD
+	 mFcjU4uxbCiWdbxURh3iBnOJJkulhpJCbkO+TVYSmFDc+TjqrXnDtAe2HeDd/svp4ghSd
+	 9EOaAFp5+FIYe+/jqMcl2/ffGzZJpktHLuaj2fkn6qXZjpUje+YablFaslSpVCzC13gOZ
+	 tvi/K2NlK+vDH7D6Nol90/dabUjWE+hMmUArqqPrrfxWNF6MYKHu2ad34pJWqC26MTTA3
+	 AQDi6Xm4ZbLnohcFyifoG46/WBkggQQ8ScRnVNV178VlRVrKlI+os8A+WfM2cx+SBzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526334;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/vTbmL3p++k8pgDs7LUOrEb0kJhrRS/nPchlflFbhEU=;
-	b=w6bPKZkiWWhzRiAFA2rzpPkz38WikTAdlCFeZfHTE8OcrgyhjAXNOZcJe5Ld1fa/hd+G
-	 D4Crz+P+5GTdZlX5Z4p3Z8HdUccHmRJvAfqgUK9xQtcX04zEZntsHArwPx25sP+ZPQBHi
-	 zzaJ7E+2pKm7yWdyC8DsFN6bopc4cOsDbeKR0r4Fzz4cDmHhuWQ7yzrSHX2x8He52zdea
-	 ckYfSpCZeESOETO2Ok50/KOQU77fYP9v5oBhac/mHpDEY/Lty6794/g5z1M7dHiqtOW45
-	 4gvjYFVdnBwYB1yppeveJJy3AiTV0wk/kGCUunTsHbkMlzQ/wuujl6fTQgreoUKGHOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=c1Y5l3ZUI6OGf0UwKZWKd17hr0XFqs0jqqibRnMfcrU=;
+	b=YXLELUxm2n7ELzXKIQJfSDLWocd6lqFqCPeNp8wUo5r9PDhLEE4jo0BcsUs2jsujd1NA
+	 uXY0qyBBBIZtWakw7qM43fpiExeFEPG7z5+BDXIKEDUusJnwicXVLjC7ZEtyX5y7sIHml
+	 Co76XKCj4HLxlM8YY+Z1TYvvNcmGPqDH+HhkzxltjUBDa5AoJb6XTdeeM73dwWhP8OT+2
+	 jmfGXtkcdHBArAac73tkv0wVaZm4uefZEqqxpIY7nvWCSScnbpYFTKWFX7loW7uQD5SMM
+	 zYtAjABMde6JR05JGgfs0VHH9Mzuba+gr/spBuM7GWLdEVQgCP68mWhF71HeLFHpQrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILMYt8u5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2h+IuIv;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE8D606A336
-	for <linux-clk@vger.kernel.org>; Sun,  6 Dec 2026 03:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB46606A322
+	for <linux-clk@vger.kernel.org>; Sun,  6 Dec 2026 05:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB46606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILMYt8u5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92B7D1F0092B;
-	Sun,  6 Dec 2026 03:05:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526333;
-	bh=/vTbmL3p++k8pgDs7LUOrEb0kJhrRS/nPchlflFbhEU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ILMYt8u5gBW31ylCyPplrZzT4+8CaHFA7pdqf/Ztpy2f2sxfXOd95Md2TalJLMwOg
-	 Rh3kkEbRpCeQCXJSXcbNmX7+3eELTryEtpcAcir7umppM1LfGneP8gtotJ95P9b1xT
-	 NrhshO0kTJ5OffEVhhWP+TeIk0FNXePZE/aK8pedT6rgNy3gLi8nWDL0zfS77WMuPf
-	 eO1q2byjZEVOm/nD8x8xQYl7ihQNcVWo4hf9/hl0VUQXqk/bE0ZKSHB9V4TsIT2ejw
-	 PI8aUgpMtwX40b7uag5IJW4Lzu5veCaQT91fg1mbECwUiM6+gXMuJAhWSYDqrG5Acf
-	 9FBAVhAEACEsg==
-Message-ID: <sashiko-outbox-252104@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 1/2] clk: add CLK_GET_RATE_RECALC_ANCESTORS flag
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexey Klimov" <alexey.klimov@linaro.org>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261206-e850_acpm_clks_unstale-v1-1-3eda94959b0b@linaro.org>
-References: <20261206-e850_acpm_clks_unstale-v1-0-3eda94959b0b@linaro.org>
- <20261206-e850_acpm_clks_unstale-v1-1-3eda94959b0b@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 03:05:32 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2h+IuIv
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1769124c88.0
+        for <linux-clk@vger.kernel.org>; Sat, 05 Dec 2026 21:15:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796534125; x=1797138925; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=c1Y5l3ZUI6OGf0UwKZWKd17hr0XFqs0jqqibRnMfcrU=;
+        b=A2h+IuIvn+OUs+k3P8fi3eEKLQH6Zd3VE0+p/0tlKGBYGPpvSV/tlxyV5nlT4Czlrx
+         64YenyKQZE3RtKBFjY/vFZ9kuhYRCgH2BdMzad6x5nObF+S5XDSbxF3+xUO8vzkUz9XW
+         E6U5rh3NZOo3g+o+PUvCyUVFZl9s9nmYo06rLtpC8Hc93dNKEkmUz+HluJ6N0oI6DtAX
+         tYTZ9KNXxec6mRYY5X5cRmapOyNscC+RS6E3xhG0h3kyJVrA7W/B0MNm2rSgOsWqoux9
+         8CgwB4AObGIGCFTZ9+z42cwjDMQePQiiqAX1E/n19WR4u/7dFqPasIj2VuHpmnJr+nB4
+         cmRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796534125; x=1797138925;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=c1Y5l3ZUI6OGf0UwKZWKd17hr0XFqs0jqqibRnMfcrU=;
+        b=J5C9zL99il2NQAG1foRHyXSpw8Y6xW2jYzSUt5y98b6PliDgSihTEBhlG8Izu3D+k4
+         YlHdpW4GfFgLcgSR5Ym7jE0o5AKjHZal2ByNL4z96KRy0RtE5QxOnKZradWJ3aXbdlP6
+         CeaZz1A0lKjXK58AB/9ST5ylShgnmTBVFCe+pBkwIIkGgtdEp6g1brZ69a+pMVaidneW
+         STV9RK1ubBG/WMvgotA/1cziyEtCNkRRvtFxO4unwK7qfty/VL32/asv8oXIi6oqkTxF
+         eEkHIrrIFHUstv9k9LqyGlAeJT6YqL0FRysvC5/K0JK65Xt0+6i1ekuka5RwpcLEJxrb
+         eKGA==
+X-Forwarded-Encrypted: i=1; AL+hErFFRwkfjLWFwrBaZA51tyGa4c1imwifjG4PrtUVxsLc1smkRQvNIUBygzpdFt+Gbp1siXzlAKjCgL0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnOSGy2DlifAE3Ye5NHhExdg78nfrk/oAWvd/K9Q186Ky9Xq4P
+	kWCm5IZO6AFcBuB7U2M0OKuf9mlcbbpETKna7y3aubFzZx1n7DEIg8KM
+X-Gm-Gg: AZFdTZdVYvb5ox9DDEw3NpKA3CGEnVfZGi8jl7e+G6+ikXFNT6Hc6aRh+E4LwvjSNcM
+	qW2lGUCXR3ToKWQdoqk7Qoc3Bma3vrEcsPAsOO5Kh1qYETp+ZIyXXnUx+AOBWZxeoVAQ0Kev3FD
+	8I/pHt9BvoG11LuBFNbAGvT0nYPrIafkWIcaGvzaIYYmUkomc+DCKj3uu++b01ICPIaMu6mOqEg
+	elMpYJESfRmDADTEgU74luS6oFjNjRzIkAlY6EpVc/xrwvX5rAIBihQrJqkO1nEVAn5kYC+1YyZ
+	tZZlmX/jS9SB+8zGcapdUCGZEKYcHrirdeS3F7H1uwfQk/8DvjYe4asZXsqg49jg/6/atFxwMO2
+	DsWKHIcoDXom0CyK75l/blqjGwJsv4Gr8qX2L160EFTYJ7DxwZxc2bblWB0r+FoqmznslGISTD8
+	5eOvTEJNVIKedXsAQyAN2fTFGNlJR0dpa70bL+nfI+3cQx3fboOzX3278VQyaKG0HigfFwGoQdp
+	jlJMn4j8b/rdkzmiOLxd2wywj3BYzQvRtKoEfWK9Jqq+mdeyHxQEnHptBdypyOwJabaPuoZ9s4i
+	RgAdKeFsT7G+rXhygNECADMKH82QOWHilM5mnbQrPfpBmzph2VsZ7dB3c4nbUetTBS3HxCvFOan
+	Tu9+ZkuRIQgolDAA5yjkI0v9rpenK
+X-Received: by 2002:a05:7301:9f11:b0:386:9a67:3be with SMTP id 5a478bee46e88-38752144578mr9255409eec.23.1796534125207;
+        Sat, 05 Dec 2026 21:15:25 -0800 (PST)
+Received: from Sobhana.localdomain ([152.59.222.253])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm42643132eec.18.2026.12.05.21.15.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 21:15:24 -0800 (PST)
+From: Sreeshankar K <sreeshankar0910@gmail.com>
+Subject: [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
+Date: Sun, 06 Dec 2026 05:15:11 +0000
+Message-Id: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,230 +92,221 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAF/vFGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDC10FJSSM
+ xLz0lN1M1OAAkpGBkZmhkYGZrrFueZGpga6lqnmyalmxsmJaRamSkDFBUWpaZkVYJOiY2trAfy
+ EdmhZAAAA
+To: Taniya Das <taniya.das@oss.qualcomm.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Petr Vorel <pvorel@suse.cz>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796534114; l=9293;
+ i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
+ bh=KhQTjIoWlM86q7pj2AUdg+KBtoXulRuLFDTNN/fZlbY=;
+ b=b1FASwqtxdXaJ+I+JjJE/1flnlDZCbZATNOl7Oy1AiZpGjquEaIOEn3nm74GE0h21gWt2ZEEz
+ yhAxFuiZSdeCyBFjFnTZpsVmPZnCikAiaA+txa5tnqvPx9qS7Jk3fKT
+X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
+ pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] clk: clk_change_rate() drops POST_RATE_CHANGE notifiers on
-  ancestor recalc
-- [Medium] clk: clk_round_rate() uses stale rates for
-  CLK_GET_RATE_RECALC_ANCESTORS
-- [Low] clk: redundant rate recalculations for
-  CLK_GET_RATE_RECALC_ANCESTORS
-- [Low] clk: clk_summary and clk_dump report inconsistent rates for
-  recalc ancestors
-- [Low] clk: unchecked clk_hw_get_clk() and clk leak on assert in KUnit
-  tests
-- [Low] scripts/gdb: lx-clk-summary ignores
-  CLK_GET_RATE_RECALC_ANCESTORS flag
---
+This patchset introduces foundational upstream support for the Qualcomm SM7250
+SoC (internally codenamed Lito).
 
-commit eb875d1168b4827f18822543ba2c3d47549f2073
-Author: Alexey Klimov <alexey.klimov@linaro.org>
+SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+and 6x Silver Cortex-A55) and Adreno 620 GPU.
 
-clk: add CLK_GET_RATE_RECALC_ANCESTORS flag
+This patchset is organized as follows:
+> Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
+RPMh clocks/power domains, GCC and cpufreq hardware).
+> Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
+> Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
+interrupt controllers, clock providers, power domains, and reserved memory.
 
-This commit introduces the CLK_GET_RATE_RECALC_ANCESTORS clock flag so
-that clocks whose ancestors can be reprogrammed out of band refresh
-ancestor rates on get_rate, set_rate, and clk_change_rate(), along with
-KUnit tests for the new behavior.
+>-----------------------------------------------------------------------------<
+Merged patches:
+dt-bindings: arm: qcom,ids: Add SoC ID for SM7250
+soc: qcom: socinfo: Add SM7250 SoC ID
+dt-bindings: clock: qcom,rpmhcc: Document RPMHCC compatible
+clk: qcom: rpmh: Add SM7250 rpmh clocks
+dt-bindings: power: qcom,rpmhpd: Document RPMh power domain for SM7250
+pmdomain: qcom: rpmhpd: Add RPMh power domains
+dt-bindings: arm: cpus: Document Kryo 475 CPUs
+dt-bindings: interrupt-controller: qcom,pdc: Document SM7250 PDC
 
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 673eac47450b1..5977a5c7be77b 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -2031,10 +2031,61 @@ static void __clk_recalc_rates(struct clk_core *c=
-ore, bool update_req,
->  		__clk_recalc_rates(child, update_req, msg);
->  }
-> =20
-[ ... ]
-> +static bool clk_core_recalc_ancestors(struct clk_core *core)
-> +{
-> +	struct clk_core *parent =3D core->parent;
-> +	unsigned long parent_rate =3D 0;
-> +
-> +	lockdep_assert_held(&prepare_lock);
-> +
-> +	if (!parent)
-> +		return false;
-> +
-> +	if (clk_core_recalc_ancestors(parent))
-> +		return true;
-> +
-> +	if (parent->parent)
-> +		parent_rate =3D parent->parent->rate;
-> +
-> +	if (clk_recalc(parent, parent_rate) =3D=3D parent->rate)
-> +		return false;
-> +
-> +	__clk_recalc_rates(parent, false, 0);
-> +
-> +	return true;
-> +}
+Pending patches:
+dt-bindings: clock: Add SM7250 global clock controller
+clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+dt-bindings: thermal: lmh: Document SM7250 LMh
+thermal/qcom/lmh: Add support for Qualcomm SM7250
+dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+arm64: dts: qcom: Add SM7250 devicetree file
+>------------------------------------------------------------------------------<
 
-[Severity: Low]
-Can the redundant clk_recalc() calls while holding prepare_lock be avoided?
+Changelog [v18]:
+[PATCH v18 1/8] dt-bindings: clock: Add SM7250 global clock controller
+> Rename to qcom,sm7250-gcc to follow new naming scheme
+[PATCH v18 2/8] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Remove blank line in the code
 
-Here clk_recalc(parent, parent_rate) is called to detect a change, its
-result is discarded, and __clk_recalc_rates(parent, false, 0) immediately
-calls clk_recalc() on parent a second time.
+Link [v17]: https://lore.kernel.org/linux-arm-msm/20261201-sm7250-v17-0-1477c54422e1@gmail.com/t/#t
+Changelog [v17]:
+[PATCH v17 1/8] dt-bindings: clock: Add SM7250 global clock controller
+> Move dt-bindings definition to qcom,gcc-sm6350.yaml as per suggestion
 
-Similarly, clk_change_rate() ignores the return value of
-clk_core_recalc_ancestors(core) and recalculates core a second time even
-when the subtree was already updated.
+https://lore.kernel.org/linux-arm-msm/20261201-sm7250-v16-0-ff2a373e16d3@gmail.com/T/#t
+Changelog [v16]:
+[PATCH v16 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Make flags unsigned int
+> Wrap the commit message lines to 72 characters
+> Rename mapping arrays to cluster_cpu0x_map
 
-clk_set_rate_range_nolock() also walks the ancestor chain via
-clk_core_get_rate_recalc() right before clk_core_set_rate_nolock() repeats
-the same walk under the same prepare_lock hold.
+Link [v15]: https://lore.kernel.org/linux-arm-msm/20261116-sm7250-v15-0-6acbb232fef8@gmail.com/t/#t
+Changelog [v15]:
+[PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Update the patch to fix apply conflicts with Linux 7.4-rc3
 
-[ ... ]
+Link [v14]: https://lore.kernel.org/linux-arm-msm/20261106-sm7250-v14-0-7d167e993f9c@gmail.com/t/#t
+Changelog [v14]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v13-0-355b65c6f764%40gmail.com
 
->  static unsigned long clk_core_get_rate_recalc(struct clk_core *core)
->  {
-> -	if (core && (core->flags & CLK_GET_RATE_NOCACHE))
-> -		__clk_recalc_rates(core, false, 0);
-> +	if (core && clk_core_rate_is_uncached(core))
-> +		clk_core_recalc_uncached_rate(core);
-> =20
->  	return clk_core_get_rate_nolock(core);
->  }
+Link [v13]: https://lore.kernel.org/linux-arm-msm/20261104-master-v13-0-355b65c6f764@gmail.com/t/#t
+Changelog [v13]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v12-0-57fbe9eef978%40gmail.com
+[PATCH v13 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Switch to match data mapping instead of hardcoded 4-4 cpu configuration.
+[PATCH v13 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
+> Add 6-2 cpu configuration LMh support for SM7250 SoC.
+[PATCH v13 8/8] arm64: dts: qcom: Add SM7250 devicetree file
+> Place the nodes in acesending order.
 
-[Severity: Low]
-Will debugfs clk_summary and clk_dump report inconsistent rates within a
-single snapshot after an out-of-band ancestor change?
+Link [v12]: https://lore.kernel.org/linux-arm-msm/20261104-master-v12-0-57fbe9eef978@gmail.com/T/#t
+Changelog [v12]:
+[PATCH v12 1/6] dt-bindings: clock: Add SM7250 global clock controller
+> Move dt-binding definition to qcom,gcc-sm8250.yaml. The device tree
+schema of SM7250 matches with SM8250 for clock-controller node.
+[PATCH v12 5/6] dt-bindings: thermal: lmh: Document SM7250 LMh
+> Add LMh compatible.
+[PATCH v12 6/6] arm64: dts: qcom: Add SM7250 devicetree file
+> Remove cluster wise sorting of cpus.
+> Add LMh node.
 
-Both clk_summary_show_subtree() and clk_dump_subtree() walk the clock tree
-top-down and call clk_core_get_rate_recalc() on each parent before
-visiting its children.  Ancestors and earlier siblings are therefore
-printed with their stale cached rates, and only when traversal reaches a
-CLK_GET_RATE_RECALC_ANCESTORS leaf are the ancestor rates refreshed for
-the leaf and any remaining siblings.
+Link [RESEND v11]: https://lore.kernel.org/linux-arm-msm/20261029-master-v11-0-2c29e382162c@gmail.com/T/#t
+Link [v11]: https://lore.kernel.org/linux-arm-msm/20261016042432.824-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v11]:
+[PATCH v11 2/5] clk: qcom: Add Global Clock Controller (GCC) driver
+> Drop hw_ctl clock branches
+> Populate default values for GDSCs
 
-[ ... ]
+Link [v10]: https://lore.kernel.org/linux-arm-msm/20261015051926.13752-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v10]:
+[PATCH v10 2/6] clk: qcom: Add Global Clock Controller (GCC) driver
+> Update .halt_check and .ops are per the review.
 
-> @@ -2509,6 +2561,16 @@ static void clk_change_rate(struct clk_core *core)
-> =20
->  	trace_clk_set_rate_complete(core, core->new_rate);
-> =20
-> +	/*
-> +	 * Setting the rate may have changed the rates of the ancestors behind
-> +	 * the clock framework's back, for example when the rate change is
-> +	 * carried out by firmware.
-> +	 */
-> +	if ((core->flags & CLK_GET_RATE_RECALC_ANCESTORS) && parent) {
-> +		clk_core_recalc_ancestors(core);
-> +		best_parent_rate =3D parent->rate;
-> +	}
-> +
->  	core->rate =3D clk_recalc(core, best_parent_rate);
+Link [v9]: https://lore.kernel.org/linux-arm-msm/20260901092447.3028-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v9]:
+[PATCH v9 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
 
-[Severity: High]
-Does calling clk_core_recalc_ancestors() here silently drop
-POST_RATE_CHANGE notifiers for descendants and remaining siblings?
+Link [v8]: https://lore.kernel.org/linux-arm-msm/20260901070717.20513-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v8]:
+Same as v7. Resending the full patchset as v8 due to a transmission interruption during v7.
 
-clk_core_set_rate_nolock() has already sent PRE_RATE_CHANGE across the
-subtree rooted at top.  When set_rate() updates an ancestor,
-clk_core_recalc_ancestors() calls __clk_recalc_rates(parent, false, 0),
-which overwrites ->rate across the entire ancestor subtree without
-notifying.
+Link [v7]: https://lore.kernel.org/linux-arm-msm/20260901064357.20055-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v7]:
+[PATCH v7 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Fixed missing (struct device *dev) in gcc_sm7250_clk_regs_configure
 
-When clk_change_rate() then visits core->children or remaining siblings
-under top, old_rate =3D core->rate reads the already-overwritten post-change
-rate.  The subsequent old_rate !=3D core->rate check evaluates to false and
-skips __clk_notify(core, POST_RATE_CHANGE, ...), which can leave consumer
-drivers that wait for POST_RATE_CHANGE stalled or desynchronized.
+Link [v6]: https://lore.kernel.org/linux-arm-msm/20260824150156.1310-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v6]:
+[PATCH v6 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
 
-[ ... ]
+Link [v5]: https://lore.kernel.org/linux-arm-msm/20260824130437.2771-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v5]:
+[PATCH v5 13/13]: arm64: dts: qcom: Add SM7250 devicetree file
+> Reformat multi-entry phandle lists (domain-idle-states) to '<&a>, <&b>'.
+> Reformat multi-entry tuples and string lists (qcom,pdc-ranges, qcom,tcs-config, reg-names)
+  to one item per line.
+> Enable QUPv3 wrapper globally by dropping 'status = "disabled"'.
+> Move compatible property to first.
+> Remove clock-frequency property for timer.
 
-> @@ -2583,6 +2645,13 @@ static int clk_core_set_rate_nolock(struct clk_cor=
-e *core,
->  	if (!core)
->  		return 0;
-> =20
-> +	/*
-> +	 * The cached rates may be stale, refresh them so that both the
-> +	 * rounding and the early bail-out below use the hardware rates.
-> +	 */
-> +	if (core->flags & CLK_GET_RATE_RECALC_ANCESTORS)
-> +		clk_core_recalc_uncached_rate(core);
-> +
->  	rate =3D clk_core_req_round_rate_nolock(core, req_rate);
+Link [v4]: https://lore.kernel.org/linux-arm-msm/20260821154030.2514-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v4]:
+[PATCH v4 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Update .fw_name with .index
+[PATCH v4 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added missing capacity-dmips-mhz and dynamic-power-coefficient for cpu@300
+> Added power-domains for cpus and apps_rsc
 
-[Severity: Medium]
-Should clk_round_rate() also refresh rates for
-CLK_GET_RATE_RECALC_ANCESTORS clocks before rounding?
+Link [v3]: https://lore.kernel.org/linux-arm-msm/20260821081125.4522-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v3]:
+[PATCH v3 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Updated the way of registering critical clocks.
+> Made some more clock critical.
+        GCC_VIDEO_XO_CLK
+        GCC_CAMERA_XO_CLK
+        GCC_DISP_XO_CLK
+        GCC_NPU_CFG_AHB_CLK
+        GCC_CPUSS_AHB_CLK
+        GCC_NPU_BWMON_CFG_AHB_CLK
+  These clocks are flagged as critical in gcc-lito.c
 
-clk_round_rate() calls clk_core_init_rate_req() and
-clk_core_round_rate_nolock() without calling
-clk_core_recalc_uncached_rate() first, so it computes the rounded rate
-from stale cached parent->rate and core->rate values and can disagree with
-what clk_set_rate() actually applies.
+Link [v2]: https://lore.kernel.org/linux-arm-msm/20260819152545.3934-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v2]:
+[PATCH v2 12/13] dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+[PATCH v2 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added SM7250 cpufreq hardware
 
-Likewise, clk_core_set_parent_nolock() reads cached parent->rate without
-refreshing the ancestors of the new parent.
+Link [v1]: https://lore.kernel.org/linux-arm-msm/20260818080754.4362-1-sreeshankar0910@gmail.com/T/#t
 
-[ ... ]
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+---
+Sreeshankar K (8):
+      dt-bindings: clock: Add SM7250 global clock controller
+      clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+      thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+      dt-bindings: thermal: lmh: Document SM7250 LMh
+      thermal/qcom/lmh: Add support for Qualcomm SM7250
+      dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+      dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+      arm64: dts: qcom: Add SM7250 devicetree file
 
-> diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
-> index 0505ed357b20f..7c3dd9ad9de34 100644
-> --- a/drivers/clk/clk_test.c
-> +++ b/drivers/clk/clk_test.c
-> @@ -475,6 +475,222 @@ static struct kunit_suite clk_uncached_test_suite =
-=3D {
->  	.test_cases =3D clk_uncached_test_cases,
->  };
-[ ... ]
-> +static void clk_test_recalc_ancestors_set_rate(struct kunit *test)
-> +{
-> +	struct clk_recalc_ancestors_context *ctx =3D test->priv;
-> +	struct clk *clk =3D clk_hw_get_clk(&ctx->leaf_hw, NULL);
-> +
-> +	KUNIT_ASSERT_EQ(test, clk_set_rate(clk, DUMMY_CLOCK_RATE_1), 0);
-> +	KUNIT_EXPECT_EQ(test, ctx->leaf_set_rate_calls, 1);
-> +	KUNIT_EXPECT_EQ(test, clk_hw_get_rate(&ctx->leaf_hw),
-> +			DUMMY_CLOCK_RATE_1);
-> +	KUNIT_EXPECT_EQ(test, clk_hw_get_rate(&ctx->pll.hw),
-> +			DUMMY_CLOCK_RATE_1);
-> +	KUNIT_EXPECT_EQ(test, clk_get_rate(clk), DUMMY_CLOCK_RATE_1);
-> +
-> +	clk_put(clk);
-> +}
+ .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |   13 +-
+ .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |    2 +
+ .../devicetree/bindings/firmware/qcom,scm.yaml     |    1 +
+ .../devicetree/bindings/thermal/qcom-lmh.yaml      |    1 +
+ arch/arm64/boot/dts/qcom/sm7250.dtsi               |  803 +++++++
+ drivers/clk/qcom/Kconfig                           |   10 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/gcc-sm7250.c                      | 2277 ++++++++++++++++++++
+ drivers/thermal/qcom/lmh.c                         |   74 +-
+ include/dt-bindings/clock/qcom,sm7250-gcc.h        |  163 ++
+ 10 files changed, 3326 insertions(+), 19 deletions(-)
+---
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+change-id: 20261206-sm7250-9e7ce63caf85
 
-[Severity: Low]
-Can this dereference an ERR_PTR or leak clk on assertion failure?
+Best regards,
+-- 
+Sreeshankar K <sreeshankar0910@gmail.com>
 
-All five new KUnit tests pass clk_hw_get_clk(&ctx->leaf_hw, NULL) directly
-to clk_get_rate() or clk_set_rate() without checking for an error pointer,
-which would oops on allocation failure.  In addition, if KUNIT_ASSERT_EQ()
-fails here or in clk_test_recalc_ancestors_set_rate_stale_cache(),
-clk_put(clk) is skipped and leaks both struct clk and struct clk_core.
-
-Using clk_hw_get_clk_kunit() with KUNIT_ASSERT_NOT_ERR_OR_NULL() avoids
-both issues.
-
-[ ... ]
-
-> diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
-> index c2b80cb3ab0b6..6309588363a0a 100644
-> --- a/include/linux/clk-provider.h
-> +++ b/include/linux/clk-provider.h
-[ ... ]
-> @@ -46,6 +49,8 @@
->  #define CLK_IS_CRITICAL		BIT(11)
->  #define CLK_OPS_PARENT_ENABLE	BIT(12)
->  #define CLK_DUTY_CYCLE_PARENT	BIT(13)
-> +/* ancestor rates can change behind the clk framework's back, re-read th=
-em */
-> +#define CLK_GET_RATE_RECALC_ANCESTORS	BIT(14)
-
-[Severity: Low]
-Should scripts/gdb/linux/constants.py.in and scripts/gdb/linux/clk.py also
-handle CLK_GET_RATE_RECALC_ANCESTORS?
-
-Since this flag implies CLK_GET_RATE_NOCACHE, clocks that set only
-CLK_GET_RATE_RECALC_ANCESTORS will not be annotated with (c) in
-LxClkSummary.show_subtree() to warn that the cached rate may be stale.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-e850_acpm_=
-clks_unstale-v1-0-3eda94959b0b@linaro.org?part=3D1
