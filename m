@@ -1,62 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585849;
-	b=5ZC2JCLzxPs4KmMQSZtgcSmTTKGp5PAnrUv1yFh9BvXDG4xrDz2vCZYcoDtk/NNdYq2g
-	 YSJH91Bqugoggvt9FU6atNgixqQS09TSsEpBzfwVBCU2N6ZcFwhkZ4OhgsCKkppHgfugA
-	 7VH+3TVCthmx47fKosX3xVqLoNUVf7GbmnS/prJ20rDOxy2YnZ3/xtISSs4dyQyjxvVaV
-	 gSN0cbbzpWzt+j6+CO3C4ZLjEUaAYpuEZhE9T9ttfFt6lyvV3IL0xIcD+RpsW0OSs7gMq
-	 TAKxgDbM4f/PeqObZ+PpoxRMzTnG0hKnYyBODqyOA4LDF32GOWesWryRh0eQS+mp+PA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585849;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
-	b=kgA2uacGwxZjByUzogyLUc/1cYbZi7dLtmdSs4pc23Qfjezbq6toJ8ta601E8CSoPx9W
-	 xoy1NsqoPFwvRyhFxjsFC0wOpNqb/QOZyy6rYnYXpP+WjZQdqaTpYrwzUK59T1EfM7dGc
-	 GAUljnwQlHn+QAFwpyIeIHmlUOusCDnVuNk/dwhRRIPo+XlwesP6bT89xO3nh2QXeUF4i
-	 QIg2xOidmwvoUnILdCN3/u8pKA2OezpCe91MmXWeb9uO3uPqD9OP5Y3rRSJQftt7Meokh
-	 0V5SAdG3NUbhCEzE+giU1MFrsRrUM6abwjGPXnWxMS8BnCHSjGr6J80N0Cbb8SE6AaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLqHRjCv;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796590245;
+	b=17BlQz+RWpRqvrAwPNFOdFJDJfRG/CRYwo88YcumW+K78F22hYncSbtsTQxAbl/MtJOG
+	 KTwmbgj05yxf5/7ovi2M0xFUk4WusrTGZdP9H40sNL6w+76vl6T3nhLLA663Y532Q9kBD
+	 okfWjDvJZddcXXPJ9Qv17iFHM6zPK9v5mZlzqo+8YQaH3P6FD7AL9bo9n8ihBl7dwxFv5
+	 SJ8clgcmJP0Vq/QXmj3gp7DKQsoYJkg7McT3hCHGLTcUvRCc9OKHR2IzcZWPs4QXI+2l5
+	 SvakCyq9Fr51kv5w/C9GBHRANTBOHQLsv//neMcAXWKU0fDCVD0SbVqkmkMv1IPPBPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590245;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8vZUGnfOWSikQhdOnFVk0t1S5M8utvdTb6pKGIiWkbg=;
+	b=ZCHxra3oj4mY/tx2085Tm6IYX/Rc7usMaTJ5yQQl4t43RM0wqqwy4AynyAtIMNy5rI88
+	 S9HJ9tVsbk67wYTc6YjNKT11k2BkZgmqzLvk8JfJAnQO3lWAZE4TZO11Qx8bsZp0GxXm0
+	 YgpmnSk19oA7KK+4bA3Tva153b9zMunbE4w9jbyCnIsx64cmlD9S3gBH+Zpqcb3KEYWSh
+	 aEzKcEbDYBiW1/fC/m+AWzlMcddD5bIX/dQfyIMLu9ByPp/n2nK68Vwd445XLJfUz+XsR
+	 R/lL/RUcmfGneLsxgbNQ7SYoQuLTaMYP7t++8XP9VKhSHs86ry3cD0aCfGFkJbruF/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHZ0MAX4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFD4606A321;
-	Sun,  6 Dec 2026 19:37:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932A9606A31F;
+	Sun,  6 Dec 2026 20:50:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLqHRjCv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52231F0092B;
-	Sun,  6 Dec 2026 19:37:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHZ0MAX4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796590245;
+	b=jsQOCLdIYtoFrmcSwLzjHgv2unU2Cea2LoWF/DYsP7aDucJguxODUMZrSh/oZhA+BWOF
+	 aJEK+bESm8AKagOQXshzK5JJnhE2mx0GKE6XyDnkFKmFutvmDlTO42yeopjDFWNTymSN4
+	 vXcI5rg4qM/Ic+TprgatBGVQumZI2/2mJ3tWVmA7zNoPICdkqDgZapy+suEJhjeAuLun2
+	 /qC82MNzY3z1+Dm+XuI7k8XkShM3UjaOY9KVUTjRhjbDKMcYHLG54MWoQPgiEKOP4BHzL
+	 RBDJNDxu0+JOxY6g7pKYuXayzgrwLKjBu+a4VmLmfyn2LnAq6ndBcrKmdRdNE4UIbeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796590245;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8vZUGnfOWSikQhdOnFVk0t1S5M8utvdTb6pKGIiWkbg=;
+	b=zI0RI77yGQDxrjHGe+dQrU9cHXKToDOF/PsmZ8NX2tTIxMShHqnXXR91DRiYlgNnBF2v
+	 +R2btd6miqVcAtREP/YcNXwYlHImDR7Wf1wMFzbUtDtiXv3xs5ogcMe9o+caAxyUcfhAn
+	 dYqtwQu7s6e+3otLwdENffRYLP5HtvTk+H5+g78+egqjsPIAGSmCnLt6Xky546lMtC24P
+	 Y55OjygRzmmk2zn/TD3ek1bjs78mLfASzNEUEPSp+c/ua5eTO2WgAn29ei4rFTLSmxq4F
+	 ppfEIZSdGjZai41gIIv9TlmRFtRgQG1CbGB68j2ml7IMbJb4WQptd4LW8YW0vs8ApmQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DE87F1F0093B;
+	Sun,  6 Dec 2026 20:50:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585849;
-	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aLqHRjCvqS+HLRxzLuqXkXllH6PPuAzB5wmzozChFUcxTTKHYHICpQd0W0TyeJscU
-	 HNanZTw3r6m2ZwU8X3I4OwFnTr7PBdhdORdzdTBFDazOAQP8xuCT2mlnqYfYf+rkSj
-	 zJ8PjuoSS5yQJmtZPb5jhrOWcYsJdNQ5qpqJA1sIkn1kFK6sTgJZyZasz8xGPYEMHI
-	 7gY2CqAsfqFgICjRkyarmC9y5MwZNrXLiX3y/60K/Tn5BPtEIgC4fBeouqHT8QY0yO
-	 d5zFMnvt1xt5LlAvfyyWorJ3Fbjg/LIgwUvdIN+NaZ61AMhxFDR3yRxnlaufh8bTi3
-	 9alE8U7A2UIVg==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Fabricio Akio <fabricioakio@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Craig Tatlor <ctatlor97@gmail.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
-Date: Sun,  6 Dec 2026 13:37:21 -0600
-Message-ID: <179658584168.2764422.9541726986794804818.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
-References: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
+	s=k20260515; t=1796590245;
+	bh=8vZUGnfOWSikQhdOnFVk0t1S5M8utvdTb6pKGIiWkbg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CHZ0MAX4Y5fU6QL1TVr8wEzgG/po13ooyYjN8He1PxB1nxWGDRXcpOaIGenU01I1i
+	 fSiwmCRi13kLqz3nZlH08MVH9vTDiEQBhO1J+NWllXbOX20iqpGIJwes9MHGDvL+cU
+	 FYr21rHLKvUEPxcarM1GmHWx6fCIEvheDnz61QPuCBM9dNVzdQVdfvNuwgY3fUTIU2
+	 G9teRuB/tGYoym/Pcrkv+RwKF3x41OFuBEuGWTEGCwZK5oU1pGl73mf6pXDaMHjB17
+	 so9b89Ky/XumfEQ3qkkwBNyb+/glIJpgj+/v1LSvAwzt7VWVjUH2nv7KFzKQcbWdlV
+	 gLknlbzrMb+wA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3AA175094D;
+	Sun,  6 Dec 2026 20:50:44 +0000 (UTC)
+From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
+Date: Sun, 06 Dec 2026 21:50:42 +0100
+Subject: [PATCH] clk: qcom: gcc-sc8280xp: Allow PCIe GDSCs to power off
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,25 +83,113 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261206-sc8280xp_gdsc_allow_poff-v1-1-4ffa9a8a9e7d@oldschoolsolutions.biz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OUWrDMBBEr2L2uwJrhdeyr1KCkXZXqcCJXCtNA
+ yF3r6ih9PMNzMx7QtU9a4W5e8Ku91xzuTawbx3wR7ie1WRpDNgjWezJVPbo+8e2nKXyEta1fC9
+ bSckQOUmRBufIQatvu6b8+J1+Px286+dXe7gdIcRQ1XC5XPJt7nCKGtEy2iBhxH6kCSMKTYkHL
+ yx2kBBJJ/hv1mqH1/DnZTKzEcdlFRPDODr2TtGH+W7h9Hr9AHokPB/xAAAA
+X-Change-ID: 20261206-sc8280xp_gdsc_allow_poff-663dfb653363
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ Xilin Wu <sophon@radxa.com>, Johan Hovold <johan@kernel.org>, 
+ Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796590243; l=2449;
+ i=jens.glathe@oldschoolsolutions.biz; s=20240919;
+ h=from:subject:message-id;
+ bh=pdPDbBRRnM1nwiB76bmkvSt4+GxJwg4OHKusD5jcUJw=;
+ b=3V0IDID0R9UZ5iojQ2kw2Y8B7qHdeQeHJ1gPEArZbTs+s5zhXEJDw/2TLeeuQGWio43gw91wV
+ O8hcNhz4vu0AlO/UWKyKYO6PiLR3KIpSzqwdqu1dQbb8tYm2VMKC0nD
+X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
+ pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
+X-Endpoint-Received: by B4 Relay for
+ jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
+X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Reply-To: jens.glathe@oldschoolsolutions.biz
+Content-Transfer-Encoding: 7bit
 
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-On Thu, 03 Dec 2026 22:29:17 -0300, Fabricio Akio wrote:
-> The QUP SPI driver sets each transfer's speed as the rate of its core
-> clock, and the SPI core takes that speed as a maximum. These clocks
-> round a request up to the next rate in their table instead, so a device
-> whose spi-max-frequency is 26 MHz is clocked at 50 MHz, the rate after
-> 25 MHz.
-> 
-> Use floor ops for them, as is done for the SDCC clocks.
-> 
-> [...]
+The SC8280XP PCIe GDSCs were programmed as PWRSTS_RET_ON so they would
+stay powered when the controller had no system-suspend support.
+gdsc_disable() is a no-op for that state, so the domains remain on
+across s2idle even after qcom_pcie_suspend_noirq() has torn the host
+down.
 
-Applied, thanks!
+The Qualcomm PCIe driver now shuts the host down in suspend_noirq and
+reinitializes it on resume, as on X1E80100, whose PCIe GDSCs already
+use PWRSTS_OFF_ON.  Switch the five SC8280XP PCIe GDSCs to
+PWRSTS_OFF_ON so they can power off once the host has entered D3cold.
 
-[1/1] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
-      commit: 4c2e4f42d53e425b90f07dc4c78e7b89aa2e0081
+Tested on the Lenovo ThinkPad X13s: the PCIe GDSCs powered off during
+s2idle (pm_genpd usage incremented, resume was clean).
+
+Assisted-by: Grok Bot
+Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+---
+ drivers/clk/qcom/gcc-sc8280xp.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/clk/qcom/gcc-sc8280xp.c b/drivers/clk/qcom/gcc-sc8280xp.c
+index 2191e27626efb..b109f5b90627b 100644
+--- a/drivers/clk/qcom/gcc-sc8280xp.c
++++ b/drivers/clk/qcom/gcc-sc8280xp.c
+@@ -6781,7 +6781,7 @@ static struct gdsc pcie_2a_gdsc = {
+ 	.pd = {
+ 		.name = "pcie_2a_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = VOTABLE | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -6792,7 +6792,7 @@ static struct gdsc pcie_2b_gdsc = {
+ 	.pd = {
+ 		.name = "pcie_2b_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = VOTABLE | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -6803,7 +6803,7 @@ static struct gdsc pcie_3a_gdsc = {
+ 	.pd = {
+ 		.name = "pcie_3a_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = VOTABLE | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -6814,7 +6814,7 @@ static struct gdsc pcie_3b_gdsc = {
+ 	.pd = {
+ 		.name = "pcie_3b_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = VOTABLE | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -6825,7 +6825,7 @@ static struct gdsc pcie_4_gdsc = {
+ 	.pd = {
+ 		.name = "pcie_4_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = VOTABLE | RETAIN_FF_ENABLE,
+ };
+ 
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-sc8280xp_gdsc_allow_poff-663dfb653363
+prerequisite-change-id: 20261205-sc8280xp-icc-d3cold-ba773c83e28a:v1
+prerequisite-patch-id: 0319c172dd128f75f12364aa1ad6b2f978313651
 
 Best regards,
 -- 
-Bjorn Andersson <andersson@kernel.org>
+Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+
+
