@@ -1,68 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685560;
-	b=EjHkWQlCQMgj6wP6iAB4NwPwq3gK8sx9yHK/7PR9yCwpBC1ZsWJLJTgxPGuufXShrI2U
-	 V4nHDDYmSTkoAqZsK3MMqb9TGKjTMnVjq0HNbuHfyb09GqN9zVPqe3oL3k06e2nDYT4MH
-	 p22v9IRid0Z/gy+t5g8VXUS3zVIFqoSzazj5hxVaLT/xPOj0zFD4pRMX9+XaIlu5PDQmi
-	 L3SfFlmUM48hNqW7WqiZuiD4FwPJ2nrUS9R5Lw4pRo6WAi6agvJ7UwBu/A7ofJJ8X7V7B
-	 WKsLYxymWtOpAXu0CpLiwmQpR+Rhk5gb/QLYubb+Xb7LFlyhB/WMlP/3Vj6EDMhXe9Q==
+	t=1796685607;
+	b=H1MX81uJE2rb4rTu6JwFM1UDh5si3q7xSZjHEiA+i7N94tnlLcttuGJaD2tZQx8VTUn9
+	 rhlm7x0knU66R6Q4dGT+A2ngRlIhd7AUxfjN+6AXHxB15awKaXyXGaB7tt/C/4PqI6UBA
+	 T9rJu96XeE/Cs12mfNt3XHqtCPXG0IQk/d8JmI9KrhDJYKwRWUIFifpGt1/yqxUk5/LlL
+	 N/E5iBOmOf+31sQqC0naoSHh+8JPLI69fOXr++N95k5p2tKgQuc+o+yZwBIn3b65cgred
+	 GLkI9WmZvqe/sPGS3jNJIPNdXJgJRWkD43djm5IY0Uea3fAK3swZUYQYUh/XcZsvlcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685560;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7XCGl+qBAEvnoTVni+9vroHFlCI5CPt51lRoItqpjYw=;
-	b=1C9jZiRasYMCtwP9Lf6IOEMMDkLzICw3wj32VR9n5vO1fFTTvnrMF0n8EFjl0vi+1mt0
-	 0006jGixxejp6oYtORiMOwb3fBG/baKT/EMRIBYpeyAV7mzf0Yp+W8TTfcLRpTEuTcjw9
-	 7Q4tWgFmM06Y24gNi+5THaIyyG49TIPeRSo7fk/Bndkb16j/ZVggrupmo77FJZwQ8+niC
-	 AZvHU+ksvG38w5MliPytp9q9ELltCQGodf64TvgD79bjfonTe5F4zZoyiARUYJZIp0voY
-	 H2G12QTj73ERSZDntjDEgVc5n2WyM6S/yZNcIPvYqsyfQJK/rOyeQ+QxtaHMHk4FNZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685607;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=M+o+VscvbXjp8MaondezWxHO3EQs2SQGVNRNgaIEfrw=;
+	b=4L08qKZTpFNgERNXSAKvd1GKgB1EJeU/p8TtmdYnfW+Wh7XbBypg3CRgwyJougNm6uII
+	 FLFZlWgk/acYX5kEcBXEUdKpopfcKB7GtJCwu8isjSI84qPzo7l5Dp59dR8Zw5o8T7d6d
+	 TAG08o2wgvym8Bb4YmBaPkniHI89849qIqSbcIuIPMDycRnki5lH+nzrXb0Wvi2c1pTnH
+	 VXj8+1ctf6AV9G6S6w4PYw4XjH12K7xv5U0MR5xrL9bTy0s2O1/kao+9WUEZ5I8awzteB
+	 0fYyCbupl4da2U5rfgTYC8Po09J/+9OIfPxoZCiGm5nwWzdxg+mtVT9EOEiBuUD7iUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnUiF2In;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuxZwRKN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208EF606A6B3;
-	Mon,  7 Dec 2026 23:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423E6606A31D;
+	Mon,  7 Dec 2026 23:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnUiF2In
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DADFD1F00A1C;
-	Mon,  7 Dec 2026 23:19:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuxZwRKN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D061F00936;
+	Mon,  7 Dec 2026 23:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685560;
-	bh=7XCGl+qBAEvnoTVni+9vroHFlCI5CPt51lRoItqpjYw=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=dnUiF2InXR1cBRjvPTg2zoRcNApVpqwSi+SDLbprfQNg3J7pSk5bA/udnzFd/MxT0
-	 MHcYngMkcFFwLJVOGtRm+E958O+7IX/hfrE7IM7+RebzlsAgtSEa/+AtSOiDlSPf6k
-	 w0TcHvUcWwNTInKOFw6pRd5KV0PcMoZ6yCnbYgC1XMi29dm2afA16AA1/p+L05FAoS
-	 GCbVYkh5lvuYnyWahcgYsjdFYtqkGbTLAE8+zRR4Bf/1m6/ycbS+fox9FjqSo6Gm3C
-	 zX8MsbwUAWHcs0BZ2S8K3iNVuM2vy5d68wWde1919AfYYzGQ1vqGQPd17fhA0iSsBZ
-	 4HBMpQ7azMijw==
-From: Bjorn Andersson <andersson@kernel.org>
-To: abelvesa@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	konradybcio@kernel.org,
-	taniya.das@oss.qualcomm.com,
-	ansuelsmth@gmail.com,
-	john@phrozen.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Robert Marko <robimarko@gmail.com>
-Subject: Re: (subset) [PATCH v2 1/4] clk: qcom: ipq-cmn-pll: Correct IPQ8074 NSS NoC rate
-Date: Mon,  7 Dec 2026 17:18:53 -0600
-Message-ID: <179668553351.339392.5621770535039925824.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261026120920.1667982-1-robimarko@gmail.com>
-References: <20261026120920.1667982-1-robimarko@gmail.com>
+	s=k20260515; t=1796685607;
+	bh=M+o+VscvbXjp8MaondezWxHO3EQs2SQGVNRNgaIEfrw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=JuxZwRKNwGcfRhPHEedzKNxhn9Mk0o7rQZ6aqQdwfBrghI7RjhhZ7fJgKRbuu/lso
+	 2p6p6OAbtyiMl2XwvOHyDb27VSOyqDlRBq82ZURWvG3/RFYF11drfRHlltrTQX5s01
+	 XcN4jjSUnBPvyHn94cTYD6t7TGPOVTs7qsjH56r1Tx7VbvsTlwCEsZPQiJ6OVYX8R5
+	 1SHxgZx05vfF4cLaS+qRpGG44tUC7Yqa/oz/WpBMQ7ZvyL8ANZwT7+XEvDpWlnXQIU
+	 mLg705T6GCbUQVGHrSxQO6vzUxSCkpR3FqreawAyOc/bYQf0/XiaaUK5Ky3RMEC409
+	 3b9+L+3LWRB9Q==
+From: Brian Masney <masneyb@kernel.org>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Weidong Wang <weidongw@illinois.edu>
+Cc: Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261207-kbug-l1923-v2-1-a657839e5e7a@illinois.edu>
+References: <20261207-kbug-l1923-v2-1-a657839e5e7a@illinois.edu>
+Subject: Re: [PATCH v2] clk: vt8500: Return the error from
+ vtwm_pll_determine_rate()
+Message-Id: <179668544406.43109.8551781505687519215.b4-ty@b4>
+Date: Mon, 07 Dec 2026 18:17:24 -0500
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -73,24 +61,30 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=371; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=/LvVwPtwnXznEJ9WuMHjP0vzXDwvkfiziB8qvgnK5bg=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF7ZUe3HhitUPX3rdgyY+VRz9NLdvQO1Xp9bxdc+5+T
+ NNyVvp4vKOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJLM9lZJi0Lu+ygcDnZ50y
+ y/foavKfX5P513TF4isLTG/OqtPZ/9eC4X+xZvK63z+q7L4WmdfcK7vDtLps7cnE46J/3mU+k1z
+ xL5sdAA==
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
 
-On Mon, 26 Oct 2026 13:08:12 +0100, Robert Marko wrote:
-> The IPQ8074 NSS NoC bias output feeds the GCC NSS NoC clock without
-> a divider.
-> 
-> GCC and SSDK (Qualcomm vendor switch driver from SDK) both configure that
-> clock for 461.5 MHz, while the CMN PLL driver reports its parent at
-> 416.5 MHz.
-> 
-> [...]
+On Mon, 07 Dec 2026 16:48:06 -0600, Weidong Wang wrote:
+> clk: vt8500: Return the error from vtwm_pll_determine_rate()
+
+Note: I updated the commit message slightly.
 
 Applied, thanks!
 
-[4/4] arm64: dts: qcom: ipq8074: Add CMN PLL
-      commit: 359e172b746bbdc60805003d3062500642ae7d80
+[1/1] clk: vt8500: Return the error from vtwm_pll_determine_rate()
+      https://git.kernel.org/clk/linux/c/fb1b42352b48
 
 Best regards,
 -- 
-Bjorn Andersson <andersson@kernel.org>
+Brian Masney <masneyb@kernel.org>
+
