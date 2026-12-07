@@ -1,83 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668346;
-	b=Bl5sQWa7RWq+bsAgpn7TOvwQ6gIfXXaT7eFvHU4uyQp8W4yynNVuofDdq4Gq3zzx8qqy
-	 Dh1RNvt/nlOTr1ilA0qSMO1Cq3EtpGMvmQjbWAwvboMTCzwATGNz52x7ncp6OCMoU2AJ8
-	 5JJOfxgIDQ35PlDy6DP0mxluBRk//7s5O9ycWMhn4p+zaR9ByJ3azOuRkIBCwYBwR5VH2
-	 GSZ28BKa/q2tOXVIPjcje/S99/wPR2QF16rDfoQmL3TRD9o19H30ckEE2JK5DTTH4Rveq
-	 YmT5vkXUBr95dml0VtxNrIKj7rbwgDcppGIbX+g/LwmAD9ZtPupylVeggHGQR6px0Ug==
+	t=1796668509;
+	b=d7wJJqz/MnQBZ8u+utFPQfEaqXgLvA94omPtSLxZKzS+jnOx7dsW70tEkEmkwCl+6hEn
+	 oFwXsosOBMc2vGEQ5npMf3EPj5kqklDy1jSBItBAt/4+R4CerlD/XkdwZWt42F+kuHIsO
+	 Sjq9lW/5b4TICjD2RrNRYyocnd3LLzxzwIMNHxCbA1WFstgkwfugRV37CZQPa8lvSBtWW
+	 z7vVvIl3Xz/D7K6/05zMhOE33Cq2lpfffWSfrI3JSWhTR0kc5s8kvITwBIiOSX9GjsdgA
+	 Aoawe+QUcG6l/Zkc9ZI6wA63DR2IxmY08CGiK/02gyJRyNzpOiBXWbGum8cgSXX7qyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668346;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
-	b=lK2zff/f8sn/qM7y43kMf8hEN8ZYlaUuoD2IDrN6w6khNkisolcTKl/DrcE6DAOHYm7S
-	 l/Ft1mQWvZapyrllD/tY4v9BK0UV0qR/+AdaoD0Fa9Hr8LsXS0hLoSzGP4y3tyA5i/eX+
-	 nDsAIPfgI1E1SoiSd7eA2/X9+5nCeklRscTaD74K0kJOnbwDJ+LkcP3qMJI43YTYH0pga
-	 2ggIYWcJtuEZVreBbcO2nHbQDtkjsebGOgzjAb2/YB/8DtSKGu5wrRDSeHld6mnaJwPNL
-	 rqUKRF0Etp83T8CMOQnBUmTAz4YbbouPptu8ocjeXkKulKQHbn1E/k+8F1HUuc8O+LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668509;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=UvA88q1iUXgMjOSWrCF2pcP+JlRtj+EhcIBR9WBjyM8=;
+	b=bd23219KVFMV/QxsUPR6FUmdu2qMPCGqK0cqGbWrsFGp5NrUbSHG7ZsIKKqVOj4eoNsl
+	 3E6raoTB0KDTKQvT0yum9yNdRlUtKYqwZQwjBWRtdS1w9BgI3uCRKZoMgVPbsQpDPUrwS
+	 C+8AE0rHy8gyoNzeRzr+Bpaiibc9/upejpA26T1VKZ0kBZKkf7aWd6QUsR0JipjD4/Gbv
+	 nyQNwweXMO63vQQaVq6Hho9vx2GihmptJPM9CRv4sxWTNmPVFsezjaQr3BX4p0ry3iusR
+	 FCcPPR2gI2wDRzmvnALmVrQ5HS5ECTCJ0QWgT3D133FpHqNQEFF2nZTt2StqtFMRniA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ic62k89M;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3riAt33;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0870606A335
-	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 18:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0870606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BDA606A32D;
+	Mon,  7 Dec 2026 18:35:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ic62k89M
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so3060455f8f.3
-        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 10:32:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796668344; x=1797273144; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
-        b=Ic62k89Ma7Vi0FoKSyqi3Y/y9Hu6sk8VGPmNjeVDxcoO5a8B57gF+H+KKPm7o3rFl5
-         J8CCVBbtTCM+Y+00mKNDM/tn4Akf1BR3+vUxZOmqmZ+F5aFjbQoYmPPCL1mbW59S6fVl
-         mpaCTqs66df/cgpshL0xDwhplILohm0wFkkwr7N7uqh5ITz6KhoplAlGhSzEEjAjirgj
-         hRoHG77CD0nHBkvIH/wle3zCWCMTtNKH9XKgsLdg1ojRe3kY0C7+a8bMyi9jP8EluhST
-         pB+7ZPrW00hxfZ1x+bGFuX6QsPHZVbMbuoAfZt63MHH5nWFEgiiGv0qS3NoJiHbnLTUh
-         XH+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668344; x=1797273144;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
-        b=X9knMZGtlEz2DcVUGRsC9oFchWJMkGhG9Bwenc5ZqQC8MTL9QZW/UtkzA+QNeR1q2A
-         4FUoztCoPKggmVTgflIcZlGE5VdrO/s4hap7r4mMnOIuIQvJ46JpewJP1LgStLDxkRy9
-         ykGaa1VT2KR4qVTcImYLG2QHXFanflDXBJiK/1NSltp/4zLFoTnV4i3NzgrWk/dz9Fc1
-         bdKKgf/I1ViUJUBPvwes8V9c7+DugRszLaDtsg5QVJA2zvTjH6Wz4SRzNh3jgZC8MNSb
-         8lahVmhaN+VIrKf8GHizm1iOIOPuFJ8P42SbFUEjVOn8wQkFm2dfYQsKh3auL9vYM6O0
-         dGcQ==
-X-Gm-Message-State: AB4q+uGV9/si2SgWJjaSAH5A34rwyLWaewPmFiJaDHUtqFFHTUButf6j
-	Ajq9I81dCQOkw1bJ/gYZYcIFTadqO3v4s5AZlFq+vrPshfEWpw0R7dqk
-X-Gm-Gg: AZFdTZfvB/HYAcBmWQibsxAJO4wZszsKyq7yrD3aEsreUIDFrAmff/YDSxP02M54LCX
-	dMAGL/CNMGxNRxrbQDYZv1jSHcL3NpPcWzgBCvXPOlei7jgxrnBhU4uljZsx6Ow7adD2VNAaULd
-	oLp8K8BjK4u+TuMlC3qx7LpccXE9aGePkdxxW3TrCE6xtptlyYoniM5fpkDQb6eNHyFPdVxSOJq
-	VbedDvRYL879IHkmTBhsfQg3oOgyT120xYrqfiL8+iW9nwkGHBDl+E4RExgCYixvEADASmcPXf/
-	rqKx6vDQiMGahCAuAt8HcqFDKfYqHwWM9usSRDsIaX/afP36soQo/cAxHmqpJzz4GYQTzGghI0U
-	TrMEuEH+UaPFfbkxCY9vYkms/u9MRFsrD+KK+Av0gbInmj8Uhgm3x5ng73p0ZSj35IDsXV8tl1Y
-	wXlLufhi0rLuuWTTON754SqJABMJaSVswVzOOPkxstzApEZPdDi4bDXt4LS/bfMj6AAlSyvGvfp
-	tlqESm0YbfakV9njapawXfXXu81HVIoWSzdDq8RjPe9DdTUv8QRiim2meHLkjfknmOoWlH6jnWj
-	/W4Hp4u+1H00QQS0jqdQP+42UiDRpYAhMhOnsqstJvsAOhAOaZ+MiV44U/kZQXGo
-X-Received: by 2002:a05:6000:4383:b0:4a6:ed6f:7a6d with SMTP id ffacd0b85a97d-4d1ea1d5cf7mr25445188f8f.28.1796668344211;
-        Mon, 07 Dec 2026 10:32:24 -0800 (PST)
-Received: from localhost ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm26237361f8f.11.2026.12.07.10.32.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:32:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3riAt33
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0721F0093B;
+	Mon,  7 Dec 2026 18:35:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668509;
+	bh=UvA88q1iUXgMjOSWrCF2pcP+JlRtj+EhcIBR9WBjyM8=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=m3riAt331oeuNc03WBpBE18wRMWWxHwHP35RGs4QMP0fn3IkUgSABiN6jBBFdQTSY
+	 /CcC9LRpbEVf3peMakJzYg+MremZSHQK5I/ncix0ckBfVH+rAptSUaeq0P1KmXlSrw
+	 ZWs36JclM2WZAG6RlfqraJoJdhtKt9MLJ5cmZjDAb9K8ZgiboQ45x0UMWjbOsndjhK
+	 KLg39YlnYR1hf73YQjurpQmzYfd48nJf0kiSSw7zly55NV/AMro9oBiHQYwGuE2xVv
+	 ALC+AeYYoBXyPNjCPsDovVFKMfE0QRcPSKY/l02RCbYYH1oTFZGJpmRqg/XT9LQYuf
+	 1fXWU6XkApsSw==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -86,105 +48,59 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 21:32:19 +0300
-Message-Id: <DNEPRSWHLCWU.2ZNRSNEG5D8R4@gmail.com>
-To: <sashiko-reviews@lists.linux.dev>, "Alexander Letuchiy"
- <asalde.le1@gmail.com>
-Cc: <linux-clk@vger.kernel.org>, <mfd@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>,
- <lee@kernel.org>
-Subject: Re: [PATCH 02/19] clk: mediatek: clk-mux: Add ops for HWV muxes
- without FENC
-From: "Alexander Letuchiy" <asalde.le1@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-2-50b3bea13c96@gmail.com>
- <sashiko-outbox-254715@kernel.org>
-In-Reply-To: <sashiko-outbox-254715@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RESEND PATCH v15 0/2] clk: scmi: fix the i.MX OEM spread
+ spectrum configuration
+From: Brian Masney <masneyb@kernel.org>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>, 
+ Cristian Marussi <cristian.marussi@arm.com>, Peng Fan <peng.fan@nxp.com>, 
+ linux-amarula@amarulasolutions.com, linux-kernel@vger.kernel.org, 
+ michael@amarulasolutions.com, arm-scmi@vger.kernel.org, imx@lists.linux.dev, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Sebin Francis <sebin.francis@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
+ linux-clk@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
+References: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
+Date: Mon, 07 Dec 2026 13:35:03 -0500
+Message-Id: <179666850327.22468.1867598868987668645.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=894; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=pwFrs/8Mqoq6PE9jScH5jLBv2kbHdwOxcuqqri/+sg0=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF/kR82r49Vfb8lX98NjeFnsYc3CUqcMT8invGRMFYR
+ SVrsUXPO0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZhIy1RGhkXNWWI7FV+mGIRJ
+ fVGYkzZhe/upPZGyAkl5UTeK/zQcq2D4H+AaWSHP3Lsze+XElgWWOql+y1/y/LlUrig7j/f4zyw
+ lfgA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-On Mon Dec 7, 2026 at 9:21 PM MSK, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] clk: mediatek: missing mux->reparent update in
->   mtk_clk_mux_hwv_enable()
-> --
->
-> commit f9cd3297ea865f8079caf6d9ed2844922a5c4bd5
-> Author: Alexander Letuchiy <asalde.le1@gmail.com>
->
-> clk: mediatek: clk-mux: Add ops for HWV muxes without FENC
->
-> This commit adds mtk_mux_gate_hwv_clr_set_upd_ops and helper macros for
-> hardware-voted muxes without FENC status bits, polling the mux register's
-> pdn bit after the hardware voter status bit on enable.
->
->> diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-m=
-ux.c
->> index 5f4b07e7c757b..5e322af4c000e 100644
->> --- a/drivers/clk/mediatek/clk-mux.c
->> +++ b/drivers/clk/mediatek/clk-mux.c
->
-> [ ... ]
->
->> @@ -144,6 +145,28 @@ static int mtk_clk_mux_hwv_fenc_enable(struct clk_h=
-w *hw)
->>  	return ret;
->>  }
->> =20
->> +static int mtk_clk_mux_hwv_enable(struct clk_hw *hw)
->> +{
->> +	struct mtk_clk_mux *mux =3D to_mtk_clk_mux(hw);
->> +	u32 val;
->> +	int ret;
->> +
->> +	regmap_write(mux->regmap_hwv, mux->data->hwv_set_ofs,
->> +		     BIT(mux->data->gate_shift));
->> +
->> +	ret =3D regmap_read_poll_timeout_atomic(mux->regmap_hwv,
->> +					      mux->data->hwv_sta_ofs, val,
->> +					      val & BIT(mux->data->gate_shift),
->> +					      0, MTK_WAIT_HWV_DONE_US);
->> +	if (ret)
->> +		return ret;
->> +
->> +	return regmap_read_poll_timeout_atomic(mux->regmap,
->> +					       mux->data->mux_ofs, val,
->> +					       !(val & BIT(mux->data->gate_shift)),
->> +					       1, MTK_WAIT_PDN_DONE_US);
->> +}
->
-> [Severity: Medium]
-> Should mtk_clk_mux_hwv_enable() check mux->reparent and write the update =
-bit
-> to mux->data->upd_ofs after the pdn bit clears?
->
-> mtk_mux_gate_hwv_clr_set_upd_ops uses mtk_clk_mux_set_parent_setclr_lock(=
-),
-> which sets mux->reparent =3D true when mux->data->upd_shift >=3D 0.  As n=
-oted in
-> 31a42c2f3b5d ("clk: mediatek: mux: Update parent at enable time"), a pare=
-nt
-> change made while the mux is gated may not take effect until enabled.
->
-> If clk_set_parent() runs while disabled, the mux can stay on its old pare=
-nt
-> after enable while the clock framework reports the new one, and mux->repa=
-rent
-> remains true.  Checking mux->reparent and pulsing mux->data->upd_ofs unde=
-r
-> mux->lock after polling, as in mtk_clk_mux_enable_setclr(), would fix thi=
-s.
+Hi Sudeep,
 
-The UPD write in mtk_clk_mux_set_parent_setclr_lock() already takes
-effect while the mux is gated on MT6895. Tested on hardware: with
-mdp1_sel gated, parent switched univpll_d4 -> mainpll_d4_d2, then
-enabled through the HW voter; the frequency meter reads 273 MHz, i.e.
-the new parent. Same result when switching from mainpll_d5_d2.
+> This is a resend of v15 with the collected tags, no code changes.
+> 
+> Patch 1/2 is a fix for 7.3: the i.MX SCMI OEM extension converts the
+> spread to the wrong unit, so the hardware is programmed with no spread
+> at all for any valid configuration. Patch 2/2 rejects the
+> configurations that do not fit in the OEM fields, instead of silently
+> truncating them.
+> 
+> Cristian replied "LGTM" to 2/2 [1], but without a well-formed
+> Reviewed-by tag, so I did not add it.
+> 
+> Sudeep, Brian is waiting for an ack from the SCMI side to pick these
+> up. Could you please take a look?
+> 
+> [1] https://lore.kernel.org/all/avMtgxmGXTbTKG1t@pluto/
 
-This matches the existing FENC and HWV+FENC mux ops
-(mtk_clk_mux_fenc_enable_setclr(), mtk_clk_mux_hwv_fenc_enable()),
-which don't re-pulse UPD on enable either. mux->reparent is only
-consumed by mtk_clk_mux_enable_setclr(), which these ops don't use.
+Given the reviews on this series, I'm planning to pick this up sometime
+after Wednesday, and send out it for the v7.5 merge window unless I hear
+otherwise from you.
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
