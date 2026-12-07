@@ -1,45 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668509;
-	b=d7wJJqz/MnQBZ8u+utFPQfEaqXgLvA94omPtSLxZKzS+jnOx7dsW70tEkEmkwCl+6hEn
-	 oFwXsosOBMc2vGEQ5npMf3EPj5kqklDy1jSBItBAt/4+R4CerlD/XkdwZWt42F+kuHIsO
-	 Sjq9lW/5b4TICjD2RrNRYyocnd3LLzxzwIMNHxCbA1WFstgkwfugRV37CZQPa8lvSBtWW
-	 z7vVvIl3Xz/D7K6/05zMhOE33Cq2lpfffWSfrI3JSWhTR0kc5s8kvITwBIiOSX9GjsdgA
-	 Aoawe+QUcG6l/Zkc9ZI6wA63DR2IxmY08CGiK/02gyJRyNzpOiBXWbGum8cgSXX7qyg==
+	t=1796669043;
+	b=DBpIQxL/N2RziybayAwG0lo3KhN7XFRB1gEPl6FEYpyzxqpF4mYSubvBHiUxVR3YptvI
+	 D2nZPnD56rzGZx64YJthk4SX16ln93j1zzHRAyr/5i+zH6muBckAZjOTQwljnWPxllIx6
+	 b3xiGjmSNaZfGzPYPntjJrIVrlfWmxdKAoS3DY30BHc6OqPtAuXaZs9wuIGQ6FQuUIMwt
+	 pY4qLyPdlM4NGJtRY/ZWJuhmo6uKcyuKhJvS3fFODCTGngi6edEq/FHRQnpx5IgKOHZRF
+	 LLIiiRgvk+ucUxFUEnGnewmYJNJRTF9Mhlxw+CLHESKnzz1oOXekwCIGiA/h5kJQdtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668509;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UvA88q1iUXgMjOSWrCF2pcP+JlRtj+EhcIBR9WBjyM8=;
-	b=bd23219KVFMV/QxsUPR6FUmdu2qMPCGqK0cqGbWrsFGp5NrUbSHG7ZsIKKqVOj4eoNsl
-	 3E6raoTB0KDTKQvT0yum9yNdRlUtKYqwZQwjBWRtdS1w9BgI3uCRKZoMgVPbsQpDPUrwS
-	 C+8AE0rHy8gyoNzeRzr+Bpaiibc9/upejpA26T1VKZ0kBZKkf7aWd6QUsR0JipjD4/Gbv
-	 nyQNwweXMO63vQQaVq6Hho9vx2GihmptJPM9CRv4sxWTNmPVFsezjaQr3BX4p0ry3iusR
-	 FCcPPR2gI2wDRzmvnALmVrQ5HS5ECTCJ0QWgT3D133FpHqNQEFF2nZTt2StqtFMRniA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669043;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=O94RmvE5qteLGiTRa57QgrU7niDxr/pttDjOtTb6Ok8=;
+	b=LsDLMerX+iNlmJesZ2r6Nzr22Qz53UzA7n2x6YJ9v/U7/7FYq5nOtxby5vpNaS9Wgd79
+	 v4WS09mbt3FylDotdTzJtcCjEaokJguX2bvonsJ8fdfdXL9Ezyoq/V0tcg+a48i2QLfef
+	 fJL8v8vSsMkY++Epg5NpkP83OU8Msx2G+BvK4jBXTs9hqpb9hCHlne+YK6oy8qft5Nubn
+	 P+3Ac0KGW2SSwVAMeBiiTHu63tzHrsiyXkh7gliqzK8GhvDcrAgqicHtGcKuC+/XnIYlf
+	 cVZWX6oaG9ojdby9ZAI6raEeacs5yehhGroGucje9Xi/B2JdT0NQtWteRapsFFLumQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3riAt33;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUibchSt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BDA606A32D;
-	Mon,  7 Dec 2026 18:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6DD606A31D;
+	Mon,  7 Dec 2026 18:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3riAt33
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0721F0093B;
-	Mon,  7 Dec 2026 18:35:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUibchSt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04781F00936;
+	Mon,  7 Dec 2026 18:44:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668509;
-	bh=UvA88q1iUXgMjOSWrCF2pcP+JlRtj+EhcIBR9WBjyM8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=m3riAt331oeuNc03WBpBE18wRMWWxHwHP35RGs4QMP0fn3IkUgSABiN6jBBFdQTSY
-	 /CcC9LRpbEVf3peMakJzYg+MremZSHQK5I/ncix0ckBfVH+rAptSUaeq0P1KmXlSrw
-	 ZWs36JclM2WZAG6RlfqraJoJdhtKt9MLJ5cmZjDAb9K8ZgiboQ45x0UMWjbOsndjhK
-	 KLg39YlnYR1hf73YQjurpQmzYfd48nJf0kiSSw7zly55NV/AMro9oBiHQYwGuE2xVv
-	 ALC+AeYYoBXyPNjCPsDovVFKMfE0QRcPSKY/l02RCbYYH1oTFZGJpmRqg/XT9LQYuf
-	 1fXWU6XkApsSw==
+	s=k20260515; t=1796669043;
+	bh=O94RmvE5qteLGiTRa57QgrU7niDxr/pttDjOtTb6Ok8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CUibchStvff6j0/F79OXNN1Fu7f12del45Ykrw2kyCGUoCESTz+f/bIeVTbRocZxs
+	 4+e+KMCyswkZi0rguxI3DmOYoMMc4Jf4uBehKyC6ohvjzpUdiVswpVcihyxI7FOkF2
+	 usCntY2rfWuLO4dXmt6PpuNJQIt1cNPVCJF/qvvFKqVWN3N4nE+5HwxuR58v7GJdcB
+	 8KfE30aq6cXqAEmhXiiJRD4LlQ/Dq5crm8+Kxy4gkN/zkkj7PufIPUW1pMu+SxAWKD
+	 ymsMNjHG+QA17rYNlNT+oZVAhBLDTKIa6kBuIxmnh4rAF2RTBNaKKchp4aPRIGhm0Q
+	 bzOKGTwjl2ayw==
+Message-ID: <sashiko-outbox-254769@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 14/17] riscv: dts: allwinner: add the Allwinner V861
+ SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Han Gao" <gaohan@iscas.ac.cn>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
+References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+ <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:44:02 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -48,59 +61,64 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RESEND PATCH v15 0/2] clk: scmi: fix the i.MX OEM spread
- spectrum configuration
-From: Brian Masney <masneyb@kernel.org>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>, 
- Cristian Marussi <cristian.marussi@arm.com>, Peng Fan <peng.fan@nxp.com>, 
- linux-amarula@amarulasolutions.com, linux-kernel@vger.kernel.org, 
- michael@amarulasolutions.com, arm-scmi@vger.kernel.org, imx@lists.linux.dev, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Sebin Francis <sebin.francis@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
- linux-clk@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
-References: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
-Date: Mon, 07 Dec 2026 13:35:03 -0500
-Message-Id: <179666850327.22468.1867598868987668645.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=894; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=pwFrs/8Mqoq6PE9jScH5jLBv2kbHdwOxcuqqri/+sg0=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF/kR82r49Vfb8lX98NjeFnsYc3CUqcMT8invGRMFYR
- SVrsUXPO0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZhIy1RGhkXNWWI7FV+mGIRJ
- fVGYkzZhe/upPZGyAkl5UTeK/zQcq2D4H+AaWSHP3Lsze+XElgWWOql+y1/y/LlUrig7j/f4zyw
- lfgA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Hi Sudeep,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] riscv: dts: deprecated non-generic node name osc24M-clk for
+  fixed-clock
+- [Low] riscv: dts: unused dt-bindings/reset/sun252i-v861-r-ccu.h header
+  include
+--
 
-> This is a resend of v15 with the collected tags, no code changes.
-> 
-> Patch 1/2 is a fix for 7.3: the i.MX SCMI OEM extension converts the
-> spread to the wrong unit, so the hardware is programmed with no spread
-> at all for any valid configuration. Patch 2/2 rejects the
-> configurations that do not fit in the OEM fields, instead of silently
-> truncating them.
-> 
-> Cristian replied "LGTM" to 2/2 [1], but without a well-formed
-> Reviewed-by tag, so I did not add it.
-> 
-> Sudeep, Brian is waiting for an ack from the SCMI side to pick these
-> up. Could you please take a look?
-> 
-> [1] https://lore.kernel.org/all/avMtgxmGXTbTKG1t@pluto/
+commit 77493f1d353727dc412298aef387ad740383862f
+Author: Han Gao <gaohan@iscas.ac.cn>
 
-Given the reviews on this series, I'm planning to pick this up sometime
-after Wednesday, and send out it for the v7.5 merge window unless I hear
-otherwise from you.
+riscv: dts: allwinner: add the Allwinner V861 SoC
 
-Brian
+This commit adds the devicetree include file for the Allwinner V861 SoC,
+describing its two C907 CPUs, interrupt controllers, timers, clocks, RTC,
+pin controllers, and UART0.
 
--- 
-Brian Masney <masneyb@kernel.org>
+> diff --git a/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi b/arch/riscv=
+/boot/dts/allwinner/sun252i-v861.dtsi
+> new file mode 100644
+> index 0000000000000..673ce77c62ad3
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi
+> @@ -0,0 +1,295 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/* Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn> */
+> +
+> +#include <dt-bindings/clock/sun252i-v861-ccu.h>
+> +#include <dt-bindings/clock/sun252i-v861-r-ccu.h>
+> +#include <dt-bindings/clock/sun6i-rtc.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/reset/sun252i-v861-ccu.h>
+> +#include <dt-bindings/reset/sun252i-v861-r-ccu.h>
+
+[Severity: Low]
+Is dt-bindings/reset/sun252i-v861-r-ccu.h used here?  None of its reset
+macros (RST_BUS_R_PPU or RST_BUS_R_RTC) are referenced in this file, so
+the include appears to be unused.
+
+[ ... ]
+
+> +	osc24M: osc24M-clk {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-frequency =3D <24000000>;
+> +		clock-output-names =3D "osc24M";
+> +	};
+
+[Severity: Low]
+Should this node use a generic lowercase name such as clock-24m or
+clock-24000000 instead of osc24M-clk?
+
+Documentation/devicetree/bindings/clock/fixed-clock.yaml prefers
+clock-<freq> (matching ^clock-([0-9]+|[a-z0-9-]+)$) and marks arbitrary
+node names as deprecated.  Renaming the node preserves both the osc24M
+label and clock-output-names.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v861-v2-0-=
+5f227d05c20a@iscas.ac.cn?part=3D14
