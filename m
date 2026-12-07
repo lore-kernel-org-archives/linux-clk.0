@@ -1,76 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637762;
-	b=DnrVzsZbjne+sN83g4uNSTX+exvn3nfSg88FNBp5tckuQaRFmfPZkauSrkf1zXmnAtK4
-	 M6RdzonJCa3gOxffZ/3b+Wzc8bvct/NlnMT464P9gEft9bCH5r4DLxQPpDEvVt6cFDYlK
-	 pU9Mad6xoAnORPQ9XMyMZAel18fZqqkv6KWG0oqqoGOrgHTq2Bu6sPpEK85lSmSUOLdP+
-	 8QGG9jeOHQANHB2p007yQKmQ1lywe1jKON8zvRV9FdX9L4ZlvnCyOvI1iALKqeK3OJzkY
-	 QGPQtpMoJOKK6EQCWCaplFA2AcYsyngLbEj4q4pdyY/cy3TwnCcmuBTenDoIUNkzUGA==
+	t=1796638696;
+	b=BXbEVvmrqevHjH/CqHWs8maXFCcQTp0dymhHf1M8+NcPk6/HnzYL99mNqoKTTBqO439X
+	 P3Qoq51nJ/WvQxNJXgV1z0uR3X1YA2/jLSKNUA8dv/kgkS/INrcuCQiY7onRcwD9cRrEU
+	 nzdVBJ31jwLtenZ2O4JibdsG9zUXhw9jZ4rrac7+rRYYJBYfxHLpmPZw+69r1u+XqhD0D
+	 mbho6fpV2SgwkANj6vU/arSW6OkXYy2jqIU4kApgltAYxVXN83lw9L3ImzRrM3ss3T46v
+	 wuNh3/UVoC4RZy7a7N4HTomWxfsL3Y7xoSPfgCaeNLqaq+Ye2WbLc/IXSpZLwupbA6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637762;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=tYNUVqkryZDkUhN52ZjTYEaYAtLFi1RoPEq/4dHKTSQ=;
-	b=xRTRpj/AVsQDAuM8yVEtet2Hb6A4jSwWhUHWiKAHIG3a2f8hxE01vxEbV+dWtfD3TQik
-	 5esLmzaKPOK2CEEOJm073HbJmZW7IAMLXjpFR2H6ua/rYuAXZJCEADUtnTRxww+jPV7cf
-	 Kxe07KviFS7PV7n5ZuuEd7n5SJqs+TH8cmJ7lsdQpsn9dZpMyoK0Kbn9WdLEMUpLje6N6
-	 /vxAa1yNY14SDdZ25QZH2dRhLMUEH5hLJpuTHMa9bQGz4Vv6reR//QLvd7O23Osjma9KY
-	 sxlUu7TExr2ChLNtc+VMhGHHWwjRbzT9LKN7go8t7C1SFHiQuVP/uZ/Ey1KPn3zGpcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638696;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=GYASZTvY9FHBIDL2/eVibEjIxaY/Hs3adLUX/ztKkRg=;
+	b=Bz0f/jWndZwQGnIoqNoPEOzpFBuKMMB75O35OvHnwyZVqx/MoNsDTMKjIgFJgNXBv02Q
+	 9ThAX+mR27bznu8buYQryLWbkrfkRt51lhZqvOkxBhcC2aR6IR5rUCJNQf6Kf+15LW2Y4
+	 tLuX7sdb7Myz0Ng0nmkHjUULjsnQJKwfZGiyr6CGmEKNegvjM5nU1iiyngawab/Qi75s6
+	 Mqm3FyOp6N1vnEFG5XMib6u7mfHZLd29NC/hE1FKu2F//fwWF5Ddca67Esk/FpJK0SdYO
+	 ObYETc15xK8zSt32FYakWGltNQ+9VIzzMphqmMlSFKA+U96AjP9TbL0PKmWvVw8WUFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bnrKODsz;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=thorsis.com;
+	spf=pass smtp.mailfrom=thorsis.com;
+	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=FtKVnFad;
+	arc=none smtp.remote-ip=217.92.40.78
+Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B0D606A31F;
-	Mon,  7 Dec 2026 10:02:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B0D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7921606A31F;
+	Mon,  7 Dec 2026 10:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7921606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bnrKODsz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796637762; x=1828173762;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7peK0ei3ZctdqhqQh++X8BW9htdNpZnZB83BDuEgxLI=;
-  b=bnrKODszuTfZgwQqM9JEWCS7+qW7M1N0hE1Mvn+FfIRcd73gdACFS1y8
-   zA02xq3lk7v9lPl71UX9ZNWbmya/eB2VBpm2fp73fSrjk4gjWF5+vVgs9
-   ygNFBqGU8IpZoQHGewX8P6v+9Swu/QI/mC1pivKOKKbbWd1He05BJUEtg
-   42WkVEeW92Kz95TWz7Be/7UUiPdVCepTOCddsz3B0jMiyalJtaGQsbNeY
-   SjgEUKVPpb+y4OQRuep/cr6pGB+nOWx6akuNDl3Tssvwy8Mar6K6Tc8v5
-   Lzq5hAEKirSTfQbWjMe0lN185m7/Yac+gbtYZhZouupXBkBz+I8/o1514
-   Q==;
-X-CSE-ConnectionGUID: 8vhQDc5ISzeIKFYDShplkA==
-X-CSE-MsgGUID: ljobLZULS1e/9gws9Kh/oQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="46357"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="46357"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:02:41 -0800
-X-CSE-ConnectionGUID: JwFX4Ru8RBqeSeTSo+tu2A==
-X-CSE-MsgGUID: qWT0R5O4SgiCwCeTNJ0duA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14460339"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:02:39 -0800
-Date: Mon, 7 Dec 2026 12:02:36 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
-	lee@kernel.org, mika.westerberg@linux.intel.com,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-Message-ID: <axaEPEQrl9X9kbQk@ashevche-desk.local>
-References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=FtKVnFad
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 801121497A22;
+	Mon, 07 Dec 2026 11:18:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
+	t=1796638698; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=GYASZTvY9FHBIDL2/eVibEjIxaY/Hs3adLUX/ztKkRg=;
+	b=FtKVnFadSNg6wKfg5ksHolpraRapxvX0Cxwrp8tPYUNxRHCu9d2Y0aeslzKyo9BHURVuip
+	Ac3bu9r2rxOu54bFrsjmWHBC5bqo4uFJvribIV4+VJGPi/HGswyp3pEgxJISYH2TMl/h6N
+	qWyF9q/AfPygkmvN8byjBvYH0WKvLhcCS7JN4rG0jtYMCGFy1X7feYZDvdctvNB3iWYAck
+	WSsIdPc6nv8w+Y+uUkADQJTK+or0XT0INNrBjm2v76JcNdK081EE80eObijcFQePQfQqLd
+	n8xp+2qUGUIzZuk4hvOh17ZlFXiHXpgeyp8/NKPEnxZbqVrsXHE1/ByuMd6C8w==
+From: Alexander Dahl <ada@thorsis.com>
+To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Ryan Wanner <ryan.wanner@microchip.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Mihai Sain <mihai.sain@microchip.com>,
+	Manikandan Muralidharan <manikandan.m@microchip.com>,
+	Durai Manickam KR <durai.manickamkr@microchip.com>,
+	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH v5 05/16] clk: at91: Allow enabling main_rc_osc through DT
+Date: Mon,  7 Dec 2026 10:15:31 +0100
+Message-ID: <20261207091603.37152-6-ada@thorsis.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
+References: <20261207091603.37152-1-ada@thorsis.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -80,31 +73,95 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Dec 06, 2026 at 09:42:38AM +0800, Tian Xuechen wrote:
-> 
-> Clock cleanup walks the parent chain with clk_unregister(), which
-> does not free the separately allocated providers. It also misses the
-> enable gate when divider registration fails before updating the chain
-> head.
-> 
-> Track each successful registration and use its matching destructor in
-> reverse order. Export the fractional-divider destructor for modular
-> LPSS users.
-> 
-> This issue was found by our static analysis tool under development.
+SAM9X60 Datasheet (DS60001579G) Section "23.4 Product Dependencies"
+states:
 
-Are you sure about all this? The clock hierarchy is made as a tree, where the
-parent is part of the subtree for each of the LPSS devices. Can you have a look
-at the actual tree on real HW? Do that.
+    "The OTPC is clocked through the Power Management Controller (PMC).
+    The user must power on the main RC oscillator and enable the
+    peripheral clock of the OTPC prior to reading or writing the OTP
+    memory."
 
+The code for enabling/disabling the main rc oscillator clock is already
+present, however, after the at91 clock device tree binding rework in
+2018 (kernel v4.19), it was no longer possible to hook it up via DT.
+
+Export the main RC oscillator for all SoCs featuring an OTPC controller
+where the main RC oscillator is required for proper operation.
+
+Signed-off-by: Alexander Dahl <ada@thorsis.com>
+---
+
+Notes:
+    v5:
+    - address compiler/sashiko warnings
+    
+    v4:
+    - reword commit message
+    
+    v3:
+    - no changes
+    
+    v2:
+    - split out dt-bindings changes into separate patch
+    - extend to drivers for other SoCs providing the OTPC
+
+ drivers/clk/at91/sam9x60.c  | 1 +
+ drivers/clk/at91/sam9x7.c   | 1 +
+ drivers/clk/at91/sama7d65.c | 1 +
+ drivers/clk/at91/sama7g5.c  | 1 +
+ 4 files changed, 4 insertions(+)
+
+diff --git a/drivers/clk/at91/sam9x60.c b/drivers/clk/at91/sam9x60.c
+index eba6e8c16044d..4a7ff559522eb 100644
+--- a/drivers/clk/at91/sam9x60.c
++++ b/drivers/clk/at91/sam9x60.c
+@@ -227,6 +227,7 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
+ 					   50000000);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
++	sam9x60_pmc->chws[SAM9X60_PMC_MAIN_RC] = hw;
+ 
+ 	hw = at91_clk_register_main_osc(regmap, "main_osc", mainxtal_name, NULL, 0);
+ 	if (IS_ERR(hw))
+diff --git a/drivers/clk/at91/sam9x7.c b/drivers/clk/at91/sam9x7.c
+index 1fc4b01a04abf..194a8e44aa0ec 100644
+--- a/drivers/clk/at91/sam9x7.c
++++ b/drivers/clk/at91/sam9x7.c
+@@ -763,6 +763,7 @@ static void __init sam9x7_pmc_setup(struct device_node *np)
+ 					   50000000);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
++	sam9x7_pmc->chws[SAM9X7_PMC_MAIN_RC] = hw;
+ 
+ 	hw = at91_clk_register_main_osc(regmap, "main_osc", mainxtal_name, NULL, 0);
+ 	if (IS_ERR(hw))
+diff --git a/drivers/clk/at91/sama7d65.c b/drivers/clk/at91/sama7d65.c
+index 0b5356467fa52..d0c0c46677d27 100644
+--- a/drivers/clk/at91/sama7d65.c
++++ b/drivers/clk/at91/sama7d65.c
+@@ -1138,6 +1138,7 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
+ 						   50000000);
+ 	if (IS_ERR(main_rc_hw))
+ 		goto err_free;
++	sama7d65_pmc->chws[SAMA7D65_PMC_MAIN_RC] = main_rc_hw;
+ 
+ 	bypass = of_property_read_bool(np, "atmel,osc-bypass");
+ 
+diff --git a/drivers/clk/at91/sama7g5.c b/drivers/clk/at91/sama7g5.c
+index 99b4c1d9bdcca..441139fbaa8da 100644
+--- a/drivers/clk/at91/sama7g5.c
++++ b/drivers/clk/at91/sama7g5.c
+@@ -1014,6 +1014,7 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 						   50000000);
+ 	if (IS_ERR(main_rc_hw))
+ 		goto err_free;
++	sama7g5_pmc->chws[SAMA7G5_PMC_MAIN_RC] = main_rc_hw;
+ 
+ 	bypass = of_property_read_bool(np, "atmel,osc-bypass");
+ 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.47.3
 
