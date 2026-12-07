@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680194;
-	b=1V7fanc4zFjxGYjN6rrnQc9zuIsSJDqDdxBdt8JBtLsv33UU5Rca2l/YB+HVJ2g3Kn2f
-	 ZYygAMdZUc6LyFpb7kl4kwzATjFESlHG2XnSwx9SekFUnECttKL4hLPyV46kk72qXdzfd
-	 3osMHYKiN50bhaceTVAjJRlPYZuh6mmxMb/EF8mzjMUconE4Q8DV/BWv3R2+YFPMVkdA1
-	 oHkl339V0Rqs0oO+KHyUVCvHP3t8MdI0rfublBPhkpdPklN+izA7pthQ5aWM2GbugmLVl
-	 WnmiBkp0vehgDHJn6Ydp8+6qe1WBBAvV/6NPLrgdvCRRSr/1wd2gwzLoKrEsFp7j+yQ==
+	t=1796680640;
+	b=shRw5QYslgbKLNV/1DOaY0Y8By9A/A4TgP7MR1Bpd5KkLjV5JwBBBFarSy+a780qA49C
+	 xJ9cnPCXhLaRgxqjFCWdifIuRe+fVRmw291xut4e82AdFhTPn7P1qZth2I4rhe9QHlx9r
+	 pmMb6PCpQDLtnlIQxHXnwx/javka9RUQXHUpGMqJClxNOkiG8K76f9iru2QahQ9ZPrE78
+	 r+pNRJzeqFLaeQJ5KMaWyPcZRSjKwHHasynjuXdp1N8ZKMOygQQqQ2ocWNqxaRqC/K1fd
+	 eZEWYRS27p+pphDwM/ZPvA2ZUMetXCGsjFlPijm45xz1JB1FnB3q+ugN9sKv14fkJPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680194;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=1X/iJ/1S3ZWS93EhrizGq8aB/lCRCqzYi2trWiuY/hQ=;
-	b=MiVyK0L4/Qwg9r9LhJz5qYG7WbREliASS18C4iK7wOXbYMj4xd/8w7Ja11mnXFbgYxrk
-	 CL0if8ggnGqCvisClCEPNALlUWpqHHTaIE1YIVaaXHOyoP9OpxdphjZnlkTphP5MX+Nhm
-	 F70KSAw/9QXi6ZPv/yzARVedbCkIc3NwuuMmz+ehHjcCW9610uMSW30Xqg5p0ktwLbGrA
-	 nDAzzCnb6/vRx28zsobn8okf08DrTVypdI8Oz/yElkZfun+DJYXmMlojv35i0hE8UqCgR
-	 TB66HOmJLqVke/j22L8TJrR4oxfX7iJxLQSiVcmirY/06D371sYA7ezn4pO0zTKT/6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680640;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0Sff08FLajbM4aS4qLg6q8QqRtLCELlXrLE+yU1T3Ms=;
+	b=LJIWiB8fXWxV2UGYjvqE7zLzJpYo2MIvEV6VTB25WDL2ygD/xAMkcig9aqOrPiNF9oJS
+	 6Jj0XzmyuPYdhwgFIFJxUJernqDOwQ1gUq5kvPj3tSFZ5zIoz+ZqEvO0iu1CCsRy3C/BW
+	 JWlf/dQ//W6Bx5ojQHvxe1UwhuHdG1c38rIe3BGLgXpEv8/SjpvevKBiha9l3pMhxjo1p
+	 ZqA1ZU/XeTNuSXe0YmkVYzlNiQZulGVtDR9BYV3l9QdKlEdjawO/3F3xb+q7bK56e4SI+
+	 Z0EhQx0Nj9BQflq6wkqJMTXrEZ1uZM9sWVPbljsD1rcjNKthEn+gylrexnpG8fYNkfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KYYpWg+X;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDMXMyN2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC2B606A330
-	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 21:49:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC2B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C366606A31C;
+	Mon,  7 Dec 2026 21:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KYYpWg+X
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2678629f8f.2
-        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 13:49:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796680192; x=1797284992; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1X/iJ/1S3ZWS93EhrizGq8aB/lCRCqzYi2trWiuY/hQ=;
-        b=KYYpWg+Xvp3CPCU9th2REK6eqmWG+yalAhdh/hT1nt7bfTGCmf83HAG56G80ea1we2
-         sawAo/N0lRgb25J9xJszCWwW3zsLVyslsabJKS5NnBthkWlrfNeuTerJMeW8S008DBBg
-         zjkdGXaneNFwadJNiTu630EEHtmp9DkxybJZjq8EuCkZBIh6CwfU3dkRxETtQiAweXWC
-         vSZK9On/5gcNolXLP4AXcB81xZPmGi3WiE0gZicgYnSzFlzbGuajVe/xd8WduErgaFJo
-         q9WzoNGjxPYA/v2908650yvzscDu2Cpxiu8EW0PH1KSkkzJReuwOul0/EJ7+299TFkB0
-         NgIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680192; x=1797284992;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=1X/iJ/1S3ZWS93EhrizGq8aB/lCRCqzYi2trWiuY/hQ=;
-        b=k+6gd5yTkvt3lGKAYG6s5EB2CuNhvKSYmdPTzVfWPIW6GaqhynOn+F1XTROb9NL8fl
-         8G9VSoiadckLXSDEqV4aob7I0vwAgmWrpxCsx5zrJUc6swoYd4tBTOk9KRi9r9kJj1p9
-         7x1rGQyUDL8HLWzRm9DfQoiLEIe8fMrJb8sD0SsHZj1hSUorKKNf5R/J/uD4nyBn/DJ4
-         6XrO+oBEOnK5slMLT3NyJdY1HJbqpZq5i4u8si3gGDik2GsSuhzU2UyHndxHXzS/vHpa
-         tAsNy+2teMC3xf1fp9WKSfi7Stq5EwSD0WrXngY4qsTE/jY6B/Yty2o42mcZ3QemXheo
-         8wdA==
-X-Gm-Message-State: APuU4Z9ZACLdlnO0zBX2xCEGgl4hEpnowI6unPDrc0VmWhingFy0KyN9
-	TuY5GHrW/wtau0boHAy84FrAs1E2i89SYWUS2HOv5FSjHhiN32Afda42LmnfXmrU
-X-Gm-Gg: AZFdTZcOkhPlVGwuKR6qt2QNm6tAQSYJmICaN7k98BMG9dBK3dXkro7wUnFf+Bwg9iB
-	6SaJXC2x26S9+lEFhvnQCFKzUY+LAyxOu9iYtrqXh20hsG1b0SLCokKok6dpuQaSQez0Si7sREB
-	wDSqpBbACnyyqxFEgu72yXr4fA7bA4I5jOATM4pCdm+/Y1NGyc7Zq1yjFG7OYJW2VM/1saAvJ7A
-	Wyeas52++iW1gTGEbNVnlaURa6Y83W72uAJy2EQDKOnx6fEymQAS/ZJZfbzjeZHS8vmnbtEkor0
-	u8EGknPst+el5d3XyoRLhdkUEb5Hw1oZ0o4ef1BTU9QOJ6oUuRUMRfHbLP7J/KF7akr216Rt9aR
-	g48Edfi5o3r0TKKnJKKhWEeQmZH62MMW2p/86GCcVJFxg3ycBxLTsyh6tBi2RGEWnc5E2gSlI3R
-	xGYadJt7fd61bYtsWCBv4CZZykfZeO4gKkrT762s4f9yfalZsTNs2zE+GC0J5eFSsQWO9NfOzE0
-	Wum0AhIEBxCLRgsE3jZaRfdvMHt7ujKeERA79U/VrCXS31p1JmAxi+UkMZnPYPNI4rX7JjL899M
-	jTYN6CR0mzHnhdchaw7+O8NbexbthWHb2FDa9tKDfZ83/zNN3CetyMyBACaT4H741UmNK9Of
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bbeb8bd481mr251492905e9.7.1796680192216;
-        Mon, 07 Dec 2026 13:49:52 -0800 (PST)
-Received: from [192.168.1.100] ([2a00:1370:81aa:2314:1396:2b87:c9e9:eea6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a19d7sm4806265e9.0.2026.12.07.13.49.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:49:51 -0800 (PST)
-From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Tue, 08 Dec 2026 00:49:48 +0300
-Subject: [PATCH] clk: mediatek: Fix module dependency cycle with
- mtk_clk_get_hwv_regmap()
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDMXMyN2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAE8E1F00936;
+	Mon,  7 Dec 2026 21:57:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796680640;
+	bh=0Sff08FLajbM4aS4qLg6q8QqRtLCELlXrLE+yU1T3Ms=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HDMXMyN2qwGU3Fb0KD3NQtxynnrxyWaGug+Sg9wkbov/72XjEnmCMyKa7ITCWkASB
+	 c9qOUr9P9sH2jYihEhSkiZxijg8ZnqKWmXMADd/u4cEOI0EXkswfwKfaLI8DVQTbE+
+	 KUVnprFdgIaVU/HLp8s4NtATH738WYb7d8C5mbjmyU9LfHNTX4v9t5q4tdVcorWs2e
+	 KwgbZuenUJr2eJCiF6YX9KnNMRx5HVlvwQXGH7rZabVAhjYw1CASVDZ1pDDEGRQ91q
+	 GesOl5nNAM5S0+79buzLgaZW3+wGwZy1P6RZrtYX8zJRQogm+oXHFQgGYS6lWJz1MV
+	 bIE2vmTf5SWRA==
+Message-ID: <sashiko-outbox-255221@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 6/7] clk: add a driver for the Atheros/Qualcomm ath79
+ PLL controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207204207.55818-7-rosenp@gmail.com>
+References: <20261207204207.55818-1-rosenp@gmail.com>
+ <20261207204207.55818-7-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:57:19 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -89,126 +60,147 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-clk-mtk-hwv-cycle-v1-1-6a63b079d5b9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWXeSlgWiVzEu2nFqx1ZsAFFDu
- HupLt/i/wyBvXCAk8rgOUmQp6voGgU09e7GKNdq0K02nW4PSMuMjzjj9E5IX1oYrT3q3hBZHgl
- qt3oe5fN7ni9/h9dwZ4r7CErZAJ1ojqt1AAAA
-X-Change-ID: 20261207-clk-mtk-hwv-cycle-8892a6cc8efc
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Laura Nao <laura.nao@collabora.com>, Chen-Yu Tsai <wenst@chromium.org>, 
- =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
-Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
 
-clk-mtk.c calls the registration functions of clk-mux.c and clk-gate.c,
-and those two call mtk_clk_get_hwv_regmap(), which clk-mtk.c exports.
-With COMMON_CLK_MEDIATEK=m each of these files is a module of its own,
-so the modules depend on each other and depmod fails in modules_install:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: ath79: missing HAS_IOMEM dependency breaks COMPILE_TEST
+  builds
+- [Medium] clk: ath79: racy hws update and skipped orphan reparent in
+  ath79_clk_probe()
+- [Medium] watchdog: ath79: stale wdt_base causes -EBUSY on deferred AHB
+  clock probe
+--
 
-  depmod: ERROR: Cycle detected: clk_mtk -> clk_mux -> clk_mtk
-  depmod: ERROR: Cycle detected: clk_mtk -> clk_gate -> clk_mtk
-  depmod: ERROR: Found 3 modules in dependency cycles!
+commit d012a0547a62004a34cb889157bcdac6eaecc30d
+Author: Rosen Penev <rosenp@gmail.com>
 
-Seen on arm64 with MFD_SYSCON=y and COMMON_CLK_MT8196=m as the only
-MediaTek clock driver.
+clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
 
-Make mtk_clk_get_hwv_regmap() a static inline in clk-mtk.h, so that
-clk-mux and clk-gate no longer import anything from clk-mtk.
+This commit adds a common clock driver for Atheros/Qualcomm ath79 SoCs to
+replace arch/mips/ath79/clock.c, registering the reference and CPU clocks
+early via CLK_OF_DECLARE_DRIVER() and the remaining clocks in a platform
+driver.
 
-Fixes: be8999925937 ("clk: mediatek: clk-mux: Add ops for mux gates with HW voter and FENC")
-Fixes: e504d3bdb3d0 ("clk: mediatek: clk-gate: Add ops for gates with HW voter")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
----
-The MT6895 clock series [1] adds a third caller in clk-pll.c; with this
-fix it needs no change.
+> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> index 97db129f184ec..09d0e330b2343 100644
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -66,6 +66,18 @@ config COMMON_CLK_APPLE_NCO
+>  	  found on Apple SoCs such as t8103 (M1). The blocks are typically
+>  	  generators of audio clocks.
+> =20
+> +config COMMON_CLK_ATH79
+> +	bool "Clock driver for Atheros/Qualcomm ath79 SoCs" if COMPILE_TEST
+> +	depends on ATH79 || COMPILE_TEST
+> +	depends on OF
+> +	default ATH79
 
-Tested by building arm64 with COMMON_CLK_MEDIATEK=m: before the patch
-modules_install fails with the depmod errors quoted in the commit
-message; after it depmod is clean and clk-mux and clk-gate no longer
-depend on clk-mtk. Also built with COMMON_CLK_MEDIATEK=y and with
-MFD_SYSCON=n (W=1, no new warnings).
+[Severity: Medium]
+Does COMMON_CLK_ATH79 need a dependency on HAS_IOMEM?
 
-[1] https://lore.kernel.org/r/20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com
----
- drivers/clk/mediatek/clk-mtk.c | 16 ----------------
- drivers/clk/mediatek/clk-mtk.h | 18 +++++++++++++++++-
- 2 files changed, 17 insertions(+), 17 deletions(-)
+clk-ath79.c calls devm_ioremap() in ath79_clk_probe() and of_iomap() in
+ath79_clk_early_init(), neither of which is available when HAS_IOMEM is
+disabled.  Under COMPILE_TEST on architectures without IOMEM such as UML
+(where NO_IOMEM is enabled by default) or s390 without PCI, enabling
+COMMON_CLK_ATH79 causes link failures with undefined references to
+devm_ioremap() (and of_iomap() where OF_ADDRESS is also disabled).
 
-diff --git a/drivers/clk/mediatek/clk-mtk.c b/drivers/clk/mediatek/clk-mtk.c
-index 26e5e177929f..f4c4a11724d7 100644
---- a/drivers/clk/mediatek/clk-mtk.c
-+++ b/drivers/clk/mediatek/clk-mtk.c
-@@ -731,20 +731,4 @@ void mtk_clk_simple_remove(struct platform_device *pdev)
- }
- EXPORT_SYMBOL_GPL(mtk_clk_simple_remove);
- 
--struct regmap *mtk_clk_get_hwv_regmap(struct device_node *node)
--{
--	struct device_node *hwv_node;
--	struct regmap *regmap_hwv;
--
--	hwv_node = of_parse_phandle(node, "mediatek,hardware-voter", 0);
--	if (!hwv_node)
--		return NULL;
--
--	regmap_hwv = device_node_to_regmap(hwv_node);
--	of_node_put(hwv_node);
--
--	return regmap_hwv;
--}
--EXPORT_SYMBOL_GPL(mtk_clk_get_hwv_regmap);
--
- MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mtk.h b/drivers/clk/mediatek/clk-mtk.h
-index 11939e3e0b38..c109299b9a88 100644
---- a/drivers/clk/mediatek/clk-mtk.h
-+++ b/drivers/clk/mediatek/clk-mtk.h
-@@ -10,6 +10,8 @@
- #include <linux/clk-provider.h>
- #include <linux/io.h>
- #include <linux/kernel.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
- #include <linux/spinlock.h>
- #include <linux/types.h>
- 
-@@ -272,6 +274,20 @@ int mtk_clk_pdev_probe(struct platform_device *pdev);
- void mtk_clk_pdev_remove(struct platform_device *pdev);
- int mtk_clk_simple_probe(struct platform_device *pdev);
- void mtk_clk_simple_remove(struct platform_device *pdev);
--struct regmap *mtk_clk_get_hwv_regmap(struct device_node *node);
-+
-+static inline struct regmap *mtk_clk_get_hwv_regmap(struct device_node *node)
-+{
-+	struct device_node *hwv_node;
-+	struct regmap *regmap_hwv;
-+
-+	hwv_node = of_parse_phandle(node, "mediatek,hardware-voter", 0);
-+	if (!hwv_node)
-+		return NULL;
-+
-+	regmap_hwv = device_node_to_regmap(hwv_node);
-+	of_node_put(hwv_node);
-+
-+	return regmap_hwv;
-+}
- 
- #endif /* __DRV_CLK_MTK_H */
+[ ... ]
 
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261207-clk-mtk-hwv-cycle-8892a6cc8efc
+> diff --git a/drivers/clk/clk-ath79.c b/drivers/clk/clk-ath79.c
+> new file mode 100644
+> index 0000000000000..3f2b892770bbe
+> --- /dev/null
+> +++ b/drivers/clk/clk-ath79.c
 
-Best regards,
---  
-Alexander Letuchiy <asalde.le1@gmail.com>
+[ ... ]
 
+> +	/*
+> +	 * Hand the clocks to the provider registered early. Nothing can
+> +	 * fail from here on, and the driver can't be unbound.
+> +	 */
+> +	for (i =3D 0; i < ATH79_CLK_NUM; i++)
+> +		ath79_clk_data->hws[i] =3D hws[i];
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can updating ath79_clk_data->hws[] in place race with concurrent clock
+lookups and leave downstream orphan clocks unreparented?
+
+ath79_clk_early_init() already published ath79_clk_data via
+of_clk_add_hw_provider(), so consumers can look up clocks concurrently
+under of_clk_mutex while ath79_clk_probe() overwrites the array with
+plain stores and no publish ordering:
+
+CPU0                              CPU1
+ath79_clk_probe()
+  devm_clk_hw_register_...()
+                                  of_clk_get_hw_from_clkspec()
+                                    mutex_lock(&of_clk_mutex)
+                                    of_clk_hw_onecell_get()
+  ath79_clk_data->hws[i] =3D hws[i]     return hw_data->hws[idx]  <-- data =
+race
+                                    mutex_unlock(&of_clk_mutex)
+                                  clk_hw_create_clk()
+                                    core =3D hw->core
+
+In addition, __clk_core_init() runs clk_core_reparent_orphans_nolock()
+while ath79_clk_data->hws[] still holds ERR_PTR(-EPROBE_DEFER), leaving
+orphan clocks referencing late PLL outputs stuck at rate 0 and skipping
+of_clk_set_defaults().
+
+Re-registering the provider with of_clk_del_provider() and
+of_clk_add_hw_provider() (or registering a fresh clk_hw_onecell_data via
+devm_of_clk_add_hw_provider(), as clk-mt7621.c does) would serialize
+publication under of_clk_mutex and trigger orphan reparenting.
+
+> +static struct platform_driver ath79_clk_driver =3D {
+> +	.probe =3D ath79_clk_probe,
+> +	.driver =3D {
+> +		.name =3D "ath79-clk",
+> +		.of_match_table =3D ath79_clk_of_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+> +builtin_platform_driver(ath79_clk_driver);
+
+[Severity: Medium]
+Can deferring ATH79_CLK_AHB to device_initcall break ath79_wdt probing?
+
+Previously arch/mips/ath79/clock.c registered ATH79_CLK_AHB early in
+of_clk_init().  Now ath79_clk_early_init() returns -EPROBE_DEFER for it
+while marking the fwnode initialized via of_clk_add_hw_provider(), and
+ath79_clk_driver registers at the same device_initcall level as
+ath79_wdt_driver.
+
+With asynchronous probing (such as driver_async_probe=3D*), ath79_wdt_probe=
+()
+can run before ath79_clk_probe() finishes and receive -EPROBE_DEFER:
+
+drivers/watchdog/ath79_wdt.c:ath79_wdt_probe() {
+	if (wdt_base)
+		return -EBUSY;
+
+	wdt_base =3D devm_platform_ioremap_resource(pdev, 0);
+	if (IS_ERR(wdt_base))
+		return PTR_ERR(wdt_base);
+
+	wdt_clk =3D devm_clk_get_enabled(&pdev->dev, "wdt");
+	if (IS_ERR(wdt_clk))
+		return PTR_ERR(wdt_clk);
+	...
+}
+
+Because wdt_base is assigned before devm_clk_get_enabled() and never
+cleared on error, devres unmaps the region while leaving wdt_base
+non-NULL.  Every deferred-probe retry then fails permanently with -EBUSY.
+
+Clearing wdt_base on error in ath79_wdt_probe() (or registering
+ath79_clk_driver earlier, e.g. via arch_initcall like clk-mt7621.c) would
+avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207204207.5581=
+8-1-rosenp@gmail.com?part=3D6
