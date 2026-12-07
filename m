@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677669;
-	b=XrEx0aeIMupYofNTGITQmUR26nUHMFS+TZSv6SQ1KHNoJUx5Oe+/aM3CSgfHw+oqjaDo
-	 SM+XNcMJSVPgqQlEGbiqlVBoMEISSpdGLOLFDq5wV7N9KI7iXJ1e7TgHOILMjzfAr/1vJ
-	 ZJV429Wo5vI+0c1+qRfAsAfGsuDCi9vuv+7uDgRC6rr/gf6DLr1Ip0bWLoYjyEY7DVylK
-	 O2nuimuNlKzhdcn32ZjF3sSNNbsf6oUpAM8oMLGeDr6uIWCm0cCAy0p8ul94sTEjFX62b
-	 3y01cU8Cama0lrPWQbbgjzo/aMMMW8t6CaVGpOXoGW6FOgiQVi85vR3FraRbpNlrzkg==
+	t=1796678639;
+	b=CVv0GLnhc3jOLiTDCVDzbm/dpT2xs/K4mdN2/oOZ+a3uZ/ZRZSYyx0ZifKSM/bfYegbg
+	 wg4CG+/yQz/6zSsnS/97EDVfj5GgoHsYwlLUTzKEObguBEIeAAszGOEEtTqbbBcYXO7bt
+	 E7KB3/C4JFUVnmMlKN5Y2vArH9PXA9RDNsF8K8KVmFj9hOPAWjVN178spni54Mpg1N5z5
+	 6939xg/48mkOIAzeYoi3ioH6AsClwzEazJzuLXL5KCOwVhT8RnPvBLKADc0eclKBs77c3
+	 r+Lxl3lZ5L++HZynddh7IjDwFHAWsVGelDMju5EngouLcai7/1YIBAFExdIU62ZAuyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677669;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date:Message-Id:In-Reply-To:
-	 References;
-	bh=eOgVsz3TmRhHspC32atrT6buJTlgpMMLET5jtweEO/I=;
-	b=VS6XJsmg/Zx0p4ksIHlucdG1pdGyOb8DKL0F8kOzYZjKFLpqTgcrTPGojhQ9+aXU2LkE
-	 2DX6SI6zXA/f+zinVW6BVtaotz9T6Z0L8M29Gl5AA0vDgbkHwKSTFbBYJKkBCe6rXDriB
-	 1wkLNh7Hw4h1Jnxwl90juEvp0KgVt1Maj9D+5MawEYl4DBRGO4+FoxxrVOdMInWHXrYO8
-	 3qf3kVmiyPizjpwj62WjR3JRxzjCD44ekq4M/hYGVf3UzOIKRiRDaG/kPblUeiDJ/vH/B
-	 xK5723QjVhTARaq3rb7Lf870mPVFY5+dCiPFcTqhrvT5cC2GOUWBiqbnRW7HQba7d9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678639;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=yFvslCwK+TuBQaSrdXFK1M1HJLe1npBowdI1UxTHl/c=;
+	b=bIOEn4OPjxGyRM3KYcIB9XvBn+jn6sI0q4cgyLF77XftMRkr6x9RYd8O/h/xPbNZR2dv
+	 6vz7dNqpJhDPvLCAmtJVJAYGVab4vl+xw62PZYVcXDvAMv6H3S7W9q5NanTyypNQDbLCY
+	 KswNYr0mKm3mox+Sjcj7hUas7d3D6bTc4K2Qa8FtuGPJiqkVeVDGkRyWC8oFIsjYg+1E4
+	 6So2NFeqkcpHSruQ8fGajlFsI7ftolh2fIiAvcsUQHW9efNizR+2H1Id7W/MCtAMyrYg4
+	 uKpKNOlvgXny+ywNGyfVtTtR7jIo6jZwRs2nXAe45b5II44iixH6Uc0nCziqvwY977Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=hZ1dvjIZ;
-	arc=none smtp.remote-ip=91.218.175.41
-Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdLy80Jl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DFD606A31C
-	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 21:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41DFD606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311DA606A31C;
+	Mon,  7 Dec 2026 21:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=hZ1dvjIZ
-X-Envelope-To: linux-clk@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=eOgVsz3TmRhHspC32atrT6buJTlgpMMLET5jtweEO/I=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796677666; v=1; x=1797282466;
- b=hZ1dvjIZfUM75SIvHDNOM2HUf+MR9HFUys+DxUqOmP4JzlPwrdDdDR1Xe5qBZFUB8SDI6bwK
- QNubWCY2VkF58Nox3Lba9fXKzsdWdVQ25N1xWl73WRoyQDohINlBSI8gszMzn1NapgTvMWFE9/A
- dLW3bJqusM65HultkrDfgh3mmBRSHbkKx5UO5r86QRXhMQAVps2ack8ix05BIJRlyUWG6t49BZ9
- a+srf1ReUHLPAL6fySgntwZzEB/TwxN2ylyTZSruZtuwtKQdgP/5UTgkRKUg9Y0H42THLGBM1G5
- 3Wk71xXvQoZjYKTtzpsFWB1DvITVAqzR9O/K3xyryHsiw==
-X-Envelope-To: linux-clk@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fc18894c4aee3ff8;
-	Mon, 07 Dec 2026 21:07:34 +0000
-X-Mizu-Trace-ID: fc18894c4aee3ff8
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-To: Kees Cook <kees@kernel.org>
-Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, Samuel Holland <samuel.holland@sifive.com>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, linux-riscv@lists.infradead.org, llvm@lists.linux.dev, linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
-Subject: Re: [PATCH 00/11] clk: Set __counted_by counts before filling the arrays
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdLy80Jl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB581F00936;
+	Mon,  7 Dec 2026 21:23:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796678639;
+	bh=yFvslCwK+TuBQaSrdXFK1M1HJLe1npBowdI1UxTHl/c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EdLy80Jl4r/BrJqcGBIKfy27RBt2QPKfbwlGh26GvsFtNO9pD4q4xmvi/2LuVeaIX
+	 yREz/s8UYZ2h3e6frbm8/e6LJkyNUpOynx00HaYGFxcHmrWKYzDoW01sWAI9NoxAvg
+	 gN7V2aVIBwm80Mp+607b1zND1xX1UIz3FfPh3kXRmCoJZrLXMH9hbl7gkYaDqgu4X6
+	 vffq2QuyKLfxVCRjjjVP8qbUxSNtfhxg4whi5xTUbTUjC+Kh0zVIlD8ewZDSYRridJ
+	 Y80wvfa9GZVdxO4C9VQNpITz5l2Tr7UqcpV+UMjdRhzYuGwN1QP0x4RjrlaJx9XpCK
+	 mCF9GOzqwYdkw==
+Message-ID: <sashiko-outbox-255153@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/7] MIPS: ath79: move the bootstrap reference clock
+ to setup
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207204207.55818-3-rosenp@gmail.com>
+References: <20261207204207.55818-1-rosenp@gmail.com>
+ <20261207204207.55818-3-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:23:58 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,31 +60,88 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Mon, 07 Dec 2026 13:07:13 -0800
-Message-Id: <20261207-re-5fb4b4278814@cressey.dev>
-In-Reply-To: <202612041547.9D0124861D@keescook>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
- <202612041547.9D0124861D@keescook>
 
-Hi Kees,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] MIPS: ath79: ath79_setup_ref_clk() breaks DTBs omitting PLL
+  clocks property
+- [Low] MIPS: ath79: missing compatible and status checks in
+  ath79_setup_ref_clk()
+--
 
-On Fri, Dec 04, 2026 at 03:49:24PM -0800, Kees Cook wrote:
-> I was considering moving the Clang version support for counted_by up to
-> where counted_by_ref isn't broken, as that would "fix" this too, and be
-> "future proof". But it removes coverage for old Clang builds.
->
-> I'm fine either way: if the clk patches are tolerable, we can do that.
-> I'm just worried there will be more instances of this problem sneaking
-> in.
+commit 139b11a570c5f4a4a87746a3ed903b54b09e9dcf
+Author: Rosen Penev <rosenp@gmail.com>
 
-Brian has applied the clk patches, but there is at least one more
-instance. I have the same fix for a dmaengine driver, where only Clang
-20 and 21 are affected.
+MIPS: ath79: move the bootstrap reference clock to setup
 
-Should I send that fix, or would you rather raise the Clang minimum?
+This commit moves bootstrap reference clock detection from
+arch/mips/ath79/clock.c into plat_time_init() in arch/mips/ath79/setup.c,
+registering the clock as the DT node's provider when clock-frequency is
+omitted and warning if a DT rate disagrees with the bootstrap pins.
 
-Thanks,
-Ben
+> diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
+> index d9e1cc77ad04d..d06e8cc378bca 100644
+> --- a/arch/mips/ath79/setup.c
+> +++ b/arch/mips/ath79/setup.c
+
+[ ... ]
+
+> +static void __init ath79_setup_ref_clk(void)
+> +{
+> +	struct device_node *np, *ref_np;
+> +	unsigned long strap_rate;
+> +	struct clk_hw *hw;
+> +	bool strapped;
+> +	u32 dt_rate;
+> +	int ret;
+> +
+> +	strap_rate =3D ath79_bootstrap_ref_rate(&strapped);
+> +
+> +	np =3D of_find_matching_node(NULL, ath79_pll_ids);
+> +	ref_np =3D np ? of_parse_phandle(np, "clocks", 0) : NULL;
+> +	of_node_put(np);
+> +	if (!ref_np)
+> +		return;
+
+[Severity: High]
+Does returning early here break DTBs that omit the clocks property on the
+PLL node?
+
+Commit 8e641752824e ("MIPS: ath79: make specifying the reference clock in DT
+optional") added fallback registration from the bootstrap pins when the PLL
+node omits clocks.  Now clks[ATH79_CLK_REF] stays NULL and
+ath79_get_ref_rate() panics at early boot.
+
+> +
+> +	if (!of_property_read_u32(ref_np, "clock-frequency", &dt_rate)) {
+> +		if (strapped && dt_rate !=3D strap_rate)
+> +			pr_warn("ath79: reference clock is %u Hz in the device tree, but the =
+bootstrap pins select %lu Hz\n",
+> +				dt_rate, strap_rate);
+> +		goto out_put;
+> +	}
+> +
+> +	hw =3D clk_hw_register_fixed_rate(NULL, "ref", NULL, 0, strap_rate);
+> +	if (IS_ERR(hw)) {
+> +		pr_err("ath79: failed to register the reference clock\n");
+> +		goto out_put;
+> +	}
+> +
+> +	ret =3D of_clk_add_hw_provider(ref_np, of_clk_hw_simple_get, hw);
+
+[Severity: Low]
+Should this check of_device_is_compatible(ref_np, "fixed-clock") before
+registering a fallback clock?
+
+For a non-fixed-clock provider without clock-frequency (such as
+fixed-factor-clock), this registers a bootstrap provider on ref_np before
+of_clk_init() runs, so parent_ready() binds the PLL to the wrong clock and
+leaves duplicate of_clk_providers entries once the real driver registers.
+
+Neither np nor ref_np is checked with of_device_is_available(), so this can
+also stop at a disabled PLL node or register an unusable provider on a
+disabled ref_np.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207204207.5581=
+8-1-rosenp@gmail.com?part=3D2
