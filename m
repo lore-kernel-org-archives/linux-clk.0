@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680667;
-	b=39jbcKBQ3bE0XdU6L1LApEcqltBI5Matq9pAbQZUajIpBiv/a6Y2KpLdiqhwLVvH0X2z
-	 S16QG29bPLgH1zh4YmeBIlyC4UCrXC0Bye4JozSsobDBK5NPJZ5AYZEg3L+quh7oL2DK5
-	 XzWLoJQoPEfvtoWPcTo3BSNyy2PhAlYmuqP1bjmBpJ+JYhfRCW9FDdIdqchOP4EDDmTqS
-	 39+T42WX36SMdguag7Tcnk6Hzm3Hpp9FxkEMhlJRvvjpPkZdbLfCchoDKPUxXMwFibUrq
-	 AApX5niMv4XkC2uMELSTWLzcEM8pq251zxq3h2exco4y2XXQr6Vr1brC37t/UYPhhhQ==
+	t=1796681057;
+	b=F/yUwAYrwrtzhEulxcTdVopw9frnON5tE+cLry2ntYdt+1n4Mk9jUv6JaWVykbu5NBp6
+	 9zrqeoKvEMSxY0pqGgB3JU5i1KIOB/HwxOk73Fk8svr/Gty2ObT0GQdG+6n0wVv/UnB1+
+	 b4JZz26kgZgUny9QZ6ce/WCvtrVNF/zWP5akQqJEUxnPTI4c7BuWYUiT2pNRkK/7WV3me
+	 vuaOT4mTcHG541mdq0VFhznKhwnebCeNsuE1uOZ9FCAvqdBvAPDmjurLKVAOe3olLBmLq
+	 GPhVjyGZYD8dsgEVdBMf9V2ogh608ZeG8r9WA12rW6Z0iLvj+Cn0fZ23wFf03GyX4ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680667;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
-	b=wjCOVe1jic5JLJGtWVOtn9i09lWYvE1ON58G7ECtNDW0A0DShL0PIqNSjAPbWY7mRQaf
-	 hNFnBb0Q3RLjTkvCkA9eLfECf9O5E7WP1R2dbdzmYLI6/r0SWv+Ida48+8nS5ZJgcMd+9
-	 KpIsoVVGqhnSsLzGMxojtOX65+2ZSBK92ik0HpmM5TlESQ2ulRykrv3KAm5a4X9mYQ5wY
-	 ZNJyfLuIdI+/moowlizkifZSqImDm+k7YX/MPM0JOY1Z72DJ70qCIuibnTL+IUbcpdWwG
-	 HgRfmVczbzeFXbhg6No/T7eYVEWKswuYAkxfTtvjyfTcu4WAreO6UFig6riCfQsi+qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681057;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KlaGNTJxjArSPySGuJBA6QXW30ls484Is5a+dEZI130=;
+	b=xSJ2gn3ehAqd+wKijC/twGUU6ZEMUAVOOrTpGQN5EvXNpjSEE+fnsVpqlt6L9dbzH12e
+	 6EGE1sM/aqnYOOG90WR8oTtT2bvSPuI/A9B+anX6ZB8dvpnV8w+xD7ig8ytOZgIkrQA8r
+	 PADy6oX2s/SfP12iROVX9DBXBVuKUWa3lL+m2ycNH9scoFsEtINRLsGYpaQslqLD9d2LN
+	 fkLhkAPzlU5ZuZkCjhY+AV7vk6HPnqP6ZsaS4BdfJloYPYVgqL0KXyUsDpekTGg+BXm8e
+	 IuCge0zCcPJN9iJQuJMnhEVVNFt/EnXg/k5l7b4sIA681iNVqKBu3R3Fhsp9PwMmUaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=timsurber.de;
-	spf=pass smtp.mailfrom=timsurber.de;
-	dkim=pass header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm8HDjVZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BCB60A261D;
-	Mon,  7 Dec 2026 21:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BCB60A261D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timsurber.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timsurber.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BAA606A31D;
+	Mon,  7 Dec 2026 22:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jjwv44hngz8v5n;
-	Mon, 07 Dec 2026 22:57:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
-	s=MBO0001; t=1796680656;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
-	b=IfNnuvd3c5v7uoNDPBmYsL4h/HbM+o6OZ/OdSKI98U+OGhfW/XlT0VG2xmKYKIMLL3X3KK
-	YedCJURQY+VBvXN516smw2Ua2bUP5OcgI4hYn9inpDRHD/PQGlbgO9ym4p/5wKdYsJtcZ8
-	etAT5j/ZXppVajhWMRf+IDA1/MyXWvMeOi4hbC9BVPHiMhww3hRvkydO3WS3pOokp0n9io
-	wT4ggKCKVt31iLvQ4UY03q45S4gwdQ+PT+oHFWBro4nDnuojM37e24xw7/I1tRKRxjxDdM
-	TUZN4uEbFSakewlShgczk4pgoJgN3nzz8CN+dUJEyhUKRy7J5wU50BJ8kYIjvA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=me@timsurber.de
-From: Tim Surber <me@timsurber.de>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Tim Surber <me@timsurber.de>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Elaine Zhang <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-clk@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
-Date: Mon,  7 Dec 2026 22:57:17 +0100
-Message-ID: <20261207215723.847452-1-me@timsurber.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm8HDjVZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 562731F00936;
+	Mon,  7 Dec 2026 22:04:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796681056;
+	bh=KlaGNTJxjArSPySGuJBA6QXW30ls484Is5a+dEZI130=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gm8HDjVZIyE3repP1h7iGw3leJN6HUT0hL4vsPmAciCzwR+zbAA+FOJqS48UIiN2J
+	 e+4CWSgtVDu8EPgRpqulV5zb/vxuiTmWPRtRlEYgIrybIwj5kJVwegAQir1eYFxjRV
+	 MOVH/qUTfisNpHxJQqvqzEKd5jX6a0SaLwm1m4VlxQqZzuYDJoZtla5PoaZmJNSlRl
+	 hb7o47Bh4PZykrg+V82tCgNvllbancffVL3CwUFsR7ZNDxc05ygEb433oyz/cuaUx7
+	 wQml1L/b2sno2Sv3AHqb8mFrNiS59IASeKHn2iKn/vZsl6FScDLK0geGpYfH0x6VVC
+	 DBFOpn29hFfUQ==
+Message-ID: <sashiko-outbox-255233@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 18/19] clk: mediatek: Add MT6895 vdecsys clock support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Letuchiy" <asalde.le1@gmail.com>
+Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207-clk-mt6895-v1-18-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-18-50b3bea13c96@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 22:04:15 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -77,88 +59,84 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjwv44hngz8v5n
 
-All RK3588 audio fractional dividers except clk_i2s5_8ch_tx_frac and
-clk_i2s6_8ch_rx_frac are registered with CLK_SET_RATE_PARENT. Without
-it, the divider cannot raise the rate of its *_src parent again once the
-parent has been lowered, so e.g. 176.4 kHz playback on HDMI0 after a
-192 kHz stream runs at about 54% speed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] clk: mediatek: unpowered MMIO access to MT6895 vdecsys gate
+  registers
+--
 
-Add CLK_SET_RATE_PARENT to both dividers, as on all other RK3588 I2S
-and SPDIF fractional dividers and in the vendor kernel.
+commit 1aaf9c7722159798e48def586f163a76a7888e99
+Author: Alexander Letuchiy <asalde.le1@gmail.com>
 
-Fixes: f1c506d152ff ("clk: rockchip: add clock controller for the RK3588")
-Signed-off-by: Tim Surber <me@timsurber.de>
----
-Changes in v2:
-- Shorten the commit message; move the reproducer, test results and
-  vendor kernel links below the cut line
-- Link to v1: https://lore.kernel.org/linux-rockchip/20261111220656.3603628-1-me@timsurber.de/
+clk: mediatek: Add MT6895 vdecsys clock support
 
-On RK3588, 176.4 kHz playback on HDMI0 runs at about 54% speed if it
-follows a 192 kHz stream. The 24.576 MHz MCLK for 192 kHz is an integer
-divisor of AUPLL (786.432 MHz / 32), so the mux selects
-clk_i2s5_8ch_tx_src directly and sets its divider to 32. For 176.4 kHz
-the mux switches to the fractional divider.
-rockchip_fractional_approximation() sees that the parent is less than
-20 times the requested rate and computes m/n against AUPLL, but without
-CLK_SET_RATE_PARENT the parent stays at 24.576 MHz. The divider is
-programmed with m/n = 147/160, which it cannot produce.
+This commit adds a MediaTek clock driver for the MT6895 vdecsys_soc and
+vdecsys video decoder clock gates, without runtime PM support.
 
-Reproducer, on any RK3588 board with HDMI0 audio enabled and a sink
-that accepts 192 and 176.4 kHz LPCM:
+> diff --git a/drivers/clk/mediatek/clk-mt6895-vdec.c b/drivers/clk/mediate=
+k/clk-mt6895-vdec.c
+> new file mode 100644
+> index 0000000000000..3cb47249ed775
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6895-vdec.c
+> @@ -0,0 +1,110 @@
 
-  aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 192000 -d 1 /dev/zero
-  time aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 176400 -d 2 /dev/zero
+[ ... ]
 
-On linux-rockchip for-next the second command takes 3.7 s instead of
-2.0 s, and clk_i2s5_8ch_tx_src stays at 24.576 MHz.
+> +#define GATE_VDEC0(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec0_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
+> +
+> +#define GATE_VDEC1(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec1_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_no_setclr_inv, CLK_OPS_PARENT_ENABLE)
+> +
+> +#define GATE_VDEC2(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec2_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
+> +
+> +#define GATE_VDEC3(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec3_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
 
-Tested on a FriendlyElec CM3588 NAS with HDMI0 cabled into its HDMI
-receiver, the receiver's EDID advertising 192 and 176.4 kHz.
+[ ... ]
 
-With the patch the 32 to 192 kHz rates still play at their nominal
-rate, and a frame counter played at 176.4 kHz after a 192 kHz stream
-was captured bit-exact by the HDMI receiver. I2S6 RX is not used on
-this board and was not tested.
+> +/*
+> + * SCPSYS needs the larb gate of each block to power VDE0 and VDE1 off, =
+so
+> + * these controllers must not depend on those domains.
+> + */
+> +static const struct mtk_clk_desc vdec_soc_desc =3D {
+> +	.clks =3D vdec_soc_clks,
+> +	.num_clks =3D ARRAY_SIZE(vdec_soc_clks),
+> +};
+> +
+> +static const struct mtk_clk_desc vdec_desc =3D {
+> +	.clks =3D vdec_clks,
+> +	.num_clks =3D ARRAY_SIZE(vdec_clks),
+> +};
 
-Vendor kernel, which sets the flag on both dividers:
+[Severity: High]
+Can clk_disable_unused() access unpowered VDE0 and VDE1 gate registers at
+boot?
 
-  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2037
-  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2055
+Because vdec_soc_desc and vdec_desc leave need_runtime_pm false,
+core->rpm_enabled is false and clk_core_is_enabled() skips
+pm_runtime_active().  With CLK_OPS_PARENT_ENABLE and no CLK_IGNORE_UNUSED,
+clk_disable_unused_subtree() enables vdec_sel and calls mtk_cg_bit_is_set().
 
- drivers/clk/rockchip/clk-rk3588.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+When VDE0 or VDE1 is off (without an MT6895 SCPSYS driver or with
+MTK_SCPD_KEEP_DEFAULT_OFF), that read hits an unpowered block.  Since the
+inverted ops treat non-zero reads like 0xffffffff as enabled, it can also
+issue disable writes, causing a bus hang or SError abort.
 
-diff --git a/drivers/clk/rockchip/clk-rk3588.c b/drivers/clk/rockchip/clk-rk3588.c
-index 24baa0ef9..63aeeb501 100644
---- a/drivers/clk/rockchip/clk-rk3588.c
-+++ b/drivers/clk/rockchip/clk-rk3588.c
-@@ -2024,7 +2024,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
- 	COMPOSITE(CLK_I2S5_8CH_TX_SRC, "clk_i2s5_8ch_tx_src", gpll_aupll_p, 0,
- 			RK3588_CLKSEL_CON(140), 10, 1, MFLAGS, 5, 5, DFLAGS,
- 			RK3588_CLKGATE_CON(62), 6, GFLAGS),
--	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src", 0,
-+	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src",
-+			CLK_SET_RATE_PARENT,
- 			RK3588_CLKSEL_CON(141), 0,
- 			RK3588_CLKGATE_CON(62), 7, GFLAGS,
- 			&rk3588_i2s5_8ch_tx_fracmux),
-@@ -2043,7 +2044,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
- 	COMPOSITE(CLK_I2S6_8CH_RX_SRC, "clk_i2s6_8ch_rx_src", gpll_aupll_p, 0,
- 			RK3588_CLKSEL_CON(146), 7, 1, MFLAGS, 2, 5, DFLAGS,
- 			RK3588_CLKGATE_CON(63), 0, GFLAGS),
--	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src", 0,
-+	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src",
-+			CLK_SET_RATE_PARENT,
- 			RK3588_CLKSEL_CON(147), 0,
- 			RK3588_CLKGATE_CON(63), 1, GFLAGS,
- 			&rk3588_i2s6_8ch_rx_fracmux),
+At runtime, since vdec_soc_clks and vdec_clks share vdec_sel, reading
+/sys/kernel/debug/clk/clk_summary while one VDE domain is on and the other =
+is
+off similarly causes clk_core_is_enabled() to read the powered-off block's
+registers.
 
-base-commit: c3baae5f1a15645cddadcb2b9abddef5df291f59
--- 
-2.55.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
+-v1-0-50b3bea13c96@gmail.com?part=3D18
