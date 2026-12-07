@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609808;
-	b=xA687DvCAPqKXaahrkLp3lSHmnHIEmA/znMRVyua1ul+YmZzsPqHd1mI58dSxv61szCl
-	 Hh8LZa/oyiIKfo4lRxlxOx6lNE1xrlD3z5OuVYrzMmKNt0NDVe1FK+oKIcv1uRhcAoFOa
-	 wUflRjv1RULduQxmNuuDIdIdmJBfEtEhDffDUYEPJKHDpPZZBFLSMsjVXaDGn0AXpdAZG
-	 7lOpAMPA9nQkWyH2AEeN+tFXa1xu1WUBPZqmYGZp6552B1cbVQspJMwDyqERbyyJ0e8LK
-	 HiEWeAbEt/PFjAOdQ0noY9lSQ6Lm0RlwSRoCO054mf+vFMIqxNejN8a3TeMjLvZDVKg==
+	t=1796609967;
+	b=YfWGX4NbCpvoVhQcAUstBdlfS2oTZYwvHt2QIZJF4YMO5d6aSBFwkIIqWvmNmlby3R+m
+	 ZOiF+7PINL6U49Y+6gpTrO3VH+f9zciviXUIzLqZM/Dtsg8AZWgO6SKdxiUHwtvPl21z6
+	 EoCaZ5UX0eoJzVzkgD9Bi54AtHFPRJzL1A2scLj0RxhR0UdHuqMLYqXZ6fIedaHHVYnbB
+	 g1AoYayF9lWtW6uMvx5tPRoE0ES1rwysEnieztA9teeromtgQLHAY0ro0dv2kd9TVx5s4
+	 N6Rh0LfrQs6ArLZwn5sE1dLqCHGfXwzbesZ93hW1X0WeFYCuzNygu92lkt0Zp9Go5ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609967;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=S1dHXYBQhv9tsrcebNC0Ded4mYVNnrEAod8yJsoTdgc=;
-	b=L7kT/r9HbjrKoko6d7192/4rszn4K9JGUVM4oqlp97zJKCoP4mg3vv24O2ZR9mD91duV
-	 GrQGmkEXXd9On4gwl2F/g8knGMX2NSpnUiWjs8qzgSRF9/5Neyg0qp/JkI8W1ny49R5Yg
-	 c73Ikn3TXHQlZjK9/rg8urFZTFVGcjZ/NcaPgLYdHWz+LiyE/actUdlQHHRypDYzCo2VW
-	 js0YTIz4g8VqkZWl5GTcWqSkwv2Acso8MPXMk9xcf+h0uyIw6CHOqiANO4ZBAjYvzaI5L
-	 Nz0hN4oexppDsBQ6gXXG03iCuYisinHKCmx1/ho9BQBzWGjDC7ynx1G6Jp7DLHH5UEw==
+	bh=Kvw4NK0UL2w/O/brovgxwCboZDGOJZe0HzyiskwLI1c=;
+	b=bV24kDj+RgMsGuwwIOCO3Bg+cwhrA1nhS1blLDuZIq7GDCuQJkJXwEkfIJlRO2o/5jb7
+	 PxlvcepPLFe+jml0FqAbgBrPokZmIkq7kXghBej3eRUbaLk1xgouwkOZ95/PWDkdt6Ipz
+	 eFtTOOBC3+gdQfL0r/FzP6mj28lKHxpOcIEZlpT1JB9lYOVALVPaFEw+GYKynY9S0dkGy
+	 x5ndM9hmb4DOW+CNlcbiX3JrHIrrZYLpAITvcZ5iCxYvRrZueWAJ04tKwscKicO63J0Iz
+	 F5meAZBjlt1nitJJ3HD36CKpkh+Okfwr6f5NT90Z0Wnj5HeV9ladLHoAXwYhMZZH5yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJImBOCu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9CoGem3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E39606A31F;
-	Mon,  7 Dec 2026 02:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C3DA606A31F;
+	Mon,  7 Dec 2026 02:19:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJImBOCu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59531F00936;
-	Mon,  7 Dec 2026 02:16:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9CoGem3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFBF41F0093B;
+	Mon,  7 Dec 2026 02:19:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796609808;
-	bh=S1dHXYBQhv9tsrcebNC0Ded4mYVNnrEAod8yJsoTdgc=;
+	s=k20260515; t=1796609966;
+	bh=Kvw4NK0UL2w/O/brovgxwCboZDGOJZe0HzyiskwLI1c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QJImBOCuvg4puo8iThXakfeSn4oNnSgRCXQmw2C1HQ1b3PjYHzr8VliPBY+oIukmo
-	 4Zx765LHkbTFx/kgB/Gkx1uX2Uc3c8evwWJPUZwmQ2PQDYvDSQYEMyMmf4l1e81OLU
-	 gdbM29aI+VOuKupJn6YwijYigKaRRhweM/v976g5SzIhzQyAs6x7JH+W9bRgLXY25I
-	 s/89KlbXI9VN0EpSQI+wNkwJzDAVl2sKqe9QdcmdB+WV2QGmGkZDM1o6AzGx+rLwvn
-	 mY+DFmtmVIV/gdb3DY8vN5fbJ1cscaScaWZAdhCkj+9dlQLbaMhGqqkN38fDO28Vnu
-	 Dyn2FZygn3T4g==
-Message-ID: <sashiko-outbox-253113@kernel.org>
+	b=h9CoGem3kPBaD6Q4UBMDcq0zfNwj20fY5OFhz9J13q1wWxBTdzUxqviUzy2RDZhpG
+	 xE880tiiLXhiFg2yKaCQokGPmlxjy0Q2cezNhUIXV676h38z05GNujTt9E0Lvn3u6J
+	 biA2UVLba1UHh7y7WDxlzCjEPRjSrWgDf84E7GF9rPzY4md79qhFSZNg9LuuhfRj6f
+	 Td2/aWnM4JXFwFqyXeiTA9OokGPYSVfiC/ZwugcO9gtxv3dFncIpV9ARBevpCWlQBa
+	 Wp1nhR6Lhhp9SA7jPAn/BgZTbV0Un1cPzRqsZmLf2iSHDilvVBnv+/fqzrQdOEVcZ2
+	 O1Gyz0A0sljUw==
+Message-ID: <sashiko-outbox-253114@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/9] clk: set sync_state callback for all clk
- providers
+Subject: Re: [PATCH v4 8/9] interconnect: configure all providers to use
+ dev_shared_sync_state()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Brian Masney" <bmasney@redhat.com>
 Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261206-clk-sync-state-v4-5-5990a685ecc6@redhat.com>
+In-Reply-To: <20261206-clk-sync-state-v4-8-5990a685ecc6@redhat.com>
 References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
- <20261206-clk-sync-state-v4-5-5990a685ecc6@redhat.com>
+ <20261206-clk-sync-state-v4-8-5990a685ecc6@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 02:16:47 +0000
+Date: Mon, 07 Dec 2026 02:19:26 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,226 +61,124 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] driver core: link failure on genpd_sync_state() when
-  PM_GENERIC_DOMAINS && !OF
-- [High] clk: __clk_register() sync_state prematurely disables unlinked
-  provider clocks
-- [High] clk: per-device sync_state disables parent clocks with active
-  child clocks
-- [High] clk: UAF and -EACCES in clk_pm_runtime_get_all() after provider
-  unbind
-- [Medium] clk: driverless and post-bind clock devices never disable
-  unused clocks
-- [Medium] clk: per-provider sync_state repeatedly resumes all RPM clk
-  providers
-- [Medium] clk: unlocked race on shared dev->driver->sync_state in
-  __clk_register()
-- [Medium] clk: post-probe clk registrations miss sync_state and
-  late_initcall sweep
-- [Medium] clk: driverless device clocks skipped by both late_initcall
-  and sync_state
-- [Low] clk: declare clk_sync_state() under CONFIG_COMMON_CLK with stub
+- [High] interconnect: icc_provider_register() forces sync_state on
+  opt-out drivers
+- [High] interconnect: icc_provider_register() mutates already-bound
+  parent sync_state
+- [Medium] interconnect: data race on drv->sync_state via
+  dev_set_drv_sync_state()
+- [Medium] interconnect: unlocked dev->driver access in
+  dev_set_drv_sync_state()
 --
 
-commit 363603c11cda30da43c32b56db5de5de597958a5
+commit 35bb06a0edb4bad8ad75d546034bafe17c21c800
 Author: Brian Masney <bmasney@redhat.com>
 
-clk: set sync_state callback for all clk providers
+interconnect: configure all providers to use dev_shared_sync_state()
 
-This commit installs dev_shared_sync_state() as the driver sync_state
-callback in __clk_register() for all clock providers with a bound driver.
+This commit configures interconnect providers in icc_provider_register() to
+use dev_shared_sync_state() as their driver sync_state callback when no
+callback is already installed.
 
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 2b983fcda3d6c..574a2609a5f7d 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -4556,8 +4556,12 @@ __clk_register(struct device *dev, struct device_n=
-ode *np, struct clk_hw *hw)
->  	core->dev =3D dev;
->  	clk_pm_runtime_init(core);
->  	core->of_node =3D np;
-> -	if (dev && dev->driver)
-> +	if (dev && dev->driver) {
->  		core->owner =3D dev->driver->owner;
-> +		if (dev_set_drv_sync_state(dev, dev_shared_sync_state))
-
-[Severity: High]
-Does referencing dev_shared_sync_state() here cause a vmlinux link failure
-when CONFIG_PM_GENERIC_DOMAINS=3Dy and CONFIG_OF=3Dn?
-
-In drivers/base/core.c, dev_shared_sync_state() calls genpd_sync_state()
-under IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS), and include/linux/pm_domain.h
-declares it under CONFIG_PM_GENERIC_DOMAINS.  However, drivers/pmdomain/cor=
-e.c
-defines and exports genpd_sync_state() inside CONFIG_PM_GENERIC_DOMAINS_OF,
-which depends on PM_GENERIC_DOMAINS && OF.
-
-On non-OF configurations that select PM_GENERIC_DOMAINS (such as x86_64
-builds with CONFIG_DRM_AMD_ISP), this fails to link with an undefined
-reference to genpd_sync_state.  This was introduced earlier in the series in
-commits "pmdomain: core: export genpd_sync_state()" and "driver: core: add
-dev_shared_sync_state()".
+> diff --git a/drivers/interconnect/core.c b/drivers/interconnect/core.c
+> index 88b9f5552587e..ac719026edc90 100644
+> --- a/drivers/interconnect/core.c
+> +++ b/drivers/interconnect/core.c
+> @@ -1203,6 +1203,10 @@ int icc_provider_register(struct icc_provider *pro=
+vider)
+>  	list_add_tail(&provider->provider_list, &icc_providers);
+>  	mutex_unlock(&icc_lock);
+> =20
+> +	if (dev_set_drv_sync_state(provider->dev, dev_shared_sync_state))
+> +		dev_dbg(provider->dev,
+> +			"already has a sync_state callback; it must call icc_sync_state()\n");
+> +
+>  	dev_dbg(provider->dev, "interconnect provider registered\n");
+> =20
+>  	return 0;
 
 [Severity: High]
-Can unconditionally installing dev_shared_sync_state() prematurely disable
-clocks on providers that have no fw_devlink consumer links on dev?
+Does this regress Qualcomm interconnect drivers that intentionally omitted
+.sync_state?
 
-device_add() only calls fw_devlink_link_device(dev) when dev->fwnode &&
-!dev->fwnode->dev.  Child or synthetic clock providers whose parent already
-owns fwnode->dev (such as rockchip_clk_register_gate_link() with
-of_node_reused =3D true, mtk_clk_pdev_probe(), or MFD PMIC drivers like
-rk808_clkout_probe()) and non-OF/ACPI drivers like tps68470_clk_probe() have
-an empty dev->links.consumers list.
+icc_node_add() keeps boot bandwidth floors in init_avg and init_peak until
+icc_sync_state() clears them to zero.  Several existing drivers rely on
+sync_state remaining unset because they lack keepalive protection or
+complete DT consumers: for example, drivers/interconnect/qcom/qdu1000.c
+sets .keepalive on none of its BCMs (including MC0 for DDR), so clearing
+the boot floor causes bcm_aggregate() to commit zero votes to RPMh.
 
-Once defer_sync_state_count drops to zero at late_initcall,
-device_links_driver_bound() runs dev_shared_sync_state() immediately at
-late_initcall or at the end of module probe, gating off active clocks before
-consumers probe.
-
-For child devices reusing their parent's of_node, dev_shared_sync_state()
-also calls genpd_sync_state() -> of_genpd_sync_state(dev->of_node), which
-matches genpd->provider by device_node and prematurely powers off the
-parent's power domains.
+Similarly, drivers/interconnect/qcom/msm8916.c (as well as msm8953,
+sdm660, and qcs404) leaves .keep_alive unset on critical buses such as
+msm8916_bimc with no DT consumers, so qcom_icc_set() votes 0 kHz to RPM,
+and sm8150 had .sync_state explicitly removed in b95b668eaaa2
+("interconnect: qcom: icc-rpmh: Add BCMs to commit list in pre_aggregate").
+Dropping core bus and DRAM votes to zero risks losing bus access and
+hanging during boot.
 
 [Severity: High]
-Can per-device sync_state disable and unprepare parent clocks while child
-clocks owned by another unsynced provider are still enabled in hardware?
+Can dev_set_drv_sync_state() be called safely here when provider->dev is
+an already-bound parent device?
 
-clk_disable_unused_subtree() and clk_unprepare_unused_subtree() skip any
-child where clk_core_skip_unused(child, dev) is true, then disable and
-unprepare the parent anyway without checking if skipped descendants remain
-active.
+Both imx_icc_register() and exynos_generic_icc_probe() set provider->dev
+to their parent devfreq device (imx-bus and exynos-bus).  Because
+drivers/devfreq/ initializes before drivers/interconnect/, the parent
+binds while parent->driver->sync_state is still NULL.
 
-This breaks mixed-owner hierarchies such as a deviceless parent feeding a
-device-backed child at late_initcall_sync, cascaded providers where a
-downstream provider's link to its parent becomes DL_STATE_ACTIVE as soon as
-the downstream provider probes, or RK3588 GATE_LINK clocks like hclk_nvm
-sitting between NULL-dev parents and NULL-dev children.  Shutting off the
-parent underneath active children cuts off bootloader-initialized pipelines
-and violates child-before-parent clock shutdown order.
+As a result, really_probe() skips creating state_synced and
+__device_links_supplier_defer_sync() skips queueing the parent.  Setting
+sync_state later from the child probe never delivers it when no unbound
+consumers remain, leaving synced_state false (Exynos pinned at INT_MAX).
 
-[Severity: High]
-Can runtime clk_sync_state() invocations trigger a use-after-free on
-core->dev or fail with -EACCES in clk_pm_runtime_get_all() after a runtime
-PM clock provider is unbound?
-
-clk_unregister() removes core from clk_hashtable and its parent list, but
-leaves core->rpm_node linked on the global clk_rpm_list until __clk_release=
-()
-runs on the final clk_put():
-
-CPU0                           CPU1
-clk_unregister(clk)
-  /* rpm_node stays linked */
-device_unregister(dev)
-  kfree(dev)
-                               dev_shared_sync_state(other_dev)
-                                 ...
-                                 clk_pm_runtime_get_all()
-                                   pm_runtime_resume_and_get(core->dev)
-                                     <-- use-after-free
-
-Even if the unbound provider device is not freed (or during remove() after
-pm_runtime_disable()), rpm_resume() returns -EACCES and aborts
-clk_pm_runtime_get_all(), breaking unused-clock disabling for all other clo=
-ck
-providers.
+On Exynos, once one child sets exynos_bus_platdrv.driver.sync_state, a
+sibling bus can also run dev_shared_sync_state() before a deferred child
+registers, causing icc_sync_state() to drop it.  On i.MX, mutating
+imx_bus_platdrv.driver.sync_state also affects non-interconnect siblings.
 
 [Severity: Medium]
-Is dev_set_drv_sync_state() racing with concurrent readers and writers of
-the shared dev->driver->sync_state pointer?
+Does calling dev_set_drv_sync_state() here introduce a data race on
+dev->driver->sync_state?
 
-__clk_register() mutates dev->driver->sync_state via plain loads and stores
-without a driver-wide lock, while sibling devices or fw_devlink paths read
-it concurrently under different locks (and callers like
-wcd934x_register_mclk_output() register clocks on an already-bound parent
-without holding device_lock()):
+dev_set_drv_sync_state() performs an unlocked plain store to the shared
+struct device_driver::sync_state, while driver-core helpers read it with
+plain loads without holding device_lock(provider->dev):
 
-CPU0                           CPU1
-really_probe(dev0)
-  __clk_register(dev0, ...)
-    dev_set_drv_sync_state()
-      drv->sync_state =3D fn
-                               device_links_flush_sync_list()
-                                 dev_sync_state(dev1)
-                                   if (drv->sync_state)
-                                     drv->sync_state(dev1) <-- data race
+CPU0                              CPU1
+icc_provider_register()           deferred_probe_timeout_work_func()
+  dev_set_drv_sync_state()          fw_devlink_probing_done()
+    dev->driver->sync_state =3D fn;     fw_devlink_dev_sync_state()
+    <-- plain store                     dev_has_sync_state(sup)
+                                          if (drv && drv->sync_state)
+                                          <-- concurrent plain load
 
-Two concurrent dev_set_drv_sync_state() callers can also both observe NULL
-and overwrite each other; while commit "pmdomain: core: use
-dev_shared_sync_state instead of genpd_sync_state" unifies the callback
-later in the series, the unlocked plain load/store race remains.  Using
-try_cmpxchg() in dev_set_drv_sync_state() and READ_ONCE() in
-dev_has_sync_state() and dev_sync_state() would avoid this.
+Sibling devices sharing one device_driver can also race in dev_sync_state(),
+which loads dev->driver->sync_state twice before invoking it.  Using
+READ_ONCE()/WRITE_ONCE() (or cmpxchg()) across dev_set_drv_sync_state(),
+dev_has_sync_state(), and dev_sync_state() would avoid this data race.
 
 [Severity: Medium]
-Will running dev_shared_sync_state() on every clock provider cause repeated
-system-wide runtime PM resume/suspend cycles across all unrelated clock
-controllers?
+Can dev_set_drv_sync_state() dereference a NULL or freed parent->driver
+during concurrent parent unbind?
 
-Each provider's clk_sync_state() calls __clk_disable_unused() ->
-clk_pm_runtime_get_all() and clk_pm_runtime_put_all(), which synchronously
-resume and suspend every entry on the global clk_rpm_list and perform four
-full clock-tree walks while holding clk_rpm_list_lock and prepare_lock.
+When imx_icc_register() or exynos_generic_icc_probe() passes the parent
+devfreq device as provider->dev, device_lock(parent) is not held.  Both
+parents unregister the child icc_pdev only in devfreq_dev_release(), which
+can be delayed past devres_release_all() if &devfreq->dev stays pinned:
 
-On platforms with many runtime PM clock provider devices (such as 22
-rockchip-gate-link-clk devices on RK3588), every provider sync_state wakes
-idle clock controllers and power domains system-wide and stalls concurrent
-clock operations.  dev_shared_sync_state() also scans global icc_providers
-and gpd_list for every clock-only provider.
+CPU0 (parent unbind)              CPU1 (child probe)
+device_unbind_cleanup(parent)     imx_icc_register()
+  devres_release_all(parent)        icc_provider_register()
+    devfreq_remove_device()           dev_set_drv_sync_state(parent, ...)
+      /* release deferred */            if (!dev || !dev->driver)
+  device_set_driver(parent, NULL)       if (dev->driver->sync_state ...)
+                                          <-- NULL deref / use-after-free
 
-[Severity: Medium]
-Are unused clocks registered on driverless devices or during post-bind
-callbacks left enabled forever?
-
-In commit "clk: implement sync_state support", clk_core_skip_unused() skips
-every clock with a non-NULL core->dev during late_initcall_sync.  However,
-__clk_register() cannot install sync_state when dev->driver is NULL (as in
-imx8mp_hsio_blk_ctrl_probe() or ve_spc_clk_register()), and setting it after
-driver_bound() (as in sun4i_hdmi_bind()) is too late for the driver core to
-queue sync_state, leaving bootloader-enabled unused clocks on indefinitely.
-
-[Severity: Medium]
-When a driver registers clocks after probe() returns, does __clk_register()
-miss both state_synced sysfs creation and sync_state queuing?
-
-really_probe() checks dev_has_sync_state(dev) once right after
-call_driver_probe() returns to create dev_attr_state_synced and queue the
-device in device_links_driver_bound().  Drivers that register clocks later
-in component_ops.bind() (such as sun4i_tcon_bind() and vc4_dsi_bind()) or on
-an already-bound parent (such as wcd934x_register_mclk_output()) never get
-state_synced or sync_state(), while late_initcall_sync skips them because
-core->dev is non-NULL.
-
-[Severity: Medium]
-Does registering clocks on a driverless virtual genpd device leave them
-skipped by both late_initcall_sync and the parent device's sync_state()?
-
-imx8mp_hsio_blk_ctrl_probe() registers hsio_pll on bc->bus_power_dev, a
-virtual device on genpd_bus_type with no bound driver and no bus->sync_stat=
-e.
-When the parent bc->dev later runs dev_shared_sync_state(),
-clk_core_skip_unused() skips hsio_pll because core->dev !=3D bc->dev, while
-late_initcall_sync skips it because core->dev is non-NULL.  Checking
-dev_has_sync_state(core->dev) in clk_core_skip_unused() would let
-late_initcall_sync handle these clocks.
-
-> +			dev_dbg(dev,
-> +				"already has a sync_state callback; it must call clk_sync_state() to=
- disable unused clocks\n");
-
-[Severity: Low]
-Will drivers that follow this message and call clk_sync_state() fail to
-build or link when CONFIG_COMMON_CLK is disabled?
-
-drivers/clk/clk.c is only built when CONFIG_COMMON_CLK=3Dy, but
-include/linux/clk.h declares clk_sync_state() under CONFIG_HAVE_CLK without
-a static inline no-op stub when disabled.  Moving the declaration under
-CONFIG_COMMON_CLK with an inline stub in the #else branch would match the
-rest of include/linux/clk.h.
+Because dev_set_drv_sync_state() reloads dev->driver multiple times
+without READ_ONCE() or device_lock(dev), a concurrent unbind or module
+unload can cause a NULL pointer dereference or use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-clk-sync-s=
-tate-v4-0-5990a685ecc6@redhat.com?part=3D5
+tate-v4-0-5990a685ecc6@redhat.com?part=3D8
