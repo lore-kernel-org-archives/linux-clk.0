@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666446;
-	b=JoBnbccTb2zEliMbu1dObNNdjOPTPCRx48x/q9ZRUIln4oCl7DPG7vrE73Y9AKKnspcH
-	 L3csFJG+mFvTp6TX2t9Q5U+pK4Y4i861vWpslM1VkGvQkpjej2UTza2uwz9k3HX7AzUCe
-	 m+1uVmH8rbfmnQ1hjSk6GIAhhFVfzQqnYd41RkpW4JtM4kRWwaAUybhqU/tWf8y1Vlk1j
-	 ozF7BaxUil0SLY4/T71rvZguoIYqWFNCd3ngtDdaJuln76ZRYpG29FdIrXP6BblOUTXQ3
-	 kimopQ8pMna3XuUjaeZFlGlgEzkbJwj9Yh4bQett3BdaBYC6cyxb1XWdRl/qygfk7JA==
+	t=1796666803;
+	b=QMOv2QuXkllUB8bCPwqJAoTds9FqbegLk1hZrxhzFe9JOCFyO3fH/1ZyViJL4S9lYVHq
+	 80BMX98bPzhXlMQwb+66CdiSSOwsZENY7J/8WvOko+oifg6qWhJWNVQna1BL64kVU8IOC
+	 4uvgeXoQSPp/FybBu7WCYu2lvXTkUVfnHRe34oFuc6k55+ppeoIfjDJomEGG0CktXkyNd
+	 EeBLyJNPHj0u2hJtwdZiEdmdTM1/69q6qVNB0vKXZPNJaXICIYo+nIpXGgsyjJ8ueJitw
+	 QtcI2MoK2d+33luUrvNtOUwBhffpwtO8RkpdH7Py0YvNpRz4cjXLtuxUU+5EC1EQJ7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666446;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DDIKovKg0u8uS1rb/wGpv+fIln+mpz9ImzhS451Tlf8=;
-	b=Y7fTysLBXFJEfRFN0M6hEZOkIAeCRLqVFQzVu+WPj3XZCb5xWg0A5sBSze3dIWM3Mv1m
-	 /6s6azLm+89wdwGyk8D7IKFO3lfIeWyqmG2eC23gnzlPWrS6dCdlGnnNm0hQ1fp2yLwjO
-	 A+412nkoF/UFZYyhAG+AqSl6R6i4lH3u/ttz9nPXjGamVEYZaAVYlKzwPMDdNrn0ctSex
-	 ldeaFvha/09wrmVCcVvTykzUX96euWkCtsSfVFp8PokBLJ4BuVOocttypChmxdXxKvvKs
-	 4lOMdce7px9jY9+fyYWQa+20EPPbUegRikKSMNMOOzdWZsB5dFAe6nfutXzlVKkSmaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666803;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BuQdIgam8/yXvjOo870/WZbAUJpebes/VfQft/8jt28=;
+	b=dv7pWWxGX2yGSfObW9KYJBsPxIfbXhGHRkykev+yvF1YhYAGKNqt2OlhE7LJU3drpUTV
+	 SXRxtDeXK9KYaJtyNIXTw4KCqZIvWpG3A1cDEwkAS0qCpsgIi8nh1Uad7BmwgGERikYzl
+	 5PtE9EBwWbweR+5K9t6rEvov/WYAxssut9sIG2I4GnV0lN3PhIOt7hhl4JWf4jNT6+kpJ
+	 UcQIbN2j2gBc7qPi8wYvsFq83Muvm8RnVCd2sAgNOApZETzOlzL8ktzORpk9QsHnc0cNf
+	 CSZz/CNWjSwp9IFDx79G05qugace3JAGG6HD1SO8U98m86IlTRWLyPYOU11nCPB/8aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YL77mkGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eq/p1WSI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0638E606A334;
-	Mon,  7 Dec 2026 18:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30357606A336;
+	Mon,  7 Dec 2026 18:06:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YL77mkGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51ABF1F00A07;
-	Mon,  7 Dec 2026 18:00:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq/p1WSI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C94461F00A06;
+	Mon,  7 Dec 2026 18:06:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666445;
-	bh=DDIKovKg0u8uS1rb/wGpv+fIln+mpz9ImzhS451Tlf8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YL77mkGPGrEUKuvojZxKsNRCS5IWImSWGHBsC29ZH1RsRquInkA82/bUxI0RQGGrH
-	 6LJLWcNUfLHywGYG3O4LZEhYNWB2o/G3mUBsw7gz7tGeh+DauqPlKdmgCadI3O4jxS
-	 1G7xlkSIvjH5UoxHWFrEUx8+adTsY3VxDWOzHpxYDcwp6mAQAz8V5T3wczYfTFQIaU
-	 rltvB/jGO+x/lPduH+mAymMh0JfZkM+irTwEnLcznUDsChOjn0N7uHonT56sWaCW5x
-	 kWoo7Qae2E1GCOvOLJkro9K0G8AYFhGSBA/Uo0HUlJsARoyVm6lY/yMGs7qsDLaLol
-	 WLDcdTz0yg50A==
-Message-ID: <sashiko-outbox-254680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 09/17] clk: sunxi-ng: add support for the Allwinner
- V861 CCU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261208-v861-v2-9-5f227d05c20a@iscas.ac.cn>
-References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
- <20261208-v861-v2-9-5f227d05c20a@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:00:44 +0000
+	s=k20260515; t=1796666802;
+	bh=BuQdIgam8/yXvjOo870/WZbAUJpebes/VfQft/8jt28=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=eq/p1WSIZQwLyUenFqoyMO9QKC0xaoJwyv+4TMwDm58bVAo5EY5O4kdqleiC0HHTk
+	 BMM8fSG4BukRg81f874jbIvOw5lrwTh7G3pX0zQT9ZS/2n7IdLsWYZO6krG9OtIpmU
+	 OLV5BUIjte73F3ay3HFJaHDZvnNYmJy3v8irpR7XFdkBXsyamrmvWeZE5obheAZoFs
+	 KuZ+v8wV2o+VzpE/Sj5idgTeq7NRSwAJz84BFCRxbhi17fvsADDRbotywcAP3FXqtb
+	 CCHzctuG/dE9nCTV4G5Xf4NhOhV1k9ZF5zGMbnkPWySMpwjR3WsspAijzBeGmbVqOE
+	 Ubmeti8rnUdEw==
+From: Brian Masney <masneyb@kernel.org>
+To: Prashant Gaikwad <pgaikwad@nvidia.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: stable@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261205064043.2526214-1-praneethb2002@gmail.com>
+References: <20261205064043.2526214-1-praneethb2002@gmail.com>
+Subject: Re: [PATCH] clk: tegra: tegra124: Stop clock init when the
+ preamble fails
+Message-Id: <179666679642.22468.11495748964026842342.b4-ty@b4>
+Date: Mon, 07 Dec 2026 13:06:36 -0500
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,65 +64,30 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=337; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=pMabg31bgys+qUUyZYPMxrbGulbqtl859N2nC+Ofvvw=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFvq67F2Vobe7EVPDi6+XdyYLec43rVS+eVTnO05gjH
+ ejavcG2o5SFQYyLQVZMkWVJrlFBROoq23t3NFlg5rAygQxh4OIUgInsS2H4KxRhKPpQ4GdNxUQb
+ hTscJWX2us9/rAos3bR3C98Hl95QcYbfLHm+F6SfthxKirnz5fKfYLZJU7gPMxUyvPp3619e7+N
+ 3fAA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] clk: sunxi-ng: tcon_lcd_clk can reparent to and alter
-  pll_periph0_2x_clk
---
 
-commit a51be6270ee1f8257e34fbca16a9383ea27a1c22
-Author: Han Gao <gaohan@iscas.ac.cn>
+On Fri, 04 Dec 2026 22:40:43 -0800, Praneeth Balasubramanian wrote:
+> clk: tegra: tegra124: Stop clock init when the preamble fails
 
-clk: sunxi-ng: add support for the Allwinner V861 CCU
+Applied, thanks!
 
-This patch adds the main CCU clock and reset driver for the Allwinner V861
-SoC, leaving the CPU PLL, CPU subsystem clocks, and E907 clocks to the
-firmware.
+[1/1] clk: tegra: tegra124: Stop clock init when the preamble fails
+      https://git.kernel.org/clk/linux/c/3789773e05ca
 
-> diff --git a/drivers/clk/sunxi-ng/ccu-sun252i-v861.c b/drivers/clk/sunxi-=
-ng/ccu-sun252i-v861.c
-> new file mode 100644
-> index 0000000000000..af84c49fbaf16
-> --- /dev/null
-> +++ b/drivers/clk/sunxi-ng/ccu-sun252i-v861.c
-> @@ -0,0 +1,1117 @@
+Best regards,
+-- 
+Brian Masney <masneyb@kernel.org>
 
-[ ... ]
-
-> +static const struct clk_hw *tcon_lcd_parents[] =3D {
-> +	&pll_video_4x_clk.common.hw,
-> +	&pll_periph0_2x_clk.common.hw,
-> +	&pll_csi_4x_clk.common.hw,
-> +};
-> +
-> +static SUNXI_CCU_MP_HW_WITH_MUX_GATE(tcon_lcd_clk, "tcon-lcd",
-> +				     tcon_lcd_parents, 0xb60,
-> +				     0, 4,	/* M */
-> +				     8, 2,	/* P */
-> +				     24, 3,	/* mux */
-> +				     BIT(31),	/* gate */
-> +				     CLK_SET_RATE_PARENT);
-
-[Severity: High]
-Can clk_set_rate() on tcon_lcd_clk reparent it to pll_periph0_2x_clk and
-reprogram register 0x020?
-
-tcon_lcd_clk sets CLK_SET_RATE_PARENT without CLK_SET_RATE_NO_REPARENT,
-while pll_periph0_2x_clk is declared with SUNXI_CCU_M_HWS as a writable
-3-bit divider (2400 MHz down to 300 MHz).  Neither pll_video_4x_clk nor
-pll_csi_4x_clk propagates rate changes up to its parent PLL.
-
-When a display driver sets a pixel clock on tcon_lcd_clk,
-ccu_mp_determine_rate() -> ccu_mp_find_best_with_parent_adj() evaluates
-pll_periph0_2x_clk with modified parent rates and clk_calc_new_rates()
-propagates the chosen divider back to register 0x020.
-
-That silently underclocks or overclocks ahb_clk, dram_clk, apb_uart_clk,
-and the other peripherals derived from pll_periph0_2x_clk, risking an SoC
-hang or broken peripheral timing.  Making pll_periph0_2x_clk read-only or
-preventing tcon_lcd_clk from reparenting onto it would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v861-v2-0-=
-5f227d05c20a@iscas.ac.cn?part=3D9
