@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669427;
-	b=MKqyTQZJTQik5B2kDVGfZSnv5WS4nAeI8GVr/w2YIfDtzCftXXEXM5M1X1OpXDhmgz9j
-	 wYho7SdukD0nwcm8+RPJhgh6ZxGmMTQfhJgwwehILRNZgIkCthVVio4JKedrTGetJMC85
-	 Z6nJ2/UfoHJSfzUsU0TauspvBXG0xbvqz3fDtJYIBZ/kIV5gHpFCSzYDIYwMA916ChDhg
-	 kDvIZpQXOFZWar+O7eDKHctG8dyAnVkxF/6vqQ/ogGBNnFI+Zy3ZHWxbC8EqevVoGWL/H
-	 Dx1Vno7dKTLt2173EWr+H/nGc2lw7bkBuKjslhDobiSZPuwp5U9ueomNCOPC42JW1fA==
+	t=1796670218;
+	b=dSholQVc0puZI0WPc3wF3IbdTEZiOO9oR8BatuWp3xIXFPVe+t1j0kzvA9eSGrF7XuHt
+	 EtbiySKEdg0xzH3BglB2ygwpAaAb+vUbb9YZMZfshcDNQ5Wk8xWon3etGnVwvSTk0t5v2
+	 L++qv/mhcAPRaY0JfOChuZjtnffdBs42NDdERzxjZUTlkSwslJnurYC6uD4EXDOu2Shl/
+	 92fyiRm+xcGLe3GWcI1gN2BBJSOAqbcwyqaKyfF+s1N4jrRGo0U+btsMdgVNYzggBdWLo
+	 QBRXB+aEj+HYRLMjoLlqxzjzQPJ1wSH0WyVlNASDBNDdl76zaHusbDe8rOWTGgBFDnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669427;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kMzf7FlpMlYFLDn+ZZEn8ewIkhW4TIFDzWJCv688P7Q=;
-	b=EeOnrcXqvqsVCNV3OXNQdLEmsq1l9Jhf9FOua5Feoq/Odi9Iz3rspt2at3tqnfRP1IBd
-	 +iWl9bAnh+YA9NYk7jdvwNG2cdb2yji7intCnUhrsHMMdARCdgJxZoaobE7Z0y+C/pvyX
-	 c1T1usaigimsFlO+Zwym707F9gxzwZ2r/7BsbMgbRy/ENorJdElBbEDu2sMDzDDmuSWzg
-	 aHR47jTuE+DO4WMaPGE8CIT8poqTwZjnzr3T9MdeMDWbau3STATcW0bitK8MzHL+2c3ce
-	 IXRrPCJSgxJJvjhyPg2vhqQ2W+AIMQpRGhYPq1UGloBvUdjglbibOunntbdzSAp/sfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670218;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
+	b=UAQUG8fysDVDIM20JlbpLFtTzrSkAWu/tEu+WH5sB0Bt5bBbCeZRvo1sZQ6VEsMxXVgJ
+	 RdNTt1eSfKuzJ3tGnWz5MjBNUA9jf1JzZg9QsD93If1wEnBii78E+oeLE3S3f2EzOnCXa
+	 IflehseQkVIjLFMbD9TSk1RN5Wa4qKlDiRCVJh7wt73cc1qK3J+YPMqYsaaMYQJnJc4yY
+	 jc4eZGCXbv22VGiUOdWnGszPCDFC4l6MftNEzWhseNOBaULB/4wsXoJ/xZKIkUnPB1TcP
+	 /k8dG4wVfo/ueBTohSqoyc+DhQjIQT2lWoixV+vdnRtJmb7NqZGvemIZaTEh7gyV2/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7pfot6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/sUAlg8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8293F606A31D;
-	Mon,  7 Dec 2026 18:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9EE606A31D;
+	Mon,  7 Dec 2026 19:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7pfot6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE20B1F00936;
-	Mon,  7 Dec 2026 18:50:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/sUAlg8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148DD1F00936;
+	Mon,  7 Dec 2026 19:03:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669427;
-	bh=kMzf7FlpMlYFLDn+ZZEn8ewIkhW4TIFDzWJCv688P7Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AV7pfot6P1wh/K6CAUf0YqLIst1I7tikPl7S4YCZpWMe28H2NjnBSsBPB7KzkOMR/
-	 CfJrdHfK1/NxmIPbpbnBMNb3AUaJ2ahDNKKzsDBbleBHm4cIg4/80jm24WkXcBT3cw
-	 EemWte4NjElVAkBsLxhO7eLgjdqWeZ/Llp8/uHz4ByTYBIudzzmUediJ37fvbcJgex
-	 QaEvGrDg7GqpGUL1SXu6cFLjPqM8hf5ClI1gY0vF1CmPBrlOp+1XNOFNC7sAZ1TRAk
-	 ZaHEgaUPIOka1t+4lWHFTQP+b26QMJgdvAi965FBd5EDRDagdsnF5LTdvgF+YjBiXO
-	 bZdemfyW3GPCw==
-Message-ID: <sashiko-outbox-254784@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/19] clk: mediatek: Add MT6895 apmixedsys clock
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Letuchiy" <asalde.le1@gmail.com>
-Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207-clk-mt6895-v1-5-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-5-50b3bea13c96@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:50:26 +0000
+	s=k20260515; t=1796670218;
+	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a/sUAlg8+iprU46dxdXL9pbIwTzZFtIJ0YhkVlUNwcBzYALcU9JwC71Cz418CrMk1
+	 DuEKvv37f6DPMJOERQXM/7mBrioCeuxRJk/jcYr1Im1KDj2FUZI8u+nP7dOwMxJz/v
+	 2wBtP0FQfiZBshoHIrhZ1+9A0nKTX8UTXGJjizpKCwBB1Au42OiWRSem/tsZTUFxTR
+	 df/XggogCb9+nO7pVBISSljtSnbkZBGnLPiZjDXV68oCuLwl4vBw2xDZ2xzRYRnbH/
+	 kZx1eDmd5MkBoEIncSwI4g628s/k+TzG5kcVIQOpMmdTkUWUG/ecLFHibwFUzx8L4h
+	 uYYY80TDrE1kw==
+Date: Mon, 7 Dec 2026 19:03:32 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document
+ RZ/T2N support
+Message-ID: <20261207-grip-gown-f1465dfaf883@spud>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,92 +66,152 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="OG96Usx4qW+2Alhk"
+Content-Disposition: inline
+In-Reply-To: <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: mediatek: circular module dependency between clk-mtk and
-  clk-pll
-- [Low] clk: mediatek: COMMON_CLK_MT6895 selects MFD_SYSCON without
-  HAS_IOMEM
---
+--OG96Usx4qW+2Alhk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 9662741e943cc700fff6ff431281d76d5ac10f64
-Author: Alexander Letuchiy <asalde.le1@gmail.com>
-
-clk: mediatek: Add MT6895 apmixedsys clock support
-
-This patch adds the MediaTek MT6895 apmixedsys PLL clock driver along with
-its Kconfig and Makefile entries, using the hardware voter ops for the four
-shared PLLs.
-
-> diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-> index def289c1d8c16..8ea40f08a24fc 100644
-> --- a/drivers/clk/mediatek/Kconfig
-> +++ b/drivers/clk/mediatek/Kconfig
-> @@ -373,6 +373,16 @@ config COMMON_CLK_MT6797_VENCSYS
->  	help
->  	  This driver supports MediaTek MT6797 vencsys clocks.
+On Mon, Dec 07, 2026 at 06:31:58PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
+> binding.
+>=20
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> ---
+>  .../bindings/clock/renesas,cpg-mssr.yaml           | 30 ++++++++++++++++=
++++++-
+>  .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h | 24 +++++++++++++++++
+>  2 files changed, 53 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yam=
+l b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> index 655154534c0f..1db1d1c70229 100644
+> --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> @@ -52,6 +52,7 @@ properties:
+>        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
+>        - renesas,r8a779g0-cpg-mssr # R-Car V4H
+>        - renesas,r8a779h0-cpg-mssr # R-Car V4M
+> +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
+>        - renesas,r9a09g077-cpg-mssr # RZ/T2H
+>        - renesas,r9a09g087-cpg-mssr # RZ/N2H
 > =20
-> +config COMMON_CLK_MT6895
-> +	tristate "Clock driver for MediaTek MT6895"
-> +	depends on ARM64 || COMPILE_TEST
-> +	select COMMON_CLK_MEDIATEK
-> +	select MFD_SYSCON
-> +	select REGMAP_MMIO
-> +	default ARCH_MEDIATEK
-> +	help
-> +	  This driver supports MediaTek MT6895 basic clocks.
+> @@ -75,6 +76,7 @@ properties:
+>          - extal     # All
+>          - extalr    # Most R-Car Gen3 and RZ/G2
+>          - usb_extal # Most R-Car Gen2 and RZ/G1
+> +        - sciextclk # RZ/T2N
+> =20
+>    '#clock-cells':
+>      description: |
+> @@ -108,6 +110,21 @@ required:
+>    - '#power-domain-cells'
+> =20
+>  allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: renesas,r9a07g076-cpg-mssr
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        clocks:
+> +          minItems: 2
+> +        clock-names:
+> +          items:
+> +            - const: extal
+> +            - const: sciextclk
+>    - if:
+>        properties:
+>          compatible:
+> @@ -119,10 +136,21 @@ allOf:
+>        properties:
+>          reg:
+>            minItems: 2
+> +        clocks:
+> +          maxItems: 1
 
-[Severity: Low]
-Can COMMON_CLK_MT6895 select MFD_SYSCON when HAS_IOMEM is disabled?
+I think you should call this one out in the commit message at the very
+least. Otherwise,
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-MFD_SYSCON sits inside "if HAS_IOMEM" in drivers/mfd/Kconfig, while neither
-COMMON_CLK_MT6895 nor the enclosing MediaTek clock menu depends on HAS_IOME=
-M.
-On architectures without IOMEM (such as ARCH=3Dum with COMPILE_TEST=3Dy), t=
-his
-triggers an unmet direct dependency warning and fails builds under
-KCONFIG_WERROR=3Dy.
+Thanks,
+Conor.
 
-Adding "depends on HAS_IOMEM" avoids the invalid configuration.  MFD_SYSCON
-also already selects REGMAP_MMIO, so "select REGMAP_MMIO" here is redundant.
+pw-bot: changes-requested
 
-[ ... ]
-
-> diff --git a/drivers/clk/mediatek/clk-mt6895-apmixedsys.c b/drivers/clk/m=
-ediatek/clk-mt6895-apmixedsys.c
+>          clock-names:
+>            items:
+>              - const: extal
+> -    else:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          not:
+> +            contains:
+> +              enum:
+> +                - renesas,r9a07g076-cpg-mssr
+> +                - renesas,r9a09g077-cpg-mssr
+> +                - renesas,r9a09g087-cpg-mssr
+> +    then:
+>        properties:
+>          reg:
+>            maxItems: 1
+> diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/inc=
+lude/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
 > new file mode 100644
-> index 0000000000000..753650e17fdac
+> index 000000000000..d554106dec23
 > --- /dev/null
-> +++ b/drivers/clk/mediatek/clk-mt6895-apmixedsys.c
+> +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
+> @@ -0,0 +1,24 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> + *
+> + * Copyright (C) 2026 Renesas Electronics Corp.
+> + */
+> +
+> +#ifndef __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
+> +#define __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
+> +
+> +#include <dt-bindings/clock/renesas-cpg-mssr.h>
+> +
+> +/* R9A07G076 CPG Core Clocks */
+> +#define R9A07G076_CLK_CA55C0		0
+> +#define R9A07G076_CLK_CA55C1		1
+> +#define R9A07G076_CLK_CA55S		2
+> +#define R9A07G076_CLK_CR52_CPU0		3
+> +#define R9A07G076_CLK_CR52_CPU1		4
+> +#define R9A07G076_CLK_CKIO		5
+> +#define R9A07G076_CLK_PCLKAH		6
+> +#define R9A07G076_CLK_PCLKAM		7
+> +#define R9A07G076_CLK_PCLKAL		8
+> +#define R9A07G076_CLK_PCLKH		9
+> +#define R9A07G076_CLK_PCLKM		10
+> +
+> +#endif /* __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__ */
+>=20
+> --=20
+> 2.43.0
+>=20
+>=20
 
-[ ... ]
+--OG96Usx4qW+2Alhk
+Content-Type: application/pgp-signature; name=signature.asc
 
-> +static struct platform_driver clk_mt6895_apmixed_drv =3D {
-> +	.probe =3D mtk_clk_simple_probe,
-> +	.remove =3D mtk_clk_simple_remove,
-> +	.driver =3D {
-> +		.name =3D "clk-mt6895-apmixed",
-> +		.of_match_table =3D of_match_clk_mt6895_apmixed,
-> +	},
-> +};
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: Medium]
-Does building this driver as a module hit a circular dependency between
-clk-mtk.ko and clk-pll.ko?
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcDBAAKCRB4tDGHoIJi
+0p+eAQCsNpKt0goZNxTtSVir3phEbPRNLDlde3AU9BskoJ5d8AEA3FX8hKeKq52p
+Oznqinj2T63ZgU8Wyhy1F92EBzujngY=
+=yede
+-----END PGP SIGNATURE-----
 
-Both COMMON_CLK_MT6895 and COMMON_CLK_MEDIATEK are tristate, and
-drivers/clk/mediatek/Makefile builds clk-mtk.o and clk-pll.o as separate
-modules.  __mtk_clk_simple_probe() in clk-mtk.c calls mtk_clk_register_plls=
-()
-from clk-pll.c, while commit "clk: mediatek: pll: Add ops for PLLs voted
-through HWV" added a call to mtk_clk_get_hwv_regmap() in clk-mtk.c from
-mtk_clk_register_plls().
-
-With CONFIG_COMMON_CLK_MT6895=3Dm and CONFIG_COMMON_CLK_MEDIATEK=3Dm, depmod
-reports a module dependency cycle between clk-mtk.ko and clk-pll.ko, which
-prevents clk-mt6895-apmixedsys.ko from loading.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
--v1-0-50b3bea13c96@gmail.com?part=3D5
+--OG96Usx4qW+2Alhk--
