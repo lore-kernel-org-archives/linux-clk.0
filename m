@@ -1,45 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683747;
-	b=FpkkCUuv57lzQj/lOgSyNUZ1MRzEQWIpi/oQNtEnO0X3UupBMlyw1IBZnltcKt5EN+ld
-	 2u26YCVTNiMsheU9cyvx64xrwmMRsjDYGlsyroR6jXRsPR06kETxjuWK/HTdKVnImIPvz
-	 yRZdBTQb3z7mLcIqev421cPjm9rQuuDy1UElsxjVsLOTzrkwLnG5Cg3pLIAxf+odId+3G
-	 jVprsoKrUr4tzcILIKqiEXUSle/B0ZFTsZfU0ltyfT71JavGEDYMOVWDAUiz2L/vv3sjO
-	 xzwl7iY7TdG4vBCymXdDAY2BA6ugL+Z0QFjttCnnCbKni0LZp6nssuEcbRoL4FdtCBw==
+	t=1796684146;
+	b=P8f2jR1epmhSDdx1ZeP/6shzxda109dP8Z8EfxhBApXmt4l1vpS7lEikCNsqagxG5nCm
+	 0s62rJF1g1k8Bk/DPf6RLTVgbSvnU2M66xv4hY25yHYO0yAVQS97pnOH4XygJgCFoxueH
+	 oI0lQBFlBUhX/p8hOIju3523vp8DejQCSehD42pU8jkSNucFKgmikEOI6OOVdVPeILax9
+	 BwkOh0nVO5Cw0eNbRSG7uk+2xVN9ytBUPx6n8s38MEHLGpY7ElWLg3vmRbAUZnR3fvv7B
+	 oTbX4ZToG+7IagRBwSk9n2wmHpx++m8/i+qTCujriL6GjtRrPVe+tJgxC5Zl0KL7Dmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683747;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=442CmgXEm4Gk/hXn7JKYAzUQGRGC3f56uss5FSiU+PM=;
-	b=koS1OFxde9BSIVEZ/lsik/i3u/ijH5q4BvOFUOuttUwz02QzyMcobDweUSvcLo0hTxw8
-	 To6USr26pDJZ1ZCfSV7fLBbGua+kDTdrYRePot5GQJ1tQuvHs5b7QxwbW/b+mD4SDBNlt
-	 +DHPxHAeBrlv6uQwMP8ZMUhQUTyIAunYODo98IyUwzrZGqAzKwlw3khYGxrSX0EgIWVmo
-	 0vmcaT6VutLM7TcBbYy/J8MSRftmXLkaKCg/JBqwiIOH23TaTcUGpQP6DHuajEUprofxJ
-	 xUNw6gCgek93Nt9USr458EwG062Z9liryh5MOal5TN93HM/6iz7VgVS8uvvloyyW0XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684146;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=gnhBPq2OAS3tp+iYnms/vcitzfl2NJL1LcdAeAVsD5c=;
+	b=0ZL758Uw63dAlLFKZw+D+aTz3lcIG1hxa+tqqwl+h1+dwshVtF5MS4FznqAtCH6GHTMq
+	 pRRYn5d0P9COG9ce1Hg5tc4caGO9txqECe76TAlhGBrVtyEd0KZmZgrVfmqKCRT75lZxv
+	 BjOPivG4F3zV4M0vVAEerJT/0vU/aheATQZcZl3ssvj/7e0y7cqSxACUklK4gKRJYYD/n
+	 0TjIHtSTPt1oX6j3GWaqBUGxggq+90lXIs5ioIznSgCT899i7RlzxaZTL7WY3jZbe0R9N
+	 gUCkVw3EcjUjpc95T4LZW04B0caCe6d5T3CNJMHi6FK4CPf0wrZ0qG2N1DTLAeR75Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qtw446eJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+2Szh+G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749A0606A6B0
-	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 22:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E183C606A31D;
+	Mon,  7 Dec 2026 22:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qtw446eJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 044951F00936;
-	Mon,  7 Dec 2026 22:49:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+2Szh+G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194841F00936;
+	Mon,  7 Dec 2026 22:55:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683747;
-	bh=442CmgXEm4Gk/hXn7JKYAzUQGRGC3f56uss5FSiU+PM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Qtw446eJbe0Ee/mMhLs1iqmUVYAUPaT6yqIOW6elx1j14Ab251UG2shiJAvmmKldl
-	 lB68rYIrkYD5C5p6JlyPgFpgl1IZwf8C68ZfIsvHP3TrPR3aWzJYf0OWfntSQtcIUc
-	 57BrFiHRy6khAdXfvyNTvD3pEMSurcKoLWWSzwxgw5VV0ElJ4D9+FFHUG+Fdt5X9/L
-	 73JuZGB+ln6Gu5YVBkl/LOilcY5ogbS8+IODV0rYjqvqsJ35fmxca3bFrliWpazvUK
-	 uDTUkfhj6x+niKbpoI3z30rrGVdh2Uo5R60ER+N13VqjkDbGTsekO5h9bBo/YUsnq3
-	 wRip7I7IC3gzw==
+	s=k20260515; t=1796684145;
+	bh=gnhBPq2OAS3tp+iYnms/vcitzfl2NJL1LcdAeAVsD5c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V+2Szh+GgZfQuUoYYUTj4q3idZv0gTBOepzN0z7CWPcx/J9Ihju5vwfNG/Uj9tKQp
+	 QR/ZhRYGvqwiu+GLinV9+8Tf/34GtGgLD+fNDhkob9sEtYjIXco7d2R+DtowJEY0/p
+	 bnM1/FMIhasGaykaAX7BT0dtepc+/MXYwvtZuEDftzAuQfMLswG6JuiP03wa0CXLUx
+	 D6GyiARwEcg9I7ojm0U81YvYZ8OU1HYc1Ehqj7H+8XT1cBVzPgrtzWiwuWmIOu9DWd
+	 7j6+2zXGtWoA2RE3cFLNwI0RLIJtp4JEgD27oKXTtpY9naBPH7p+CIoR77Ie3CzWd6
+	 llA3HbljYK2Wg==
+Date: Mon, 7 Dec 2026 17:55:42 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Peng Fan <peng.fan@nxp.com>, linux-amarula@amarulasolutions.com,
+	linux-kernel@vger.kernel.org, michael@amarulasolutions.com,
+	arm-scmi@vger.kernel.org, imx@lists.linux.dev,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Sebin Francis <sebin.francis@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>, linux-clk@vger.kernel.org
+Subject: Re: [RESEND PATCH v15 0/2] clk: scmi: fix the i.MX OEM spread
+ spectrum configuration
+Message-ID: <axc5bkcPbAppxo7-@x1g10>
+References: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
+ <179666850327.22468.1867598868987668645.b4-review@b4>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -49,49 +66,36 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] clk: zynqmp: Fix off-by-one loop bound in
- zynqmp_clock_get_topology()
-From: Brian Masney <masneyb@kernel.org>
-To: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- michal.simek@amd.com, shubhrajyoti.datta@amd.com, linux-clk@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, git@amd.com, 
- Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261201064353.238312-2-radhey.shyam.pandey@amd.com>
-References: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
- <20261201064353.238312-2-radhey.shyam.pandey@amd.com>
-Date: Mon, 07 Dec 2026 17:48:57 -0500
-Message-Id: <179668373732.43109.16915944340202119844.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=692; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=wFwnkMPr1aa/hi3+JNMvLddctnloRZqJ8rMqUhJrZ3U=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFzW/tenfvlo7Kre7on34hLrMfeWi7eyq+eqh4szr/7
- w+N/Qf7O0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZjI+x0M/1MPF9c+mfk+t11s
- JyNj1h3l17q/Flz1r2pKXHknpuVmowojw3fBKcKy4T8V9BTuNxtcPs5WPNcs5bxi9ewAnrVaU/M
- O8gEA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179666850327.22468.1867598868987668645.b4-review@b4>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-> The topology fetch loop iterates while j <= MAX_NODES, allowing one
-> extra iteration that queries firmware with an offset of MAX_NODES and
-> writes into topology[] past its MAX_NODES-sized bounds via
-> __zynqmp_clock_get_topology(). Change the condition to j < MAX_NODES
-> so the loop never issues a request that can overflow the topology
-> array.
+Hi Sudeep,
+
+On Mon, Dec 07, 2026 at 01:35:03PM -0500, Brian Masney wrote:
+> > This is a resend of v15 with the collected tags, no code changes.
+> > 
+> > Patch 1/2 is a fix for 7.3: the i.MX SCMI OEM extension converts the
+> > spread to the wrong unit, so the hardware is programmed with no spread
+> > at all for any valid configuration. Patch 2/2 rejects the
+> > configurations that do not fit in the OEM fields, instead of silently
+> > truncating them.
+> > 
+> > Cristian replied "LGTM" to 2/2 [1], but without a well-formed
+> > Reviewed-by tag, so I did not add it.
+> > 
+> > Sudeep, Brian is waiting for an ack from the SCMI side to pick these
+> > up. Could you please take a look?
+> > 
+> > [1] https://lore.kernel.org/all/avMtgxmGXTbTKG1t@pluto/
 > 
-> Fixes: 3fde0e16d016 ("drivers: clk: Add ZynqMP clock driver")
-> Signed-off-by: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
-> Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+> Given the reviews on this series, I'm planning to pick this up sometime
+> after Wednesday, and send out it for the v7.5 merge window unless I hear
+> otherwise from you.
 
-Cc: stable@..
-
-Other than Prasanna's comment, the rest looks good to me.
+Actually I'm grabbing this series now. I'm making a clk-scmi topic
+branch so it'll be easy to take out of clk-next if you have any
+objections.
 
 Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
