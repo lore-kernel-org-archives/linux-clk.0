@@ -1,61 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796634975;
-	b=3nlqxpdOzxvyG3fmNXBFA2Zy0+o87jF6koLMFInFh7gTBwF6tYEvM5Dw38B+QdBdyMHe
-	 9VszBPilxEg/7C1Vx1MHpSSlh1vn/KiN7p9Q6tSkC8GqwNcxASApqV4I2Ev5531PJZmU+
-	 FmUvWC3rO1DrQxCl+KG5NBWW6ybH82kj8PDpon6uDGFJ3gQSdxB11jGQijxuSNxdTDftS
-	 wOuB2OrYL3phq6zYzE++KlWyzfaLSpQfO6RY9idyIl6fizZC0F+q9sye/5J5bubOD9L4h
-	 NuoLm3GTwvHebrD1hxzU5VviZntsdv/L/gL2i71xLSQgy7W/ZoEgKrVfG5d8R0ZaXIQ==
+	b=RSJZSOfz7Az9hwiv9y82wUf9l0PaD01rUHaR6pFkXzHz5CLZlYkyJafksd4g34vKzZDK
+	 Nse5jtE+O7yxlG5UTmEXw2Wqw78/7+r9sSim2/CiEAdhR/B+jGoY/8dcEL4CD5EtncQAe
+	 J1Jf/vbuZaTMnImOQguOfvK5damm3ubjj/G0gPAgsMQE+dROYTTjJfKYYb11P9Vf8eHfF
+	 x3/K5ORjgKx+uT8bYNWL/gHgfS0q+Fc5DsjxzrQqjMvx1V4I/tKqcsibTdLdJl+FkQXrc
+	 LhpZn5NYagyS4P2kU5chHzGeOldSeX4JvNQU/HcvfOemDWVZYR/+vwAEXVq7UmHqynA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796634975;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=wicZkPXpjNPWJ4iKoW4lWf5LBZBcKLvmFmyUIRgK4aY=;
-	b=cpGeGmWezHvYElqysTruAPnTCTIoKpHwcHJUwZU6B199u6Mfd899jXvvYoT7Jom7bOg+
-	 GK3Fk2u/MRqP+YGKzFjg2TEdX9f4OfdfV6UDhXxujIwfH3TAL/dYR1FY5/NSbvwsV6xNt
-	 /MCnbrVEX0qhyY5LjtZtMO01vKLjDgv/SNjMTr9OaBG9ntWdjIdCfddHguwJsAnOG+kKo
-	 Kk2sRbRmCPnJwkOe0hGV2Zuy2lbN2fHmKFDHYN8K6EkHvx8cw69941HlfHb/Hj8lfNdLy
-	 9Ag15TjycT5bnmrJFSpQdnTkYTpcHbT9LTMZoZ8JytkKJozrp0XxN2IjIXzwyoah3eg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=fTC4EUidt3pnHMsuQr0lUewI5GhMRERBg61b9ngCahc=;
+	b=BT3ohBgSjTJsdFr9rcbYZFTi/wCRCzUeDH2bO4wlE/Df28tmtv5Y7Ajq0RLv7H6lmHIV
+	 tFE5Y5+LatnnGyvcDPsRy+cfa+4Ig+3BmGZERgAEBDSvlXoyeR4CKraoBy1WFhAoMjZZF
+	 cp9kwsfTUCUwF2oJPITdFCaHeS/zfyPTePBoXAksmLVndtGo75O/+ViKN7Yqf0pMBwg15
+	 TiBgeC358THYNtgoGuVswLoMUMxlaumu5J/1C+G8P8moFQTUGp+vugzqoCQZ3Tfb8dJ1x
+	 yI+J7I6SNjibbHj+pslqLnVaKPQmybCgeZ0EXifAUgdeiKikdgF4Le6V87ZBzBTThXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=thorsis.com;
 	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=Bcz3NtBd;
+	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=Oyjz05Tu;
 	arc=none smtp.remote-ip=217.92.40.78
 Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00893606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0091A606A31F;
 	Mon,  7 Dec 2026 09:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00893606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0091A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=Bcz3NtBd
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C1ADF1497B23;
-	Mon, 07 Dec 2026 10:16:11 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=Oyjz05Tu
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5D9181497B2F;
+	Mon, 07 Dec 2026 10:16:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796634972; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=wicZkPXpjNPWJ4iKoW4lWf5LBZBcKLvmFmyUIRgK4aY=;
-	b=Bcz3NtBdUWC5wCWykXUpQk72P35/zTOq3wzcCElKWkfB88/0Y5hYIX46hJSGMriq0Lh1gm
-	ay+pUC0bDJsO6wDO2+DH4CqoHpWYw7p7/7kpMd7BpOcN760xkmLdqzSwaFriPY+799kUzl
-	/esxs/S62kk/ZCrUUlMRUaFC6LK8kqOLSVotv2oG49BBwrBDUAaaYsdwqpMtZA1H7mClA6
-	Iz1pFvZo1dKgFAIVfEMFzrZnmieiVByHa9y6yizizdzfo3aYMZwnEeOjyc24jDJo3j7ZVM
-	F4vVGv4XvOHYhpMn2A1XcCsF7avN297hSZmOgMr+DpUzadvy16wL6N9vmRuKTg==
+	t=1796634977; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=fTC4EUidt3pnHMsuQr0lUewI5GhMRERBg61b9ngCahc=;
+	b=Oyjz05TuZiduqJBYxBHOtrf02fOvKhy3nveSXrclBTQMS/5Js0kxbOsaSepl8986j026Ja
+	V9HtZSNONUCna7K/BJ3zeBBDJLN7rFirFQrHPFwa6obmwOUNJew/5Wltc0fFmKjRjFp36/
+	PJO3rQlb/JT6ys8dVXrCH2G4CxEAhPhdTg58OiMR0kH7vCoIoRxdXEZge+SynAKr4rk9nP
+	DVH8o5sQiLpyFwz0um/XNciQufk/Pd9sJIbyA9fwBl5Gvrh+VPxA4PHgQa5B7MsdaAlWQf
+	hK5+jdr0Cnv+9yRpbwKTuiArGyaU5QAmi34qqlWzjq1gNhb6GZr7Bd4qIcFPOQ==
 From: Alexander Dahl <ada@thorsis.com>
 To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Ryan Wanner <ryan.wanner@microchip.com>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: [PATCH v5 00/16] Microchip OTPC driver on SAM9X60 exposing UIDxR as additional nvmem device
-Date: Mon,  7 Dec 2026 10:15:26 +0100
-Message-ID: <20261207091603.37152-1-ada@thorsis.com>
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
+	linux-kernel@vger.kernel.org (open list),
+	linux-usb@vger.kernel.org (open list:USB SUBSYSTEM),
+	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK)
+Subject: [PATCH v5 02/16] dt-bindings: clock: at91: Split up per SoC partially
+Date: Mon,  7 Dec 2026 10:15:28 +0100
+Message-ID: <20261207091603.37152-3-ada@thorsis.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
+References: <20261207091603.37152-1-ada@thorsis.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -68,210 +80,55 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hei hei,
+Before adding even more new indexes creating more holes in the
+clk at91 drivers pmc_data->chws arrays, split this up.
 
-addressed all review comments, and now this is v5 of the series.
-Motivation and changelog below:
+This is a partial split up only for some of the old PMC definitions.
 
-On a custom sam9x60 based board we want to access a unique ID of the
-SoC.  Microchip sam-ba has a command 'readuniqueid' which returns the
-content of the OTPC Product UID x Registers in that case.
+Binding splitup was proposed for several reasons:
 
-(On different boards with a SAMA5D2 sam-ba and we use the Serial Number
-x Register for that purpose.  In the linux kernel those are exposed
-through nvmem by the atmel soc driver.  Those registers are not present
-in the SAM9X60 series, but only for SAMA5D2/SAMA5D4 AFAIK.  Neither of
-those uses /sys/devices/socX for exposing the serial number.)
+1) keep the driver code simple, readable, and efficient
+2) avoid accidental array index duplication
+3) avoid memory waste by creating more and more unused array members.
 
-There is a driver for the OTPC of the SAMA7G5 and after comparing
-register layouts it seems that one is almost identical to the one used
-by SAM9X60.  Currently that driver has no support for the UIDx
-registers, but I suppose it would be the right place to implement it,
-because the registers are within the OTPC register address offsets.
+Old values are kept to not break dts, and to maintain dt ABI.
 
-When developing and testing it became clear the OTPC needs explicit
-enabling of certain clocks in the otpc driver.  So the patch series
-starts with some rework of clock bindings and clock drivers, along with
-referencing that in SoC dtsi files.
+Link: https://lore.kernel.org/linux-devicetree/20250207-jailbird-circus-bcc04ee90e05@thorsis.com/T/#u
+Signed-off-by: Alexander Dahl <ada@thorsis.com>
+---
 
-The four patches for the otpc driver start with two patches with some
-unrelated fixups for that driver.  It follows a patch dealing the
-necessary clock enablement.  The last patch for the otpc driver adds an
-additional nvmem device for the UIDx registers, fullfilling the initial
-goal of mine.
+Notes:
+    v5:
+    - removed some new definitions again, which are not used
+    - also rename PMC_UTMI for at91sam9rl
+    
+    v4:
+    - "re-added" some definitions present in hardware but not used in dt
+    - reword header comment (at91 -> Microchip) for newer SoCs
+    - PMC_UTMI was renamed where appropriate according to datasheets
+    
+    v3:
+    - full splitup for all at91 family SoCs instead of just a few
+    
+    v2:
+    - new patch, not present in v1
 
-Output of sam-ba:
-
-    adahl@ada-pc /opt/sam-ba_v3.9.1 % ./sam-ba -p serial -d sam9x60:0:1 -t 5 -a readuniqueid
-    SAM-BA Command Line Interface Tool v3.9.1 (linux - x86_64-little_endian-lp64)
-    Copyright 2025 Microchip Technology
-    Opening serial port 'ttyACM0' (USB)
-    Connection opened.
-    Launch readuniqueid
-    Executing Applet at @0x300000
-    UID[0] = 0x36465356
-    UID[1] = 0x10340637
-    UID[2] = 0x6036f6f0
-    UID[3] = 0x27b483c8
-    Execution time: 150 ms
-    Connection closed.
-
-New Linux nvmem device content (little-endian):
-
-    root@DistroKit:~ hexdump -C /sys/bus/nvmem/devices/mchp-uid0/nvmem
-    00000000  56 53 46 36 37 06 34 10  f0 f6 36 60 c8 83 b4 27  |VSF67.4...6`...'|
-    00000010
-
-I tested the series at runtime only on SAM9X60, not on SAMA7G5 or the
-other SoCs affected, because I only have sam9x60 hardware for testing.
-If someone could test on SAM9X7, SAMA7G5, and SAMA7D65, that would be
-highly appreciated.
-
-Series is build time tested for sam9, sama5, and sama7.
-
-Last question: Should the UID be added to the device entropy pool with
-add_device_randomness() as done in the SAMA5D2 sfr driver?
-
-For detailed patch changelog see each patch, general changelog below.
-
-Greets
-Alex
-
-(series based on v7.4-rc1)
-
-v5:
-- removed defines from bindings again, over-ambitiously added with v4 (patch 2)
-- changed index value in new bindings to a lower yet also unused valued (patch 3)
-- fixed warnings from sashiko and compiler in sama7 clock drivers (patch 5)
-- reword/amend some commit messages (patch 7 etc.)
-- remove address/site-cells from sam9x60 dtsi (not used) and disable
-  node in soc dtsi (patch 14) but not in board dts (patch 15)
-
-v4:
-- "re-added" more indexes related to actual hardware to the split-up
-  definitions in bindings, adapt other patches to this (Claudiu)
-- dropped patch 5 ("clk: at91: sama7d65: Use highest PMC definition as
-  max index"), that was a drive-by patch for sama7d65 which is not my
-  department, and the discussion implied lots of extra work for a SoC
-  not used here
-- reword some commit messages (Claudiu)
-- dropped patch 8 ("dt-bindings: nvmem: microchip-otpc: Add compatible
-  for SAM9X60") and 12 ("nvmem: microchip-otpc: Add SAM9X60 support"),
-  no need for a new compatible unless driver needs different behaviour,
-  use sama7g5 compatible for sam9x60 as well, adapt other patches
-  accordingly (Claudiu)
-- Link: https://lore.kernel.org/all/20261105110715.2486432-1-ada@thorsis.com/
-
-v3:
-- Reordered patch series (thanks Claudiu)
-- Collected review tags plus minor commit message fixes (e.g. tag order)
-- Removed clock-names from dt bindings, led to confusion on review,
-  and not used by the driver anyways (always enables all clocks)
-- Removed redundant example from dt bindings docs
-- Extended the per SoC splitup of the PMC definitions to the whole at91 family
-- Add patch for a small after splitup fixup of the sama7d65 clock driver
-- Add patch for removing old preprocessor definitions
-- Link: https://lore.kernel.org/all/20260120143759.904013-1-ada@thorsis.com/
-
-v2:
-- Removed patch adding bad OPTC conditions warnings on probe
-- Removed patch adding more register definitions (the one register
-  definition required was moved to the last patch adding the nvmem for
-  UID registers)
-- Added multiple new patches handling the dt-bindings issues
-- Extend the possibility to enable the main rc oscillator to all at91
-  SoCs with an OTPC
-- Added patches to reference and enable the OTPC peripheral clock on all
-  capable SoCs
-- Reordered patches
-- Reworded commit messages
-- Squashed patches with dts changes for sam9x60
-- Fixed bot warnings
-- Link: https://lore.kernel.org/all/20250210164506.495747-1-ada@thorsis.com/
-
-v1:
-- Link: https://lore.kernel.org/all/20240821105943.230281-1-ada@thorsis.com/
-
-(I sent an RFC patch on this topic earlier in 2024, you'll find the
-link below as a reference to the discussion.  The patch itself was
-trivial and not meant for applying as is anyways, so I decided to not
-write a full changelog from RFC to v1.)
-
-RFC:
-- Link: https://lore.kernel.org/all/20240412140802.1571935-1-ada@thorsis.com/
-
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-clk@vger.kernel.org
-
-Alexander Dahl (16):
-  MAINTAINERS: Add sam9/sama to (AT91) SoC support
-  dt-bindings: clock: at91: Split up per SoC partially
-  dt-bindings: clock: at91: Allow referencing main rc oscillator in DT
-  clk: at91: Use new per SoC PMC clock index definitions
-  clk: at91: Allow enabling main_rc_osc through DT
-  clk: at91: Add peripheral clock id for OTPC
-  dt-bindings: nvmem: microchip-otpc: Add required clocks
-  nvmem: microchip-otpc: Avoid reading a write-only register
-  nvmem: microchip-otpc: Fix swapped 'sleep' and 'timeout' parameters
-  nvmem: microchip-otpc: Enable necessary clocks
-  nvmem: microchip-otpc: Expose UID registers as 2nd nvmem device
-  ARM: dts: microchip: Use new per SoC PMC bindings
-  ARM: dts: microchip: sama7g5: Add OTPC clocks
-  ARM: dts: microchip: sam9x60: Add OTPC node
-  ARM: dts: microchip: sam9x60_curiosity: Enable OTP Controller
-  dt-bindings: clock: at91: Remove old PMC definitions
-
- .../nvmem/microchip,sama7g5-otpc.yaml         |  9 ++++
- .../reset/atmel,at91sam9260-reset.yaml        |  3 +-
- .../bindings/usb/atmel,at91sam9rl-udc.yaml    |  3 +-
- MAINTAINERS                                   |  1 +
- .../dts/microchip/at91-sam9x60_curiosity.dts  |  4 ++
- arch/arm/boot/dts/microchip/at91rm9200.dtsi   |  3 +-
- arch/arm/boot/dts/microchip/at91sam9260.dtsi  | 19 +++----
- arch/arm/boot/dts/microchip/at91sam9261.dtsi  |  7 +--
- arch/arm/boot/dts/microchip/at91sam9263.dtsi  |  9 ++--
- arch/arm/boot/dts/microchip/at91sam9g45.dtsi  | 11 ++--
- arch/arm/boot/dts/microchip/at91sam9n12.dtsi  |  7 +--
- arch/arm/boot/dts/microchip/at91sam9rl.dtsi   |  9 ++--
- arch/arm/boot/dts/microchip/at91sam9x5.dtsi   | 11 ++--
- arch/arm/boot/dts/microchip/sam9x60.dtsi      | 22 +++++---
- arch/arm/boot/dts/microchip/sam9x7.dtsi       | 13 ++---
- arch/arm/boot/dts/microchip/sama5d2.dtsi      | 25 ++++-----
- arch/arm/boot/dts/microchip/sama5d3.dtsi      |  9 ++--
- arch/arm/boot/dts/microchip/sama5d4.dtsi      |  9 ++--
- arch/arm/boot/dts/microchip/sama7d65.dtsi     | 15 +++---
- arch/arm/boot/dts/microchip/sama7g5.dtsi      | 24 +++++----
- drivers/clk/at91/at91rm9200.c                 | 12 ++---
- drivers/clk/at91/at91sam9260.c                | 14 ++---
- drivers/clk/at91/at91sam9g45.c                | 12 ++---
- drivers/clk/at91/at91sam9n12.c                | 12 ++---
- drivers/clk/at91/at91sam9rl.c                 | 12 ++---
- drivers/clk/at91/at91sam9x5.c                 | 12 ++---
- drivers/clk/at91/sam9x60.c                    | 16 +++---
- drivers/clk/at91/sam9x7.c                     | 24 +++++----
- drivers/clk/at91/sama5d2.c                    | 22 ++++----
- drivers/clk/at91/sama5d3.c                    | 10 ++--
- drivers/clk/at91/sama5d4.c                    | 12 ++---
- drivers/clk/at91/sama7d65.c                   | 40 +++++++-------
- drivers/clk/at91/sama7g5.c                    | 30 ++++++-----
- drivers/nvmem/microchip-otpc.c                | 53 ++++++++++++++++---
- include/dt-bindings/clock/at91.h              | 32 -----------
- .../dt-bindings/clock/atmel,at91rm9200-pmc.h  | 15 ++++++
- .../dt-bindings/clock/atmel,at91sam9260-pmc.h | 16 ++++++
- .../dt-bindings/clock/atmel,at91sam9g45-pmc.h | 15 ++++++
- .../dt-bindings/clock/atmel,at91sam9n12-pmc.h | 15 ++++++
- .../dt-bindings/clock/atmel,at91sam9rl-pmc.h  | 15 ++++++
- .../dt-bindings/clock/atmel,at91sam9x5-pmc.h  | 15 ++++++
- include/dt-bindings/clock/atmel,sama5d2-pmc.h | 20 +++++++
- include/dt-bindings/clock/atmel,sama5d3-pmc.h | 14 +++++
- include/dt-bindings/clock/atmel,sama5d4-pmc.h | 15 ++++++
- .../dt-bindings/clock/microchip,sam9x60-pmc.h | 16 ++++++
- .../dt-bindings/clock/microchip,sam9x7-pmc.h  | 20 +++++++
- .../clock/microchip,sama7d65-pmc.h            | 27 ++++++++++
- .../dt-bindings/clock/microchip,sama7g5-pmc.h | 24 +++++++++
- 48 files changed, 518 insertions(+), 235 deletions(-)
+ .../reset/atmel,at91sam9260-reset.yaml        |  3 ++-
+ .../bindings/usb/atmel,at91sam9rl-udc.yaml    |  3 ++-
+ .../dt-bindings/clock/atmel,at91rm9200-pmc.h  | 15 +++++++++++
+ .../dt-bindings/clock/atmel,at91sam9260-pmc.h | 16 ++++++++++++
+ .../dt-bindings/clock/atmel,at91sam9g45-pmc.h | 15 +++++++++++
+ .../dt-bindings/clock/atmel,at91sam9n12-pmc.h | 15 +++++++++++
+ .../dt-bindings/clock/atmel,at91sam9rl-pmc.h  | 15 +++++++++++
+ .../dt-bindings/clock/atmel,at91sam9x5-pmc.h  | 15 +++++++++++
+ include/dt-bindings/clock/atmel,sama5d2-pmc.h | 20 ++++++++++++++
+ include/dt-bindings/clock/atmel,sama5d3-pmc.h | 14 ++++++++++
+ include/dt-bindings/clock/atmel,sama5d4-pmc.h | 15 +++++++++++
+ .../dt-bindings/clock/microchip,sam9x60-pmc.h | 15 +++++++++++
+ .../dt-bindings/clock/microchip,sam9x7-pmc.h  | 19 ++++++++++++++
+ .../clock/microchip,sama7d65-pmc.h            | 26 +++++++++++++++++++
+ .../dt-bindings/clock/microchip,sama7g5-pmc.h | 23 ++++++++++++++++
+ 15 files changed, 227 insertions(+), 2 deletions(-)
  create mode 100644 include/dt-bindings/clock/atmel,at91rm9200-pmc.h
  create mode 100644 include/dt-bindings/clock/atmel,at91sam9260-pmc.h
  create mode 100644 include/dt-bindings/clock/atmel,at91sam9g45-pmc.h
@@ -286,8 +143,343 @@ Alexander Dahl (16):
  create mode 100644 include/dt-bindings/clock/microchip,sama7d65-pmc.h
  create mode 100644 include/dt-bindings/clock/microchip,sama7g5-pmc.h
 
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+diff --git a/Documentation/devicetree/bindings/reset/atmel,at91sam9260-reset.yaml b/Documentation/devicetree/bindings/reset/atmel,at91sam9260-reset.yaml
+index 84c4801df8d9a..8c89ccc3d6393 100644
+--- a/Documentation/devicetree/bindings/reset/atmel,at91sam9260-reset.yaml
++++ b/Documentation/devicetree/bindings/reset/atmel,at91sam9260-reset.yaml
+@@ -67,9 +67,10 @@ additionalProperties: false
+ examples:
+   - |
+     #include <dt-bindings/clock/at91.h>
++    #include <dt-bindings/clock/atmel,at91sam9260-pmc.h>
+ 
+     reset-controller@fffffd00 {
+         compatible = "atmel,at91sam9260-rstc";
+         reg = <0xfffffd00 0x10>;
+-        clocks = <&pmc PMC_TYPE_CORE PMC_SLOW>;
++        clocks = <&pmc PMC_TYPE_CORE AT91SAM9260_PMC_SLOW>;
+     };
+diff --git a/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml b/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
+index cdbbd17f80363..1830de139129c 100644
+--- a/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
++++ b/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
+@@ -61,13 +61,14 @@ examples:
+   - |
+     #include <dt-bindings/interrupt-controller/irq.h>
+     #include <dt-bindings/clock/at91.h>
++    #include <dt-bindings/clock/atmel,at91sam9rl-pmc.h>
+     #include <dt-bindings/gpio/gpio.h>
+     gadget@fff78000 {
+         compatible = "atmel,at91sam9g45-udc";
+         reg = <0x00600000 0x80000
+                0xfff78000 0x400>;
+         interrupts = <27 IRQ_TYPE_LEVEL_HIGH 0>;
+-        clocks = <&pmc PMC_TYPE_PERIPHERAL 27>, <&pmc PMC_TYPE_CORE PMC_UTMI>;
++        clocks = <&pmc PMC_TYPE_PERIPHERAL 27>, <&pmc PMC_TYPE_CORE AT91SAM9RL_PMC_UPLLCK>;
+         clock-names = "pclk", "hclk";
+         atmel,vbus-gpio = <&pioC 15 GPIO_ACTIVE_HIGH>;
+     };
+diff --git a/include/dt-bindings/clock/atmel,at91rm9200-pmc.h b/include/dt-bindings/clock/atmel,at91rm9200-pmc.h
+new file mode 100644
+index 0000000000000..ab0d0d7a3b655
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,at91rm9200-pmc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91rm9200 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91RM9200_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_AT91RM9200_PMC_H
++
++#define AT91RM9200_PMC_MCK	1
++#define AT91RM9200_PMC_MAIN	3
++#define AT91RM9200_PMC_PLLACK	7
++#define AT91RM9200_PMC_PLLBCK	8
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,at91sam9260-pmc.h b/include/dt-bindings/clock/atmel,at91sam9260-pmc.h
+new file mode 100644
+index 0000000000000..6a5453cf70954
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,at91sam9260-pmc.h
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91sam9260 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9260_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9260_PMC_H
++
++#define AT91SAM9260_PMC_SLOW	0
++#define AT91SAM9260_PMC_MCK	1
++#define AT91SAM9260_PMC_MAIN	3
++#define AT91SAM9260_PMC_PLLACK	7
++#define AT91SAM9260_PMC_PLLBCK	8
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,at91sam9g45-pmc.h b/include/dt-bindings/clock/atmel,at91sam9g45-pmc.h
+new file mode 100644
+index 0000000000000..6ed5c9f829a55
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,at91sam9g45-pmc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91sam9g45 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9G45_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9G45_PMC_H
++
++#define AT91SAM9G45_PMC_MCK	1
++#define AT91SAM9G45_PMC_UPLLCK	2
++#define AT91SAM9G45_PMC_MAIN	3
++#define AT91SAM9G45_PMC_PLLACK	7
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,at91sam9n12-pmc.h b/include/dt-bindings/clock/atmel,at91sam9n12-pmc.h
+new file mode 100644
+index 0000000000000..e41ad6d68108a
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,at91sam9n12-pmc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91sam9n12 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9N12_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9N12_PMC_H
++
++#define AT91SAM9N12_PMC_MCK	1
++#define AT91SAM9N12_PMC_MAIN	3
++#define AT91SAM9N12_PMC_PLLACK	7
++#define AT91SAM9N12_PMC_PLLBCK	8
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,at91sam9rl-pmc.h b/include/dt-bindings/clock/atmel,at91sam9rl-pmc.h
+new file mode 100644
+index 0000000000000..cec2b7cd1bd78
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,at91sam9rl-pmc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91sam9rl clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9RL_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9RL_PMC_H
++
++#define AT91SAM9RL_PMC_MCK	1
++#define AT91SAM9RL_PMC_UPLLCK	2
++#define AT91SAM9RL_PMC_MAIN	3
++#define AT91SAM9RL_PMC_PLLACK	7
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,at91sam9x5-pmc.h b/include/dt-bindings/clock/atmel,at91sam9x5-pmc.h
+new file mode 100644
+index 0000000000000..5252e7f328739
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,at91sam9x5-pmc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91sam9x5 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9X5_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_AT91SAM9X5_PMC_H
++
++#define AT91SAM9X5_PMC_MCK	1
++#define AT91SAM9X5_PMC_UPLLCK	2
++#define AT91SAM9X5_PMC_MAIN	3
++#define AT91SAM9X5_PMC_PLLACK	7
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,sama5d2-pmc.h b/include/dt-bindings/clock/atmel,sama5d2-pmc.h
+new file mode 100644
+index 0000000000000..51bb410c699e2
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,sama5d2-pmc.h
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91 sama5d2 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_SAMA5D2_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_SAMA5D2_PMC_H
++
++#define SAMA5D2_PMC_MCK		1
++#define SAMA5D2_PMC_UPLLCK	2
++#define SAMA5D2_PMC_MAIN	3
++#define SAMA5D2_PMC_MCK2	4
++#define SAMA5D2_PMC_I2S0_MUX	5
++#define SAMA5D2_PMC_I2S1_MUX	6
++#define SAMA5D2_PMC_PLLACK	7
++#define SAMA5D2_PMC_AUDIOPLLCK	9
++#define SAMA5D2_PMC_AUDIOPINCK	10
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,sama5d3-pmc.h b/include/dt-bindings/clock/atmel,sama5d3-pmc.h
+new file mode 100644
+index 0000000000000..9d3967ef938e3
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,sama5d3-pmc.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91 sama5d3 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_SAMA5D3_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_SAMA5D3_PMC_H
++
++#define SAMA5D3_PMC_MCK		1
++#define SAMA5D3_PMC_UPLLCK	2
++#define SAMA5D3_PMC_PLLACK	7
++
++#endif
+diff --git a/include/dt-bindings/clock/atmel,sama5d4-pmc.h b/include/dt-bindings/clock/atmel,sama5d4-pmc.h
+new file mode 100644
+index 0000000000000..a93b60523beab
+--- /dev/null
++++ b/include/dt-bindings/clock/atmel,sama5d4-pmc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * at91 sama5d4 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_ATMEL_SAMA5D4_PMC_H
++#define _DT_BINDINGS_CLOCK_ATMEL_SAMA5D4_PMC_H
++
++#define SAMA5D4_PMC_MCK		1
++#define SAMA5D4_PMC_UPLLCK	2
++#define SAMA5D4_PMC_MCK2	4
++#define SAMA5D4_PMC_PLLACK	7
++
++#endif
+diff --git a/include/dt-bindings/clock/microchip,sam9x60-pmc.h b/include/dt-bindings/clock/microchip,sam9x60-pmc.h
+new file mode 100644
+index 0000000000000..050e5e774b274
+--- /dev/null
++++ b/include/dt-bindings/clock/microchip,sam9x60-pmc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * Microchip sam9x60 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_MICROCHIP_SAM9X60_PMC_H
++#define _DT_BINDINGS_CLOCK_MICROCHIP_SAM9X60_PMC_H
++
++#define SAM9X60_PMC_MCK		1
++#define SAM9X60_PMC_UPLLCK	2
++#define SAM9X60_PMC_MAIN	3
++#define SAM9X60_PMC_PLLACK	7
++
++#endif
+diff --git a/include/dt-bindings/clock/microchip,sam9x7-pmc.h b/include/dt-bindings/clock/microchip,sam9x7-pmc.h
+new file mode 100644
+index 0000000000000..292c5873e101e
+--- /dev/null
++++ b/include/dt-bindings/clock/microchip,sam9x7-pmc.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * Microchip sam9x7 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_MICROCHIP_SAM9X7_PMC_H
++#define _DT_BINDINGS_CLOCK_MICROCHIP_SAM9X7_PMC_H
++
++#define SAM9X7_PMC_MCK		1
++#define SAM9X7_PMC_UPLLCK	2
++#define SAM9X7_PMC_MAIN		3
++#define SAM9X7_PMC_PLLACK	7
++#define SAM9X7_PMC_AUDIOPMCPLL	9
++#define SAM9X7_PMC_AUDIOIOPLL	10
++#define SAM9X7_PMC_PLLADIV2	14
++#define SAM9X7_PMC_LVDSPLL	15
++
++#endif
+diff --git a/include/dt-bindings/clock/microchip,sama7d65-pmc.h b/include/dt-bindings/clock/microchip,sama7d65-pmc.h
+new file mode 100644
+index 0000000000000..08581418b9115
+--- /dev/null
++++ b/include/dt-bindings/clock/microchip,sama7d65-pmc.h
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * Microchip sama7d65 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_MICROCHIP_SAMA7D65_PMC_H
++#define _DT_BINDINGS_CLOCK_MICROCHIP_SAMA7D65_PMC_H
++
++#define SAMA7D65_PMC_MCK0		1
++#define SAMA7D65_PMC_USBPLL		2
++#define SAMA7D65_PMC_MAIN		3
++#define SAMA7D65_PMC_CPUPLL		4
++#define SAMA7D65_PMC_SYSPLL		5
++#define SAMA7D65_PMC_DDRPLL		6
++#define SAMA7D65_PMC_GPUPLL		7
++#define SAMA7D65_PMC_BAUDPLL		8
++#define SAMA7D65_PMC_AUDIOPMCPLL	9
++#define SAMA7D65_PMC_AUDIOIOPLL		10
++#define SAMA7D65_PMC_ETHPLL		11
++#define SAMA7D65_PMC_MCK1		13
++#define SAMA7D65_PMC_LVDSPLL		15
++#define SAMA7D65_PMC_MCK3		16
++#define SAMA7D65_PMC_MCK5		17
++
++#endif
+diff --git a/include/dt-bindings/clock/microchip,sama7g5-pmc.h b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
+new file mode 100644
+index 0000000000000..27668634b0a2b
+--- /dev/null
++++ b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
+@@ -0,0 +1,23 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * The constants defined in this header are being used in dts and in
++ * Microchip sama7g5 clock driver.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_MICROCHIP_SAMA7G5_PMC_H
++#define _DT_BINDINGS_CLOCK_MICROCHIP_SAMA7G5_PMC_H
++
++#define SAMA7G5_PMC_MCK0	1
++#define SAMA7G5_PMC_UTMI	2
++#define SAMA7G5_PMC_MAIN	3
++#define SAMA7G5_PMC_CPUPLL	4
++#define SAMA7G5_PMC_SYSPLL	5
++#define SAMA7G5_PMC_DDRPLL	6
++#define SAMA7G5_PMC_IMGPLL	7
++#define SAMA7G5_PMC_BAUDPLL	8
++#define SAMA7G5_PMC_AUDIOPMCPLL	9
++#define SAMA7G5_PMC_AUDIOIOPLL	10
++#define SAMA7G5_PMC_ETHPLL	11
++#define SAMA7G5_PMC_MCK1	13
++
++#endif
 -- 
 2.47.3
 
