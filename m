@@ -1,57 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667679;
-	b=m+OaThQblAHN3VJTBMtiLSk92UaCxc0dXdhv+dZ8wCbaCmXb7wQEhUFiaLsDbjaLtu3P
-	 x/Lqybt+qyPYbcdcTRGvfvMKXzF6x93n8Iu7ViBLaGKasNj6I3SOiiX/7bMyZB3QT/tZQ
-	 D87/H1Phm7lvujYcAgATSHawrhr73RIhGrrI05lcJyRK+FM6pNgrOVs/MMrfmIKSnMiXu
-	 BQ46ORlrESiPPMsJjZUU+AfMKiw4L0nbWPF8De4No3dSpg+dXkDTET/mDJjAkNlBtn5KR
-	 WQpZEz2SpXWzaSb/zyxUPoV37WX+EFpJ6YZkVMFgr66iseB0DO1QcUvsR9P2Mq9TzxQ==
+	t=1796667880;
+	b=n5NOh4kYz1hXcL7R6eWZc5YUs/NrUh0QF37Sj2PGLByiu8Cj8lkYaZ++uI2yFOuL5YzW
+	 ZsPximVre1xUfp6h+/NPycEtYq2AYFN0OigIgWe16wI6Zz9hh6PCjtdbyGixjNDZcp/DR
+	 ttdECpwUySFfrKZrePpIRlFdPwNAW4OWu8ISSFuQpZ20kBQMe8eQ+9mX7yehXwzXoSply
+	 Wd6HCk50ojBXVnoMD11NMouSOEFFOuL1x8PrwXgE+L2J3nzBjsjrZBEAXdlHKnJFTDY6D
+	 CdItelRJ3D7FU3idVeRcBEr4SMtCmfepHlh9SdXFLkTkvaLSNTtqo7pSDq6j/oC6W8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667679;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HfXytOYtY2cpDpJNd9ek/EvD0h6khFGAewTkYsLoig0=;
-	b=3pyZGZELVmnhg7keyrLqCAk4tQuQ0SZj0LqTvI7X/qA488M2QbpLNRfn1SPpbNET3Am8
-	 QWURPp0wJG26CyGxC81XsdxCuJb9ikU2yTtotyAvg1pQPZgJRU8Wt7QL/+Ta05GQC2PrT
-	 AJUBJjS4qrqRBJr0CBTPyJpfd2s/MaITlBIhMeIFt2tSaVc5sGA/JStfZglfFrY7hrIUi
-	 czV6kSXy0cZydKB2joNzDouV+48Q1Q314BXgThyBm7STxcmP4yywV8WzY8f9fOBUWO9Kk
-	 FoZsKABFfsj1o/qcnP/NICz3QEDemWC/YDXqbL1oz83E0hXKdXSija4hzBSOFoGYYNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667880;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=;
+	b=G6vVnP7sLYr3ayJgYU+YtgAF9tDdck/iTXW+1D1MFB5x5WSLDGVEv9kkamzg6qdn87F5
+	 +VIaCRsygmBnuyqS449Uc88r1XhLGPMWQXngoRvRkK9l+gPkE8ppzCRu4PLauMfbRhy1T
+	 1HUrTHvdeYOtOqdVOXQcuXln0CfCUnWXUbsBYGj7hQnCB64xreDCYOj66Kl+h6FC35+zX
+	 VWmwrw1q2x6IMG7cGpXeF4xyw0VWie1msHul9QGC18uzNnV4DzkYq86MGo6TnkXSzOPpW
+	 jfABeyC/EyDHhh4PnNDYOkWFv61aEFaIg8UwXEWMI21PP5J3/LSylLmGRRP9xsgpECw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7tgIxvA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4MEEAje;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406C4606A31D;
-	Mon,  7 Dec 2026 18:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE80606A682;
+	Mon,  7 Dec 2026 18:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7tgIxvA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EE2E1F00936;
-	Mon,  7 Dec 2026 18:21:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4MEEAje
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879631F00936;
+	Mon,  7 Dec 2026 18:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667678;
-	bh=HfXytOYtY2cpDpJNd9ek/EvD0h6khFGAewTkYsLoig0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h7tgIxvAShUZabzV055w+jxTJ7VZwteMwIoXJZM9ziPpiVsmzjhZBt5l2voBGnI+Z
-	 PHceiVgetrte5v8rJl0f/OBEciEar87cb6S7HD879VqlyxW1NCFFutZ+SNU9j6Tejx
-	 +8q0H45QbfPc6RZS78p8Fy2zJ+oo4sdYWIUD9mDsptpkjPWiMXfjrBjwkSbSnfFIm4
-	 BBCIVa9vpd3EtC2fEl88eNWCL6JDvVNktd/Pclz14g6a8jINnrNDbBxloUWsi90AWU
-	 aBmOQlnIAnebKdSPbiF6HxUPRJ6v3G4Ie0jwH2GZwrnRHCOIBG1n9dAz2pEelaJd4E
-	 fue3ikuRZraew==
-Message-ID: <sashiko-outbox-254715@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/19] clk: mediatek: clk-mux: Add ops for HWV muxes
- without FENC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Letuchiy" <asalde.le1@gmail.com>
-Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207-clk-mt6895-v1-2-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-2-50b3bea13c96@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:21:18 +0000
+	s=k20260515; t=1796667880;
+	bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=h4MEEAjeUmanmIIin56Jw5QjdGQDQ2G8ATRPp+AuafIrKytlxaXA4y4I5fG/0mefe
+	 vUaimewE2nlCSC8lK3jcef1ZoVSJdYrckD1dM4x6200fKu8z+Yoy9vGGti96sSaxPq
+	 M4stSzw3KtdCj2urUPSGtD2KIeHqn5TsUg5Unn6S83lUqT2XStW3XlYGp1oFRc/H1n
+	 siOAmaGl+uWLGFQpfuaMHw/pNGZV3Vp+22JbOb99gSaVX3MmzrzJTOGaotteR5NPH6
+	 GlV8bIEUD3f3Ui1hWJTZfgGZMVnMsvHGkyTFYNJ12enZs63701cO+4lWV0wNZxXshp
+	 U16el4kta1diA==
+From: Brian Masney <masneyb@kernel.org>
+To: Junhui Liu <junhui.liu@pigmoral.tech>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+ Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Emil Renner Berthing <kernel@esmil.dk>, 
+ Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
+ Kees Cook <kees@kernel.org>, Ben Cressey <ben@cressey.dev>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+ linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
+ Changhuang Liang <changhuang.liang@starfivetech.com>, 
+ stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
+Subject: Re: [PATCH 00/11] clk: Set __counted_by counts before filling the
+ arrays
+Message-Id: <179666785718.22468.13806506557105409951.b4-ty@b4>
+Date: Mon, 07 Dec 2026 13:24:17 -0500
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,73 +73,59 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1900; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=xk3BneG8jBehn2FSQT8DGuNTcW5C2Knknxorv0ye4xc=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfj4MlmI5HLBx4T6Xypzr9wJ+bnibFvTHoNpxW7l7y
+ NoPGVHmHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEzEo47hf+qmT3eW+tjyz7TK
+ rLv85YfLzo3LqoxU3x7zOhiq9p/nlQsjw72L1RIODrcsG0V8pu9eOX+XKp/NppIgnpBNl3a/t+s
+ vYAMA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: mediatek: missing mux->reparent update in
-  mtk_clk_mux_hwv_enable()
---
 
-commit f9cd3297ea865f8079caf6d9ed2844922a5c4bd5
-Author: Alexander Letuchiy <asalde.le1@gmail.com>
+On Thu, 03 Dec 2026 16:15:38 -0800, Ben Cressey wrote:
+> clk: Set __counted_by counts before filling the arrays
+> 
+> Ten clk drivers access an array annotated with __counted_by while its
+> count is still zero. CONFIG_UBSAN_BOUNDS reports those accesses, and
+> CONFIG_UBSAN_TRAP can stop the boot or the probe on them. In v7.4-rc5,
+> this affects Clang 20 and 21, where CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF
+> keeps the flex allocators from setting the count. Nine of the drivers
+> are also affected in older releases.
+> 
+> [...]
 
-clk: mediatek: clk-mux: Add ops for HWV muxes without FENC
+Applied, thanks!
 
-This commit adds mtk_mux_gate_hwv_clr_set_upd_ops and helper macros for
-hardware-voted muxes without FENC status bits, polling the mux register's
-pdn bit after the hardware voter status bit on enable.
+[01/11] clk: anlogic: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/030c937f04ae
+[02/11] clk: lmk04832: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/0afa6e042a3d
+[03/11] clk: mmp: audio: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/596dbd3b9aff
+[04/11] clk: sifive: prci: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/03055ff0c726
+[05/11] clk: visconti: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/5dd7c951e1a2
+[06/11] clk: clocking-wizard: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/a771252e184c
+[07/11] clk: clps711x: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/5a066b745ef5
+[08/11] clk: starfive: jh7100: Assign .num_reg before accessing .reg
+        https://git.kernel.org/clk/linux/c/2d0f3d949796
+[09/11] clk: bm1880: Size .hws by the highest clock id
+        https://git.kernel.org/clk/linux/c/04141c525fce
+[10/11] clk: bm1880: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/da3420a12bbb
+[11/11] clk: zynqmp: Assign .num before accessing .hws
+        https://git.kernel.org/clk/linux/c/c61eff6c2f1e
 
-> diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mu=
-x.c
-> index 5f4b07e7c757b..5e322af4c000e 100644
-> --- a/drivers/clk/mediatek/clk-mux.c
-> +++ b/drivers/clk/mediatek/clk-mux.c
+Best regards,
+-- 
+Brian Masney <masneyb@kernel.org>
 
-[ ... ]
-
-> @@ -144,6 +145,28 @@ static int mtk_clk_mux_hwv_fenc_enable(struct clk_hw=
- *hw)
->  	return ret;
->  }
-> =20
-> +static int mtk_clk_mux_hwv_enable(struct clk_hw *hw)
-> +{
-> +	struct mtk_clk_mux *mux =3D to_mtk_clk_mux(hw);
-> +	u32 val;
-> +	int ret;
-> +
-> +	regmap_write(mux->regmap_hwv, mux->data->hwv_set_ofs,
-> +		     BIT(mux->data->gate_shift));
-> +
-> +	ret =3D regmap_read_poll_timeout_atomic(mux->regmap_hwv,
-> +					      mux->data->hwv_sta_ofs, val,
-> +					      val & BIT(mux->data->gate_shift),
-> +					      0, MTK_WAIT_HWV_DONE_US);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return regmap_read_poll_timeout_atomic(mux->regmap,
-> +					       mux->data->mux_ofs, val,
-> +					       !(val & BIT(mux->data->gate_shift)),
-> +					       1, MTK_WAIT_PDN_DONE_US);
-> +}
-
-[Severity: Medium]
-Should mtk_clk_mux_hwv_enable() check mux->reparent and write the update bit
-to mux->data->upd_ofs after the pdn bit clears?
-
-mtk_mux_gate_hwv_clr_set_upd_ops uses mtk_clk_mux_set_parent_setclr_lock(),
-which sets mux->reparent =3D true when mux->data->upd_shift >=3D 0.  As not=
-ed in
-31a42c2f3b5d ("clk: mediatek: mux: Update parent at enable time"), a parent
-change made while the mux is gated may not take effect until enabled.
-
-If clk_set_parent() runs while disabled, the mux can stay on its old parent
-after enable while the clock framework reports the new one, and mux->repare=
-nt
-remains true.  Checking mux->reparent and pulsing mux->data->upd_ofs under
-mux->lock after polling, as in mtk_clk_mux_enable_setclr(), would fix this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
--v1-0-50b3bea13c96@gmail.com?part=3D2
