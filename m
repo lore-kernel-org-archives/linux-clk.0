@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679314;
-	b=uqYUH4NJEiX6FLhBtLCtwCwo0fyJg24VHfqLPfkNoqTK8hAX9BFA1erzU18rxEb5M580
-	 A2t3Jk63xvcsKHTQrQKK460NNkyx59kliodDwbsDronJcssB44tUK6Tdb1N+/ir49vKUk
-	 uK8eIA9Z1QHdqTWulKJCCrqHqeEbeaWkg7B02Csc8xebN/yhGYd9ZqbRqgm/ed/aAQT43
-	 5smYcxJypgA9N4gzTjD+Vpis58Ju5ljgiA2cifuDWuArGJ9pKzrdQMIgkNNb+i+bx/s5p
-	 aDe0HPSi37O8CTAvn7pVcGsPc6HyBuzhF3/XvnB/OTVi/Y0khMVW6pfLPBvJXqy0o6w==
+	t=1796679735;
+	b=gWBuH1vobRfuTXnBvoRYRUjS9xiOPBBHeyz4BGjgJlAp0//r5SY3M5ZhzCVLmvs1URWu
+	 PvDA3hbqPlQrAZW1WTbCT5KVrSjIsWk3aHxO8rI46MTswsOFLC9KTjiLIgx4AEJQHRw9D
+	 Q1oFRisDpFwgy8Ss3p8g9z5ZcS7SVcbx15NEamOmMCgX8sHa7JdNKQY9OMkf5pIAVVaMm
+	 HT2F7aQOb3SQGsqlTQrVeeXgWfuC9uTjlDXfmaN72D9i/woHkY/nOOd3TfQW66gcMhBvD
+	 Fyb2aQw8soztd0DnM/EFcLlZFXAaNUkkDHpy81UOYT8slj458Gs1/4lLH4rBfy4e/5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679314;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1mHwdu1foY3C3i6ElvsX0viZwK3+A524WiE+Otnh5Ho=;
-	b=LSkll5tmLZ8j6HTmGaUmA8soFl/HD/oZ9Ly7ug8Pmr/lAGQD25XBNawx84GMfffAqIk5
-	 sYhJr1lnmkwoYm4RMVI9l1uPvpLGzLP4x8HzvG6Md1zNdpWy18SsDFXxHmqWVt5hJ/1PP
-	 7Dk8pAY6UDflK42NSNphq95j/QLgzAraI/J478oUlz4uxFVtT+G0vyHRbyIIT8gflrDnV
-	 O+vf9rnhl0kqCSgKbDzA/hIhSpvrVNI/YLkG8TFV0Kb7NsVVAHI99GKgZXl0UQlg3c48y
-	 5D2a18Dl+VvUsB/J6/DQzjooLw1laZu1YsTy4pE1lThSnF5cmNoP9IjT6IctvuFhwMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=W9IfXNLB3m+dEFu6ocMZ+yJVRf4y84326QtVhoQ9kOc=;
+	b=djvVmI1IlpmtvK4TPeuw/ZpE35THEco1pA6EY1EOQ2DNC+R+ziPcHqLWYtY0QPCau1yr
+	 Pyasavjugblc6OwLGpJdK1g18TVIT/s4UbpPJNrDWypjrhjSOAcobvKgshszcs+rw06tq
+	 ICJLU9Ab4WzoANaLVEWFUr8ESWu8TaVEtmPscY53Yq4fjcYaancMkLSZiarxCkw8MTxOP
+	 jlMupkuY1SPilBmJLsf4Cgb2lmb2FEZaU2NIo0eqfubtmOtwsIGdrrSkDDPNgUCsVAJ31
+	 Dwpi68q3r4LXzpNTdW1Pl47HDDABho3oIpU0YNWGL80F6cJnUy+5UYgv6y6f57PzRkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkp5MEWu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NJlcf1ur;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB4F606A31C;
-	Mon,  7 Dec 2026 21:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32828606A334
+	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 21:42:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32828606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkp5MEWu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F981F00936;
-	Mon,  7 Dec 2026 21:35:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679314;
-	bh=1mHwdu1foY3C3i6ElvsX0viZwK3+A524WiE+Otnh5Ho=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jkp5MEWuqwr7V0U2tJelcEXhbO1s/9YDH2vdFicH116g429a02g8xubm1EaScymDp
-	 pUxFDjMDrDF0Z0MC4dqcNDHHpBaW3wjFyI1bXFCqG6DjlTLQQoB2eqTOL76KIRj58Z
-	 sEWdbtkLFUi7WN5dWUzG79AevlsuUF4jjzQedL9MB+FHQPKdPeYNIAmk1ZF36ITYWw
-	 0tBf31H6jGo4v+1bJzXonUnJliCV3/o6Td+7uyFXqnB0rSnQxIakLe0f5Yzsx3bAfs
-	 CAJSOcx4gE4ifkTI/mVkbW4Cz6B36SHUQJDXlauV19sqY6S4nyd+aAHVZ9mzHHEvph
-	 CC729ZWYUTQEg==
-Message-ID: <sashiko-outbox-255179@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/19] clk: mediatek: Add MT6895 camsys clock support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Letuchiy" <asalde.le1@gmail.com>
-Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207-clk-mt6895-v1-16-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-16-50b3bea13c96@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:35:13 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NJlcf1ur
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so30396365e9.0
+        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 13:42:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796679730; x=1797284530; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=W9IfXNLB3m+dEFu6ocMZ+yJVRf4y84326QtVhoQ9kOc=;
+        b=NJlcf1urInezxL6lICZgeGu9a5CEKEbXbR05eF6ZyBnqkhQNKZJDyRDwMY3VC1z8Ug
+         tWe5NP/MMa6jpapfw2P9a7tcQ2Bik4l8bE17qGYbj1eiL9oHkWSNj+aa4OZKfseepH5F
+         i3jwOWqlirBotd5/Y0Va2QrK2X5VFdC8Qa8xPi18btcifrVxuNenFOdKvF5n+GtaEsip
+         EvmgFMWIgAT7wWknv5Ibo6vc+I0/4EETGLuq5h3FQNGIdSrJKcPvi7ZRHofD4LupyFT+
+         AbARdabN4U6UpklO8yxV2veyv2Bu+3uXjXMEovMX4QAHI2Fb3qO+cJAXjO13Txa8rXS/
+         cQgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796679730; x=1797284530;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=W9IfXNLB3m+dEFu6ocMZ+yJVRf4y84326QtVhoQ9kOc=;
+        b=Bj9+jjc7m0Ox/bzdPzICI5PbgEZg2ue+MvcAntZeioLS6xO44vucjiGQ1d1oZOUTzQ
+         CtjEAuSlkW5+k5heKF04U+rRB6VXD8E5qI3UvJnj0PF+QmGARv9JNf90DYWRENUpqaVh
+         sNPLQSuH14EYWiMl4FlJw/oDaDSi6zli5E2PVT3uECH0q9aXUL3G57bZ1TAe+/sTVp9a
+         1XDI2FMPCjOJ4kFgrSyEOQEb7tz20QrMH7WYtdPGwIAvbfvxa5apRuXv2ceWXM806b7I
+         mGW7O6fCdM3UORzd8XQ16T8pY3eOy8ZHNBVT2dvWfkitFANwWGBPfo3CI7u23LLr90VN
+         gNHw==
+X-Gm-Message-State: APuU4Z+i+dBQKqgBbRa71RETn9UPRUQzEUG+iWfdO/sy95DBC2YKQiWw
+	VfVJRaMFbeDhGlP2wwsd3yHRNmiAwm/EY0uL0YGmP2uJ0ChafHrIDW04iCPFZH5P
+X-Gm-Gg: AZFdTZcYTQ6c83Nn46PcC+y2k3p3nsJeYVB5JMQgVm9Y2Z+VwDN1DyMUT3gZAmpiPmc
+	j31yZYySlmA17RW06VfQYOJh0msTKaqgtjQ1dMCotGMjQy5n3X1cTwStJ0f6n3TGG72EWwwf8Xn
+	Vn9+XtjwF+cl4fEUBVZCoBawm/9+xspknKTQ//nSkhazmrHPpsPGo4T7UF/40GBXfDDUpfkK32N
+	ka32lCPJg22K83NDd2bYHiuIef7UqvhYhEkWExNh32R8v9TRmU181WxTqZgy151a5awryMsl3St
+	w7xbfxDbcgD3s+FJ5nyAk2rnvWZ8Xf78pkG6fyb3ff5pNS6591aPfcoKchWAkrfQYABPuphtoT2
+	C1HP+/Sx+i4D2BnJJN0F5WFzcjldaEbcDHMREKnGaau8J4zcuZbL1bZsHWEmT+q9jxhEKZnCXSh
+	+e0muWTQTfpxc6zZf/hkiseIcjXwdljIWJHj1+/CLqGrKGOSnZw6p20dThbe2s1ebQm+r4C5KhW
+	KVIV6PnRfHv2Az8tukRlWQQIGajyYr8zy9dg7uADVrYOt+aexHnKX5p9I4XI3JuGcG122ca8YwQ
+	Q/qUdIWvwezAqU01yVBVs5huypkq2Zhn8YKjc4EsBl52a9FuOIHxOdZucZgG2LftQU2nz32C
+X-Received: by 2002:a05:600c:4f84:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bbeb8d0df0mr247441775e9.17.1796679730368;
+        Mon, 07 Dec 2026 13:42:10 -0800 (PST)
+Received: from [192.168.1.100] ([2a00:1370:81aa:2314:1396:2b87:c9e9:eea6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c3b1easm19507385e9.10.2026.12.07.13.42.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:42:09 -0800 (PST)
+From: Alexander Letuchiy <asalde.le1@gmail.com>
+Date: Tue, 08 Dec 2026 00:42:04 +0300
+Subject: [PATCH] clk: mediatek: Fix memory leak in mtk_clk_register_mux()
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,68 +88,68 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-clk-mtk-mux-leak-v1-1-9ae8484523f8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNz3eScbN3cEiAurdDNSU3M1rVMNDAyMjAwtTA3NVACaisoSk3LrAA
+ bGR0L4ReXJmWlJpeAzFGqrQUAKKOZ3HQAAAA=
+X-Change-ID: 20261207-clk-mtk-mux-leak-9a0220058750
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Laura Nao <laura.nao@collabora.com>, Chen-Yu Tsai <wenst@chromium.org>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] clk: mediatek: mt6895 camsys gates access powered-off MMIO
-  registers
---
+When a mux uses the hardware voter ops but the hardware voter regmap is
+missing (e.g. the "mediatek,hardware-voter" phandle is absent from the
+device tree), mtk_clk_register_mux() returns an error without freeing
+the mtk_clk_mux structure allocated earlier.
 
-commit 8b02d5c693575bbaa2bd51d755fac4fce12f017f
-Author: Alexander Letuchiy <asalde.le1@gmail.com>
+Free clk_mux on this error path.
 
-clk: mediatek: Add MT6895 camsys clock support
+Fixes: be8999925937 ("clk: mediatek: clk-mux: Add ops for mux gates with HW voter and FENC")
+Cc: stable@vger.kernel.org
+---
+The same leak in mtk_clk_register_gate() is already fixed in
+linux-next by commit 187ab4ed5c13 ("clk: mediatek: Fix memory leak in
+mtk_clk_register_gate()"); this is the matching fix for muxes.
 
-This commit adds the clock gate driver for the MediaTek MT6895 camsys
-blocks, using CLK_OPS_PARENT_ENABLE without runtime PM.
+Build-tested only (arm64, W=1); the error path was not hit at runtime.
+---
+ drivers/clk/mediatek/clk-mux.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> diff --git a/drivers/clk/mediatek/clk-mt6895-cam.c b/drivers/clk/mediatek=
-/clk-mt6895-cam.c
-> new file mode 100644
-> index 0000000000000..b4548b1aaa260
-> --- /dev/null
-> +++ b/drivers/clk/mediatek/clk-mt6895-cam.c
-> @@ -0,0 +1,192 @@
+diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mux.c
+index 5f4b07e7c757..d4c23a8ec510 100644
+--- a/drivers/clk/mediatek/clk-mux.c
++++ b/drivers/clk/mediatek/clk-mux.c
+@@ -290,10 +290,12 @@ static struct clk_hw *mtk_clk_register_mux(struct device *dev,
+ 	init.parent_names = mux->parent_names;
+ 	init.num_parents = mux->num_parents;
+ 	init.ops = mux->ops;
+-	if (mtk_clk_mux_uses_hwv(init.ops) && !regmap_hwv)
++	if (mtk_clk_mux_uses_hwv(init.ops) && !regmap_hwv) {
++		kfree(clk_mux);
+ 		return dev_err_ptr_probe(
+ 			dev, -ENXIO,
+ 			"regmap not found for hardware voter clocks\n");
++	}
+ 
+ 	clk_mux->regmap = regmap;
+ 	clk_mux->regmap_hwv = regmap_hwv;
 
-[ ... ]
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-clk-mtk-mux-leak-9a0220058750
 
-> +static const struct mtk_gate_regs cam_cg_regs =3D {
-> +	.set_ofs =3D 0x4,
-> +	.clr_ofs =3D 0x8,
-> +	.sta_ofs =3D 0x0,
-> +};
-> +
-> +#define GATE_CAM(_id, _name, _parent, _shift)				\
-> +	GATE_MTK_FLAGS(_id, _name, _parent, &cam_cg_regs, _shift,	\
-> +		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
+Best regards,
+--  
+Alexander Letuchiy <asalde.le1@gmail.com>
 
-[Severity: High]
-Can clk_disable_unused() and clk_summary access powered-off camsys MMIO
-registers through these gates?
-
-None of the eight camsys descriptors set need_runtime_pm, so runtime PM
-never powers on the camera domains or guards clk_core_is_enabled().  On
-boot, clk_disable_unused_subtree() sees CLK_OPS_PARENT_ENABLE and
-enables cam_sel or camtm_sel right before calling clk_core_is_enabled().
-
-With the parent mux enabled and CLK_IGNORE_UNUSED unset,
-clk_core_is_enabled() calls mtk_cg_bit_is_cleared(), reading sta_ofs
-(0x0) across all eight powered-off camera blocks and risking a bus hang
-or SError.
-
-If a powered-off read returns 0 instead of faulting, the active-low
-check reports the gate as enabled and writes set_ofs (0x4) on every
-gate, while also cycling the HWV-voted cam_sel mux 50 times.
-
-At runtime, because all eight camera blocks share cam_sel and camtm_sel
-across separate power domains, reading /sys/kernel/debug/clk/clk_summary
-while any single camera domain is active (or during scpsys_power_on()
-before the domain powers up) also reads powered-off sibling blocks.
-
-Since these controllers cannot use runtime PM, omitting .is_enabled so
-clk_core_is_enabled() falls back to software enable_count would avoid
-unpowered MMIO accesses in both paths.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
--v1-0-50b3bea13c96@gmail.com?part=3D16
