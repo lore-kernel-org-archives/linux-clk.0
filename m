@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646117;
-	b=IrDx3s15EOBboi27hpHjdu9CyUyO6MnSvmlRdEP+BZGvrNqNUWJLy2Pr+Ap6PHVY7KFG
-	 doU9D4joer2258SG+VbfgR5OuercdUM64DCrn4tjbBT0l7O15OYINgpe+jXWpljMRs1Ll
-	 sMzDRvfnEFPLLW2ZlEvL/eUzp9Sbr2PmKiLZPnizn2GYJF8fm/TkUgFJG0LtugmMCJqoe
-	 VUtu0BJQ+CmQIyWRvPU1PsEdjoOkJBlp6QNCvL9YJ1MUe7pvUp0+qTpaW3dgtleXn1nHU
-	 FCdElNQx3o/4D4HV8tmfIbskdMbOR7jwOcLy2SZxbPdCRWl7VAeSMyLq3rMxMiFvI/w==
+	t=1796646961;
+	b=FO1OEGayMkpKgz2BmpxEoqQbgMCHBnwVemXxUowy3DO5mJXdzxD7+t7QjWtfGGCn7VKg
+	 KGb1Fnu9832hkttt63+dEAT2ZXrew8qY6y8UVy4WJcFGM3PpBHRtbVtk3aB/EKy0X9iLh
+	 KA9w/Fy5QRXtAxu65FwYR+/rTbyTUT4Sm2n/tAaCHavKfiyGyJFC+3Qd6Mu4MlG/jhP0u
+	 5yNG0tGkafWAjuXSJWATrc1W3We4vdJX9a3Ezcds2tgPV8yjLd++XUb/p6Wf6+CyqfTs8
+	 Icr93RnrPVNEdQBc/q4Nh4OHWXtBZHowRNRntOmB6EnakFQx22kDaa2A0AmaoOhoHfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646117;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=hIOYWhc8LTb2RaXmYESgiQY2IAo/ol3iPh2G6z3/LC8=;
-	b=kk1/OMvsl35AqITxeKHBZZfvn3YD9o8s8VZ0Fa8C+kjrQ4pHFZpMuqOlqRB8v7XpwRXz
-	 Q+Eiolwfzr7gRZweWXsuN1gpUgTB7kFkyE8D6RsyH+S+XCliA3FuKNi4srvfriBJ8n6ym
-	 r3SEXJxuehVbEoxJvFJFWfFbDbZ8cAPxPULjMCzUBejj6hGEn1/jueqe4XNAxJfamOWDu
-	 UHcSEtNClSIW3x5JxYUubWq3H/FgpX7myHLSJikHqregzdzoM+82hfRD0krU0qXp3p0l8
-	 dTVIaXx6jQYhb1peAR6+vQ5t+KPf1H8lEVqFMtZHPnWReCmZUWU1hjLVe/BeTwJKP3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646961;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=qxFqnBYRuLPNsUT3gHFtY6f8/RDIT1sjULaIMwER48Q=;
+	b=Tl97OUXBBX3D8/HQlxtbvjmVDfXmqoxgArUiaE8clDrNF4z9ov89ULzrAcxtWn3HTz2v
+	 icnV5PxWjKIJC/y+iux0G2ZgFWBg2SUCS0HKAzt1IUjkzKuEfIOJlCDTyg/WUSj2DrKUq
+	 PT+AOUpXYYscf2z2GrI+YizTPE4yYZQZOTCQxn6trjR+h/DgpJqAqrbdLj0o8c4053iuY
+	 wA8W9jucOPYj5l85F9e553G+Nv+Fhym5zxLcDqcFPRLZP2UP/6HEIIhxNxh4wvT6Pjv6q
+	 2pkBfs6CZvWJj9dW5O3xZ32GUvitqllSNxlfkBoXpBjWREJ54E5nKGyB2jjFXvaffWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=thorsis.com;
-	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=gqe+ukyc;
-	arc=none smtp.remote-ip=217.92.40.78
-Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tav3irKl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6064606A336;
-	Mon,  7 Dec 2026 12:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6064606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA29C606A31D;
+	Mon,  7 Dec 2026 12:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=gqe+ukyc
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 934491497C18;
-	Mon, 07 Dec 2026 13:21:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796646121; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=hIOYWhc8LTb2RaXmYESgiQY2IAo/ol3iPh2G6z3/LC8=;
-	b=gqe+ukycTa6MsiM9kbz3zOX+YEr6FQwZbpf6nai98d812KMcAoBYV56DxZ6XO6hw4imsbK
-	uPekf6HPm76huGiJGh1epbQ19XInz455FHfDLm12E/osUCHlEZgA6Y2UhKNnMlIpgNGHcT
-	1WYskzTNQAOY2jXsdCqKGoDsKYWK1cWPcdk6Knog+SnG5ZPyf1jRBWQ4na3KQ4toV+bQPn
-	rSqFWT6pXdrOT36J5SP5zWfUtihYtK10e/Xmq7e5xe1mqeOS11a9iyIXt32ya7iikWGrQh
-	vsYTM8iy7aCZldblcLF5pvFN1MbLQOhPTBYJ+KRRiCXP16xDAYgx/rLmza7PIg==
-From: Alexander Dahl <ada@thorsis.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Ryan Wanner <ryan.wanner@microchip.com>,
-	"Rob Herring (Arm)" <robh@kernel.org>,
-	Claudiu Beznea <claudiu.beznea@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
-	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 16/16] dt-bindings: clock: at91: Remove old PMC definitions
-Date: Mon,  7 Dec 2026 10:15:42 +0100
-Message-ID: <20261207091603.37152-17-ada@thorsis.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tav3irKl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8101F0093B;
+	Mon,  7 Dec 2026 12:36:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796646961;
+	bh=qxFqnBYRuLPNsUT3gHFtY6f8/RDIT1sjULaIMwER48Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Tav3irKlgJLUr9S/dUOskCQXq2KQpyRZBa4cZ/+cspUpunJsuaND8ZWBD1GcW924Q
+	 pWYbfkWS4m8jW5gfDLGlyi3fl7baqKqqFAU6iGpcteXUPugcdBEsJ0SDK4IImR2f4G
+	 1x5uUbVwLE91rD5RESfH8XQz7cPam/zoLWCRj6E+AmfVdP6iaM690sLmt+DdtW7dqk
+	 Gmyxb2MxOi0e2d+JvLSrw18nNq4gCXzqS/qf81pNo4A9ZcpzWRUC6olpdZAz5xAQ8c
+	 M39QmU6gosvhTJxZj39kc0J/UY7F0uXsvdSaGON1ySNZK/d25vwJim7QHMcMSVsKJP
+	 MP0EZ2poDTHoQ==
+Message-ID: <sashiko-outbox-254030@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 02/16] dt-bindings: clock: at91: Split up per SoC
+ partially
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Dahl" <ada@thorsis.com>
+Cc: =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJ?=
+ =?utf-8?b?Q0UgVFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>,
+ =?utf-8?b?b3BlbiBsaXN0OlVTQiBTVUJTWVNURU0=?= <linux-usb@vger.kernel.org>,
+ =?utf-8?b?b3BlbiBsaXN0OkNPTU1PTiBDTEsgRlJBTUVXT1JL?= <linux-clk@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207091603.37152-3-ada@thorsis.com>
 References: <20261207091603.37152-1-ada@thorsis.com>
+ <20261207091603.37152-3-ada@thorsis.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:36:01 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -74,73 +63,91 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Those were split up per SoC and are not used anymore.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: usb: at91sam9rl-udc: SAM9RL PMC macro in SAM9G45
+  example
+- [Low] dt-bindings: clock: at91: PMC schema omits new per-SoC clock
+  headers
+--
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
-Signed-off-by: Alexander Dahl <ada@thorsis.com>
----
+commit d51f73f64e836eaf099a70e2bf2dcf9fdb967376
+Author: Alexander Dahl <ada@thorsis.com>
 
-Notes:
-    v5:
-    - Add Reviewed-by (thanks Claudiu)
-    
-    v4:
-    - Added Acked-by tag (thanks Rob)
-    
-    v3:
-    - new patch, not present in v2
+dt-bindings: clock: at91: Split up per SoC partially
 
- include/dt-bindings/clock/at91.h | 32 --------------------------------
- 1 file changed, 32 deletions(-)
+This commit splits the core clock IDs from dt-bindings/clock/at91.h into
+13 per-SoC PMC clock binding headers and updates two DT binding examples
+to use the new headers.
 
-diff --git a/include/dt-bindings/clock/at91.h b/include/dt-bindings/clock/at91.h
-index f2a7b7d39c0d0..ebc41cb4edb92 100644
---- a/include/dt-bindings/clock/at91.h
-+++ b/include/dt-bindings/clock/at91.h
-@@ -14,38 +14,6 @@
- #define PMC_TYPE_GCK		3
- #define PMC_TYPE_PROGRAMMABLE	4
- 
--#define PMC_SLOW		0
--#define PMC_MCK			1
--#define PMC_UTMI		2
--#define PMC_MAIN		3
--#define PMC_MCK2		4
--#define PMC_I2S0_MUX		5
--#define PMC_I2S1_MUX		6
--#define PMC_PLLACK		7
--#define PMC_PLLBCK		8
--#define PMC_AUDIOPLLCK		9
--#define PMC_AUDIOPINCK		10
--
--/* SAMA7G5 */
--#define PMC_CPUPLL		(PMC_MAIN + 1)
--#define PMC_SYSPLL		(PMC_MAIN + 2)
--#define PMC_DDRPLL		(PMC_MAIN + 3)
--#define PMC_IMGPLL		(PMC_MAIN + 4)
--#define PMC_BAUDPLL		(PMC_MAIN + 5)
--#define PMC_AUDIOPMCPLL		(PMC_MAIN + 6)
--#define PMC_AUDIOIOPLL		(PMC_MAIN + 7)
--#define PMC_ETHPLL		(PMC_MAIN + 8)
--#define PMC_CPU			(PMC_MAIN + 9)
--#define PMC_MCK1		(PMC_MAIN + 10)
--
--/* SAM9X7 */
--#define PMC_PLLADIV2		(PMC_MAIN + 11)
--#define PMC_LVDSPLL		(PMC_MAIN + 12)
--
--/* SAMA7D65 */
--#define PMC_MCK3		(PMC_MAIN + 13)
--#define PMC_MCK5		(PMC_MAIN + 14)
--
- #ifndef AT91_PMC_MOSCS
- #define AT91_PMC_MOSCS		0		/* MOSCS Flag */
- #define AT91_PMC_LOCKA		1		/* PLLA Lock */
--- 
-2.47.3
+Link: https://lore.kernel.org/linux-devicetree/20250207-jailbird-circus-bcc=
+04ee90e05@thorsis.com/T/#u
 
+> diff --git a/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.y=
+aml b/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
+> index cdbbd17f80363..1830de139129c 100644
+> --- a/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
+> +++ b/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
+> @@ -61,13 +61,14 @@ examples:
+>    - |
+>      #include <dt-bindings/interrupt-controller/irq.h>
+>      #include <dt-bindings/clock/at91.h>
+> +    #include <dt-bindings/clock/atmel,at91sam9rl-pmc.h>
+>      #include <dt-bindings/gpio/gpio.h>
+>      gadget@fff78000 {
+>          compatible =3D "atmel,at91sam9g45-udc";
+>          reg =3D <0x00600000 0x80000
+>                 0xfff78000 0x400>;
+>          interrupts =3D <27 IRQ_TYPE_LEVEL_HIGH 0>;
+> -        clocks =3D <&pmc PMC_TYPE_PERIPHERAL 27>, <&pmc PMC_TYPE_CORE PM=
+C_UTMI>;
+> +        clocks =3D <&pmc PMC_TYPE_PERIPHERAL 27>, <&pmc PMC_TYPE_CORE AT=
+91SAM9RL_PMC_UPLLCK>;
+>          clock-names =3D "pclk", "hclk";
+>          atmel,vbus-gpio =3D <&pioC 15 GPIO_ACTIVE_HIGH>;
+>      };
+
+[Severity: Low]
+Should this example include dt-bindings/clock/atmel,at91sam9g45-pmc.h
+and use AT91SAM9G45_PMC_UPLLCK instead?
+
+The example node describes an atmel,at91sam9g45-udc device (matching
+usb2 in arch/arm/boot/dts/microchip/at91sam9g45.dtsi), so pulling in
+the AT91SAM9RL PMC header mixes two different SoCs in the same node.
+
+> diff --git a/include/dt-bindings/clock/atmel,at91rm9200-pmc.h b/include/d=
+t-bindings/clock/atmel,at91rm9200-pmc.h
+> new file mode 100644
+> index 0000000000000..ab0d0d7a3b655
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/atmel,at91rm9200-pmc.h
+> @@ -0,0 +1,15 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
+> +/*
+> + * The constants defined in this header are being used in dts and in
+> + * at91rm9200 clock driver.
+> + */
+> +
+> +#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91RM9200_PMC_H
+> +#define _DT_BINDINGS_CLOCK_ATMEL_AT91RM9200_PMC_H
+> +
+> +#define AT91RM9200_PMC_MCK	1
+> +#define AT91RM9200_PMC_MAIN	3
+> +#define AT91RM9200_PMC_PLLACK	7
+> +#define AT91RM9200_PMC_PLLBCK	8
+> +
+> +#endif
+
+[Severity: Low]
+Should Documentation/devicetree/bindings/clock/atmel,at91rm9200-pmc.yaml
+also be updated to reference the new per-SoC PMC headers?
+
+Its #clock-cells description still states that core clock IDs are
+defined in dt-bindings/clock/at91.h, which leaves the provider schema
+stale once those IDs move out of at91.h and does not document which
+header applies to compatibles sharing a family header.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207091603.3715=
+2-1-ada@thorsis.com?part=3D2
