@@ -1,124 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663072;
-	b=g61WkT+uXaMU3L4BRF0EO4P/+tsIlh1Av7L0667lUPEsih8f+elFr9RIlkwfSqlvyT+s
-	 r+g0NO0qZMDe+4/8UMMoLJDOTAjJD6RzLRtIKqIVDHZ6LFQ+ZK380USC+6J9wqVHo1jb1
-	 5AfiNBQ95mjUQkZEvbIYVIBh0EJaMAiAhvV//NItI2orjNc11akrZhs5pGHny3yN2ffMZ
-	 EtrQijPRCvlighbbBp1YhXcqx4BNBYAiwqJTg3KrMQMAbQ+EqNKswlRHoNh3BE2HiZAN0
-	 kGGrX3CQzXRzvGs9Bk1nBZ7NfzCyVjPFv0qApxc1BcSEf1uPlD3H/lgQnz70U/a1IXQ==
+	t=1796664195;
+	b=kvF88kJfN3ldqT6GIk6hVp7LppoYCEvWxRQkUq+R8aSi9N60B6STdeEIh3r1fwx/j8X7
+	 L8uD/LJmhIylm5quNgnAU7LZNeVMfujdWGEXJal8IHB7VSUy5IP/r5bpJdVuoH15ZdzNB
+	 sNEDWLh9j258SwzyIV/ua7nwswL4oWD/CayGItMBfEVk0GaTOLxetLD9tyB54MlodKwdt
+	 RyGJqCs/vNbF4yx8fuRt/0E1op0NMFSu4keMjRqra96UsRgdY9YKACdoU0y2RnZ58ksOi
+	 ac61/BQjCPOZwimbINZP2fLSWaetKAPytJWJLWsFTEzshz4XxbAhr64Lb7w6WaEq6OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663072;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
-	b=SXwdRZsFuZTQIZJRVqMY1GVF23lC8JG6N+n/vm8NrtxbAqGdCeumu1RC87C9EQh3bZWz
-	 IZu//NLUv8qhgyuZ0HA0rTiNxqEmtwdMgRcLAdmgzVgBnFQEX+sxu88J9xlC0lG0i2MEM
-	 APvmlv4JTy3jLLmB9hro+RlPVL1MsXmWCL9Mal68ty+orNyajecUp56zAZn1qXKSLmZP9
-	 LECAuBPqdeAg3ETqtezThc9Yrzn41aXC08sOZCQ+TI2QOYoa9lfeSFsaUdR2z9dR+O5Am
-	 o1icCV0FSfLltQ/5BwL6y6JAQZEep+UF9s+Xir7vECg0fJZBNZXe9SczvBlsv8l07sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664195;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J4NTpMsNP1XmhhVJZdozzpWGDDct8bbn9IrPzYYvE6Y=;
+	b=kHePyOgBBOWwj9y3wgjRU/LqKE+ATo2/E3JJx3cq9wT/ymg7qAUHbtwYt+kBStQHbEQC
+	 eYPTQbf8KRphXJL5sAODo4pxjXvqTl9EIfPUgmj5NliShliXWrBjJp7jjhnBXZYbGPgvT
+	 G9Yhj2pTNH5znmznUvTgC9faV91oxKIRaM9CrHlZMXB9RlDX9/OUeEmCGU9MlITNN1onq
+	 WIP5mnZe2bbzmT2gN2CDo69/WM92pZU+H9R6n6JfCp0GZOtzOC/jaNKP/o2WKXYhrNBDw
+	 PPUbS7If8/pyUCLDLSAKGQgzuWWJ1YN9sFTzAJiHgEFm/PtS00f7PBrjaxF5SwYlKvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tr/LTw7f";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYQupW77;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14D8606A321;
-	Mon,  7 Dec 2026 17:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14D8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA71606A31D;
+	Mon,  7 Dec 2026 17:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tr/LTw7f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796663072; x=1828199072;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
-  b=Tr/LTw7fqd82q3c8RkqhEUfoW5S8NY4GvZBSkQSADUjvsS3QziE/b26u
-   YS23qO80IIwpXkNAHypFRDmGlOsaOlvNdZbfN9lvx+qKK5hCxf/mBthsn
-   OHm/XJcWC+0rVWieFW9KO+8/brdxc5JkqJBxPdX2hkJXkEVSYQS/iAHJo
-   j4P4JZXa1dp6x3JHslk79NIN9uo9ibmmyVaxDilSSLNa7P19gOEPzz2aG
-   M+SyCjKwEvs2kryQaKfQ4E6KdiQV4V6O0FFS6++uxwJpUC00067X7C86a
-   5FCaGkfN34Iz3tywFp9M0KZxBYXwFIHozdm2HsLU7vTrFBMM/zm1XCVpO
-   w==;
-X-CSE-ConnectionGUID: 63IHNrd9SzuJapXsgz3yFw==
-X-CSE-MsgGUID: xmbp3Wq0SQCmvPV2Oh/dvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5587225"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5587225"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:30 -0800
-X-CSE-ConnectionGUID: NfqFSi6kTQC/tRPKcqbcGQ==
-X-CSE-MsgGUID: MVyeJrdgR1ChdIW+ElPIHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14855967"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:17 -0800
-Date: Mon, 7 Dec 2026 19:04:15 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYQupW77
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10351F00936;
+	Mon,  7 Dec 2026 17:23:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664194;
+	bh=J4NTpMsNP1XmhhVJZdozzpWGDDct8bbn9IrPzYYvE6Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DYQupW77eqgpn+R2rKUu8dg3CgE4J2k4Z1gXM7LYisdJE5QdsCUPQ7KVqJdXVDKtt
+	 Yii80FZg0M2CoR6JfIwt/ECvyN8pbTJiLqIXhllNQpVediC9ihT+QQvmFwsnB1sXtw
+	 rej0e40caG08+lCK1qz1yuiObiCAADL4/0mrGQLJI69Sy6/sOF0HsKGTvV1YlUyzJs
+	 tntjpCONAXWksmcQbesjQP1djaOY8y4TBQkL6MG8kH9w8jhaJS7/pMJCV1c2xhHRQ3
+	 n1HD5j+OzNmIGMblAqslj2oOOjTJs/oAEvN9QGJqojVHaGeQIHFYddFlWgAHwGq4kW
+	 eofGlLDHVvzrw==
+Date: Mon, 7 Dec 2026 11:23:12 -0600
+From: Rob Herring <robh@kernel.org>
+To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Taichi Sugaya <sugaya.taichi@socionext.com>,
-	Takao Orito <orito.takao@socionext.com>,
-	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Martin Tuma <martin.tuma@digiteqautomotive.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-	Mengyuan Lou <mengyuanlou@net-swift.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-media@vger.kernel.org,
-	mfd@lists.linux.dev, netdev@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH RFT 13/19] mfd: intel-lpss: Pass struct device * in clock
- registration
-Message-ID: <axbnD3-T2KRrQ0m6@ashevche-desk.local>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: clock: qcom,sm8450-camcc: Require
+ required-opps on SM8650
+Message-ID: <20261207172312.GA1016676-robh@kernel.org>
+References: <20261125205417.1437355-1-vladimir.zapolskiy@linaro.org>
+ <20261125205417.1437355-2-vladimir.zapolskiy@linaro.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -130,21 +72,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261125205417.1437355-2-vladimir.zapolskiy@linaro.org>
 
-On Mon, Dec 07, 2026 at 05:40:50PM +0100, Konrad Dybcio wrote:
+On Wed, Nov 25, 2026 at 10:54:16PM +0200, Vladimir Zapolskiy wrote:
+> SM8650 camera clock controller PLLs are powered by MXC rail, CAM_CC_PLL0
+> runs at 1200MHz and it requires SVS_L1 level of MXC rail. Without
+> required-opps property the MXC rail is voted at its lowest level only.
 > 
-> Clock registration functions allow the clocks to be associated with
-> their provider, e.g. to track their runtime PM state. Pass the nearby
-> struct device ptr to enable that.
+> Commit db30c1160ca5 ("dt-bindings: clock: qcom: Drop required-opps in
+> required on SM8650 camcc") dropped the requirement, because the lowest
+> MMCX level is sufficient, and at that time the MXC power domain was not
+> described. Require required-opps property on SM8650 again.
+> 
+> Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+> ---
+>  .../devicetree/bindings/clock/qcom,sm8450-camcc.yaml          | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
 
-lpss->dev is physical device, so this looks correct to me.
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Please merge this with the .dts patch or make sure the .dts patch is 
+applied first, so we don't have transcient warnings.
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
