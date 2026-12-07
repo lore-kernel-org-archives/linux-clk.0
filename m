@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660908;
-	b=VYXo3x/096cHDwpDkuY6wZqj/VDHWI2GXMJqFAVJceMt9Ne2oWsoBBT0ZJfaLa7lDg9V
-	 PKXAYpDft5HEURUCqg5EP97vyVlXiWDayNuUnscujHeEe2kYLCSt9xFIkwQpeY4jQ3CBM
-	 4ymh8wfcnY2ulx3ISGDJCAdn+7p2xhX01XKvk/3kSYHf50luW5tjPsEGgCf0XZCi0vgcw
-	 Jk4NsExTRoOr6pl+z702fzFno+yx2D4X1ShdGyDAyDXDIfX+10TIvuWfI5Xs/aP+upD8O
-	 nqkuSg2pUhNMo59+xH/k3nfY5NOtvatYAxaILdSPjuf6fMnLVjHsFo3rS66fOIW2+MA==
+	t=1796661064;
+	b=JXvRN2UHvUyPHUcja1ck3+0S8oCEP8sPfiI6xk0wm2v8BqDshh3/ZdfOA3mruwp21E37
+	 mEFa57D13l7glW+WWcfBhjJ+pb9N7hd3oM7kubhHIaOCAIwHhrNWa68i1vN7iKYJX9ZPt
+	 bs52wpJCFX9n56WKOsXsiAwrtItSQ4D7MUx8mDArg2/ZGbfUQDYTX/7/Pna8wcF2hu26j
+	 P3zgZJw4aK+iRXUwBaGHxDNc6V/D59qrxbv3oRa1aX6SRCO80Ma44f974Q8aJ2q9ydqJc
+	 +Xkmsh7DmklSaQQlnrSPVzYATdipqrK6MlcircAKBuk9fHxcLvFulym08EQsbJnTZnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661064;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 User-Agent;
-	bh=Iqn+a0sbMybn7PSFnsry5hH6b1qAuVu+3g066YqB5NE=;
-	b=VkRXC36/lACWVswvrwyK8cShkt2JEjp87o8kmvrjzdRQp4wRzpg7x+TLE5W43slAfq48
-	 niy4DdC9L+9sAHj/Detlsc/t0SKZOpWvmF7n7a3xkc0t3Mj18lTyibg8YZTTgmQSQe9E2
-	 5wNMT/y3CLZh5Uk4/xGrzqgFF0CVA1UCnFDDCwKkQz8vSV4xWuAmG4VC3crZej3Jx78p7
-	 MIONlH8ljnd+O0d2v8zEL4leqkTuWvYlaIq6BKG475Y2VkovYcJv+E+80p0mv8s6uO9D3
-	 nLOhP5KieIPhqPOwinCiFk5LO4kW6tkGQfuptOKbZasoRqE5+sikwLSfP39oh+zMYdg==
+	bh=6G2I3D4FNYrbJQHxbCnOIwdpWWwSRkOFRmSTDjY2o+A=;
+	b=coXJnSwrmZpxrOAcR0VS3PpENt8/4OfSRw2nILv1hyqrv7vtk+ED6nPnSIrThP7Z7AJw
+	 Jrz4RIYsCSGSEHKs5zZZ3d4TF6LnPasDrD/tiyUMRsauD0bvl9Q1bfHPPR4QXbhzm+AFQ
+	 r447Y032jxERWcsjKPqnp5Oth31kcFsOqAzg5zO/1CaCxHp/OYaBtAEduRTvLDF92kvQ/
+	 6rL3iiY23CNpn3OeOJoNcpdOulgglEKYl3NEyv26gUOGtHsK5SZ8vbCee9QxeifdKbyVp
+	 ZMJeVreCHSYo/o2Dy1Yz4J1iR+l6UWcULrH8xLPD+oSMkgS0lB7uFEhYdGK4vK7hcsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjEfKmXU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxohkppt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2061E606A31D;
-	Mon,  7 Dec 2026 16:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FD2606A31D;
+	Mon,  7 Dec 2026 16:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjEfKmXU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EDC1F00936;
-	Mon,  7 Dec 2026 16:28:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxohkppt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E121F0093B;
+	Mon,  7 Dec 2026 16:31:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660907;
-	bh=Iqn+a0sbMybn7PSFnsry5hH6b1qAuVu+3g066YqB5NE=;
+	s=k20260515; t=1796661063;
+	bh=6G2I3D4FNYrbJQHxbCnOIwdpWWwSRkOFRmSTDjY2o+A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hjEfKmXUrE73bdMb/Hf3fouW4ECNMC6gUAgK7ljki5BYL7ZHSpVpC26iv4GQ4EATR
-	 JRBkIicGrFBASR4ljBOPc+csqApPgbDBED9E0rVmY16XK9kV0caapMB+lBjG4S+HMR
-	 yzaQCobBC2VMEt/hCJ6lqxiGj3F0a4akQwpaW/XTJdIJTcRS5NdqAgk8O8N53/HMPf
-	 NVBN1u86mLM2eESBcqGLAkS6joLLPxRRoj3H+vSuLZLc7022PTP/MfO0DwgPRZVH7d
-	 VTmZNkw5jh2xyPQFkkWEO+nMh1zVnIoXtoMwzwM48HL2UnXoZvZBtJHp6dudP+pd0d
-	 7/4pBa4YeU7Fg==
-Date: Mon, 7 Dec 2026 11:28:25 -0500
+	b=Cxohkppty/+7+gwsxsmREFSBDt0XzHo6YFCO4qxbwKpUvo4yJ2F/zW3vdtWRn3F6G
+	 7phBc9O7j4TJB3SUtA2/OvSuqUDG68J5POlhP3RJUZwYyMXxIZuuChfkcn3Twcb0kD
+	 2RO9OIIovTJ+e6yp8nDjTRC7cmQ/dcqa44Pr2JZd2kMjEJ9CLhrs7harkLQiRgb5Ag
+	 ohujweRPpGiEl6n7OV8GrDfB8UF/sJhE/pb9Njn1Fw6nBnHLavgYL+Dvw/xSbuFyVb
+	 5W3Mvribx1kAwxi5QqWBm/F2HJkMTri7nT2wbOhliOP3ZJsyTpGlI2k5ciKKZFSKQg
+	 EXkFH1Kc6aHSA==
+Date: Mon, 7 Dec 2026 11:31:01 -0500
 From: Brian Masney <masneyb@kernel.org>
-To: Thierry Reding <thierry.reding@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: Re: [GIT PULL] clk: tegra: Changes for v7.5-rc1
-Message-ID: <axbeqazBLFXOERTc@x1g10>
-References: <20261207131032.1406877-1-thierry.reding@kernel.org>
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>, linux-clk@vger.kernel.org,
+	Sylwester Nawrocki <snawrocki@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] clk: samsung: improvements for v7.5
+Message-ID: <axbfRcZbylapnPYo@x1g10>
+References: <20261207050942.576027-2-krzk@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,45 +65,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207131032.1406877-1-thierry.reding@kernel.org>
+In-Reply-To: <20261207050942.576027-2-krzk@kernel.org>
 User-Agent: Mutt/2.4.3 (2026-10-09)
 
-On Mon, Dec 07, 2026 at 02:10:31PM +0100, Thierry Reding wrote:
-> From: Thierry Reding <thierry.reding@gmail.com>
+On Mon, Dec 07, 2026 at 06:09:42AM +0100, Krzysztof Kozlowski wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
-> Hi Stephen, Brian, Jerome,
-> 
-> The following changes since commit e6c898ae950542b8be9ee0c549af3c3039d29d97:
-> 
->   firmware: tegra: bpmp: Add per-SoC EMC clock ID (2026-11-27 15:21:58 +0100)
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
 > are available in the Git repository at:
 > 
->   git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/for-7.5-clk
+>   https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-clk-7.5
 > 
-> for you to fetch changes up to 975410b484406d25bfc34ff95c871cd0372a7f9e:
+> for you to fetch changes up to eda1eb4ef988b0bf701c55a7699e868f60f80502:
 > 
->   clk: tegra: bpmp: Do not cache the EMC clock rate (2026-11-27 15:23:49 +0100)
-> 
-> Thanks,
-> Thierry
+>   clk: samsung: fsd: Terminate PLL rate tables with sentinels (2026-12-01 05:57:43 +0100)
 > 
 > ----------------------------------------------------------------
-> clk: tegra: Changes for v7.5-rc1
+> Samsung SoC clock drivers changes for v7.5
 > 
-> This contains a patch to make the EMC clock rate uncached. It depends on
-> changes in the BPMP driver which will be shared between the ARM SoC and
-> the clock trees.
+> 1. Several fixes for old issue of missing sentinel in PLL rate tables.
+>    These were present in almost every driver and went unnoticed for
+>    several years.  New drivers also copied the pattern.
+> 
+> 2. Reduce boilerplate with subsys_platform_driver_probe().
 > 
 > ----------------------------------------------------------------
-> Johnny Liu (1):
->       clk: tegra: bpmp: Do not cache the EMC clock rate
+> Brian Masney (1):
+>       clk: samsung: exynos3250: convert to subsys_platform_driver_probe()
 > 
-> Thierry Reding (1):
->       Merge branch 'for-7.5/firmware' into for-7.5/clk
+> Lee Jones (13):
+>       clk: samsung: exynos5420: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynos5-subcmu: Detach power domain on add failure
+>       clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
+>       clk: samsung: artpec8: Terminate PLL rate table with sentinel
+>       clk: samsung: artpec9: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynos5250: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynos5410: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos7885: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos850: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
+>       clk: samsung: fsd: Terminate PLL rate tables with sentinels
 > 
->  drivers/clk/tegra/clk-bpmp.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  drivers/clk/samsung/clk-artpec8.c        |  1 +
+>  drivers/clk/samsung/clk-artpec9.c        |  3 +++
+>  drivers/clk/samsung/clk-exynos-arm64.c   | 26 +++++++++++++++++---------
+>  drivers/clk/samsung/clk-exynos3250.c     |  8 ++------
+>  drivers/clk/samsung/clk-exynos5-subcmu.c |  9 ++++++---
+>  drivers/clk/samsung/clk-exynos5250.c     |  1 +
+>  drivers/clk/samsung/clk-exynos5260.c     |  2 ++
+>  drivers/clk/samsung/clk-exynos5410.c     |  1 +
+>  drivers/clk/samsung/clk-exynos5420.c     |  4 ++++
+>  drivers/clk/samsung/clk-exynos7885.c     |  1 +
+>  drivers/clk/samsung/clk-exynos850.c      |  1 +
+>  drivers/clk/samsung/clk-exynos8895.c     |  5 +++++
+>  drivers/clk/samsung/clk-exynosautov920.c |  1 +
+>  drivers/clk/samsung/clk-fsd.c            |  6 ++++++
+>  14 files changed, 51 insertions(+), 18 deletions(-)
 
 Pulled into clk-next
 
