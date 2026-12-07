@@ -1,111 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662450;
-	b=QSrIDzQMfMA1o0nBhHLY4GeLa8htVNZfR4MXBwRTTnJGHb0j+D3krMA4N0wqHo9tGlem
-	 87S6UPMOrRaAIMPNfFvVyx0MGiaIrAnZDl3gHd0LTl4UJ2tIzxZxLh1IVZt0YyViwD1W0
-	 zaqhfAhkAlXMm9jjuYCuHTvtsbvVQ4xMOQU1zwDLN3VfJCEAt3JqXFUq+QfqHkQ5WBP0T
-	 dBenSYSC/4I0Kbb57m2nHUHzGlAz4IFZMjtf8j8gLqw41fGMwU29s+zAL/aLjQytczMUY
-	 dAJ7TtWJg0ROJ+GYaFj217YMUYlD4QbY29tFWkAoBq03LMiuG6yHpdcAx/wnjSPu5vQ==
+	t=1796662559;
+	b=Ie4sHojIhQoxphNUmvS+FubGcJPdBmXpIxcl081K1eKudOXX4hU+x1E4Pcr6xxQxe0XP
+	 z4bU/ZSyML0sS3IFd5HJXENB8LY4Znd6LDf0qBc4+MOm9inw92TdDgWM3s7e3z/eFvq0L
+	 NeQ1C6w3+V/TmSK5uSnlxJ/pTHex9KFHCOrxDnHx7PW0RCFqhAZqp43Gfsah2+6c+Gunc
+	 BruNXFxiN8ZNP2bZnNwUiJHZSLOJfmSmnXLdS6YJbUsf4eciyRblcwTmsB0vp2E4Tc8GY
+	 DoKyBWzIuXOdsvgPf9Z4IiSNPqdh71VNH/VMhOKXp2BWb5bvCzv5/xhhxMnUYT6MKhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662450;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
-	b=tsfO7mHzxx1nKtoX9MOQ8Z8SiGhG85Jvqc6EVR2ZQaeOcqFqGHZ/0Th6Npp/pg9yR/E+
-	 KPZGDZfui7LhuJ6Us1P8cu/2UT6fblr3xXwwUs0nHa/Iuww8q/KfN4KaJKfwfYkgjkamO
-	 OJNEbyCPNbMMWPYsjLa9WFOgnLDjC9TUQjITYE7GveT6I1IyJseYUSaq06i8Ez0XMrSv0
-	 Nk/irB/B5ZLi6gjiST0uuq/AzTCOb8pi3xslt+pwtgZTRFzlnhYH8eklmh9OEPVlOpDvc
-	 +OaNJwbUtioeU6r/1FKr4rhkxUczswfrEC+G/prSsnfWnf5BqLjSVb4R5bGXVCPX4NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662559;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+	b=nS6rZmLwqZmEFmGbXZtugT5TsYg5CxVkHYjs9K+TLaVA20YaufGVGgViYg/md9LpFGIg
+	 7c1NeM0rQrHQBJ27G+qlu//CqxrzneuQLXKnG6iANsgJWXPs92ERH4uKr565AYH0LXged
+	 4gz3bNCBR3j5oISJeW7fzEbRGI+EmBaYUtLgdLBcFJwLY4BL/UeK+nk5Lm79SNkf5V+ol
+	 GubCrYx+PsdKValNXrrEu0gPBJ9J79VXgT86r/l/MRZHCF28H2BsYEHbHeBBGgcRzVP9Q
+	 mDUGS6L7FpVg7FtQUrioZQ8PolZ5oJJcXcZLMcwEV6iPcHMsQ2LI4rx2EzAvcxmFTHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpwdGBcW;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB869606A31F
-	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 16:54:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB869606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3CA606A322
+	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 16:55:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F3CA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GWS4M888617
-	for <linux-clk@vger.kernel.org>; Mon, 7 Dec 2026 16:54:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=; b=ATcxor9lwJGwZK9J
-	2nxzcyv+dP7beJkZ4gF2Zz98Nu/g9vYL8Dh9AgkEW9yt7393XBGk/CrvZsbo4ZDZ
-	UujqqL/AsF3Trr8w2x7qdNHVDHXrm8876Une3I5hZZoK+l7ezdp7c58kHTSVe7xk
-	oRn/Wm59Rgz5uj1WrcmeYCyLo+GOWR6o4wTbIG0OMof8wt78DKswb4qFKQ2/4Lbn
-	f34kD18nBzLRT7q5FNDyHyCtgRi1dAL7cY3R3RFtTzir6oYshDZq+MtSlitRjqS1
-	S0IJSisY9/zSVumS4xnE/MNwS3CR5AXi8F+SDck6WS/K0BAPwcLjYKTJxdY1Bxl9
-	YVipTw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8huh6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 16:54:09 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55b9c41fc3cso6980541cf.0
-        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 08:54:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpwdGBcW
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so2244893f8f.1
+        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 08:55:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796662448; x=1797267248; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
-        b=gAy6RAYrSUyq1BPhCaqegSAgSttD8/KQlXUTzBcDnwS6wRww1jHpNOJBbt4zpwGvl6
-         KIkHN30xPhUiQzXJtWRoIt4pbLaFwWIa+GjNyW+kdXpKwKspHyMWaj0Xwa3DXUcdjTqR
-         IYOrHSwQuwF3bD8ZaZBfK9dMg9HvoB+ea5/SfnOX3GbD+RjyaYnMSTCP3Eu+q5/TIdQH
-         c6P67VM7B6ny5aOGVSys3Bhqu6KZ74lmJNIEk07avE0gMQGasAk7JILc2jja4NYGadcP
-         Qao5oubgLncTbDANnuWt88WkaTSAEsmqnK5SSsvWtpCVzuiUeAK0+tacboPXPBn/mpsy
-         us6w==
+        d=gmail.com; s=20260707; t=1796662557; x=1797267357; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+        b=HpwdGBcWX+3euhXiL0bqP3xkTPFwz6nVVaFGuV1qbz99g9vW3Tns3Dl40u8iD8Topq
+         98aWTGdAu5iKZ9TlVd/RV4Kcfb0ie4QCEzkJCF6mUk1BilIIT0H7GvJRk7AnWkAJZEJa
+         Qjd62eWdRTuzINarC01am3BzkpLfNzQWOlr/6K/Zf2CHaQT8zbqbyBS3nwnVka+wljQy
+         U3h/ujmOO0pqICzgJkXLLawrKVW/XE4apdDapXbm7xNDe4Jx7wOFp20g0zxp6KCOeFxf
+         uOlRdyjdPd6+M5iL21zoPhFEQaDBwCNvh0uq0zIg0Etn5NHWMqevPBnDJSx/rMCt0zpQ
+         rKvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662448; x=1797267248;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
-        b=WLFxWG85PQgacY7OJ3Fx244c3C8Mi6919C/Nw+JYcBchxYm4Ku+v25hIOSFS7xFu5N
-         0GM2U3gDqKykYOQLPACe7UPOAtLye/GGIn+9Sv7t/SOX+u7FW/tf7Mx9xecg4Tz3nEvI
-         MejT04Spv3NTObZNhJHJzu/9pdNqAY2245KxCO2voZR7dzKK+I1byplZlDTidQnluUPj
-         c8Axpcvd6Zz3oHeP9qSPCrAzRCntVWMLwpkgjcV+39mhcthD/IYe7tp40T+40ACrBYmW
-         dIhk68mLb4czi14FEpMKKyL9NVjZnEIWPj6I0WrDTqN4vi9P+M8XCxGm7G7SR/h05Ptm
-         a+pg==
-X-Forwarded-Encrypted: i=1; AL+hErHyS8obzqSk/n0I6PlR0jo4og0bZSxWWtvNlKEokZtrbTUZ216Z70qablgFOkK869yeTzHwZmWFXyQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/xSt+LgAWg7KjgQf580Ev8+Wi5YnQ19kGrCnTvLsdl18aiH2U
-	yxIPr/qeMy7t5hDaftgWU1v+s2dsknCfiP3mdd2Ob8SxSuoEEmgwKYTXTq+4yV56/8RrKiL36nR
-	YD3FJJ5skgQbg5MhpHLTL4UEcESBYp2YABMq4OLyYEE1dZ9AU1xcv7uaH9/6BUm0=
-X-Gm-Gg: AZFdTZefQpK7MNKmaHGMgJjgeyzjE+9MQ0/KMN0mQkR6g5MmJ6ATINfJA1l5gw7kvmp
-	vK3OtTWtmWfxpvLacziFPHNtMx8YUAlNKPbtL3Q3TtSlxuhR5ilY2ix1TNH3C+DQj618d0p9dzg
-	W3OehuHWT1xjjGYeXoloGfR8o9oMt7S+0uaHYOWzcDc3e9qiyZ20yyY1ny3saux7ynXpEM6InEV
-	4aOTSgbKwC0f2nbg0Kl9B9bfNaW1f6LRB/gqRYCgrImz0/ouvahPwCZVOFiDgIUH2zzriHKAX84
-	nSddwiRIJFladXsZMTMDI1fHKaoM1cPTC1rqbhYQ9U6U+e6sBn6/4LYwP8le+E/nIC3AHmQ32bM
-	x4c7X87+5dPyLW7g0OrkqOqKSGRxULd522E2JXNyb7QCSuRJignfJDGmhfNyEA8ujQc/LjA==
-X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96206001cf.3.1796662448121;
-        Mon, 07 Dec 2026 08:54:08 -0800 (PST)
-X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96205721cf.3.1796662447680;
-        Mon, 07 Dec 2026 08:54:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c526c34fe9asm387456466b.57.2026.12.07.08.54.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 08:54:06 -0800 (PST)
-Message-ID: <f2da193f-4dbc-4c22-964e-7855349537a3@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 17:54:03 +0100
+        d=1e100.net; s=20260707; t=1796662557; x=1797267357;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+        b=XErAPEMignM3bqRuF7hrxL1c4dG4tI7VScT8jCb+V/p/5kkA08TL+4gUEov2xdRLFa
+         FWGK/rPga38vVgyjsNGvc4BNj5VQs/UakBNXtGi8lATZAUTAZwcyXSbo7fkRIraC5KWV
+         mxOsevxCnLCi0GcKyuqE/yQWWSRr03y4EO591uxn8wAHVaVexn691Zadnoy7//JhuKj0
+         TUFUaawlsyH5l4qIiGxySzVUoLypzHg1JdsmYkpr1QS7vOORHbuIph+FmZ+dkIswn472
+         vpnKHbi1B8v/uAXJoMZChxncg3PbDyKOxuKAB1rjk8BOc4XFJFLcyWE1jU8Dpdi284Ac
+         nNkw==
+X-Gm-Message-State: AB4q+uEq1z9vbVZAXSulVIY0KjrIB2KW9h6QLkvmbWvsc5+62w6EYNVV
+	YKu1wcplCyTWZtESNKId4OH7Aw5GhB9GopnMVclBiDsa1awwUmJ9fmJa
+X-Gm-Gg: AZFdTZf2fYpYfv1g3mpNWfTwVLmzDjLuStQ7F3VicMLqhrmHRIn3O9vtXDt1sei7sck
+	Ad0XfgsknX8KC4qoabYVplrwa7d0kk96AtOKZZxJJUU4Bgpabg2prTbJaw/6n0IXAv8nxV0xa1E
+	VwQ7cx3T2wPOc59FJBEPKg1E/c9hfIxdSC2Q33vZT+x7XJPOPOKhseDNuzoAgFleTxip9BvAxdD
+	a+2A1qG1UaTmygwQE86bB+UN5xJ/eBkZTLg3ua3xsWTK6ToAeCANZ72a5aXTVQHM9pToLuuW612
+	OxFx6IpIB+iMMTrxUEmY+ZqiHmS09HpR7oGLWQzo4LibxxMsf2ERmc2M+EtNenWidwa8+uVZwCO
+	VNtZTbE7c7Mq1oBOB+Tfu5BBGk0zSAL4A3113zhzBM6Yu6EycunA+tsm6AS3dAEQU2bK2iUPeOw
+	O9LrPEJ+H5KhgRLvjQSZsD0HZW3J8xRuF5fvQWx7nVt6wYfJjPHB7CDtKZcz5yS81JGS4xZOyQ5
+	r7Jp0B4oLkKC5Qwv6HibhrS04DF6w/9OyXb/MdfbmM5R70Eu0vfS8iy98hO95rJhVXOck/nqGKA
+	NVBqKupfdUuIL5UoyYPwXwPU1/C9kw4EwcG+xHlEDLO/uYrVBn4eSoJWYKtByDh9kBdTqaQJ
+X-Received: by 2002:adf:e189:0:b0:4b7:80c1:11bd with SMTP id ffacd0b85a97d-4d1e9b209d0mr19956735f8f.35.1796662556536;
+        Mon, 07 Dec 2026 08:55:56 -0800 (PST)
+Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.55.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:55:56 -0800 (PST)
+From: Alexander Letuchiy <asalde.le1@gmail.com>
+Subject: [PATCH 00/19] clk: mediatek: Add MT6895 clock support
+Date: Mon, 07 Dec 2026 19:55:48 +0300
+Message-Id: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -115,91 +90,146 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC DNM 09/15] thunderbolt: nhi: Resume the domain if the
- NHI suspend op fails
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Andreas Noever <andreas.noever@gmail.com>,
-        Mika Westerberg <westeri@kernel.org>,
-        Yehezkel Bernat
- <YehezkelShB@gmail.com>,
-        Mario Limonciello <mario.limonciello@amd.com>,
-        Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261124-topic-next-20261116-fsm-mvp-v1-9-a9b45c69cd38@oss.qualcomm.com>
- <20261201074451.GT953667@black.igk.intel.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201074451.GT953667@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX/kU3mefa5MSo
- 0stlxZ6JKPJrZRP4auzNsdtkrUwWS68gdxmOfmPH3YdCLcJmdxzbSSGQFO+QNQqYtf7WOeBxEfL
- m1B9vGWqiPkcUj960a1YwRuvSgiPdRE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfXzKlLyq2oS+pw
- +mqgfIBoRMB5Bba+LTZ0drywVCzuaDDCR6zV3WXG/0ebhXXFDOfzir2Zgoiolr4d/wJ1q8dvIWi
- KH8S6GFv36zNu7fWTAUQ74wEaK/uy/U4nkEH72ARLZNj8pKoyqhe21GbrnPf1gFM6lryCaoZkJ2
- +SWBF+IllnFJBsr4bD1UUdWjTQeLSofahCC1+NSqWpg3ojw/jhrF0FSNGgrPmIq0qdhY8C1+cBp
- djaVtyrU6/d8JgOJCeHdDTRqRCSZdgj8v8wxQO8kZTheVEaw/1hzV2G+ItGKgKd5zO1oEaeUwtb
- fv+mMr3K67ihv0La2P3vXweqQlxuuYGYA1MsHXxHgADH05V5rD6qrUO65Zew0a2b7CYreCAFpxo
- fd5id3ede/luQ+UVh3+FQBQvOnAFGXnEGOiAuQJrjkQUKbMYSquuVoJ0hSnH27cDSmySEKzMYQt
- eE/eOSJbhs9CcGL9KgA==
-X-Proofpoint-GUID: tXMhwv1xUxeZFu9HWqW_c9XmyVu389JI
-X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b16e4b1 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=zsFhGrHt0Tu_1ruGWhUA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-ORIG-GUID: tXMhwv1xUxeZFu9HWqW_c9XmyVu389JI
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070057
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDVpK0pdRSyowfhPi0jE3RXLb
+ /HeBQ4toYMsuMDiQY6W2UOEAZiunFtkVHuD5FIJwTUz48CmTaU6ZpEqeVJLWSnNwQerxYbOb5Y
+ Xv91e9Wi29wD3/QBgCLmkbgAAAA==
+X-Change-ID: 20261109-clk-mt6895-36a07d22b690
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ mfd@lists.linux.dev, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On 12/1/26 8:44 AM, Mika Westerberg wrote:
-> Hi,
-> 
-> On Tue, Nov 24, 2026 at 09:01:38PM +0100, Konrad Dybcio wrote:
->> nhi_suspend_noirq() and nhi_runtime_suspend() suspend the domain first
->> and then call the NHI specific suspend op. If that op fails, the error
->> is returned with the domain still suspended. The control channel is
->> stopped and the switches are marked as suspended, but the PM core
-> 
-> routers
-> 
-> Note once the domain sleep is started, there is no way going back until it
-> enters sleep.
-> 
->> treats the device as active: it does not call resume_noirq for a device
->> whose suspend_noirq failed, nor runtime_resume after a failed
->> runtime_suspend. Nothing ever resumes the domain. Hotplug and config
->> space accesses stop working, and the next runtime suspend attempt
->> suspends an already suspended domain.
->>
->> This happens on Qualcomm USB4 routers whenever the router firmware does
->> not acknowledge the sleep request in time. The op then returns -EBUSY
->> with the router still up.
-> 
-> Is there a reason why the firmware does not ack it in time?
+This series adds the clock drivers for the MediaTek MT6895 (Dimensity
+8000/8100): apmixedsys, topckgen, infracfg_ao, pericfg_ao, the I2C
+wrappers, vlpckgen, the GPU PLLs, the UFS clock controllers and the
+multimedia clock controllers (mminfra_config, mmsys0/1, mdpsys0/1,
+imgsys, camsys, ccusys, vdecsys, vencsys). The infracfg_ao and the UFS
+clock controllers also provide the reset lines of the thermal and UFS
+host controllers.
 
-Mostly PEBKAC. I think we can drop it.
+Four of the PLLs and nine topckgen mux gates on MT6895 are shared with
+other masters and controlled through the hardware voter (HWV). MT8196
+also has HWV muxes, but reports their state through FENC, which MT6895
+does not have for muxes, and there is no upstream support for HWV PLLs,
+so the first two patches add ops for both.
 
-Konrad
+A PLL or mux that the bootloader left running without a vote stays on:
+it reads as prepared or enabled, so clk_disable_unused() clears the AP
+vote, which was never set, and the clock keeps running. The MT8196 HWV
+muxes and gates behave the same way, so this is left for a separate
+series covering all HWV users.
+
+The vendor kernel for MT6895 does not describe the UART mux and two VLP
+muxes. They follow the vendor driver for MT6983 and agree with what the
+preloader selects and with the frequency meter on the stock firmware,
+see the topckgen and vlpckgen patches. The gates of the second USB port
+and of the UFS host controller and UniPro get different parents from the
+vendor driver, after tests on xaga, see the pericfg_ao and UFS patches.
+
+SCPSYS needs some of the multimedia gates as subsys clocks to switch
+the multimedia power domains: the SMI common, larb and GALS gates, and
+the gates that clock the ISP and camera sub-blocks. The bus protection
+of a domain is only acknowledged with them on. The controllers that
+hold such gates have no power-domains and no runtime PM, as on MT8192
+and MT8195, since SCPSYS could not get its clocks from a controller
+that waits for it; the others (dip, wpe, ipe, venc) use the power
+domain of their block, as on MT8196. The list of these gates follows
+the vendor DT; on xaga, powering MDP0, MDP1, ISP_MAIN, VDE0 and VDE1
+off times out with the gate closed and succeeds with it open. On
+MT6895 the gate registers of a powered-off block read as 0 and ignore
+writes (also checked on xaga), so clk_disable_unused() and clk_summary
+do not hang on the controllers without runtime PM.
+
+Three groups of clocks are left out on purpose:
+- the bg3d gate of mfgcfg: the vendor kernel registers it, but nothing
+  uses it through the clock framework (gpufreq drives the GPU block
+  itself). With it closed, the mfgcfg registers fault on read and
+  powering MFG1 off raises an SError. It belongs with the GPU support,
+  where it will be clear whether the kernel or the GPUEB firmware owns
+  it, as on MT8196;
+- the audio (AFE) gates: they share AUDIO_TOP_CON with the AFE and will
+  be registered by the ASoC driver, as on MT8195;
+- the three APU PLLs (apupll, npupll, apupll1): the bootloader sets up
+  their rate and frequency hopping once while the APU is powered, and
+  from then on the APU power controller turns them on and off in
+  hardware. With the APU off, writing their registers raises an SError
+  (checked on xaga). The vendor kernel does not register them either;
+  they belong with the APU power driver.
+
+The display gates of mmsys0 and mmsys1 are registered by the mmsys
+driver, as on MT8196. The mediatek,mmsys.yaml compatibles and the
+mtk-mmsys driver data for these blocks come with the display support
+in a separate series; until then these clocks are not registered.
+
+Tested on the Xiaomi Poco X4 GT (xaga), together with the MT6895 SCPSYS
+series and the mtk-mmsys data for mmsys0/1.
+
+Parts of this series were assisted by Claude Opus 5.5.
+
+---
+Alexander Letuchiy (19):
+      clk: mediatek: pll: Add ops for PLLs voted through HWV
+      clk: mediatek: clk-mux: Add ops for HWV muxes without FENC
+      dt-bindings: mfd: syscon: Add MediaTek MT6895 hardware voter
+      dt-bindings: clock: mediatek: Describe MT6895 clock controllers
+      clk: mediatek: Add MT6895 apmixedsys clock support
+      clk: mediatek: Add MT6895 topckgen clock support
+      clk: mediatek: Add MT6895 infracfg_ao clock support
+      clk: mediatek: Add MT6895 pericfg_ao clock support
+      clk: mediatek: Add MT6895 I2C wrapper clock support
+      clk: mediatek: Add MT6895 vlpckgen clock support
+      clk: mediatek: Add MT6895 GPU PLL clock support
+      clk: mediatek: Add MT6895 UFS clock support
+      clk: mediatek: Add MT6895 mmsys clock support
+      clk: mediatek: Add MT6895 mdpsys clock support
+      clk: mediatek: Add MT6895 imgsys clock support
+      clk: mediatek: Add MT6895 camsys clock support
+      clk: mediatek: Add MT6895 ccusys clock support
+      clk: mediatek: Add MT6895 vdecsys clock support
+      clk: mediatek: Add MT6895 vencsys clock support
+
+ .../bindings/clock/mediatek,mt6895-clock.yaml      |  151 +++
+ .../bindings/clock/mediatek,mt6895-sys-clock.yaml  |  119 ++
+ Documentation/devicetree/bindings/mfd/syscon.yaml  |    1 +
+ drivers/clk/mediatek/Kconfig                       |   80 ++
+ drivers/clk/mediatek/Makefile                      |   13 +
+ drivers/clk/mediatek/clk-mt6895-apmixedsys.c       |  128 ++
+ drivers/clk/mediatek/clk-mt6895-cam.c              |  192 +++
+ drivers/clk/mediatek/clk-mt6895-ccu.c              |   59 +
+ drivers/clk/mediatek/clk-mt6895-img.c              |  147 +++
+ drivers/clk/mediatek/clk-mt6895-imp_iic_wrap.c     |   80 ++
+ drivers/clk/mediatek/clk-mt6895-infra_ao.c         |  131 ++
+ drivers/clk/mediatek/clk-mt6895-mdpsys.c           |  122 ++
+ drivers/clk/mediatek/clk-mt6895-mfg.c              |   73 ++
+ drivers/clk/mediatek/clk-mt6895-mminfra.c          |   67 ++
+ drivers/clk/mediatek/clk-mt6895-mmsys.c            |  200 +++
+ drivers/clk/mediatek/clk-mt6895-peri_ao.c          |  107 ++
+ drivers/clk/mediatek/clk-mt6895-topckgen.c         | 1270 ++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6895-ufs.c              |  104 ++
+ drivers/clk/mediatek/clk-mt6895-vdec.c             |  110 ++
+ drivers/clk/mediatek/clk-mt6895-venc.c             |   80 ++
+ drivers/clk/mediatek/clk-mt6895-vlpckgen.c         |  189 +++
+ drivers/clk/mediatek/clk-mux.c                     |   35 +
+ drivers/clk/mediatek/clk-mux.h                     |   34 +
+ drivers/clk/mediatek/clk-pll.c                     |  101 +-
+ drivers/clk/mediatek/clk-pll.h                     |   26 +-
+ drivers/clk/mediatek/clk-pllfh.c                   |    2 +-
+ include/dt-bindings/clock/mediatek,mt6895-clock.h  |  627 ++++++++++
+ include/dt-bindings/reset/mediatek,mt6895-resets.h |   20 +
+ 28 files changed, 4264 insertions(+), 4 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261109-clk-mt6895-36a07d22b690
+
+Best regards,
+--  
+Alexander Letuchiy <asalde.le1@gmail.com>
+
