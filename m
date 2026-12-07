@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685607;
-	b=H1MX81uJE2rb4rTu6JwFM1UDh5si3q7xSZjHEiA+i7N94tnlLcttuGJaD2tZQx8VTUn9
-	 rhlm7x0knU66R6Q4dGT+A2ngRlIhd7AUxfjN+6AXHxB15awKaXyXGaB7tt/C/4PqI6UBA
-	 T9rJu96XeE/Cs12mfNt3XHqtCPXG0IQk/d8JmI9KrhDJYKwRWUIFifpGt1/yqxUk5/LlL
-	 N/E5iBOmOf+31sQqC0naoSHh+8JPLI69fOXr++N95k5p2tKgQuc+o+yZwBIn3b65cgred
-	 GLkI9WmZvqe/sPGS3jNJIPNdXJgJRWkD43djm5IY0Uea3fAK3swZUYQYUh/XcZsvlcQ==
+	t=1796688426;
+	b=ePHLloJzx/KeHWqCX77wvjJW6W89hDANWhtIFmLv7NzjL2tZoPAboBBGd4Qu+FhkHPdq
+	 PDQJNhuzCG5310kKn8Y4eKvT1C9hZuOy2Fh37v1s8u8v8OLLXX/dB5TcQ3y/xSov6aGaj
+	 x26FCvx1PB/m7yNmo35X8Yqs7oaeXNT3Tzpx8KbQjUZe34S+jeDSXczk+FWL0AGRj5eOX
+	 TEsN5FikU2ibNMYTI6kLBU4ZZOnspIct272CSqutbNHunImYarccl4ff3TYqmCyknxoMB
+	 4kOnRpRTKlH8GmTlebT8+J2QI1S2iQ4nvG758yXjBg4UqXKluv2bwW6WUGCJjcr7xnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685607;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=M+o+VscvbXjp8MaondezWxHO3EQs2SQGVNRNgaIEfrw=;
-	b=4L08qKZTpFNgERNXSAKvd1GKgB1EJeU/p8TtmdYnfW+Wh7XbBypg3CRgwyJougNm6uII
-	 FLFZlWgk/acYX5kEcBXEUdKpopfcKB7GtJCwu8isjSI84qPzo7l5Dp59dR8Zw5o8T7d6d
-	 TAG08o2wgvym8Bb4YmBaPkniHI89849qIqSbcIuIPMDycRnki5lH+nzrXb0Wvi2c1pTnH
-	 VXj8+1ctf6AV9G6S6w4PYw4XjH12K7xv5U0MR5xrL9bTy0s2O1/kao+9WUEZ5I8awzteB
-	 0fYyCbupl4da2U5rfgTYC8Po09J/+9OIfPxoZCiGm5nwWzdxg+mtVT9EOEiBuUD7iUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688426;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GxVGvByBarZxtot3woRgVY85P+QoSeX7AgWStkNZixA=;
+	b=lbmGioQoYxongGOS2bEqE1qAKzUC6LC+3upK//z3okykQ5VnUoEkHhS9MwiKWEcXJpPR
+	 FStmVShtDCC2OrDvvPI3btttKFwLoV9JMJwfoILgycGqHizwAb5l/MAX3ty1MNaySrNUG
+	 LZnpo5C77lTbxdcshZiLyAtau4F/XtfPnbvwqwNjM8GpaXFyDQvannzjIPkK9YDq6sDcN
+	 6rvFwRe5OayeokzC4KFq7xnXvi3BYZlxts+gejTCrlu3nWhvXFdf+Ac3xOpgEAOxxtkrl
+	 v/9mmfkvk8xV0K4DjXFBuKJ9a2p44EM5igctzC0EGLmbotOwSqbWpDolnBmMdBF7+ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuxZwRKN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=sNLEXdnZ;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423E6606A31D;
-	Mon,  7 Dec 2026 23:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DEC606A31D;
+	Tue,  8 Dec 2026 00:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05DEC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuxZwRKN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D061F00936;
-	Mon,  7 Dec 2026 23:20:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685607;
-	bh=M+o+VscvbXjp8MaondezWxHO3EQs2SQGVNRNgaIEfrw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JuxZwRKNwGcfRhPHEedzKNxhn9Mk0o7rQZ6aqQdwfBrghI7RjhhZ7fJgKRbuu/lso
-	 2p6p6OAbtyiMl2XwvOHyDb27VSOyqDlRBq82ZURWvG3/RFYF11drfRHlltrTQX5s01
-	 XcN4jjSUnBPvyHn94cTYD6t7TGPOVTs7qsjH56r1Tx7VbvsTlwCEsZPQiJ6OVYX8R5
-	 1SHxgZx05vfF4cLaS+qRpGG44tUC7Yqa/oz/WpBMQ7ZvyL8ANZwT7+XEvDpWlnXQIU
-	 mLg705T6GCbUQVGHrSxQO6vzUxSCkpR3FqreawAyOc/bYQf0/XiaaUK5Ky3RMEC409
-	 3b9+L+3LWRB9Q==
-From: Brian Masney <masneyb@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Weidong Wang <weidongw@illinois.edu>
-Cc: Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261207-kbug-l1923-v2-1-a657839e5e7a@illinois.edu>
-References: <20261207-kbug-l1923-v2-1-a657839e5e7a@illinois.edu>
-Subject: Re: [PATCH v2] clk: vt8500: Return the error from
- vtwm_pll_determine_rate()
-Message-Id: <179668544406.43109.8551781505687519215.b4-ty@b4>
-Date: Mon, 07 Dec 2026 18:17:24 -0500
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=sNLEXdnZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=GxVGvByBarZxtot3woRgVY85P+QoSeX7AgWStkNZixA=; b=sNLEXdnZa5UnINt4lWAGY9I/NW
+	5JG5dGF6mD60IEa1F9zo7OE0jnEvLVXTTWmtIepay+p4UiIwaaDdDNO4ug2MurxAGnf1jw/Sgqobw
+	6JRXU55YiarXxvTV/uNjxublR05JWgBWnOfPXD+wBdd/DObEfJ8L3dm8J7lmjhMUPeKBoY7P65hSZ
+	FSOgMjD+aGc6EAociWZ9hD7SwPjRCk488rSfI0T2mso/oeuexzoxC9KI8MqUoPuPrfFmvsNCdXsmX
+	1lwBvwZL2mQcnYSU0V90yQ95sNalbU19B6OAJvLtSIXQjkf/aNONKlPANN94k590UEiBAMYk0vwt/
+	d6DZym8w==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
+Date: Tue,  8 Dec 2026 00:41:31 +0100
+Message-ID: <179668688588.2247511.13115629835497034144.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205083117.2603316-1-praneethb2002@gmail.com>
+References: <20261205083117.2603316-1-praneethb2002@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,30 +73,26 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=371; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=/LvVwPtwnXznEJ9WuMHjP0vzXDwvkfiziB8qvgnK5bg=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF7ZUe3HhitUPX3rdgyY+VRz9NLdvQO1Xp9bxdc+5+T
- NNyVvp4vKOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJLM9lZJi0Lu+ygcDnZ50y
- y/foavKfX5P513TF4isLTG/OqtPZ/9eC4X+xZvK63z+q7L4WmdfcK7vDtLps7cnE46J/3mU+k1z
- xL5sdAA==
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Transfer-Encoding: 8bit
 
 
-On Mon, 07 Dec 2026 16:48:06 -0600, Weidong Wang wrote:
-> clk: vt8500: Return the error from vtwm_pll_determine_rate()
-
-Note: I updated the commit message slightly.
+On Sat, 05 Dec 2026 00:31:17 -0800, Praneeth Balasubramanian wrote:
+> The rockchip,grf property of the RK3188, RK3288 and RK3368 CRU nodes is
+> optional in the DT bindings. When it is absent,
+> syscon_regmap_lookup_by_phandle() stores an error pointer in ctx->grf.
+> For rk3066-type PLLs the registration code then selects the no-rate ops.
+> Those ops still install the .enable callback.
+> rockchip_rk3066_pll_enable() calls rockchip_pll_wait_lock(), which
+> passes the error pointer to regmap_read_poll_timeout(). All in-tree DTs
+> set the property, so this needs an out-of-tree DT.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] clk: vt8500: Return the error from vtwm_pll_determine_rate()
-      https://git.kernel.org/clk/linux/c/fb1b42352b48
+[1/1] clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
+      commit: edff9a0b85ff7e3091b52e4cd8a3c1776ff0c4c4
 
 Best regards,
 -- 
-Brian Masney <masneyb@kernel.org>
-
+Heiko Stuebner <heiko@sntech.de>
