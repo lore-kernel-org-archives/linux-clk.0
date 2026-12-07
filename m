@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796648872;
-	b=rzTps907jsTpHXvSNWWGiP51g/DPF4D2V3//vyLWSMMnF6Ca4pWJMCcwJoVKKk/caBlf
-	 YZS6IFXfEv9gmDa5MKKAkyf94fpoO35VeZZVd0HE0b7TRhOxZWC03wRdUgta/iR3oEZXD
-	 urm/wa3Tu77ZFOQVFvy+sM9emy+hVsmZZYHYM5aBG0JfAgxeXdkhUfwIGl2vWnqdhCn6Z
-	 TENzOjS8+XI7AqRMMHYJ/G0rxlYm+8W9Il0IlXFispSe/Lr5iDY+iqU5EjB99/04D+lCM
-	 gMu/nztMsVY7uoGEAEUsPObhphQ6vO+8jsrLJj2KkE30dqkc8jrZdAa5jKfP/OueJmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648872;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XpCutiK92AcxI5qnKQTI/wPB7ToESs7uxaCaJ2DD6eU=;
-	b=qH9KkXKGooEf0w0gE7uBHvwaaCRnlYhJpVOk09oKmwrLxWMxQYiQASfl6+HPB3vyGUI6
-	 TWm7P4saaeHd8H0MU78vypewYWn7jipK+xV6iR0GEiOnXH7KmhEhYPlwOPxrXnlUmzo4V
-	 W+M3G/DEdj7cz24QANw5xOaM/OEnQfmn7lqHJTstAZ0O0rscR3Y2cNh86H5tWmAWXdsGJ
-	 IeG0m0Olty2AUVUwmAwR5VVsJvEn1FxwTV0OkVXc9qlHvlyuxDM205YUR3Yxv5/r0uNUc
-	 15qfCBL2iFDLtDknz9r+yOmLPvKbLBsrzggXPPSN6Tuv+ix86Oy0xzDNiFDfF6eT5Hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyIu7gpR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796648914;
+	b=NcHqxK/FwWeuXmkyXmsYCwUO3q76sgdAGi7zLeoQZ1witAg7l59ZcAQBOeQHBHolbNSm
+	 4IsHq7+vjggr4o8k/ArsrwpbkDsgCligLakZtKCrLOIMpHnqu1mpwsHNTT4CP4NeICil6
+	 8qJ+38q12OWRiEqLiG01dI4jQI0Wuv4K8Us21AmSTLYuNIMacbPSRVtSQdmbBXhhLVLad
+	 gBbm36/RjvQ+h+jYmvPqtm1Sy1mL4tavMbhYA69whL/PJKGvVqqPg+Chxg8qyu/+6brBY
+	 fsQ8Re5Ar1Et4kjzNm2bLdaFG1WJzVCpAMJ6wqQUcxxDz/711bLjkHQqbVAbu7WGHZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648914;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
+	b=SYZQVgIZaCVSCaO/ORAuwsBIEQHywSkVnDesY16zlpBb/pVinLfaAl9SRD6jJjnbRs7A
+	 6hlXg3B9jMRLCq4GqEuIITzsHo9KwKxc4GS504vp1gC0HggTqiVSfEBWq1bidQ0dSF5sv
+	 NFCij9Q3u2HNplhhyRfUEPC03s7a+zld64ucnRAmKtrTnS6o5+pVZFi3w40UiBuBmL9HK
+	 ecqjjJipvRsW0cHtP2lbIVsAJ00wt3HBG2twusiAMJdr+sfmNALuZwTYmlU9el4ZL1BF2
+	 ZgMrJuGItpzNHKFEFJjwnA3iJDAPG8yaqh7PwjijO7j/sCrnQQ9QncZ0hc9NhnvvaZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkOszqII;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01412606A31F;
-	Mon,  7 Dec 2026 13:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC41C606A31F;
+	Mon,  7 Dec 2026 13:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC41C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyIu7gpR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796648871;
-	b=acC5211QdD4bo8+sE9bFiWUtN2jTXPwTiChZmBlx+4PuWhPE4WB4pzwC6jyoHzW546ug
-	 C79QitVpV16iDIw8ondgPvXs2Cop1RM1TwDg4rL9Eu7UOwm9/mFPLj7oQ6Zw5EJFsLB/B
-	 NbOWTkUwt4wBiQWGiwY9wH8IYDmmiSCRUJLeeJkWKXyeAemL2yitbX81n29m+X7Ju5olK
-	 zg27r756QNaOLndcMyFWDMFJ5zONF+ihoWniLbz3SIE8t9cezjpxnOYOesF27OuWsVxxt
-	 cMKC4yQGaI3L/GCrje8LwgZi1ItX6GcAsNvk0TgXb8WWFUUifRi+2L4jOXSczuzg39A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796648871;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XpCutiK92AcxI5qnKQTI/wPB7ToESs7uxaCaJ2DD6eU=;
-	b=YARF/E4uP3hfybYGcu+6MrNzkDr6HosWo7KyWQn4XCUyWhS9ssi0R2raUqUlnumg4uKn
-	 o/wXMz+58hBsZyyuzJurjaTTWlGo0Sne5qhgxwE/Lva/JcH/EhlZ5LY5ohLTRzKlF0LF2
-	 HZk1XNL+VD8jKOfsfNOhk/MiUi9t88nmY9NeQUpOD3s5m3N75HpjXH9596OQv28HQZy5r
-	 ZZIeTHOxGiWOQcctCjux58mELAPv/+KxtS8RGd4jFQZezAE7EYyQ9hnlmze29IHz9qqla
-	 NduYoF4pTHkgupYPeVr4vbBJrng8wVCttJNTzE3ajlEBaatjtFmFcG2xurwrDfmYq/g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5DBFE1F00936;
-	Mon,  7 Dec 2026 13:07:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648871;
-	bh=XpCutiK92AcxI5qnKQTI/wPB7ToESs7uxaCaJ2DD6eU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZyIu7gpRVZCvWybCuHrU6GdaBd5C7jmNxMF2iu5AiE87tRqIoitemmACAeQLD55rF
-	 1KbxSEQg4ZwJQrM53eTnEqOUpaUiqEOtmjOsk+oiFnCG026AxUgqWxLyvzaKZrQZSW
-	 hdOCTZtl2UXQv+7PpDbdKXGYUPX55Nj8lWftHfPvu7Zndm8aB3yLvIvyzYdapbtrwn
-	 I6NB1yQnaI1Jr5TSUKPppEu3AONDnTa5GaxAQw4zdggLJXb5Rh0u2kl3mx+uWiSbqd
-	 NYENjxkKlKlhXSEmUHj4X7igtz/4zW2QDr5BH5w8PUJGA8tUwhieOpYTVM0Rr4pwsE
-	 Jh/R7BqCeChFg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C039250D12;
-	Mon,  7 Dec 2026 13:07:50 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 21:07:45 +0800
-Subject: [PATCH] clk: qcom: mmcc-msm8960: Fix vfe_src MD and NS register
- offsets
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkOszqII
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796648913; x=1828184913;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
+  b=dkOszqIIk5kZcy5htlYr3AAiSs0Mh+EOYxVGzBIP0wyLxsFNb6aSX7Lw
+   bFGUv48gjz0EkkaEEd8LcFfM5fSVFPMmD+Qs8o9BS0Sfiksrl2oqLqWbA
+   ALKFipCikPouy+PwHAc7ztX/wyuu0dkoU2FROgTtKafHP3Z8EwbjyRN+d
+   hnhPHmLAIFxhdISHUNir88ws1NoYU7ZfmFJL5crrCORdBk/uxp4t9fuv6
+   /SyA3cv9j2pR1w3oh93QJ6QLCZnynBYMIdwF7jMf+qzjM9U69m7OUEDXF
+   GqaKqaJecDwMXT+rhdv9gtX/VbIkdgKMjUE0dsGgALF8INrL41rWipukb
+   g==;
+X-CSE-ConnectionGUID: /L9WUVzNRM6aU5GRwILQ7Q==
+X-CSE-MsgGUID: jgsZ8i/gSzGck6PX5WyB0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5540429"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5540429"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:08:32 -0800
+X-CSE-ConnectionGUID: YcChCduXSiCfhK/U0VtwSA==
+X-CSE-MsgGUID: Kt8pdeLjT668Fly6+hH/5A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15165310"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 05:08:26 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xaYS6-00000001peb-21XS;
+	Mon, 07 Dec 2026 13:08:22 +0000
+Date: Mon, 7 Dec 2026 21:08:19 +0800
+From: kernel test robot <lkp@intel.com>
+To: Brian Masney <bmasney@redhat.com>, Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Artur =?utf-8?B?xZp3aWdvxYQ=?= <a.swigon@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
+Message-ID: <20261207210629.SSNzPyIB-lkp@intel.com>
+References: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,82 +104,66 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-lumia-01-mmcc-vfe-v1-1-ba3bb6118e03@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKCvFmsC/yXMQQ6CMBBG4auQWTtJ2wUiVzEuyvRHx1A0LRASw
- t2tsPwW722UkRSZ2mqjhEWzfsYCe6lIXn58gjUUkzOuts5ceZijejaWYxThpQc3AdbcAsSHhkr
- 3Teh1PZ73x+k8d2/I9B/Rvv8Al3vITnUAAAA=
-X-Change-ID: 20261207-lumia-01-mmcc-vfe-8de109decad8
-To: Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Bjorn Andersson <andersson@kernel.org>
-Cc: linux-clk@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796648869; l=1779;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=aI5GzLUzJz2gOWncUR9UpfzYFpJfiJPTuFlr1+Ol788=;
- b=doiEJm0tjHBRDftJ6SBoDGRr4tziyLMzWI1xs+zPaRx7Hc8SNhxcx0UYYmv3wHPBKSUpFYwxJ
- GfAkMjbppFpBLCgd5j3qqytdSJps+w9ql6p+8v0/eUMyHHkFetZAKCd
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
 
-From: Bin Kong <0x200kb@gmail.com>
+Hi Brian,
 
-vfe_src declares an M/N counter (.mn) but omits .md_reg and sets .ns_reg
-to 0x0108. On MSM8960 MMCC, VFE_MD is located at offset 0x0108 and VFE_NS
-at offset 0x010c, so rate updates overwrite VFE_MD with NS fields and
-leave VFE_NS unprogrammed.
+kernel test robot noticed the following build errors:
 
-Set .ns_reg to 0x010c and .md_reg to 0x0108.
+[auto build test ERROR on 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4]
 
-Tested on Nokia Lumia 1020 (MSM8960) while bringing up VFE33 camera
-capture; before this change vfe_src rate updates failed to program VFE_NS.
+url:    https://github.com/intel-lab-lkp/linux/commits/Brian-Masney/clk-implement-sync_state-support/20261206-204934
+base:   6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+patch link:    https://lore.kernel.org/r/20261206-clk-sync-state-v4-4-5990a685ecc6%40redhat.com
+patch subject: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/reproduce)
 
-Fixes: 6d00b56fe8c6 ("clk: qcom: Add support for MSM8960's multimedia clock controller (MMCC)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
-Base: linux-next (next-20261204)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207210629.SSNzPyIB-lkp@intel.com/
 
-Note on sibling check: audited all clk_rcg definitions with .mn in
-drivers/clk/qcom/mmcc-msm8960.c and drivers/clk/qcom/gcc-msm8960.c;
-vfe_src is the only entry missing .md_reg.
+All errors (new ones prefixed by >>):
 
-Tool disclosure: an AI coding assistant assisted with auditing the clock
-tables and drafting this patch; the fix was verified on real MSM8960
-hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and rebased onto
-linux-next (next-20261204).
----
- drivers/clk/qcom/mmcc-msm8960.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/clk/qcom/mmcc-msm8960.c b/drivers/clk/qcom/mmcc-msm8960.c
-index a67df8335..33dedd291 100644
---- a/drivers/clk/qcom/mmcc-msm8960.c
-+++ b/drivers/clk/qcom/mmcc-msm8960.c
-@@ -1786,7 +1786,8 @@ static const struct freq_tbl clk_tbl_vfe[] = {
- };
- 
- static struct clk_rcg vfe_src = {
--	.ns_reg = 0x0108,
-+	.ns_reg = 0x010c,
-+	.md_reg = 0x0108,
- 	.mn = {
- 		.mnctr_en_bit = 5,
- 		.mnctr_reset_bit = 7,
-
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261207-lumia-01-mmcc-vfe-8de109decad8
-
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
+   ld: vmlinux.o: in function `dev_shared_sync_state':
+>> drivers/base/core.c:3279:(.text+0xb157e7): undefined reference to `genpd_sync_state'
 
 
+vim +3279 drivers/base/core.c
+
+  3256	
+  3257	/**
+  3258	 * dev_shared_sync_state - shared sync_state callback for multi-resource devices
+  3259	 * @dev: device whose consumers have all probed
+  3260	 *
+  3261	 * A single device node can be a provider for several kinds of resources at
+  3262	 * once (clocks, interconnects, power domains, ...), but the driver core only
+  3263	 * allows a single sync_state callback per device.  Rather than have each
+  3264	 * framework install its own (mutually exclusive) callback, the clk, icc and
+  3265	 * genpd subsystems all install this one shared callback via
+  3266	 * dev_set_drv_sync_state().  Because they install the same function pointer,
+  3267	 * there is no collision, and every relevant framework gets a chance to run its
+  3268	 * sync_state handling once all consumers of @dev have probed.
+  3269	 */
+  3270	void dev_shared_sync_state(struct device *dev)
+  3271	{
+  3272	#if IS_ENABLED(CONFIG_COMMON_CLK)
+  3273		clk_sync_state(dev);
+  3274	#endif
+  3275	#if IS_ENABLED(CONFIG_INTERCONNECT)
+  3276		icc_sync_state(dev);
+  3277	#endif
+  3278	#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
+> 3279		genpd_sync_state(dev);
+  3280	#endif
+  3281	}
+  3282	EXPORT_SYMBOL_GPL(dev_shared_sync_state);
+  3283	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
