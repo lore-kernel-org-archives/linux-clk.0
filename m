@@ -1,125 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662302;
-	b=cyvXirc83UrBgINTrmG2uAOgM2+tjPVh/tU9FAf+5LwpS1a1rG5y72V09tP9tzD5gaTi
-	 zwrUPwQdIHpO+fkDqzcNll+OPXRHYWtR3kjOaak4F89AgZc0QnkoOPtqsP3a8h9RpDnmK
-	 /Du/euZKhHcGD489DV0YHdBG2WPy9ZUbAUmj7X+vxY0UCj/v5tBKusMzuGAsHILmtiWZW
-	 Q4f+RNxQU8GKwzUHZL2GMX7B93tvrJRw45Z2hpeDa2WW80JvJBhgBXva0dp4w+SPIisGj
-	 3siwp+M4uEcXEp2jEpN5KFvfzvgtMHRySYfp2zyfmvG1ApDEckhEbzIsRqEhSoIc+jA==
+	t=1796662450;
+	b=QSrIDzQMfMA1o0nBhHLY4GeLa8htVNZfR4MXBwRTTnJGHb0j+D3krMA4N0wqHo9tGlem
+	 87S6UPMOrRaAIMPNfFvVyx0MGiaIrAnZDl3gHd0LTl4UJ2tIzxZxLh1IVZt0YyViwD1W0
+	 zaqhfAhkAlXMm9jjuYCuHTvtsbvVQ4xMOQU1zwDLN3VfJCEAt3JqXFUq+QfqHkQ5WBP0T
+	 dBenSYSC/4I0Kbb57m2nHUHzGlAz4IFZMjtf8j8gLqw41fGMwU29s+zAL/aLjQytczMUY
+	 dAJ7TtWJg0ROJ+GYaFj217YMUYlD4QbY29tFWkAoBq03LMiuG6yHpdcAx/wnjSPu5vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662302;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=aJF/bxtjVQKgoNXAzN88ZN1+Jgv+SNvSwNKjOr7tj4M=;
-	b=HyoeWtRMfY1g0AFzVJwDVxlez5GJyIc/o0R/ot2+R2ANvdNmtPV9rQ0d17hDrvSibBdy
-	 45G3dSUeGvWh/ql23Tn6hRB5a5y9/ceyoj63y5MjDBhgUH/PkXz+eA6XkG9H28R0SNsxA
-	 Gfwnmg17ClkXZ4IRdCwQ2FNC3QTXfazHNZ8w9HHM2ldplY3OkRVulHCl/CG/JJglEte64
-	 tPxjLSoJki+6DO9WVg8cZAHCcso+lKxvifHFjU3cvufVP2vnls7RJaq2TMenk6A5isb3l
-	 igikZ4rtJoNcKjxrw7xaWEPvmVBNFS3SCHeuE1Whr/M3Gg19TtQ4pVkyIVTgyJof2Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662450;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+	b=tsfO7mHzxx1nKtoX9MOQ8Z8SiGhG85Jvqc6EVR2ZQaeOcqFqGHZ/0Th6Npp/pg9yR/E+
+	 KPZGDZfui7LhuJ6Us1P8cu/2UT6fblr3xXwwUs0nHa/Iuww8q/KfN4KaJKfwfYkgjkamO
+	 OJNEbyCPNbMMWPYsjLa9WFOgnLDjC9TUQjITYE7GveT6I1IyJseYUSaq06i8Ez0XMrSv0
+	 Nk/irB/B5ZLi6gjiST0uuq/AzTCOb8pi3xslt+pwtgZTRFzlnhYH8eklmh9OEPVlOpDvc
+	 +OaNJwbUtioeU6r/1FKr4rhkxUczswfrEC+G/prSsnfWnf5BqLjSVb4R5bGXVCPX4NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+6XGXgx;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670CF606A31F;
-	Mon,  7 Dec 2026 16:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 670CF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB869606A31F
+	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 16:54:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB869606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+6XGXgx
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GWS4M888617
+	for <linux-clk@vger.kernel.org>; Mon, 7 Dec 2026 16:54:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=; b=ATcxor9lwJGwZK9J
+	2nxzcyv+dP7beJkZ4gF2Zz98Nu/g9vYL8Dh9AgkEW9yt7393XBGk/CrvZsbo4ZDZ
+	UujqqL/AsF3Trr8w2x7qdNHVDHXrm8876Une3I5hZZoK+l7ezdp7c58kHTSVe7xk
+	oRn/Wm59Rgz5uj1WrcmeYCyLo+GOWR6o4wTbIG0OMof8wt78DKswb4qFKQ2/4Lbn
+	f34kD18nBzLRT7q5FNDyHyCtgRi1dAL7cY3R3RFtTzir6oYshDZq+MtSlitRjqS1
+	S0IJSisY9/zSVumS4xnE/MNwS3CR5AXi8F+SDck6WS/K0BAPwcLjYKTJxdY1Bxl9
+	YVipTw==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8huh6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 16:54:09 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55b9c41fc3cso6980541cf.0
+        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 08:54:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796662303; x=1828198303;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=aJF/bxtjVQKgoNXAzN88ZN1+Jgv+SNvSwNKjOr7tj4M=;
-  b=j+6XGXgxP3FCbE/gQuahr/wJmhdgaP+f0EiUNsWNLLqJSWfOpYheynVu
-   fUtEfi0zORtLyhlher5zlOtS7UcYimVvAhYX4Z1FhgUAhxyS5fTWPKk3R
-   HeGfOxE/fV28E96mbhSREta73PXOwBF0K6R5HZgxLva7DU8n75uZ9GMgL
-   2470xgDMonL1TK9hZvr9ot9p6KxywwuOngiLxPY+OVvBZJ8chYDHX4een
-   CwrfFidXpBds3TpdwhaLnKIVFdycu6pDxjOhWJEHrQC5/GVLeJw4V4TTm
-   8VhFHkUsW7tZhxXnXO37pRCiwlJoOEZ7QxpB6TzQN5zh8ojB4zecBfN5q
-   w==;
-X-CSE-ConnectionGUID: eaQgwG9pSW6bNVdjNP9hHw==
-X-CSE-MsgGUID: T5Bbuhq9SoOicrTEs93C1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5496487"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5496487"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:51:42 -0800
-X-CSE-ConnectionGUID: qpMg1OyER6GnNYOLUAjjVw==
-X-CSE-MsgGUID: XnUf4JO2QsWABDB+FIZ+tw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="6202041"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:51:28 -0800
-Date: Mon, 7 Dec 2026 18:51:25 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Taichi Sugaya <sugaya.taichi@socionext.com>,
-	Takao Orito <orito.takao@socionext.com>,
-	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Martin Tuma <martin.tuma@digiteqautomotive.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-	Mengyuan Lou <mengyuanlou@net-swift.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-media@vger.kernel.org,
-	mfd@lists.linux.dev, netdev@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH RFT 10/19] clk: x86: Pass struct device * in clock
- registration
-Message-ID: <axbkDXGhTVe5HWdl@ashevche-desk.local>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-10-c6e928b44ea4@oss.qualcomm.com>
+        d=oss.qualcomm.com; s=google; t=1796662448; x=1797267248; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+        b=gAy6RAYrSUyq1BPhCaqegSAgSttD8/KQlXUTzBcDnwS6wRww1jHpNOJBbt4zpwGvl6
+         KIkHN30xPhUiQzXJtWRoIt4pbLaFwWIa+GjNyW+kdXpKwKspHyMWaj0Xwa3DXUcdjTqR
+         IYOrHSwQuwF3bD8ZaZBfK9dMg9HvoB+ea5/SfnOX3GbD+RjyaYnMSTCP3Eu+q5/TIdQH
+         c6P67VM7B6ny5aOGVSys3Bhqu6KZ74lmJNIEk07avE0gMQGasAk7JILc2jja4NYGadcP
+         Qao5oubgLncTbDANnuWt88WkaTSAEsmqnK5SSsvWtpCVzuiUeAK0+tacboPXPBn/mpsy
+         us6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662448; x=1797267248;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+        b=WLFxWG85PQgacY7OJ3Fx244c3C8Mi6919C/Nw+JYcBchxYm4Ku+v25hIOSFS7xFu5N
+         0GM2U3gDqKykYOQLPACe7UPOAtLye/GGIn+9Sv7t/SOX+u7FW/tf7Mx9xecg4Tz3nEvI
+         MejT04Spv3NTObZNhJHJzu/9pdNqAY2245KxCO2voZR7dzKK+I1byplZlDTidQnluUPj
+         c8Axpcvd6Zz3oHeP9qSPCrAzRCntVWMLwpkgjcV+39mhcthD/IYe7tp40T+40ACrBYmW
+         dIhk68mLb4czi14FEpMKKyL9NVjZnEIWPj6I0WrDTqN4vi9P+M8XCxGm7G7SR/h05Ptm
+         a+pg==
+X-Forwarded-Encrypted: i=1; AL+hErHyS8obzqSk/n0I6PlR0jo4og0bZSxWWtvNlKEokZtrbTUZ216Z70qablgFOkK869yeTzHwZmWFXyQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/xSt+LgAWg7KjgQf580Ev8+Wi5YnQ19kGrCnTvLsdl18aiH2U
+	yxIPr/qeMy7t5hDaftgWU1v+s2dsknCfiP3mdd2Ob8SxSuoEEmgwKYTXTq+4yV56/8RrKiL36nR
+	YD3FJJ5skgQbg5MhpHLTL4UEcESBYp2YABMq4OLyYEE1dZ9AU1xcv7uaH9/6BUm0=
+X-Gm-Gg: AZFdTZefQpK7MNKmaHGMgJjgeyzjE+9MQ0/KMN0mQkR6g5MmJ6ATINfJA1l5gw7kvmp
+	vK3OtTWtmWfxpvLacziFPHNtMx8YUAlNKPbtL3Q3TtSlxuhR5ilY2ix1TNH3C+DQj618d0p9dzg
+	W3OehuHWT1xjjGYeXoloGfR8o9oMt7S+0uaHYOWzcDc3e9qiyZ20yyY1ny3saux7ynXpEM6InEV
+	4aOTSgbKwC0f2nbg0Kl9B9bfNaW1f6LRB/gqRYCgrImz0/ouvahPwCZVOFiDgIUH2zzriHKAX84
+	nSddwiRIJFladXsZMTMDI1fHKaoM1cPTC1rqbhYQ9U6U+e6sBn6/4LYwP8le+E/nIC3AHmQ32bM
+	x4c7X87+5dPyLW7g0OrkqOqKSGRxULd522E2JXNyb7QCSuRJignfJDGmhfNyEA8ujQc/LjA==
+X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96206001cf.3.1796662448121;
+        Mon, 07 Dec 2026 08:54:08 -0800 (PST)
+X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96205721cf.3.1796662447680;
+        Mon, 07 Dec 2026 08:54:07 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c526c34fe9asm387456466b.57.2026.12.07.08.54.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 08:54:06 -0800 (PST)
+Message-ID: <f2da193f-4dbc-4c22-964e-7855349537a3@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 17:54:03 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -129,124 +115,91 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-10-c6e928b44ea4@oss.qualcomm.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC DNM 09/15] thunderbolt: nhi: Resume the domain if the
+ NHI suspend op fails
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Andreas Noever <andreas.noever@gmail.com>,
+        Mika Westerberg <westeri@kernel.org>,
+        Yehezkel Bernat
+ <YehezkelShB@gmail.com>,
+        Mario Limonciello <mario.limonciello@amd.com>,
+        Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-9-a9b45c69cd38@oss.qualcomm.com>
+ <20261201074451.GT953667@black.igk.intel.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201074451.GT953667@black.igk.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX/kU3mefa5MSo
+ 0stlxZ6JKPJrZRP4auzNsdtkrUwWS68gdxmOfmPH3YdCLcJmdxzbSSGQFO+QNQqYtf7WOeBxEfL
+ m1B9vGWqiPkcUj960a1YwRuvSgiPdRE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfXzKlLyq2oS+pw
+ +mqgfIBoRMB5Bba+LTZ0drywVCzuaDDCR6zV3WXG/0ebhXXFDOfzir2Zgoiolr4d/wJ1q8dvIWi
+ KH8S6GFv36zNu7fWTAUQ74wEaK/uy/U4nkEH72ARLZNj8pKoyqhe21GbrnPf1gFM6lryCaoZkJ2
+ +SWBF+IllnFJBsr4bD1UUdWjTQeLSofahCC1+NSqWpg3ojw/jhrF0FSNGgrPmIq0qdhY8C1+cBp
+ djaVtyrU6/d8JgOJCeHdDTRqRCSZdgj8v8wxQO8kZTheVEaw/1hzV2G+ItGKgKd5zO1oEaeUwtb
+ fv+mMr3K67ihv0La2P3vXweqQlxuuYGYA1MsHXxHgADH05V5rD6qrUO65Zew0a2b7CYreCAFpxo
+ fd5id3ede/luQ+UVh3+FQBQvOnAFGXnEGOiAuQJrjkQUKbMYSquuVoJ0hSnH27cDSmySEKzMYQt
+ eE/eOSJbhs9CcGL9KgA==
+X-Proofpoint-GUID: tXMhwv1xUxeZFu9HWqW_c9XmyVu389JI
+X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b16e4b1 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=zsFhGrHt0Tu_1ruGWhUA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: tXMhwv1xUxeZFu9HWqW_c9XmyVu389JI
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070057
 
-On Mon, Dec 07, 2026 at 05:40:47PM +0100, Konrad Dybcio wrote:
+On 12/1/26 8:44 AM, Mika Westerberg wrote:
+> Hi,
 > 
-> Clock registration functions allow the clocks to be associated with
-> their provider, e.g. to track their runtime PM state. Pass the nearby
-> struct device ptr to enable that.
-
-+ Daniel, who seems in possession of the related HW and eager to develop
-something for it.
-
-Daniel, if my assumption is correct, you may add yourself to the MAINTAINERS
-as reviewer for LGM related drivers (see like I did for Intel MID). Then I
-won't need to ping you :-)
-
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> ---
->  drivers/clk/x86/clk-cgu.c | 12 ++++++------
->  drivers/clk/x86/clk-fch.c | 21 +++++++++++----------
->  2 files changed, 17 insertions(+), 16 deletions(-)
+> On Tue, Nov 24, 2026 at 09:01:38PM +0100, Konrad Dybcio wrote:
+>> nhi_suspend_noirq() and nhi_runtime_suspend() suspend the domain first
+>> and then call the NHI specific suspend op. If that op fails, the error
+>> is returned with the domain still suspended. The control channel is
+>> stopped and the switches are marked as suspended, but the PM core
 > 
-> diff --git a/drivers/clk/x86/clk-cgu.c b/drivers/clk/x86/clk-cgu.c
-> index e0c48c0f6d43..093d68993c52 100644
-> --- a/drivers/clk/x86/clk-cgu.c
-> +++ b/drivers/clk/x86/clk-cgu.c
-> @@ -30,9 +30,9 @@ static struct clk_hw *lgm_clk_register_fixed(struct lgm_clk_provider *ctx,
->  		lgm_set_clk_val(ctx->membase, list->div_off, list->div_shift,
->  				list->div_width, list->div_val);
->  
-> -	return clk_hw_register_fixed_rate(NULL, list->name,
-> -					  list->parent_data[0].name,
-> -					  list->flags, list->mux_flags);
-> +	return devm_clk_hw_register_fixed_rate(ctx->dev, list->name,
-> +					       list->parent_data[0].name,
-> +					       list->flags, list->mux_flags);
->  }
->  
->  static u8 lgm_clk_mux_get_parent(struct clk_hw *hw)
-> @@ -240,9 +240,9 @@ lgm_clk_register_fixed_factor(struct lgm_clk_provider *ctx,
->  {
->  	struct clk_hw *hw;
->  
-> -	hw = clk_hw_register_fixed_factor(ctx->dev, list->name,
-> -					  list->parent_data[0].name, list->flags,
-> -					  list->mult, list->div);
-> +	hw = devm_clk_hw_register_fixed_factor(ctx->dev, list->name,
-> +					       list->parent_data[0].name, list->flags,
-> +					       list->mult, list->div);
->  	if (IS_ERR(hw))
->  		return ERR_CAST(hw);
->  
-> diff --git a/drivers/clk/x86/clk-fch.c b/drivers/clk/x86/clk-fch.c
-> index cf5cd3ad4647..6b49511100ac 100644
-> --- a/drivers/clk/x86/clk-fch.c
-> +++ b/drivers/clk/x86/clk-fch.c
-> @@ -46,45 +46,46 @@ static int fch_clk_probe(struct platform_device *pdev)
->  {
->  	struct fch_clk_data *fch_data;
->  	struct pci_dev *rdev;
-> +	struct device *dev = &pdev->dev;
->  
-> -	fch_data = dev_get_platdata(&pdev->dev);
-> +	fch_data = dev_get_platdata(dev);
->  	if (!fch_data || !fch_data->base)
->  		return -EINVAL;
->  
->  	rdev = pci_get_domain_bus_and_slot(0, 0, PCI_DEVFN(0, 0));
->  	if (!rdev) {
-> -		dev_err(&pdev->dev, "FCH device not found\n");
-> +		dev_err(dev, "FCH device not found\n");
->  		return -ENODEV;
->  	}
->  
->  	if (pci_match_id(fch_pci_ids, rdev)) {
-> -		hws[ST_CLK_48M] = clk_hw_register_fixed_rate(NULL, "clk48MHz",
-> +		hws[ST_CLK_48M] = clk_hw_register_fixed_rate(dev, "clk48MHz",
->  			NULL, 0, 48000000);
-> -		hws[ST_CLK_25M] = clk_hw_register_fixed_rate(NULL, "clk25MHz",
-> +		hws[ST_CLK_25M] = clk_hw_register_fixed_rate(dev, "clk25MHz",
->  			NULL, 0, 25000000);
->  
-> -		hws[ST_CLK_MUX] = clk_hw_register_mux(NULL, "oscout1_mux",
-> +		hws[ST_CLK_MUX] = clk_hw_register_mux(dev, "oscout1_mux",
->  			clk_oscout1_parents, ARRAY_SIZE(clk_oscout1_parents),
->  			0, fch_data->base + CLKDRVSTR2, OSCOUT1CLK25MHZ, 3, 0,
->  			NULL);
->  
->  		clk_set_parent(hws[ST_CLK_MUX]->clk, hws[ST_CLK_48M]->clk);
->  
-> -		hws[ST_CLK_GATE] = clk_hw_register_gate(NULL, "oscout1",
-> +		hws[ST_CLK_GATE] = clk_hw_register_gate(dev, "oscout1",
->  			"oscout1_mux", 0, fch_data->base + MISCCLKCNTL1,
->  			OSCCLKENB, CLK_GATE_SET_TO_DISABLE, NULL);
->  
-> -		devm_clk_hw_register_clkdev(&pdev->dev, hws[ST_CLK_GATE],
-> +		devm_clk_hw_register_clkdev(dev, hws[ST_CLK_GATE],
->  					    fch_data->name, NULL);
->  	} else {
-> -		hws[CLK_48M_FIXED] = clk_hw_register_fixed_rate(NULL, "clk48MHz",
-> +		hws[CLK_48M_FIXED] = clk_hw_register_fixed_rate(dev, "clk48MHz",
->  			NULL, 0, 48000000);
->  
-> -		hws[CLK_GATE_FIXED] = clk_hw_register_gate(NULL, "oscout1",
-> +		hws[CLK_GATE_FIXED] = clk_hw_register_gate(dev, "oscout1",
->  			"clk48MHz", 0, fch_data->base + MISCCLKCNTL1,
->  			OSCCLKENB, 0, NULL);
->  
-> -		devm_clk_hw_register_clkdev(&pdev->dev, hws[CLK_GATE_FIXED],
-> +		devm_clk_hw_register_clkdev(dev, hws[CLK_GATE_FIXED],
->  					    fch_data->name, NULL);
->  	}
+> routers
+> 
+> Note once the domain sleep is started, there is no way going back until it
+> enters sleep.
+> 
+>> treats the device as active: it does not call resume_noirq for a device
+>> whose suspend_noirq failed, nor runtime_resume after a failed
+>> runtime_suspend. Nothing ever resumes the domain. Hotplug and config
+>> space accesses stop working, and the next runtime suspend attempt
+>> suspends an already suspended domain.
+>>
+>> This happens on Qualcomm USB4 routers whenever the router firmware does
+>> not acknowledge the sleep request in time. The op then returns -EBUSY
+>> with the router still up.
+> 
+> Is there a reason why the firmware does not ack it in time?
 
--- 
-With Best Regards,
-Andy Shevchenko
+Mostly PEBKAC. I think we can drop it.
 
-
+Konrad
