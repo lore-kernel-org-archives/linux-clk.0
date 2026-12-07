@@ -1,111 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640187;
-	b=rGPkY54yPA0H5GeiytusDYz3ycVfJo+96aOmtlJagBdSrfBeYRZ4AEcI9semfjJ3fxz0
-	 3zDg7LZzJbpselliPEuTVM7xLRo3D7Ojm5CQ+KJD1ccYommSmB8lopaVq4CVCxwdUVk0N
-	 kEo5pr/O5HfuOKq3jATrQyjk2gA+jxEd8+E6bNb2a92jHAWVjap/Vl+Q/fO2aIYbLgs2B
-	 kfhhlbtYUg8DIHZIxyDCICYF7CQDU79Ct2PG+KcLTfTLIVXKMRod2Mv490Uvy0As6kl9P
-	 cOQvJJHvKbjjKBFmboAXZsKzdEYZlc2w3aw0oV2tsvmA3srU2ByzvluH3WNv9b58cyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640187;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=aQ3y3H4Z+g1iP6oYt76XTUnkQnj8bbYqoezdEdUFquM=;
-	b=XHr+7o34uC3sKNa+zqcdU/ysuMsYu2PtDux63aLP0GNIZJR5n5J01fX8QZgDHkcSzI3n
-	 38dhx7XKnKlUqPRvCVFSxtDnyfkX7wwoFj1KSnPHba6GTjjG1z+7Ft0DlNg/E4iujJguk
-	 8D0j8hdtxjDnKLNbrZ4Rdn3+IwK98h0sa7aa7lQYmlbVuTujWufBeCLCeSr3ZpM/OsFbk
-	 go7v0FQRlc8H3g/zps93Qy326XG9hfICc5j8/WUqIr0ljH3H8UvEsHeyOAphAUNqYYPap
-	 f4uyxF8t8i7oeZdDVtCFT4lzuYA0zXoZrGsrGSiX1r0UzfL795K+GdawAx3RzPMv9yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="KHj6S/fd";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="ffKbn/0G";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.75
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796643160;
+	b=SFbxDQLDuKKPxVFqxAYUsa899R14DZiWy0s3AjbFMpYFJv9vnCKTptMFg3qF+fvyoOJv
+	 zObyoHiUY/hMRQQqXd2v9KqOg5xern4c9ixpflAPZC6OQvpkO4+CPCcwojL04jhaXWlFP
+	 2uWzJz217gAOjeO/QwG1OpwtS0B165eFFM8QlD5FzIld/aTTlEuOzLxxJ7WhzYyetBbqk
+	 UXjg+tUG+RaFT0ejO5UZ3+Ez7uB0gDhFZ+beAnd0DoD67Ftxl93emEaDCpQxLCHrafLj4
+	 XdXKsYucv/k5dGA5wdblazaU+YIlLXJy/ICeDAyWfcPgSnXkhug3f6FVWTAkTmC0Gqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643160;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=O7mQDfdwQH7B0Fo6SqmCvvAiRNeUwfsJhYlTsE5Suc4=;
+	b=VamipYdKXDj9A2USKugpC7DxdHX968P2xWZQjql96a2Kl8CTbNQ39J1dhkECHEQ/8zRu
+	 f0DWGrwZjOyPYTue6IMw6xhSLG3xAXqsh9xh1j0GVIreVqq/euVOPhC+xlWqdZDgsQ/8F
+	 oWSiXTHLfFZGQRKsoE+0LTDq12PcfsYo2VCORcubpdu56M2OMffVXI1TBdKmi+YaCcZTW
+	 HDWY88hPN+QeKZo9fCWQeSAQ/0Djpq3uYh9ltTiXXQFYGwIWakuwHHKgi03M4bG/NbiB4
+	 rm28JYBpmBPavI6T7Ys8U5t81+y2traOwuMFndPeIEcTwv3YSMwWoAgvBBUzLhxZQ6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b="VH/4gt7H";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.75
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023075.outbound.protection.outlook.com [52.101.127.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8A6606A31F
-	for <linux-clk@vger.kernel.org>; Mon,  7 Dec 2026 10:43:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8A6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0F6606A31D;
+	Mon,  7 Dec 2026 11:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D0F6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KHj6S/fd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ffKbn/0G
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7APqcf1527211
-	for <linux-clk@vger.kernel.org>; Mon, 7 Dec 2026 10:43:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aQ3y3H4Z+g1iP6oYt76XTUnkQnj8bbYqoezdEdUFquM=; b=KHj6S/fdDfMsAHjw
-	COdjbi4ocJX0kucIyDSEJiI3Oayf8cV1/v5iFreRA82RvtMso+hXvCe+wTG49tQ2
-	vDxAtL2Dbe4gWDa+uni0eqRe/cynUXcHgQlq+HqFMl237uuDQW35yNO2+D4YoIRB
-	a66mfbGgefxL/i1UARk4W5tuUEhrbtu266YrJ5q2Ad2Wxrz9TMCV2I7pvEYv7g6Y
-	skn6FtFw08jYsOBzJ46KZZ77aPwEj/Lvx7Pf6gn6EG4Hwj59om0cn2HN1saAgLMS
-	osdLo0rV537BMShYNsHRuf6l1t4EsmXQrqjcjtjUP6hv/fUpb3kWUhTfpOANrbCI
-	nzYfxw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsg4h4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 10:43:06 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55dc507006bso6758751cf.1
-        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 02:43:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796640185; x=1797244985; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aQ3y3H4Z+g1iP6oYt76XTUnkQnj8bbYqoezdEdUFquM=;
-        b=ffKbn/0GsOSQ/1JESGK9WeTxl19zw5k7PLL8+7fcLknVLRCtMfzaV2TMYqBWkffg6r
-         95NRECYNXQMZcj2Fw5XxhqsQNnh4itfW2NEYOwwjSkRf9Wo2zgipekhcxFJx2bXrML1h
-         cXB1s63QBnPLYo7hi1YIlLO7C07+5VVjqM6C7kvuDbBRvy3FMhhPLLW2d13+fK1v4+M8
-         eyVbq1j9AyWYae7J9JcXIp9PXCEXhDP661a2LBmBi0zFICbplDuCVCg3ccT/Kjo2u/JW
-         eh7iPywJEo2AOz++iyxLcI1jMldqH1hiqtjIEH21RI4M5Pwdm5fnqJGphmQAkGN79jXZ
-         J7Mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640185; x=1797244985;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aQ3y3H4Z+g1iP6oYt76XTUnkQnj8bbYqoezdEdUFquM=;
-        b=EL8SIE5rMqYkcSoPpEpPGS+LaC0tdEFWloTi0SkTmYyJW1exL7ZRkv7NgiqZEDEiEm
-         IjZQlvnodwmJTVJ8z4txqI+rnLq2+Tl3AUNVDL8EdiZruuPxDLria0PvzfNzbJn22XNE
-         XsUHX/zLkWhBqyDH+J5yetRuy5+aQSWPMdBSuU4h/hxLwENnvKOnEGJDHlM4ni+qLMOj
-         mOhxEkZXiLk9paUtp+APwGLTy16622OjWzNFTwa8Pdq+cJNBzii7xQKg6V3tVRpJTxZs
-         HQOy2k25pxeqOsZK+mMbEpOthIhWEobi5rzspW6qw8/dvpVXyYhwAa8Vv10FZxqJbFMg
-         bBqQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhnKesO05tH6Cdrecnn/8Ut2fH9bdJFkkEvElAX5GHm+8vlLt2OIxMwHb7KWkfjq7XaqP3rA/9iG4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xodbCKTRekyVWTCwfTB4JBhB78+jRwmOicv1FKB2lvCD+TwmL
-	qkyKSKWwB9rPSOyoSeWMaUWABl3GSp12mXCmT0wT6pqOkeCEd6AsMgOGmmld/+zYq/DAK2PltKk
-	2KIUK5tDlXfb9RShtfdoeN38Rv/LQY6jvTPkzSuVLHBRGELuJ5w9W28qar4JoYHw=
-X-Gm-Gg: AZFdTZfBfVZniA0TEE4Xi+uu4KfThBmM6Fp+ZirD5buBD7D7hg/dWV0SHopA7RuVRYL
-	Kjc7EPdYoubHYVjnKugA3ZtY8reyzDQcNVmjl1TiSqYWINqGdJsahhT0W+0vpkYEDNCHYL2FQ14
-	qA4a1thTw72CYi61Z6RLcf7EBg/okwYnR/IM8Ptbi1qI4IDvY1CamhPJiIRmEMPZXbgizjzMjoI
-	kUXzMDFR2X6Qeq5o+V7atSyl+TNzuY2VCzuOHokREV5LZUgUje+bV2XdB3X8UyhDfYNN0Rmoqoi
-	sl6iWWG54wDEOlXgVocjOerpZb5bUUA94t9xxYc21ta8jpK0loPllCq535mbOjU6SScmrdc7qdu
-	vwMnqT36w42AZSLSVtm31zaul2+EgMA6F7W/WGrhrN+t95fwCfUTfwX9xXmkd3Kt3KeNyIQ==
-X-Received: by 2002:ac8:67d1:0:b0:54b:18a5:ce08 with SMTP id d75a77b69052e-55e45ebae5bmr110747711cf.0.1796640184919;
-        Mon, 07 Dec 2026 02:43:04 -0800 (PST)
-X-Received: by 2002:ac8:67d1:0:b0:54b:18a5:ce08 with SMTP id d75a77b69052e-55e45ebae5bmr110747421cf.0.1796640184392;
-        Mon, 07 Dec 2026 02:43:04 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55157e3a1csm208494166b.4.2026.12.07.02.43.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 02:43:03 -0800 (PST)
-Message-ID: <0ef2f152-076e-41cf-98eb-7c705e2a23e6@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 11:43:02 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=VH/4gt7H
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aPNGMZN3je/GwZbSKbbOTS/sNDR97Jg0Befd714xcsjVJGXgh2smUcxnLuUE1geaBBXg5En4xYniyMwfD5JGPoUSn1v9L/vUC4B5Be03bcIw5BpjZTC6VOgbiCOmfHLPmKa3F3klZsoC+Qxidr/8ZrAn2mYPXsAXOzIMjpSr/6Esq0ZmnI2j1tp3y72abZbrOvoKIN6ILiqBVw8vQLg9E/B3QWDl+y9Q5kAjcKHNACmsI9Mbkb3sf2JYjcRIsEI3FB9Yb1rSxRmr2xCkv5Rvf9EI2XTWbzzcCI+F5F162oHg287Hld3CnNOEVWLQmXitOgsBDX0GbMTUMnQSW3eNdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O7mQDfdwQH7B0Fo6SqmCvvAiRNeUwfsJhYlTsE5Suc4=;
+ b=WWLqZVvqR1Cd87jHWXi9zb6GcsC7F8/ADKDHHMYggNMi8FFhzQWhSUPV9jXV685Lq4BxYyXsf0vc71+gKinx/UzKPS6bdXgQ2fDIl9CMXj4ekOwsZxOhRhyR8z8P5WpCrOmZPqaUffWJdLlWcLbC+LKlNjCSeE0s5Rk1utdBjtwGu0+1Qj2QUrcXFG2p0YgOKnCwvM0O59gmEtTE5GGRG2BhyyVoFn9GjDPxauUG89q5r2iikEQyR6LGttvqlmZu/Xc9fO+Zhvtycl3Zep6v0cyo21IoG5WdkYRYf8LLTIeJr8RJ+9G75PdfymN529vevrSyU1WNzdchZlHcpbhfIA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O7mQDfdwQH7B0Fo6SqmCvvAiRNeUwfsJhYlTsE5Suc4=;
+ b=VH/4gt7HJqc5yJbLr9MM0PXA4R1PXF5kmfmKV4PTaISdBPfLLO56vuYl1u2v/YBlA93Xiw5t7ZD3DN4aWjpGSBhF9VWXDsdH5epkitVE2O9a9qGTZQ6MxzXOxgCBN/oDZUxct3yF0Kr0LPKxtYOaEHzCctyLcgdKdIklTUWNay/xNjQeuk4zdyD69dQIRfW63GQ/SnwX/5aEO0F3DaJGwm/XOFwxu92UrEMtDLx45/rLZTnNCbjFJpcidNDo3efgXfSdcTDVAlT9PZv3RbyWNptkh14rcez8tC89aWlILS0b9m/Q/uY8+M439fXelkMFQQi2584QUNOUpgYC+hiBKw==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by SEYPR03MB6796.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 11:32:33 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Mon, 7 Dec 2026
+ 11:32:32 +0000
+Message-ID: <a119d542-11a7-485f-90f6-d23d2ee73380@amlogic.com>
+Date: Mon, 7 Dec 2026 19:32:29 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC RFT v3 01/13] clk: divider: Add
+ CLK_DIVIDER_INVALID_ZERO flag
+To: Jerome Brunet <jbrunet@baylibre.com>, sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ neil.armstrong@linaro.org
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-1-f85a4460fd80@amlogic.com>
+ <sashiko-outbox-242919@kernel.org>
+ <179631205956.3767986.11907283935334249760.b4-reply@b4>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <179631205956.3767986.11907283935334249760.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SL2P216CA0126.KORP216.PROD.OUTLOOK.COM (2603:1096:101::23)
+ To KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -115,62 +96,250 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] arm64: dts: qcom: eliza: Add interconnects to
- camcc
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
- <20261203-camcc-fix-v2-4-9c7616480ce9@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261203-camcc-fix-v2-4-9c7616480ce9@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMiBTYWx0ZWRfX2Le35QCzEY4K
- 9KBm5ZVPgC+JAvOuPmme85MSxVT8AUNPfjNUWi6WBfQFaf+50eyPyLB+lESo5bC6yBI64g38+rc
- MFmAHcsYEWRJYryRGXjJP1UVXkPK8+M=
-X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b168dba cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=e_6ESMNieJVN7PYDpIEA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-ORIG-GUID: l826gW7xS0IzECXskbCPBr-DPCk7LQYG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMiBTYWx0ZWRfX6laXTRf38ICz
- VHFbF2/WscVwzGdGmfxfBkM8cnXypVssPEdI3f298H5DN5RPHBPi+AMKO+FG+9sR3JLD2YVLHY8
- NxBevWLLB7xoydOn4aE/EhAPbflkqhtZ/1duY8SWVS7H2gCmf42CmOfwWw+Mk4/UTsbzglW3IGn
- bUX3lNilzENX1vPNYlxz7UkW7CfLHMQd/UCttRE7x9XAYtFe8ISr164L3wPGOpjClcV0+PM7Y8I
- Lc2RJ/aMZ3q1SEyZtlmCGwD8Yrgzjef7thIOpI43xJ31pbjhwxbB2sVDCKL+C4ciaM9RXJWSisG
- hgNA/jMr79Soh2ZXUyj5vHYF8J1URXRASUUnDXkUa+SA2d3PUAWjQn0KxDNvvvmuX+FizCZuyMa
- v212z6S2qHVusPuR7YxpgVLPrd3ZiZKRyFDbkWPR0ndP7Sl6nAjZyKuWHRImSTkNr5sREUvqG3b
- nACKEKo9VvXp/EyizaQ==
-X-Proofpoint-GUID: l826gW7xS0IzECXskbCPBr-DPCk7LQYG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070032
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SEYPR03MB6796:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ea109ba4-dd18-40ce-a1e5-ee7c75904bc9
+request-id: 335f66b6-482f-40b7-dea6-08df5455c8ad
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261009221227099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	6J5gKj9YEHaz0/ePO1N6/ydcWecWIi3F6Z3dSr7sGnBT9PdHQCaDSVR5vy43gyJa87iWVjz9KY4wdBSMJrc9atucuyoaO+JJAFnQO6M4N2qRdFCLNewhGnFr/Ju7DXR6foRxakc7T7QTmtHuJV2y4Agw3IvYtuYySBF1WA06uLVadv97Md9KdXsaS3vczpvftyFM6/xvC6hCDCmgPJDyosqNkJN0UiGuPzsnT5Yo8ONzzmHgbLnHpeeEkmUwoMIdBggKWaKpTQNTIC1Bfhab0DXsWR+1whlZvYkgNwsvjbmn3322LPgudfHsCNW90H+Z5V3BXyNt/1KBbhBGmcTX1yF7XO1HhOJTjZXy90LaJ0xp6GvalXocaTDXNprYI4vZwAoCReVqKOmRyZV+1Z62xMJo7zOZMM9gY6x88uls7CA3CwNoTJ0IPwC6byH8JR6PPX1NDJrKviUNRKU1FnnRhnLmEgYSoBEBTp8ejYPS+GAWZBy8z3eWTmPSIasErtVenR+IdXpgRKA53sYJhMalfmDX64AeTAnO7yXap8E1Wu0ORaxgv2rzfa1pWFW+jLYj+CUtBz4cgmfbFidcw3yzTx4LXPbxgSBhzSwq6I92//QhJd3TJNU2eMthkKhBB1ezTP5T9t45viuoHsWMXTSJJBwu8AvNSgBqTsx3zzK3xjA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261009221227099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?S3RtdVh1OUcvSkVGN0xLWHhIMUJZZnUreFV3MkNFL1hHelZpSklOdWdVOE9r?=
+ =?utf-8?B?bnNhR2dXeTYydUNaZzRLaGdnR3BQOUlPQXFUVzNQOFp1UWxPT0ppZVYwajlE?=
+ =?utf-8?B?SCtlYStvMXUyMnFxU3Z0RnU3dXJYd1lZSWgxVnpnbTZkMXVnQjJ0alY5RTQr?=
+ =?utf-8?B?eGF2VzhpRGVmemhycmNKTDEzeFMxbTlwQndtOVFBdEJlNjRpR2tFeTNiUGJy?=
+ =?utf-8?B?TEZZSHg0cHMwNXJ4ZWs0YlN2QzB1U3M3Z3pNUnR4NVN0VkVHT2l0MVNqbHp5?=
+ =?utf-8?B?TFZtSGVYVWVGcnZLYlpzSk1wbU5KUS9Za3RCUTFHdWpsaGVjVkpFMmlrbjBI?=
+ =?utf-8?B?Q3hBVlNQbHRKOWlYTmZpOXAzZUxqc0tzVVJaLzhxUVkxYUYxR1ZqNFJncmhU?=
+ =?utf-8?B?QXlYNWxZbWtVVHhKT245N3BaeGZEREoyWUFCTjRET29teFRkSnNaMTlaOExT?=
+ =?utf-8?B?NTRBOC8xRndkZHZVK1U2RVpKbVNuU0RIdURGOG5TZWE4dDJsSzZCNDFqSzlI?=
+ =?utf-8?B?TlVWemo2MnYrWlRucnkrRHlrQWMya0pqUGVONTZCbStxbk82cXRuQldMZVhB?=
+ =?utf-8?B?UlZieWpndkxQSVRGZGtZMEthYnFrTDZDUGYxU1M0Y1NGdHN0UUlWVW5PTnhF?=
+ =?utf-8?B?czlrUndQUUM1d2treFRlNlRqTWV4c3ZOWHRqMFlxMFRKOU5GWUhtRURwQ1dY?=
+ =?utf-8?B?cUQ5aWZkS1lHL3F2Y01hVFpjQWZEREJYclh5eUhMZFBlYWNmQ2k4SEVGZWdO?=
+ =?utf-8?B?VFpUSmpXcE95TExmOHI2bDBxUVZIeHRoWGxjdW04eFROS0xtdVkxTXp6bUN2?=
+ =?utf-8?B?ZmR2SjlHVkFOelczNGhWaWI2bE5qYjdBSm1lb3FLSlJVaTJ0cWxtUTVYcncr?=
+ =?utf-8?B?WktRM0hPUkZhWFZkSVF6NDAvVjlpNUlVMVhuaDFTZEVqUEVDT0xXd3hjNG1w?=
+ =?utf-8?B?ZFpYK3Z1K3pjOHNHSUx2VjJjZjhkN1RIUVZqVUF4dFRtMnF0TnlkcmZBM21w?=
+ =?utf-8?B?MGdWUFR1OUJtSUkvenlJTzgyM0FiVkFsZDl6VXV1M3BxL05vOFk1cThIbERU?=
+ =?utf-8?B?SExmdkNQRjNpcWlXMDFmTVVLTHdlV3daeDUyMkdyY1BHUmQ0SmY4YmZNaUhN?=
+ =?utf-8?B?cC84THpPNCt5TXdya0VuUVR0aEtZd0VnVC9TUW12UnlFZDl2TWlINWx3TUkx?=
+ =?utf-8?B?MlZDUDZHdHpZMVdYeksxVmU2algxYW9WdkNZc1JoT3NxZlp3aVRkWEhMWWdD?=
+ =?utf-8?B?a2dKbHQvTGRBOWlXVDZlVWE0UzVTQjFTbjJkZnlZYmViZmdZTUh2UlJLMzdn?=
+ =?utf-8?B?V0g1ZXZXNStGSWdlUkZ2UktkMFZTemo5c2Z1TXJDN2t4Zmhxc2JXT1ZHcnRh?=
+ =?utf-8?B?c0hnbW1BcmdjNGVKbFVrRVFEM3ZoZStOeXYyNTJBR3NZVm5lSkVyZ3p1ZXkw?=
+ =?utf-8?B?dkdjUWhnbzZiazdZVmhaV2wrNTVNQ2ExNXVoSW41T2Qrc3lYOFd0cWFnd05Z?=
+ =?utf-8?B?d1Z2cndnOGhFM29tV2RqUmhGQmZVYnpIcy9hQXNkQ200RkMxbFBZN3FoWDhS?=
+ =?utf-8?B?ZDgwRUUrM1RtTS9OVjRSSFFnSUViQnNpTC9JLzZHSkF3NnEzNUhqelQwQ2pR?=
+ =?utf-8?B?T25KNGRHQ0FDYUNzc3hSbE5vV3dJV0VIWUNPTEgrMlBGOWxtZ2M0dVJ6UDAr?=
+ =?utf-8?B?eFpybGh2TE9aUXdyWm05U2dGaEZ2RFRwVVpsQmhMK2VkRG9qaDdYOU9Ec0NK?=
+ =?utf-8?B?b3JtYXZ4TkRPQU1NM05pUkp4cUhNTVZWMitqVHZPdzRtT0lvWEVWNDZCVEhW?=
+ =?utf-8?B?SWJ5YlFOeHgyN3o1VXhBL1lvYTlkTGw3bytWUFNVcWQyT21hOTFPam1LRGRV?=
+ =?utf-8?B?T2JDTzJUZmxEYUR3S2JBZUhUNktXcklrMjhKdk85UHlWVWpseTRuNUpvb0VX?=
+ =?utf-8?B?VEhzOFFIZjY5dkkzQnhZZFZnRk9sb0lqMDdiVUdLUS8xdCtYQ3V3NU5jRmlr?=
+ =?utf-8?B?R2w5dkFEOFpPNVIvMlRJYmYzaWFpaGlkVlVWVWlZNmMxUlBHL2dhbUlkNXM5?=
+ =?utf-8?B?Q002Z25LUWFKS1Z3Q0ZLTkl4Mm9DbWpEa05qc3M4ZTRXSjBNc3NiRlNFTDdW?=
+ =?utf-8?B?U0tnQ0RkaDVabFhTOFB2TkllUXhIYXJQNm1GbkxST0JVQVpraDNxODR5REts?=
+ =?utf-8?B?cE9MQURpYmp0UGVWRlVXc2tWUlJlNDVCT1IzM2RTcnJxa2Q1RVg3U1lLTXho?=
+ =?utf-8?B?YThxMW9MN0duS2FEWk8zNEQ5SjI3M20xUFg0cTY2TFF6dDBIb3RPQUlscStQ?=
+ =?utf-8?B?UWRIS0dHcW1wdjBnSzl2cG1PQ0xTZ0xBRy9ZSlVvZGVuVFFTUUw4Zz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 335f66b6-482f-40b7-dea6-08df5455c8ad
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:32:32.8121
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lx11EV122a0mMkp6DlqL6wFLjIeaOG1tHnlvyefFvGVirkE6+fAxMGeXSKLIKbn2UBzOZjv4IJYCcO1J640ZRg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB6796
 
-On 12/3/26 10:03 AM, Wenmeng Liu wrote:
-> Add the interconnect path for the camera clock controller, which is
-> needed to keep MMNOC voted for while the TITAN_TOP GDSC is on.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On 12/3/2026 11:34 PM, Jerome Brunet wrote:
+> [ EXTERNAL EMAIL ]
+>
+> On 2026-12-01 09:10:14+00:00, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] clk: divider: divider_ro_determine_rate() ignores
+>>    CLK_DIVIDER_ALLOW_ZERO
+>> --
+>>
+>> commit 4e759b85217f16d179883cd2a607d512a8a7c0a5
+>> Author: Jian Hu <jian.hu@amlogic.com>
+>>
+>> clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
+>>
+>> This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider_recalc_rate()
+>> returns 0 instead of parent_rate when the decoded divisor is zero, and
+>> makes divider_ro_determine_rate() return -EINVAL on a zero divisor.
+>>
+>>> diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+>>> index f68216c65d3df..74ae203e5ff8a 100644
+>>> --- a/drivers/clk/clk-divider.c
+>>> +++ b/drivers/clk/clk-divider.c
+>>> @@ -143,6 +143,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
+>>>
+>>>      div = _get_div(table, val, flags, width);
+>>>      if (!div) {
+>>> +           if (flags & CLK_DIVIDER_INVALID_ZERO)
+>>> +                   return 0;
+>>> +
+>>>              WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
+>>>                      "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+>>>                      clk_hw_get_name(hw));
+>>> @@ -380,6 +383,8 @@ int divider_ro_determine_rate(struct clk_hw *hw, struct clk_rate_request *req,
+>>>      int div;
+>>>
+>>>      div = _get_div(table, val, flags, width);
+>>> +   if (!div)
+>>> +           return -EINVAL;
+>> [Severity: Medium]
+>> Does returning -EINVAL here unconditionally break read-only dividers where
+>> a zero divisor is a valid divide-by-one bypass (such as those using
+>> CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO, like DEFINE_SG2044_DIV_RO
+>> in drivers/clk/sophgo/clk-sg2044.c)?
+> Looks like a pre-existing issue (that needs fixing).
+>
+> It would have either ask the parent to round to zero is CLK_SET_PARENT_RATE is set
+> or divided by zero. Probably need to check for ALLOW_ZERO is _get_div()
 
-Konrad
+
+Thanks, you are right on both counts: this is a pre-existing issue, and the
+ALLOW_ZERO case belongs in _get_div().
+
+I split the change in two patches.
+
+1) Fix for the pre-existing problem, independent of the new flag:
+
+    - _get_div() reports a zero divisor as a divisor of one when
+      CLK_DIVIDER_ALLOW_ZERO is set, so every caller gets the bypass
+      semantics from a single place.
+
+    - divider_ro_determine_rate() warns and uses a divisor of one when the
+      decoded divisor is zero without CLK_DIVIDER_ALLOW_ZERO, instead of
+      asking the parent to round a rate of zero (with CLK_SET_RATE_PARENT)
+      or dividing by zero.
+
+    - divider_recalc_rate() keeps returning the parent rate and warning.
+      Since CLK_DIVIDER_ALLOW_ZERO is now handled in _get_div(), the
+      condition of that WARN is always true, so it has been simplified to
+      WARN(1, ...).
+
+2) The new CLK_DIVIDER_INVALID_ZERO flag, where a zero divisor means no
+    usable output: recalc_rate() returns 0 and divider_ro_determine_rate()
+    returns -EINVAL. That case is handled before the warning above, so an
+    expected "no output" state does not produce a WARN.
+
+With this, the SG2044 dividers (CLK_DIVIDER_ONE_BASED |
+CLK_DIVIDER_ALLOW_ZERO) keep working: their zero divisor is reported as a
+bypass, not as an error, and no path divides by zero anymore.
+
+I will send v4 with the two patches split this way. Please help to 
+review them.
+
+
+the pre-existing issue fixing patch:
+
++++ b/drivers/clk/clk-divider.c
+@@ -94,17 +94,26 @@ static unsigned int _get_table_div(const struct 
+clk_div_table *table,
+  static unsigned int _get_div(const struct clk_div_table *table,
+                              unsigned int val, unsigned long flags, u8 
+width)
+  {
++       unsigned int div;
++
+         if (flags & CLK_DIVIDER_ONE_BASED)
+-               return val;
+-       if (flags & CLK_DIVIDER_POWER_OF_TWO)
+-               return 1 << val;
+-       if (flags & CLK_DIVIDER_MAX_AT_ZERO)
+-               return val ? val : clk_div_mask(width) + 1;
+-       if (flags & CLK_DIVIDER_EVEN_INTEGERS)
+-               return 2 * (val + 1);
+-       if (table)
+-               return _get_table_div(table, val);
+-       return val + 1;
++               div = val;
++       else if (flags & CLK_DIVIDER_POWER_OF_TWO)
++               div = 1 << val;
++       else if (flags & CLK_DIVIDER_MAX_AT_ZERO)
++               div = val ? val : clk_div_mask(width) + 1;
++       else if (flags & CLK_DIVIDER_EVEN_INTEGERS)
++               div = 2 * (val + 1);
++       else if (table)
++               div = _get_table_div(table, val);
++       else
++               div = val + 1;
++
++       /* A zero divisor is a bypass for the clocks which allow it */
++       if (!div && (flags & CLK_DIVIDER_ALLOW_ZERO))
++               div = 1;
++
++       return div;
+  }
+
+  static unsigned int _get_table_val(const struct clk_div_table *table,
+@@ -143,9 +152,8 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, 
+unsigned long parent_rate,
+
+         div = _get_div(table, val, flags, width);
+         if (!div) {
+-               WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
+-                       "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not 
+set\n",
+-                       clk_hw_get_name(hw));
++               WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not 
+set\n",
++                     clk_hw_get_name(hw));
+                 return parent_rate;
+         }
+
+@@ -380,6 +388,11 @@ int divider_ro_determine_rate(struct clk_hw *hw, 
+struct clk_rate_request *req,
+         int div;
+
+         div = _get_div(table, val, flags, width);
++       if (!div) {
++               WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not 
+set\n",
++                     clk_hw_get_name(hw));
++               div = 1;
++       }
+
+
+the new CLK_DIVIDER_INVALID_ZERO flag patch:
+
+--- a/drivers/clk/clk-divider.c
++++ b/drivers/clk/clk-divider.c
+@@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, 
+unsigned long parent_rate,
+
+         div = _get_div(table, val, flags, width);
+         if (!div) {
++               if (flags & CLK_DIVIDER_INVALID_ZERO)
++                       return 0;
++
+                 WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO 
+not set\n",
+                      clk_hw_get_name(hw));
+                 return parent_rate;
+@@ -389,6 +392,9 @@ int divider_ro_determine_rate(struct clk_hw *hw, 
+struct clk_rate_request *req,
+
+         div = _get_div(table, val, flags, width);
+         if (!div) {
++               if (flags & CLK_DIVIDER_INVALID_ZERO)
++                       return -EINVAL;
++
+
+> --
+> Jerome
