@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683380;
-	b=gai8QyuybUAbjDxgucbQo1x1quv0/4cEJdQW7d4wLl8MjQVfI2x+o0LXqE6bWrR4tkgi
-	 vSzmGjzR7DKbe2H8ysy5hMPU5S4hUeWhRkVv+G8dfZo2wLqRbrM2IKHy2X3cPvEgW7aRB
-	 qtj/BmMaltWzb7ykxoI3erXpmFcGGJ7ceVGJsux5y38n6d9XqrP59zbn6u59NkjLeJqA2
-	 vCviA/WgPcE7GJLWVYR8cvLHUiZRfxlEEtEFO+kM1ZQavzzleFSjGRVC/9tFmGpoOK11D
-	 CWAy7M/pyPNkyarVowTU3/ZfaBWl96Ncq9stBRQ1lDvo6afJtxS7+I9ge3AzWRSolNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683380;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=;
-	b=cSc6ugnxkDe2paFNWdCqoGMMntMBExwBachD+vrf/TRdXCWFyqc5roLZPMjMepouzzBq
-	 rXHcDZI6ztITnuSNaQF03pYktu/Ng1uJd14Lg0JzYGWOzCM2pmPX+LhNW1xKcdTQF/WDJ
-	 +BvLYOXR9vLNxcTHpGjf23ITSYyN7g0y63DCkcioJmF569+fFMmVtvYUC0/t3jVOfR5/o
-	 ZG/3CZ4D1qs2xW2eNdKt2tj9BELiua2QCBR7voLXzNHi3FKvaCiU9/+/hUJ16aW1CHa+U
-	 0TnY45M0715G76glDjkMYx35YKM64t4ZM3HsAjHYd68RvUDczz7QdfNLQEZ6AaTmVqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCRgvtb8;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796683687;
+	b=sMrEipkK6IHQyI2oa5DDqKDXf6FMI9ThEikZWVFfaTO0+5QnyObYvh75LJqZMSai4E6F
+	 M3iVDrYicj0f863d4ENaFfSDt85mEv2qVBpRW0lScngVvuuRKTMgbSxGBks6PMCahmKbp
+	 5L5LgUCsWd6+UKRy+5z99WJ4p3dzu/TJzBLf1w7u/kvJgdEh3i4PEvf5fwpGE1D/68ASx
+	 pzfa7eVRZHOzAlSSOp3SQD/4FmjHHTX3owGb2gdqZTcLT27K0SXYjwB1VCKBAEuhYwRYv
+	 eSYZTxRPGFRUe5GHIAlUVjLN5vvvaLuJAv6RcBlqufVilywp3QRLvqeovGNHkkfnGyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683687;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2uPSBP0PfWTv92gXY2yiEEzPPfQ6b8WQrMQspgQ58Uw=;
+	b=jj2P/+RWemAUgbGpV/H4Vb8nEdcm+NDkiaXYnYjoi/Uto4pF/Y62uqywSNgyCS7BZL1R
+	 tlBDQbthAsqJJ8OsdPaqMUSov0TnlpeuhjESpb4Bst2Ni3umsnBScnz4nSvCk+0BCIIsz
+	 NhWXOqiX6CGMUrC5xlLQoPD/T7YHWTkWjE/YYJs9uuDzP7iwtjDFiQTRrDzXGcTlKeCGL
+	 g7yzH7ArBshOt4OKpxeebugXolrsWY9AYXtxFQ96AbvkJWLQZTcOLDqmVt/z+J7F6rxW+
+	 i9f7ciMQZ2RGt4Mu/+n3uLMOvdE4D2qK/EafI2ievRdrSqf2PW6ZEhoCFucf9u07bxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHzyhH5y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7AF606A31D;
-	Mon,  7 Dec 2026 22:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA7A60A2633;
+	Mon,  7 Dec 2026 22:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCRgvtb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64E21F00936;
-	Mon,  7 Dec 2026 22:42:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHzyhH5y
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796683687;
+	b=Q7/2RhcH18WcT1w8HIc+YmFvMZUO/h1ZDBApS3xIMAW2yv6Mv242hlXYRlEws4/fzvta
+	 /kDb/G3nyXmR8Rk1ouXeSyU9kk317Yu/YdOT9S1v7g8HPjYKS5aUZSyNCA3cfB3y1YyBw
+	 9iju8oqlozcOFfO9f8rgc6whOR63J5YwugmdjRyOGcFTUObSk352smfjD7AcM/nxtkfnX
+	 0HjOxrg69PIvPCVZjZFOmlQ427m0X+poRUhNODO86e/9BtNX0vS9+emB1li6V1/lzklkW
+	 Yfv2PFvQqMczPdUzKqWBfRZaAxNsDcQA9Nl41Or4EpzGm4FX5m5vE4m7f3Yz+jgAKhw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796683687;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2uPSBP0PfWTv92gXY2yiEEzPPfQ6b8WQrMQspgQ58Uw=;
+	b=Y77Kr2rU5YwTNKP3YhZ4/cA7Q+zixWAjBFKhFoy1vECnOmjPZyfOnVwi/pPJnpRLEIZI
+	 pWTu9m5bzCccd657nIefL/cQ7qSPXYEnW0zUNsPyjeaFT4Bbmt9iTh23S1rJJy0LrxjIo
+	 njzJrcfBSa8l4Nd2gYul6e66UMOgcuweYuqyz310rtCHYo2f8nCJXQ+5CxIUKyBT/0eBA
+	 b/UpIEuu2C6Y2eSUFIvjqSDChQ07rQBNLAzK1bbhTavr8zLeNBpe3YfYfNXQS8rEQx1Bw
+	 91YK5BIiwbIFCIiXkTy6wO3yRs+SfuDejAxRyqbnWdqzrxhctCcYsv5DPbGfQ+qzUig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E8391F00A12;
+	Mon,  7 Dec 2026 22:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683380;
-	bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BCRgvtb84IUNsUAqHu5Jq0nkl5jk83QdvOB5OCB0jNGZI/147QMPfx135WFfZNHES
-	 k0bpL9LAjqKs4zwaaMBnr0VLKMUt6mWkGSUwRNag/K5tFRktsFWkhcy/5eYOy928+w
-	 gl6aHdDzFsOxn99xuTtYFTKReumgjH2m4qug3hWbrEQ6yL7/Fg5KVCREzNgWdVp3qm
-	 vuZY9wXF7MexVlmDTsS7XyWbDStCaVHXgpIzi+jKg0a1pydzCAlMHluudwU5wrl4pE
-	 8ntVryPoD9bsAYG91H2xB1mrA4ucFmQL5lKu0Zp3iM4uMMIL/cJk96Ra4VLrKFqsea
-	 s50dCXzE7Tlqg==
+	s=k20260515; t=1796683687;
+	bh=2uPSBP0PfWTv92gXY2yiEEzPPfQ6b8WQrMQspgQ58Uw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MHzyhH5ywLZC5FCtRJfmRm+NPfbHOd006GoNhdJW/4kFCi7lsXwwDB6e/eZZ5A+RB
+	 Hf5bq6WR0jSUZ/dxau7461fhuHZALKkgLj7rgQfMHebzENhb9c8J/aRkrFdi4ukeKh
+	 5BBlkZJ/x6LyFBljYb5hU7ogQfVuIaqPbdvYNeJzqvKOJkul19Z7iSzlQUMmdP+Ocj
+	 HYh5et4cw9YXjoVkLWy2K/y54XsYJFSifeG9jo+FgzO1wrHNgNAkOWMahnd/v3gxjr
+	 yQvQWTVNEcuEBIMMwtZH0vHV0MuplQptVFsNvwkMKFOPCv7idghJfoMshpIczm9Ayl
+	 u57QXbdklbUKA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C210550F43;
+	Mon,  7 Dec 2026 22:48:05 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Mon, 07 Dec 2026 16:48:06 -0600
+Subject: [PATCH v2] clk: vt8500: Return the error from
+ vtwm_pll_determine_rate()
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -50,259 +84,85 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-kbug-l1923-v2-1-a657839e5e7a@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAKU3F2sC/22Nyw6CMBBFf4XM2hrapjxc+R+GRWlHGCVgWtpoS
+ P/dgluXJzn33A08OkIPl2IDh5E8LXMGcSrAjHoekJHNDKIUFRelZM8+DGzirZCstao2SjaNkBz
+ y4OXwTu8jdut+7EP/QLPuhd0Yya+L+xxvke/e33DkjDPVlljVtupR6ytNE80L+TPaAF1K6QvrG
+ sltuQAAAA==
+X-Change-ID: 20261203-kbug-l1923-9d57c5388231
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>
+Cc: Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796683685; l=1850;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=R73RxgMDdneNv01o6pA4qaoai15f4axbUqpdI8/1CQE=;
+ b=WcwFBwehK9AD7Z6xlyCmEgYy34iQbNjiqr+h/E7M8TuRw6xcbhofCjup0MQ8mg8A+Udx2VXe+
+ rlcdUZPR9nwAdMSKzTq1B3YkziCVsU3hv/KTSAjCtuWm2eH/CyszQfs
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 3/6] clk: Add Cortina Systems CS7542 clocks
-From: Brian Masney <masneyb@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
-References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
- <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
-Date: Mon, 07 Dec 2026 17:42:53 -0500
-Message-Id: <179668337328.43109.6911296838204536087.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7021; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=a9ajQGVeAYX5WGTNIGCepgb034njl8eTRX9Ap8/BIDU=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFzfJufnid6Ksl8vXN3D+5zaUvj8yefuaI9YG1qRejm
- o/2Ll93pKOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJ9MxgZJgU35l79IffV2fV
- KqmCI467nhr72HPt/eUiFc5dtXOeYBcjw/zVFjp3mDf1b/U5xmpau9dT2X9mZtqWC6/0tnkvMvm
- lxw0A
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Hi Fil,
+From: Weidong Wang <weidongw@illinois.edu>
 
-> Register the APB, CPU and AXI clocks from the boot strap and the three
-> PCIe gates through one provider on the global syscon. Timers require
-> the APB rate before platform device registration.
-> 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  drivers/clk/Kconfig      |   9 +++
->  drivers/clk/Makefile     |   1 +
->  drivers/clk/clk-cs7542.c | 161 +++++++++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 171 insertions(+)
->
-> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-> index 97db129f184e..1922c91e4b3e 100644
-> --- a/drivers/clk/Kconfig
-> +++ b/drivers/clk/Kconfig
-> @@ -58,6 +58,15 @@ config LMK04832
->  	  Say yes here to build support for Texas Instruments' LMK04832 Ultra
->  	  Low-Noise JESD204B Compliant Clock Jitter Cleaner With Dual Loop PLLs
->  
-> +config COMMON_CLK_CS7542
-> +	bool "Cortina Systems CS7542 clocks"
-> +	depends on OF && HAS_IOMEM
+When a *_find_pll_bits() helper rejects the requested rate,
+vtwm_pll_determine_rate() stores the negative errno in the unsigned
+req->rate and returns 0. clk_hw_round_rate() then returns a rate near
+ULONG_MAX, and clk_set_rate() treats the request as successful and
+calls the PLL's set_rate with that rate, whose failure is ignored, so
+it returns 0 with the PLL unchanged.
 
-Which platform is this on? Is there an existing corresponding ARCH_XXX
-defined? Please please add COMPILE_TEST like so:
+Return the error as the old round_rate() op did, and only set req->rate
+on success.
 
-    depends on <ARCH_XXX> || COMPILE_TEST
+Found by a static analysis tool.
 
-Also I see APPLE_NCO below, so this doesn't appear to be sorted.
+Fixes: ff03cca71ebd ("clk: vt8500: convert from round_rate() to determine_rate()")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+Changes in v2:
+- Correct the commit message: name clk_hw_round_rate() and clk_set_rate() as the affected callers, not clk_round_rate() (Brian Masney, Sashiko)
+- v1: https://lore.kernel.org/all/20261203-kbug-l1923-v1-1-590e67d6beaa@illinois.edu/
 
-> +	select MFD_SYSCON
-> +	help
-> +	  Read the boot straps to provide the APB, CPU and AXI clocks.
-> +	  Also provide the three PCIe clock gates. The APB clock is needed
-> +	  by the timers before platform devices probe.
-> +
->  config COMMON_CLK_APPLE_NCO
->  	tristate "Clock driver for Apple SoC NCOs"
->  	depends on ARCH_APPLE || COMPILE_TEST
-> diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-> index 99377a13ebc5..06bc2589338b 100644
-> --- a/drivers/clk/Makefile
-> +++ b/drivers/clk/Makefile
-> @@ -63,6 +63,7 @@ obj-$(CONFIG_ARCH_AXXIA)		+= clk-axm5516.o
->  obj-$(CONFIG_COMMON_CLK_BD718XX)	+= clk-bd718x7.o
->  obj-$(CONFIG_COMMON_CLK_BM1880)		+= clk-bm1880.o
->  obj-$(CONFIG_COMMON_CLK_CDCE706)	+= clk-cdce706.o
-> +obj-$(CONFIG_COMMON_CLK_CS7542)		+= clk-cs7542.o
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Please keep the list sorted.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/clk/clk-vt8500.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/clk/clk-vt8500.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
->  obj-$(CONFIG_COMMON_CLK_CDCE925)	+= clk-cdce925.o
->  obj-$(CONFIG_ARCH_CLPS711X)		+= clk-clps711x.o
->  obj-$(CONFIG_COMMON_CLK_CS2000_CP)	+= clk-cs2000-cp.o
-> diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
-> new file mode 100644
-> index 000000000000..643bfaf8456f
-> --- /dev/null
-> +++ b/drivers/clk/clk-cs7542.c
-> @@ -0,0 +1,161 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* Cortina Systems CS7542 global clocks. */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/clk-provider.h>
-> +#include <linux/err.h>
-> +#include <linux/init.h>
-> +#include <linux/mfd/syscon.h>
-> +#include <linux/of.h>
-> +#include <linux/printk.h>
-> +#include <linux/regmap.h>
-> +#include <linux/slab.h>
-> +
-> +#include <dt-bindings/clock/cortina,cs7542-clock.h>
-> +
-> +#define CS7542_GLOBAL_STRAP	0x0c
-> +#define CS7542_STRAP_SPEED	GENMASK(3, 1)
-> +#define CS7542_NUM_FIXED_CLKS	3
-> +#define CS7542_NUM_CLKS		6
-> +
-> +/* Rates from the GPL vendor kernel's get_platform_clk(). */
-> +static const unsigned long cs7542_rates[][CS7542_NUM_FIXED_CLKS] = {
-> +	/* APB, CPU, AXI */
-> +	{ 100000000, 400000000, 133333333 },
-> +	{ 100000000, 600000000, 150000000 },
-> +	{ 100000000, 700000000, 140000000 },
-> +	{ 100000000, 800000000, 160000000 },
-> +	{ 100000000, 900000000, 150000000 },
-> +	{ 150000000, 750000000, 150000000 },
-> +	{ 170000000, 850000000, 141666667 },
-> +};
+diff --git a/drivers/clk/clk-vt8500.c b/drivers/clk/clk-vt8500.c
+index 581ac00c31bc..4624b902f82c 100644
+--- a/drivers/clk/clk-vt8500.c
++++ b/drivers/clk/clk-vt8500.c
+@@ -637,9 +637,9 @@ static int vtwm_pll_determine_rate(struct clk_hw *hw,
+ 	}
+ 
+ 	if (ret)
+-		req->rate = ret;
+-	else
+-		req->rate = round_rate;
++		return ret;
++
++	req->rate = round_rate;
+ 
+ 	return 0;
+ }
 
-Please model these clocks as an actual tree, rather than having a
-hardcoded rate table. More on this below.
+---
+base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
+change-id: 20261203-kbug-l1923-9d57c5388231
 
-> +
-> +static const char * const cs7542_clock_names[] = {
-> +	[CS7542_CLK_APB] = "cs7542-apb",
-> +	[CS7542_CLK_CPU] = "cs7542-cpu",
-> +	[CS7542_CLK_AXI] = "cs7542-axi",
-> +	[CS7542_CLK_PCIE0] = "cs7542-pcie0",
-> +	[CS7542_CLK_PCIE1] = "cs7542-pcie1",
-> +	[CS7542_CLK_PCIE2] = "cs7542-pcie2",
-> +};
-> +
-> +#define CS7542_PORTS	3
-> +#define GLOBAL_CONFIG	0x10
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
-Prefix with CS7542_
 
-> +
-> +struct cs7542_gate {
-> +	struct clk_hw hw;
-> +	struct regmap *map;
-> +	u32 mask;
-> +};
-> +
-> +struct cs7542_clocks {
-> +	struct cs7542_gate gates[CS7542_PORTS];
-> +	struct clk_hw_onecell_data *clks;
-> +};
-> +
-> +static int cs7542_gate_prepare(struct clk_hw *hw)
-> +{
-> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
-> +
-> +	return regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, gate->mask);
-> +}
-> +
-> +static void cs7542_gate_unprepare(struct clk_hw *hw)
-> +{
-> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
-> +
-> +	regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, 0);
-> +}
-> +
-> +static int cs7542_gate_is_prepared(struct clk_hw *hw)
-> +{
-> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
-> +
-> +	return regmap_test_bits(gate->map, GLOBAL_CONFIG, gate->mask) > 0;
-> +}
-> +
-> +static const struct clk_ops cs7542_gate_ops = {
-> +	.prepare = cs7542_gate_prepare,
-> +	.unprepare = cs7542_gate_unprepare,
-> +	.is_prepared = cs7542_gate_is_prepared,
-
-Since this is MMIO-based, you should use enable instead of prepare.
-
-> +};
-> +
-> +static void __init cs7542_clk_init(struct device_node *np)
-> +{
-> +	struct cs7542_clocks *ctl;
-> +	struct regmap *map;
-> +	unsigned int strap, speed;
-> +	int i, j, ret;
-
-Reverse Christmas tree.
-
-> +
-> +	map = syscon_node_to_regmap(np);
-> +	if (IS_ERR(map)) {
-> +		pr_err("%pOF: cannot get global regmap: %ld\n", np, PTR_ERR(map));
-> +		return;
-> +	}
-> +
-> +	ret = regmap_read(map, CS7542_GLOBAL_STRAP, &strap);
-> +	if (ret) {
-> +		pr_err("%pOF: cannot read clock strap: %d\n", np, ret);
-> +		return;
-> +	}
-> +
-> +	speed = FIELD_GET(CS7542_STRAP_SPEED, strap);
-> +	if (speed >= ARRAY_SIZE(cs7542_rates)) {
-> +		pr_err("%pOF: unsupported clock strap %u\n", np, speed);
-> +		return;
-> +	}
-> +
-> +	ctl = kzalloc(sizeof(*ctl), GFP_KERNEL);
-> +	if (!ctl)
-> +		return;
-> +	ctl->clks = kzalloc_flex(*ctl->clks, hws, CS7542_NUM_CLKS);
-> +	if (!ctl->clks) {
-> +		kfree(ctl);
-> +		return;
-> +	}
-> +	ctl->clks->num = CS7542_NUM_CLKS;
-> +
-> +	for (i = 0; i < CS7542_NUM_FIXED_CLKS; i++) {
-> +		ctl->clks->hws[i] = clk_hw_register_fixed_rate(NULL,
-> +							       cs7542_clock_names[i], NULL,
-> +							       0, cs7542_rates[speed][i]);
-> +		if (IS_ERR(ctl->clks->hws[i])) {
-> +			ret = PTR_ERR(ctl->clks->hws[i]);
-> +			goto err_unregister_fixed;
-> +		}
-> +	}
-> +
-> +	for (j = 0; j < CS7542_PORTS; j++) {
-> +		struct cs7542_gate *gate = &ctl->gates[j];
-> +		struct clk_init_data init = {
-> +			.name = cs7542_clock_names[CS7542_CLK_PCIE0 + j],
-> +			.ops = &cs7542_gate_ops,
-
-Where's the parents?
-
-> +		};
-> +
-> +		/* Gate-only controls: no source frequency is assumed. */
-
-Because there is no parent.
-
-> +		gate->map = map;
-> +		gate->mask = BIT(10 + 2 * j);
-> +		gate->hw.init = &init;
-> +		ret = clk_hw_register(NULL, &gate->hw);
-
-Only register the system timer from __init, and do the rest from a
-platform device.
-
-Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
