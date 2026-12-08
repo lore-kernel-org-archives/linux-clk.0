@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715116;
-	b=qbgNHAlP7JifR+Z5v5FElGC65JvLzfRIamYnYWZczggtCmbVxECZjAvVF98AjXdClcIR
-	 ho5ViKhrJ847LYpFld526gW6Y/SYUR5GTHmLvR7Erpu0RZTDf60aEHXWEjO3UMc/0YmCa
-	 a9S3HhE45janaxAuqLMr1Nrj9uahSNbP9El6ezQJgEpaWiho7OS6dWJbicpizvtwTh0/R
-	 rQkCb3GRL/F9rue1XL0ZFla2SK6S69h29eBTk3zZFeKUe0dbUt3jQcb/MUH5pmtvWgUB7
-	 egUbCBgUDIm4rbGhcY8Ya/YDRVtFJWWmJm9CaWBl7NAreRQrRm1kjfPCjgROd8UGICA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-	b=XBO3n91ab4gwym2hvXDuuIiZYhw2bHLMsPA1FgfbBviOAFyc5+bdpKkos5eplTlsPcjr
-	 W7RJqvPSI2LF1sk7AFh8u3/8C1XUIOuGBvL4/5T8cDfxhRpWKIeakCkKMQ2DPJ+oYoXYF
-	 C39gj7/Z9SX9P0btfSO7XpbAkRZQjtSRg7TQ8Nk6QvaIiSRogWaAGqqdKcYvO3GA/X8OE
-	 n3kzwxGZgTmpbSIkekmbhvIcMX5yMm2AhWI0QaWMEwKyMCINfFRYaSaQL8r/Na5cjZ6G8
-	 ffj9CUJ2u43ruPuXcSLNxlUAU2ZP3cHIWN3mimM536mecJH9JVn09lamunR8C2bGbUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw1mq3PK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796715379;
+	b=aV0M9eWiVeqJJ5rC1gKPDOVKQDKRSHfUhA8iwB5SRQXPGhXJq4yTHQrpQWjnw4HLQ6sZ
+	 EyYQ7atlmCXroEhZdhK2jioXYBrwtPjP4E+7B/4m1PSuHLptAkVMyXUv3GbEkRhF4TRIj
+	 tqtDvO9uN8jchpEKHqguRTwcrak8+JtXoS5Y+UnKDk40jNXLihmTQWFdlz1WBAcVxlo42
+	 eLqXdcZIEHO/N91bE9iIziGQ5pOICY+IEHyudpETCv4pKbo2xw8YLCt1MKgWsAY/wVGYD
+	 /4EYt7ngAyr3f+QfRSKagwHdRi5hcsjb2xU9QFgzKd5jVEOJb4hYGg7UkhQ8k24S/mQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715379;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Wyl/x1rhKgznAGieDEdIJtH6Xk5hKjgAeWKshGAbge4=;
+	b=d3JX8IV3b9sJVS8N1VjPjemr0WTEQbjk3+PA2bOAdzYoWnJuggs/vbaFvO81LDZBdJbu
+	 HJIarn8LjEecaxHSoq7yExkGpEV1epskV0njWcrfw7nSlw09Dc6rbCF9EAYafOYJdJKu2
+	 iYj9MIxUIoRHWXB7iueLMwqjP91mF3meEZhhzQ0XfUahymSYYtzDPdwiOzBHcgcH3SiQP
+	 rCah/AUbUg35z8HjzF0VVY1Q5JYrDsX68mxgKt7zH/oQF/1pT7HTQ/qKHYaBDUtklW0ns
+	 1ODegLvN8TtP9DDufRgr48ljbmwyYk50+vNZ/OkPoGrLppDt6WnGI7MzuOzj8/4l6hQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gP9gMSS5;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7E8606A31D
-	for <linux-clk@vger.kernel.org>; Tue,  8 Dec 2026 07:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E7E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FDB606A31D;
+	Tue,  8 Dec 2026 07:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FDB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw1mq3PK
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-537548b811aso33168661cf.3
-        for <linux-clk@vger.kernel.org>; Mon, 07 Dec 2026 23:31:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796715115; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fMUS8Uh7GLX8tnP1qoBD2wyLvkOp7RsSKYzodi2KMlhTDANYFz0JusS5jOc5fXFb/T
-         vbPzx+qpHZal2slGiBTdrRwL3aOlvKIzOGbJ98mmnHj2kQeS6PeKCufl1VjmDrjv+fm/
-         5NG8s1I7EShRT7eis/AKFYHkQ+JxhV/Wxj0GmhkQcgGuu3yJYQuixVGmZ9zn0F1zRSXZ
-         3YizNht7MMkTE051+tuAP+KT54QehHpsJLHKVZs3JqqcMqQMoxkp2/4AS31dxwl4GxWs
-         oDxrsevQ05fUDZYjgf1hsEyciynfN4Kj03Qg1tG01GPdeyNsNvwu3Y44pYqJVp9BmsF5
-         q+qQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-        fh=fuG5xCP2fxl5sKU4nuPhDcLF3cV2JdedESdJ2656Iyo=;
-        b=PyndJc8cOmkNad6PhO4IEKNNKWipzU5XE9bmv+PFiFy9eBoZ/W1T/JVmaDXsOM3P5Z
-         APTm/2JJWJ4GlNpOQw5DB21NobfhfHZg7xyu1LmKUKdFSiu1YGsqLad+qmniFaK0QIxu
-         mYgZyVT7pmPfEOnK3LSj/70YzJkoIxwedLmEBeVTsJFWuW1JVimaLhYZnbZXk6Gppx4h
-         RrTzs9Xk1E1bAphcKn4y8fgZ4GXsePdD7gYpzrkBmJOAVUfoPXfunUb7gtzn2/qtrDii
-         f9enDkonFKYCkXnnuYkURPZP6lj/PJ251UbBU4W4eURS6GbYV6j3uLfOYinOhxwTuCLT
-         OPlw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gP9gMSS5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796715115; x=1797319915; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-        b=Nw1mq3PKT5hpg49C28+5t40ok8OV7yagf5lrL1oayBtLOn3U58+OnUb5ROgM5T/GoU
-         WHo2Lt4rd8Z89BoLkJZ9PjFxASshpUWFklY3nguhvtos3LoqZ5zTOhBWT+Y1QZoRzPIf
-         xe6i3u4Do0uH6GZSmsxfEYuhOaB1ecBPFiEQUwfdQNnGzx3Gk89obtxzwMLZ/iAE8SXG
-         ckRBEFLvsYQfwV/tXCX58IuWxULB95tqISiRTSDdytEZjO9Rm0inIbntnYzE+Z3jkoil
-         LdxRrrr8FQ2HgBR9C+2KKVvBAyasjxsuaNDUOPkshT2/kBunxZmcyuRA1cA+SUOQucL8
-         8wew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796715115; x=1797319915;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-        b=JsKEyD2qUhrZC7j9hUuoQOYudLDdiYen/jogH4uUAaCX0qKUslmRkQTMdFz2grPrEL
-         IqfSzxx/912rO9LrxaIFGOT5rbQc4g0lDzyK8tgO0djkge9SgWkUrA1ussOBwBKdlkhE
-         7Q8tm3G0XwzKkoQFC+Ra8Q8BEdDF+Z2fRpymDZAK7JUL/aYsQuRnDJQFMrs44KJTHHs+
-         5Caewf/aiJq4oaFv+ojPJK8Q8U9+t7ACmS9SP1Fwq8KbTPVgJFFQpYsDJqpvhWY/gHX0
-         T8w86TWx21LTjgQn9YdKPUWjhx5wlhnB7kdHwWj41QS9VXwldRVWkGSWZzfl5QUgUbuC
-         IfuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwoaH2tbaaO/dUmpkbiZR8KTviTkTtzm1dWDwHrYq84c7Lo7LELmJEfYDBVcxKFR5FTb5F97hNXNI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/xJOGuHNm1TeeIHgB7NEFGcvzGKXHDDEhngSXu3I4812DSv9a
-	GYCL4F8Rx6PVN6rkN4rbL9f2UQudHCQsmBTUhEG7gnQLOwoVtv9n2H8lBLyosL2wk6i/GYqRaWg
-	wLsMc42v9fIu5udZmB5G4uMENp7gVyeI=
-X-Gm-Gg: AZFdTZeRh88J7D0eyYPv8neFlXKTm+rJW1YJZmnqQ89MKI9zJ3XakvYUDWQ8hlh/qTx
-	fIyq70GUCR7xprLXNC/0PM5fYgUUDqTI+3bCanXGDXDvYvnYAOo7gibPHFCgro38AzI9cNx7IVq
-	DwVChpr4/0CEm1liL8osWylGJNo67O2oWsoS/KfqCErweeUGLClCJJuEIhqfGdjat72RPDEXRJn
-	lVwa6rlSrtOaBBlPRTmJ6VWgFrnQENxR5kqKhCDGTBRoZo+6r/how06iviQIdSWbABkbXKbme8l
-	dOPImJW0cBDKrEI3A6Q/EVd83xN41hyQeylwaua3xE4JXoMsDMU8cWMXkTaDya6UVdKwkrur2K3
-	RlmVznjxChW1TBYxw2yCuAI5v9G/QCcrTxuUDd6Bw2jdMSMekZutRfCIHl7XfrQr/Z7nV0mA=
-X-Received: by 2002:a05:622a:248b:b0:55c:37c1:aef7 with SMTP id
- d75a77b69052e-55e38f9e864mr168737171cf.77.1796715115472; Mon, 07 Dec 2026
- 23:31:55 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796715379; x=1828251379;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Wyl/x1rhKgznAGieDEdIJtH6Xk5hKjgAeWKshGAbge4=;
+  b=gP9gMSS5k0T9LzVAaTvH4oGs4OMVH1wy0Y+OpDjtUa4ECZc5Ue33OaWD
+   0KLs3oqDQybiG0RCIkiUIGmx7w3IBBML7OhrJb5s/jw6i+7VwZRWATn+7
+   FrGYGhoqT+iTsy8YzwhBty3r7jVpT8c6LTLtP9eWXSH980USGT7zdPZ1O
+   GjNYXODn+MCP/a+in98qA7iNr+jKEOjuTO3b7YtLODLiWxOFstiV2JBQq
+   m/MfyhcS9zv+mp38tNKhqrBjW6jyQ8eGOBRTZnY23jiP+hQxekbMe4Yf/
+   RrodlColn8WDk65yCwX/iKQQ8CKuyvOpW0Ju64u7u6qZ5ZtP17noNBYyJ
+   g==;
+X-CSE-ConnectionGUID: 7XdXZyCRREiHQpKCh8xmXQ==
+X-CSE-MsgGUID: LE/3RnhcRG+/unwmQReQsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5550482"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5550482"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:36:18 -0800
+X-CSE-ConnectionGUID: fCGaMomtTtyqxntRd2Ws3A==
+X-CSE-MsgGUID: 9cQQE4E9T0KNuqdR7e2NSw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15047659"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa009.fm.intel.com with ESMTP; 07 Dec 2026 23:36:12 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 3008699; Tue, 08 Dec 2026 08:36:11 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:36:11 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 08/15] thunderbolt: nhi: Add pre_switch_suspend
+ hook
+Message-ID: <20261208073611.GE3985361@black.igk.intel.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-8-a9b45c69cd38@oss.qualcomm.com>
+ <20261201074132.GS953667@black.igk.intel.com>
+ <4c624d11-4528-4b3b-937a-2a4e784de8be@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -104,98 +101,72 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com> <sashiko-outbox-254969@kernel.org>
-In-Reply-To: <sashiko-outbox-254969@kernel.org>
-From: Biju Das <biju.das.au@gmail.com>
-Date: Tue, 8 Dec 2026 07:31:43 +0000
-X-Gm-Features: Aa3M54rqFUKm_B34PB4Y3prvWrkQOZK360Q6YrRFZacWTwvJ587GQIlWAY1w8nY
-Message-ID: <CADT+UeDne0oqAd-bii-wzMXfHM5nomx5iZJ3LsnhDAqvq_YMog@mail.gmail.com>
-Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
-To: sashiko-reviews@lists.linux.dev, linux-renesas-soc@vger.kernel.org
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	wsa+renesas@sang-engineering.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <4c624d11-4528-4b3b-937a-2a4e784de8be@oss.qualcomm.com>
 
-On Mon, Dec 7, 2026 at 8:04=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] clk: renesas: r9a07g076 lacks optional 0 Hz sciextclk
->   fallback
+Hi,
 
+On Mon, Dec 07, 2026 at 06:01:18PM +0100, Konrad Dybcio wrote:
+> On 12/1/26 8:41 AM, Mika Westerberg wrote:
+> > On Tue, Nov 24, 2026 at 09:01:37PM +0100, Konrad Dybcio wrote:
+> >> The Qualcomm router firmware requires a three-way handshake during its
+> >> suspend routines as the OS writes the SLP bit to a connected device.
+> >>
+> >> Add a hook right beforehand to allow synchronizing right as it happens.
+> >>
+> >> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> >> ---
+> >>  drivers/thunderbolt/nhi.h    | 2 ++
+> >>  drivers/thunderbolt/switch.c | 4 ++++
+> >>  2 files changed, 6 insertions(+)
+> >>
+> >> diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
+> >> index 71f750451aacae6ca2f8cb37bd8ae7fc5a029818..9bafb84cf60adbdee1f1f083732719e951b88c20 100644
+> >> --- a/drivers/thunderbolt/nhi.h
+> >> +++ b/drivers/thunderbolt/nhi.h
+> >> @@ -53,6 +53,7 @@ extern const struct dev_pm_ops nhi_pm_ops;
+> >>   * @release_ring_irq: NHI specific interrupt release hook
+> >>   * @is_present: Whether the device is currently present on the parent bus
+> >>   * @init_interrupts: NHI specific interrupt initialization hook
+> >> + * @post_switch_suspend: NHI specific hook to call before suspending a switch
+> > 
+> > pre?
+> 
+> Yeah ofc
+> 
+> > Also the tb_nhi_ops starts to look like a collection of random hooks. I
+> > would really like there to be some logic in it rather that let's put there
+> > everything.
+> 
+> I think that's what every 'ops' struct trends toward, in general.
+> In this case it's vaguely "a set of function pointers that the
+> NHI driver can provide" and I think it doesn't diverge much as
+> compared to other function tables across "<protocol name>
+> controller driver" in the kernel
 
-> - [Medium] clk: renesas: r9a07g076: sci1async mux bypasses DT
->   clock-names for sciextclk
-> - [Low] clk: renesas: r9a07g076_cpg_mssr_info missing __initconst
->   annotation
-> --
->
-> commit 8dd3473645aa760659e5b9da2a1041879739a699
-> Author: Biju Das <biju.das.jz@bp.renesas.com>
->
-> clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
->
-> This commit adds the r9a07g076-cgc-clma clock driver and wires up the
-> RZ/T2N MSTP and MRCR register layout in renesas-cpg-mssr for the Renesas
-> RZ/T2N (R9A07G076) SoC.
->
-> > clocks and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If
-> > the board doesn't provide it, a 0 Hz fixed clock is registered so the
-> > mux still has all its parents.
->
-> [Severity: Medium]
-> Does the driver actually register a 0 Hz fallback clock when sciextclk is
-> omitted?
+Yeah but it cannot be that each "vendor" adds their own without even
+thinking if there can be some common logic everyone can benefit. Now we
+have Apple/QCOM/MediaTek adding their "ops" so we should find some minimal
+common ground here.
 
+> [...]
+> 
+> >> --- a/drivers/thunderbolt/switch.c
+> >> +++ b/drivers/thunderbolt/switch.c
+> >> @@ -3660,6 +3660,7 @@ int tb_switch_resume(struct tb_switch *sw, bool runtime)
+> >>   */
+> >>  void tb_switch_suspend(struct tb_switch *sw, bool runtime)
+> >>  {
+> >> +	struct tb_nhi *nhi = sw->tb->nhi;
+> > 
+> > USB4 side should not call into the NHI like this.
+> 
+> This was my immediate idea for how to synchronize this. There's
+> already a couple other functions (nvm_authenticate(),
+> tb_switch_add_dma_port()) that do it for the exact same reason,
+> to get the ops pointer and perform some NHI-specific action
+> immediately preceding/following some event
 
-SoC dtsi by default adds 0HZ fallback. see patch#7.
-
->
-> [ ... ]
->
-> > diff --git a/drivers/clk/renesas/r9a07g076-cgc-clma.c b/drivers/clk/ren=
-esas/r9a07g076-cgc-clma.c
-> > new file mode 100644
-> > index 0000000000000..5ca732b199037
-> > --- /dev/null
-> > +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
->
-> [ ... ]
->
-> > +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
-> > +static const char * const sel_sciasync[] =3D {
-> > +     ".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
-> > +};
-> > +
-> > +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D=
- {
-> > +     /* External Clock Inputs */
-> > +     DEF_INPUT("extal", CLK_EXTAL),
-> > +     DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
->
-> [ ... ]
->
-> > +     DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
-> > +             sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
->
-> [Severity: Medium]
-> Does .sci1async bypass the DT clock-names lookup for sciextclk?
-
-Clock binding defines this clock and is ABI, moreover 0HZ fallback
-clock defined in
-SoC dtsi.
-
-> [ ... ]
->
-> > +const struct cpg_mssr_info r9a07g076_cpg_mssr_info =3D {
->
-> [Severity: Low]
-> Should r9a07g076_cpg_mssr_info be marked __initconst?
-
-Will add  __initconst
-
-Cheers,
-Biju
+Those are bad examples, they predate USB4 and I would like to get rid of
+them as well. Definitely not add more.
