@@ -1,45 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689382;
-	b=S35tSWxZ0Hy88aXB1AAKO4epe/xiaJLmOzPnVrHVfObzim5awFPJTLyFE1Svi6GrWQGE
-	 QcRePHnLnDJG73UTTM0c7LpE0hB3mqAnW3qGocYpI3Qc/LiQUMm1aRwo6qONvXKYiEgHt
-	 25ugLErEqgi4yM8A0lG2ymz7DGE6M2QQcT+V36uinfvMd8OcT8MerWBCBseHouQlpGfcW
-	 BsuqlVDc450XX8dwtNdkt7sIVaTn1zKFbmlA17mSVhsQfB9xmo6Y4lIl5/zBf8/tpdrND
-	 YtLMmTVH39X7WOqng634GavNxa7/KMaylMV9DbBZKd0GPhN2AV9eQxOjGjaVnpkbz3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689382;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
-	b=Dp1KzMEXYMNk4bxYr+Tb4xT8rqb2mcgGaPM0l7vOWeWPHYyxSrSJO44M74xp/igZxtdV
-	 RL3fA9PgA9BcBDMjXlDv0c7fKDcjhiotzuM1HG9vXmej5FcTWdQcA1VL3akNOvvyQT4oe
-	 aLdOOpdUld4AFz/CLZ52e1EgTZHVaSHPtkwf9CJ0Pus46Vvf0fljwHw+OP7bKMhiPn9v8
-	 NPeNih/ZbR6uY3y4m6CFlRuoX6H85ityUuBn23EosPmRDQxy42Ua3nVHMm0MJJ0c5XIDb
-	 91KdnZsILk+i0DMk/SWGr4edVU/aB6LVAppb7SQ7w8G9LrHk6I/eRkB0jT03Z/U2JPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796690003;
+	b=z4TGAU/d3AprBwHTC2BkrjQjZxth6XpsUhx/buSwxjh6KYYOaIwZ2bMdQPpBN7LQ+YbR
+	 y7vwiE6xd8jMoVNrrGZWKdu4bNfq/TkAUDiaeoda24W43Dk4vgZhp107KlKBlfBIT8LX9
+	 NrkTtuAq4Prz6k3SGgO5rSz1TWpa6E2kXlNbiObDBZ2krCsiLkfY6+WNz3pwLpNLVFhMZ
+	 8A+wWlI1T/y4MPhu0eSGphhxL2dBQooz9ydv5ciFOgtSLhOlINpN46EVPZrv32p730SH4
+	 CJRMYjgesnNr+BD1EguH3poVrRwwZKjk4m5Gx057R/1S1EY3C0QW7IRmgMMlpvOK7jA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690003;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+	b=Rd3nN5vE+qQZpuIn9jJjQ9A5cnEpjvyecJGi136G1v8w31d2iARbZG7wvRRPyFBUGw4i
+	 M96JTEKTBCpMWCYOy7hSxw4K90ldSCl7uAOq5UfJLXmkE1OdeDH8eRofCgQ1VaQUGQA9J
+	 O7ZR5hPSYtPREHbN+kDvSyhXNG88YKfP+CYo8TznHUQW9at1Qbx3nC6G77C/FOnNg6QqB
+	 nKEBn8iL+UBWeH7vqP9I41LrjOMRu4P/vyHUZF+HjypDZdzzHBK8DUpiitMPK/0nJlKxU
+	 1L52zd7Kx+4ySg341uLM9bPbGCJGyU1y0EZpg3lk9uzdUtM3EZNetdbekXMqwqdWYNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.43
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012043.outbound.protection.outlook.com [52.101.66.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20526606A31D;
-	Tue,  8 Dec 2026 00:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3BB606A69C;
+	Tue,  8 Dec 2026 00:33:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3BB606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122061F00936;
-	Tue,  8 Dec 2026 00:23:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689382;
-	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=OqUd2uDYfm3ChSwRCBQ2ecxn5NNiLbeBo64zbSWzxMn00zeV8u+jjFCZEvrhj4fk2
-	 UIu4xsvrcCXWdgsFmkGyfYqcFL0kk/lo88ySk8YjNKVaFigXGZMX6r9zxYbhEBAWtG
-	 Gu8spdGt7CJt+HuUtbElFiPrbYnMSuun7FFw/8sVrHAhq4Vezyj7nQuP2naRAMivbW
-	 rfFAzNBFltajEbwXV80uSxijUePi6fGMIZd4OsItBy+YZV53YIf4qkEBkIbFPB5uxK
-	 gj+Q+4fQcAuytPiD1f3T7DQj+wl76tvGUQ1wnPgY19j11rMRT4TvvuRUm6vkoIl0N8
-	 VXZ5SImTr7BLg==
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V8HG2yek5xyz1EolHzzxmgd7OY3Xyd/Jcf34ouiCvXbta3E/CLW9qj8ZXn6UYhKrwFBdzvUvbO6/TO67rerX5PG08BYGgr1dZv/lYWarQ1dRjXWqrxKbFQnaMfO7QuMuUixUNdIGe3DKc1oadtr6M+urQzdw1xoiAkILS+3E2WHnziMNqrH9HZGT8B0wSgNu6fOYXynNfpPnR2jAeCKgSbLKOerxliwV2l21c+zhiyTPedhQn0aXlt3p4fxXZJiKejXYLrWYeZX5Rn8nMKgpFlsI79oNl8Ll3dIsuHetwmBsUvimmLvSrENu7z+1wgi0p1XhPEtkqCUafqItLlyoUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=k6OxskJng5+KkzzPemEUYroP/mYrh7np8TVxF5XJexxKIu0Rq5/xIy2C2gPlqv0jCrO9A/uwTbUZXgWYjplavd5r9Imd3vlt1nARHtnWetfsDc7291NwW6+99fsY7z0chp79B6ZsrCYC/KLfiGfVuJDKLGqHix+ZPMABemZNgxtLAvcC4yAyKcA/9/cdPJyr93KnginoUuVbd0uU3Dvkbi0QWGC77ldsbn/0hcDoKtEdJMPTS+ugFMBVtsOZkUr2dZ3JQjEUzOLv6/tn+Hb1hqlvTvk+KUJSQSC7BOOaKGciEdmD1eFYiWrRifMn7fCaOiz2iaqZ+BCSm77UAR8/4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=GUg8Kl+Lx0i2hF9F6JjyUvutHbws/rtHgxRhB3UA6nNRgXFbPaKuI47WvDqjSKPHz8tnYp6fKw/cnerlfMTTUwh/iD8twDM6oWmODZ88jQfiRfQJdTpievaO/Amwzw4dMWFW0S5cFlgA8KZ6VwDtU6tBZIv4CyQaXRe5andip8BX4nqzZ65ls/CMrix/aWMlZ9GpPL3njGXViBnckS9hpcgbGFInkwZHNKOcrcTc1Wg7KpL2AbZt/8YmWQgPWvhE3g6ZZP0BxzcDBr9b1HVvcjnPfqEJUdajiwL32XVEcaKUIIPMl2++7nba4zCkmkEJ3zZucjjbbHWAgpNX13cfGQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by PA4PR04MB9223.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Date: Tue, 8 Dec 2026 08:38:26 +0800
+From: Peng Fan <peng.fan@oss.nxp.com>
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Taichi Sugaya <sugaya.taichi@socionext.com>,
+	Takao Orito <orito.takao@socionext.com>,
+	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Martin Tuma <martin.tuma@digiteqautomotive.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-media@vger.kernel.org,
+	mfd@lists.linux.dev, netdev@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
+ registration
+Message-ID: <axdRgpptABbVUdj9@shlinux89>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
+ (2603:1096:4:194::9) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -49,113 +144,87 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-From: Brian Masney <masneyb@kernel.org>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- andriy.shevchenko@linux.intel.com, lee@kernel.org, 
- mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
-References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
-Date: Mon, 07 Dec 2026 19:22:53 -0500
-Message-Id: <179668937303.102703.17716783764338773590.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3126; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=tt5SUBzV885XNOVX5fGgmLgQ+cD+5iTRe2UOgbCwmHs=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfe9uXG7RYMb4fJV46pnlVTnJTe2B/G//i3mlqz2tC
- TkgtO5ORykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABPhXMfIsCOogZfN8rP25NUb
- W/6+CpIIePFgV1bf2jUVa25/DQm0jmFkuJdfJhp26+rUwpwz357wbml2FVh7QfRN/qp3/3i3R86
- N4AUA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA4PR04MB9223:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cc3c2b05-94bf-4ee7-9c68-94cd3d77d7de
+request-id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Office365-Filtering-Correlation-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	tsQKbeAvWSgjwSzu0F/SOCXSn3IzQClFdHOIng4EWgGdzVjuUV+hDNmgZ5YJPAPEQSUfupIwED/bQNxsKNQ3YTNWQX03JUut71MAuRtgWVZhb1fSQeDfOxXVhmrzBp5MwBHqCmgknnwSWAgtS++M3UcBe1ieboyexF7yuDoBniyHjSwocrl5lfrmzqFQBJgPuimvHYi9iMCuG6Bcx/XGnvlJLOU5ztA28MfSA3er9HLi2FVxBzzC+B92zZvSiOymNukiCsVfgAnDYuHeMTBYXEi+DCkmdPJcgZH/KbC8aoMubCS+hyQCbuialT7HQMWqHaPPlrWehCuJ220z37e6RJJec115Z59TrxV4pMHTWu8l60fCA/DMxvKOTJ7v7D31rXVSks3N2F0GoPvkfyHCrpi0EzE1XqqbuHjP0JrHW4b2TYcRZh1LWn0bxzeyMphwT4pQDMPscFcBN6UmzHr/+FfwZElZtBLht/yGoOLmcuuaGD6hb8l96/7M0X2zaE4164vUWocP6HLwbxTMhYDeLWFga+aZRhRMOZlGHnTO/Vr7sCNbCDdsaRucDmyS2pT2R9VaVIvE1yNQT4lT32b2Ld+tbRhOIG3Xj6hCecWNrIHlh7dzfdLB/Q6HRf9NfZKxC7iSfSaPgMr97Hu/wWXKEQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?oGNNH7chYtCjoS4b95lXs3O9elCubD3l/tcmUwbx4JcDTWIM3Lh25QsecI3P?=
+ =?us-ascii?Q?nHr49xBvzizfUIfBEhdUBCxuADj2PQe3A5Cg/B2CC2UI1j4gfhBPF7aaKvkx?=
+ =?us-ascii?Q?hvm+7jU03JhPjDg8G1425VIBtC2tKlSgHr6QB2YHKgrFRcv3NwzB8wy3vkeg?=
+ =?us-ascii?Q?zrvTiCikxkfT+BfYk/G9TPEIyAtIt/HKQx/tHugVuyFeCt/FBQRBNnh0GlYc?=
+ =?us-ascii?Q?8GA0NBYlQKfIK0lBB0dXhxvsGPI224ItgXAfHw2mIUDBrYyMtzBlzTbsgQ8g?=
+ =?us-ascii?Q?MacX42b/uuG0tLH8pqoGgaCEzqE+Z8M5eH7LL2tRyRMtc6+spNk5mCEFYPMp?=
+ =?us-ascii?Q?dFROphrnRpvtF2QcRhBIhFw+iMGLLYvaNFWPkiEhSQbIhE8Rn+kQS8ZVMqAl?=
+ =?us-ascii?Q?WhmJ784XWN7qdjpCEpU12lqdu1PWMq9G6a+d/C5euy06cx++GSTypWlLiOK6?=
+ =?us-ascii?Q?sFMHlOba/5yR1B2LfhaiiID0PLa9sTAxrOObB9/fsqm2qp4Z+2/miQ3bfUZc?=
+ =?us-ascii?Q?1Hjrrpcp7AzWSb5WCqJMGCMCcNLWIm8GCNiaKW31nTKyvT1cWrcTCHx57rZ6?=
+ =?us-ascii?Q?A3+JKV8HwUWUMRhQJaEGaLJPlqMXpazqsDJ7WEORclL8kMGxJWPMbp2eh4zi?=
+ =?us-ascii?Q?zEXvp5W7vWYGjExPjzDVHUEeQVz5fZY6bOqOVD/XQmqTONgkFbEFIRzicUvH?=
+ =?us-ascii?Q?aSXSIkCVeI2EW875up2XA9wX2x94PqtRqpLabQS7Rp+eQK6wyEYpJvLByG16?=
+ =?us-ascii?Q?rcaqCMw116mVRh7b1nR3SN//lo9aYb9aTacwsuM02x0RyE426DNPaZGrEsIL?=
+ =?us-ascii?Q?ULE6K9eSuUp7qtT6R+nktjYgT5pImQL85d7bSugzjxKrb3E+nIhQU4J5F0Lq?=
+ =?us-ascii?Q?eGNaWYbG+5kbVVuniu/tBRw3dl4mBGhRzcZpwmIpi4q7KAKhZUPcClWpRBxk?=
+ =?us-ascii?Q?d9KaSvx39mr2fccjgJnnGQqPbpqweT0ZkhWwL8+mAaLnnFx7+uBxbBXnBgwm?=
+ =?us-ascii?Q?qkuMg3JuJk0z8Lp56UMoBaYfS5JVZGf+z00f4X3AWz6/xgj3czlnjhTRAQgx?=
+ =?us-ascii?Q?UbYf+Po9mbUk5VPlVzz0laAsjW5m6uZlWtrw8BcS2H9hR1qrO+k5t5kB0FSg?=
+ =?us-ascii?Q?CpFPMMNT/n+z2oTTSgcRYH5GVo86lChl93NYhlWnvKjKBQFmYDeapfgd/yJ0?=
+ =?us-ascii?Q?P4JnmQWNb6esVPikwAA8G1Gyl3ufDdx02EhWC8JMoTY6lI2Nec9qgSSsMIFX?=
+ =?us-ascii?Q?/D7DLZXhgGQzf0RbTg86d8xDRyn54DlwPDZm6PAL9NOR94cfUQGKGMxFvdok?=
+ =?us-ascii?Q?goZlTjrGFdm/LLWmm7dB/w4HRDtMfM3VFq+RrOmPk71pmpAom/05+dY77PHm?=
+ =?us-ascii?Q?AocZMffeIui1/x3LPyACjZYJUecwT6/wEkoY77GXwytkePYdTuW4ks2dPxYE?=
+ =?us-ascii?Q?/8S3slMCAF/MuBaFRG6uy9yMo3AhCSev+kPcUWR3GQyICrprnmhv9eCF8yRE?=
+ =?us-ascii?Q?8CwpBVcGNq05ECfRV7HnLKJH9/ZKMnrug573sFIIssZVzEXtgm/YoObeP9rB?=
+ =?us-ascii?Q?WoI5NZWBCs3LLJuFyEBW/IsuzJA5FLoL+OBqGLToOYYz/PznPLAO0PRzj8lS?=
+ =?us-ascii?Q?r8ypPv/npwCo4KjuFKbSPir8qFWWI0tvxyuRdJe7WRDtqaaZ6+RASlbK3/jx?=
+ =?us-ascii?Q?CKML9UFBQ5n9MNx+FduIDXKLxT5vbfgyvEvdWooeehNiJ6BKfmy7QnghHQ9c?=
+ =?us-ascii?Q?ioUxvQ9u0Lp6iurgEBcsMS1FEfGHpL48VaZGrWEgzCm3yBV1vsCV?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:33:12.4281
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CVASnHraYBjfyWIBX0ZV/SzZCRqsQ/YZmOZ38RWPjU82tnW25pdDTwbCU8kd5CVifKI//3pL1uFT2rqb0Qj52GHwsUXJxF+RmjhR8ZZne//D8kLLL3OBscO74ZQF97MB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9223
 
-Hi Tian,
-
-> Clock cleanup walks the parent chain with clk_unregister(), which
-> does not free the separately allocated providers. It also misses the
-> enable gate when divider registration fails before updating the chain
-> head.
-> 
-> Track each successful registration and use its matching destructor in
-> reverse order. Export the fractional-divider destructor for modular
-> LPSS users.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> ---
->  drivers/clk/clk-fractional-divider.c |  1 +
->  drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
->  2 files changed, 20 insertions(+), 10 deletions(-)
+On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
+>From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 >
-> diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
-> index c8e00d75cd14..c8a480d0246b 100644
-> --- a/drivers/clk/clk-fractional-divider.c
-> +++ b/drivers/clk/clk-fractional-divider.c
-> @@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
->  	clk_hw_unregister(hw);
->  	kfree(fd);
->  }
-> +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
+>Clock registration functions allow the clocks to be associated with
+>their provider, e.g. to track their runtime PM state. Pass the nearby
 
-This would need to be a separate patch. Take a look at commit
-39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
-APIs"). clk_hw_unregister_fractional_divider() was added to
-include/linux/clk-provider.h, however it wasn't actually exported, and
-is not used anywhere. This looks to me that the original intention was
-this should be exported.
+For the SoCs listed below, there is no runtime for clock generator, they
+are always on when SoC is powered up.
 
-> diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
-> index 29f30ef0da99..d703c7b85129 100644
-> --- a/drivers/mfd/intel-lpss.c
-> +++ b/drivers/mfd/intel-lpss.c
-> @@ -81,6 +81,10 @@ struct intel_lpss {
->  	const struct intel_lpss_platform_info *info;
->  	enum intel_lpss_dev_type type;
->  	struct clk *clk;
-> +	struct clk *clk_root;
-> +	struct clk *clk_enable;
-> +	struct clk *clk_divider;
-> +	struct clk *clk_update;
+Not sure whether there are other benifits.
 
-The struct clk should be in the provider; these should be clk_hw.
+>struct device ptr to enable that.
+>
+>Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>---
+> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
+> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
+> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
+> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
+> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
 
->  	struct clk_lookup *clock;
->  	struct mfd_cell *cell;
->  	struct device *dev;
-> @@ -276,15 +280,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
->  		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
->  }
->  
-> -static void intel_lpss_unregister_clock_tree(struct clk *clk)
-> +static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
->  {
-> -	struct clk *parent;
-> -
-> -	while (clk) {
-> -		parent = clk_get_parent(clk);
-> -		clk_unregister(clk);
-> -		clk = parent;
-> -	}
-> +	if (lpss->clk_update)
-> +		clk_unregister_gate(lpss->clk_update);
+For i.MX8M, seems composite clks are not handled in your changes.
 
-I think a cleaner way to clean this up is to register the clocks with
-devm_clk_hw_register_gate() or one of the other variants available.
-
-> +	if (lpss->clk_divider)
-> +		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
-
-It looks like you'll need a devm_ variant created for the fractional
-divider, which should be a separate patch as well.
-
-Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
+Thanks
+Peng
