@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748434;
-	b=oyvXLFUcGWRWere+EItdK640baaTpcJy5KnysSLZ7BblhfTfYhvHWf2VdF+4xpSXlfgs
-	 vCs+pAo/kgJixMkZcyfIwqHyfp7Z1MobTcfQrEI+LXQMzKLfREg7Lw/DX6cTyRNRUxYI8
-	 AutcalkasdAg1GOIOLZrt6HVouhsaZ2RIv/tGmYaoqVxOGN/V1J9c8jdrF7s/YH5GPKu3
-	 H8Z/ChLetmrFWHDn4iztTlqfH0cAB0eUaL1Ob4/KS9nRbbmZ+EGeVY6xOFFU8vxaDVluG
-	 DTN0hL9L073WLd689ITOqwpO+OmuRJyM5r6dhEuUA2jdPpb7LNuLKWDyrhudciIlHmg==
+	t=1796748920;
+	b=FJX3Q0v2QvmSDR0cTOVTeffBFkgOqEeWcpFTYvAnxmufgOZo3GjdZpBaPhj2RkrbV+6Y
+	 KNIVIofevKceqFPqTotUoF6Z6tyIFSgp2SFTdRd16BT9fPsJx+9M9uOvfYd8YXtBmggK2
+	 Nupl9u/ltEz93RYbvjfGRoO9u6YqwJiKt3DXTYKegeTFmxbS55AhL+qEyViJ6DjU81Rol
+	 LlP+5mhgUS+dfWP6CxYq5VC4xPjyX334oN53S1J+lJIvppG40TjnfWV2u9dM/1jggIryh
+	 BJqqrfIn3cy8oQeA4oXgu3s1fYQUFiiTR+R9BlC+rolLrms2Y7wZ9ONS5R7K+nXVltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748434;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GiaBs2SDvgMn2rSMPzm6gz9oIbb1a4mkL00rNSlOGUI=;
-	b=Hixl9QXZBtBtvbeZswYx9TL6ZXdTYWT1bTpaPE1P3ld6FU2EXX1mJ0dAwIc0atC7Fq2z
-	 6wCTIVHeJ8X+rlFX2nBps6FpIGQBHR7qNqtgZrvUWwbbzPOOLGXvYOWRdlLZQXQRkc9gs
-	 uR0/4t/qp5aA9qB37i5BMfJsfLy8K+bDBCzCoP5lnUh+oY6rLbfkh1RZgL3z1H2if4TS5
-	 vPGcEwDHStkCZFIZ8uZxMhC1k9/x0pkb6KTb8KcJnHhivtyjXWLZNvIJq0pcSrQCrpAfY
-	 rTtV5CJDvS07xsf6lPOgGSovwsOabSZ+/8Y1EGFhCgUVRgQrr58wZzkywBIHdTqgZwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748920;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EUDnEZlO7Oy/lcCWqw4zlZEh8pPky2z4r4v5Zr9M83E=;
+	b=MpTVpEW9g7PaIAmRqno6Up/f7Vd57NAYnAJgyfeXXhQ7TPG0vQl+r9BKSekYNymsypLQ
+	 yU6dVbTds9HCtTXnk8lZTEorvd0cEZJZdtSOu6fPbO+pKKb9zpBuFl1gLd5n+jMDYPoBq
+	 ujWBrSwrPQvk//sww1lc66cufHwNfCHMstbs3kqabO+FI25tCJ/PijisWh6ifSOXdMigJ
+	 t3b9ICcajucAuJt33rae0XP0I3aC/JbNpo7ByBDeyVs26GcPoj4y58W92dP7fHkRliiUM
+	 KphUwT7sUFprZvvSGsqRTxnlIUiGlIYgL5INJQ2DNP3gA3Kz6vb8s9wCBvuzZiASJFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxHsmojK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZwQjaMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D484D606A32D;
-	Tue,  8 Dec 2026 16:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E13606A31D;
+	Tue,  8 Dec 2026 16:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxHsmojK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 369881F00A06;
-	Tue,  8 Dec 2026 16:47:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZwQjaMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904C31F00936;
+	Tue,  8 Dec 2026 16:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748434;
-	bh=GiaBs2SDvgMn2rSMPzm6gz9oIbb1a4mkL00rNSlOGUI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QxHsmojK45QE2uVrNuO/Hpe/nChK+5n+dsqCj/d18Xpul3y9O+v3anpaj/Vs8fq1h
-	 DKGmKJJ5AaPdlhTZO+fjTwMM8IL1a1TPevJaI26bNqKz3xX6l3vh2Ecvs6F5b1JhuG
-	 rvOP/KwR4uufL1764ybqp5lKggjPT/B5GpRb00VV8/aPl6U/NjczsY4RtL17v6YfPm
-	 yMtBDqUbPsEN+TXMue5UPad0TGhZTszTHDRpePUlj2m1J7Uj7EsEqTCAwABvdPbTm+
-	 R+9V/2pYVboRvwS5RLjsx4Qwv13sb5XfyV1sOqQkM0vNezkjYa9fzd1F2fya7Gbgos
-	 Mkd0N7Xql0g6A==
-Message-ID: <sashiko-outbox-257093@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT 19/19] soc: ti: Pass struct device * in clock
- registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Konrad Dybcio" <konradybcio@kernel.org>
-Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, wsa+renesas@sang-engineering.com, lee@kernel.org
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-19-c6e928b44ea4@oss.qualcomm.com>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-19-c6e928b44ea4@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796748919;
+	bh=EUDnEZlO7Oy/lcCWqw4zlZEh8pPky2z4r4v5Zr9M83E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VZwQjaMmw6pZgxOPxr9Rd/FCS/CcVxPgMTXeqKllAwfGJiRkS8lbzwsoXz0HuEbUj
+	 stZkrlfN/wI+DLAu+eoeNnO5+OKsa0c7vh4S4gZzb01gu+fzyKguQrQTyYnjIwd6gb
+	 ejfSaCaeoF/UEb894+byVPCafO2ob/dZKXHsQ7e0pGKiyqaOrNZanGDJWSso0XPmsf
+	 nqeYkuQhU7m4xFR6wraVQ8Rw2fFreOcwzK92Zu0Zs/R5WJp6s4tfa9SAhOCPRPi4MO
+	 o0rSOZm217/1dsc3mS9/PdRDhe+aPHJ9yXRpIPT2/mJ1HbD9VsvdElc4ezx9dXUNVE
+	 C5Hx7g4iWW3ug==
+Date: Tue, 8 Dec 2026 10:55:17 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Rajeev.kumar@airoha.com, upstream@airoha.com,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Felix Fietkau <nbd@nbd.name>, lei.dong@airoha.com,
+	devicetree@vger.kernel.org, Brian Masney <bmasney+clk@redhat.com>,
+	zhengping.zhang@airoha.com,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>, Linqi.zhang@airoha.com,
+	linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Weifeng.xu@airoha.com, linux-kernel@vger.kernel.org,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 2/5] dt-bindings: clock: airoha: add AN7589
+Message-ID: <179674891698.946710.4740091548985241039.robh@kernel.org>
+References: <20261201193657.3072138-1-john@phrozen.org>
+ <20261201193657.3072138-3-john@phrozen.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,56 +69,36 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:47:13 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201193657.3072138-3-john@phrozen.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] soc: ti: pruss disables runtime PM before devm mux clock
-  unregistration
---
 
-commit 38d8ea6c7dd069d6065522965588793e859d8c5c
-Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On Tue, 01 Dec 2026 20:36:54 +0100, John Crispin wrote:
+> Add the AN7589 SCU. Like the AN7583 it has a single register range and
+> needs the chip SCU phandle, but it has no serdes PHY. So only require
+> '#phy-cells' on the AN7583 and forbid it on the AN7589.
+> 
+> Add the eight new clock IDs after the AN7583 MDIO clocks and a reset
+> header for reset control registers 2, 1 and 3. The layout is close to
+> the EN7581 one but not identical. Most notably bits 3 to 5 of register
+> 2 are UART3, HSUART and HSUART2 on this SoC. Reserved bits get no ID.
+> 
+> The PERST outputs in PCIC are left out for now, nothing uses them.
+> 
+> Signed-off-by: John Crispin <john@phrozen.org>
+> ---
+> v2:
+> - rebased on the applied AN7583 series
+> - reworked the reset header, a few names and bits changed
+> - the AN7589 gets its own rule forbidding #phy-cells
+> 
+>  .../bindings/clock/airoha,en7523-scu.yaml     | 22 ++++-
+>  include/dt-bindings/clock/en7523-clk.h        |  9 ++
+>  .../dt-bindings/reset/airoha,an7589-reset.h   | 88 +++++++++++++++++++
+>  3 files changed, 117 insertions(+), 2 deletions(-)
+>  create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
+> 
 
-soc: ti: Pass struct device * in clock registration
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-This commit passes the PRUSS struct device pointer to clk_register_mux()
-in pruss_clk_mux_setup() instead of NULL so the registered mux clocks are
-associated with their provider device.
-
-> diff --git a/drivers/soc/ti/pruss.c b/drivers/soc/ti/pruss.c
-> index 7a72bb4dacdb1..2dfb4a4bc7542 100644
-> --- a/drivers/soc/ti/pruss.c
-> +++ b/drivers/soc/ti/pruss.c
-> @@ -346,7 +346,7 @@ static int pruss_clk_mux_setup(struct pruss *pruss, s=
-truct clk *clk_mux,
-> =20
->  	reg =3D pruss->cfg_base + reg_offset;
-> =20
-> -	clk_mux =3D clk_register_mux(NULL, clk_mux_name, parent_names,
-> +	clk_mux =3D clk_register_mux(dev, clk_mux_name, parent_names,
->  				   num_parents, 0, reg, 0, 1, 0, NULL);
->  	if (IS_ERR(clk_mux)) {
->  		ret =3D PTR_ERR(clk_mux);
-
-[Severity: Medium]
-Can this leave the mux clocks on clk_rpm_list after runtime PM is
-disabled?
-
-pruss_probe() enables runtime PM before pruss_cfg_of_init(), so passing
-dev causes clk_pm_runtime_init() to add the mux clock to clk_rpm_list.
-Clock unregistration is deferred with devm_add_action_or_reset(), which
-runs in devres_release_all() after pruss_remove() or a failed probe.
-
-Both pruss_remove() and pruss_probe()'s error path call
-pm_runtime_put_sync() and pm_runtime_disable() before returning.  Until
-devres_release_all() unregisters the clocks, clk_pm_runtime_get_all()
-(e.g. clk_disable_unused()) fails with -EACCES and aborts the walk.
-
-Registering runtime PM enable and the put action via devres before
-pruss_cfg_of_init(), or unregistering the clocks before disabling runtime
-PM, would preserve teardown order.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-topic-clk_=
-chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com?part=3D19
