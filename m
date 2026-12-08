@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796747764;
-	b=0qvMHt0/7UdSA7y4Szhy4Ri6xUB7lsOBAxdPsZrdCOZUy/yW/Go5+o4oKy/e6yo/gzus
-	 c9Zv9F6xYcFhgH1E0sZ+DLSJ6Z6QjmYIDYOF/4LvPDE4rJnhFbV50i1nKa+r7iP7wUoJu
-	 jSPCi7/JumcJiO8/Rk1lEEm5yjzo2KrjGK38HVLXZWZcKB8XS/S/ywZuciuk/c3YB7ZcA
-	 gJ1VX7NmMgwuY0r/q8QrdKTpVX4E4NbbR/GtKKfSw9CAqYFMJZs+8GweUcMR7YzRC9zn9
-	 UEwkMj8kclmzos92+SpEPVCCtjf1hf7+ocSphLtUAQpfK/LtTQnxveLRB06qyTjXUwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747764;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xMT67eHD7TWDMeWgiNELwOV+EIpusY+P5TIZAyF8yAk=;
-	b=kPB9TY1k3KDutU6xf3cVqwiwUhPdFY3h4sShzobTDhF2FU+vat0qnZWC0B1LRUzN+Hmh
-	 IcpEOJGIRy4pkqm4sCt9pOC4L7C8eu62OWKYHdbcXgRvTHrDP9NSvQ8c1N6Y3gvER9Kbo
-	 k8Mi3vgKmTkKjlceZQtUCKQj34j10APbw42MxXwmJrJLQZmDB0TCLEgqBav7bz2crXnAY
-	 ERljRZZyCPPT45V0ycMvp43P9emGqnvk1FPbsaBnuQLXG4yaeDwlRs1nU9HAqHQ0I+Eg/
-	 5n3RI9p/Kz8yVxusBQu62ke9B2+eI88HtlE/aa8IV5FipOOKCTJ7ooE08ME+Xvu0niQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eVXUu/W7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796748423;
+	b=IV2Qz7/d2ggLbIy5pCJaRvPKFqHFASuog/TuHbgnLL6lf8VPVv2BfE0sZN4Pm4NJHvmH
+	 6IVTWHTabYl7AmpO4wYcNtJ3EFNBNGArYYYxP53oA0qI0nO/Fy08JoaeOrij8Sbmd0Yi8
+	 DDpgnLTlwPqt9D4ZdIFMGm8YD+nJugjYo04QX1dDR7nfYYyhL1SQ9AjGYSh9MLZGpFroO
+	 +q8WDsE/bUxv0s0uhbFVgvup8V+0t+b+EgkwgJMDM44tXWvV3cSiGBOGlRKaGxnqnJ28w
+	 p9W3cuBmWVym0DF0d9UUiR7FMuL8hN7Jrlyd5ScZlDGIk93yGLRBEb/EGK29OhruU3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748423;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EBbB9QjY1EKZKn8ZNfrAZqM+lVCArRW31hPaKWY9DnU=;
+	b=rehZjLaKa4vOvxVovzeWtqQdd4Oj1SFcI3elyWep0Ut9//Cqyn0S1jkI5X6tmCuxdOqK
+	 GXuGOSxYuEIjV8Zba5WxccdCqEL4pJY7ZxEUyULqOvHdQF9tsNKgZoBCUcLcVyniAuo1e
+	 fURXGLDAB3b9C0Ymsqi2YDo0Mdi0HbrAJ1iO9SrjVSJkMTlyYbgmTWZZuROjCvfim+lcn
+	 6GhyNR5Bqyw8PSkQrvghqWiGqzlxOApnH2DNkstx7OzoBtn3uQ8Q+q5PCq9xU3eaE6rdO
+	 2kVddCtWAGKPnZEWDgrhrnhvxAob1XubEpCdhQuXD2ulZpMKnZqLc6NEV0gTYVel6bQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKFKZY;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3536606A691;
-	Tue,  8 Dec 2026 16:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD49F606A68F;
+	Tue,  8 Dec 2026 16:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVXUu/W7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796747763;
-	b=DpnBbGYOtK5CLjfDlRv55PfV0Q701N34I6EzYMxq/HhSOriV1/NrlKnCecAsxVhXl4h3
-	 eiKvvNJDOfBNY7MyX7olHS3UZE0o2IuYG6CNqEIw/UCc3xccrIfWyx4+4PutDM++9uUmM
-	 IILeE9uZRFOetCBjnPu53cy6GjMDvVTC0ZEJEeHK8+r72HpsLnzACDU89m9I/hSgPGES5
-	 AtxkSTxRI90a/+kw7MdWGkKdKyK/7sfZOl79ZjfuXaQE2vDmPn0lLcU2wQ2AUiufrg+TT
-	 kth7/r1bAbddFCqnDn1fxrp7xTQv3lhNV7IZZSbAgsIHonSMCmUhwpF1nLOcT2KD9Cg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796747763;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xMT67eHD7TWDMeWgiNELwOV+EIpusY+P5TIZAyF8yAk=;
-	b=02vtwTZr358M370bFem6lJnUst7/za1T03V/ubd5hEqcl5BADK6qaSRlNr1TSBAKodQM
-	 EU7x8IegdZNRpFJIlcgkGRalP2lWcTQpb9LN+Czxqx1FPdvamBu67GWZ/jRFN9XgnwDAH
-	 cjnmzgudg/gg3glnH9V+qL2OXLBmwMi+nVMn7m8o2uqMD5XVc4nwlBui3RLTy8yqVy14e
-	 7fdDcOu7Jl0lHAnoe+dgR34nyqnzVDySHJKVsAqSdJX9L3utyOk6Zw5siJbn2E/s+Y9UN
-	 betBkTXPegtQE1plsIoV6MQeRaNhU9ECKq0xmjEu5HYBeCpxZ4amRrnaP6U8+1bBUfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E03841F00A11;
-	Tue,  8 Dec 2026 16:36:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKFKZY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43BE41F00A07;
+	Tue,  8 Dec 2026 16:47:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747763;
-	bh=xMT67eHD7TWDMeWgiNELwOV+EIpusY+P5TIZAyF8yAk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eVXUu/W7DuKJFXd1q1tomCxPkvUjA/YB+0GCqehE4S7kyAsjuES7g3mQN5l/yvaZs
-	 x/w175OdY+0PJaSdTh4qiRqVKCRhHhZ7sYPXFvptY8SkpKcvhfMilnuwnbT8UMkf8Q
-	 20Mby8PVbo1JY5Q8e7ba++6ZXBhOAU/qMxvXexVo6CnLK33juRlikQJEQCAQz8jIii
-	 zVkPMLIATp9jxn+Hu3dAV0ai4SbXhCYmahEmdX1fF1J5F596zegstQAsbgSNbE94JK
-	 yPh2SO2JsCURLviQy2k9tBYm5MPb0hcFCfClSX8TvBmuyXk7jAbLqtk6+THomhgHHy
-	 KHB76ZApnN/ow==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7197E5142C;
-	Tue,  8 Dec 2026 16:36:02 +0000 (UTC)
-From: Kyle Hendry via B4 Relay <devnull+khendry.reliablecontrols.com@kernel.org>
-Date: Tue, 08 Dec 2026 08:36:01 -0800
-Subject: [PATCH v5 3/3] ARM: dts: renesas: r9a06g032: Add #reset-cells to
- system controller node
+	s=k20260515; t=1796748423;
+	bh=EBbB9QjY1EKZKn8ZNfrAZqM+lVCArRW31hPaKWY9DnU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l2xKFKZYEqdgBLC6x8YiL60dX+hczxjUot2WGjvHrvv8w9DeTkNnVx0hW0tmvVpAF
+	 Oz+A6ytNUHwEpGCcZ5xtjzA6s20CJSCnp8sNfH2lfsPQ5A+7G2VFxnux5+BRlhYtbx
+	 KRgGmGFQJgSmh/zYul14XITK+iRFa++usXm1dUNa3DnUNrWPViOAWfj0zZ7pRPX4RE
+	 qyhkW/mfbwfJDbnEEO7yCGJNfoaaSLFGTlyRc4jf5bgbx6eCfnxxIVT6jhHDXGNG5z
+	 6BJiTC7QMi877wUJXSjAjfpJdr8XRaiAfK9yuqvKJlhFoAyfQvS5BZ8qZ/y69UBM8x
+	 lFDzpGaRZFuUA==
+Message-ID: <sashiko-outbox-257075@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock
+ registration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Konrad Dybcio" <konradybcio@kernel.org>
+Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, wsa+renesas@sang-engineering.com, lee@kernel.org
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,59 +61,88 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-rzn1-miic-resets-v5-3-ed858a6ece8f@reliablecontrols.com>
-References: <20261208-rzn1-miic-resets-v5-0-ed858a6ece8f@reliablecontrols.com>
-In-Reply-To: <20261208-rzn1-miic-resets-v5-0-ed858a6ece8f@reliablecontrols.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>, 
- Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Kyle Hendry <khendry@reliablecontrols.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796747761; l=804;
- i=khendry@reliablecontrols.com; s=20260813; h=from:subject:message-id;
- bh=WWyo4QGHfN4nIjzzAN5Okr3IhbwMhhhW3P0Osmvu8I4=;
- b=MhGirIinUgA3lotMRJGW4GEv4zqLLkCsJSxf6IyJE8f8QKdK5C/s5nGBlMrHRZMKBIN/4KrbB
- KicmcI1V7yHCq6+zp+6KoP6Z4kEo4i6kBG0Wz6cMzHl+GCm4xj18naW
-X-Developer-Key: i=khendry@reliablecontrols.com; a=ed25519;
- pk=gbK6oghz3qBlBiaGCsEzALLOtj5VklmsuolHQNhDV5M=
-X-Endpoint-Received: by B4 Relay for khendry@reliablecontrols.com/20260813
- with auth_id=946
-X-Original-From: Kyle Hendry <khendry@reliablecontrols.com>
-Reply-To: khendry@reliablecontrols.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 16:47:02 +0000
 
-From: Kyle Hendry <khendry@reliablecontrols.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ACPI: LPSS: passing &adev->dev does not enable clock runtime
+  PM tracking
+- [Medium] ACPI: LPSS: dangling core->dev pointer in
+  register_device_clock()
+--
 
-Update the rzn1 system controller node with cells for the reset controller
+commit b166c553b8a969792905ae42491f0e09df0c44b6
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Kyle Hendry <khendry@reliablecontrols.com>
----
- arch/arm/boot/dts/renesas/r9a06g032.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ACPI: LPSS: Pass struct device * in clock registration
 
-diff --git a/arch/arm/boot/dts/renesas/r9a06g032.dtsi b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-index 5455dccfbdd0..f2bf087f7ad2 100644
---- a/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-+++ b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-@@ -146,6 +146,7 @@ sysctrl: system-controller@4000c000 {
- 			compatible = "renesas,r9a06g032-sysctrl";
- 			reg = <0x4000c000 0x1000>;
- 			#clock-cells = <1>;
-+			#reset-cells = <1>;
- 			#power-domain-cells = <0>;
- 
- 			clocks = <&ext_mclk>, <&ext_rtc_clk>,
+This commit passes &adev->dev instead of NULL to the clock registration
+helpers in register_device_clock() so the clocks are associated with the
+ACPI companion device.
 
--- 
-2.53.0
+> diff --git a/drivers/acpi/x86/lpss.c b/drivers/acpi/x86/lpss.c
+> index fa0f1b61614d1..b5cbcdeb45d77 100644
+> --- a/drivers/acpi/x86/lpss.c
+> +++ b/drivers/acpi/x86/lpss.c
+> @@ -431,13 +431,13 @@ static int register_device_clock(struct acpi_device=
+ *adev,
+>  	prv_base =3D pdata->mmio_base + dev_desc->prv_offset;
+> =20
+>  	if (pdata->fixed_clk_rate) {
+> -		clk =3D clk_register_fixed_rate(NULL, devname, parent, 0,
+> +		clk =3D clk_register_fixed_rate(&adev->dev, devname, parent, 0,
+>  					      pdata->fixed_clk_rate);
+>  		goto out;
+>  	}
 
+[Severity: Medium]
+Does passing &adev->dev actually enable runtime PM tracking for these clock=
+s?
 
+clk_pm_runtime_init() only enables runtime PM tracking when
+pm_runtime_enabled(dev) is true at registration time, but
+acpi_init_device_object() calls device_set_pm_not_required() and never enab=
+les
+runtime PM on struct acpi_device.  core->rpm_enabled therefore stays false.
+
+The LPSS power domain (acpi_lpss_pm_domain) lives on the physical platform
+device attached in acpi_lpss_platform_notify(), not on &adev->dev.  Binding
+clock runtime PM to that platform device would also risk deadlock, since
+drivers like 8250_dw call clk_prepare_enable() in dw8250_runtime_resume().
+
+>  	if (dev_desc->flags & LPSS_CLK_GATE) {
+> -		clk =3D clk_register_gate(NULL, devname, parent, 0,
+> +		clk =3D clk_register_gate(&adev->dev, devname, parent, 0,
+>  					prv_base, 0, 0, NULL);
+>  		parent =3D devname;
+>  	}
+> @@ -450,7 +450,7 @@ static int register_device_clock(struct acpi_device *=
+adev,
+>  		clk_name =3D kasprintf(GFP_KERNEL, "%s-div", devname);
+>  		if (!clk_name)
+>  			return -ENOMEM;
+> -		clk =3D clk_register_fractional_divider(NULL, clk_name, parent,
+> +		clk =3D clk_register_fractional_divider(&adev->dev, clk_name, parent,
+>  						      0, prv_base, 1, 15, 16, 15,
+>  						      CLK_FRAC_DIVIDER_POWER_OF_TWO_PS,
+>  						      NULL);
+
+[Severity: Medium]
+Can passing &adev->dev here leave a dangling core->dev pointer and cause a
+use-after-free in clk_core_get()?
+
+__clk_register() stores core->dev without taking a reference, and lpss.c ne=
+ver
+unregisters these clocks (lpss_handler has no .detach callback).  On dynamic
+SSDT unload, acpi_device_del_work_fn() unregisters the companion platform
+device and frees adev in acpi_device_release(), leaving core->dev dangling.
+
+Because clk_register_gate() and clk_register_fractional_divider() errors are
+unchecked, a failure in one leaves the child clock on clk_orphan_list with
+core->dev pointing to the freed adev.  Any later clock registration then ru=
+ns
+clk_core_reparent_orphans_nolock() -> clk_core_get() -> dev_name(core->dev).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-topic-clk_=
+chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com?part=3D1
