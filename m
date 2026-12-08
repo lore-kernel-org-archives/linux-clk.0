@@ -1,45 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753210;
-	b=x1K17dc7aag+rhTzHMTzTnUiv6mmS8cSTipI2R4egQTjzGZIuwjnXkyLWUMAmq6GIiGR
-	 gv8JjDcu+GI4CEA6z2YPwKJ2pMJcgEilstsZxt9+cAGgnN1tebsCUGHEFbTDP63/AdQlZ
-	 IR1QLA0WGFTRZEG1T8KV3HndALSN+sBf75qh+aLPDC5OOkNjfKF9I7+DTe3wORNnCBo66
-	 fNN9UrBwpDrWoz5CVaG4hRV2zVAKl+mN2XXoIsaUbUNViJVbZvX6//wd4OxuRfRkq1Tpc
-	 1gvXQ1KI415rS602byACPd5ii0tvkkxmr7/j0aZEDdKnK4k9un7MgD54z7RPxXK6GOg==
+	t=1796754503;
+	b=SOMEmo4X1kcBbxKQ/h6I1jjP5DIwPYf8U5VAOj1W2M14YXEKfUrF/Pc8FDQAQl3lmIVX
+	 Ja3NEQFMIoI3MpAVzSVctl9aHN9yT/SmCjU+KLHz/9TY/y/AcoDoMMc9cmwzG+TxeteiX
+	 qkb+qpjLywAOrZIPfZG1GGP/bfvPmR0mG3onJaCtAAUxl44m32zvX2v+ZqBftA5Q6WpMC
+	 mUewyNpsK1lgCVmYPy6fy723bwgR+VuLKcd+x1VONCPyZMUfvU9Ylf9jRQaXMyi6o4m7A
+	 9jIlGmhRzRtQacFoOYdFG3sqc8ZZEyikaOIZCCvZ5GNbfDiVUZKfof1Yh6f+wliymUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753210;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Gy+aNyr6JWwjuFM2O8jG49NSTmMR4QkNdt9ZuS57+Lw=;
-	b=Qn6MbGwgeP7nYe4U+hr3dVA60/s5t+oJnKOZ8T+U1vceSsTeuGTWuT/QssS1CxUUw+/T
-	 On7Ty5t3K9eYtgE8R8wmWiNOCv3uhGAo9kbhZn9VY+aB9Us9b4RtufxU9iOgjwvgKf9RF
-	 doYt+0OS0gkenGwcV9yPXVaw82y67JFJAAymO1huGeBCb+cSTBbEzJLtdUAEumaX5zwAc
-	 eVeXlvB2YD9Q+mzjl9OsbgEZ3pUdn3hgDyaHtGGZs76owKb5MzDGLU+Z1139oNzVRjDRa
-	 i5TwceDEeLNrT5uPGKz/5VB0iaiH1ntfxnAfDn/Bd+tkkURjxVBHVB4kfXiyAJtC/HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754503;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=D+IkcDzH6Y6sCvOvxPlq3yUndSXiOY0Pq9ew9z50Id0=;
+	b=KNE4CRVAXZuhGFOS0tY7GZYmsfYySU5CiPyWK/L3xYCXrYzYHxmLoqF9mGYifIJ246V+
+	 Fgf8NdIOy9aj4ujKF1TnZaxZ4PxZPG7/trN3nVK/EUxJDfuEwgRhsCa1HTvM1r1bR6jx1
+	 GbO2SDBUMqhcyQVVnq9Z6MPlhmtFzp99yBsvbhnjop8nZP1BzSaoFP+N2kLq17Ah8wS7q
+	 XM18dfIqodPdsLVpHtZ2n04GfzXj8pSCayI4VB1TkXSP+QUA9a4w/T3v6cDVmGzRghb8Y
+	 424WevxqI2Lp0wPgcU/kz21lSuXjElbrhaZ4p/QXKtxdZv07sdt4l1KhW2U+D9S+Hvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxPF53c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swg8CAXb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAD1606A699;
-	Tue,  8 Dec 2026 18:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF30F606A330;
+	Tue,  8 Dec 2026 18:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxPF53c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB071F00A15;
-	Tue,  8 Dec 2026 18:06:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swg8CAXb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518FE1F00A06;
+	Tue,  8 Dec 2026 18:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753210;
-	bh=Gy+aNyr6JWwjuFM2O8jG49NSTmMR4QkNdt9ZuS57+Lw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NNxPF53c11a3V620+F3nnE86AvNxln58GBZlhmHw3qkgNSV+OOvTNUuvZClU0LySm
-	 dGYfVkErULJzAiTZk/IuEuwEvkX/+/AhFSozrF5pOh1TZCJp1YWKWAUL0Ac3ZO31VJ
-	 nuaLeFzr7rkWdS0qFP3nLzM76cdEhNMZD5bST9pyTVieNiBF39ss+A+5+3wPSTY3m4
-	 IFm9grZ2NAazRc3UDkgZKgdZ0lc13h/R6mBg7uglp/4hMjgen8qfC4E7gfqtsm8w0i
-	 /gTMs4p7zwJXaorXsdeHQvl2Txhq3tiyoOXwC0u7/uW/884UdJ6txtV/YONJs4vwx9
-	 pHBRAXVe9PLEg==
+	s=k20260515; t=1796754503;
+	bh=D+IkcDzH6Y6sCvOvxPlq3yUndSXiOY0Pq9ew9z50Id0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Swg8CAXbzCvXwRfxxg5O2PEafCwf/1P/xzQuPKlpcjjMjrwjyPcknfBHFv3PD3BCW
+	 f2ZmriIwl7LSmwU/T9BrOW/CQpc5ALOhmuO26L12VS/IOSey31Gvgb+g57rC8+UDIw
+	 w38LrNT6Z2gDtQGmcbcmZA3O3fKxphr9EGDk+x5GC3jv/ZItjRHZ9XsLeyPcBcnV9y
+	 6j/oKl8Z1SUs370VMijWFwEk091ABTECfTc6x13TVjGqENvQnTdkoYq+F8eoSm6lRB
+	 pHHXx2w2IB6vzqgSstX6Xn7C3nx6M4aENkOmwKffgpagkYOfccu7EO9Q951GCc2ADj
+	 aJo8LTJxx1pvg==
+Date: Tue, 8 Dec 2026 13:28:21 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, lee@kernel.org,
+	mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+Message-ID: <axhMRaqsSITHJlM0@x1g10>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+ <179668937303.102703.17716783764338773590.b4-review@b4>
+ <axe6Jo5MI-cCixrU@ashevche-desk.local>
+ <axg4hnUdVvF_EgEd@x1g10>
+ <axhGtbg89qDLDYCC@ashevche-desk.local>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -49,79 +63,61 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 4/5] dt-bindings: clock: airoha: allow MDIO
- controllers under the SCU
-From: Brian Masney <masneyb@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Vitaliy Sochnev <sochnev.v.74@gmail.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
- Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
- zhengping.zhang@airoha.com, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261201193657.3072138-5-john@phrozen.org>
-References: <20261201193657.3072138-1-john@phrozen.org>
- <20261201193657.3072138-5-john@phrozen.org>
-Date: Tue, 08 Dec 2026 13:06:39 -0500
-Message-Id: <179675319990.188821.1604502413799295277.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1406; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=O9iyIeGpPoh66HCbae2l34/Z8Y0+XhVuQHToUZrhb4E=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIl3I0nhzxdvGu2zAwXK3WjsHedp+dftVFKWMfa2M9VI
- KFtU6HSUcrCIMbFICumyLIk16ggInWV7b07miwwc1iZQIYwcHEKwET6uxn+V65+dly3VPrvq0xl
- yVbf1S1v7xooir+qO+h2U9rAevZuW4b/7tUxP+Vaakzu7PnF//u9f/iZSw9XHdlk9e9IdM8MgSv
- avAA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axhGtbg89qDLDYCC@ashevche-desk.local>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Hi John,
-
-> The AN7583 and AN7589 MDIO controllers live in the SCU register space
-> and take their registers as offsets into the SCU node. Allow them as
-> children of the clock controller.
+On Tue, Dec 08, 2026 at 08:04:37PM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 08, 2026 at 12:04:06PM -0500, Brian Masney wrote:
+> > On Tue, Dec 08, 2026 at 10:04:54AM +0200, Andy Shevchenko wrote:
+> > > On Mon, Dec 07, 2026 at 07:22:53PM -0500, Brian Masney wrote:
 > 
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
-> v2: rebased, no other change
+> ...
 > 
->  .../devicetree/bindings/clock/airoha,en7523-scu.yaml | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> index 7dc929f8586a..5fa885e02544 100644
-> --- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> +++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> @@ -65,6 +65,18 @@ properties:
->        for configuring and read the base clock sources, dividers  and
->        clock gates.
->  
-> +  '#address-cells':
-> +    const: 1
-> +
-> +  '#size-cells':
-> +    const: 0
-> +
-> +patternProperties:
-> +  '^mdio-bus@[0-9a-f]+$':
-> +    type: object
-> +    $ref: /schemas/net/airoha,an7583-mdio.yaml#
-> +    description: MDIO controller living in the SCU register space.
+> > > > > +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
+> > > > 
+> > > > This would need to be a separate patch. Take a look at commit
+> > > > 39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
+> > > > APIs"). clk_hw_unregister_fractional_divider() was added to
+> > > > include/linux/clk-provider.h, however it wasn't actually exported, and
+> > > > is not used anywhere. This looks to me that the original intention was
+> > > > this should be exported.
+> > > 
+> > > Maybe because it was never needed in the current design?
+> > > 
+> > > I think the patch is bogus. It states that providers are allocated separately,
+> > > which for instance is not true. It's a subtree with the following link
+> > > 
+> > > Root clock (per device) <-- Enable gate <-- Fractional divider <-- Update gate
+> > > 
+> > > If it fails at any stage of the creation, it removes them in reversed order
+> > > (from a deepest *successfully registered* child to a parent).
+> > 
+> > The clock consumers are freed, but not the providers. Look at the call
+> > to clk_register_fractional_divider() in drivers/mfd/intel-lpss.c. First
+> > this should use the clk_hw variant so that the consumer is not in the
+> > provider. But that's a separate issue, so back to the leak.
+> > 
+> > There are calls to clk_unregister(), however that only frees the clk
+> > consumer. It doesn't free the clk provider, so the struct clk_hw still
+> > exists. The provider for the fractional divider needs to be freed with
+> > a call to clk_hw_unregister_fractional_divider().
+> 
+> So, now what I get the whole leak is in missed kfree(hw), that's being
+> called by clk_hw_unregister_fractional_divider(). Is that correct?
 
-Is it expected that this will apply to all the existing compatibles in
-this file? The commit message mentions AN7583 and AN7589, and I'm
-thinking of airoha,en7581-scu and econet,en751221-scu.
+For this one clock, clk_hw_register_fractional_divider() calls
+kzalloc_obj() to allocate a struct clk_fractional_divider, and
+clk_hw_unregister_fractional_divider() calls kfree(). That's what's
+leaking. The struct clk_hw is contained within this larger struct.
+
+> 
+> > Using the devm_ variants here is the most straight forward fix for the
+> > provider leaks.
+> 
+> There is no devm for fractional divider.
+
+Correct. Tian can add the devm_ variant in the next version.
 
 Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
