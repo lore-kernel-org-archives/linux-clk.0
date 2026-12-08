@@ -1,69 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688442;
-	b=DN9L5ToMYmtfss+lyxPNeGwt/gwaRjYD97kvtGeUoM0Cad8v+upGHfb+k+nn4WVSsUjg
-	 9sNtG2BtLMJUF0HA6N9GQD8SOML+QO85c22nd7wVTO+GAp+DT0NcJmDPPE3ivWP74dyZ6
-	 qj1f0IcxijnviU+ccN8GAvuKPdi7XcmSHLEICxfWbB/eqYKGIFVOOPMAScKTp4T6+9czw
-	 4xH1U4+xoUGIHiNJEQs/DYCrBeu5lidlwfDto4qnJl1qM7TwYB4rRbOo65lz8nptUHLbN
-	 Fx1CBlvnI29mm1Ils8IIKrwYlcecyJrl1eiEyRmuI5nQCsihcC9M3gJz7KMkPiMi7GA==
+	t=1796689382;
+	b=S35tSWxZ0Hy88aXB1AAKO4epe/xiaJLmOzPnVrHVfObzim5awFPJTLyFE1Svi6GrWQGE
+	 QcRePHnLnDJG73UTTM0c7LpE0hB3mqAnW3qGocYpI3Qc/LiQUMm1aRwo6qONvXKYiEgHt
+	 25ugLErEqgi4yM8A0lG2ymz7DGE6M2QQcT+V36uinfvMd8OcT8MerWBCBseHouQlpGfcW
+	 BsuqlVDc450XX8dwtNdkt7sIVaTn1zKFbmlA17mSVhsQfB9xmo6Y4lIl5/zBf8/tpdrND
+	 YtLMmTVH39X7WOqng634GavNxa7/KMaylMV9DbBZKd0GPhN2AV9eQxOjGjaVnpkbz3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688442;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4KinvBmvOWtQXJYAKQD4EI9RBPxWHXRSTXDo5uO8nlw=;
-	b=r7hnisjsCiy/LFyNUqjHmwtLINZzzJYzU1kGg/OMvPh9xannP7agWp2f9auQziMl3VJQ
-	 aCJBY/SzNdmtVc33PQdan1gFupJRACWaoSvwmcI9D1GLDSz4/Pe5eMWZrw71HJa46vmhl
-	 7yC+y4vJnHQrGmnLNsGPX9TWlr/2wCx86/cWFBibnm1/CMFI+fdrYvdK0QveoH58H6zMU
-	 MZgBUbTviSE2+OwTiCTK4q4dRP8fPwwRlGCVLcsr9TUTuegd44hr2igllqW3Mj3WLXJBF
-	 EgHRlgOgnGQXvScP3LHYUimG53I4NrSpNVHfhXvJbFxrvBz5cDdYQHmmuDjLO7lDH3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689382;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
+	b=Dp1KzMEXYMNk4bxYr+Tb4xT8rqb2mcgGaPM0l7vOWeWPHYyxSrSJO44M74xp/igZxtdV
+	 RL3fA9PgA9BcBDMjXlDv0c7fKDcjhiotzuM1HG9vXmej5FcTWdQcA1VL3akNOvvyQT4oe
+	 aLdOOpdUld4AFz/CLZ52e1EgTZHVaSHPtkwf9CJ0Pus46Vvf0fljwHw+OP7bKMhiPn9v8
+	 NPeNih/ZbR6uY3y4m6CFlRuoX6H85ityUuBn23EosPmRDQxy42Ua3nVHMm0MJJ0c5XIDb
+	 91KdnZsILk+i0DMk/SWGr4edVU/aB6LVAppb7SQ7w8G9LrHk6I/eRkB0jT03Z/U2JPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=TDWZMCqW;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD2B606A31D;
-	Tue,  8 Dec 2026 00:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD2B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20526606A31D;
+	Tue,  8 Dec 2026 00:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=TDWZMCqW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=4KinvBmvOWtQXJYAKQD4EI9RBPxWHXRSTXDo5uO8nlw=; b=TDWZMCqWQQR+VnbtKOIFS5XQHa
-	q2jZ5iN9K/rxBu6SduE9C3eZG6g7PxqJWQmbuhiqJfhlT2UV0I/mx+AugOJ8o3O3tQ3sjgCopYBxe
-	LGNtTuP4VTwCMIjTiQkl3eeYriPSL19SkffmQrppklhJpbWmhOqr/k8ZQTV2NBm2orpF+/bNeaB58
-	0mza5GxcSKul7Q2N3PcD7O4FSIfzIEimZ2HPID59VJmtSpSOf+btY6mWzbgNnWdhmDqszFmg/4FBs
-	xEs3S7hmBGhiXnotghCP6jWlAqdctA4jGPtYDyDo3//UP6lQVMflHVFpTVHYtpeyjrIxWcf9OfHLd
-	vx8IlaNg==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Tim Surber <me@timsurber.de>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Elaine Zhang <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
-Date: Tue,  8 Dec 2026 00:41:30 +0100
-Message-ID: <179668688590.2247511.8412639278047481315.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207215723.847452-1-me@timsurber.de>
-References: <20261207215723.847452-1-me@timsurber.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122061F00936;
+	Tue,  8 Dec 2026 00:23:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796689382;
+	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=OqUd2uDYfm3ChSwRCBQ2ecxn5NNiLbeBo64zbSWzxMn00zeV8u+jjFCZEvrhj4fk2
+	 UIu4xsvrcCXWdgsFmkGyfYqcFL0kk/lo88ySk8YjNKVaFigXGZMX6r9zxYbhEBAWtG
+	 Gu8spdGt7CJt+HuUtbElFiPrbYnMSuun7FFw/8sVrHAhq4Vezyj7nQuP2naRAMivbW
+	 rfFAzNBFltajEbwXV80uSxijUePi6fGMIZd4OsItBy+YZV53YIf4qkEBkIbFPB5uxK
+	 gj+Q+4fQcAuytPiD1f3T7DQj+wl76tvGUQ1wnPgY19j11rMRT4TvvuRUm6vkoIl0N8
+	 VXZ5SImTr7BLg==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -74,26 +50,112 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+From: Brian Masney <masneyb@kernel.org>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ andriy.shevchenko@linux.intel.com, lee@kernel.org, 
+ mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+Date: Mon, 07 Dec 2026 19:22:53 -0500
+Message-Id: <179668937303.102703.17716783764338773590.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3126; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=tt5SUBzV885XNOVX5fGgmLgQ+cD+5iTRe2UOgbCwmHs=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfe9uXG7RYMb4fJV46pnlVTnJTe2B/G//i3mlqz2tC
+ TkgtO5ORykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABPhXMfIsCOogZfN8rP25NUb
+ W/6+CpIIePFgV1bf2jUVa25/DQm0jmFkuJdfJhp26+rUwpwz357wbml2FVh7QfRN/qp3/3i3R86
+ N4AUA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
+Hi Tian,
 
-On Mon, 07 Dec 2026 22:57:17 +0100, Tim Surber wrote:
-> All RK3588 audio fractional dividers except clk_i2s5_8ch_tx_frac and
-> clk_i2s6_8ch_rx_frac are registered with CLK_SET_RATE_PARENT. Without
-> it, the divider cannot raise the rate of its *_src parent again once the
-> parent has been lowered, so e.g. 176.4 kHz playback on HDMI0 after a
-> 192 kHz stream runs at about 54% speed.
+> Clock cleanup walks the parent chain with clk_unregister(), which
+> does not free the separately allocated providers. It also misses the
+> enable gate when divider registration fails before updating the chain
+> head.
 > 
-> Add CLK_SET_RATE_PARENT to both dividers, as on all other RK3588 I2S
-> and SPDIF fractional dividers and in the vendor kernel.
+> Track each successful registration and use its matching destructor in
+> reverse order. Export the fractional-divider destructor for modular
+> LPSS users.
 > 
-> [...]
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> ---
+>  drivers/clk/clk-fractional-divider.c |  1 +
+>  drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
+>  2 files changed, 20 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
+> index c8e00d75cd14..c8a480d0246b 100644
+> --- a/drivers/clk/clk-fractional-divider.c
+> +++ b/drivers/clk/clk-fractional-divider.c
+> @@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
+>  	clk_hw_unregister(hw);
+>  	kfree(fd);
+>  }
+> +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
 
-Applied, thanks!
+This would need to be a separate patch. Take a look at commit
+39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
+APIs"). clk_hw_unregister_fractional_divider() was added to
+include/linux/clk-provider.h, however it wasn't actually exported, and
+is not used anywhere. This looks to me that the original intention was
+this should be exported.
 
-[1/1] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
-      commit: 705d87c7001913324bc963f79f4168f16a26a4fb
+> diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
+> index 29f30ef0da99..d703c7b85129 100644
+> --- a/drivers/mfd/intel-lpss.c
+> +++ b/drivers/mfd/intel-lpss.c
+> @@ -81,6 +81,10 @@ struct intel_lpss {
+>  	const struct intel_lpss_platform_info *info;
+>  	enum intel_lpss_dev_type type;
+>  	struct clk *clk;
+> +	struct clk *clk_root;
+> +	struct clk *clk_enable;
+> +	struct clk *clk_divider;
+> +	struct clk *clk_update;
 
-Best regards,
+The struct clk should be in the provider; these should be clk_hw.
+
+>  	struct clk_lookup *clock;
+>  	struct mfd_cell *cell;
+>  	struct device *dev;
+> @@ -276,15 +280,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
+>  		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
+>  }
+>  
+> -static void intel_lpss_unregister_clock_tree(struct clk *clk)
+> +static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
+>  {
+> -	struct clk *parent;
+> -
+> -	while (clk) {
+> -		parent = clk_get_parent(clk);
+> -		clk_unregister(clk);
+> -		clk = parent;
+> -	}
+> +	if (lpss->clk_update)
+> +		clk_unregister_gate(lpss->clk_update);
+
+I think a cleaner way to clean this up is to register the clocks with
+devm_clk_hw_register_gate() or one of the other variants available.
+
+> +	if (lpss->clk_divider)
+> +		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
+
+It looks like you'll need a devm_ variant created for the fractional
+divider, which should be a separate patch as well.
+
+Brian
+
 -- 
-Heiko Stuebner <heiko@sntech.de>
+Brian Masney <masneyb@kernel.org>
