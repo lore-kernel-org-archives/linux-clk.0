@@ -1,48 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772745;
-	b=aYIYgYseDxXSLm5IqieOZCU2CsmREcpOy+bVHRpbCQwmOjuzsMl6bpM1CgDDSLy+tsgc
-	 +MGiV9fCepIxqX0gKIUDAusq7AUyRUOabaoJVmFRqrcSYwuXTG9sLo8kD533o5hyHxAgz
-	 42BElqdD8vS12QHQxEocfGRhO7GL+BAM7mI83x8RUGxKS+dIcB2ZZ7t+99hsVId6bIqre
-	 PQwJTYkSxjn5MMpXjrHGLvhODe0PlNAImx2mQmh+pC7HNcDda53wvWdhXLrM11lPB8bw1
-	 RjwCsdUuDdT9rig4anMEfPPkNqHAw5znaswxnQFrBB91+jtExBhMU3MjGQSpEAA2sEQ==
+	t=1796773290;
+	b=bcCZL7m/iG+i+LZDIXWuqdbe8j1ZKbbc2vLwMsfuwvC6A7Ch7837wcmBKlWllflgP0BM
+	 jf1uqyj2V4cwCHZYG2B1nEPbwHBQwpu6QC+Yl9ofzDk61qYAFaSwbGAUaYr9Sdw4+KquB
+	 3s+/E3AMqoxvAg7QpJgdl6sbGOJ9hfN4mXR49gVfOOXkapurSnSop+2WU8BUmLggBm9hY
+	 sNhewCmzgg6VIypofxL1OVgsM+NjyrnFtWkCLZSl/jPshD65yAvMIpChOsq8TwBhdgsFP
+	 wJEW4x7iJPG2SJyk5EjAxwOSPEl1kyKDfZIbBjVkDHBgxyxngbG3x+IIYkY1ZxA30WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772745;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=kOwjc+bjWxHd0C1aaFUrkayRJrUIFs+DK/LL5l/XIEc=;
-	b=o2vNbQofj3SM5+SmfL6vHh7jr7eyNE6B1R7JsS4POb8TnWihkGwGMLpMaDMHDjIYNgW3
-	 iWcJreLx9fMZH230UxfTzTafwMHc2DQBvjAJUPa65uQKFk0niRjA+c8BTFmPxTV7xS9jZ
-	 CSVLINx4uoxUKrCq5sHHTTgxHb3uiTBeX9PAtbldPoWh90/XYXRfZUHIw0rIojW+9lJBZ
-	 FQ7ZDdfNsgypHsgi0idsI5n8jYsr3WLGpccp+rDr+pcdE+ZV+zkWuROVTo2V9OCY82PME
-	 BJykQfZUJUqrvpdalMhV3ccteKGFL65vNhD6ktGmFC8Bd/v6zKwGkKPgIK2kvo2a37g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773290;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=70oiMkNWjjuMfQIlWx87jXK6ve0ArrUpx78rYtslsXs=;
+	b=UywmUF1nEMBwahqTby0oZs2hTaVpUYCuJwPigIpfRQgaeTExhg39XKMA/OAYbePG4+C1
+	 d11F2Arktpv4vm+7ddBWyqkJQoekx3Ns0FCJNZTGBdJiAZvNrj64mAmsgFjHkyXqzMtzh
+	 uZDnasiE9nCoCJrVnx+yLcRofhaJlsMqfJYavMUPAbrUOriJhtumu55m8bww8SIT1do6p
+	 SUkYRnlR8JHoLnZ6SrNqOLKjF1EafxcE+CnZcjVVtQ9iXpdory7H4/mrvLuZNWNErH5Fk
+	 mEFJuIZjogoZF0WbHv7QzrTrXx+QUudItN7xeTjbV8sAhUVI/ulnK1BewTuCVTfhlUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqxgDBIv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmJKxYfp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27828606A334;
-	Tue,  8 Dec 2026 23:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEC3606A32D;
+	Tue,  8 Dec 2026 23:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqxgDBIv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7E7B1F00A14;
-	Tue,  8 Dec 2026 23:32:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmJKxYfp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640F51F0092B;
+	Tue,  8 Dec 2026 23:41:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772744;
-	bh=kOwjc+bjWxHd0C1aaFUrkayRJrUIFs+DK/LL5l/XIEc=;
-	h=From:Date:Subject:To:Cc;
-	b=kqxgDBIvPSzxIUD7D/fcM7dR05Kmm/wKll5rPf1nr/R1+2Rwt/JBIjvjq5DgBuzGM
-	 g45I4+04ArWf8BFxgHhWM/KaJ8FImddhlnvdB0YctGdsU/4XqHCDrnjXgQE6a9Lo28
-	 WP39BW8PXyqGij1tk9Sb/SybHWVAil34EOiKEaH9MgqKKJPqMlCBqXQL3KikZ88IFU
-	 bG52EwsC1TKf8iO1jZFLzQa/86tU8GynThL3aYCw4iu6+0uZOK7YqpNcM26MxlTruL
-	 6jtVxPpyX763Veqf0G56RWbBzcrzpVTT5sNhCa5G3iDzSQvTxSeYHwBBsCLzgsduP3
-	 ITB7YUbbDmv4g==
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 09 Dec 2026 00:32:21 +0100
-Subject: [PATCH] clk: renesas: rzv2h: Select generic PM domains
+	s=k20260515; t=1796773290;
+	bh=70oiMkNWjjuMfQIlWx87jXK6ve0ArrUpx78rYtslsXs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GmJKxYfpEj/tPs1RFMlfvXMPED3M+gmvJDqvJXLPMb1dv73n6ccAS1nF9UpV/m5Cm
+	 supXjATFGu9s55nqeT3EpB86l3JRT7jGitdJyXGE5Mbl7utboj+MLsRsZFBcSLFY8X
+	 tNzbht/rs9Feq84ATOM+5M1zWlGWehlC0vdALf/XvXpqu3sbjCQMtzG0jn17J1g60C
+	 SeRn+vCNzP7fnOpDIwdjzlC6Mg3iocxzcfQvOh7WLcQt22GN/R62K8kn1r9iMtPbbn
+	 XcioU5yoeEETPJEhtsjgZnh4Fa+FsTcANzDCXb8mbxlNp64Oxj/C0VFM7+lAO4gszE
+	 PM9dsBx4waLyA==
+Message-ID: <sashiko-outbox-257677@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 6/7] clk: add a driver for the Atheros/Qualcomm ath79
+ PLL controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208232309.156415-7-rosenp@gmail.com>
+References: <20261208232309.156415-1-rosenp@gmail.com>
+ <20261208232309.156415-7-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -52,58 +61,123 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-b4-mali-c55-renesas-clk-deps-v1-1-d96c96d266f9@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCMBAF0KsMs+5AEmzRXEVcpMlPHayxZECE0
- rsLfQd4Oxu6wjjSzh1fNf00juQH4vxMbYFo4UgcXJh8cDeZL/JOq0oeR+losGSS15cUbCalVj+
- 7hKleMw/EW0fV39nfH8fxByPRxjJuAAAA
-X-Change-ID: 20261209-b4-mali-c55-renesas-clk-deps-dff1b0ae6f8c
-To: linux-clk@vger.kernel.org
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
- linux-renesas-soc@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-X-Mailer: b4 0.16.0
+Date: Tue, 08 Dec 2026 23:41:30 +0000
 
-The RZ/V2H CPG probe unconditionally registers a generic power domain.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: ath79: missing rollback and updating check in
+  ath79_pcie_pll_prepare()
+- [Medium] clk: ath79: async probe can cause permanent -EBUSY in
+  ath79_wdt_probe()
+--
 
-With a board configuration that selects CLK_RZV2H but leaves
-PM_GENERIC_DOMAINS disabled, pm_genpd_init() returns -ENOSYS.
-On the RZ/V2H EVK this prevents the clock and reset providers from
-coming up, leaving the serial console and SD root device unavailable.
+commit 27703fb8db1bf78a00e49759654b5fdcebebe669
+Author: Rosen Penev <rosenp@gmail.com>
 
-Select PM and PM_GENERIC_DOMAINS with CLK_RZV2H so the driver can
-register its power domain independently of the other SoCs selected.
+clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
 
-Fixes: dd22e5621749 ("clk: renesas: Add family-specific clock driver for RZ/V2H(P)")
-Signed-off-by: Linus Walleij <linusw@kernel.org>
----
-Helped by LLM.
----
- drivers/clk/renesas/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
+This commit adds a common clock driver for Atheros/Qualcomm ath79 SoCs to
+replace arch/mips/ath79/clock.c, registering the reference and CPU clocks
+early via CLK_OF_DECLARE_DRIVER() and the remaining clocks from a platform
+driver.
 
-diff --git a/drivers/clk/renesas/Kconfig b/drivers/clk/renesas/Kconfig
-index a02ca6b096c0..1257beca7aad 100644
---- a/drivers/clk/renesas/Kconfig
-+++ b/drivers/clk/renesas/Kconfig
-@@ -274,6 +274,8 @@ config CLK_RZG2L
- config CLK_RZV2H
- 	bool "RZ/{G3E,V2H(P)} family clock support" if COMPILE_TEST
- 	select CLK_RZV2H_CPG_LIB
-+	select PM
-+	select PM_GENERIC_DOMAINS
- 	select RESET_CONTROLLER
- 
- config CLK_RZV2H_CPG_LIB
+> diff --git a/drivers/clk/clk-ath79.c b/drivers/clk/clk-ath79.c
+> new file mode 100644
+> index 0000000000000..224f026617867
+> --- /dev/null
+> +++ b/drivers/clk/clk-ath79.c
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261209-b4-mali-c55-renesas-clk-deps-dff1b0ae6f8c
+[ ... ]
 
-Best regards,
---  
-Linus Walleij <linusw@kernel.org>
+> +static int ath79_pcie_pll_is_prepared(struct clk_hw *hw)
+> +{
+> +	struct ath79_pcie_pll *pll =3D to_ath79_pcie_pll(hw);
+> +
+> +	return !(readl(pll->reg) & (pll->pwd | pll->bypass));
+> +}
+> +
+> +static int ath79_pcie_pll_prepare(struct clk_hw *hw)
+> +{
+> +	struct ath79_pcie_pll *pll =3D to_ath79_pcie_pll(hw);
+> +	u32 t;
+> +	int ret;
+> +
+> +	/*
+> +	 * Every write freezes the high speed clocks for about 60 us, so
+> +	 * leave a PLL that the bootloader already started alone.
+> +	 */
+> +	if (ath79_pcie_pll_is_prepared(hw))
+> +		return 0;
+> +
+> +	t =3D readl(pll->reg) & ~pll->pwd;
+> +	writel(t, pll->reg);
+> +	ret =3D ath79_pcie_pll_wait(pll);
+> +	if (ret)
+> +		return ret;
+> +
+> +	writel(t & ~pll->bypass, pll->reg);
+> +	return ath79_pcie_pll_wait(pll);
+> +}
 
+[Severity: Medium]
+Can a timeout in ath79_pcie_pll_prepare() leave the PLL half-configured and
+cause a retry to return false success?
+
+When the second ath79_pcie_pll_wait() times out, ath79_pcie_pll_prepare()
+returns -ETIMEDOUT with both pll->pwd and pll->bypass cleared, and
+clk_core_prepare() does not call unprepare() on failure.  Because
+ath79_pcie_pll_is_prepared() ignores pll->updating, a subsequent
+clk_prepare() short-circuits and returns 0 even while the PLL update is
+still in progress.
+
+A timeout on the first wait likewise leaves pll->pwd cleared without
+rolling it back.  Restoring the cleared bits on timeout and including
+pll->updating in ath79_pcie_pll_is_prepared() would keep the hardware state
+consistent.
+
+[ ... ]
+
+> +static struct platform_driver ath79_clk_driver =3D {
+> +	.probe =3D ath79_clk_probe,
+> +	.driver =3D {
+> +		.name =3D "ath79-clk",
+> +		.of_match_table =3D ath79_clk_of_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+
+[Severity: Medium]
+Can asynchronous probing of ath79_clk_driver cause ath79_wdt_probe() to
+fail permanently with -EBUSY?
+
+ath79_clk_early_init() leaves ATH79_CLK_AHB as ERR_PTR(-EPROBE_DEFER) and
+calls of_clk_add_hw_provider(), which marks the PLL fwnode initialized so
+fw_devlink_create_devlink() skips creating a supplier link to the PLL.
+
+With driver_async_probe=3D* or driver_async_probe=3Dath79-clk, ath79_clk_pr=
+obe()
+can run asynchronously after arch_initcall_sync, letting ath79_wdt_probe()
+run first and get -EPROBE_DEFER:
+
+drivers/watchdog/ath79_wdt.c:ath79_wdt_probe() {
+	if (wdt_base)
+		return -EBUSY;
+
+	wdt_base =3D devm_platform_ioremap_resource(pdev, 0);
+	if (IS_ERR(wdt_base))
+		return PTR_ERR(wdt_base);
+
+	wdt_clk =3D devm_clk_get_enabled(&pdev->dev, "wdt");
+	if (IS_ERR(wdt_clk))
+		return PTR_ERR(wdt_clk);
+	...
+}
+
+Because ath79_wdt_probe() leaves static wdt_base set on -EPROBE_DEFER,
+devres unmaps the region while every deferred retry fails with -EBUSY.
+Previously arch/mips/ath79/clock.c registered ATH79_CLK_AHB early; setting
+.probe_type =3D PROBE_FORCE_SYNCHRONOUS on ath79_clk_driver avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208232309.1564=
+15-1-rosenp@gmail.com?part=3D6
