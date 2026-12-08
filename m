@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748920;
-	b=FJX3Q0v2QvmSDR0cTOVTeffBFkgOqEeWcpFTYvAnxmufgOZo3GjdZpBaPhj2RkrbV+6Y
-	 KNIVIofevKceqFPqTotUoF6Z6tyIFSgp2SFTdRd16BT9fPsJx+9M9uOvfYd8YXtBmggK2
-	 Nupl9u/ltEz93RYbvjfGRoO9u6YqwJiKt3DXTYKegeTFmxbS55AhL+qEyViJ6DjU81Rol
-	 LlP+5mhgUS+dfWP6CxYq5VC4xPjyX334oN53S1J+lJIvppG40TjnfWV2u9dM/1jggIryh
-	 BJqqrfIn3cy8oQeA4oXgu3s1fYQUFiiTR+R9BlC+rolLrms2Y7wZ9ONS5R7K+nXVltw==
+	t=1796749093;
+	b=LAh6FGR3STcm1Kz49Ix9owXZb4YgLXBoQS9S3MGFgVQA+vcwcSTM86JEHPI7TXT0WYJo
+	 OFjODBM3SOY882zhqYXGriEnW0jKLQu3bkc7Yf/kHJAFbSxje6Un+7w9mHcvaZPRU0bd4
+	 ofYn23ZGgwMdPSPgdDBuFAlUxQpylcHZCyhZZaeqUkpLMWoF2nHHjNjpTeJN9lW6zAVGd
+	 xx1nr0yiYi23HZgu6pcl0Eh1v9+YbReyw2OT/Na3KA9CdVSF32B/LqbsUwmz5+WhMjIoR
+	 0qrbQGM/o2hiefRM+5niUfe4I55y/JtrQI0pcWu3YPA7Sak4sHQyVtJJbeMOUUJf/iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749093;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EUDnEZlO7Oy/lcCWqw4zlZEh8pPky2z4r4v5Zr9M83E=;
-	b=MpTVpEW9g7PaIAmRqno6Up/f7Vd57NAYnAJgyfeXXhQ7TPG0vQl+r9BKSekYNymsypLQ
-	 yU6dVbTds9HCtTXnk8lZTEorvd0cEZJZdtSOu6fPbO+pKKb9zpBuFl1gLd5n+jMDYPoBq
-	 ujWBrSwrPQvk//sww1lc66cufHwNfCHMstbs3kqabO+FI25tCJ/PijisWh6ifSOXdMigJ
-	 t3b9ICcajucAuJt33rae0XP0I3aC/JbNpo7ByBDeyVs26GcPoj4y58W92dP7fHkRliiUM
-	 KphUwT7sUFprZvvSGsqRTxnlIUiGlIYgL5INJQ2DNP3gA3Kz6vb8s9wCBvuzZiASJFA==
+	bh=aJEuNh+T416LPnmFj9YujOzOESi5mWiJq5+zaVyq974=;
+	b=DBS1gXbF8eaueP/W69YlD72XkL0O100WQe10uHUCcm4jB3t9shiuCxutmiNP5FtaVGVa
+	 tqTufGvLWalIM4ODKEtEPzNG7U+zL7wGblv+xRklCFrm/0O+rNVzj0YYE279F2CSRk0fK
+	 V6+th2/wgj+2Zzz1fGa2+s04IRsnfUx1rhgv2RvhDzzGenBdzDHY6+yt7YEC6F21e2DNW
+	 HuCVPDBtHcCJmrXyc6KJS8FnT09pWHItjZxslEYEQAFL2ZojFCFQajczUFEbpxUQq9LmL
+	 Mu35CeeH/2yXDQ3Y7EclTxdRapHHjnra4cX+FSqMrJu/L10IKNI1RVivwAE81iuzUMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZwQjaMm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8CYsklY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E13606A31D;
-	Tue,  8 Dec 2026 16:55:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DA8606A32D;
+	Tue,  8 Dec 2026 16:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZwQjaMm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904C31F00936;
-	Tue,  8 Dec 2026 16:55:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8CYsklY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9405A1F0092B;
+	Tue,  8 Dec 2026 16:58:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748919;
-	bh=EUDnEZlO7Oy/lcCWqw4zlZEh8pPky2z4r4v5Zr9M83E=;
+	s=k20260515; t=1796749092;
+	bh=aJEuNh+T416LPnmFj9YujOzOESi5mWiJq5+zaVyq974=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VZwQjaMmw6pZgxOPxr9Rd/FCS/CcVxPgMTXeqKllAwfGJiRkS8lbzwsoXz0HuEbUj
-	 stZkrlfN/wI+DLAu+eoeNnO5+OKsa0c7vh4S4gZzb01gu+fzyKguQrQTyYnjIwd6gb
-	 ejfSaCaeoF/UEb894+byVPCafO2ob/dZKXHsQ7e0pGKiyqaOrNZanGDJWSso0XPmsf
-	 nqeYkuQhU7m4xFR6wraVQ8Rw2fFreOcwzK92Zu0Zs/R5WJp6s4tfa9SAhOCPRPi4MO
-	 o0rSOZm217/1dsc3mS9/PdRDhe+aPHJ9yXRpIPT2/mJ1HbD9VsvdElc4ezx9dXUNVE
-	 C5Hx7g4iWW3ug==
-Date: Tue, 8 Dec 2026 10:55:17 -0600
+	b=d8CYsklYr9IfHaKtzo7yaJrJ2CCoWHkr3mr7890j/k4EoEm4XcrEUo4mU5KXGvgNL
+	 xHAJR+uzWh86p4CESqLxmfgmFpTU4wqRvGBv3hfsIGOhJkP5BsIUc++96tns+caz5C
+	 kZp6mt9pwyPqxankvtNr3rfQQqa+CT23yXcn4awF8pZKYbBCZMt74v1NvgGTxRwXHG
+	 Ck7c5Z7PqGhq0UHqo/QNvmHjWhFrCttDcgR9n2k0QP723yYR9Ki5Kgqf5LYrY20PYA
+	 VCAcyqs6dIL2z5A0JfsworULJr0eSDqPcwZU4cvYb9qS2dirEXOebo8BtXrYWhr3NI
+	 BcU/gblPMVMvg==
+Date: Tue, 8 Dec 2026 10:58:10 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: John Crispin <john@phrozen.org>
-Cc: Rajeev.kumar@airoha.com, upstream@airoha.com,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Felix Fietkau <nbd@nbd.name>, lei.dong@airoha.com,
-	devicetree@vger.kernel.org, Brian Masney <bmasney+clk@redhat.com>,
-	zhengping.zhang@airoha.com,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
+Cc: Stephen Boyd <sboyd@kernel.org>,
 	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>, Linqi.zhang@airoha.com,
-	linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Weifeng.xu@airoha.com, linux-kernel@vger.kernel.org,
 	Christian Marangi <ansuelsmth@gmail.com>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 2/5] dt-bindings: clock: airoha: add AN7589
-Message-ID: <179674891698.946710.4740091548985241039.robh@kernel.org>
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, upstream@airoha.com,
+	devicetree@vger.kernel.org, Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	Rajeev.kumar@airoha.com, Brian Masney <bmasney+clk@redhat.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-clk@vger.kernel.org, Felix Fietkau <nbd@nbd.name>,
+	zhengping.zhang@airoha.com, lei.dong@airoha.com,
+	Linqi.zhang@airoha.com, Weifeng.xu@airoha.com
+Subject: Re: [PATCH v2 4/5] dt-bindings: clock: airoha: allow MDIO
+ controllers under the SCU
+Message-ID: <179674909052.951451.11771326690043651422.robh@kernel.org>
 References: <20261201193657.3072138-1-john@phrozen.org>
- <20261201193657.3072138-3-john@phrozen.org>
+ <20261201193657.3072138-5-john@phrozen.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -71,33 +71,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201193657.3072138-3-john@phrozen.org>
+In-Reply-To: <20261201193657.3072138-5-john@phrozen.org>
 
 
-On Tue, 01 Dec 2026 20:36:54 +0100, John Crispin wrote:
-> Add the AN7589 SCU. Like the AN7583 it has a single register range and
-> needs the chip SCU phandle, but it has no serdes PHY. So only require
-> '#phy-cells' on the AN7583 and forbid it on the AN7589.
-> 
-> Add the eight new clock IDs after the AN7583 MDIO clocks and a reset
-> header for reset control registers 2, 1 and 3. The layout is close to
-> the EN7581 one but not identical. Most notably bits 3 to 5 of register
-> 2 are UART3, HSUART and HSUART2 on this SoC. Reserved bits get no ID.
-> 
-> The PERST outputs in PCIC are left out for now, nothing uses them.
+On Tue, 01 Dec 2026 20:36:56 +0100, John Crispin wrote:
+> The AN7583 and AN7589 MDIO controllers live in the SCU register space
+> and take their registers as offsets into the SCU node. Allow them as
+> children of the clock controller.
 > 
 > Signed-off-by: John Crispin <john@phrozen.org>
 > ---
-> v2:
-> - rebased on the applied AN7583 series
-> - reworked the reset header, a few names and bits changed
-> - the AN7589 gets its own rule forbidding #phy-cells
+> v2: rebased, no other change
 > 
->  .../bindings/clock/airoha,en7523-scu.yaml     | 22 ++++-
->  include/dt-bindings/clock/en7523-clk.h        |  9 ++
->  .../dt-bindings/reset/airoha,an7589-reset.h   | 88 +++++++++++++++++++
->  3 files changed, 117 insertions(+), 2 deletions(-)
->  create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
+>  .../devicetree/bindings/clock/airoha,en7523-scu.yaml | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
