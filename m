@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755508;
-	b=Tbkf+QkKc6Bvdv/EdfjM3+0+PUOyznsuXLi02D7Sw1jk22TVhKaivd1eRprx6DxKdkoL
-	 6UP/k6uF7gF5cYyh6ag5IyPNePl6J8nCWfPD6o7gRR28Y+1ATHyl06GPrM2uQNis4rTbG
-	 HNda19Haj5kyQgU0WSEz3ZcRcmLlXcNEFH9lv7VLGrQtSTmZfSNu4QVbnjK06pfF0v5Qp
-	 qfVB/i+pBv5sl/tKNI6kY5Q1gzq3JUQp+84123aMBVSdbVHpPxQ3UXzrQuB5HtRoVcx8t
-	 HuxJ3lGoSa9gQ8/yQxyXZE8MOtzmRqPLu7Wil2SUP+uCllhcgx5EEH7QDmL03DvaJUw==
+	t=1796755601;
+	b=HRt7btRfxsaouqQZ19R8azVzQKK7qmiqhty4Std1dww7HH+hLqvu67LKIO7vbdl/SE6E
+	 HnpQ7tmcnBu4+0tQb2YaFga7QvBHHbtal98zBZyc7EdfzLf4sXAinIfQ86VFZEyq8v3MU
+	 rvxAdeYITT276+oRUaQ60K2M9ddKSY4TCo7yFaicOQnWtu9JUPbDpQEdb0xvE6PPwaUtH
+	 suzibWU27XaS0ASTDkY+PLzGyQs1uZ2i+sTQ7WFAGLh42k6mjgMia81uW7YT9TfLKFfG0
+	 sxK562Z/unuXvthqviwy/BJtU8u26MQCmIoWhdTfrNH31Q06HnA2UhGICmD1nPE+1ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755601;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PlTf/yWMLzmTf1uyFJrPHtpFeDtMKSxBLEHbVj5GHvI=;
-	b=cfS/bj2EZ+CSLTDl9Hu8c7ha0D6rMToWHn4l87BLz/2yOe2XD+oOpgT9kHDVqwmpyKxY
-	 /o5AspO3ID+KmQ7i6oB3+CRfV6khPg/ZugwGeSE7vsDcj8Tt0QANVtYR9/y06Al8TsYXG
-	 jofhfTyAAYk4Egh2uGOTvkWlUOdS31qbkqhybr4VpbGs9dMxI1pJMKj8n6KLVxSIEvZqi
-	 Fk+9Qd2kZL/9WvRoepU9Lnat9Pp7uNWYaGoxAlayBOpzN5Fl0Fc2S790Zi391Gn7DjZjR
-	 UNdRtawoEC7JCgCf/yuA8bijetH715ONFkjAkqJtZY7GKRYm1UDJ0FZ9rMgFRRfdNsA==
+	bh=WfjkRYnhF5q4vFG31WPtXXU+CwHVxm49uWpAc+/EyA8=;
+	b=5EIl2PhkgJ93xZZUD+i/TB4HjGGhHVVTN7R7kD/32CNvGCjOL3/cJatQcePtZNcZlL/1
+	 TVDiwkOF+ZZgdfn77/yqyCUUUcyBuHdU6xPN8w21bycl50ypT9OATgFhE/B1K3TmHd067
+	 srjdolutzrl5Ot1jdY3+FOvwK8Du3eREzGufovqMQ0sxIBvhmjRnW9ebTDkiRpIv5oW+D
+	 Wgp+AFpZ4G88GMx+RuL4wSeFpNqP/ctM7BdJbvF0oQH9VT8VXZjM4iWzmuY+2JPAPgJn4
+	 uJU+273UDbEuwRDLpP1SHpqxQsrS3ayAdT9D99gGhvngj6Kc8Ye0vBDsAD7ahu7gDsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dFmn/ulb";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFfaW9N1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D0E606A32D;
-	Tue,  8 Dec 2026 18:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C9F606A32D;
+	Tue,  8 Dec 2026 18:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFmn/ulb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B7D1F00936;
-	Tue,  8 Dec 2026 18:45:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFfaW9N1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525181F00A06;
+	Tue,  8 Dec 2026 18:46:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755508;
-	bh=PlTf/yWMLzmTf1uyFJrPHtpFeDtMKSxBLEHbVj5GHvI=;
+	s=k20260515; t=1796755601;
+	bh=WfjkRYnhF5q4vFG31WPtXXU+CwHVxm49uWpAc+/EyA8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dFmn/ulbs8Db/0+UEwy+lVIFMHg99D5LLjJ1I3b85s1brzdJe5LbT/tNTukrGq68H
-	 DUvMpBlU625/Fhco/7gPNmOn2R7LwtswRMaB0E22Xkw4GcaDU3hgWvcaJg7uYYAIQy
-	 X/RaaX10/9XdyfLk1LhI5UnUA5FWEtXKuBeDVrKbrahvg5NokCgP6Hjivf3VPdyePM
-	 bcgSBuw+1UO2lch9k8Td1VvawXWJ5mpzoTlr0JfH0WMG5hMZpGTahU6GhX02eFsX4I
-	 ZEcRqhOzB7dZk/Eh4pdV1/etAKl16axicClCe3KtEAm2FrJpVyBosCbbqSLKI5d2Zj
-	 aWfNNwftZIvQg==
-Message-ID: <sashiko-outbox-257268@kernel.org>
+	b=HFfaW9N1HvVx+mRNZqRDVi4dwKG8ZX9OV1eJf4UVzWNwayWacY+Whh3fz/2ssJ/O7
+	 0eOYkcbkNEgYOdjfNYTh8dcSCAYtae/V9lVH4921H2TSYD7srCDaOaQ3aawJy9lyCR
+	 dVRKMZ/A1dQp3DAtJX5nPuy9LZ8raPHejlCV6UKti4oa+YFQIeh47jYbCkjfKIvc7+
+	 Kb1KuE0gXyAx+/kRNDD8C2cWHevky8VT3Ks+TvI2SqZRvLRkCYgi47ebHjizD8m12K
+	 wFFEM2gETfQfmNSNpHVnOGk+3EDQJ80+nY9a1P/PbZt+yZu7tLGQoQrVZz4JuQdTjA
+	 56HR2LccoGffA==
+Message-ID: <sashiko-outbox-257270@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 4/6] reset: Add Cortina Systems CS7542 global reset
- controller
+Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fil Dunsky" <filipp.dunsky@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
+In-Reply-To: <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
 References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
- <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,46 +60,77 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:45:07 +0000
+Date: Tue, 08 Dec 2026 18:46:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] reset: cs7542: missing architecture or COMPILE_TEST Kconfig
-  dependency
+- [Medium] clk: cs7542_clk_probe() fails to reparent orphan CPU/AXI
+  child clocks
 --
 
-commit 1994828b4e428f502c98dea9ab9f441e3c054609
+commit 900015fc556f03954863e2f9b4a068e33480060a
 Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-reset: Add Cortina Systems CS7542 global reset controller
+clk: Add Cortina Systems CS7542 clocks
 
-This commit adds a reset controller driver for the Cortina Systems CS7542
-SoC using the shared syscon regmap to manage PCIe, network engine, and
-flash reset lines.
+This commit adds a clock driver for the Cortina Systems CS7542 SoC that
+registers the strap-selected APB clock early via CLK_OF_DECLARE_DRIVER()
+and registers the CPU and AXI clocks later in platform probe.
 
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index eda9c698a95f3..544cb79fac336 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -73,6 +73,16 @@ config RESET_BRCMSTB_RESCAL
->  	  This enables the RESCAL reset controller for SATA, PCIe0, or PCIe1 on
->  	  BCM7216 or the BCM2712.
-> =20
-> +config RESET_CS7542
-> +	tristate "Cortina Systems CS7542 reset controller"
-> +	depends on OF && HAS_IOMEM
-> +	select MFD_SYSCON
+> diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
+> new file mode 100644
+> index 0000000000000..e97024549fa87
+> --- /dev/null
+> +++ b/drivers/clk/clk-cs7542.c
 
-[Severity: Low]
-Should RESET_CS7542 have an architecture or COMPILE_TEST dependency?
+[ ... ]
 
-With only OF && HAS_IOMEM, this CS7542-specific driver is exposed on all
-non-ARM OF configurations even when COMPILE_TEST is disabled, unlike other
-SoC-specific entries in drivers/reset/Kconfig (for example RESET_INTEL_GW).
-Since ARCH_CORTINA_ACCESS does not exist in arch/ yet, adding
-"depends on ARM || COMPILE_TEST" would keep the driver selectable on ARM
-without exposing it on unrelated architectures.
+> +static int cs7542_clk_probe(struct platform_device *pdev)
+> +{
+> +	struct cs7542_clocks *ctl =3D &cs7542_clk_data;
+> +	struct device *dev =3D &pdev->dev;
+> +	int i, ret;
+> +
+> +	if (!ctl->np || dev->of_node !=3D ctl->np)
+> +		return dev_err_probe(dev, -ENODEV, "missing early APB provider\n");
+> +	if (READ_ONCE(ctl->late_ready))
+> +		return 0;
+> +
+> +	for (i =3D CS7542_CLK_CPU; i < CS7542_NUM_CLKS; i++) {
+> +		struct clk_hw *hw;
+> +
+> +		hw =3D clk_hw_register_fixed_rate(NULL, cs7542_clock_names[i], NULL,
+> +						0, cs7542_rates[ctl->speed][i]);
+> +		if (IS_ERR(hw)) {
+> +			ret =3D PTR_ERR(hw);
+> +			goto err_unregister_rates;
+> +		}
+> +		ctl->hws[i] =3D hw;
+> +	}
+> +
+> +	/* Make the completed set visible to concurrent clock consumers. */
+> +	smp_store_release(&ctl->late_ready, true);
+> +
+> +	return 0;
+
+[Severity: Medium]
+Can downstream clocks parented to CS7542_CLK_CPU or CS7542_CLK_AXI stay
+orphaned with rate 0 after cs7542_clk_probe() returns?
+
+Inside clk_hw_register_fixed_rate(), __clk_core_init() runs
+clk_core_reparent_orphans_nolock() before returning.  At that point
+ctl->hws[i] and ctl->late_ready are not set yet, so cs7542_clk_get()
+still returns -EPROBE_DEFER on each pass in the loop.
+
+Because cs7542_clk_init() already registered the provider early, a DT
+child such as a fixed-factor-clock registered during of_clk_init() lands
+on clk_orphan_list with rate 0.  After ctl->late_ready is published,
+nothing triggers clk_core_reparent_orphans() or of_clk_set_defaults().
+
+Calling of_clk_del_provider() and of_clk_add_hw_provider() after setting
+ctl->late_ready would trigger both orphan reparenting and
+of_clk_set_defaults().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-cs7542-sys=
-con-v7-0-94bc3b586968@gmail.com?part=3D4
+con-v7-0-94bc3b586968@gmail.com?part=3D3
