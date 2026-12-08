@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751173;
-	b=YvS5bIVDzoPRAMe+4ZyDJiRGS+3cEaVRHNI0gnwq6+ZYXlcakZSbYj7PhcRIEro9bkv1
-	 6K/oYcgK/LuJCdgtlNfVcRMK9yNVsGe9wbpJOXNvfaeUqeMS9PfRjSenCk0Xo8wapfd0v
-	 9yL33pPw0gCDEq8hh1Pd9EDn2ledTnezPWn/e/xjWGEY1/jXk/RWoZx0xZgAdxbe2BdA0
-	 6gEQ5cq2PFZO19O8QAsVD5Fxs0ZhVJ9pl+OToKouN11anj6Kq+P0vxAALCMuOrK+G4fW0
-	 Tz9mebO7O/OludSWsoGehRQOJug6BuoHSx/BitTkCgCS/X04l8zJiA+l1Ry+Fo9K+Bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751173;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BwQ0AGFaAnjUewmeD6lRUWoj+iwLERLN3H6WfsfTmvQ=;
-	b=Mauk/ozLQH+pwiMC2Y7kwljZrUsF3nRFeRjLMHSLb9HCAu14PVUGg59IRKGoSk2WzjCu
-	 7yE929idVTwTt8xhFGIP4OuD1DFnPddUfqgv8EthrVCSGS1iy7zYu8JmQ32codpsWJ4fO
-	 ljDV/rMceSgG3dUv8/ZyN0NDEmrZPh7KRa300DLis9sGfpaznrgE/r/5t5fuw5ddUoktP
-	 j9hdmsUep1JucLGYEKIKEUBKakUAsV+ehrU+sEgJJ4woPO3xiH+e8ruRa20RRU/K7upVk
-	 8OucByrT8uGhzDm7soa7LYChtYeRR7VByhrVr8DKyY7kjqRowrKlJT+/MhOhZT6geQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EMVDqu;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796751736;
+	b=xGJ0RgYK/cqeQIXPnZIQeeOOJ5Zj23GIS92Iz5tXh0Whld7Qmf8iEeOnHEePTVMOKNHU
+	 AqIogJAu9CszJDivbtJHxDOOGsdhEqb2F6D1sLCY3IsQ4FMX9ZEf4T6BZXwPvsShDmnig
+	 +xb6n7UoE3MNkH8wrTSKKS/pGtthQuXhKYqO5cdbUNPZtMdIeA891bxK4aBkH65pWyhEi
+	 88wdmmLlKCWpemFVVgWH9TsSvKx0JtmOUTTUcXAwtyPOH/go8kgoGhJmLl9XbHitlZX0e
+	 BZmn81GWj4iPelrdKln+7RRgPYz904o0qoqvQCCTmsHxyF4zL6l/CSfWfL1e5MQu78Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751736;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+DJe9FWedjsYQMKIsiJx/XRKim3li3SnEgVm/5R3BYI=;
+	b=pn0cGXRj26xeTQvAfD9ZsBrPzfQM0iPmmesvUPrhdShvRPwIhVFQQGxEdzraw5pT+MlK
+	 BhfeOuRUrAN2Z/kK8+RBSKzDa+qF4MjrQr27QLjtVobx+ZMY8jJMHT51aOsZI3psgO7LN
+	 fnHrtmGGMB148uL7wSBWjQlcN7apKHfRQSSPLhRyG1oCA4Ww14s0iinmMfig9XpVS4ttP
+	 Mr2zkoN0VBi3lEN2s3TPCQuTkGRWW7Io0uvvsQM8EivHisZcdVPopkvZrSgdieNI0x/E5
+	 GzoD+FUyUjqzr8b+pbkEL9D4iml0B3evYVIFuSJHQjGENojTkyPHQdoQe1iwzYOhN2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTbN9QjV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E10C606A31D;
-	Tue,  8 Dec 2026 17:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2402606A31D;
+	Tue,  8 Dec 2026 17:42:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EMVDqu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C221F00936;
-	Tue,  8 Dec 2026 17:32:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTbN9QjV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796751736;
+	b=pglp3y4canpRoQOpjK+n9bPpBkg+CwwAJVU+7uAOJ4jtWzh1pjPRQHh+bVRRwibJjxzX
+	 FnfncCifr6/6xyRpCJudN1aUWs0fN/ggU9UOErGVQ0375zP8YQddgLhkYjIUUHk7Vbpbn
+	 UNTDtilzZEUJSOnbBiFX4QnpIkVGlrYh3HVHcUzL6jHavg+rFDBIfiBFj1c7V16BqSC28
+	 lb6CKi/Li8fyFn+XI4ZCA+QsOPwlmIOa3TdVipttkGcoZ+1Z0ixzkLzcg+C8kuFWnZjuL
+	 8CHVeOMelIVh9KgrGgwXLLsNugCVoq3Y5TvVarzM+8utouXz3dwrD+cJWt3Zz0p9qdQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796751736;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+DJe9FWedjsYQMKIsiJx/XRKim3li3SnEgVm/5R3BYI=;
+	b=ndxtfDTNf9KSVmZf4dA6m6VwJnX2rJBwFCYzaMGjJS+B6hdnJL+DIg/56+CeOVCcuJ1D
+	 HtNT1qZMJJkHgpKWIwtzifoJY+R94Rrcq0FquJrOXiLy4YuFlInddF70ir1Nnl8S9l6bO
+	 eZE6FLkJAcYBgTqt8wiVQNQocur3QWgbMXWON3KroKtWe8tbQO/UkGSq+AofGCBO/xC6L
+	 z9VPTYzskd+DY6gt5wfHEc6KMLGH7M05ilQPrCQahLP6e0cntaqGnzAO5zDaDHYZ9t+UJ
+	 mkanTPV/SDIaUX2NrT048qCNOrmwWsqqNvPJDsb6eQWtzLmwhyo0fATUIcmf9O4F6ew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B7B861F0092B;
+	Tue,  8 Dec 2026 17:42:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796751173;
-	bh=BwQ0AGFaAnjUewmeD6lRUWoj+iwLERLN3H6WfsfTmvQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e3EMVDquMdUp4TvzftpPvtyZzEaTeGidh6gFTNZizrEwMv2Yk5QsKBw99hAUdgpOk
-	 U9hmjGiH8nD59f/a0hZyYGyiTnS9Y/QuosNCj0jXYX1kiLIzdZIIdkRBFI2gmEE1jq
-	 kUfskPL5GkAnxs0Gppz/L3iaM2NIEVZ+CzfiTO9rjBqFYN1FsYOVRjyLAx91P2u+Jy
-	 6Rf3nlS2zK4rStS18mc3PJhc0so79LsjHExpaUOWLnrjU8BiPpW/4uftLbrRuk7LBg
-	 G2oig+nrCkIbPu7WhtojAn1+om1+JQyXpUGmtVmeYbASHZbFvE40tBcu5XgTexsEUg
-	 08k7xogoJcdRw==
-Message-ID: <sashiko-outbox-257180@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] dt-bindings: clock: Add JZ4730 CGU support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <38c7edd955371b63018a2797135c1bd4232c466a.1796750490.git.hns@goldelico.com>
-References: <cover.1796750490.git.hns@goldelico.com>
- <38c7edd955371b63018a2797135c1bd4232c466a.1796750490.git.hns@goldelico.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796751736;
+	bh=+DJe9FWedjsYQMKIsiJx/XRKim3li3SnEgVm/5R3BYI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fTbN9QjV0K+BzQGFnR71lNqhVXAvDgmMUlzF269CT1sjCGNMCGf0bJnGRAKp1fx09
+	 ShWFmWqhjicIKNP33OLdyA409s01g8Fxjen5F6Zsag3otAriDlA3gA3ZanAsATpU1x
+	 8MzAyMxZbpzyibzVIlEQQLcp2dIFnKITJ/KFEcghhyeytM4Dp3jjt/HvaN1wIVBQqv
+	 DuXL8ci9c/DsrSU9ENuFCLNQaVqLMGmBc5fRgQGs857RcNsfyZXnA2bQnS+I3zQFpf
+	 bWVFiMqyka+itU4A+NUG9RwJcNLBpIy+ZrKaHSb3rCFppwjvdKY7h5GQBT3g2PNpi5
+	 jeE22eszd6PEQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3B4F551456;
+	Tue,  8 Dec 2026 17:42:15 +0000 (UTC)
+From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 18:41:53 +0100
+Subject: [PATCH] clk: qcom: gcc-sm8550: Do not turn off USB GDSCs during
+ gdsc_disable()
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,75 +83,108 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 17:32:50 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-upstream-sm8550-usb-gdsc-v1-1-2c458c26e366@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LM2okUxaBXMS4GOraYgA0DpknTu
+ 0t1+X7+eysI58ACt26FzJ8g4Z0a9IcO/ERpZAxDY9BKX3qtLNZZSmaKKNEao7CKw3EQj44Nnfm
+ kydkrNH3O/AzLL31//Fmqe7Eve29/OBJGlyn5aZ8SL+UYSQpn2LYvscz2WZoAAAA=
+X-Change-ID: 20261208-upstream-sm8550-usb-gdsc-be5a4e32ab89
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
+ Zhongyuan Zhang <zhongyuan026@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796751734; l=3121;
+ i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=a6ERyL2HTIjaCBP/k71/UDYIJJUF4dsjcBKxpihXdbk=;
+ b=wrWZ0kcltdaDoMKZn74nMwmj4w9OQI/z4GiMLbfEBk05AiRe0tSUlM+2XPARXm1kFmIAKnmTI
+ UAmfmGOSCRNCk6kMSP9MShCaXjoBFdDI8bhMeS2zQxm0/kmRjczzmVO
+X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
+ pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
+X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
+ auth_id=1741
+X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Reply-To: zhongyuan026@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: clock: ingenic,jz4730-cgu requires internal
-  clocks as DT inputs
---
+From: Zhongyuan Zhang <zhongyuan026@gmail.com>
 
-commit bcbcf0d16c0160c16301069b21ce7127a2e9abc3
-Author: H. Nikolaus Schaller <hns@goldelico.com>
+With PWRSTS_OFF_ON, the USB controller and USB3 PHY power domains are
+switched off during system suspend when USB wakeup is not enabled. The
+controller comes back with its flops retained (RETAIN_FF_ENABLE) but its
+memories cleared: on resume in host mode it issues a DMA write to an
+unmapped address (arm-smmu context fault on the USB controller's stream
+ID), xHCI reports a Host System Error, and every device behind the root
+port is lost until the cable is plugged in again.
 
-dt-bindings: clock: Add JZ4730 CGU support
+Keep both domains in retention, as commit 8b75c2973997 ("clk: qcom:
+gcc-sm8650: Do not turn off USB GDSCs during gdsc_disable()") did for
+SM8650 and as SC8280XP and X1E80100 already do.
 
-This patch documents the Ingenic JZ4730 CGU in ingenic,cgu.yaml and adds
-the JZ4730 clock ID header include/dt-bindings/clock/ingenic,jz4730-cgu.h.
+Tested on the Xiaomi 13 Ultra (SM8550; v7.4-rc5 with out-of-tree board
+support, gcc-sm8550.c is unchanged in linux-next) with a USB hub behind
+a USB-C DisplayPort monitor: without this change the hub and its devices
+are gone after a 15 s s2idle suspend; with it they stay enumerated.
 
-> diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/D=
-ocumentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> index 76acc1d3c378c..e939e155782a8 100644
-> --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+Fixes: 955f2ea3b9e9 ("clk: qcom: Add GCC driver for SM8550")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
+---
+Same change as the SM8650 one referenced in the commit message. Neil
+suggested switching SM8550 as well in the SM8450 thread:
+https://lore.kernel.org/r/c3c3826b-ed90-42b1-998c-7b482b0cb051@linaro.org
 
-[ ... ]
+Bjorn asked in that thread for a documented reason why retention is
+needed:
+https://lore.kernel.org/r/ufhknluapvb24r7p6sykxmj34gtjp6s4mejitj7d67uf6hobdq@4braukg5loxr
+What I see on SM8550 is the host mode case discussed there: USB wakeup
+is not enabled, so the domain collapses at system suspend while devices
+are attached. On resume the controller DMA-writes to an unmapped address
+(SMMU context fault on its stream ID), xHCI reports a Host System Error
+and every device is lost. With retention they stay enumerated. I have
+not measured the power cost of retention against off. Limiting retention
+to host mode from dwc3-qcom, as suggested there, would also cover this
+case; until then this matches SM8650, SC8280XP and X1E80100.
 
-> @@ -67,6 +68,27 @@ allOf:
->          clock-names:
->            items:
->              - const: ext
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ingenic,jz4730-cgu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: External oscillator clock
-> +            - description: 32 kHz RTC clock
-> +            - description: 16 MHz MSC clock
-> +            - description: 24 MHz MSC clock
-> +            - description: 48 MHz USB clock
-> +        clock-names:
-> +          items:
-> +            - const: ext
-> +            - const: rtc
-> +            - const: msc16m
-> +            - const: msc24m
-> +            - const: usb48m
+Only tested on SM8550 (Xiaomi 13 Ultra); SM8450 also still uses
+PWRSTS_OFF_ON for these domains but I have no hardware to test it.
+---
+ drivers/clk/qcom/gcc-sm8550.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[Severity: Medium]
-Should msc16m, msc24m, and usb48m be mandatory external DT input clocks
-here?
+diff --git a/drivers/clk/qcom/gcc-sm8550.c b/drivers/clk/qcom/gcc-sm8550.c
+index 80a44ff7d211..ec903f1d13a9 100644
+--- a/drivers/clk/qcom/gcc-sm8550.c
++++ b/drivers/clk/qcom/gcc-sm8550.c
+@@ -3063,7 +3063,7 @@ static struct gdsc usb30_prim_gdsc = {
+ 	.pd = {
+ 		.name = "usb30_prim_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -3072,7 +3072,7 @@ static struct gdsc usb3_phy_gdsc = {
+ 	.pd = {
+ 		.name = "usb3_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
 
-The JZ4730 has no external 16 MHz or 24 MHz oscillator pins for MSC;
-those are internal CGU clocks divided from 48 MHz (/3 and /2).  The
-48 MHz USB clock can also be derived internally from the main PLL rather
-than always coming from an external oscillator.
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261208-upstream-sm8550-usb-gdsc-be5a4e32ab89
 
-Requiring them in clocks and clock-names bakes synthetic fixed-clock
-nodes into the permanent DT ABI and breaks parent-child rate propagation
-and enable refcounting from the 48 MHz source.  The internal MSC dividers
-can be modeled with CGU_CLK_FIXDIV in the driver like other Ingenic SoCs.
+Best regards,
+--  
+Zhongyuan Zhang <zhongyuan026@gmail.com>
 
-In include/dt-bindings/clock/ingenic,jz4730-cgu.h, JZ4730_CLK_MSC16M and
-JZ4730_CLK_MSC24M are also numbered before JZ4730_CLK_USB48M and
-JZ4730_CLK_PLL.  Since ingenic_cgu_register_clocks() registers clocks in
-index order, derived clocks need higher indices than their parent.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796750490.gi=
-t.hns@goldelico.com?part=3D4
