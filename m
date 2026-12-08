@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750621;
-	b=0wuhzbkaW/thZQtyvaXjGP26PG0YzE8CX7FLRvsx2zJhNyK9drue2SiTbg7kxoMtYT1H
-	 Bf66QU7jnHevXrHA6samqsfg4qQ9LErYEGfo3AjHpXK6BXXKGpbO/YBGCZrRrOgu3IXB9
-	 StFk+JXNVHB+E6NbuyDGmAJoOLgQH6iJc5ZzPWfb5M0MvzoRFgotuwvpN5tkQKJ8HunhX
-	 ClLwUXPTYzUXylWXjTzVEvwqyclBzRboMBoRsBtPY1ihJeE/WPyJ00/WSNlUT7n+JrDZf
-	 AsO2jcIksoqeRQ50X/fnQwF/dhmXup8wewzHSDp7twQWbQf3Zvim0T2u126chAKtGow==
+	t=1796750900;
+	b=ZNd8tZR7pHqsavf8zxuzV+z1w/1h1DR8LhZT4wbh37QrnqAwDVZgrhAc/BmTy3ltFHR9
+	 xsEemHsuHyOfGeOnMrwh7bO11pCCyvZD0mXEVsOmtpN+kQ5bzEfhJ4GU6KkUnB1gPN6dm
+	 uBmsAe99N2O9V5KxJV+8YIuwxlYO+YFb1r8j8JCMr49DCiseDoyGUebD1k6Z+c+VBRq0K
+	 HmweROTJ3K8kmZZyRdFAxGCTwX17stjkivsU6f/XAFwB9BY+gk7yYh3XZYngg3IrSqYO1
+	 yT0kdOW92cCdTMX7mIB9MZOT77lLtR77cbQXvFzlpm8TEI6PJJGt5OuWQWzvmWd2w+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750621;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EGU74yVf2vu1S1oiy8QT8Jcnt9Bw3t6J5k5Ei9B+JSk=;
-	b=J4jCIl2HFogIR6LSuyv29wRV2cfKWf4+LirhkfpqpjeCzkEWngfqFmDVFASYdvKnb0+I
-	 UYuXLBTBkSm0D9GJBLGhhlSYM7t+TtTpYBduLt3u+GPUry8Zv9HZZ8+epHdEFmuTHG5R0
-	 HOaZeIkRWOf1N5L/Asq3PbZ9ER8Gcm1U22JSL2gVutgPZ+2Q8gRcqtaaq2VsSdaEh1c7L
-	 m6ojS+MaRrgokOnluQvtsBoL0ZBooBJsY47lBqaAVG4k5RdvuWvPsSqbUjOUoQXQajpD+
-	 7OqNSRbUNqY6oQWGLEAGpDBkIwKLRBdTHb4m9bQssmxAJwN7iQRbFwf06KWr3HkOptg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750900;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qQ0yp6+7Iqhfl7Hgbd1wrKH7yUzu02+On46LpE27qDo=;
+	b=ec7yCFoBcCJRcUr3V3NY28NkN1f8V9KD0FcWPWtV995I5y5IpuRLRLEzFkjADmK9elza
+	 dIyCOepGKqlg5TmSwu0R3KOZAvm+EgTKzcaMCTB+HqyV1bZiFOSUY59J6h93uwAuHi+Lu
+	 wlQachfyKtRagECDBuuOSLYC20TUqygTfcLLBMjf/wwLBcA9xdedpFvMNt1iNdmvlY95V
+	 6YoGSouhhD+aeFa/v5SMFr4ktlW0ozD8Wl8zJlNmdvZpz3pdMbjhF16SZaBhyb99FOvnY
+	 qeW7vNjr38C7yekWbtI+Jqu0kYgQiEhBRuK3pjj5hvhg2ck4gKSFrehE9oJOFJtE3qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvMaWMec;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUbYm0CX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46777606A31D;
-	Tue,  8 Dec 2026 17:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05E8606A33E;
+	Tue,  8 Dec 2026 17:28:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvMaWMec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F12371F00936;
-	Tue,  8 Dec 2026 17:23:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUbYm0CX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1941F00A12;
+	Tue,  8 Dec 2026 17:28:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796750620;
-	bh=EGU74yVf2vu1S1oiy8QT8Jcnt9Bw3t6J5k5Ei9B+JSk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=gvMaWMecycEa2fG57DRPkh+5kRHA+8su02ROclkKMqaG3bpTfZ8rNuQtxm5alfTpi
-	 BcwKPVn/WlZWK7SX0Z2MFyuhWxn8B3zzwdQQ3vzbePlYuF0WiHfoZVpfS/95yBQEa9
-	 jn0oqfVwDaRAUNgx2TvzQGe00CT/wWlqDJlAah7Xb/oRJbb0ib9lxtVis9xfZV/mR4
-	 OxTrVeeX9e9GOshYxW0Rzee8lELHD5gyu01e8xSAfgGjDKTLlW2iu9RrHetyl3kD+m
-	 32my87SzJ+nahlmdswIgO47LHEbTuoZr0rh56pqy+mpcMmlCENsEmIiMxh66N2E3oe
-	 N3b8VsZaqx5uw==
-From: Brian Masney <masneyb@kernel.org>
-To: Tero Kristo <kristo@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Mingjie Shen <shen497@purdue.edu>
-Cc: linux-omap@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261208-clk-ti-composite-pofn-v1-1-5d9584d0746c@purdue.edu>
-References: <20261208-clk-ti-composite-pofn-v1-1-5d9584d0746c@purdue.edu>
-Subject: Re: [PATCH] clk: ti: composite: Use %pOFn for the component node
- name
-Message-Id: <179675061407.189647.10349157253156180843.b4-ty@b4>
-Date: Tue, 08 Dec 2026 12:23:34 -0500
+	s=k20260515; t=1796750900;
+	bh=qQ0yp6+7Iqhfl7Hgbd1wrKH7yUzu02+On46LpE27qDo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iUbYm0CXcJyfdVyyTaUW9EPBuczVDvB9po+VM8z9R3ariPEkzcWaUhBawh4TPISjO
+	 Ef1j6+I49i4RgthtUD5+JcHizoWIOV1fsNiCnqF2tksJ0JoxGqSGOczwHCGkBSiVjs
+	 nUA+AzpGD7b6hZCybaOjd7lDFA1Zu88lFtV1tqeSIv/97L8DmAxY2vT2vB0iBYTIZs
+	 7RIbzdsmlXsHOAHsQchBWDFuymNCOwyQc8QFLxwoq6j9IxoSHGj8UMeliAdhcbK1M4
+	 GAA5EF++/1JmZD5blIx2EFxaWRVZmAp57/3upFnYiu28vw4kCmRe6Gg2vHLPPP7odR
+	 Ms3Zx9TqTNkwQ==
+Message-ID: <sashiko-outbox-257171@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] dt-bindings: clock: Add X2600 CGU support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <4aec2f0d6da08dedba08a5f588607b4ec814a1e3.1796750490.git.hns@goldelico.com>
+References: <cover.1796750490.git.hns@goldelico.com>
+ <4aec2f0d6da08dedba08a5f588607b4ec814a1e3.1796750490.git.hns@goldelico.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,29 +60,41 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=317; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=qHX+HoXe5Qd6bB0vp8HIU/gZxDRz2Z64KIMtQngWj24=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIlbMUda3e/EfGzMLhqaiQbXCMUvvyBkvHE1C2v7/fe1
- IxqilzXUcrCIMbFICumyLIk16ggInWV7b07miwwc1iZQIYwcHEKwEROmTP8j3l80jWMO9bNcYbQ
- rZuK86U8rrzdkScc92d22ou4wyGT6xkZllSqPzx/57Hoeddb1+4kOfF8OHCvfMKVMu2OOQyuiv0
- 5vAA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Date: Tue, 08 Dec 2026 17:28:19 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: clock: C99 // comment on macro in
+  ingenic,x2600-cgu.h
+--
 
-On Tue, 08 Dec 2026 00:49:19 -0500, Mingjie Shen wrote:
-> clk: ti: composite: Use %pOFn for the component node name
+commit 38d5e1e3e76c6fa0dcdfc9c7d0ee977f7e9dd183
+Author: H. Nikolaus Schaller <hns@goldelico.com>
 
-Applied, thanks!
+dt-bindings: clock: Add X2600 CGU support
 
-[1/1] clk: ti: composite: Use %pOFn for the component node name
-      https://git.kernel.org/clk/linux/c/25716b8a2178
+This commit adds the Ingenic X2600 CGU compatible string and clock
+requirements to ingenic,cgu.yaml and introduces the X2600 clock ID
+header.
 
-Best regards,
--- 
-Brian Masney <masneyb@kernel.org>
+> diff --git a/include/dt-bindings/clock/ingenic,x2600-cgu.h b/include/dt-b=
+indings/clock/ingenic,x2600-cgu.h
+> new file mode 100644
+> index 0000000000000..ea9d3abe6fc51
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/ingenic,x2600-cgu.h
 
+[ ... ]
+
+> +#define X2600_CLK_GATE_NFI		54
+> +#define X2600_CLK_GATE_PDMA		55	// DMAC0
+> +#define X2600_CLK_GATE_DMAC1		56
+
+[Severity: Low]
+Should this use /* DMAC0 */ instead of a C99 // comment?  checkpatch.pl
+flags // comments in headers as an error, and in strict C89 builds the
+trailing // DMAC0 becomes part of the X2600_CLK_GATE_PDMA macro expansion.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796750490.gi=
+t.hns@goldelico.com?part=3D3
