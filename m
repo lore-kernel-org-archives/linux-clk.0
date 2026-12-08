@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729111;
-	b=Wp0o25RNo6G+CYxEqnBdp06U6aTRdRJLQuV5ZE5/D/0LxUUUsu6bWChPPAtDFrIRtvdZ
-	 DigVTBSgx4onvQeLjnQqBryVUG/RCQCk/LN5VzRH/NM1N9343CVdk5JKO9AZiJr5rtbzS
-	 Ip5KE926jFtWIWprZvJtUjG3dR8jLAD+JA9Wsjx0a/Y4KN5hQ0opWNNKTvubXE3F9bPtR
-	 DJnRLngroB0d/zY9WT02cn1gLu8/k0ineb9flqWUbwUYnFKX5KKr1lKiX7+hKUVmydV05
-	 t6JikC1y96rJ3pDhuzm9WgtoZF9kAga8EbL5iwRZz5i9nugL+HJkqHISg5mdYMRRXYg==
+	t=1796729634;
+	b=f48a+qL8U3VTNrOG6EE1nyCbxlV3ubH3U4+rEkwsAoDHKiDrDOibWOzCbP1h1/ahWZEe
+	 b8nvBzdVdCp0KM6rhRY/CuqoOpmrP9Qy2c+PBoxQo0n6oJQEmOeICr9YahoE2lN5nKIMa
+	 wdzA7mI/AWriWN6wRebc5WijKFiIJsbgdpiHPJkFciz5aNh4NdISl1S50TJRm3NXQecOX
+	 2z8wMbt/g8DUZUZQ2/Wgav1ZdhPcyP0gKfY9jJF37zvQfZ2vDaE/J8K3L5g/qy1lHIaGB
+	 xEjSswEH7b/fuVX8Fu7EnmcHxL02sVEwf93JPhSQ2tWh2bq15IVQN9jNmZbQCTBZqXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=1mybUFUfMmULASAmXMOY3RJku5+XYf86xoucFCQcsuo=;
-	b=B8sBuOee3BISmT1O5LgvubhY66nGVL0nSrxd2x+farqnR/jP/kV2RmkFbOWFJqV0i9LP
-	 IsuPIld+D+BkpneY9/fLEc8Gobzdl8YdGWraYR5mp1YJlVlFq0CMkfuU8Wc2G5iFmA3FN
-	 Y2816A4k3ApiD8N9v3GOYkMYVYZAGvZCDgWlsZn9Tqgrp1ygM0+oXzbUBVAFUfxMz0DAG
-	 AdLqqNbhXhu+3OMAcYyFqEeX1ZbVULZgndLHTHZ9dlg/flgzXtumAyyrZN1p0wW5vXCde
-	 S9idAk8gxmO5f9elS9fML0WH5tPJ2p+tWO+kbvh0kn74EF3+6BTL4qFYIwA6vcGzNQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729634;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wSMHvrQdS3jNuEg4wrP3WACXtD+SrI2djkCAXCUE9kE=;
+	b=D6Novi7kAqjUxT5PRE+4QMWX/mO4/qtyWSHW9pPkjFd5Rk6Ug2kt71wH/UmHmOe1BwH2
+	 M43L55rCcPuqhBud27/EUkUCx6fY4e8cMbIg9lik3Ptn0LQnpDz+mo53/JUUsxNT58qgl
+	 qquIwY6Tnx5mrB7PAyRHAQ29XYvXgAxaQhpgkEJ8rWFoiKltfBAiiEbIKvPGXFxCJCXS3
+	 tomjJGR7EEc8pPH7tfSHRWA/mFFKh8cWB8nqJLM9b4Ut/zbywUmh7RAsxG08zJSHNaq8Y
+	 2+hK+QUKfTCrPalfU2vo6/kim0FRKcs0LVYxB+2ghUovQEeR24YcwPfH+sViP/23O+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lSVDlWqT;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qmf7pn0T;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TeNcHvke;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F07606A684
-	for <linux-clk@vger.kernel.org>; Tue,  8 Dec 2026 11:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F07606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4EF606A32D
+	for <linux-clk@vger.kernel.org>; Tue,  8 Dec 2026 11:33:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A4EF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lSVDlWqT
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so37060895e9.2
-        for <linux-clk@vger.kernel.org>; Tue, 08 Dec 2026 03:25:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qmf7pn0T;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TeNcHvke
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BQQJY2202235
+	for <linux-clk@vger.kernel.org>; Tue, 8 Dec 2026 11:33:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=wSMHvrQdS3jNuEg4wrP3WA
+	CXtD+SrI2djkCAXCUE9kE=; b=Qmf7pn0TadIoYgmmGCu1xU2EwoRL1a16oBTWm6
+	ohzIMmPMd3RrSvQYKl8WYL/zDITbNQ/qxZISfVTIkk5wCVIqGDHXkgm3/A0gMeo3
+	SlwqDo+vwPNZ7LOMBRoACUseD5FIb4qmk12NBXMQeGCVsxqS+t25NkzjNSt9MeMe
+	0TbBSm3Lk3Ya0lL7lwfNP2HTYyxay4InhvbJg/Cj6sBZ4cqTfdCBUSWRxiyzNh8y
+	QmFK2jG7dZBWlHfkvuf9+a8IFylbnm/oZgzadN+49Eh0UtM+88CZ4fzCvEzK0WIu
+	wMCr6t2gQSSquAjcnTCFPciZ+KeDzyHZUHEhrnbQ6JyyhPgQ==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3erpya-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Tue, 08 Dec 2026 11:33:51 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso6125753eec.1
+        for <linux-clk@vger.kernel.org>; Tue, 08 Dec 2026 03:33:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796729108; x=1797333908; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1mybUFUfMmULASAmXMOY3RJku5+XYf86xoucFCQcsuo=;
-        b=lSVDlWqThuQhkJZf0F77WJ4JxjDLEC0cksfVaUUXdS7nkZZX4T5V1GJ6IWkCd4HvYb
-         ABI5z4eZMu21WjLZIEvboCxsAfRvhL6jUyPBu4r/FN1WHewHPkMeepMIadVPo7rHNyal
-         aGUJF3RLkGqhANXrye+RW0IIkl7AjVt05qOBmlJbipFQ/aex2PX3jnoTcUJ5isFV6kG3
-         39GKWogD+eodXDJhi6tIGSTpnvWxJClzfdjo/nLn6OFxTHk9Kbd22OsE3TS42lE7Bu45
-         pEUOU4oUyjSRo2M3wOWPBMDDl90VjUFcBC3YiXrx0T3ibT+Y62SbAEwOWedSodnDTj95
-         a97w==
+        d=oss.qualcomm.com; s=google; t=1796729631; x=1797334431; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wSMHvrQdS3jNuEg4wrP3WACXtD+SrI2djkCAXCUE9kE=;
+        b=TeNcHvkeb4JY2z7SfY1+EA/A1bw6A6O9oPG95T0+SQCFsfJ8MJ/XVTQn9WrVt0To8h
+         xZsgbq/ZpTQtZCKYtoAiIHkdPIwFs6mRDtizGZ8CzCIRwBmTfGiBV4ERt5JBrJ3lpnq3
+         UiUCg8W9uzF+IIAiDMW6CHYRhHMiLf6QsUELX9rV8QGgFLxKRGz065DtYJr+hbNntKPP
+         5cPX+qsCXN4HEtAi8gbd0iQyDYgV041lvXWOZqY0CkQAmkOpGFm37lWLtsXapGk42y9U
+         /d3XJjlQMn39kgTORlxK7sBtFTwHf5j4i2zy9YaldAL7t7+rPqEzxi3CRZ3a5RoKoCij
+         AQmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729108; x=1797333908;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1mybUFUfMmULASAmXMOY3RJku5+XYf86xoucFCQcsuo=;
-        b=aILEv2E7pV85mEmRihfx8QHyjUawF5Nh0aD0G8SzhDrwF2QFMHxIIXHVq0tYBCn2AU
-         8roimJjL1K5QEZ+tuQZL4tCukPVbKiL6u7qVyYJ11aGDEGlhWiu5ZZaBV1omRrDHQOyk
-         AorrgUCikY5i4Z6YhSSSVWdM2jvnp2kMwI+HQ/MLfsrvilUG2qvmje7sPKQ/k/5PULY4
-         cfdPHd7YUXV0b5HSeO71hPv7UM3U8mleBXa4u2nHvpgGX3LvemXpiUnuHnLC6w9UBwFP
-         V1Lcu62BnIRVBuCb6Tk5y3guzDI3WJkJ0k7Z+Zy06W+6sELnMIQHmldabgUQM+caMzFB
-         6+Lg==
-X-Forwarded-Encrypted: i=1; AL+hErEr6xDlSLsDLHtxED9S6FgL5goFiFxjd/7Hy/jHk42fDIS8PdPidVwo6BDVRvXpJe1P5LuTdak9lSY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bXsZ1fW+BZ+MdyMtgwWs/DUWA+0iah3VEqCgBNmLUMIKADb0t
-	iPUuKrSs6Pd60XmZnDN0W/WD/iDTbr77CJBitqalF+s43XADfkLmVWv2rUK6GWTuAXk=
-X-Gm-Gg: AZFdTZf/40bfJDidFO2KcS2kX8aUNSG2UOhhRYX/SNT9eYle80G4HVZ/58dmWWTzPM2
-	XsiC7mrXP8RSN0xhVvzWF6YVLrV5kJR1ChoQRNd5nKjHKhH0/YMjSkbvPB6/ma3gHRaxFka6FU3
-	VxB5RHkKa2cklCReA6dA1hScgLiPmvRwISJxLyWiMOLG69kFtykSQalQjPJOk4n76zGE/cF3LzC
-	lMrQVvJEN+wAoMwO8V2sdsZjk71jproAQsQTExk+jogH+Tbz0hVZ66wq824oOUAFaxaFxn5JwXG
-	HGvjOWh7/1BvBclpRHf+OjtnHelr24NeXjCoaKLTvpjaIQfd6mK/IJLOcy1uukKP/njguyq6u73
-	GWrRBoZ6OAPNflFcYxzdAFZNh+OYKl49zkj9YisBuu7Lp0MOAzwDVrHbPaBXV4wT8hbC48EyK08
-	SvMQgJ9KI5fBRWdZZzDGrKxGcF90tarx2U2rIVpjSBWNoUvQFjJ5gVEtcqD19WfUtiVY3UCXvhj
-	QTn8zYfpy2xgMRkAfWd3WwKJX1f7HVjOMydlrazxC5gaohK4JG3qygHD/BMbPuuazxsmqEbC03V
-	9fxslZgYtd1Yz/a60wzAvkUa8eRLWX7K6pfDTB0QsLHCK89JGuc=
-X-Received: by 2002:a05:600c:c096:b0:4bc:ae4:81fd with SMTP id 5b1f17b1804b1-4bc0ae48514mr18722435e9.33.1796729108197;
-        Tue, 08 Dec 2026 03:25:08 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bf67acsm72085615e9.13.2026.12.08.03.25.07
+        d=1e100.net; s=20260707; t=1796729631; x=1797334431;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=wSMHvrQdS3jNuEg4wrP3WACXtD+SrI2djkCAXCUE9kE=;
+        b=kDTb6uJMFfoKb7ecpXSHX0KWtdM7L6VNl/k8TySJEeANh9a5xn1NZoHnWWaMUWcnV/
+         Oxc7NTkIiBCbjOerK2GAUUkQTqu794eqPaje7hZGtRxc+AYpH1GzQx1aTpkqPHSCvpNN
+         wl8NBXL1wTU9IoOSo+nQfwWAQ65XKztIbikTBCjj/Qg3IpCFhONrIrwAurly8e1MnKRs
+         qgCVtAJQ1cD4Pt6d3sjEMwGiR+Hry3iHG67JfwDsqZ7GseBSGaDkpi7hoYCdRAqcMpPz
+         fAntI8W9cjHHm73nxd7XX/b/ZlykhM3pQa8zlhLbFfLatUf5sHNpsmv8p86vJPp9iJIh
+         j/EQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJvZm+S3XJs5IioNYpJKp/ic+2iOjlDkfI3FtOufGk+SFi3b6aamcgRhfSfybZUbcduwKnRfzaC6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFAejIB3wTeaaqfLP+wj7kT/0u6+mD+8eLK2vgWlqmIfbCKb3U
+	+BOnXNv7Zj8pyBL6L8RiXUVun5ZCgnjjd8tVQfSyHgHDXR8N7nu8+n8YnRty65D3/U4fPi7wwDY
+	cMWhJHdHgVWtf4i+OEffhHznd5Gecc/StaicRLUckb4r3ZQWuPdJYmkOPPmbSp0s=
+X-Gm-Gg: AZFdTZdE7f3GyMZMVX4c8MP5JunLZ2Pa0JLBGSo1ckU2cP7Zgiu+JmheDwIdIl+8j4e
+	A0hKVVdWnLnOek9cjl+mdlgK6UwQ5VCyqRLkEFoJkT5Jl8EXdKARhixP6tWt+mmUIkWhn1xJByX
+	21IDAnTM8qZfAiv5F3AT3Lo1iFTlrQeuYO0mlmy+YfnHRSYYooW4kwRFlPIwj7hGmajgBHV+75o
+	fiTHbAjv3Z03Q/Cf7D9VUjkPYOrQVQenUZaNUGgvJSaVm9IYgAIlWNmT7p3gJXAJfdJUAWLUkRp
+	wyYk4e68HgODn0D1UgwNvUZfK4V4lCjhFtp2FftjoG2cpkYuZMKV1HyM74JBUSJB2hYBvOk946B
+	zy+hgUQS6SkI4haFAkDRstAlzr3rKQrMl38f5Y2f2a6Su+UvNDdQm7s0+O1Z1w8qCce0JLqASC4
+	kvkaQt07Kj
+X-Received: by 2002:a05:7300:1899:b0:372:14fb:2573 with SMTP id 5a478bee46e88-387521946bfmr19138768eec.20.1796729630825;
+        Tue, 08 Dec 2026 03:33:50 -0800 (PST)
+X-Received: by 2002:a05:7300:1899:b0:372:14fb:2573 with SMTP id 5a478bee46e88-387521946bfmr19138733eec.20.1796729630162;
+        Tue, 08 Dec 2026 03:33:50 -0800 (PST)
+Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm55023625eec.22.2026.12.08.03.33.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:25:07 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Tue, 08 Dec 2026 12:25:04 +0100
-Subject: [PATCH v3 2/2] clk: qcom: add SM8650 LPASS core & audio clock
- controllers
+        Tue, 08 Dec 2026 03:33:49 -0800 (PST)
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Date: Tue, 08 Dec 2026 17:03:42 +0530
+Subject: [PATCH] clk: qcom: gcc-sm8750: Ignore PMU gating of PCIe0 master
+ AXI clock
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -95,1370 +117,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-topic-sm8650-el2-clks-v3-2-04b203eaaed8@linaro.org>
-References: <20261208-topic-sm8650-el2-clks-v3-0-04b203eaaed8@linaro.org>
-In-Reply-To: <20261208-topic-sm8650-el2-clks-v3-0-04b203eaaed8@linaro.org>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261208-b4-gcc_sm8750_pcie0_pmu-v1-1-c3b030c5956e@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIABXrF2sC/yXMywqDMBCF4VeRWTeQDKYJfRUpouPETsELmVoK4
+ rs3tZsD3+L8OyhnYYVbtUPmt6gsc4G7VECPbh7ZyFAMaPHq0EbT12YkanWKwdt2JeGy02aSTw5
+ DRO8xQHmvmZN8znJz/1u3/sn0+uXgOL6ccJmYewAAAA==
+X-Change-ID: 20261208-b4-gcc_sm8750_pcie0_pmu-f5f127825527
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Melody Olvera <quic_molvera@quicinc.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=41050;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=BWkFxry+mXad4HF0ZB54wbK+T9kJI3vP4joWa6eED+c=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrF+kRpWVUBzC+dIEhMlr2C2j80X9dN9HArm0VA6W1
- OIFtYY+JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxfpEQAKCRB33NvayMhJ0SIQD/
- 9W7uEXyCtuGBsLnZklhW9xXG2JbjimMX83D1cXoSGgBpH7NxGTLgvMF3NUPp29i3nAp9WvNxJ8uXQm
- ujtYy2jC/GEDtZqIzM28Fyz87oQIw82A0awNyImXWJC4fu5IijmQjRP4i+PVR9IiEG7h/Tj+CVHYaQ
- yVTTytFgIOcVKwmJe9wQE0P0/aoaA3DB2J/Ku99Ud7UyD8v6xC3Wo231jjm4Xa05PkGZGN77zdmuJN
- R4XlzGZWUlTvGGDwqrAgMRiPE7e4LgeeMXlaPTSDiFGZuYKaWLGBdMWJT1QYsJjmbSoCMMqthlS9/L
- 9WqHF+uZHJ1/9fmKLOgcv0omQBkMY9OCOz9PiwfLHvK/+OfDgYnsxrLGG1sC0UdW1CzvAKyDw5m4q2
- 0WRHuf7w5f+QBIXmaTcWATDydcI/uhO4AtJ5+ujRj3QRv2cQjJkKYzJlHcPv1n679ImrqQ5rkHzLKT
- ZgvU0T2AKT86ue3OE2ByTaGLkjTYAHzHVGqg8Klb2AMwibP1OGumGIWO83T36iyNJ+FN3bdjb/5fqw
- ik2CmtvpgInQsWObEA97Z+6aJ2TFY/qCiDCk6Wn1YH2xZVJKLBv7v1VVptYDDfNdLkSKNBhQDMn6B8
- X5uQ1RRynngiDzu16jNC0MLqmZZ3zacQ6upFKCBIGQo0P2uQCNmv57xZW40A==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796729626; l=1537;
+ i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
+ bh=A0NAVvJiRHJz7BcIax+H21+VN9l1jdHbTppA5ZYsYhI=;
+ b=KGqF0yY/nUMBA0mdsOog8MeZI1lWY7zMx6zMw1PtoeDjKLgB8IdvQRHA+DElUcsnGSLkSE3qV
+ C/d5UXrjTyDCshhOaq+AFR3YpEFZ10UwONOi62VTRqhG65wrC1Nqh53
+X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
+ pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
+X-Proofpoint-GUID: EMcGXae5GO0Drxn5xMYQLgD_9X73_0dW
+X-Authority-Analysis: v=2.4 cv=QaTzLcbv c=1 sm=1 tr=0 ts=6b17eb1f cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=u4HYgtsdVcYT8gk-9NQA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfXxcxMlEdGxdYV
+ 5cZcsFFNUh+DVSg6vcpfQwZnokeVA3bcvD57dfwG6cFFIdjgWthFuvCglCBIxBwH1F6na0KiOoI
+ zehjx9xVGglOu/sz3tvgEONLMDibZrY=
+X-Proofpoint-ORIG-GUID: EMcGXae5GO0Drxn5xMYQLgD_9X73_0dW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX8pHb/gNeXq2j
+ 3790Fgpud/Od1GagDBtyAsB8mY7nER9GqNa4xs21MHAe4f5pTqZYfrYxqt9M3wKKwiVRE2vvbf7
+ xzEiwIlf6oqa3Bz8gUmgzu/HEHlRULBQhqTN1B6BJvET9/9cBHGhOVb2EmH+FlzYhH76x9lLfs2
+ C/MKPKHI7bRCQIg7/02AYeWzDHrA9qFuUGLXNwWyhQitrjrqIn5AUCiKuwEYKp4vDlTdoDT7sXw
+ z3yoSxVvj9SBG4vON//0L2Ls9bJvcC3TUeSZFGbbFWyCgK81Ny8wReCtZKGhuCm8GRwNOPBj9if
+ c9Qr72YmzHKE+vZA6nZcMqY6RgwvTlvvjF2LhAZzrJayLrukkcB2TCceBkEG+01hgUNwzkBIIxL
+ oIN7T2vYVAnRdK0Li9AO9mmnpGtV3m4EJDjEgqXzA3r8QFLj/ab+eITI7HQ7vw2llU2z8OJsH67
+ fDmC6W46kwXa7yzXOkg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0 suspectscore=0
+ priorityscore=1501 adultscore=0 clxscore=1011 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080038
 
-Without the ADSP firmware, the LPASS clocks (MI2S bit clocks, codec
-macro MCLKs, LPM memory clocks...) must be controlled by Linux.
+The PMU can gate GCC_PCIE_0_MSTR_AXI_CLK on its own when the PCIe0 link
+enters L1ss.
 
-Add drivers for the SM8650 LPASS HM, core, audio and AON clock
-controllers, the HM, audio and AON controllers. With the audio
-and AON keeping their iface clock enabled while in use.
+Reading the link transition counters of the PCIe controller through
+debugfs while the clock is gated crashes the system, as the controller
+registers are accessed without the clock running.
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Set IGNORE_PMU_CLK_DIS in the CBCR so the PMU does not gate the clock.
+This keeps the clock running while the link is in L1ss.
+
+Fixes: 3267c774f3ff ("clk: qcom: Add support for GCC on SM8750")
+Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 ---
- drivers/clk/qcom/Kconfig               |  12 +
- drivers/clk/qcom/Makefile              |   1 +
- drivers/clk/qcom/lpassaudiocc-sm8650.c | 766 +++++++++++++++++++++++++++++++++
- drivers/clk/qcom/lpasscorecc-sm8650.c  | 506 ++++++++++++++++++++++
- 4 files changed, 1285 insertions(+)
+ drivers/clk/qcom/gcc-sm8750.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-index 44bc5241b159..c626a705a92d 100644
---- a/drivers/clk/qcom/Kconfig
-+++ b/drivers/clk/qcom/Kconfig
-@@ -2034,6 +2034,18 @@ config SM_GPUCC_8750
- 	  Say Y if you want to support graphics controller devices and
- 	  functionality such as 3D graphics.
+diff --git a/drivers/clk/qcom/gcc-sm8750.c b/drivers/clk/qcom/gcc-sm8750.c
+index 80b8ec119c55..0144d9f5fcd0 100644
+--- a/drivers/clk/qcom/gcc-sm8750.c
++++ b/drivers/clk/qcom/gcc-sm8750.c
+@@ -3206,6 +3206,8 @@ static void gcc_sm8750_regs_configure(struct device *dev, struct regmap *regmap)
+ 	regmap_update_bits(regmap, 0x52010, BIT(20), BIT(20));
+ 	regmap_update_bits(regmap, 0x52010, BIT(21), BIT(21));
  
-+config SM_LPASS_CORECC_8650
-+	tristate "SM8650 LPASS Core & Audio Clock Controller"
-+	depends on ARM64 || COMPILE_TEST
-+	select SM_GCC_8650
-+	select QCOM_GDSC
-+	default m if ARCH_QCOM
-+	help
-+	  Support for the LPASS(Low Power Audio Subsystem) core and audio clock
-+	  controller on SM8650 devices.
-+	  Say Y if you want to use LPASS clocks and power domains of the LPASS
-+	  core clock controller.
-+
- config SM_LPASSCC_6115
- 	tristate "SM6115 Low Power Audio Subsystem (LPASS) Clock Controller"
- 	depends on ARM64 || COMPILE_TEST
-diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
-index 8e26a1aad455..c85569cb0a5f 100644
---- a/drivers/clk/qcom/Makefile
-+++ b/drivers/clk/qcom/Makefile
-@@ -219,6 +219,7 @@ obj-$(CONFIG_SM_GPUCC_8550) += gpucc-sm8550.o
- obj-$(CONFIG_SM_GPUCC_8650) += gpucc-sm8650.o
- obj-$(CONFIG_SM_GPUCC_8750) += gpucc-sm8750.o gxclkctl-kaanapali.o
- obj-$(CONFIG_SM_GPUCC_MILOS) += gpucc-milos.o gxclkctl-kaanapali.o
-+obj-$(CONFIG_SM_LPASS_CORECC_8650) += lpasscorecc-sm8650.o lpassaudiocc-sm8650.o
- obj-$(CONFIG_SM_LPASSCC_6115) += lpasscc-sm6115.o
- obj-$(CONFIG_SM_TCSRCC_8550) += tcsrcc-sm8550.o
- obj-$(CONFIG_SM_TCSRCC_8650) += tcsrcc-sm8650.o
-diff --git a/drivers/clk/qcom/lpassaudiocc-sm8650.c b/drivers/clk/qcom/lpassaudiocc-sm8650.c
-new file mode 100644
-index 000000000000..e853a7e742de
---- /dev/null
-+++ b/drivers/clk/qcom/lpassaudiocc-sm8650.c
-@@ -0,0 +1,766 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2021, The Linux Foundation. All rights reserved.
-+ * Copyright (c) 2025, Qualcomm Innovation Center, Inc. All rights reserved.
-+ */
-+
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_clock.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/regmap.h>
-+
-+#include <dt-bindings/clock/qcom,lpassaudiocc-sm8650.h>
-+
-+#include "clk-branch.h"
-+#include "clk-rcg.h"
-+#include "clk-regmap.h"
-+#include "clk-regmap-divider.h"
-+#include "clk-regmap-mux.h"
-+#include "common.h"
-+#include "gdsc.h"
-+#include "reset.h"
-+
-+enum {
-+	P_BI_TCXO,
-+};
-+
-+static const struct parent_map lpass_audio_cc_parent_map_0[] = {
-+	{ P_BI_TCXO, 0 },
-+};
-+
-+static const struct clk_parent_data lpass_audio_cc_parent_data_0[] = {
-+	{ .index = 0 },
-+};
-+
-+static const struct parent_map lpass_aon_cc_parent_map_0[] = {
-+	{ P_BI_TCXO, 0 },
-+};
-+
-+static const struct clk_parent_data lpass_aon_cc_parent_data_0[] = {
-+	{ .index = 0 },
-+};
-+
-+/* XO only for now: the ADSP plan also uses the audio CC PLLs for MCLKs */
-+static const struct freq_tbl ftbl_lpass_mclk_clk_src[] = {
-+	F(9600000, P_BI_TCXO, 2, 0, 0),
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+/* XO only for now: the ADSP plan feeds these from the audio CC DIG PLL */
-+static const struct freq_tbl ftbl_lpass_cc_ext_clk_src[] = {
-+	F(1536000, P_BI_TCXO, 1, 2, 25),
-+	F(2304000, P_BI_TCXO, 1, 3, 25),
-+	F(3072000, P_BI_TCXO, 1, 4, 25),
-+	F(9600000, P_BI_TCXO, 2, 0, 0),
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_aon_cc_ext_if1_clk_src = {
-+	.cmd_rcgr = 0xb004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_aon_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_aon_cc_ext_if1_clk_src",
-+		.parent_data = lpass_aon_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_aon_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static const struct freq_tbl ftbl_lpass_aon_cc_main_rcg_clk_src[] = {
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_aon_cc_main_rcg_clk_src = {
-+	.cmd_rcgr = 0x19000,
-+	.mnd_width = 0,
-+	.hid_width = 5,
-+	.parent_map = lpass_aon_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_aon_cc_main_rcg_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_aon_cc_main_rcg_clk_src",
-+		.parent_data = lpass_aon_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_aon_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_aon_cc_tx_mclk_clk_src = {
-+	.cmd_rcgr = 0x1b004,
-+	.mnd_width = 0,
-+	.hid_width = 5,
-+	.parent_map = lpass_aon_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_mclk_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_aon_cc_tx_mclk_clk_src",
-+		.parent_data = lpass_aon_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_aon_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if1_clk_src = {
-+	.cmd_rcgr = 0x18004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if1_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if2_clk_src = {
-+	.cmd_rcgr = 0x19004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if2_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if4_clk_src = {
-+	.cmd_rcgr = 0x1c004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if4_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if5_clk_src = {
-+	.cmd_rcgr = 0x1d004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if5_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_wsa_mclk_clk_src = {
-+	.cmd_rcgr = 0x2a004,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_mclk_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_wsa_mclk_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_rx_mclk_clk_src = {
-+	.cmd_rcgr = 0x2c004,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_mclk_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_rx_mclk_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+/* MCLK = RCG / CDIV (reset value: divide by 2), the 2X clocks are the RCG */
-+static struct clk_regmap_div lpass_audio_cc_cdiv_rx_mclk_div_clk_src = {
-+	.reg = 0x2c0d0,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "lpass_audio_cc_cdiv_rx_mclk_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_audio_cc_rx_mclk_clk_src.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static struct clk_regmap_div lpass_audio_cc_cdiv_wsa_mclk_div_clk_src = {
-+	.reg = 0x2a0d0,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "lpass_audio_cc_cdiv_wsa_mclk_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_audio_cc_wsa_mclk_clk_src.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static struct clk_regmap_div lpass_aon_cc_cdiv_tx_mclk_div_clk_src = {
-+	.reg = 0x1b010,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "lpass_aon_cc_cdiv_tx_mclk_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_aon_cc_tx_mclk_clk_src.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_audio_hm_h_clk;
-+
-+static struct clk_branch lpass_audio_cc_codec_mem_clk = {
-+	.halt_reg = 0x2e000,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_audio_hm_h_clk.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem0_clk = {
-+	.halt_reg = 0x2e004,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e004,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem0_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_audio_hm_h_clk.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem1_clk = {
-+	.halt_reg = 0x2e010,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e010,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem1_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_audio_hm_h_clk.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem2_clk = {
-+	.halt_reg = 0x2e01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem2_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_audio_hm_h_clk.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem3_clk = {
-+	.halt_reg = 0x2e028,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e028,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem3_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_audio_hm_h_clk.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_rx_mclk_clk = {
-+	.halt_reg = 0x2c0d4,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2c0d4,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_rx_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_rx_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if1_ibit_clk = {
-+	.halt_reg = 0x1801c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1801c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if1_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if1_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if2_ibit_clk = {
-+	.halt_reg = 0x1901c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1901c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if2_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if2_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if4_ibit_clk = {
-+	.halt_reg = 0x1c01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1c01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if4_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if4_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if5_ibit_clk = {
-+	.halt_reg = 0x1d01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1d01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if5_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if5_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_wsa_mclk_clk = {
-+	.halt_reg = 0x2a0d4,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2a0d4,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_wsa_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_wsa2_mclk_clk = {
-+	.halt_reg = 0x2d004,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2d004,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_wsa2_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_tx_mclk_wsa_clk = {
-+	.halt_reg = 0x2a0f4,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2a0f4,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_tx_mclk_wsa_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_tx_mclk_rx_clk = {
-+	.halt_reg = 0x2c0e0,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2c0e0,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_tx_mclk_rx_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_tx_mclk_wsa2_clk = {
-+	.halt_reg = 0x2d00c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2d00c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_tx_mclk_wsa2_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_ext_if1_ibit_clk = {
-+	.halt_reg = 0xb01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0xb01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_ext_if1_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_ext_if1_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_audio_hm_h_clk = {
-+	.halt_reg = 0x11014,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x11014,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_audio_hm_h_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_main_rcg_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_aon_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_va_mem0_clk = {
-+	.halt_reg = 0x11060,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x11060,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_va_mem0_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_main_rcg_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_tx_mclk_clk = {
-+	.halt_reg = 0x1b014,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1b014,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_tx_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_cdiv_tx_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct gdsc lpass_aon_cc_lpass_audio_hm_gdsc = {
-+	.gdscr = 0x11090,
-+	.pd = {
-+		.name = "lpass_aon_cc_lpass_audio_hm_gdsc",
-+	},
-+	.pwrsts = PWRSTS_OFF_ON,
-+	.flags = RETAIN_FF_ENABLE,
-+};
-+
-+static struct clk_regmap *lpass_aon_cc_sm8650_clocks[] = {
-+	[LPASS_AON_CC_MAIN_RCG_CLK_SRC] = &lpass_aon_cc_main_rcg_clk_src.clkr,
-+	[LPASS_AON_CC_AUDIO_HM_H_CLK] = &lpass_aon_cc_audio_hm_h_clk.clkr,
-+	[LPASS_AON_CC_VA_MEM0_CLK] = &lpass_aon_cc_va_mem0_clk.clkr,
-+	[LPASS_AON_CC_TX_MCLK_CLK_SRC] = &lpass_aon_cc_tx_mclk_clk_src.clkr,
-+	[LPASS_AON_CC_TX_MCLK_CLK] = &lpass_aon_cc_tx_mclk_clk.clkr,
-+	[LPASS_AON_CC_CDIV_TX_MCLK_DIV_CLK_SRC] = &lpass_aon_cc_cdiv_tx_mclk_div_clk_src.clkr,
-+	[LPASS_AON_CC_EXT_IF1_CLK_SRC] = &lpass_aon_cc_ext_if1_clk_src.clkr,
-+	[LPASS_AON_CC_EXT_IF1_IBIT_CLK] = &lpass_aon_cc_ext_if1_ibit_clk.clkr,
-+};
-+
-+static struct gdsc *lpass_aon_cc_sm8650_gdscs[] = {
-+	[LPASS_AON_CC_LPASS_AUDIO_HM_GDSC] = &lpass_aon_cc_lpass_audio_hm_gdsc,
-+};
-+
-+static struct clk_regmap *lpass_audio_cc_sm8650_clocks[] = {
-+	[LPASS_AUDIO_CC_WSA_MCLK_CLK_SRC] = &lpass_audio_cc_wsa_mclk_clk_src.clkr,
-+	[LPASS_AUDIO_CC_RX_MCLK_CLK] = &lpass_audio_cc_rx_mclk_clk.clkr,
-+	[LPASS_AUDIO_CC_RX_MCLK_CLK_SRC] = &lpass_audio_cc_rx_mclk_clk_src.clkr,
-+	[LPASS_AUDIO_CC_WSA_MCLK_CLK] = &lpass_audio_cc_wsa_mclk_clk.clkr,
-+	[LPASS_AUDIO_CC_WSA2_MCLK_CLK] = &lpass_audio_cc_wsa2_mclk_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM_CLK] = &lpass_audio_cc_codec_mem_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM0_CLK] = &lpass_audio_cc_codec_mem0_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM1_CLK] = &lpass_audio_cc_codec_mem1_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM2_CLK] = &lpass_audio_cc_codec_mem2_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM3_CLK] = &lpass_audio_cc_codec_mem3_clk.clkr,
-+	[LPASS_AUDIO_CC_TX_MCLK_WSA_CLK] = &lpass_audio_cc_tx_mclk_wsa_clk.clkr,
-+	[LPASS_AUDIO_CC_TX_MCLK_RX_CLK] = &lpass_audio_cc_tx_mclk_rx_clk.clkr,
-+	[LPASS_AUDIO_CC_TX_MCLK_WSA2_CLK] = &lpass_audio_cc_tx_mclk_wsa2_clk.clkr,
-+	[LPASS_AUDIO_CC_CDIV_RX_MCLK_DIV_CLK_SRC] = &lpass_audio_cc_cdiv_rx_mclk_div_clk_src.clkr,
-+	[LPASS_AUDIO_CC_CDIV_WSA_MCLK_DIV_CLK_SRC] = &lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF1_CLK_SRC] = &lpass_audio_cc_ext_if1_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF1_IBIT_CLK] = &lpass_audio_cc_ext_if1_ibit_clk.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF2_CLK_SRC] = &lpass_audio_cc_ext_if2_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF2_IBIT_CLK] = &lpass_audio_cc_ext_if2_ibit_clk.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF4_CLK_SRC] = &lpass_audio_cc_ext_if4_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF4_IBIT_CLK] = &lpass_audio_cc_ext_if4_ibit_clk.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF5_CLK_SRC] = &lpass_audio_cc_ext_if5_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF5_IBIT_CLK] = &lpass_audio_cc_ext_if5_ibit_clk.clkr,
-+};
-+
-+static const struct regmap_config lpass_audio_cc_sm8650_regmap_config = {
-+	.name = "lpasscc_audio",
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0x2f000,
-+	.fast_io = true,
-+};
-+
-+static const struct qcom_cc_desc lpass_audio_cc_sm8650_desc = {
-+	.config = &lpass_audio_cc_sm8650_regmap_config,
-+	.clks = lpass_audio_cc_sm8650_clocks,
-+	.num_clks = ARRAY_SIZE(lpass_audio_cc_sm8650_clocks),
-+};
-+
-+static const struct of_device_id lpass_audio_cc_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpassaudiocc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_audio_cc_sm8650_match_table);
-+
-+static int lpass_cc_sm8650_probe(struct platform_device *pdev,
-+				 const struct qcom_cc_desc *desc)
-+{
-+	int ret;
-+
-+	ret = devm_pm_runtime_enable(&pdev->dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_pm_clk_create(&pdev->dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = pm_clk_add(&pdev->dev, "iface");
-+	if (ret < 0) {
-+		dev_err(&pdev->dev, "failed to acquire iface clock\n");
-+		return ret;
-+	}
-+
-+	ret = pm_runtime_resume_and_get(&pdev->dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = qcom_cc_probe(pdev, desc);
-+
-+	pm_runtime_put_sync(&pdev->dev);
-+
-+	return ret;
-+}
-+
-+static int lpass_audio_cc_sm8650_probe(struct platform_device *pdev)
-+{
-+	return lpass_cc_sm8650_probe(pdev, &lpass_audio_cc_sm8650_desc);
-+}
-+
-+static const struct dev_pm_ops lpass_audio_cc_sm8650_pm_ops = {
-+	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-+};
-+
-+static struct platform_driver lpass_audio_cc_sm8650_driver = {
-+	.probe = lpass_audio_cc_sm8650_probe,
-+	.driver = {
-+		.name = "lpass_audio_cc-sm8650",
-+		.of_match_table = lpass_audio_cc_sm8650_match_table,
-+		.pm = pm_ptr(&lpass_audio_cc_sm8650_pm_ops),
-+	},
-+};
-+
-+static const struct regmap_config lpass_aon_cc_sm8650_regmap_config = {
-+	.name = "lpasscc_aon",
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0x2f000,
-+	.fast_io = true,
-+};
-+
-+static const struct qcom_cc_desc lpass_aon_cc_sm8650_desc = {
-+	.config = &lpass_aon_cc_sm8650_regmap_config,
-+	.clks = lpass_aon_cc_sm8650_clocks,
-+	.num_clks = ARRAY_SIZE(lpass_aon_cc_sm8650_clocks),
-+	.gdscs = lpass_aon_cc_sm8650_gdscs,
-+	.num_gdscs = ARRAY_SIZE(lpass_aon_cc_sm8650_gdscs),
-+};
-+
-+static int lpass_aon_cc_sm8650_probe(struct platform_device *pdev)
-+{
-+	return lpass_cc_sm8650_probe(pdev, &lpass_aon_cc_sm8650_desc);
-+}
-+
-+static const struct of_device_id lpass_aon_cc_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpassaoncc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_aon_cc_sm8650_match_table);
-+
-+static struct platform_driver lpass_aon_cc_sm8650_driver = {
-+	.probe = lpass_aon_cc_sm8650_probe,
-+	.driver = {
-+		.name = "lpass_aon_cc-sm8650",
-+		.of_match_table = lpass_aon_cc_sm8650_match_table,
-+		.pm = pm_ptr(&lpass_audio_cc_sm8650_pm_ops),
-+	},
-+};
-+
-+static int __init lpass_audio_cc_sm8650_init(void)
-+{
-+	int ret;
-+
-+	ret = platform_driver_register(&lpass_aon_cc_sm8650_driver);
-+	if (ret)
-+		return ret;
-+
-+	ret = platform_driver_register(&lpass_audio_cc_sm8650_driver);
-+	if (ret)
-+		platform_driver_unregister(&lpass_aon_cc_sm8650_driver);
-+
-+	return ret;
-+}
-+subsys_initcall(lpass_audio_cc_sm8650_init);
-+
-+static void __exit lpass_audio_cc_sm8650_exit(void)
-+{
-+	platform_driver_unregister(&lpass_audio_cc_sm8650_driver);
-+	platform_driver_unregister(&lpass_aon_cc_sm8650_driver);
-+}
-+module_exit(lpass_audio_cc_sm8650_exit);
-+
-+MODULE_DESCRIPTION("LPASS Audio CC SM8650 Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/qcom/lpasscorecc-sm8650.c b/drivers/clk/qcom/lpasscorecc-sm8650.c
-new file mode 100644
-index 000000000000..1da080cc5074
---- /dev/null
-+++ b/drivers/clk/qcom/lpasscorecc-sm8650.c
-@@ -0,0 +1,506 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2021, The Linux Foundation. All rights reserved.
-+ */
-+
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include <dt-bindings/clock/qcom,lpasscorecc-sm8650.h>
-+
-+#include "clk-alpha-pll.h"
-+#include "clk-branch.h"
-+#include "clk-rcg.h"
-+#include "clk-regmap.h"
-+#include "clk-regmap-divider.h"
-+#include "common.h"
-+#include "gdsc.h"
-+
-+enum {
-+	P_BI_TCXO,
-+	P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN,
-+	P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC,
-+	P_LPASS_CORE_CC_DIG_PLL_OUT_ODD,
-+};
-+
-+static const struct pll_vco lucid_ole_vco[] = {
-+	{ 249600000, 2300000000, 0 },
-+};
-+
-+static const struct alpha_pll_config lpass_core_cc_dig_pll_config = {
-+	/* 614.4 MHz */
-+	.l = 0x20,
-+	.alpha = 0x0,
-+	.config_ctl_val = 0x20485699,
-+	.config_ctl_hi_val = 0x00182261,
-+	.config_ctl_hi1_val = 0x82aa299c,
-+	.test_ctl_val = 0x00000000,
-+	.test_ctl_hi_val = 0x00000003,
-+	.test_ctl_hi1_val = 0x00009000,
-+	.test_ctl_hi2_val = 0x00000034,
-+	.user_ctl_val = 0x00014000,
-+	.user_ctl_hi_val = 0x00000005,
-+};
-+
-+static struct clk_alpha_pll lpass_core_cc_dig_pll = {
-+	.offset = 0x0,
-+	.config = &lpass_core_cc_dig_pll_config,
-+	.vco_table = lucid_ole_vco,
-+	.num_vco = ARRAY_SIZE(lucid_ole_vco),
-+	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-+	.clkr = {
-+		.hw.init = &(struct clk_init_data){
-+			.name = "lpass_core_cc_dig_pll",
-+			.parent_data = &(const struct clk_parent_data){
-+				.index = 0,
-+			},
-+			.num_parents = 1,
-+			.ops = &clk_alpha_pll_lucid_evo_ops,
-+		},
-+	},
-+};
-+
-+static const struct clk_div_table post_div_table_lpass_core_cc_dig_pll_out_odd[] = {
-+	{ 0x5, 5 },
-+	{ }
-+};
-+
-+static struct clk_alpha_pll_postdiv lpass_core_cc_dig_pll_out_odd = {
-+	.offset = 0x0,
-+	.post_div_shift = 14,
-+	.post_div_table = post_div_table_lpass_core_cc_dig_pll_out_odd,
-+	.num_post_div = ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_odd),
-+	.width = 4,
-+	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-+	.clkr.hw.init = &(struct clk_init_data){
-+		.name = "lpass_core_cc_dig_pll_out_odd",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_core_cc_dig_pll.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_alpha_pll_postdiv_lucid_ole_ops,
-+	},
-+};
-+
-+static struct clk_regmap_div lpass_core_cc_dig_pll_out_main_div_clk_src = {
-+	.reg = 0x10008,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(struct clk_init_data) {
-+		.name = "lpass_core_cc_dig_pll_out_main_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_core_cc_dig_pll.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static const struct parent_map lpass_core_cc_parent_map_0[] = {
-+	{ P_BI_TCXO, 0 },
-+	{ P_LPASS_CORE_CC_DIG_PLL_OUT_ODD, 5 },
-+};
-+
-+static const struct clk_parent_data lpass_core_cc_parent_data_0[] = {
-+	{ .index = 0 },
-+	{ .hw = &lpass_core_cc_dig_pll_out_odd.clkr.hw },
-+};
-+
-+static const struct parent_map lpass_core_cc_parent_map_2[] = {
-+	{ P_BI_TCXO, 0 },
-+	{ P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN, 1 },
-+	{ P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC, 2 },
-+};
-+
-+static const struct clk_parent_data lpass_core_cc_parent_data_ao_2[] = {
-+	{ .index = 0 },
-+	{ .hw = &lpass_core_cc_dig_pll.clkr.hw },
-+	{ .hw = &lpass_core_cc_dig_pll_out_main_div_clk_src.clkr.hw },
-+};
-+
-+static const struct freq_tbl ftbl_lpass_core_cc_core_clk_src[] = {
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	F(51200000, P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC, 6, 0, 0),
-+	F(102400000, P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC, 3, 0, 0),
-+	F(204800000, P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN, 3, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_core_clk_src = {
-+	.cmd_rcgr = 0x25000,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_2,
-+	.freq_tbl = ftbl_lpass_core_cc_core_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_core_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_ao_2,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_ao_2),
-+		.ops = &clk_rcg2_shared_ops,
-+	},
-+};
-+
-+static const struct freq_tbl ftbl_lpass_core_cc_ext_if0_clk_src[] = {
-+	F(1536000, P_BI_TCXO, 1, 2, 25),
-+	F(2304000, P_BI_TCXO, 1, 3, 25),
-+	F(3072000, P_BI_TCXO, 1, 4, 25),
-+	F(9600000, P_BI_TCXO, 2, 0, 0),
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_if0_clk_src = {
-+	.cmd_rcgr = 0x18000,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_if0_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_if1_clk_src = {
-+	.cmd_rcgr = 0x19000,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_if1_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_if2_clk_src = {
-+	.cmd_rcgr = 0x1a000,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_if2_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_mclk0_clk_src = {
-+	.cmd_rcgr = 0x28000,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_mclk0_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_core_clk = {
-+	.halt_reg = 0x27000,
-+	.halt_check = BRANCH_HALT_VOTED,
-+	.hwcg_reg = 0x27000,
-+	.hwcg_bit = 1,
-+	.clkr = {
-+		.enable_reg = 0x27000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_aon_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_if0_ibit_clk = {
-+	.halt_reg = 0x18018,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x18018,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_if0_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_if0_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_if1_ibit_clk = {
-+	.halt_reg = 0x19018,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x19018,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_if1_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_if1_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_if2_ibit_clk = {
-+	.halt_reg = 0x1a018,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1a018,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_if2_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_if2_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_lpm_core_clk = {
-+	.halt_reg = 0x26000,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x26000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_lpm_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_lpm_mem0_core_clk = {
-+	.halt_reg = 0x26004,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x26004,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_lpm_mem0_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_mclk0_clk = {
-+	.halt_reg = 0x28014,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x28014,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_mclk0_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_mclk0_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_sysnoc_mport_core_clk = {
-+	.halt_reg = 0x2b000,
-+	.halt_check = BRANCH_HALT_VOTED,
-+	.hwcg_reg = 0x2b000,
-+	.hwcg_bit = 1,
-+	.clkr = {
-+		.enable_reg = 0x2b000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_sysnoc_mport_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct gdsc lpass_core_cc_lpass_core_hm_gdsc = {
-+	.gdscr = 0x0,
-+	.pd = {
-+		.name = "lpass_core_cc_lpass_core_hm_gdsc",
-+	},
-+	.pwrsts = PWRSTS_OFF_ON,
-+	.flags = RETAIN_FF_ENABLE,
-+};
-+
-+static struct clk_regmap *lpass_core_cc_sm8650_clocks[] = {
-+	[LPASS_CORE_CC_CORE_CLK] = &lpass_core_cc_core_clk.clkr,
-+	[LPASS_CORE_CC_CORE_CLK_SRC] = &lpass_core_cc_core_clk_src.clkr,
-+	[LPASS_CORE_CC_DIG_PLL] = &lpass_core_cc_dig_pll.clkr,
-+	[LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC] =
-+		&lpass_core_cc_dig_pll_out_main_div_clk_src.clkr,
-+	[LPASS_CORE_CC_DIG_PLL_OUT_ODD] = &lpass_core_cc_dig_pll_out_odd.clkr,
-+	[LPASS_CORE_CC_EXT_IF0_CLK_SRC] = &lpass_core_cc_ext_if0_clk_src.clkr,
-+	[LPASS_CORE_CC_EXT_IF0_IBIT_CLK] = &lpass_core_cc_ext_if0_ibit_clk.clkr,
-+	[LPASS_CORE_CC_EXT_IF1_CLK_SRC] = &lpass_core_cc_ext_if1_clk_src.clkr,
-+	[LPASS_CORE_CC_EXT_IF1_IBIT_CLK] = &lpass_core_cc_ext_if1_ibit_clk.clkr,
-+	[LPASS_CORE_CC_EXT_IF2_CLK_SRC] = &lpass_core_cc_ext_if2_clk_src.clkr,
-+	[LPASS_CORE_CC_EXT_IF2_IBIT_CLK] = &lpass_core_cc_ext_if2_ibit_clk.clkr,
-+	[LPASS_CORE_CC_LPM_CORE_CLK] = &lpass_core_cc_lpm_core_clk.clkr,
-+	[LPASS_CORE_CC_LPM_MEM0_CORE_CLK] = &lpass_core_cc_lpm_mem0_core_clk.clkr,
-+	[LPASS_CORE_CC_SYSNOC_MPORT_CORE_CLK] = &lpass_core_cc_sysnoc_mport_core_clk.clkr,
-+	[LPASS_CORE_CC_EXT_MCLK0_CLK] = &lpass_core_cc_ext_mclk0_clk.clkr,
-+	[LPASS_CORE_CC_EXT_MCLK0_CLK_SRC] = &lpass_core_cc_ext_mclk0_clk_src.clkr,
-+};
-+
-+static const struct regmap_config lpass_core_cc_sm8650_regmap_config = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0x56014,
-+	.fast_io = true,
-+};
-+
-+static struct clk_alpha_pll *lpass_core_cc_sm8650_plls[] = {
-+	&lpass_core_cc_dig_pll,
-+};
-+
-+static const struct qcom_cc_driver_data lpass_core_cc_sm8650_driver_data = {
-+	.alpha_plls = lpass_core_cc_sm8650_plls,
-+	.num_alpha_plls = ARRAY_SIZE(lpass_core_cc_sm8650_plls),
-+};
-+
-+static const struct qcom_cc_desc lpass_core_cc_sm8650_desc = {
-+	.config = &lpass_core_cc_sm8650_regmap_config,
-+	.clks = lpass_core_cc_sm8650_clocks,
-+	.num_clks = ARRAY_SIZE(lpass_core_cc_sm8650_clocks),
-+	.driver_data = &lpass_core_cc_sm8650_driver_data,
-+	.use_rpm = true,
-+};
-+
-+static const struct of_device_id lpass_core_cc_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpasscorecc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_core_cc_sm8650_match_table);
-+
-+static struct gdsc *lpass_core_hm_sm8650_gdscs[] = {
-+	[LPASS_CORE_HM_GDSC] = &lpass_core_cc_lpass_core_hm_gdsc,
-+};
-+
-+static const struct regmap_config lpass_core_hm_sm8650_regmap_config = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0x9000,
-+	.fast_io = true,
-+};
-+
-+static const u32 lpass_core_hm_sm8650_critical_cbcrs[] = {
-+	0x9000, /* LPASS_TOP_CC_LPASS_CORE_SWAY_AHB_LS */
-+};
-+
-+static const struct qcom_cc_driver_data lpass_core_hm_sm8650_driver_data = {
-+	.clk_cbcrs = lpass_core_hm_sm8650_critical_cbcrs,
-+	.num_clk_cbcrs = ARRAY_SIZE(lpass_core_hm_sm8650_critical_cbcrs),
-+};
-+
-+static const struct qcom_cc_desc lpass_core_hm_sm8650_desc = {
-+	.config = &lpass_core_hm_sm8650_regmap_config,
-+	.gdscs = lpass_core_hm_sm8650_gdscs,
-+	.num_gdscs = ARRAY_SIZE(lpass_core_hm_sm8650_gdscs),
-+	.driver_data = &lpass_core_hm_sm8650_driver_data,
-+	.use_rpm = true,
-+};
-+
-+static int lpass_core_cc_sm8650_probe(struct platform_device *pdev)
-+{
-+	return qcom_cc_probe(pdev, &lpass_core_cc_sm8650_desc);
-+}
-+
-+static struct platform_driver lpass_core_cc_sm8650_driver = {
-+	.probe = lpass_core_cc_sm8650_probe,
-+	.driver = {
-+		.name = "lpass_core_cc-sm8650",
-+		.of_match_table = lpass_core_cc_sm8650_match_table,
-+	},
-+};
-+
-+static int lpass_hm_core_probe(struct platform_device *pdev)
-+{
-+	return qcom_cc_probe(pdev, &lpass_core_hm_sm8650_desc);
-+}
-+
-+static const struct of_device_id lpass_hm_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpasshm" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_hm_sm8650_match_table);
-+
-+static struct platform_driver lpass_hm_sm8650_driver = {
-+	.probe = lpass_hm_core_probe,
-+	.driver = {
-+		.name = "lpass_hm-sm8650",
-+		.of_match_table = lpass_hm_sm8650_match_table,
-+	},
-+};
-+
-+static int __init lpass_core_cc_sm8650_init(void)
-+{
-+	int ret;
-+
-+	ret = platform_driver_register(&lpass_hm_sm8650_driver);
-+	if (ret)
-+		return ret;
-+
-+	ret = platform_driver_register(&lpass_core_cc_sm8650_driver);
-+	if (ret)
-+		platform_driver_unregister(&lpass_hm_sm8650_driver);
-+
-+	return ret;
-+}
-+subsys_initcall(lpass_core_cc_sm8650_init);
-+
-+static void __exit lpass_core_cc_sm8650_exit(void)
-+{
-+	platform_driver_unregister(&lpass_core_cc_sm8650_driver);
-+	platform_driver_unregister(&lpass_hm_sm8650_driver);
-+}
-+module_exit(lpass_core_cc_sm8650_exit);
-+
-+MODULE_DESCRIPTION("QTI LPASS_CORE_CC SM8650 Driver");
-+MODULE_LICENSE("GPL");
++	regmap_update_bits(regmap, 0x6b030, BIT(21), BIT(21));
++
+ 	/* FORCE_MEM_CORE_ON for ufs phy ice core and gcc ufs phy axi clocks */
+ 	qcom_branch_set_force_mem_core(regmap, gcc_ufs_phy_ice_core_clk, true);
+ 	qcom_branch_set_force_mem_core(regmap, gcc_ufs_phy_axi_clk, true);
 
--- 
-2.34.1
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261208-b4-gcc_sm8750_pcie0_pmu-f5f127825527
+
+Best regards,
+--  
+Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 
