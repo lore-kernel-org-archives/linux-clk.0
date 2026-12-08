@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765716;
-	b=aImGX9lh5bQ2s2m9b93MRvcOkaSTgqCNeQAjYdEPasqVhmdymAXEVmzfAFJBTsJyZHIM
-	 CGwEXNgOvqyCT01DKzArRluAI/8oPQs3qfzDvsFJGNQKY8+LnBRrWDbT+qDzhaV3xbB1C
-	 0X81NtoO4F3GHVUADZqjGd88/pAqa+Lb/3gF9F9F9wtAlb4H8Gh4AIc+rMOwPYqf8sUA7
-	 bGC2D8EsT4XDfjA4m5TeBI9+XGWpFsAZf1lllSFEbTcqI7HsiGtN1aY4MQedAYwh/bxKQ
-	 qgMjl3YSCVoYMArTsvSPUr3kHZlWxg1iAv6kwzMZUJNjz4swAnOyytbVJOYVhIvHavA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765716;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+KdeBHzB03jcFp9LWRfZ0WLwSSApjwZ/tEc9GBiRLwE=;
-	b=fcVjyj4qlEu05BhXqgffMJTr3SZKo+ujrG0Hrkq9dtapaT1mZ7BOX8OHuEHW2lFlpLCv
-	 6hCsEwhpi8PsIgEFny4xooNwlTuBwLw6rHDH6xYfbIRWW1mAO4tkhRc/68Ck/TNUo39FP
-	 r6bH3s+I8t4TR0mEerUfCvFyBPg4MkTOhcBiFY7VF+Ba8RWV/ETQdkbHbJ3XBtX5DiHTC
-	 EyCWacfRUkeIAu0MTHPUx3FDB2SQ1+LfGDVcqHLRgaZKaLxz7YwZi0bgOgnOZhouw+Cxo
-	 YiRfFiFTX2YIO+HF6eixC1X2lOv+oKmEm2aTxGWp9ZrRggh10Xfq95HfRxswzKS92lg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLYZ5kjo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B160A606A681
-	for <linux-clk@vger.kernel.org>; Tue,  8 Dec 2026 21:35:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLYZ5kjo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796765716;
-	b=VdDcmUTFgacO48TV9kPemIgPwvteFDgVdpST511NuzBZ5/eCpZG6urVTzsereqGWyzcq
-	 Y6ag+YIhyk7RduRNKiYIJW3pKeRmN/u486mfgi36PmHZ9Gf2Jo7Ih85ZtperLm3tCfyvK
-	 vHCdz6RqPl4eB+DWIp5CWLX1pw9pBnP1eCzktDNq0InklyMFEwA9pgZoDmqwwfxwpWyoV
-	 +JTTh/nqbnSlLfsZ9+7NJWSGeiOzvZpMMaBxv7Ae8nX83J01IvHUpJbCVB5imEjO6Me6e
-	 FLUk0pvpJHE2xXCEQjFlKHQVy133RqrqBm+jouiOQr0bFcYsIRVD4vG4kOw3y8a7Kog==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796765716;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+KdeBHzB03jcFp9LWRfZ0WLwSSApjwZ/tEc9GBiRLwE=;
-	b=oM0y/GRxugaKYsK4PIcIFM8I/z+QekJ7P9u/m0IBOw/UnMZF4soyD0O62TCWfcjhSSOh
-	 5DsidTY+7v/vqO5J4Oo2EYUbUVlKipsfVpcgEYZMzL1zzaSifcBKeWrgBBd4atUWf29JV
-	 J69LOCfGCRPpGL3Ded2nFd7sfBGDMxoJd9ZqEdv3mmsPF7bEsYebnWwKlRAvwlg7hrUxk
-	 bbqFf29gSjhRfROkMoVmUKRbz7igfIKpggHUZcPkq+fl80pk7YhrYKQpWGrrbcjGeu43O
-	 GF5sAqfbeQyEd59hmuAszB8db07Uk5eX7+Nwnr35SoyM0dQLX4rYZw7o59ljohopxrA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796772195;
+	b=vmM3MuGGbCgDL2NCxG5hYW5WxYAXqZPPoUXxCX9gnJopoxEF5YlUNYdNy2ThXjjPdpXM
+	 H9WR3dl0a46W+Wi6R0fkbyIh1NvlUDg0Z8OvaehCJa+lX/sfuBmJDvVUoeze/fnKkP1zd
+	 3bw1oiXH+XBip/2X/ntshXXSXMxRPHV5vYkGHbj/Av6wqlQjYdr82125BID9WghYsKnzN
+	 JXP05KwNR6mDTA+yIFqTor5ElBWHJm86owU6IVZjOrrHiVv0eudTLJzY7GIqj2EX5UH5z
+	 bkMr0xA9rB3rLE5STl9UsVZjTrrC+aJWjLgLtypbMSUYhfStqPIOsaZ0WWGIKvsUeRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772195;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hD+yHwRM/R8H3ac48/+c+58ljphU8TweXgx6F3FuTl4=;
+	b=tdCptOHo4aFcNV2CbomAQgvuMSLLoMZVRa7QEIUk0w5dGiGd7W3UkTj0vSJEpV+SmsNn
+	 rf4iLtjkrHJnpOLXDykDG6EVpz+/FpmQ93cL4JAHzLJah1zr0Lfa8CyXu9QQZtVDi8X/E
+	 HPeZMcoO2/fXZ7x+v3QtZX63HzXbWvKo2tkOhAYdadcM3Wv3m0NIjhkZT8Nyx4Z8j/YCq
+	 5XHAErVQqMxjHL/fgoY15zYvKAPWhu/X2BStvFQ+s4IBNftygXLQW4xftkRcuHMYmkenV
+	 FHhXK2IC8I+Uc2tLolbHJKnvSQsSliJmlEylpcBn3gtPED8+ApI5jQGAJR0qPc5VcEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdK6nsX1;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF6AD1F00A04;
-	Tue,  8 Dec 2026 21:35:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765716;
-	bh=+KdeBHzB03jcFp9LWRfZ0WLwSSApjwZ/tEc9GBiRLwE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SLYZ5kjoa1QnJCONH4Xvc96WdHZkptxp4zkKdWSrevpuMXDVIo9W2dHN9lparXsnZ
-	 0SXasMjCg1ywxdQKD6fYTdfG8onGZ28fYeiBXVwJb7gBtDrvJ+T9EZVCiTtj1GUF2w
-	 UiBFZYBOCZ4ZjzYfKLz/mSj26ktGoZCNiVM7tSMYwC2c0wpzIR961SoKxKrHdioXU5
-	 mWYubUkh2fVKUptIxHCtYdbEpYkqIYQmoJLONIH9bvQi1WVYCpoEWc9GQPy2JsGR6H
-	 BRz18ITGXhSb73AbGh54byqjPxucSsJhrUtBKun7QMgG2R2zlJnZZb2UuL+AVfxads
-	 ByPmt9W30ubEw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3BBD5515E7;
-	Tue,  8 Dec 2026 21:35:15 +0000 (UTC)
-From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 22:35:15 +0100
-Subject: [PATCH v2 2/2] clk: tests: Add orphan reparenting tests for
- CLK_OPS_PARENT_ENABLE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B8B606A32D
+	for <linux-clk@vger.kernel.org>; Tue,  8 Dec 2026 23:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B8B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdK6nsX1
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b271e573adso102249b3a.2
+        for <linux-clk@vger.kernel.org>; Tue, 08 Dec 2026 15:23:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796772194; x=1797376994; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hD+yHwRM/R8H3ac48/+c+58ljphU8TweXgx6F3FuTl4=;
+        b=UdK6nsX1Yo10qd6CVsAmwub5NMviq0g1KJda3uFHn34bGxptgvl3/VZ9muI2Nljoz5
+         Bz51jF91tW0lgOoEgJ/FWvTe7R+A7xZLwqZOG9i38pR/J92WqsP6uqbzSbURxfqbruxV
+         jZQiJehDWPTt71Xdl/15WjSHa8dlO9ON2SMU8UAtK8++4ek0+QwacBjRhxxO8JnSv5yM
+         f1JVJqKfO0t/P8b1tABa8CuPRiDlzHPDNdMykOdjLgM74G2apUQ+4hTz23Ln90ZuDm7J
+         nkQN4wJsxg5Hdt08v2kjQ27lBrOB2A8C68vPDo1+8+dr60KtsAMAa35NPXWwjzM07Ce9
+         q2/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796772194; x=1797376994;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hD+yHwRM/R8H3ac48/+c+58ljphU8TweXgx6F3FuTl4=;
+        b=qBohJafLFUuSOCWa7ESU6To478/JwwXdgCiY6RSiEKQ8mD48l0bAMO8/sLDar/56Iv
+         /P//55mgKdGQkQefGpcsEZZqzgTi3QcJkRx9qvev61gixJppCG/x0QydAeGFdbmXGWUx
+         RakXKnzaIdK30CSvgONR0LF+LvZGJQEARNMYIjOuUhIybDYJ9thO/p2PezJf5S+j4mUn
+         L4i8y1V6AriqAx5lbv6GPuW67HS/eG1tYdDwrK/3+8/87PglBg861LfAXXX+93Hqi+4q
+         hXkrpK6uA/W0nm9H0hGeHNpPZswaEsp5nAiwWwoJmzv64tH7nrvB8GLtzjwYGKlnn+7u
+         DCsA==
+X-Forwarded-Encrypted: i=1; AL+hErG/nyrDDczJ/XQChGu6UEhr4sM6b/gowpxifFsukwEoMoeD9chxW55VxnBil8RJjR0B4fnY9HPsUDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeojYx+4E6vqGLIYGeqt8AjqnLqxVnLC/auvsxGJlI55W/0Uat
+	wdA2bewcoWCTBC/hvSeUrMCMQXIbYoucNkhXXNGnS8SJKz6FZgVeL8yE
+X-Gm-Gg: AZFdTZfs0HET9RJpl9XMzk8Y2ErCkv+3y9QGLshrmQbbYUCVA5ro3fK7gLqDXPEb7wG
+	Iq2kTwE5FQ/ZmJTpSPYfnKaUoeJ8HIVA23EHTNam1EZS1ioc7L+tj5AuRnL9ECg7Bd8//yZ4rQL
+	MI/FVxEdvLTDn/q3M+tElEQJzwy9iRQBeTYJ1sODGKyR1JsMVTyrlnyaALuuOjr1oYj+5dxNk4o
+	ILsLvF/MmEToUQgyGOZg9ZLKOXIkNe3hcXB7QfhflbwNQSjROy34+5Mk71ZePGYXHGdvBPTWDMk
+	7HoqKCojCKWqDzXnWo6WnhP0aqmxyCDRgB1VUJgXwR0FEUUwVpK1Hufmbm5vfPIab/NX2R5zlpV
+	Qr6gUysxv83wl87Nj2347idaUuiV5JUbsHljYhtvyY6nIJIKFQa4JtiOxoJwwfHgCRNjqTnvLm5
+	F60aBflxTjl1uBiJqO7Enu0xQtjdqHEn0gJNYaAdSmC82Yc/6wtucgP62udkxOshQVMkmShBOB4
+	/nSDX6EVjsnEWCrhAy/KpzBNtsApmcsgigp4yH5EghtqCJC//d48iS/TBiH0vmEknxjLaKhSu8o
+	gQemDni0ximYjSEITB2eLoWEyM42Xb0NlLu9VZIgfPpi3sI4/xpQTekpP3d9/uFUt9GrMglJz72
+	pZp4SOACVyPu1QSP+JccekGiR1kWycjfVbWi9Eqsy6WQFjMCrJplbkIndwrlsqzgOvLkUfiYHdK
+	dZPw==
+X-Received: by 2002:a17:90b:55c7:b0:3b3:ba43:54bf with SMTP id 98e67ed59e1d1-3b86f6dacf7mr1071913a91.27.1796772193884;
+        Tue, 08 Dec 2026 15:23:13 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm218265b3a.5.2026.12.08.15.23.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 15:23:13 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alban Bedel <albeu@free.fr>,
+	Antony Pavlov <antonynpavlov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Nicolas Thibert <nithibert@gmail.com>
+Subject: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
+Date: Tue,  8 Dec 2026 15:23:02 -0800
+Message-ID: <20261208232309.156415-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,304 +107,140 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-clk-orphan-reparent-unprepared-v2-2-d961c19c6cca@gmail.com>
-References: <20261208-clk-orphan-reparent-unprepared-v2-0-d961c19c6cca@gmail.com>
-In-Reply-To: <20261208-clk-orphan-reparent-unprepared-v2-0-d961c19c6cca@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Brian Masney <masneyb@kernel.org>, linux-clk@vger.kernel.org, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796765714; l=9436;
- i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=5zfxImGESTGPjTU5m28vVJ8ET6gQUxXseOg2dLboNL4=;
- b=sv9rKUf+T5W0Ni7WvaQpCUr/k/aHci/zIF6HEo+94VYmo0937R4EBRmisv7y2DYErB3fayw+h
- hQ7tL+I5KP7D6Qmu7r64uimOa1DLuITvxjxkvlEf3teKb5opYysa610
-X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
- pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
-X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
- with auth_id=1767
-X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reply-To: gollusciolorenzo@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
+arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
+clock before the driver core is up. This series replaces it with a new
+driver in drivers/clk.
 
-Add a KUnit suite covering CLK_OPS_PARENT_ENABLE orphan clocks whose
-parent registers after the child:
+Only the reference and CPU clocks are registered early, with
+CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
+plat_time_init(). A platform driver bound to the same node registers the
+DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
+returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
 
-- Unprepared: updates parent and rate without preparing or enabling the
-  parent.
-- Prepared only: migrates prepare count, leaves the parent disabled, and
-  balances on clk_unprepare().
-- Prepared and enabled: migrates prepare and enable counts and balances
-  on clk_disable_unprepare().
+Patches 1 and 2 move the two remaining non-clock duties out of the arch
+clock code, so that it only uses its own registers and the clk API: the
+QCA956x timer interrupt workaround, and the reference clock that is
+read from the bootstrap pins when the device tree has no rate. Patches 3
+and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
+patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
+driver, and patch 7 removes the old code.
 
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
----
- drivers/clk/clk_test.c | 239 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 239 insertions(+)
+Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
+DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
+of the old code. The serial console, both GMACs, the PCIe PLL with a
+QCA9880 behind it, and the WMAC all work, and no devices are left
+deferred. The debugfs clk_summary, consumers included, is the same as
+with v2, and stays the same when the clock-frequency of the reference
+clock node is removed. These results are from v3; v4 only changes the
+QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
+use. v6 was booted on the C7 again: same rates and clk_summary, no
+deferred devices, and the PLL and watchdog drivers bound. The other SoCs are
+not tested on hardware. For each SoC the rate calculation was compiled
+in userspace together with the old code and fed 2 million random
+register sets. The results are identical, except where the old code
+overflowed 32 bits with register values that no real setup uses, and on
+QCA956x, where v4 fixes the upper fractional part of the PLLs.
 
-diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
-index 0505ed357..a8faed01f 100644
---- a/drivers/clk/clk_test.c
-+++ b/drivers/clk/clk_test.c
-@@ -1443,6 +1443,244 @@ clk_orphan_two_level_root_last_test_suite = {
- 	.test_cases = clk_orphan_two_level_root_last_test_cases,
- };
- 
-+struct clk_orphan_parent_enable_parent_ctx {
-+	struct clk_hw hw;
-+	unsigned int prepare_count;
-+	unsigned int unprepare_count;
-+	unsigned int enable_count;
-+	unsigned int disable_count;
-+};
-+
-+struct clk_orphan_parent_enable_ctx {
-+	struct clk_orphan_parent_enable_parent_ctx parent_ctx;
-+	struct clk_hw orphan_hw;
-+	bool orphan_registered;
-+	bool parent_registered;
-+};
-+
-+/* Unregister the child before the parent. */
-+static void clk_orphan_parent_enable_unregister(void *data)
-+{
-+	struct clk_orphan_parent_enable_ctx *ctx = data;
-+
-+	if (ctx->orphan_registered)
-+		clk_hw_unregister(&ctx->orphan_hw);
-+	if (ctx->parent_registered)
-+		clk_hw_unregister(&ctx->parent_ctx.hw);
-+}
-+
-+static int clk_orphan_parent_enable_prepare(struct clk_hw *hw)
-+{
-+	struct clk_orphan_parent_enable_parent_ctx *ctx =
-+		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
-+
-+	ctx->prepare_count++;
-+	return 0;
-+}
-+
-+static void clk_orphan_parent_enable_unprepare(struct clk_hw *hw)
-+{
-+	struct clk_orphan_parent_enable_parent_ctx *ctx =
-+		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
-+
-+	ctx->unprepare_count++;
-+}
-+
-+static int clk_orphan_parent_enable_enable(struct clk_hw *hw)
-+{
-+	struct clk_orphan_parent_enable_parent_ctx *ctx =
-+		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
-+
-+	ctx->enable_count++;
-+	return 0;
-+}
-+
-+static void clk_orphan_parent_enable_disable(struct clk_hw *hw)
-+{
-+	struct clk_orphan_parent_enable_parent_ctx *ctx =
-+		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
-+
-+	ctx->disable_count++;
-+}
-+
-+static unsigned long clk_orphan_parent_enable_recalc_rate(struct clk_hw *hw,
-+							  unsigned long parent_rate)
-+{
-+	return DUMMY_CLOCK_INIT_RATE;
-+}
-+
-+static const struct clk_ops clk_orphan_parent_enable_parent_ops = {
-+	.prepare = clk_orphan_parent_enable_prepare,
-+	.unprepare = clk_orphan_parent_enable_unprepare,
-+	.enable = clk_orphan_parent_enable_enable,
-+	.disable = clk_orphan_parent_enable_disable,
-+	.recalc_rate = clk_orphan_parent_enable_recalc_rate,
-+};
-+
-+static struct clk_orphan_parent_enable_ctx *
-+clk_orphan_parent_enable_register_orphan(struct kunit *test)
-+{
-+	struct clk_orphan_parent_enable_ctx *ctx;
-+	int ret;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx);
-+	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test,
-+						  clk_orphan_parent_enable_unregister,
-+						  ctx),
-+			0);
-+
-+	ctx->orphan_hw.init = CLK_HW_INIT("test-orphan-parent-enable-child",
-+					  "test-orphan-parent-enable-parent",
-+					  &clk_dummy_single_parent_ops,
-+					  CLK_OPS_PARENT_ENABLE);
-+	ret = clk_hw_register(NULL, &ctx->orphan_hw);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ctx->orphan_registered = true;
-+	KUNIT_ASSERT_NULL(test, clk_hw_get_parent(&ctx->orphan_hw));
-+
-+	return ctx;
-+}
-+
-+static int
-+clk_orphan_parent_enable_register_parent(struct clk_orphan_parent_enable_ctx *ctx)
-+{
-+	int ret;
-+
-+	ctx->parent_ctx.hw.init =
-+		CLK_HW_INIT_NO_PARENT("test-orphan-parent-enable-parent",
-+				      &clk_orphan_parent_enable_parent_ops,
-+				      0);
-+
-+	ret = clk_hw_register(NULL, &ctx->parent_ctx.hw);
-+	if (!ret)
-+		ctx->parent_registered = true;
-+
-+	return ret;
-+}
-+
-+/*
-+ * Reparenting an unprepared CLK_OPS_PARENT_ENABLE orphan updates its
-+ * parent and rate without preparing or enabling the parent.
-+ */
-+static void clk_test_orphan_parent_enable_unprepared(struct kunit *test)
-+{
-+	struct clk_orphan_parent_enable_ctx *ctx;
-+	struct clk *orphan_clk;
-+	int ret;
-+
-+	ctx = clk_orphan_parent_enable_register_orphan(test);
-+	orphan_clk = clk_hw_get_clk_kunit(test, &ctx->orphan_hw, __func__);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, orphan_clk);
-+	KUNIT_ASSERT_EQ(test, clk_get_rate(orphan_clk), 0);
-+
-+	ret = clk_orphan_parent_enable_register_parent(ctx);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	KUNIT_EXPECT_PTR_EQ(test, clk_hw_get_parent(&ctx->orphan_hw),
-+			    &ctx->parent_ctx.hw);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(orphan_clk), DUMMY_CLOCK_INIT_RATE);
-+	KUNIT_EXPECT_FALSE(test, clk_hw_is_prepared(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.prepare_count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.unprepare_count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.enable_count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.disable_count, 0);
-+}
-+
-+/*
-+ * Reparenting a prepared CLK_OPS_PARENT_ENABLE orphan migrates its
-+ * prepare count while leaving the parent disabled.
-+ */
-+static void clk_test_orphan_parent_enable_prepared(struct kunit *test)
-+{
-+	struct clk_orphan_parent_enable_ctx *ctx;
-+	struct clk *orphan_clk;
-+	int ret;
-+
-+	ctx = clk_orphan_parent_enable_register_orphan(test);
-+	orphan_clk = clk_hw_get_clk_kunit(test, &ctx->orphan_hw, __func__);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, orphan_clk);
-+	KUNIT_ASSERT_EQ(test, clk_prepare(orphan_clk), 0);
-+
-+	ret = clk_orphan_parent_enable_register_parent(ctx);
-+	if (ret) {
-+		clk_unprepare(orphan_clk);
-+		KUNIT_ASSERT_EQ(test, ret, 0);
-+	}
-+
-+	KUNIT_EXPECT_PTR_EQ(test, clk_hw_get_parent(&ctx->orphan_hw),
-+			    &ctx->parent_ctx.hw);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(orphan_clk), DUMMY_CLOCK_INIT_RATE);
-+	KUNIT_EXPECT_TRUE(test, clk_hw_is_prepared(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.prepare_count, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.unprepare_count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.enable_count,
-+			ctx->parent_ctx.disable_count);
-+
-+	clk_unprepare(orphan_clk);
-+
-+	KUNIT_EXPECT_FALSE(test, clk_hw_is_prepared(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.unprepare_count, 1);
-+}
-+
-+/*
-+ * Reparenting a prepared and enabled CLK_OPS_PARENT_ENABLE orphan
-+ * migrates both prepare and enable counts to the parent.
-+ */
-+static void clk_test_orphan_parent_enable_prepared_enabled(struct kunit *test)
-+{
-+	struct clk_orphan_parent_enable_ctx *ctx;
-+	struct clk *orphan_clk;
-+	int ret;
-+
-+	ctx = clk_orphan_parent_enable_register_orphan(test);
-+	orphan_clk = clk_hw_get_clk_kunit(test, &ctx->orphan_hw, __func__);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, orphan_clk);
-+	KUNIT_ASSERT_EQ(test, clk_prepare_enable(orphan_clk), 0);
-+
-+	ret = clk_orphan_parent_enable_register_parent(ctx);
-+	if (ret) {
-+		clk_disable_unprepare(orphan_clk);
-+		KUNIT_ASSERT_EQ(test, ret, 0);
-+	}
-+
-+	KUNIT_EXPECT_PTR_EQ(test, clk_hw_get_parent(&ctx->orphan_hw),
-+			    &ctx->parent_ctx.hw);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(orphan_clk), DUMMY_CLOCK_INIT_RATE);
-+	KUNIT_EXPECT_TRUE(test, clk_hw_is_prepared(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_TRUE(test, clk_hw_is_enabled(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.prepare_count, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.unprepare_count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.enable_count, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.disable_count, 0);
-+
-+	clk_disable_unprepare(orphan_clk);
-+
-+	KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_FALSE(test, clk_hw_is_prepared(&ctx->parent_ctx.hw));
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.disable_count, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.unprepare_count, 1);
-+}
-+
-+static struct kunit_case clk_orphan_parent_enable_test_cases[] = {
-+	KUNIT_CASE(clk_test_orphan_parent_enable_unprepared),
-+	KUNIT_CASE(clk_test_orphan_parent_enable_prepared),
-+	KUNIT_CASE(clk_test_orphan_parent_enable_prepared_enabled),
-+	{}
-+};
-+
-+/*
-+ * Test suite for CLK_OPS_PARENT_ENABLE orphan clocks whose parent registers
-+ * after the child.
-+ */
-+static struct kunit_suite clk_orphan_parent_enable_test_suite = {
-+	.name = "clk-orphan-parent-enable-test",
-+	.test_cases = clk_orphan_parent_enable_test_cases,
-+};
-+
- /*
-  * Test that clk_set_rate_range won't return an error for a valid range
-  * and that it will make sure the rate of the clock is within the
-@@ -3886,6 +4124,7 @@ kunit_test_suites(
- 	&clk_multiple_parents_mux_test_suite,
- 	&clk_mux_no_reparent_test_suite,
- 	&clk_mux_notifier_test_suite,
-+	&clk_orphan_parent_enable_test_suite,
- 	&clk_orphan_transparent_multiple_parent_mux_test_suite,
- 	&clk_orphan_transparent_single_parent_test_suite,
- 	&clk_orphan_two_level_root_last_test_suite,
+The series is based on next-20261207, which has commit ee9a78f4e103
+("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
+from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
+7 removes, so patch 6 carries it over to the new driver.
 
+Changes in v6:
+- Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
+  COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
+  make it depend on HAS_IOMEM (review feedback).
+- Take the early provider down while the platform driver fills in its
+  clocks, and register it again, so that no lookup races with the
+  update and orphans of the new clocks are reparented (review feedback).
+- Register the platform driver at arch_initcall, so that the DDR and
+  AHB clocks are there before the drivers that use them probe (review
+  feedback). The ath79 watchdog, which got stuck at -EBUSY after a
+  deferred probe, is fixed in a separate patch to the watchdog tree.
+- Register the reference clock from the bootstrap pins only for an
+  available fixed-clock node without a rate, and skip disabled PLL nodes
+  (review feedback). A PLL node without the clocks property, which the
+  binding has always required, is reported and not handled; the commit
+  message of patch 2 now says so.
+
+v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gmail.com
+
+Changes in v5:
+- Rebase on next-20261207.
+- Use the mean of the dithered QCA953x CPU PLL fraction in the new
+  driver, as commit ee9a78f4e103 now does in the arch code. Not tested
+  on QCA953x hardware.
+
+v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
+
+Changes in v4:
+- Fix the upper fractional part of the QCA956x PLLs, which the old
+  code computed as (hfrac >> 13), always 0, and follow the formula in
+  the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
+  differ from the old code on QCA956x (review feedback). This part tested on
+  Archer C7 v4.
+
+v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
+
+Changes in v3:
+- Register the reference clock read from the bootstrap pins as the
+  provider of the reference clock node instead of with clkdev, so that
+  its other consumers, such as the AR933x UART, find it and fw_devlink
+  doesn't hold the platform driver back when the device tree has no
+  rate. Drop the clk_get_sys() fallbacks (review feedback).
+- Wait for the PCIe PLL update to finish after each write in unprepare
+  too (review feedback).
+- Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
+- Drop ATH79_CLK_END from the binding header instead of growing it, as
+  the number of clocks is not ABI, after moving the old clock code off
+  it (review feedback).
+
+v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
+
+Changes in v2:
+- Post the new driver as one patch, instead of moving
+  arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
+  patches (review feedback).
+- Register only the reference and CPU clocks with CLK_OF_DECLARE, and
+  the others from a platform driver (review feedback).
+- Describe the SoCs with match data, and read the CPU, DDR and AHB
+  selection of AR934x and later with one function.
+- Keep mapping the AR934x SRIF block from its fixed address. It lies
+  inside the wireless MAC registers, which ath9k claims, so it can't be
+  a reg entry of the PLL node.
+- Drop the clkdev registrations, which have no users.
+
+Claude Code (Claude Opus 5.5) was used while preparing this series. It
+wrote most of the new driver from the old one, together with the
+userspace test of the rate calculation. I reviewed and tested every
+change and take responsibility for it.
+
+Rosen Penev (7):
+  MIPS: ath79: apply the QCA956x timer workaround in setup
+  MIPS: ath79: move the bootstrap reference clock to setup
+  MIPS: ath79: stop using ATH79_CLK_END
+  dt-bindings: clock: ath79: drop ATH79_CLK_END
+  dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
+  clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
+  MIPS: ath79: remove the old clock code
+
+ MAINTAINERS                           |   8 +
+ arch/mips/ath79/Makefile              |   2 +-
+ arch/mips/ath79/clock.c               | 688 ---------------------
+ arch/mips/ath79/setup.c               | 119 ++++
+ drivers/clk/Kconfig                   |  12 +
+ drivers/clk/Makefile                  |   1 +
+ drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
+ include/dt-bindings/clock/ath79-clk.h |   4 +-
+ 8 files changed, 966 insertions(+), 691 deletions(-)
+ delete mode 100644 arch/mips/ath79/clock.c
+ create mode 100644 drivers/clk/clk-ath79.c
+
+
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
 -- 
 2.56.1
-
 
