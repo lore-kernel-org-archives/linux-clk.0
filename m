@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796747763;
-	b=v4BCQaaVe+Ma2LGcr+qPg+x+jDRJ25iNgjshPJYTg2YkZ3ywMsO/IiLer+fVkaYWSWW6
-	 OOsRrGA5fpDd+ri2+iBydS7B1XLRwEOlDC4mCLG48EzbB1wUSU8JXT4mxki9dFECRr2oy
-	 iKdjbfv/IrIPXeXmCy1iyOKw46XhzHTlZVq/PxVmBSdIpg1gzH379Nd+ACUTCQl9t4T7u
-	 1mJJvXlzqMk2U1cMHJLNcNqnVDzWy5TMK3UKz0YRXTuiWb9iRevDkEsi+giKG2e4EoPjs
-	 J4PszfGgu9eCgSWc+VYxXQai8ES085HakeuXomutwC6QuJipVivhZpX8abKWiXrkGgA==
+	b=4MCu7v/7VXJahI0vZhnIP1cUIPl6mwoLQf/KHOOeT4lvPbW+KbvUntmGE9tTBQYtZlM+
+	 vkNuS1nSq6+zTpUMW3WccIDEuNs8lJNxuJiMwowWLm0t5Xg0IQ2b27ZR6Eg2IdnehnNTm
+	 uJ+vwN0uqBax6mk9soTJSneB3UIK69nQU2aeAPXWkUiobN7gZRjLniSDEb9BShVJnwc5v
+	 D8dV8/lJt6rmMKIrqUmr/W0VL1Kamb86MRrQe8x9SQiVbXhEmRJG+Jsirqo2XElyNuHDZ
+	 q6mmlopM/t3DH7Qro9h50sfdNNuYBstFM5yK+g+ZDPmpHvKr660O1b8wz/QHA85ko7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796747763;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hXhB3LemKUlqK9u44I7q4GMSMvslZUe/bydqdvPpO6o=;
-	b=PqOUzwygZjCXPtu4+79WvdDIoyFv3mmNjfqW2w17RKb3GjSxHmGnHACpiaHjsFkAd4ot
-	 aliPhVsDz+F8Y2Sf9Vq9+Tn3hYzXUJB3dfmjCfRT9+du/D8Mygu4ZDtDWE0Ss1721QBvg
-	 RuP8XtHUbKCGr0dyO6vGVc4JO5i1sKUJTJreQ6Oe5l/l/enDa3GxyTNmjF01celxTMPcu
-	 UM9B+oednxxU8Q1QfNzTl1LTvYHwE/G+fg35Wou1x0nug3l3GCUpS9A98kZUCRi8hNLQd
-	 zqSxRMXML+BV5ewOmeQcNp0VsMmWbVlcrkMRJvf7JByjzs27GKam0a8lzGISChqwIGA==
+	bh=M6RaPxh5jeOea+DNkO/t4pQp8kS13gpasJ54Pz1oziA=;
+	b=CImVHT/1lN88JtCIXkkd2P3WdFy5fg1s532s/RFgG/2xR9gpnT+sz7GFrStYTL0j0hGE
+	 IPFbFHj0WVfyeqna3THJMpmL5eK5XOD/o4FxwO/eGwgLX87sbEPYvPubgUggzFmFb/4oE
+	 JstZu7YFdrzfX52TMjKQjldx+i0aJHk5rwgLDSPP7rawErgIad7lrmXQhK2T8sfRMEz9u
+	 YhFdb4Fcf/RNlnCTXcMcMNRi+yCopX2zL1Y33Pgjy+ndC4OYLUuGVpZG0+N4JwpczIhU/
+	 ovRFddYHGNzSQkcxvGo7O9SrlAHc1NycBWjVfXXMwk+IA1xZuh8owmAUEQtrJ99kexA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBJ+JnOS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5pGplcO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752AB606A681;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB77A606A33A;
 	Tue,  8 Dec 2026 16:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBJ+JnOS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5pGplcO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796747763;
-	b=P4jyqNMPhwRt0A1TC1pYaeWuVHM3SZmzFFBjQ8+rr/AQixM+xU5ueKKjCNWObyaXvfm7
-	 fWPsyNl8s8+T9nTDMuW5xszDih636sXMEMDWgXzWbpepSqW7XAlZI8eclAEoV4hDuNFAv
-	 IIe29KfAdMYTSUu3Z1c0t/DMMd2dTkm5N2pQZaiTmMUOLtqAnf+dqI/v7q1xZSlqngEMC
-	 JPN9rkB6YZRDn6oy8y/DiZqrM6BjUvY+JLgI5TZ/xgXrQj99n+ARtszIwNGym/nt4HhXF
-	 BcC6Lmp5FvNebwQVUCObvCnoJ8xM/VTwQFOD/2xyFmh2PTQ2Km8LUOF4A7YEo8yP7rg==
+	b=2OtlxSiZ2Ejy7i2E83te3lxC5vI8YBL3+wf/rvtmfzbGanWNOCcLt4otU9WwHjk7iH9y
+	 2OZFBJOS5GlVu7jUhSEYhkG+kdIoD+yujq2AgjXi9vM9tClKlwKmwIT50uPO7LRufZm7z
+	 yP7Xi5b/zk05REolJpbRLfCYpB4GKTCCCWs504etF1pd6mF4mevR19jPhkEDo3+N1kw1d
+	 FNq5GBYSA8gGbx3e5ZWglCulOZieOB/ekFiYMX9UniayMV7xpXqyVSctgRNE4aDvWeYAj
+	 cSGst/iWbuCsovriCmeTv4p+csufDFJP+RkHGlQcCR3VpjvHfSxBKgt9dq6ljZm53Cg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796747763;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hXhB3LemKUlqK9u44I7q4GMSMvslZUe/bydqdvPpO6o=;
-	b=1UJCCU3nbFQLHoOWSjstukbmYs3PiyB+tt40DSPYHDbns7VtIkXhceG4RPsY9FhuD6kG
-	 IH8rLSsvk43tMKEzEw5I3UA4cGH8NnoWPy5X09t2Sa/CHa2kRq+EEXisZuFpMD7RUzaHa
-	 3r8hBG3PT96mnVFaHGm7h+h/dObKVWBgmslXr+F2/3kzlUQh9ct4wcf98l0DJbrjfIlWy
-	 NEpQr/Kl+HHnLHB1ZnN62Q95415Q9BWwqhk7Hti2Ypdd2gFKitdKU03GcinbnYNI0/RYa
-	 ZhIoivROntkP+wcnapWH27fD835At8Rm6Neo77zLrmoFOEcnqdvD1XR28oXUAXWmeVA==
+	bh=M6RaPxh5jeOea+DNkO/t4pQp8kS13gpasJ54Pz1oziA=;
+	b=GEaTNrXi8jFTnArhS5j0+bhbDLhT3zmnhpyUz5QoK4rtj4V2WqE4yhUabWRkOO6wJ2Z5
+	 Bq7E93VwgSTS27oYWQsEn2Z2ANk4l48nM46CEwMvzaPtg5Y1LF23CzpHHZZEQnWkg1u6Y
+	 f7buycsJqke3WXobWBAErALbqhN6DA/e1YciMfeUxemYteKHxo3mZs1M3npyGqQeRjasz
+	 2xffdjLpzb94ViEpnx1TizKeGMQJ0eX5OycSnXXjhKX8eVMFgDgdZ8tcpgAQBilIqNr09
+	 xBR7l9QaW34fUmOlfbOEHHvVEqvIk+d3Zb7GJtB+QjOmalMsgWaAVS0btkOZWXbsY7A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B56701F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C93D1F00A06;
 	Tue,  8 Dec 2026 16:36:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796747763;
-	bh=hXhB3LemKUlqK9u44I7q4GMSMvslZUe/bydqdvPpO6o=;
+	bh=M6RaPxh5jeOea+DNkO/t4pQp8kS13gpasJ54Pz1oziA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gBJ+JnOScoRveSRvp8qa7PTdtxtuyv+2MbH3RTpEsNSTU55UrAiq3CTF0TKi56e4A
-	 CTTmvlQmT94VrNDRVoR2gSoI+LRupgcU+DSbOjIFJ9uRUK884yMZqpFZto8vo3LP9P
-	 czUSSFaoEr7MrTFU8Pg+IHso1AtsZaQSdFY1RNwKIbmZjgqTYPKcCZ53dLJPjRpHa6
-	 4X9mw/PW9v6zBGLCt0A7BKMFsxwFM/+X4UrxzaVi5MnOOewJysAcZu/8F6HyoyAob5
-	 3TsLZnL5fmzJ/T68s22FphGy5v8VNndNqtUP/d2AbHrfGZfn5PvYwc0gHIE6scXJKB
-	 jAWiQ5/omo/4w==
+	b=O5pGplcO1xppOkgfDiyAgrjrMKFpweUHdr87aHoHtW4GpxMyckt3hcx1VsJYr7eIE
+	 eZO30MAdXjWBd8DtD3NLPPnPIuZTq9LTjxnbr7le4vYTPcxbYbmVuLru8/Lr1L4LZI
+	 ZhZOp3SU9RBTqpuQ7ZbuUXBOIYO7PMtu0S0LS3HKqioTGxZ8XvnQZoQ6T2RgSUAS4r
+	 4abpDrZOaaAG0OsxVX1x+loH+iKXDPr10NNDyKgGdF69tmJMxPSNlrxXekVW40JdXr
+	 EJKkHBwWlJCaXuRvAb48FJP1RmFS81/TbjmTBALlGWpuNbyYjxFE6HY20AdVa/1wRF
+	 5Q1Byto4jLtkQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 46F1951422;
+	by lkml.kernel.org (Postfix) with ESMTP id 1E04A51426;
 	Tue,  8 Dec 2026 16:36:02 +0000 (UTC)
 From: Kyle Hendry via B4 Relay <devnull+khendry.reliablecontrols.com@kernel.org>
-Date: Tue, 08 Dec 2026 08:36:00 -0800
-Subject: [PATCH v5 2/3] clk: renesas: r9a06g032: Add reset controller
+Date: Tue, 08 Dec 2026 08:35:59 -0800
+Subject: [PATCH v5 1/3] dt-bindings: clock: r9a06g032-sysctrl: Document
+ reset cells
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-rzn1-miic-resets-v5-2-ed858a6ece8f@reliablecontrols.com>
+Message-Id: <20261208-rzn1-miic-resets-v5-1-ed858a6ece8f@reliablecontrols.com>
 References: <20261208-rzn1-miic-resets-v5-0-ed858a6ece8f@reliablecontrols.com>
 In-Reply-To: <20261208-rzn1-miic-resets-v5-0-ed858a6ece8f@reliablecontrols.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>, 
@@ -97,11 +98,11 @@ Cc: linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Kyle Hendry <khendry@reliablecontrols.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796747761; l=4300;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796747761; l=1616;
  i=khendry@reliablecontrols.com; s=20260813; h=from:subject:message-id;
- bh=IcMU7St3G0W9/zmk+Ko+JAWxgWxN64NP0P13yJ07Mgk=;
- b=YYHNNha1O0iB7YqRwKMkON+8Z0lPNcZbA3RHF1T9cp3kJ/UM4nczMccbM2eZcoAWHa82Y9H7t
- qxZ6C5TWljzC5JGR+guQl4flfvtZ+hzHaRLGKN5fW9VSv5V33+2lXhM
+ bh=M1270X+5Ej3o4lfYj2fPvQhwgB0Hnw09JaGjrSxB74c=;
+ b=mVyt0SzNtO+lGpRoMw7YLqJwpVg/OmkKta/XlnegyJrJ0dyNK96FeHyElYn2zCY+D1M8SMRFZ
+ 232uOEHbAUACP8o2DaJ8LOLuBQ9IPMMflwOIFuIreuRu8rDSJbAKSKh
 X-Developer-Key: i=khendry@reliablecontrols.com; a=ed25519;
  pk=gbK6oghz3qBlBiaGCsEzALLOtj5VklmsuolHQNhDV5M=
 X-Endpoint-Received: by B4 Relay for khendry@reliablecontrols.com/20260813
@@ -112,136 +113,48 @@ Content-Transfer-Encoding: 7bit
 
 From: Kyle Hendry <khendry@reliablecontrols.com>
 
-The rzn1 system controller has two resets that need to be cleared for the
-mii converter to work. They are not directly associated with any clocks
-so they need a reset controller to set them.
-
-They are documented in the PWRCTRL_SWITCHCTRL (0x4000C188) register as:
-
-Bit 3: RSTN_CLK25 - Active low Reset for Timestamp signal selection logic
-Bit 4: RSTN_ETH - Active low Reset for RGMII/RMII Converter (50 MHz).
-
-Add a reset controller and add resets for those bits.
+Update the rzn1 system controller to indicate it can be a reset controller
+and add defines for miic resets
 
 Signed-off-by: Kyle Hendry <khendry@reliablecontrols.com>
 ---
- drivers/clk/renesas/Kconfig            |  1 +
- drivers/clk/renesas/r9a06g032-clocks.c | 65 ++++++++++++++++++++++++++++++++++
- 2 files changed, 66 insertions(+)
+ .../devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml          | 4 ++++
+ include/dt-bindings/clock/r9a06g032-sysctrl.h                         | 3 +++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/drivers/clk/renesas/Kconfig b/drivers/clk/renesas/Kconfig
-index a02ca6b096c0..a38795e2bca2 100644
---- a/drivers/clk/renesas/Kconfig
-+++ b/drivers/clk/renesas/Kconfig
-@@ -187,6 +187,7 @@ config CLK_R8A78000
+diff --git a/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml b/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml
+index 26d94cedc871..4222c6cad8db 100644
+--- a/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml
+@@ -36,6 +36,9 @@ properties:
+   '#clock-cells':
+     const: 1
  
- config CLK_R9A06G032
- 	bool "RZ/N1D clock support" if COMPILE_TEST
-+	select RESET_CONTROLLER
++  '#reset-cells':
++    const: 1
++
+   '#power-domain-cells':
+     const: 0
  
- config CLK_R9A07G043
- 	bool "RZ/G2UL clock support" if COMPILE_TEST
-diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
-index 3df3f2b2c6de..5038e2e8986e 100644
---- a/drivers/clk/renesas/r9a06g032-clocks.c
-+++ b/drivers/clk/renesas/r9a06g032-clocks.c
-@@ -21,6 +21,7 @@
- #include <linux/pm_clock.h>
- #include <linux/pm_domain.h>
- #include <linux/reboot.h>
-+#include <linux/reset-controller.h>
- #include <linux/slab.h>
- #include <linux/soc/renesas/r9a06g032-sysctrl.h>
- #include <linux/spinlock.h>
-@@ -675,10 +676,16 @@ static const struct r9a06g032_clkdesc r9a06g032_clocks[] = {
- 		RB(0xec, 16), RB(0xec, 17), RB(0xec, 18), RB(0xec, 19)),
- };
+@@ -69,5 +72,6 @@ examples:
+                      <&ext_rgmii_ref>;
+             clock-names = "mclk", "rtc", "jtag", "rgmii_ref_ext";
+             #clock-cells = <1>;
++            #reset-cells = <1>;
+             #power-domain-cells = <0>;
+     };
+diff --git a/include/dt-bindings/clock/r9a06g032-sysctrl.h b/include/dt-bindings/clock/r9a06g032-sysctrl.h
+index d9d7b8b4f426..244f5b221642 100644
+--- a/include/dt-bindings/clock/r9a06g032-sysctrl.h
++++ b/include/dt-bindings/clock/r9a06g032-sysctrl.h
+@@ -146,4 +146,7 @@
+ #define R9A06G032_CLK_UART6		152
+ #define R9A06G032_CLK_UART7		153
  
-+static const struct regbit r9a06g032_resets[] = {
-+	[R9A06G032_RST_TS]	= RB(0x188, 3),
-+	[R9A06G032_RST_MIIC]	= RB(0x188, 4),
-+};
++#define R9A06G032_RST_TS		0
++#define R9A06G032_RST_MIIC		1
 +
- struct r9a06g032_priv {
- 	struct clk_onecell_data data;
- 	spinlock_t lock; /* protects concurrent access to gates */
- 	void __iomem *reg;
-+	struct reset_controller_dev rcdev;
- };
- 
- static struct r9a06g032_priv *sysctrl_priv;
-@@ -1307,6 +1314,57 @@ static void __init r9a06g032_init_h2mode(struct r9a06g032_priv *clocks)
- 	writel(usb, clocks->reg + R9A06G032_SYSCTRL_USB);
- }
- 
-+static inline
-+struct r9a06g032_priv *priv_from_rcdev(struct reset_controller_dev *resetdev)
-+{
-+	return container_of(resetdev, struct r9a06g032_priv, rcdev);
-+}
-+
-+static int r9a06g032_reset_set(struct reset_controller_dev *rcdev,
-+				bool set, unsigned long id)
-+{
-+	struct r9a06g032_priv *priv = priv_from_rcdev(rcdev);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&priv->lock, flags);
-+	clk_rdesc_set(priv, r9a06g032_resets[id], set);
-+	spin_unlock_irqrestore(&priv->lock, flags);
-+
-+	/*
-+	 * Figure 7.3 and 7.4 in the RZN1 Introduction Manual recommends
-+	 * a 5us delay for reset to propegate after assert or deassert
-+	 */
-+	udelay(5);
-+
-+	return 0;
-+}
-+
-+static int r9a06g032_reset_assert(struct reset_controller_dev *rcdev,
-+					unsigned long id)
-+{
-+	return r9a06g032_reset_set(rcdev, false, id);
-+}
-+
-+static int r9a06g032_reset_deassert(struct reset_controller_dev *rcdev,
-+					unsigned long id)
-+{
-+	return r9a06g032_reset_set(rcdev, true, id);
-+}
-+
-+static int r9a06g032_reset_status(struct reset_controller_dev *rcdev,
-+					unsigned long id)
-+{
-+	struct r9a06g032_priv *priv = priv_from_rcdev(rcdev);
-+
-+	return !clk_rdesc_get(priv, r9a06g032_resets[id]);
-+}
-+
-+static const struct reset_control_ops r9a06g032_reset_ops = {
-+	.assert = r9a06g032_reset_assert,
-+	.deassert = r9a06g032_reset_deassert,
-+	.status = r9a06g032_reset_status,
-+};
-+
- static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -1394,6 +1452,13 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
- 	if (error)
- 		return error;
- 
-+	clocks->rcdev.ops = &r9a06g032_reset_ops;
-+	clocks->rcdev.of_node = np;
-+	clocks->rcdev.nr_resets = ARRAY_SIZE(r9a06g032_resets);
-+	error =  devm_reset_controller_register(dev, &clocks->rcdev);
-+	if (error)
-+		dev_warn(dev, "couldn't register reset controller (%d)\n", error);
-+
- 	error = r9a06g032_add_clk_domain(dev);
- 	if (error)
- 		return error;
+ #endif /* __DT_BINDINGS_R9A06G032_SYSCTRL_H__ */
 
 -- 
 2.53.0
