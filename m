@@ -1,99 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.114
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.3
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715664;
-	b=BVbBiLVbV50tyztKZZNHTKW0ffpvU6zqZNe9AOYCeyFZRbBHm4DY1C+CTxfrtk9BY4qe
-	 YMj4NvooY/Y+fiB+RftheplKeXbxgDNu5uMsQfGLNRr17Cp34MSM4Aj23+sF0o8R9y6KA
-	 ArWyhC3awYSg1EHgNkPrtPwGGuVf2ebQbkpmc/GpSZESo95xbRm6aE1ZZh2xO2tyMbRUS
-	 Ef7GEPok0ykdXLlVQLPrCiZzPvjtoX62yuaMi9LjdDF+cQ8iaK1Fqf+QWnTXNahqR8UrY
-	 rW8rdHyupdgAbW2NazumfbNoZuhcO78VQdlsxEhnMqPe64mF4wvus0rGxS+FnLx49YQ==
+	t=1796715957;
+	b=GmyjAAHouZcWWiVRoh2W8KVpBo3lBrPRKrovDh0pSd0cOGnyKbq9In0Q/6tQTPzK2OSZ
+	 8mtwQHIrR2lGGJyk23Yj2vAQPjnTMTRFLM104+qoaVyC/bYUfrrUYPWmZ79HWflLH/X05
+	 C1UDLahvdxAuJqnwMKqt1ajpOOjqkgZQi0S6nlGaZ5tZIM0GWyZuyAhE/pP++kEfxhh8q
+	 qhPCfez5N8r+8/hsfeTsdcoXA4HLv+0jr/wMJv2ObXYGiS295PY6IvmkrO/aSBOoz1nEZ
+	 Ri1mpodPmgwrp+uFLY+I7NLsyZifkh9yiiC47zuUw4qHonu/GlJftOMf7yUpjvEz4IQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715664;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715957;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=T41aACx8Az96GOAK5j2zYuSf+SM3HIkgIT27ocqlDRs=;
-	b=fA69Y6HRWXAr6YnMBDxnXZxu9JOgLW+UuoCrJC/vaIFEJcM6MyEa4kxLitiA2PLrBmrk
-	 Z0rsx6qtNP4BePfPakol6/TALZukjsk41+aomsq26FRqQpLiWmirZ80JlsU5xIaf+Ci79
-	 vrap1A/7njeV4DDgdzTXdoc4wk/G57ji7zUFYhR1LUxruKlMtyKorIe7ckO8/4tPc2xW+
-	 q8PhlOJX4c07qJmkiwLPIbo1e8VTgMm4bgGiKe+cw6pxeclCkt/CDnK72Kh1Q5QEgROtX
-	 zd6iCPZxKT4SVJMk1Bj6Sar9/xhQh0myJfmI+FOPBNtRHPF5tM9LI9/gTjBR7jbv/3Q==
+	bh=tCRqyaJR+/dr611v8bn5vGG56P7erYBpsQ1gZetPHI4=;
+	b=JJZtyTUEaJEDLU29P784Y5CwXdoM/5gWqvmQqDMP4fXtDSDCwaoIgKitE4QBcAjU5BqR
+	 FxxZm0hcGYy9Fv1MXhxzRrVRZVFpUJQ+O6XPmBDKvkje5jlwiw71SPfHYTUSrWmdFVGqo
+	 qnF+HYTtkIuTFV6WJ1ihyW5UMlf5FLpvNb4slkGi9Qhk4mXbrKhYv+5ktpJPbI3WaWJKZ
+	 q9OKYa5B+3yuJP9dBuTEJggCDp0edTQuntikDo7vTsejJRkCZWIlzGDxMsuwZjD5tN9Ze
+	 1ijJu77hpmKsuL5RsDta3M1FBpAabtVrSGuh6OC+pLJg5Od0Tm5KdbaWDXhiEu2EUnA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=N923ELfE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.114
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022114.outbound.protection.outlook.com [40.107.75.114])
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=QbyXlaEt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.3
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011003.outbound.protection.outlook.com [52.101.125.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D119C606A32D;
-	Tue,  8 Dec 2026 07:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D119C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CF6606A32D;
+	Tue,  8 Dec 2026 07:45:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CF6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=N923ELfE
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=QbyXlaEt
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NnboXWig9iUVvVYGWYDfDI0H3u1BUOnaWPbOVhG59Jc7gej2oNv5Fcc6qwCLw2nlT8EzLJxO06uAXqpuCOamn3q6zq6nGk1dIdpjYP2MCj5urcUtiTGe3+LrK4rjOMvebiFBmRSx16UrbhYEsEXeS3jOe8zBpm4NpCRDQyg2tDqXGZUoGe35Eldhvg89n4wywncBuduL7Gq67KEYOz1Xgtj1qLYOugA2JAMI3obFWecx3hG6qPcIAHPmskOF2QU5VXcD1pj5aPuBTSVL6jA/i4ezJ87jAE9CTvChlN/x9haXF/eYzz9Xt+byXZGWWVd9JE2S2GL/OPKOYR7WGRvwxA==
+ b=tFTFEReo6pmoHvaDeg/VuIJVJDnNBID6KkQy0aaZbQaxNAhO43uP0Mo/Ip95L/Aki48PzfXHcYivQof6biCbjnrirk43vUgX6AuOWtdD0vZrxuXPVukGNdh6XB5Ui5hz79WUqETEDIeOvCan2vozaMRjLKgcNo8qbt08kK+L2iywu76Lbvq9EeDL9BlspvpLE3Mi1lS09QVfZ4euxY8xuDTXJyn7RbA/Z2/ieZn8jFY70X6H+ZHCSFNve7XL/l0lWmXoMtxJ5i/UNWd3to/blx4lS4Ke2avZjxcAaXxzFCz6zwyKzEzMXYd+Ov1W/EhX6NsoujX7f28fsnsRkBUifg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=T41aACx8Az96GOAK5j2zYuSf+SM3HIkgIT27ocqlDRs=;
- b=JnGmEqrxAFstrJZT16byl5N6a8XQENEhJQpH9b4jTCc6Qldp1zozcOHPZvg0AWzCtBv8GNJc+iMACwMr+CY8WKSEQoJWAkLLqRuPVqh0+DHVvxyzYuTsn/RWFzPTqGgXB+aqVXXm8fIu1QISMUuAqkZXFOPe2AzRyy+NfHzGPffuGy9Q9RkX50DafTep+7Qq+b3pO5Mt0NUtODvDrC0wz8o2JdJC8ztzJAnbovaK0+VqnZ+HukftX1pkx3BoCdhC4FVQqzH2yjMNRroZI5m+dPAlJTuOv5m/PQzs7ODefxCZnXEC01RAZC9hvkqdP8Wi3bIRDkyWWH/qZOQedHv99A==
+ bh=tCRqyaJR+/dr611v8bn5vGG56P7erYBpsQ1gZetPHI4=;
+ b=lg++Nml2y49McWebgqoGII7iQv4fFYBnFDbyg9ALdbxjW9WK9HmNfhgNE7C20OztWyo39uINPpvidf3Af1cxb5XkfV3CQFr0fVnoTAZxh/6iMFUvkwASMcHcO8UdH3m4pBUSEfDk9Ay2bgEgU0SBIev70L3UFeYzbIACPRQXfJIEZleMGH+MMKjd5yfiae+uOMymokzDHeqw2CSTPAIxakjennvWiYIj5Zd1BWVkts9aJXMtZPR2c7+Ff2312MRzYyZdjfnP0Yjl34cVkvOYjVhTjus/IdY7Pj8SHZZCTVuGXEEttHsBYWhpAW54ZQ4+whVMdd5ediU8DcU72b6yLA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=T41aACx8Az96GOAK5j2zYuSf+SM3HIkgIT27ocqlDRs=;
- b=N923ELfECB3helMIvwqFJpw8QAIkFJYc3eOSHuZAaOtAKTZleXRjVqJZWHtdV8d2ztMgMJWftPXaeNeAJDIZVFkDeE0ZgTmx2c9HKnnc3hsNi2ULch/EQi+Ma7k/1ilET0//+EPh1L+fAn+u68lztWnxKgBPBR4ezcfp4QyovuAuvEi+EXiDFPrG1S4dlOVNj1kHngnjw3TkO2ixoClZYyz6p7X2oxBegBfqHTlpHFckBsRkv5NpC2vLPw45O4FKRegzVKwIGEoZ9esDEIGZNCwF0EgqXoW7H1jZDFORz1O5ZFQC1IFuo8CROlV4qA+ctOOaS59MrG3VJblfWCR/gw==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by JH0PR03MB8602.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 07:41:00 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Tue, 8 Dec 2026
- 07:41:00 +0000
-Message-ID: <ea8b5a1c-a40d-4fa5-af7a-a4e3ec65219a@amlogic.com>
-Date: Tue, 8 Dec 2026 15:40:56 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC RFT v3 09/13] clk: meson: meson8: Model the PLL
- pre-divider as a divider clock
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-9-f85a4460fd80@amlogic.com>
- <179631186464.3767986.520557412389051118.b4-review@b4>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <179631186464.3767986.520557412389051118.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SE2P216CA0017.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:114::13) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+ bh=tCRqyaJR+/dr611v8bn5vGG56P7erYBpsQ1gZetPHI4=;
+ b=QbyXlaEt2T3Q0VD7tNkueeNzOGNXlm5OSNtTTOKgP7O6qFDGgtpjbSqiR4gzM29t5fhOm8EOdSIqsQtRuMK2lKNaCZGy/PZ3n3kmw2J9Is/XVodNKSKmM+44Y3OBUcQbCyuaY1jJ8LBQZGTHU1bTW/lIOBKqGoicADjuIGvdEOs=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OS9PR01MB14271.jpnprd01.prod.outlook.com (2603:1096:604:35f::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 07:45:53 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
+ 07:45:50 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Conor Dooley <conor@kernel.org>, "biju.das.au" <biju.das.au@gmail.com>
+CC: Geert Uytterhoeven <geert+renesas@glider.be>, "magnus.damm"
+	<magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Stephen Boyd
+	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+	<jbrunet+clk@baylibre.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, "linux-renesas-soc@vger.kernel.org"
+	<linux-renesas-soc@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-clk@vger.kernel.org"
+	<linux-clk@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-serial@vger.kernel.org"
+	<linux-serial@vger.kernel.org>
+Subject: RE: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2N
+ support
+Thread-Topic: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document
+ RZ/T2N support
+Thread-Index: AQHdhnlCrSUr0yryfEeO/ZLUdDK7DrdR7lsAgADUQ7A=
+Date: Tue, 8 Dec 2026 07:45:50 +0000
+Message-ID:
+ <TYYPR01MB66039DD64517E220E80CDC7586562@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
+ <20261207-grip-gown-f1465dfaf883@spud>
+In-Reply-To: <20261207-grip-gown-f1465dfaf883@spud>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS9PR01MB14271:EE_
+x-ms-office365-filtering-correlation-id: 4226ddda-4c00-45a3-0e50-08df54ff47c6
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|4143699003|11063799006|18002099003|22082099003|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003|38070700021;
+x-microsoft-antispam-message-info:
+ fQ+b9S943KDlRpXqqWyf5/1PehicZXxtHTjb2vXBx8OPkkyuciibQBWHWfCuU43dkxsL/2P6Y69hTG1vj4sVoI4oZYwat4LTz8z8Xg8eTKToQ5FMGXRSe/chX2O1Zrmw2k58AnDi3XoN+Vn8bLMz3XChkgoiiyrYAjz1L+lOfo/77C05Tun4X1D+woLbua8xn+TcLYcMVWvQfTSJLPsfk7ZbfWs3BBZYslCyltnh3sB7LQhdIQpsiKreQnAMmFG0CjdIB3DNxA1vHHoLgcAEXw4/pOihwP1D05fI45JdHajGpHQ14CgxBVUfZkLaeStxAL+oPzVBXPLDn7ImRxU2GrXw/x+aIv3pCSruRjQguVmc57IYFOYLHlG2wHwV/WCgRaHd7NdtkyS5IrbxxVbS09hqJH+Pxs6zHOo+hbbwriThwppifw6IjFMbi+jIr3LjC2RILJNYwh+ExZCz2l22ckzZYN6++ZHKrEKH0Og1kzyrnl21Gtw0ViB/VObQwc9rmBDoaGOFpOu1Wo1krue0Kc5c75NmIJPtnIebraa3zSAtmMc6Z/QrzmXjuxPxXw2Vwtwcfh9cgPHo+GVPnHf24qYWcfw61OVwOp4oor1a2RNEchVogMvii0xJUSH1KWyJYFGjeP+YCFU9hYklL/IeXL4PrME22ACvYb6f4XdF+Ky2q2MDUBTuhNLeLwtlYBBUXY3TYjCVHtqDA6X4frbrJTDo32Tq3e2PCbPWUxBHMjc=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?VEO+EOHnK/VNXDgo89tkCtBdNIWREWWFweGZf1Mam/us30o8zhEvB5oTdEiM?=
+ =?us-ascii?Q?Rd0y9CVHM7FJpV8v3ModgETX6jCn2lopQ603h3YyY57XCxxrmjWtrTHVQih6?=
+ =?us-ascii?Q?JFPmxHQzdYzb8CEFzAsbh5UNvu64oHuuTZURvK9Xmiiwa3TiNt9+sQawmmTM?=
+ =?us-ascii?Q?AQOAUyqIC7JnLnhaKIZJt7h06LwiJSXZvRo7bGOZw/qsYyKCcu0SPK4AHu+7?=
+ =?us-ascii?Q?I1ttmOjNNqu1vAynJ9sTcKuz1ZAsbBVTzV0O9pODfTivIR2xQMPRk+OEQK8F?=
+ =?us-ascii?Q?TPAiepaa9lixhAck612RnytpITchEuy1uc1mlbwbvfjVKuW8hGVAcOJgAoJr?=
+ =?us-ascii?Q?coIFktKvWLqzxtpvBcEcuXJgyQvSsCrKcgMb4yKwZvcqFxbT5LTUgi8nfLUS?=
+ =?us-ascii?Q?vy6EI8LqkMaT3XUfyAgDXLf3R9nx84BFx3NS+ceTbtRE8wUidqhFR3CzU3Fh?=
+ =?us-ascii?Q?Wl9iQct0JBIx+FZdNYvD90+YEUdN9ak38ktqWyC0hC2MrY9uOQA7M+V1767T?=
+ =?us-ascii?Q?iEZ7YhpDdJ/D+gSXtVXfEDOjNt2NgnQ8mJ+z8tryVAv+NOFz4Cyktv7xC+Lv?=
+ =?us-ascii?Q?dxx1OWGluyfUW6Tosy0dC7WmhF9dti745GWomc0DI1pvUZCoYIlOd0ZXbB+R?=
+ =?us-ascii?Q?RzSyauHbPadqgc3MRgYt6I8Sv5CyekDHqYU/0J7AvYXIge8dJ7AB+HsugXwP?=
+ =?us-ascii?Q?nmwp8VsI/YfMcv2sbPmwOYTj52CAyNk/GJCvn+jzvdXDYRf7FSlLOup1yg5h?=
+ =?us-ascii?Q?T0zaCekr/KfYHQOQPZzHNXJRthP6+HLuixNRHEngPctL9Tb3FLTO7cAq8Jfg?=
+ =?us-ascii?Q?ihnab+NHxd91sKb7xB/DTs3xKEa3aigIlFuvU6+9uNrEvQeY5/NXzxyq2qO0?=
+ =?us-ascii?Q?u8LJT0hHZ9odBqsy6umxPwUs1/2jEOMQtXJm1XxcQO30G9p114XtArnZfrbt?=
+ =?us-ascii?Q?WiU0C5TLCKnQwSBCWME42pnW2nB6dBTm8OWhUkZle5PxZ1Ey4saEE27a8Kr6?=
+ =?us-ascii?Q?ceUpLVv3JRa+wlP8qLfvAUpWTGmMVJNNb2ZzSNzZytAFE043sR0YMOHtCdr6?=
+ =?us-ascii?Q?euIOCSQif0x4BdLRbpJPdqSsFkCi9+V5uMx38xR/Ppdif6vFgdglv1m4mzOc?=
+ =?us-ascii?Q?42n8I8IRpR/tu2Ry5jjFjZxbo15CDqe2Eirj/vGM095/TG8svUyUPRKrXPhx?=
+ =?us-ascii?Q?1fOeqCAE2OCiWjLoQ4TjF2jEMt+PzUga2reiNS/NPGwrcEs6Po/eACMjq+GW?=
+ =?us-ascii?Q?y+I7S8qGiWf4igXgMsbTQuuzrP/WHcs/27/GxI/utk+jxF4qQIgYvVqVDVBg?=
+ =?us-ascii?Q?ZYwKua/tUOuzNybHpftkmrmsBF5eBiwYKOkjTcf7q3yNwyoM2pgzWss5zlHt?=
+ =?us-ascii?Q?ToYl0tqCagvErqVOtszE5wdA5xgHYU6iZWm/3HMJbWN9JBkiXieM7PLZbzvK?=
+ =?us-ascii?Q?l4zG24b09lLSBHW3uqxXpR0DixBoWb0Yb7fqHOUb4CVlkykS0mvOLC69jBTI?=
+ =?us-ascii?Q?qxhlBZ8kuptrJ0FnsUuUS89Pio48vz0TUlnV3Bbf+4Auo3HyHM0iZqlFbW3Y?=
+ =?us-ascii?Q?Zu7mcker6qpV0QkrrG84Hn66WD51grANkZfK5oAaJR3KXeNTM37vkAY5zC+T?=
+ =?us-ascii?Q?xO8kDrLrZFyrdfHtrL0juvStRKf//sOYRdhEE0oEHBkqy+J+HH4Wde5qKayk?=
+ =?us-ascii?Q?BJkMXRw4kPz4VZMtexS+4E5nSBjAMpDyn/PgDuXRz4k1qmPdSHISWUEK+46I?=
+ =?us-ascii?Q?rwbDL/sZIA=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -103,119 +158,111 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|JH0PR03MB8602:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 2918fd72-ca87-466a-ba60-ef9a1404ff1c
-request-id: cc77cc26-e8ea-4dd4-063a-08df54fe9a8d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|10067099003|56012099006|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|261102123227099003|261028144727099003|22082099003|18002099003|11063799006|5023799004|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Yv8pDRcU5btFcHQ6VBC7bAruKv8zlKI2YekpgNupmQ7Isz26szXdFt14kl+Jttg99GUvdeO9S0wqWvxjCcYyTgeRh9y8JkqN7fujCMTZ5hylAQotSBg6PD8ycb2SndnQwqCF6uzjPhxT2sYW29Df6mm5inco1pVDCgit2w5DIY0I+TkMD0U3ZKtN1f2rlhAxf5xOn286gpcUHdXSkvYZI465L5eri+a3mdPdiLtZMJzeCZDE3HXHokADpvHWvbf9stG/EaUHYivswDvAgB2wJpSVZU8ASUC3uvcp2C84ksADnr546m/7jwD/3gbYT2M5IAYjuqJyxbnU5PRykF7SBJ5FE5J7eKpW8EI+ei23zJPmCoYxjsuZzlihVWzMJ6oCR2ynNQFrsv0KbybNeGGyPoPFZjJ7Sqpp2ZOjp+sNQ4YIg9Vo4xcxDBE8bILrwXG78va2lJiv5hbZQvFMTwRRDFLrCD67rUkUwvnSJHx85TV14MVcp+qTKgo70/IoonPTXjRZwz+foIOvwUSJIPOl/nFUSXPNrrV6ldo/OhEfwN815xfZ/sSidhkHvkW0oZCnzVkyEqLZjkVwdChB8Rokq/t3U92rtXHgOAPlY1phNfdBXUJsXsTYsRe06DLZ5FF72EBpy3W+EIC1tBYVcjZ9WHdt8MjeYvgLnyotq/u7iY8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(261102123227099003)(261028144727099003)(22082099003)(18002099003)(11063799006)(5023799004)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Mm5Yc2JFZERJR3A4UmQ4RjlOMkh4T2N5R1VEM0xvOXNOQlkza3Nkd0pzcW0v?=
- =?utf-8?B?SEpmZ0pBN1ZNRHlrR2lzK3Y1Wm9SR3VVZ05jTjRnTFFsMzhNY1F5cWs1OEJ4?=
- =?utf-8?B?YVl6elNPaGxYcUN4TDA5OEVKbG1ERm9Rd296V0N3eEdsVmZudEl3a1NLZTFH?=
- =?utf-8?B?WGpkV1ZUL1JNUUpwKzQxc3BISGtESG1ERExUNmZTb1U5Z2RuMVNtaGd2a0Z0?=
- =?utf-8?B?bDBkSjJLR1FKNFJzR2J2QWhYNTZyVitaWFptQ1YzKzdNQWdKRWpzYWxqV3Jx?=
- =?utf-8?B?VnRXdHJpcEUrZGJNUEV6N21PTzhLMmNJZFZXWDc3MTB2NVF4WUx3Y2JaWE43?=
- =?utf-8?B?eFVJMGRza2sxRjUyYWpwTmJnczNKeDJzZmFvc3Q2NTgxT0FWMUgwQ2xpZUFz?=
- =?utf-8?B?Z3M0MUJ1ZkhQb3dyaWh5YlVORmVKcEJORXY5V0NkZkVTQkU5TDlYNm4rQWRT?=
- =?utf-8?B?TGFUcFZUR1dBVnVaRExreUVFMUZ1ZmluV29JWlFnYzV5eDhLWWd5S3lIeGJV?=
- =?utf-8?B?ZmMxdE1rWGZ1VE5QeWIvMm53bGpYS3BFQmpGVno3cUVlV2puWjE2c1QwcmUy?=
- =?utf-8?B?MDhCOS8wU1dDaktadVNPN0ZYU1JOaFNVVStLdDhXUzM5QkdsWVEwRFNBWTEx?=
- =?utf-8?B?Y1kwb3I4VitmUzlTZUhLaG1qdmtFNzg1ZUNmcm8vUWFNTzZTckw5aEMvNnYw?=
- =?utf-8?B?K0JDa1JVU1lIeGcyaWt6d29PUkNXbWFsZExlYUpjWm4veTQ3cTZFZGFyWmZU?=
- =?utf-8?B?dUJUMngxMDZYajV0VnQ4T0F0UWNxM3p4dDluLytWbUlSUnpOSk9QbDNOOUlJ?=
- =?utf-8?B?ZlRCSzRUQ25Id0I0d0Jpc1Q0R2xseFJNaEpHWXNLcVNrYTBSN3k4NXJMalRE?=
- =?utf-8?B?SUxEcjI3bk5BQ2JaRVdiczJRVkh3V1dOSG1INFE3dnUzMUpvZmx0R0xWeFgr?=
- =?utf-8?B?bFFvQzlLeS8xSlVwbnVOMXlDYkVSVUFkS3Y5K2V6S3JIUXNFSGtBcXg4aXFl?=
- =?utf-8?B?bkhaK1J1MVRIL0tmaGVMODFDbXFqRE11N2FIRy91VnN5N212ZFI0dVVnZ0ky?=
- =?utf-8?B?di9kcUplMmVRR3ZHWDArZFNJdFg4RTR5K0hTV05wSWZFRnN0cUtWU2NzTzJQ?=
- =?utf-8?B?RlJRZU1aUHl0dHhZTUg4R1puVUsrRkhwcHRDZUVYY1pMTXVBTUk5eS80T3dj?=
- =?utf-8?B?MnphWDlEUkZ0V2xxb2JqSkNZZnNCT2NFTFlSNlRQa0ZiT0ZZZEt4dHg4d2k5?=
- =?utf-8?B?UTY5Vm9Da3BRamdlMDVQdGRkNTF2dkE0cnV0UndXeTVHa2tzNlE3VXh6WG8v?=
- =?utf-8?B?bzBFdkUzZDJYWWhWMURCRlpRSEtJMExZaFlMb0JWTWdwc2puK2Nkdk50OWtK?=
- =?utf-8?B?NFNxZE1sVWhEdVRpSC8rQmo0L1VRd21XRjNsZ0xwWmRwL0VyNEtwakJqRHky?=
- =?utf-8?B?dVk3eTZ2QURCUDVsMlZZc2x6akRSMm9SSUpJTFpRMWRZTUJRNTlWNXBrTHR1?=
- =?utf-8?B?Vmk5U0tXekxvN2kyM3VQdDlkUXZNV0R6NzYzZmFrcmxYYzE3VDFQT2xQUWly?=
- =?utf-8?B?VEQ4ekNINDg1YStTbXdBRDYzSFE2VS9jdkVMdXpsL0RoZmQ5NEJTVGViSzFU?=
- =?utf-8?B?U3NQQnhOTkJmZFBqdktXQ2hnV0FTekxaVWZ2UW83dFBWNkkrWmtZQ0lQRlNH?=
- =?utf-8?B?YVZta3J4YjBCTGNIQldXajM2L0hpN2FnNzgzODhoVGNqZnc3cGt4eW9DTU53?=
- =?utf-8?B?ZmZOMW5sM1p2QmhsNmhSMjhNb1B3MkpaV0dqTFV3azBTWVZ0cTAzNU9vYUIv?=
- =?utf-8?B?SENjTkErYU5lVWt5OGdQaDJkUUxqMGNUcS9sZklJRGxURkxlcEprMHkrK3Rh?=
- =?utf-8?B?b25JRzF1SGoyd0VEV3FncTI5bnpQNERqUSswVXhZQkR2bXJiMnhLZW56UHBF?=
- =?utf-8?B?NjJ0Wk00MWJUTUplcVFWZDUxalZtaUk2Q005YnZ4VGpPR21nOUllNUZHY0Z1?=
- =?utf-8?B?eEx2WG9vRnlsR21BQnZZSVBEd0dJSEY4aHVTamZZaXJqcUlMRU1mQzc1Y1Jj?=
- =?utf-8?B?dXV4ZjVVNlA1dkY5aTlPanF2LzJXT1BuUEM1bnNNclNQOE84R05uTndRRDFW?=
- =?utf-8?B?TDNvUmV3VmZlMFNuZmhoSjUzM01leVJLREhSVHRCWDFaMS9EOWg1bzl4R2Vv?=
- =?utf-8?B?MFBrU01SeEI4aDJ4cXBuQldIU3ZSNUpLVG81UFYwYUFjeXAzc1VUa3lKais4?=
- =?utf-8?B?cEtkK2o2WU0vREorZVJ0RnEzTC92UFdURTdRU1hub2xrdWM3V0tnc3NEdmRj?=
- =?utf-8?B?cVZKcTkwVmYrdUFLVVZzMW9kQlhjUTBrN3NOM29Edit3aWJiZEZQdz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc77cc26-e8ea-4dd4-063a-08df54fe9a8d
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-OriginatorOrg: bp.renesas.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 07:41:00.2703
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4226ddda-4c00-45a3-0e50-08df54ff47c6
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:45:50.7010
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EiC7Cgn/Ml1FTIgC0D5w4WP32btRpxFcY5PJrgkO6nxhQlqUX404bfAb9AC0qJN/zBFaCtTDgRr6CLM8ZMHpBA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB8602
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ts8qznL+uBzt9SZ0Q5wF5xJqIubg2Y+/NC2h0keZ6ay5G5Umi4U3p7fRYvwiHRed6DoDKOeAP9RccD59loJnDGVC1ikifKTGCmw68hRUf8w=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB14271
 
+Hi Conor,
 
-On 12/3/2026 11:31 PM, Jerome Brunet wrote:
-> [ EXTERNAL EMAIL ]
->
->> The pre-divider is currently described by a dedicated n parameter,
->> although it is a plain divider between the input clock and the DCO.
->>
->> Model it as a regular divider clock and make it the parent of the DCO.
-> Martin, you've been the most active meson8 user. Any chance you could try this and
-> let us know what you think ?
->
+Thanks for the feedback.
 
-[ ... ]
+> -----Original Message-----
+> From: Conor Dooley <conor@kernel.org>
+> Sent: 07 December 2026 19:04
+> Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document R=
+Z/T2N support
+>=20
+> On Mon, Dec 07, 2026 at 06:31:58PM +0000, Biju Das wrote:
+> > From: Biju Das <biju.das.jz@bp.renesas.com>
+> >
+> > Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
+> > binding.
+> >
+> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> > ---
+> >  .../bindings/clock/renesas,cpg-mssr.yaml           | 30 ++++++++++++++=
++++++++-
+> >  .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h | 24
+> > +++++++++++++++++
+> >  2 files changed, 53 insertions(+), 1 deletion(-)
+> >
+> > diff --git
+> > a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> > b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> > index 655154534c0f..1db1d1c70229 100644
+> > --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> > +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> > @@ -52,6 +52,7 @@ properties:
+> >        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
+> >        - renesas,r8a779g0-cpg-mssr # R-Car V4H
+> >        - renesas,r8a779h0-cpg-mssr # R-Car V4M
+> > +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
+> >        - renesas,r9a09g077-cpg-mssr # RZ/T2H
+> >        - renesas,r9a09g087-cpg-mssr # RZ/N2H
+> >
+> > @@ -75,6 +76,7 @@ properties:
+> >          - extal     # All
+> >          - extalr    # Most R-Car Gen3 and RZ/G2
+> >          - usb_extal # Most R-Car Gen2 and RZ/G1
+> > +        - sciextclk # RZ/T2N
+> >
+> >    '#clock-cells':
+> >      description: |
+> > @@ -108,6 +110,21 @@ required:
+> >    - '#power-domain-cells'
+> >
+> >  allOf:
+> > +  - if:
+> > +      properties:
+> > +        compatible:
+> > +          contains:
+> > +            const: renesas,r9a07g076-cpg-mssr
+> > +    then:
+> > +      properties:
+> > +        reg:
+> > +          minItems: 2
+> > +        clocks:
+> > +          minItems: 2
+> > +        clock-names:
+> > +          items:
+> > +            - const: extal
+> > +            - const: sciextclk
+> >    - if:
+> >        properties:
+> >          compatible:
+> > @@ -119,10 +136,21 @@ allOf:
+> >        properties:
+> >          reg:
+> >            minItems: 2
+> > +        clocks:
+> > +          maxItems: 1
+>=20
+> I think you should call this one out in the commit message at the very le=
+ast. Otherwise,
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
->>
->> +/* The GP PLL needs pre-divider 3 to achieve the target frequency 364Mhz */
->> +static const struct clk_div_table meson8b_gp_prediv_div_table[] = {
->> +     { .val = 3, .div = 3 },
->> +     { /* sentinel */ }
->> +};
->> +
->> +static struct clk_regmap meson8m2_gp_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_GP_PLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             .table  = meson8b_gp_prediv_div_table,
-> You are going to divide by 3 an extra time with table unmodified
+OK, will add the below in commit message:
 
+Unlike RZ/T2H and RZ/N2H, which take a single external clock               =
+                                                                           =
+                       (extal), RZ/T2N has two clock inputs: extal and scie=
+xtclk. Add the                                                             =
+                                                      =20
+sciextclk clock name and a new conditional block requiring two             =
+                                                                           =
+                               =20
+registers, two clocks and the extal/sciextclk clock-names for              =
+                                                                           =
+                               =20
+renesas,r9a07g076-cpg-mssr.
 
-Good catch. At this point of the series the table still carries n = 3, so
-the pre-divider and the table would both divide by 3:
-
-     24 MHz / 3 (prediv) * 182 / 3 (table) = 485 MHz
-
-The table entry  will be set to n = 1 in the same patch in v4, so the 
-pre-divider
-is the only one dividing, and the final patch converts the table to a
-plain multiplier array.
-
-The same problem exists for the AXG PCIe PLL in patch 4 (table n = 3 with
-a /3 pre-divider), so I fixed that one as well.
-
->
-> --
-> Jerome
-
---
-
-Jian
-
+Cheers,
+Biju
