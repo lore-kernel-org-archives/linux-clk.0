@@ -1,45 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697826;
-	b=UaWKYBobSy1opn2T4nmqR7Ahin84KQAb7ZPWtpAxO8KD8SJIBVB7CwVHQjGPxBtWsxMV
-	 hPx4hBeApDsojpXP5Gts41Kvm+0PPSHruEIvhGQdOVgdIQpAIZwQe5WDsv0uEuWsC2r/7
-	 H4k/oZUQy5GIM0XKzRLMr3FbRHdlFycTkr8mG0pURkHEsAiyezj/+tkdmC0C7PDnXiTgH
-	 K+io17SVFNw4AooERrPGZBzZ2X/LarxG2Dp2GY2uN8VI74BGbYDp4LsaKeLM1Z2p8BIRD
-	 qh7pdpHvnFtIZWfx4BoxYuuLXJVlKmnXdS9FYY1O6qhBx4Ik3F6apa4FuRS0c7vpdzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697826;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CJLlYuX6pCn7AmASgLdpEjRTupDWgMHH6+hJytI6t50=;
-	b=mLbIiSlul0Bjjg5DFp9C5dzdqlBKoPAovwluLFlnuvSCKNLNCglhIWe80UGIUulGQiNW
-	 zOfqkjyNcfZgrj80hq/WedSxkZyJbfvZ6KGGH4k9JLOQGGL9Fu7Fl6Z/P/idZPvd4jmqH
-	 9FViX/oNGVcHyFSdFoMFEPREuCe0doyZ6IE6nCETjAYHg1nPkix5Jg6sQt6jWQZpfwIAs
-	 S9nGmcTjIsdTFT8g0zuxifea1EIjBaEbVOIQW+CRQTxYLzGBTc4OTW205iP/CUrMYI2gf
-	 ySCX+kl5lhW706XPPggSBkj29Zp5tMyY2Gi2jcftXwNPLQ1NCrR/FNbSJywIsKvtW/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjfGxrdT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.72
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796699828;
+	b=HQA+Lr59F3qE0HCwmlhT41Ar/fCT9DMoqdR/o/eYum4YTxMH8aM8QBsA9MyphsLUlg2n
+	 MHeIHT2yNQSaYlpXNrS7T2cyo5hj+ejgF7p4JsElUzIZOZWRtdt+YVx9PeD8kyWnfIt3U
+	 v2dU2IlcsJi6iKdMx24V0Wta/QitChv/hYTAVdIHBDcDkzHyy5G08tNvwyb40xeYwp3Ek
+	 vAjHZgFU+aZrrena3VryWEEb9nBcaP223UdOV74HazmyB/GQR+xeN13Yzkbz677xBiXCb
+	 i5tAR16KnUlimLGuMjHbQfPCLMivuW/jusSflckQc7ZVdntH65kdlw7JG7wLhtkL1aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796699828;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lOemlCVNw9H0aD2C7/Pz+5OU+RXXmW8mkbL8tzPbQ8A=;
+	b=h9p7L+TlAYqDPyZJqOznobIxeErliEB1Z6Lhu8deIALC6n+GwyOeuZO3ENEqGTF/O25k
+	 f/EX1XaXpOtssR2kRqaGNmmt1Ffx5UsKt0c0gVm4Uszn0T6ZURrqgrLcQM55r3G15GX0S
+	 Whunn3cnkANeJ7mYuSSGn10GrTvvae8zhDXt+STZ0DuNLBfUyn/GA/HbawQdgO+XV1aL2
+	 OBzUwE/xDenHOheawKF7C7tHhDr70n3Sm9JUTwCTbsu8IYmROtUxJLlpqA8DwRtXCstPu
+	 ggTQN6LtCAmOUo32Xfntp244w3mGI24d4LZcSrcRQ1FIH36dyZ8xHiUpNj3JWbn7Beg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cNfj0dg4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.72
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023072.outbound.protection.outlook.com [40.107.44.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4566606A6A8;
-	Tue,  8 Dec 2026 02:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0D6606A31D;
+	Tue,  8 Dec 2026 03:17:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjfGxrdT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89B11F00A24;
-	Tue,  8 Dec 2026 02:43:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697826;
-	bh=CJLlYuX6pCn7AmASgLdpEjRTupDWgMHH6+hJytI6t50=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=GjfGxrdT58BbtadPuEkdahzHXAunyrnis8Rh8oe3jq2DwoJGGruzTDr+J7Q8AELIR
-	 v5yAB2Ct87tvbF3m3oXwe8Sw2r6jT++5Ndr8lPWSRq2vflDw/N18rlVJsXSXV2+xk/
-	 wjEvzRkZLcu3N/m9Jh2iX58UHlIzyVk+hxuYGcKeC6ix809d16Q7DPwkfK+3u7B9rG
-	 tRQOrPta2Kk8yURwBzdHnxF7eIdzAqPic4SlFgqxgcUHWxEgXmFiBxboONAgT/Sqad
-	 Yb8jdNmjBp43r4eLbEv8WPC/Tl0BpnlILqp7nYgxnY0+MQuZtw16t/ZivUmuJsYM2/
-	 zO5YT7ZqPt0nw==
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cNfj0dg4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nnbjoMAbYQbYF0plfLjnLcagSjdXIUCJLLVSeBXYhr1Px6XqGCLADASx9A6chBg1Li5tFKHvVHfRmickql/w59msEUL8qbfeDdqYDyYw8cYIrhv/FF59s18b713Dr5ef246kdtbGlbXqfNRO4HTDs3fkzODY3+siocwRpRtui5r9mfBwdblcBO6MgATpr5rWpBC0ww1mT9CGBsJk63b5SqJuDlLqNVsWbdt8JEOMPBDuRHURy8N3ZQEUjAyNdDdbj+9Wn+23OtQJaNg/2bGghaTnZJzAIgFB0TsBHsY0fma/u6/CwqOD5yws+1i9zURuueVgHa4+fvzV3cJauUFl6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lOemlCVNw9H0aD2C7/Pz+5OU+RXXmW8mkbL8tzPbQ8A=;
+ b=N8GK/NP5MUZoWA8YUcuzuqmFMA0V5c3/5zj24e5bXfVS7n03oMp8vb2XvTqh7ct4vIQCgRdf2LhZbAleMPuS1Jb7pKAkSBR11bsq+cO/bvgCiPO5LKIZtoJNhymioh0hpz2PIhVLOEKbZFcyO8IAb7eY+6ZJN4ogO5Ug2bMaznJTmKkOCc2yN0+/LW77uYYUoweuvB45Ek8AQT0T45MG1ir4KVnNHSmemGW6Fj0MW4X0VFZ2KRyZd9Y7jDeiRQ8zJR3Flh9ypa02ObTCCalAVJsoJdLEHFbobt4LXQyua4LdSuT/yhqIqeyOqLWH/n1Q18VvkqSYhC0lOB9SCFJRBw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lOemlCVNw9H0aD2C7/Pz+5OU+RXXmW8mkbL8tzPbQ8A=;
+ b=cNfj0dg4aT+HZRYbW3vzwjboamqABrQyFN8ENiowVGKnXL1dZ11HlRRujJgJRE7Es+1k2eKmCS24GVvZ+0rU6fjgU7FBGCnKqGe+/e3bNBbCtE8FZGI3gHoOe1LqKStMRvv7K6KRXUKbuU1Q8M3mrnVUi78AjnZY0LA+sWJjnDpxyL8KTfbgrovFMt9oHrADNpe0H8Pda7jcoUgE00RXy4rzZYpgJH3y97dTDdoXcOmbFf1XUvWVE54HFLCIy55dXZTQOn4DfGbuKUg4EFB/y2qTfdX4RpVGCrNiz37QWf5U83gthwnmUciRGzfjEsm4bhu4X4C2yTmIkIhBwJl9mQ==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by TYZPR03MB8243.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 03:17:03 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Tue, 8 Dec 2026
+ 03:17:03 +0000
+Message-ID: <20344ad5-0b06-4cb7-bb82-240ec14d04b2@amlogic.com>
+Date: Tue, 8 Dec 2026 11:17:01 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC RFT v3 06/13] clk: meson: c3: Model the PLL
+ pre-divider as a divider clock
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-6-f85a4460fd80@amlogic.com>
+ <179631186463.3767986.6102748928711133805.b4-review@b4>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <179631186463.3767986.6102748928711133805.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SG2P153CA0034.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::21)
+ To KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -49,596 +102,121 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v17 7/9] clk: realtek: Add RTD1625-CRT clock controller
- driver
-From: Brian Masney <masneyb@kernel.org>
-To: Yu-Chun Lin <eleanor.lin@realtek.com>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- cylee12@realtek.com, afaerber@suse.com, jyanchou@realtek.com, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-realtek-soc@lists.infradead.org, james.tai@realtek.com, 
- cy.huang@realtek.com, stanley_chang@realtek.com, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261124023558.4088635-8-eleanor.lin@realtek.com>
-References: <20261124023558.4088635-1-eleanor.lin@realtek.com>
- <20261124023558.4088635-8-eleanor.lin@realtek.com>
-Date: Mon, 07 Dec 2026 21:43:28 -0500
-Message-Id: <179669780803.76296.4972159560624106692.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=22113; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=J43pZvo4ZMMfYWmg7PX05C2wjil+xjxGsdrX9/UH2BY=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF867pz46SCJ045b/axGlnSkR5DLVWhlWFvbz/hcvuM
- 3835+6DHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEzEcisjw10lyzl/Q9Z2n37z
- 3vaX1oG9Al3dq9NOdi99ueDN9XjV3kWMDK+kKq58Nmp67Pmtvjy19KxHQPVKtV9H7j1YPUFsZ//
- JMH4A
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|TYZPR03MB8243:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fddc292a-974f-4ffd-ab04-11c37a088a9b
+request-id: b469d95a-ff82-4c2e-047d-08df54d9baf0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|4143699003|11063799006|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|261026121527099003|261022075727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	fUrTS3wsURvExyBh1Nt7veSVLEcem6Es86vyI1B+scy4EqAOIcadYvRg63xFGyqn/JBwWiiW87uvmfo00meDHP1/fNZhwzjrE1Wus3O/AIf1zRdO3OSRsWuOTsVOT6HuVS5RCpDFkdYh+8usNJXY6nBNvzK5gBUAOlLd/Dt/9tHm0G6vq+KjAD+zdoZ0p9cejOPhFY8nFVjUg+bt7CUGW8zIm90q49+3DjUvVI2RmDaKt5hsxBPkXDzlpwvJK+rDgrbGNQHssjQO68kqLKzXbYZQgjbhfRtsRhmBkKWCFlTSK1OtPO0AWGL5E6HlUjJDMiut9HhnDSEMhsPd/AIkOR+6D1aIyNai69G3AwB4isj6USLA5wqYsAuR0K24qYQpIgMaGVYvYn97eXiOsPLVZ6h98H2Vt6YmLcYJWoU/1ohoZZR2a8B4NI8It7PfXZcKnYs3SJkEeBKgjn/0P8u1XM7Gv9511rSweJ1xnMYXpkS1TsPAht+i4OmxNVzp4btzO0gnn12iXIXU50S3ybbtz5ZPfiz8+FuEgRI7SK2sI8G2INmdeTy3NCQpLVg9Ny4ghJvYbtmnpLWgOtVMI5QwSQ+WGuQ0n/HwhPGVTCypAFE3jJJtZw2U4tfuWH1v/D3Y3Y52RFCz+LBXa2Qm0dxuqyOZslOkkovddmFsm6Lsmig=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TVlsU1ptby9KNS9kakVTdlBMazRlRkluY0FLZWFlYi9DT280UjUvVkxrMGYz?=
+ =?utf-8?B?VFFZd2FVei9RS0RVMDM5U2M1NDJFemc0OXlUZ0UwSVExMFRvR295WkJiVndY?=
+ =?utf-8?B?V0czekEwMW9kOTBPd3hkSHBacFd2SnJmSUZRTHdTU1g5MnJrQUdoaWR2U2Yy?=
+ =?utf-8?B?NlVlVDYzam9mNmIveDN4eWhmTjlOZ25FZ1hZbmpVSVFibGJ1eVUvd3lhMWRQ?=
+ =?utf-8?B?aHNqVzFXd2RiYUZZVngrMElTeG5VNFpLOUx2UGdwRUlKMnFVL0Vob082cWVm?=
+ =?utf-8?B?bjlkMXByV3dPY3piWU9IY1l0NDNVbjgrdzM0anl6K1hyaGxrbmszQU5NMWND?=
+ =?utf-8?B?YjlnQnJsRVBDcnFXU0x3TGZ6b2VnNUZ6MVB4SkVURzB6SVhnWnJUYVIrN01a?=
+ =?utf-8?B?YTBGN21KSWVwWVB6WjducnpFTXprdm5MREVaditHclVLaWUyU2oxK3ZIL0Zn?=
+ =?utf-8?B?Nm9JR0o4SmlZREVMb0trbXh1amwvT1k2bHk3QXo5WWFxZG1YMDJ0NjZUdDlQ?=
+ =?utf-8?B?ZWJMVUI2c1JPY1REYmtBdFdCRDdWTnRCUG5yRWNvazUxSGlOUE5uSXJCOFNu?=
+ =?utf-8?B?WjB6NEs3UW5kN0pXNXVCYXVpYTB4L3plS3lCYjQzQ1Z5NTh1MWFoaDBBWEpM?=
+ =?utf-8?B?bEFQT1VNNUEvK2xRK0N5ckxEOEpmdGoydHVLS0tXUVZ5TUNPcHNFeFRJTzBS?=
+ =?utf-8?B?a21vRStQdllLNWg1SG9FTVBwTEhZRFV1OC8vM2xlVkNqWGNKWmNqZGhZYlEw?=
+ =?utf-8?B?OW54L3ZBUFV5b0IycUlhODRBV1dCQTROcWFHZmlBWW9mN2ZpZTJXMzM4WGh6?=
+ =?utf-8?B?VVpqQzcxWTFGOHo3eHh2b1EwclZ2VzdwRkZEUVFyNGdCbTJSbkdGY0dxVWdU?=
+ =?utf-8?B?Z25URm1HR0s2bGlPRS9YdElpWjRIdXJsRTl2ZDZQWWlvMzhwa1ZGMER5dFZp?=
+ =?utf-8?B?WHZjdnd1REM3ak9Pb29TNG9CNUZKZ0UwSW9Lc0R2K29Kak0zRk5ZZkdFdG4y?=
+ =?utf-8?B?cXBsTTlJTUxCSXd2UnhOK0R4OWhZazdOakdKcHFpaUJoSytoSzlmZSt5ZHl0?=
+ =?utf-8?B?ZnR0NGpKU1llUzl0TDlLVVpUTDQzdElyOUdxeE40dTN0TnY5TjJtdXE1Vnh6?=
+ =?utf-8?B?UDdKVWJBTzcxcXU4WlExd3o1SmF1QkZsdlZWWHZqUHRYRzc5M0RrVzdNWUlT?=
+ =?utf-8?B?NzBjR1dqMUJ6T1o1ZHk1V3IrV0kvOU9LMEp1QjZIeDNCbkZROXJ1MENqdWV3?=
+ =?utf-8?B?Q0I0Vk9mM1o0bVRub2xHekxXL2FIa09wMUdPdVU4Q2taRFZSMGczZ09tNmlQ?=
+ =?utf-8?B?YURoenpmc0F2TGh2dnRsTHg3UCtFdG9VWkRwWDhGQzF2ZGFhZFdWVUdRamRs?=
+ =?utf-8?B?OHFOWms3S1hLdnVjR2lxVTMxTDhZSGR4TGZhQzNqR1dtOStDWEp6MGdrdjl5?=
+ =?utf-8?B?SGNaSGhmdmYrcVBOc1R5bHErMm9UeXpjZ0NmRDc4dkVldUVoLy9JRTlsaVhF?=
+ =?utf-8?B?OTYrVG5sY2VvWHIrRjlXdGZxdHd2KytSQzBCVU1sekM5RlJ5NElIVmdOUzJt?=
+ =?utf-8?B?VTdwemdSeHkzSTg4YWkwR3JJMElLcVZBVERiMU5taGNMTUxVemVBWllGaEVJ?=
+ =?utf-8?B?ZzdvZVJBTkhVemlkcEZ4dTFTT0E0UStmVVAwK2UwaDRtSFUwYzdOa3FKWVRu?=
+ =?utf-8?B?REgxRzg0NXBQSlp3ZDV2TXZqaTArdVlES2J2S2YrWis2cUhlRFBFVkw3WU9w?=
+ =?utf-8?B?UXQxYjg0UHY4c2lrL1NPL011SFlnTFIxU3Yzb2laS3ZyTDA2cFlJcmZEdHdm?=
+ =?utf-8?B?YjVmZEZrWW1oQzZ4eHFxZnpFMnZ6bXhxamFsbnkzczRvQUtYNGZkTGRreFpY?=
+ =?utf-8?B?TGx5d0JFK2pjM1g2Um5iYjMyRTBlTzV1a1RhUUpTSm5iUmhaZ05NSVBsdStB?=
+ =?utf-8?B?M3dPVGJ6dWFkeGJYNkhyN0FvRjVMMzlnSXMxZ2xKaHpwT0V5dTZ0aXI1eTR0?=
+ =?utf-8?B?MktuZHpPR1N3bldhTE5GcFZwaUNFM04vK0FjL1dWbnJGZng0V3JDL2FmeW9j?=
+ =?utf-8?B?UnJFSnJDcVRBRXJjODNadVVuTmlqcnVWN1lHaXJVbml3YmJNdDlVbHQ1TE1t?=
+ =?utf-8?B?Zk9tMmRsL0xueGFGYXphZEtkbVY1dEEzZ1M1T2x2Y3Vsc0hlbytDNkdvdWsv?=
+ =?utf-8?B?OTJoWXgxY3dvVEpmUFJ5UzVMeEJXM200UVlUZUJPM0Fmd3h1bWpTRkpFRzRD?=
+ =?utf-8?B?Z3p0d3QzUWVBQ2tHN090MjQ5MmhVSE5xTkhRNE9VMlRkMlFMeWYrMmFTZWpT?=
+ =?utf-8?B?RUhFNjFBTmNUZDFoOXJ5ZHB2WTFuM0w4RTNHQTJJUUxWeXlQUWdzdz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b469d95a-ff82-4c2e-047d-08df54d9baf0
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 03:17:03.2582
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Rhs9a0zh+39ySB2Za2bl82CWM+ESO9IrQP4FfaJXPq1SYY0gjKOeKXo130ajERI9++HxsL74Cd54ISesehOzUQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB8243
 
-Hi Yu-Chun,
 
-> Add support for the CRT (Clock, Reset, and Test) domain clock controller
-> on the Realtek RTD1625 SoC. This driver provides essential clock sources
-> (including PLLs), gating, and multiplexing functionalities for the
-> platform's peripherals.
-> 
-> Because the reset controller shares the same register space with this
-> CRT clock controller, this driver also acts as the parent device and
-> registers the reset controller as an auxiliary device on the auxiliary
-> bus.
-> 
-> Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
-> Co-developed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
-> Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
-> ---
-> Changes in v17:
-> - Add '.suppress_bind_attrs = true'
-> ---
->  drivers/clk/realtek/Kconfig           |  14 +
->  drivers/clk/realtek/Makefile          |   1 +
->  drivers/clk/realtek/clk-rtd1625-crt.c | 859 ++++++++++++++++++++++++++
->  3 files changed, 874 insertions(+)
->  create mode 100644 drivers/clk/realtek/clk-rtd1625-crt.c
+On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+>> The pre-divider is currently described by a dedicated n parameter,
+>> although it is a plain divider between the input clock and the DCO.
+>>
+>> Model it as a regular divider clock and make it the parent of the DCO.
+>>
+>> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+>> ---
+>>   drivers/clk/meson/c3-pll.c | 97 ++++++++++++++++++++++++++++++++++++----------
+>>   1 file changed, 76 insertions(+), 21 deletions(-)
+>>
+>> diff --git a/drivers/clk/meson/c3-pll.c b/drivers/clk/meson/c3-pll.c
+>> index dd047d17488c..984f43f1c76c 100644
+>> --- a/drivers/clk/meson/c3-pll.c
+>> +++ b/drivers/clk/meson/c3-pll.c
+>> @@ -230,6 +230,34 @@ static struct clk_regmap c3_fclk_div7 = {
+>>        },
+>>   };
+>>
+>> +/* Force the pre-divider at 1 to minimize PLL jitter */
+>> +static const struct clk_div_table c3_pll_prediv_div_table[] = {
+>> +     { .val = 1, .div = 1 },
+>> +     { /* sentinel */ }
+>> +};
+>> +
+>> +static struct clk_regmap c3_gp0_prediv = {
+>> +     .data = &(struct clk_regmap_div_data) {
+>> +             .offset = ANACTRL_GP0PLL_CTRL0,
+>> +             .shift  = 10,
+>> +             .width  = 5,
+>> +             .table  = c3_pll_prediv_div_table,
+>> +             /*
+>> +              * CLK_DIVIDER_INVALID_ZERO to report 0 Hz during registration.
+>> +              * The same applies below.
+>> +              */
+> Paraphrasing the flag doc. useless
+
+
+Ok, I will drop the comments for 'CLK_DIVIDER_INVALID_ZERO'.
+
+And the same applies to the other SoCs.
+
 >
-> diff --git a/drivers/clk/realtek/Kconfig b/drivers/clk/realtek/Kconfig
-> index f3197031f753..7d5b13e32914 100644
-> --- a/drivers/clk/realtek/Kconfig
-> +++ b/drivers/clk/realtek/Kconfig
-> @@ -22,4 +22,18 @@ config RTK_CLK_COMMON
->  config RTK_CLK_PLL_MMC
->  	bool
->  
-> +config CLK_RTD1625
-> +	tristate "RTD1625 Clock Controller"
-> +	select RTK_CLK_COMMON
-> +	select RTK_CLK_PLL_MMC
-> +	help
-> +	  Support for the clock controller on Realtek RTD1625 SoCs.
-> +
-> +	  This driver provides clock sources, gating, multiplexing, and
-> +	  (via an auxiliary device) reset control for peripherals on the
-> +	  RTD1625 platform.
-> +
-> +	  Say Y here if your system is based on the RTD1625 and you need
-> +	  its peripheral devices to function.
-> +
->  endif
-> diff --git a/drivers/clk/realtek/Makefile b/drivers/clk/realtek/Makefile
-> index 5fefe9bf901f..dd4c667e9808 100644
-> --- a/drivers/clk/realtek/Makefile
-> +++ b/drivers/clk/realtek/Makefile
-> @@ -8,3 +8,4 @@ clk-rtk-y += clk-regmap-pll.o
->  clk-rtk-y += freq_table.o
->  
->  clk-rtk-$(CONFIG_RTK_CLK_PLL_MMC) += clk-regmap-pll-mmc.o
-> +obj-$(CONFIG_CLK_RTD1625) += clk-rtd1625-crt.o
-> diff --git a/drivers/clk/realtek/clk-rtd1625-crt.c b/drivers/clk/realtek/clk-rtd1625-crt.c
-> new file mode 100644
-> index 000000000000..46a06f196a8e
-> --- /dev/null
-> +++ b/drivers/clk/realtek/clk-rtd1625-crt.c
-> @@ -0,0 +1,859 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (C) 2022-2026 Realtek Semiconductor Corporation
-> + * Author: Cheng-Yu Lee <cylee12@realtek.com>
-> + */
-> +
-> +#include <dt-bindings/clock/realtek,rtd1625-clk.h>
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include "clk-regmap-gate.h"
-> +#include "clk-regmap-mux.h"
-> +#include "clk-regmap-pll.h"
-> +#include "clk-regmap-pll-mmc.h"
-> +
-> +#define RTD1625_CRT_CLK_MAX	174
-> +
-> +#define RTD1625_REG_PLL_ACPU1			0x10c
-> +#define RTD1625_REG_PLL_ACPU2			0x110
-> +#define RTD1625_REG_PLL_SSC_DIG_ACPU0		0x5c0
-> +#define RTD1625_REG_PLL_SSC_DIG_ACPU1		0x5c4
-> +#define RTD1625_REG_PLL_SSC_DIG_ACPU2		0x5c8
-> +#define RTD1625_REG_PLL_SSC_DIG_ACPU_DBG2	0x5dc
-> +
-> +#define RTD1625_REG_PLL_VE1_1			0x114
-> +#define RTD1625_REG_PLL_VE1_2			0x118
-> +#define RTD1625_REG_PLL_SSC_DIG_VE1_0		0x580
-> +#define RTD1625_REG_PLL_SSC_DIG_VE1_1		0x584
-> +#define RTD1625_REG_PLL_SSC_DIG_VE1_2		0x588
-> +#define RTD1625_REG_PLL_SSC_DIG_VE1_DBG2	0x59c
-> +
-> +#define RTD1625_REG_PLL_GPU1			0x1c0
-> +#define RTD1625_REG_PLL_GPU2			0x1c4
-> +#define RTD1625_REG_PLL_SSC_DIG_GPU0		0x5a0
-> +#define RTD1625_REG_PLL_SSC_DIG_GPU1		0x5a4
-> +#define RTD1625_REG_PLL_SSC_DIG_GPU2		0x5a8
-> +#define RTD1625_REG_PLL_SSC_DIG_GPU_DBG2	0x5bc
-> +
-> +#define RTD1625_REG_PLL_NPU1			0x1c8
-> +#define RTD1625_REG_PLL_NPU2			0x1cc
-> +#define RTD1625_REG_PLL_SSC_DIG_NPU0		0x800
-> +#define RTD1625_REG_PLL_SSC_DIG_NPU1		0x804
-> +#define RTD1625_REG_PLL_SSC_DIG_NPU2		0x808
-> +#define RTD1625_REG_PLL_SSC_DIG_NPU_DBG2	0x81c
-> +
-> +#define RTD1625_REG_PLL_VE2_1			0x1d0
-> +#define RTD1625_REG_PLL_VE2_2			0x1d4
-> +#define RTD1625_REG_PLL_SSC_DIG_VE2_0		0x5e0
-> +#define RTD1625_REG_PLL_SSC_DIG_VE2_1		0x5e4
-> +#define RTD1625_REG_PLL_SSC_DIG_VE2_2		0x5e8
-> +#define RTD1625_REG_PLL_SSC_DIG_VE2_DBG2	0x5fc
-> +
-> +#define RTD1625_REG_PLL_HIFI1			0x1d8
-> +#define RTD1625_REG_PLL_HIFI2			0x1dc
-> +#define RTD1625_REG_PLL_SSC_DIG_HIFI0		0x6e0
-> +#define RTD1625_REG_PLL_SSC_DIG_HIFI1		0x6e4
-> +#define RTD1625_REG_PLL_SSC_DIG_HIFI2		0x6e8
-> +#define RTD1625_REG_PLL_SSC_DIG_HIFI_DBG2	0x6fc
-> +
-> +#define RTD1625_REG_PLL_BUS1	0x524
-> +
-> +#define RTD1625_REG_PLL_VODMA1	0x260
-> +
-> +#define RTD1625_REG_PLL_SSC_DIG_DDSA1	0x564
-> +
-> +#define RTD1625_REG_PLL_SSC_DIG_DCSB1	0x544
-> +
-> +#define FREQ_NF_MASK     0x7ffff
-> +#define FREQ_NF(_r, _nf) {.rate = _r, .val = (_nf),}
-> +
-> +#define FREQ_MNO_MASK            (GENMASK(11, 4) | GENMASK(13, 12) | GENMASK(19, 17))
-> +#define FREQ_MNO(_r, _m, _n, _o) { .rate = (_r), .val = ((_m) << 4) | \
-> +				 ((_n) << 12) | ((_o) << 17), }
-> +
-> +static const struct rtk_freq_table acpu_tbl[] = {
-> +	FREQ_NF(513000000, 0x11000),
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static const struct rtk_freq_table ve_tbl[] = {
-> +	FREQ_NF(553500000, 0x12800),
-> +	FREQ_NF(661500000, 0x16800),
-> +	FREQ_NF(688500000, 0x17800),
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static const struct rtk_freq_table bus_tbl[] = {
-> +	FREQ_NF(513000000, 0x11000),
-> +	FREQ_NF(540000000, 0x12000),
-> +	FREQ_NF(553500000, 0x12800),
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static const struct rtk_freq_table ddsa_tbl[] = {
-> +	FREQ_NF(432000000, 0xe000),
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static const struct rtk_freq_table gpu_tbl[] = {
-> +	FREQ_NF(405000000, 0xd000),
-> +	FREQ_NF(540000000, 0x12000),
-> +	FREQ_NF(661500000, 0x16800),
-> +	FREQ_NF(729000000, 0x19000),
-> +	FREQ_NF(810000000, 0x1c000),
-> +	FREQ_NF(850500000, 0x1d800),
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static const struct rtk_freq_table hifi_tbl[] = {
-> +	FREQ_NF(756000000, 0x1a000),
-> +	FREQ_NF(810000000, 0x1c000),
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static const struct rtk_freq_table npu_tbl[] = {
-> +	FREQ_NF(661500000, 0x16800),
-> +	FREQ_NF(729000000, 0x19000),
-> +	FREQ_NF(810000000, 0x1c000),
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static const struct reg_sequence pll_acpu_seq_power_on[] = {
-> +	{RTD1625_REG_PLL_ACPU2,         0x5},
-> +	{RTD1625_REG_PLL_ACPU2,         0x7},
-> +	{RTD1625_REG_PLL_ACPU1,         0x54000},
-> +	{RTD1625_REG_PLL_SSC_DIG_ACPU2, 0x1e1f8e},
-> +	{RTD1625_REG_PLL_SSC_DIG_ACPU0, 0x4},
-> +	{RTD1625_REG_PLL_SSC_DIG_ACPU0, 0x5, 200},
+> Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+>
+> --
+> Jerome
 
-Since you have a 200 us delay here, and this is a MMIO-backed regmap,
-and it's going to sleep while holding a spinlock, and can_sleep is not
-set.
+--
 
-I see a 200 us delay at various sequences. Instead of can_sleep, it
-would be better to split the sequences at the 200 us sleep, and just
-sleep inside the prepare function. That way the MMIO operation can keep
-the fast path with the spinlock.
+Jian
 
-> +	{RTD1625_REG_PLL_ACPU2,         0x3},
-> +};
-> +
-> +static const struct reg_sequence pll_acpu_seq_power_off[] = {
-> +	{RTD1625_REG_PLL_ACPU2,         0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_acpu_seq_pre_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_ACPU0, 0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_acpu_seq_post_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_ACPU0, 0x5},
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_acpu = {
-> +	.clkr.hw.init          = CLK_HW_INIT_FW_NAME("pll_acpu", "osc27m", &rtk_clk_pll_ops,
-> +						     CLK_GET_RATE_NOCACHE),
-
-Add a comment to document why CLK_GET_RATE_NOCACHE is used here, and the
-other places.
-
-> +	.seq_power_on          = pll_acpu_seq_power_on,
-> +	.num_seq_power_on      = ARRAY_SIZE(pll_acpu_seq_power_on),
-> +	.seq_power_off         = pll_acpu_seq_power_off,
-> +	.num_seq_power_off     = ARRAY_SIZE(pll_acpu_seq_power_off),
-> +	.seq_pre_set_freq      = pll_acpu_seq_pre_set_freq,
-> +	.num_seq_pre_set_freq  = ARRAY_SIZE(pll_acpu_seq_pre_set_freq),
-> +	.seq_post_set_freq     = pll_acpu_seq_post_set_freq,
-> +	.num_seq_post_set_freq = ARRAY_SIZE(pll_acpu_seq_post_set_freq),
-> +	.freq_reg              = RTD1625_REG_PLL_SSC_DIG_ACPU1,
-> +	.freq_tbl              = acpu_tbl,
-> +	.freq_mask             = FREQ_NF_MASK,
-> +	.freq_ready_reg        = RTD1625_REG_PLL_SSC_DIG_ACPU_DBG2,
-> +	.freq_ready_mask       = BIT(20),
-> +	.freq_ready_val        = BIT(20),
-> +	.power_reg             = RTD1625_REG_PLL_ACPU2,
-> +	.power_mask            = 0x7,
-> +	.power_val_on          = 0x3,
-> +	.expected_parent_rate  = 27000000,
-> +};
-> +
-> +static const struct reg_sequence pll_ve1_seq_power_on[] = {
-> +	{RTD1625_REG_PLL_VE1_2,         0x5},
-> +	{RTD1625_REG_PLL_VE1_2,         0x7},
-> +	{RTD1625_REG_PLL_VE1_1,         0x54000},
-> +	{RTD1625_REG_PLL_SSC_DIG_VE1_0, 0x4},
-> +	{RTD1625_REG_PLL_SSC_DIG_VE1_0, 0x5, 200},
-> +	{RTD1625_REG_PLL_VE1_2,         0x3},
-> +};
-> +
-> +static const struct reg_sequence pll_ve1_seq_power_off[] = {
-> +	{RTD1625_REG_PLL_VE1_2,         0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_ve1_seq_pre_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_VE1_0, 0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_ve1_seq_post_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_VE1_0, 0x5},
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_ve1 = {
-> +	.clkr.hw.init          = CLK_HW_INIT_FW_NAME("pll_ve1", "osc27m", &rtk_clk_pll_ops,
-> +						     CLK_GET_RATE_NOCACHE),
-> +	.seq_power_on          = pll_ve1_seq_power_on,
-> +	.num_seq_power_on      = ARRAY_SIZE(pll_ve1_seq_power_on),
-> +	.seq_power_off         = pll_ve1_seq_power_off,
-> +	.num_seq_power_off     = ARRAY_SIZE(pll_ve1_seq_power_off),
-> +	.seq_pre_set_freq      = pll_ve1_seq_pre_set_freq,
-> +	.num_seq_pre_set_freq  = ARRAY_SIZE(pll_ve1_seq_pre_set_freq),
-> +	.seq_post_set_freq     = pll_ve1_seq_post_set_freq,
-> +	.num_seq_post_set_freq = ARRAY_SIZE(pll_ve1_seq_post_set_freq),
-> +	.freq_reg              = RTD1625_REG_PLL_SSC_DIG_VE1_1,
-> +	.freq_tbl              = ve_tbl,
-> +	.freq_mask             = FREQ_NF_MASK,
-> +	.freq_ready_reg        = RTD1625_REG_PLL_SSC_DIG_VE1_DBG2,
-> +	.freq_ready_mask       = BIT(20),
-> +	.freq_ready_val        = BIT(20),
-> +	.power_reg             = RTD1625_REG_PLL_VE1_2,
-> +	.power_mask            = 0x7,
-> +	.power_val_on          = 0x3,
-> +	.expected_parent_rate  = 27000000,
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_ddsa = {
-> +	.clkr.hw.init = CLK_HW_INIT_FW_NAME("pll_ddsa", "osc27m", &rtk_clk_pll_ro_ops,
-> +					    CLK_GET_RATE_NOCACHE),
-> +	.freq_reg     = RTD1625_REG_PLL_SSC_DIG_DDSA1,
-> +	.freq_tbl     = ddsa_tbl,
-> +	.freq_mask    = FREQ_NF_MASK,
-> +};
-> +
-> +static CLK_FIXED_FACTOR_HW(clk_ddsa_div4, "clk_ddsa_div4",
-> +			   &__rtk_clk_regmap_pll_hw(&pll_ddsa), 4, 1, 0);
-> +
-> +static struct rtk_clk_regmap_pll pll_bus = {
-> +	.clkr.hw.init = CLK_HW_INIT_FW_NAME("pll_bus", "osc27m", &rtk_clk_pll_ro_ops,
-> +					    CLK_GET_RATE_NOCACHE),
-> +	.freq_reg     = RTD1625_REG_PLL_BUS1,
-> +	.freq_tbl     = bus_tbl,
-> +	.freq_mask    = FREQ_NF_MASK,
-> +};
-> +
-> +static CLK_FIXED_FACTOR_HW(clk_sys, "clk_sys",  &__rtk_clk_regmap_pll_hw(&pll_bus), 2, 1, 0);
-> +
-> +static struct rtk_clk_regmap_pll pll_dcsb = {
-> +	.clkr.hw.init = CLK_HW_INIT_FW_NAME("pll_dcsb", "osc27m", &rtk_clk_pll_ro_ops,
-> +					    CLK_GET_RATE_NOCACHE),
-> +	.freq_reg     = RTD1625_REG_PLL_SSC_DIG_DCSB1,
-> +	.freq_tbl     = bus_tbl,
-> +	.freq_mask    = FREQ_NF_MASK,
-> +};
-> +
-> +static CLK_FIXED_FACTOR_HW(clk_sysh, "clk_sysh",  &__rtk_clk_regmap_pll_hw(&pll_dcsb), 1, 1, 0);
-> +
-> +/* PLL VODMA: read-only, frequency is set by boot code; M/N/O from register */
-> +static const struct rtk_freq_table pll_vodma_tbl[] = {
-> +	FREQ_MNO(607500000, 0x29, 0x1, 0x0),	/* adjustment */
-> +	FREQ_MNO(634500000, 0x2b, 0x1, 0x0),	/* default target */
-> +	FREQ_TABLE_END
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_vodma = {
-> +	.clkr.hw.init = CLK_HW_INIT_FW_NAME("pll_vodma", "osc27m", &rtk_clk_pll_ro_ops,
-> +					    CLK_GET_RATE_NOCACHE),
-> +	.freq_reg     = RTD1625_REG_PLL_VODMA1,
-> +	.freq_tbl     = pll_vodma_tbl,
-> +	.freq_mask    = FREQ_MNO_MASK,
-> +};
-> +
-> +static const struct reg_sequence pll_gpu_seq_power_on[] = {
-> +	{RTD1625_REG_PLL_GPU2,         0x5},
-> +	{RTD1625_REG_PLL_GPU2,         0x7},
-> +	{RTD1625_REG_PLL_GPU1,         0x54000},
-> +	{RTD1625_REG_PLL_SSC_DIG_GPU0, 0x4},
-> +	{RTD1625_REG_PLL_SSC_DIG_GPU0, 0x5, 200},
-> +	{RTD1625_REG_PLL_GPU2,         0x3},
-> +};
-> +
-> +static const struct reg_sequence pll_gpu_seq_power_off[] = {
-> +	{RTD1625_REG_PLL_GPU2,         0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_gpu_seq_pre_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_GPU0, 0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_gpu_seq_post_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_GPU0, 0x5},
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_gpu = {
-> +	.clkr.hw.init          = CLK_HW_INIT_FW_NAME("pll_gpu", "osc27m", &rtk_clk_pll_ops,
-> +						     CLK_GET_RATE_NOCACHE),
-> +	.seq_power_on          = pll_gpu_seq_power_on,
-> +	.num_seq_power_on      = ARRAY_SIZE(pll_gpu_seq_power_on),
-> +	.seq_power_off         = pll_gpu_seq_power_off,
-> +	.num_seq_power_off     = ARRAY_SIZE(pll_gpu_seq_power_off),
-> +	.seq_pre_set_freq      = pll_gpu_seq_pre_set_freq,
-> +	.num_seq_pre_set_freq  = ARRAY_SIZE(pll_gpu_seq_pre_set_freq),
-> +	.seq_post_set_freq     = pll_gpu_seq_post_set_freq,
-> +	.num_seq_post_set_freq = ARRAY_SIZE(pll_gpu_seq_post_set_freq),
-> +	.freq_reg              = RTD1625_REG_PLL_SSC_DIG_GPU1,
-> +	.freq_tbl              = gpu_tbl,
-> +	.freq_mask             = FREQ_NF_MASK,
-> +	.freq_ready_reg        = RTD1625_REG_PLL_SSC_DIG_GPU_DBG2,
-> +	.freq_ready_mask       = BIT(20),
-> +	.freq_ready_val        = BIT(20),
-> +	.power_reg             = RTD1625_REG_PLL_GPU2,
-> +	.power_mask            = 0x7,
-> +	.power_val_on          = 0x3,
-> +	.expected_parent_rate  = 27000000,
-> +};
-> +
-> +static const struct reg_sequence pll_npu_seq_power_on[] = {
-> +	{RTD1625_REG_PLL_NPU2,         0x5},
-> +	{RTD1625_REG_PLL_NPU2,         0x7},
-> +	{RTD1625_REG_PLL_NPU1,         0x54000},
-> +	{RTD1625_REG_PLL_SSC_DIG_NPU0, 0x4},
-> +	{RTD1625_REG_PLL_SSC_DIG_NPU0, 0x5, 200},
-> +	{RTD1625_REG_PLL_NPU2,         0x3},
-> +};
-> +
-> +static const struct reg_sequence pll_npu_seq_power_off[] = {
-> +	{RTD1625_REG_PLL_NPU2,         0x4},
-> +	{RTD1625_REG_PLL_NPU1,         0x54010},
-> +};
-> +
-> +static const struct reg_sequence pll_npu_seq_pre_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_NPU0, 0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_npu_seq_post_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_NPU0, 0x5},
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_npu = {
-> +	.clkr.hw.init          = CLK_HW_INIT_FW_NAME("pll_npu", "osc27m", &rtk_clk_pll_ops,
-> +						     CLK_GET_RATE_NOCACHE),
-> +	.seq_power_on          = pll_npu_seq_power_on,
-> +	.num_seq_power_on      = ARRAY_SIZE(pll_npu_seq_power_on),
-> +	.seq_power_off         = pll_npu_seq_power_off,
-> +	.num_seq_power_off     = ARRAY_SIZE(pll_npu_seq_power_off),
-> +	.seq_pre_set_freq      = pll_npu_seq_pre_set_freq,
-> +	.num_seq_pre_set_freq  = ARRAY_SIZE(pll_npu_seq_pre_set_freq),
-> +	.seq_post_set_freq     = pll_npu_seq_post_set_freq,
-> +	.num_seq_post_set_freq = ARRAY_SIZE(pll_npu_seq_post_set_freq),
-> +	.freq_reg              = RTD1625_REG_PLL_SSC_DIG_NPU1,
-> +	.freq_tbl              = npu_tbl,
-> +	.freq_mask             = FREQ_NF_MASK,
-> +	.freq_ready_reg        = RTD1625_REG_PLL_SSC_DIG_NPU_DBG2,
-> +	.freq_ready_mask       = BIT(20),
-> +	.freq_ready_val        = BIT(20),
-> +	.power_reg             = RTD1625_REG_PLL_NPU2,
-> +	.power_mask            = 0x7,
-> +	.power_val_on          = 0x3,
-> +	.expected_parent_rate  = 27000000,
-> +};
-> +
-> +static CLK_FIXED_FACTOR_HW(clk_npu, "clk_npu", &__rtk_clk_regmap_pll_hw(&pll_npu), 1, 1,
-> +			   CLK_SET_RATE_PARENT);
-> +static CLK_FIXED_FACTOR_HW(clk_npu_mipi_csi, "clk_npu_mipi_csi",
-> +			   &__rtk_clk_regmap_pll_hw(&pll_npu), 1, 1, CLK_SET_RATE_PARENT);
-> +
-> +static const struct reg_sequence pll_ve2_seq_power_on[] = {
-> +	{RTD1625_REG_PLL_VE2_2,         0x5},
-> +	{RTD1625_REG_PLL_VE2_2,         0x7},
-> +	{RTD1625_REG_PLL_VE2_1,         0x54000},
-> +	{RTD1625_REG_PLL_SSC_DIG_VE2_0, 0x4},
-> +	{RTD1625_REG_PLL_SSC_DIG_VE2_0, 0x5, 200},
-> +	{RTD1625_REG_PLL_VE2_2,         0x3},
-> +};
-> +
-> +static const struct reg_sequence pll_ve2_seq_power_off[] = {
-> +	{RTD1625_REG_PLL_VE2_2,         0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_ve2_seq_pre_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_VE2_0, 0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_ve2_seq_post_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_VE2_0, 0x5},
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_ve2 = {
-> +	.clkr.hw.init          = CLK_HW_INIT_FW_NAME("pll_ve2", "osc27m", &rtk_clk_pll_ops,
-> +						     CLK_GET_RATE_NOCACHE),
-> +	.seq_power_on          = pll_ve2_seq_power_on,
-> +	.num_seq_power_on      = ARRAY_SIZE(pll_ve2_seq_power_on),
-> +	.seq_power_off         = pll_ve2_seq_power_off,
-> +	.num_seq_power_off     = ARRAY_SIZE(pll_ve2_seq_power_off),
-> +	.seq_pre_set_freq      = pll_ve2_seq_pre_set_freq,
-> +	.num_seq_pre_set_freq  = ARRAY_SIZE(pll_ve2_seq_pre_set_freq),
-> +	.seq_post_set_freq     = pll_ve2_seq_post_set_freq,
-> +	.num_seq_post_set_freq = ARRAY_SIZE(pll_ve2_seq_post_set_freq),
-> +	.freq_reg              = RTD1625_REG_PLL_SSC_DIG_VE2_1,
-> +	.freq_tbl              = ve_tbl,
-> +	.freq_mask             = FREQ_NF_MASK,
-> +	.freq_ready_reg        = RTD1625_REG_PLL_SSC_DIG_VE2_DBG2,
-> +	.freq_ready_mask       = BIT(20),
-> +	.freq_ready_val        = BIT(20),
-> +	.power_reg             = RTD1625_REG_PLL_VE2_2,
-> +	.power_mask            = 0x7,
-> +	.power_val_on          = 0x3,
-> +	.expected_parent_rate  = 27000000,
-> +};
-> +
-> +static const struct reg_sequence pll_hifi_seq_power_on[] = {
-> +	{RTD1625_REG_PLL_HIFI2,         0x5},
-> +	{RTD1625_REG_PLL_HIFI2,         0x7},
-> +	{RTD1625_REG_PLL_HIFI1,         0x54000},
-> +	{RTD1625_REG_PLL_SSC_DIG_HIFI0, 0x4},
-> +	{RTD1625_REG_PLL_SSC_DIG_HIFI0, 0x5, 200},
-> +	{RTD1625_REG_PLL_HIFI2,         0x3},
-> +};
-> +
-> +static const struct reg_sequence pll_hifi_seq_power_off[] = {
-> +	{RTD1625_REG_PLL_HIFI2,         0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_hifi_seq_pre_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_HIFI0, 0x4},
-> +};
-> +
-> +static const struct reg_sequence pll_hifi_seq_post_set_freq[] = {
-> +	{RTD1625_REG_PLL_SSC_DIG_HIFI0, 0x5},
-> +};
-> +
-> +static struct rtk_clk_regmap_pll pll_hifi = {
-> +	.clkr.hw.init          = CLK_HW_INIT_FW_NAME("pll_hifi", "osc27m", &rtk_clk_pll_ops,
-> +						     CLK_GET_RATE_NOCACHE),
-> +	.seq_power_on          = pll_hifi_seq_power_on,
-> +	.num_seq_power_on      = ARRAY_SIZE(pll_hifi_seq_power_on),
-> +	.seq_power_off         = pll_hifi_seq_power_off,
-> +	.num_seq_power_off     = ARRAY_SIZE(pll_hifi_seq_power_off),
-> +	.seq_pre_set_freq      = pll_hifi_seq_pre_set_freq,
-> +	.num_seq_pre_set_freq  = ARRAY_SIZE(pll_hifi_seq_pre_set_freq),
-> +	.seq_post_set_freq     = pll_hifi_seq_post_set_freq,
-> +	.num_seq_post_set_freq = ARRAY_SIZE(pll_hifi_seq_post_set_freq),
-> +	.freq_reg              = RTD1625_REG_PLL_SSC_DIG_HIFI1,
-> +	.freq_tbl              = hifi_tbl,
-> +	.freq_mask             = FREQ_NF_MASK,
-> +	.freq_ready_reg        = RTD1625_REG_PLL_SSC_DIG_HIFI_DBG2,
-> +	.freq_ready_mask       = BIT(20),
-> +	.freq_ready_val        = BIT(20),
-> +	.power_reg             = RTD1625_REG_PLL_HIFI2,
-> +	.power_mask            = 0x7,
-> +	.power_val_on          = 0x3,
-> +	.expected_parent_rate  = 27000000,
-> +};
-> +
-> +static CLK_FIXED_FACTOR_FW_NAME(pll_emmc_ref, "pll_emmc_ref", "osc27m", 1, 1, 0);
-> +
-> +static struct rtk_clk_regmap_pll_mmc pll_emmc = {
-> +	.pll_ofs        = 0x1f0,
-> +	.ssc_dig_ofs    = 0x6b0,
-> +	.clkr.hw.init   = CLK_HW_INIT_HW("pll_emmc", &pll_emmc_ref.hw, &rtk_clk_pll_mmc_ops, 0),
-> +};
-> +
-> +static struct rtk_clk_pll_mmc_phase pll_emmc_vp0 = {
-> +	.clkr.hw.init = CLK_HW_INIT_HW("pll_emmc_vp0",
-> +				       &__rtk_clk_regmap_pll_mmc_phase_hw(&pll_emmc),
-> +				       &rtk_clk_pll_mmc_phase_ops, 0),
-> +	.pll_mmc = &pll_emmc,
-> +	.phsel_mask = GENMASK(7, 3),
-> +};
-> +
-> +static struct rtk_clk_pll_mmc_phase pll_emmc_vp1 = {
-> +	.clkr.hw.init = CLK_HW_INIT_HW("pll_emmc_vp1",
-> +				       &__rtk_clk_regmap_pll_mmc_phase_hw(&pll_emmc),
-> +				       &rtk_clk_pll_mmc_phase_ops, 0),
-> +	.pll_mmc = &pll_emmc,
-> +	.phsel_mask = GENMASK(12, 8),
-> +};
-> +
-> +static const struct clk_hw *clk_gpu_parents[] = { &__rtk_clk_regmap_pll_hw(&pll_gpu), &clk_sys.hw };
-> +static RTK_CLK_REGMAP_MUX_HW(clk_gpu, clk_gpu_parents,
-> +			     CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT, 0x28, 12, 0x1);
-> +static const struct clk_hw *clk_ve_parents[] = { &__rtk_clk_regmap_pll_hw(&pll_vodma), &clk_sysh.hw,
-> +						&__rtk_clk_regmap_pll_hw(&pll_ve1),
-> +						&__rtk_clk_regmap_pll_hw(&pll_ve2) };
-> +static RTK_CLK_REGMAP_MUX_HW(clk_ve1, clk_ve_parents,
-> +			     CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT, 0x4c, 0, 0x3);
-> +static RTK_CLK_REGMAP_MUX_HW(clk_ve2, clk_ve_parents,
-> +			     CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT, 0x4c, 3, 0x3);
-> +static RTK_CLK_REGMAP_MUX_HW(clk_ve4, clk_ve_parents,
-> +			     CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT, 0x4c, 6, 0x3);
-> +static RTK_CLK_REGMAP_GATE_HW(clk_en_misc, &clk_sys.hw, CLK_IS_CRITICAL, 0x50, 0, 1);
-
-Add a comment about why CLK_IS_CRITICAL is here, along with anywhere
-else.
-
-Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
