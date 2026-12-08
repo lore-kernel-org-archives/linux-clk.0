@@ -1,45 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757982;
-	b=o2g3ArgVqE9RcGqKO07qrk/12rl9xF76ZSesDBHIa9dDLIA3DF4g828A6szZ4cNUONOq
-	 0Tn2f6oR+DhLzJHqoGitIUZccRD6s41wYVut5BFYc/HZ7ITlSZzMCf6qT8xcVbwujjWwE
-	 tbRPVa+DT9M3FTo21tQFplQdne6fgkELXYAcNhnTgGwZXFjZuq0zb4yyu26tDLGn7o+P8
-	 yK+g9r469nH6EdYSZKloyDRjG7mUtRD9ffvw7ZOMG40jkfcVWMbGoyZS01rGmdSRoR8Vw
-	 hSXsE/Vp9OhkudyyaJk6hggvRHIc4cx3CnwfcereKp1TObAhPWwAAW/vJs8VdoF5DGg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757982;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RQ/5Mdq8sIGhyVNEpQO5hLx562p6/EcXnHw62fW6hWY=;
-	b=MSDCosyYPYJoD7w9jPV+P5OIqTITduAjuja0DtSGIqfROJp5Tl3SIe4PT7HG8I22d/+V
-	 octPalavy19rr34e7AYF+/WkrWP+c/5IYwKsWqa0vgbQQyoGfFcmRceuGLEyy+el6ktYq
-	 xUbXk1stjxNropljzWV9sTHDXEPp4dYugTFCp9cEWukUapB9cHzHKwUyEgP525Jti/9jI
-	 3/Tkap5qcRJhyyHXSeGUALK1ZSKEGyeD+HWdqhvytoVtOLgBLzjehfYg+TR+ipDwIYKLx
-	 RjKEonLnyNROU7ZY5152atN6miLETzTGGUZd5yML2YW4CTT1I/cEL8I3QYTKFjof2mQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ao9VflgN;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796765716;
+	b=u15rqfyqts4LYt09AIMbiScNbs+LAL8DPsaE2EtWZSEooQIOC9EWXNNphMxzdMfFp6H6
+	 vHYkha2yRC0X/7xj0twC8Gd9gB3vfrGukBYx2evZ+tpWqxiozF+LAimhOt8GKmYtZNM6a
+	 An7w2qSzMYtx8hP9xp7Mntrr7LV4pSO42C22UKta+blCZDwzZDgyI2tgTXCL+G49ws9HZ
+	 uynHN7MCuwC0aBCf0tq9aV00KnJi1gPotQeKnAqMzkdKtx7Nwodn5n3G25WU9M8ds78w/
+	 MFJpD2e51EDRGORBHYkOmrFsFolGwxWjd0Hn8oqeuHUmgkokx+cGoJqUrN1Pq5K4UtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765716;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=TZf/uZmRdXi2O+J8njYxtk6OYMO70rLeJZfsJT3Gl3A=;
+	b=Gi0Lawaj/asyPgLkDMUQxxuSLgp8CYtVnldBtpCrPanJ+yWhSatWyxwg/5qRMaN31hst
+	 uBnM7IDZKsY3hKl+bFXl+232kgYsm+Oc6ay2xrILx1xzKhPhuGDXTFuzp0o4hwyGhMrSK
+	 /5Ju3XoiSfydV2M3O6Fe9XMb/WR0g4M77eUN16KiIX3nKdTzuAnPXHUdbYCa5A8YNvVJd
+	 unL6XlJBRtQl7TKlIQp8V9kPLFbGC1JrSGy2Puk6D4oJrNW7m09yV02DZy9iY3fk3pw4q
+	 H9He/L4+G6nqZFKteIyrMTEh2hZ160muI43jN5Qa71gf1AXHXlnI6AOJJ4OSwA2f1hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUj9NGSZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11E5606A31D
-	for <linux-clk@vger.kernel.org>; Tue,  8 Dec 2026 19:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4193606A680
+	for <linux-clk@vger.kernel.org>; Tue,  8 Dec 2026 21:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ao9VflgN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B8201F00A11;
-	Tue,  8 Dec 2026 19:26:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUj9NGSZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796765715;
+	b=y8KhB693K+kMPndO/7KfTz+o+/szd7RO5+gdhaXDrjVrXxOjJgWw34uxkAH5XWBEctwE
+	 lZjwZO5uz3QLz1d6q3GqzTzARvfUwXlzbflZBU2Us1aDS9kqAORX2ml3arS3O7OR3cZ2q
+	 TsRrqw1vZLJ0yNumyvy8WLnV4J5Dubm52fUv3oUcEshY3GqqbakRATfG9nsNSusfTkfQ4
+	 aaGR0UCfwXGDaN8ebcM/tggNN9oqp6A96P/ccf8dP1cewOB7cnPnLqxCsAtQiJwXzjjnz
+	 ac8Qu8jYzXi+BUzDNEinZ/doweeG09FpXUXSCcVPJHKdgqvKM8qW2Opjehn08Kik3dA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796765715;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=TZf/uZmRdXi2O+J8njYxtk6OYMO70rLeJZfsJT3Gl3A=;
+	b=HE+/4u+uS98E0Gex4XC5kRd6ixCgV/SH+8OiRCoh2MKLMi8YMrxpwjfM2zWZN0WXH5j7
+	 3CE15Hlb4P4nraE2xF+0TygidTlliptQnV52YryA7tHy48R4Gg+NB/YLaFwIgERdXLKB1
+	 LBoNpmQ7TiGDghgU26VVrX1uRPppJW/s2kWSBg9GZoPy2uGx5QEVms+qQLvi7YYOiA6jJ
+	 pxuFdEzV1X2nmj2hlaeljXqW+UGW+ZY87gy0x25biNJOuOsK1DaZHedG/iUwi4EPsJYi4
+	 kQVFQYMI49JeJSlHhyz7xN9ahqh8+oBZuC+rS9afwwZKXMe6BIPy/+1+QUI8IYHGr0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 335381F00936;
+	Tue,  8 Dec 2026 21:35:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757982;
-	bh=RQ/5Mdq8sIGhyVNEpQO5hLx562p6/EcXnHw62fW6hWY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ao9VflgNVMhDJI1KTQkNEt2CNbVZ49IQZ8VoJKR4xSIz8IdVf9AFGZ5GCcnqMiT7u
-	 moHSlKkjCHBYNiz4Xvt4TEWh8rZoYYtEY1KIwzxcEiFAEKYG0o42Db841w/J5KwHWs
-	 E3YiMhnlKBAf8Gno1wbbphvWxVF0R/jcIOtPksKwcm2k6atxMEoNhMMStbUvs97onr
-	 OFm6M1hEykHY8SzvdAOe6xWhiHlvwD1vTQeJ5aEW5ly0cI8bTPeD+LwROlt30QZaOq
-	 gB+/WQNNm1JWhzXvIaGe+dcGPWr0mRfAsiKYMcsgWnhQptI1/s9helcojx8MfVBtpr
-	 QuJ78nBL+mYog==
+	s=k20260515; t=1796765715;
+	bh=TZf/uZmRdXi2O+J8njYxtk6OYMO70rLeJZfsJT3Gl3A=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LUj9NGSZq7eLMZKyJopL4t5LKloO91w/qBPNpm2s14/WplwuQfkSrL/PTKo2mM0fG
+	 AR0I8Adrapvx5FWHW2UiAjEq/Cy4hz7TFhClX1+eBpalfwt4hwcJ/Z+3NCZ9HxcrDN
+	 dmfzOteMl56HW6JZJgVubJLgOL/tZF4LV870LzaUNqLD1BJ2pzeOzNOh1+5yE21XG3
+	 Br10lYo2duvEwz+QP5HByhvoT3xxZUX3kNGJWvb6Hn2eUFmlSIhGP15TvdMm1IA6pj
+	 +X1tb/1NCz+abRh4Ftryg0gdfCn0rl393MQRG1bNt50Mi7gc2G/IslxvNpuCsg77zK
+	 ULe2/LU2don6g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AC463515DF;
+	Tue,  8 Dec 2026 21:35:14 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] clk: Skip parent enable when reparenting unprepared
+ orphan clocks
+Date: Tue, 08 Dec 2026 22:35:13 +0100
+Message-Id: <20261208-clk-orphan-reparent-unprepared-v2-0-d961c19c6cca@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -51,89 +86,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] clk: Skip parent enable when reparenting unprepared
- orphan clocks
-From: Brian Masney <masneyb@kernel.org>
-To: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261206-clk-orphan-reparent-unprepared-v1-1-fb54ee1ea2c0@gmail.com>
-References: <20261206-clk-orphan-reparent-unprepared-v1-1-fb54ee1ea2c0@gmail.com>
-Date: Tue, 08 Dec 2026 14:26:16 -0500
-Message-Id: <179675797675.189647.7470236747690474295.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2711; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=0QiwXiRvFmoiKTFbCTa9Li1BaizEkPArDOd8X2oCFeA=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIlIm/+5O55JhEZubfoZc2DiWILstIuaTH8SVczfvfjW
- JDbSoUNHSUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAExEW4zhx/F6B2M/728vvROr
- wn2knS9e4OhJ4vObIqRTo/dp/yoVhr8yqzkFLoc9zn38eOHHo4YZ3+KmmH/1D7isfKLX+mulriE
- /AA==
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-B4-Tracking: v=1; b=H4sIABF4GGsC/42OQQ6CMBREr0L+2m9oi5i48h6GRVs+8BVb0gLRE
+ O5ugQu4m5eZzMwCkQJThFu2QKCZI3uXQJ4ysJ12LSHXiUHmshQyL9H2L/RhSB4GGnQgN+LkhkP
+ XqIyQtVJlcTUKUkkyGv7sA4/q4DiZJ9lxa90SHcfRh+/+YBZb7u+xWaDAxlwKIkFa2vzevjX3Z
+ +vfUK3r+gNvs4lu3gAAAA==
+X-Change-ID: 20261206-clk-orphan-reparent-unprepared-3b12d33647b3
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Brian Masney <masneyb@kernel.org>, linux-clk@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796765714; l=1765;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=9tA2mQp23AdTM3tQIKMsCTy5nLBzgz7QX6xBQ58oyUE=;
+ b=e6xyCSnEUDb2l7oLhVVcSX6Q7UMxFTKg10KmNAelOlVFL9AQ04C5kBi0Ahp21mmK4WlEvVCY0
+ oVBSofRociHBW0FAy1z26PGEgKPmZxgwc20U11vkcyk+JoFHYAWPYku
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
 
-Hi Lorenzo,
+When an orphan clock with prepare_count == 0 carries CLK_OPS_PARENT_ENABLE,
+clk_core_reparent_orphans_nolock() currently calls __clk_set_parent_before()
+and __clk_set_parent_after(), transiently preparing and enabling the newly
+registered parent even though ops->set_parent() is not called and no count
+needs migration.
 
-> Commit 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
-> reverted commit f8f8f1d04494 ("clk: Don't touch hardware when reparenting
-> during registration") so prepared or critical orphans migrate their
-> prepare/enable counts to newly registered parents via
-> __clk_set_parent_before() and __clk_set_parent_after().
-> 
-> When an orphan clock has prepare_count == 0 and carries
-> CLK_OPS_PARENT_ENABLE, however, __clk_set_parent_before() still calls
-> clk_core_prepare_enable(parent) and __clk_set_parent_after() immediately
-> calls clk_core_disable_unprepare(parent), even though
-> clk_core_reparent_orphans_nolock() never invokes ops->set_parent() and
-> has no prepare/enable count to migrate. On platforms where a parent clock
-> is active from the bootloader (e.g. continuous-splash display paths) or
-> lives behind an unpowered domain during probe, that redundant enable and
-> disable cycle needlessly toggles hardware state during registration.
-> 
-> Only call __clk_set_parent_before() and __clk_set_parent_after() when
-> orphan->prepare_count is non-zero; otherwise update the software tree
-> directly with clk_reparent() under clk_enable_lock().
-> 
-> Fixes: 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
-> Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-> ---
-> Verified on Qualcomm SM8750 (OnePlus Pad 3) where unprepared orphan
-> clocks carrying CLK_OPS_PARENT_ENABLE no longer transiently enable and
-> disable newly registered parents during clock-controller registration.
-> 
-> Tooling note: patch formatting, upstream linux-next verification, and
-> changelog drafting were assisted by Antigravity (Gemini 4 Neon).
-> ---
->  drivers/clk/clk.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 4f6396725057..480bec4d7f3c 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -3957,8 +3957,15 @@ static void clk_core_reparent_orphans_nolock(void)
->  		 */
->  		if (parent) {
->  			/* update the clk tree topology */
-> -			__clk_set_parent_before(orphan, parent);
-> -			__clk_set_parent_after(orphan, parent, NULL);
-> +			if (orphan->prepare_count) {
-> +				__clk_set_parent_before(orphan, parent);
-> +				__clk_set_parent_after(orphan, parent, NULL);
-> +			} else {
-> +				unsigned long flags = clk_enable_lock();
-> +
-> +				clk_reparent(orphan, parent);
-> +				clk_enable_unlock(flags);
-> +			}
+Patch 1/2 skips __clk_set_parent_before()/_after() for unprepared orphans
+and reparents directly under clk_enable_lock(). Patch 2/2 adds KUnit tests
+in drivers/clk/clk_test.c covering unprepared, prepared-only, and
+prepared+enabled CLK_OPS_PARENT_ENABLE orphans.
 
-A comment on the if/else would be useful to add.
+Verified on Qualcomm SM8750 (OnePlus Pad 3) and with
+./tools/testing/kunit/kunit.py run --kunitconfig=drivers/clk/.kunitconfig
+(154 tests: 150 passed, 4 skipped, 0 failed).
 
-Also for any core clk changes need to be accompanied by kunit tests as a
-separate patch.
+Tooling note: patch formatting, KUnit test drafting, and upstream linux-next
+verification were assisted by Antigravity (Gemini 4 Neon).
 
-Brian
+---
+Changes in v2:
+- Add a comment on the if/else in clk_core_reparent_orphans_nolock().
+  (Brian Masney)
+- Add a separate KUnit test patch (clk-orphan-parent-enable-test).
+  (Brian Masney)
+- Link to v1: https://patch.msgid.link/20261206-clk-orphan-reparent-unprepared-v1-1-fb54ee1ea2c0@gmail.com
 
--- 
-Brian Masney <masneyb@kernel.org>
+---
+Lorenzo Golluscio (2):
+      clk: Skip parent enable when reparenting unprepared orphan clocks
+      clk: tests: Add orphan reparenting tests for CLK_OPS_PARENT_ENABLE
+
+ drivers/clk/clk.c      |  24 +++--
+ drivers/clk/clk_test.c | 239 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 254 insertions(+), 9 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-clk-orphan-reparent-unprepared-3b12d33647b3
+
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+
+
