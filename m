@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823059;
-	b=XebKPyWb+ce4zblAF6m36itX3WfqWzQpUDhalTr7c2pQI4FKCJIsyCyiqfmY7iuu9KIQ
-	 HtYoG7u4k7PGpHXTz6x1kJIpHaj4G1Dk6Ku80Hd5glA7p8Qh5JnHXLF0uJyV9Ry0Bzjcn
-	 1pMpH08HNIygjCIUufgnek91zY63GBaP6drDeidmE5qfXRQNexm+he3QVLc1kvQ3jnCGU
-	 U6C/qRYS6SIkE2mz0u9LhE/B4UpXmIUKdiv0iaVnkVVvt6KrVZhz6nnXSoq1ex2cAlbj6
-	 iLNjmD0C0MB95NAWgbee7KTbDciJegbvvmZT+rI5z965KlW/tHfAe0oBA/IYa50YljA==
+	t=1796823204;
+	b=yxvMaN+sjogEFXP7FWOz8pad3cEGosLKjvfSckkT/crxFGUjLcd5dFRpRADNsd7fMt5f
+	 WWoQzuQDyQJb9HvVuGjnNgzoGtJ7hw2h3jQDvEQItvPmlB2s81wbC6BzoOz2f0YtedZew
+	 DWON9TEVd2RvEOO9MIu8Fp4rESjXeCeNh4laKfCeBDR2Qtha1XJjpcFmX9BPoZ86qXEYm
+	 6ve0mkICUH6l4j42qCF4F8gB3DmeMgVJLQJCBpEJC3htVxJjtX/JqvQnUyZEM4W8AfPXM
+	 WHlX9wj7Ct5lRxzm7k32pkJjuWGoMAiXm6Mjp5pRJ67nNuH9MQRNwvI5sjfVLCPl+XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823204;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p4gb4aIaj/Uo63SFhN+yWFhcNCXgzx2DQrwUJoT74DY=;
-	b=m+8eHKp0MLAMJaWAW5uG4+JS60DOYVbMCX+DHaZSCWUAKmrgUjNdAIxxVCME8+zWsO9A
-	 X3cLUAnqt+bGPJfIcad3aayiXg/LTXHP/MHCtE8W3ztdh4sC9a80DdG9K7PVMdn+ACVoS
-	 4bNbXKyxuTFqK+iRHzxX0EzbL+9xXxYvz+E2OA31GjCXUPKAx1TCI3adggSxCBEv4/qwL
-	 m01m0zkZCMUFLB5Kx0xdGl0+nzlPCLAUsxRC34vq5tZLXccoSxZIxDlNfJrGxSPqTnmXf
-	 sIGc6uEu47QOJnyRHsRfng0sCjip/MMV6EIUBabP5oY2P8n/o57h9zK5KS8IjCjxRjQ==
+	bh=XQUUfYowhPcvoqkwJuGYFI6OJNz0FcFKhYLx6LLuT8w=;
+	b=DOwh8E2yJq0MZxOeSjfSef+QMr2u266KjpkQBWwCbEHq6Lhi63Y6br3PaFuWFf2FpLwF
+	 Z4lXGukIMDx5Y+gif8pLJGk3OKvQhGLALHEf7G/CPpvuOVU+7Slf2R2DshzixV3/SzUx2
+	 0Ms7iq2aIXP3Ss/WrM6y5APWnDPno0AgC1DMSKL7Pw2B1ytJqAkK451MHW36qDfa3a5uD
+	 +Omk8WOZiMEQqCpI3t8jsjUFHsBGIdDcDYWtOHnZOBLTwIFcZgNKm3rfWPMv7FelOz3zn
+	 sEE/LWjh9+ghV5SUwJVtsRHFexHVNCW4KLFNZpWWsMR4VA2joH9QjThte4GineOG/hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYtq7Vdm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGbUIfzG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD502606A32D;
-	Wed,  9 Dec 2026 13:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D34606A682;
+	Wed,  9 Dec 2026 13:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYtq7Vdm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A3001F0092B;
-	Wed,  9 Dec 2026 13:30:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGbUIfzG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2E21F00936;
+	Wed,  9 Dec 2026 13:33:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823059;
-	bh=p4gb4aIaj/Uo63SFhN+yWFhcNCXgzx2DQrwUJoT74DY=;
+	s=k20260515; t=1796823203;
+	bh=XQUUfYowhPcvoqkwJuGYFI6OJNz0FcFKhYLx6LLuT8w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GYtq7Vdm3BH6G5tWLYH3aM5PEb6JY2mmm1GiCaVRLIb0BW8AUaLyWkZ1bZl56Ih+s
-	 unFB/XJFLWI1g0ysQ5EXFO0mO1bQSqdlhtxJGP0pPL3ysyRTlL2lUsW3nnMX7dkPRD
-	 WpV87RPPrZj6ZXyjcWVVOJqOGypYZ8WitrROB0RezepHbI/E9o5TX/IMLIbxDvvNiK
-	 fWeiG39Ou4jBcCbIGKPwG8D+iWKNLN1gfi3JP07ls73yzD5VyzhDdcZP5l0iqEJK1M
-	 osLohez6pxmWXhmb1Oh/1ayK917lm+0E95ri8m+4t7hdfUSytjvg9axTm6cupS/eZW
-	 +berEFnNzT4TA==
-Message-ID: <sashiko-outbox-258809@kernel.org>
+	b=MGbUIfzGOixEyjXa+p/Vx3SEU5Qk4lJCbFEOvKCaBrqY7FGTWh1J9NgC63vX3kJmJ
+	 Gi8jZEBqVpThl+6rXAgtdRMYoOLKUVLFx8c5NEXudDWtY8JIFrSZRUios7hIDx2J4P
+	 GPCTjI3j2D98vtupi5YV1hSC5nDFd54V2FwjvrGtQY/yzyJ/0+7Ig7nDPojArJss/E
+	 ZxZpGHbfZ90j8kEfGu5QWbF3OyUMgAqs9KyYyWjptPf4ZuemNdhYM2LWBmOxuZhH8K
+	 Jy0JYnYpXN90QqlfaJ7Nfj4uBV/9rwjti/N3ounVIy+/jDxIdqEm658It7Fs5r68qz
+	 /Uu31FgJdUiJA==
+Message-ID: <sashiko-outbox-258812@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564
- clock node
+Subject: Re: [PATCH v6 3/4] clk: toshiba: introduce a TC9564 clock driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alex Elder" <elder@riscstar.com>
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209132001.1163105-5-elder@riscstar.com>
+In-Reply-To: <20261209132001.1163105-4-elder@riscstar.com>
 References: <20261209132001.1163105-1-elder@riscstar.com>
- <20261209132001.1163105-5-elder@riscstar.com>
+ <20261209132001.1163105-4-elder@riscstar.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,93 +60,114 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 13:30:59 +0000
+Date: Wed, 09 Dec 2026 13:33:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] arm64: dts: qcom: BAR4 translation fails for TC9564
-  clock-controller@1004
-- [High] clk: toshiba: uninitialized adev passed to
-  devm_add_action_or_reset()
-- [Medium] clk: toshiba: parent clk reference leak on rate mismatch in
-  pll_register()
+- [High] clk: tc9564: uninitialized adev and UAF in
+  tc9564_reset_auxdev_create()
+- [Medium] clk: tc9564: leak of parent clk reference in pll_register()
 --
 
-commit 71aa52800f2c08068f27365fca805867db36286b
+commit ec2143b74bdc0d4a9cbc79447e7978bcf2432968
 Author: Alex Elder <elder@kernel.org>
 
-arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
+clk: toshiba: introduce a TC9564 clock driver
 
-This commit adds the TC9564 clock and reset controller node under
-pci-ep-bus@4 along with its 25 MHz fixed-clock crystal source on QCS6490
-RB3Gen2.
+This commit adds a platform driver for the Toshiba TC9564 clock controller,
+registering its PLL, fixed-rate clocks, and gate clocks, and creating an
+auxiliary device for the embedded reset controller.
 
-> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/bo=
-ot/dts/qcom/qcs6490-rb3gen2.dts
-> index 6cdaf5d235461..dc62fc487645d 100644
-> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
+> new file mode 100644
+> index 0000000000000..b9c0bcb0d92ef
+> --- /dev/null
+> +++ b/drivers/clk/clk-tc9564.c
+> @@ -0,0 +1,341 @@
 
 [ ... ]
 
-> @@ -979,6 +986,14 @@ pci-ep-bus@4 {
->  					#size-cells =3D <1>;
->  					/* Map 0x0-0x1fffff to BAR 4 */
->  					ranges =3D <0x0  0x4 0x0 0x0  0x200000>;
+> +/* Initialize the PLL (parent is the input oscillator) */
+> +static struct clk_hw *pll_register(struct device *dev)
+> +{
+> +	const char *name __free(kfree) =3D clock_name_alloc(dev, "pll");
+> +	struct clk *parent;
 > +
-> +					clock-controller@1004 {
-> +						compatible =3D "toshiba,tc9564-clock";
-
-[Severity: High]
-Does tc9564_reset_auxdev_create() in drivers/clk/clk-tc9564.c (from commit
-"clk: toshiba: introduce a TC9564 clock driver") pass an uninitialized adev
-pointer to devm_add_action_or_reset()?
-
-drivers/clk/clk-tc9564.c:tc9564_reset_auxdev_create() {
-	...
-	ret =3D devm_add_action_or_reset(dev, reset_adev_id_free, adev);
-	if (ret)
-		return ret;
-
-	adev =3D __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-					      TC9564_RESET_DEV_NAME,
-					      aux_data, id);
-	...
-}
-
-When reset_adev_id_free() runs on probe failure or device unbind, it reads
-adev->id from stack garbage and crashes while leaking the IDA id.
-
-Even if adev were initialized, devres runs in LIFO order so
-auxiliary_device_destroy() frees adev before reset_adev_id_free() runs,
-causing a use-after-free.  Passing id directly as (void *)(unsigned long)id
-avoids both problems.
-
-> +						reg =3D <0x1004 0x10>;
-
-[Severity: High]
-Can reg =3D <0x1004 0x10> translate into a valid MMIO resource without dyna=
-mic
-updates to dev@0,0's ranges?
-
-Because dev@0,0 is a static DT node, of_pci_make_dev_node() returns early
-and leaves the placeholder BAR 4 range (0x84000) unmodified.  Translating
-0x1004 yields 0x85004, which is below pcie1's 0x40300000 MMIO window in
-kodiak.dtsi, so of_bus_default_map() returns OF_BAD_ADDR.
-
-As a result, of_address_count() returns 0 and tc9564_clk_probe() fails in
-devm_platform_ioremap_resource() with -EINVAL on every boot until the
-prerequisite PCI DT ranges update series is merged.
-
-> +						clocks =3D <&tc9564_xo_board>;
+> +	if (!name)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	/*
+> +	 * Since we're looking up by devicetree index, we can't be sure the
+> +	 * parent clock is registered yet (it might be an orphan).  If we
+> +	 * look up the parent clock first we can proceed safely (we'll get
+> +	 * -EPROBE_DEFER if it's not ready).
+> +	 */
+> +	parent =3D of_clk_get(dev_of_node(dev), 0);
+> +	if (IS_ERR(parent))
+> +		return ERR_CAST(parent);
+> +
+> +	/* We assume the oscillator runs at 25 MHz, so make sure that's true */
+> +	if (clk_get_rate(parent) !=3D 25000000)
+> +		return ERR_PTR(-EINVAL);
+> +	clk_put(parent);
 
 [Severity: Medium]
-Does pll_register() in drivers/clk/clk-tc9564.c leak the parent clock
-reference when the oscillator rate is not 25 MHz?
+Does this error path leak the parent clock reference from of_clk_get()?
+When the oscillator rate is not 25 MHz, the early return skips
+clk_put(parent), leaking the struct clk and its parent clock provider
+reference.
 
-After acquiring parent via of_clk_get(), pll_register() returns
-ERR_PTR(-EINVAL) on a rate mismatch before reaching clk_put(parent).
+[ ... ]
+
+> +static void reset_adev_id_free(void *data)
+> +{
+> +	struct auxiliary_device *adev =3D data;
+> +
+> +	ida_free(&reset_ids, adev->id);
+> +}
+> +
+> +/* Create the TC9564 reset auxiliary device; called by probe */
+> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *=
+regs)
+> +{
+> +	struct tc9564_aux_data *aux_data;
+> +	struct auxiliary_device *adev;
+> +	int ret;
+> +	int id;
+> +
+> +	aux_data =3D devm_kzalloc_obj(dev, *aux_data);
+> +	if (!aux_data)
+> +		return -ENOMEM;
+> +	aux_data->regs =3D regs;
+> +
+> +	id =3D ida_alloc(&reset_ids, GFP_KERNEL);
+> +	if (id < 0)
+> +		return dev_err_probe(dev, id, "failed to get reset id\n");
+> +
+> +	ret =3D devm_add_action_or_reset(dev, reset_adev_id_free, adev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	adev =3D __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
+> +					      TC9564_RESET_DEV_NAME,
+> +					      aux_data, id);
+> +
+> +	return adev ? 0 : -ENOMEM;
+> +}
+
+[Severity: High]
+Does devm_add_action_or_reset() pass an uninitialized adev pointer here?
+adev is not assigned until __devm_auxiliary_device_create() is called
+afterward, so reset_adev_id_free() will dereference an uninitialized
+pointer on probe unwind or driver removal and crash the kernel.
+
+Even if adev were initialized, __devm_auxiliary_device_create() registers
+auxiliary_device_destroy() after reset_adev_id_free().  Because devres
+runs actions in reverse order, auxiliary_device_destroy() frees auxdev
+before reset_adev_id_free() reads adev->id, causing a use-after-free.
+Passing the allocated id directly (for example via aux_data or
+(void *)(unsigned long)id) avoids both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209132001.1163=
-105-1-elder@riscstar.com?part=3D4
+105-1-elder@riscstar.com?part=3D3
