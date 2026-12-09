@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833070;
-	b=XZZhMbPtgq4IihjxKq724clDZXVtLcZiTPYnkQ7vlHmibgHDL9w/u418d+Tcy92v+Tak
-	 PtRGuSMyg1cHFYuM3ciRBd4Ziqam6ckKZWFKyZCK3ZU3bvKJ8P9E/fjVoenMZ5381gRKW
-	 WK43sR6O0taoEB4AKEi2Cl2asfGf1td3c4/Aac++znA+jwc8NfeCWF18WXuFQrZtshNfK
-	 CfxGkqQ2bY7D1fJ9pv6Nj3EwNpyE3X57tlqR/YdyFOhEALj/eMdmbKQuJFxdkAiLRR2X1
-	 lG3iYhznMctMPa5adfd4d7O4Ltig/7PpDqfv+Sj/fFEbXR9iMAb/M43wz1PrCwggghg==
+	t=1796833213;
+	b=KQUdCUPaSo/WkuAiqvbvPJj/Nq3y3TyTBPC6ey6Nw33yR8BQ+hiBUQytIuCuRdSvh68e
+	 PWfX/FXkdMKawK2tPF22lHaO/TrwXj8PAh1eRIyGw+H9Ldum2JDU+5oB0TzC5AcX91VyF
+	 H7WvgidGAPLy4PQcpHSX+RUN6gv6jPXov70nQ+69/5X8aodhBiYGjcWNYPASzeYFbA0Jy
+	 K1b3Zw/ubHknzD1D20YUI8nIp56sK3laAJheynPjSm28J88Qpof/c9UNlTpZ/lOLTCv8P
+	 jW3NbxiV3wx/uiQPqbwi0xRaEw/WMGxDi54UKyOUazgGKhGwn0mfuQ8AQTThEPxEpyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833070;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ecNl8ydUh/LQ8c+c88VvZhvSDsXdcS6+lPjnLDp/uKA=;
-	b=Sl1NbcAsMILkXV23VQ3emGjh45oSVCHlJbvedLTESoqycJjBGxCwXXuzGjxHygH29qzy
-	 WvZQeLR1DgWPgNv+jK0GxSEKJ9JxyWiVR5xCeOhkRtxVoFmPiVQm+QLBHe5UUqabBsFLM
-	 VuFPik7zXigka4ggbVrHPmoDBoAGtyXr1ui39Wg6K9hcHLrqSnvRTMTuuf7ED1tasWC9z
-	 M8DbhEyunTDSLxL9jNvBmXay1tB7LKe1YiCI8jZ9ZFNG4OWhBTf63PccXkBWFQrxrRnTj
-	 lN2ZM5Rkyvy8sTZa7hANd/DpZYlJF4NJkLgXOhsa3qmr5tfT6Opslr6ksYpL3Sv2Xgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833213;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=p9Wk0IghuP1mEyGp8puGxjvO79psRZpIh5nm51QGY5Y=;
+	b=Fro6mBPniPAEGJo3cLfmzOd/7WEzOaUz4sNDAbglKMBsIRZ+ZIVQSCZfCDYtELDRrbWV
+	 rKw06rv/ZEsIRa7lpdOVnmCbGxKAkjf/Zxum3p2oewycjzUs0Wg6wwxQjuDrHziQ3jy+b
+	 hCeF4yo2xZm6nUGoQiIZvBMVY6k80JaR472QtXnZw34WVvCycOR4vOpFZiz1fobh8d01g
+	 bEDXamxL2L65Cz+zSOq4yqGF91g33u5GoQscNlIegq1q4iyOaKhSuiZRF3S9W32QVr8ws
+	 eQpKNkkT9xzat+T/6tP8wrQW05jxinjEWAGe+tJd9Sg+bGslUmPJzZbI8W01hgDLqNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=m4UqgEzI;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PLqe/LAz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50009606A330
-	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 16:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50009606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EF6606A335;
+	Wed,  9 Dec 2026 16:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=m4UqgEzI
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa5103so628036f8f.2
-        for <linux-clk@vger.kernel.org>; Wed, 09 Dec 2026 08:17:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796833068; x=1797437868; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ecNl8ydUh/LQ8c+c88VvZhvSDsXdcS6+lPjnLDp/uKA=;
-        b=m4UqgEzIcXtSJ1yyJRw4T3xsPoUtl583Z+kPjMAHwNcbY+VwoSxfYF+9W9wjSAftlA
-         d/Z/KcVtbeeyarQ4h20TZEobGlB9er0TklYITfGtb6Hz7RD6To4/i0x90d7Sito0kDla
-         +CbqR2XKX2oxejdxgSEnODKvcTHG/TZ8r/MRiZEo0TVHzNWIkWWC2yHX5NoZZXY7l7HQ
-         z5k6QOEoh+6eQkhnfuxBcuK8er477Vq4lGL4e4dN8Jly5kGB5owi+s5qGXxA9vwT72v6
-         10+Qd7eEMvVOTQSNwhQshl48mr8YjTEt8+0mRVAMxpIfeiBcIFy++zn7QZd3iHd35Irs
-         l+uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796833068; x=1797437868;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ecNl8ydUh/LQ8c+c88VvZhvSDsXdcS6+lPjnLDp/uKA=;
-        b=brf9UUi3DNUx8JtzCKeefo7XIylGXRmkkgUaeOiZ8Q6rWJiwuY3uVY02VTNNSwxD17
-         obqlSVihWq0knQnLx88ii1LHamLMF2L+p3WlxEY/u7d5/wocSwvZmR4ttu8fqal7jKPf
-         MkP0B7mwpXe+W/kzV2GOYc6Iu7jhuEf3qZn0ZJF5YfA7JlXeB2wRUrDRZ+bSFPrS6NCq
-         oIKKF/0eMG1RuylknfQpV60d4Jwv8pfqLYMEnEArs8yZhkA1eGiu+rreRCT824Tu3ErY
-         nNydQMVU7fJDymEX5z5xCCZF5kZ2idYJDn2yUu+VkqYefK41n4cPhT3DnY2aFYTrXX8l
-         +ykw==
-X-Forwarded-Encrypted: i=1; AL+hErEfBPuwdq+rlua4lbnOTZCm/S0w48IH5ob6RlMiOo/6Q/kvbRijr2Fuf5+YoMnMMEQBLkd6skyScu0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqCpDoUZ1e02JJneqc9SgYdAbHtlZcU/dEdPLQJud4oMhKjHHZ
-	qrRxkkoXL3q0udee47ERDcHbXQ1qLud/eU2xum6SAllwrb6puUMYRRuKCHZlCak4qds=
-X-Gm-Gg: AZFdTZfcWGu0/VMoG3V1iS4hgZJZkVNAx8nw83cIK6bPO8O/qicdzilMWAXvfhE2NkD
-	a0rV9WjqWrDmAOHKQzBKu8rSiLTpgocmjnNc8AMbbYGcFAUUh230YlcY5MWKFeXDoOSGVRiBwmW
-	KGiZQzQ515nDI9qrOzJ2Q2B8p3JZlmUXuKhs4eqbyiTpXSfXeHl7Ckzm1FJkNTYxZjBAbbY3tn1
-	SGZ5CazE1kj1tWIIhNSAFqM6yBXPj/OYgQwE4nDObctC+vyAfOdsuZcapq/iOKxDPZsZ8jr8s9d
-	qBUoItPlS2IrVGtPMck/2aPSTYy/smw/eGEH+yLRcXxRFKSH+oJ8E0sLxCsgQ9E3gi4NEGSAeUl
-	qUyavRgPt5xGzTw0wQSP2wo1kZeyqrU9lPo7vC5ingDVl0rQwmTItnS4ztnT3PrRp6KNuEp/0zK
-	OpMFXSsPxlv1dLF8J+0DH823EWU2CxLpAXRBPQ+9tJW5w/6iyAP04DtVhLbGCGoCV67ZNwsfFnv
-	oVePY6uwoM4WQAH2NKaXfNWw5As/NClnwGbEZJ5E0LoKuoumT1jVUByM2woXf4W5tUDVBr1/PxP
-	leBDGxkT5i2NuCO5LCt1vrOz9317NuoPvi/g/vKQGVZsqy6R9qmcLGRwHzaHhMHVSqdYFOMDGUH
-	q02IVtN4gcull/ujQmdEqsETpMjwZpkRYDWnD
-X-Received: by 2002:a05:6000:dcf:b0:4bf:2f91:dc71 with SMTP id ffacd0b85a97d-4e048f4228bmr4482161f8f.42.1796833067679;
-        Wed, 09 Dec 2026 08:17:47 -0800 (PST)
-Received: from localhost (p200300f65f125a08f083d174e4a0da1d.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:f083:d174:e4a0:da1d])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e02885b26bsm6988523f8f.28.2026.12.09.08.17.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:17:46 -0800 (PST)
-Date: Wed, 9 Dec 2026 17:17:45 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
-	"Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>, Frank Li <Frank.li@oss.nxp.com>, 
-	Kieran Bingham <kieran.bingham@ideasonboard.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>, 
-	Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Herve Codina <herve.codina@bootlin.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Leonardo Costa <leonardo.costa@toradex.com>, 
-	Frieder Schrempf <frieder.schrempf@kontron.de>, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/8] of: base: Fix stack overflow in
- of_parse_phandle_with_args_map()
-Message-ID: <axl-59moaRErEDiw@monoceros>
-References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
- <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLqe/LAz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD3F1F0092B;
+	Wed,  9 Dec 2026 16:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796833213;
+	bh=p9Wk0IghuP1mEyGp8puGxjvO79psRZpIh5nm51QGY5Y=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=PLqe/LAz9NExt94rDw6eSGmFoe926eciYtPD4Ts+qf5Aeh7QYUxol9Zt+af1CjKDb
+	 uFYbnBdhigG+8Yy1XQVIEdHFGKpKRlDLfsIdlyyeWud0PqkbEqCV5t99kHpFVZ0Qyg
+	 u2X3r9W+btWpGy8Erm7KuKG4lraLPmluTZnVWeyJ4t6ta/BkVIRr07BNKq821BHMw1
+	 /sPyhTIMFL/ULT95cGTqGpE31eBz/GDws9I0XcYL5bgT+iLZzfbB7BJeaSww9RQEoX
+	 7d5UpOggFLjre8xq/916ScTVrF+T29uhiTI6jpCmTO4guphTkTy4hlVSbNkn9Sgs+B
+	 lLMdwNKSnJ//g==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ Anand Gore <anand.gore@broadcom.com>, 
+ Kursad Oney <kursad.oney@broadcom.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+ Ulf Hansson <ulfh@kernel.org>, 
+ Benjamin Larsson <benjamin.larsson@genexis.eu>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-pm@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+Subject: Re: [PATCH v6 0/6] BCMBCA PMB power, clock, reset and hardware
+ monitoring support
+Message-Id: <179683320689.90236.9542022765678895560.b4-ty@b4>
+Date: Wed, 09 Dec 2026 16:20:06 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -107,66 +76,36 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gr2cxohxegmsud2c"
-Content-Disposition: inline
-In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
+On Sun, 22 Nov 2026 21:32:25 +0100, Linus Walleij wrote:
+> This is another of these big upfront design binding and driver hoards
+> that is the consequence of adding new SoC support.
+> 
+> My stake is to be able to boot and test a full featured Cortex-A7
+> system and the BCM6846 XG6846B is one such system on my desk.
+> 
+> It's been cooking for a while in various prototype forms.
+> 
+> [...]
 
---gr2cxohxegmsud2c
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 1/8] of: base: Fix stack overflow in
- of_parse_phandle_with_args_map()
-MIME-Version: 1.0
+Applied, thanks!
 
-On Wed, Dec 09, 2026 at 11:24:16AM +0100, Ernest Van Hoecke wrote:
-> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
->=20
-> of_parse_phandle_with_args_map() reads the #<stem>-cells property of the
-> provider referenced by the consumer into list_size. It then copies that
-> many cells of the consumer's specifier from out_args->args[] into the
-> on-stack initial_match_array[]. Both arrays hold MAX_PHANDLE_ARGS cells,
-> but list_size is never checked against that limit. A malformed
-> Devicetree with a larger cell count therefore makes the copy read past
-> out_args->args[] and write past initial_match_array[].
->=20
-> Reject a cell count larger than initial_match_array[], as is already
-> done for each provider selected by a <stem>-map entry.
->=20
-> A plain reference to such a provider, without a map, now also fails.
-> Previously it succeeded with the specifier truncated to MAX_PHANDLE_ARGS
-> cells by __of_parse_phandle_with_args().
->=20
-> Fixes: bd6f2fd5a1d5 ("of: Support parsing phandle argument lists through =
-a nexus node")
-> Suggested-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-> Link: https://lore.kernel.org/all/aq1CSswlo57jZpMH@monoceros/
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
-> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+[1/6] dt-bindings: mfd: Describe the BCM6846 PMC complex
+      commit: d26e66e5b7d3fa7bd30e260d412403398d6d4cf0
+[2/6] mfd: bcmbca-pmb: Add a shared BCMBCA PMC3 PMB transport
+      commit: c18d82452f2d36cdc1b2a5e42455f4b3862bc36b
+[3/6] pmdomain: bcm: Add BCMBCA PMB power domains
+      commit: 5c9ef8259a920f6eb202635f35afbf33dc108bd8
+[4/6] reset: Add BCMBCA block resets through the PMB
+      commit: cc44d6ff598735aea99d210b69c592798b27e4bf
+[5/6] clk: bcm: Add BCMBCA PMB clocks
+      commit: df90afa04a10eb8b2a0e89b12c8a158af0e53094
+[6/6] hwmon: Add Broadcom PMB PVTMON monitoring
+      commit: 4efdb1cfdcac615db6f06325aa37a0a8fda4dcb6
 
-That was a great suggestion :-)
+--
+Lee Jones [李琼斯]
 
-Reviewed-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-
-Best regards
-Uwe
-
---gr2cxohxegmsud2c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZfycACgkQj4D7WH0S
-/k4zIwgAsKIQljVcqjw1OLN+TqEc6O3eTyWR7+rsEdAho+4Kt1NU2FEIbiph5Hrk
-To2rD9/ETrKavHnfcn7ajmocT+cyAgc1zta3MYV5V0NVvRkDPp/rgyqaRMqbHpiP
-whY414V+RHCAWxg7+l0i+gzPN1stUm1pRPkdfDusvjyM5JdqAS/5Arunoq0o2Oii
-nzf1Aqg+N90qDa/9hTxycvTFyy3hyLHQPol+AUrUO0Dg0Wt3mv8D9vxId1xxHhde
-EIKboVI0cc7CAhIR477C1SkpZuxMw0rGgrKo6bxyN+WQMeJpXzrS39LJMZjl7VH9
-6a+TtpBFC5yIZLbGGNDhfFPFECbdrg==
-=f9Za
------END PGP SIGNATURE-----
-
---gr2cxohxegmsud2c--
