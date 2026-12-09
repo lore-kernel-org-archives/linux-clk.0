@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823204;
-	b=yxvMaN+sjogEFXP7FWOz8pad3cEGosLKjvfSckkT/crxFGUjLcd5dFRpRADNsd7fMt5f
-	 WWoQzuQDyQJb9HvVuGjnNgzoGtJ7hw2h3jQDvEQItvPmlB2s81wbC6BzoOz2f0YtedZew
-	 DWON9TEVd2RvEOO9MIu8Fp4rESjXeCeNh4laKfCeBDR2Qtha1XJjpcFmX9BPoZ86qXEYm
-	 6ve0mkICUH6l4j42qCF4F8gB3DmeMgVJLQJCBpEJC3htVxJjtX/JqvQnUyZEM4W8AfPXM
-	 WHlX9wj7Ct5lRxzm7k32pkJjuWGoMAiXm6Mjp5pRJ67nNuH9MQRNwvI5sjfVLCPl+XA==
+	t=1796824328;
+	b=ye6YvS8NO+J9SDB9024VUDb4ztqdTCKIzUfqxas4uteJ9/jTPRGv0Tf45MLHql3XjeRq
+	 tKQYN86tOyc7HqOQN+cLH41oe2JBuOI3U9Aq4Sx9zhsO7Dp0JFLCs8QJRWsVC0mm0aFZZ
+	 dSWp6nSmhJ3TxxwidaQ5Zi2hTRpnM7QeyBpxxDfIoknXvtPTLE1URMznydL51/99WhtDp
+	 K/WYtxPlnVE4qUrTJmvxFi6Z6p0ZIL4Z7Z4xdLrirXAaqolq6fxRNMKbcU7a1tZa6QFOX
+	 xZMXUD29LFNu/w8s3GqwgxDTzyrXS9/Oq2umNKQRLyCpM6wjoLTWPfqPN6rjhxg4ZVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823204;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XQUUfYowhPcvoqkwJuGYFI6OJNz0FcFKhYLx6LLuT8w=;
-	b=DOwh8E2yJq0MZxOeSjfSef+QMr2u266KjpkQBWwCbEHq6Lhi63Y6br3PaFuWFf2FpLwF
-	 Z4lXGukIMDx5Y+gif8pLJGk3OKvQhGLALHEf7G/CPpvuOVU+7Slf2R2DshzixV3/SzUx2
-	 0Ms7iq2aIXP3Ss/WrM6y5APWnDPno0AgC1DMSKL7Pw2B1ytJqAkK451MHW36qDfa3a5uD
-	 +Omk8WOZiMEQqCpI3t8jsjUFHsBGIdDcDYWtOHnZOBLTwIFcZgNKm3rfWPMv7FelOz3zn
-	 sEE/LWjh9+ghV5SUwJVtsRHFexHVNCW4KLFNZpWWsMR4VA2joH9QjThte4GineOG/hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824328;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=SQWrXblLsmSGr6XDkrQgGxOJY2XZ3LxLgW4wqddT2OQ=;
+	b=WIevko89sRarlpTLr5GltukdAEJGB1UZtOHYaK8nVUqsPhMBA+aZNxnOJ30MczFgLpVo
+	 U9ui0+SlOiM1fn3I5Ii/qVXrZLS3JqoCSZMR9yJY1I5y2GXZjjqJCQge/lcq+uJymTRiP
+	 9D1O4h1GAOg454/2Iox28neQPBZ06DZkZLby0qLDc0lqmSm7X3WTs6138zsiv8OEnNlzi
+	 2MlNvVR0twQ8w4zECC3fDfIYA73TfJvPgPoodhphJv6Ph6/uWKi/lWSSoQAyC1YLDCebj
+	 eRtANg6MlJtNKKQL+VBG7ZYX2dQvxiNrCTjQG803fXp9/mKtBFeDKDYee+yHBYZuFpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGbUIfzG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v1J3o8qn;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D34606A682;
-	Wed,  9 Dec 2026 13:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A403B606A32F;
+	Wed,  9 Dec 2026 13:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A403B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGbUIfzG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2E21F00936;
-	Wed,  9 Dec 2026 13:33:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823203;
-	bh=XQUUfYowhPcvoqkwJuGYFI6OJNz0FcFKhYLx6LLuT8w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MGbUIfzGOixEyjXa+p/Vx3SEU5Qk4lJCbFEOvKCaBrqY7FGTWh1J9NgC63vX3kJmJ
-	 Gi8jZEBqVpThl+6rXAgtdRMYoOLKUVLFx8c5NEXudDWtY8JIFrSZRUios7hIDx2J4P
-	 GPCTjI3j2D98vtupi5YV1hSC5nDFd54V2FwjvrGtQY/yzyJ/0+7Ig7nDPojArJss/E
-	 ZxZpGHbfZ90j8kEfGu5QWbF3OyUMgAqs9KyYyWjptPf4ZuemNdhYM2LWBmOxuZhH8K
-	 Jy0JYnYpXN90QqlfaJ7Nfj4uBV/9rwjti/N3ounVIy+/jDxIdqEm658It7Fs5r68qz
-	 /Uu31FgJdUiJA==
-Message-ID: <sashiko-outbox-258812@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/4] clk: toshiba: introduce a TC9564 clock driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Elder" <elder@riscstar.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209132001.1163105-4-elder@riscstar.com>
-References: <20261209132001.1163105-1-elder@riscstar.com>
- <20261209132001.1163105-4-elder@riscstar.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v1J3o8qn
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 1C9A74E4192F;
+	Wed,  9 Dec 2026 13:52:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D892E601DE;
+	Wed,  9 Dec 2026 13:52:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ECAD011ED1856;
+	Wed, 09 Dec 2026 14:51:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796824319; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=SQWrXblLsmSGr6XDkrQgGxOJY2XZ3LxLgW4wqddT2OQ=;
+	b=v1J3o8qn3tTW8UQxyZ0XC+kmY1IuleHuug/fjmJoObg0lmtG32kCA56NuzBo62WDbIrUPD
+	rMw0f8yi4bJTbXRoYw2pMaNdwD8Z+f/3GfO8J4qlw2QDfQdqVkFd1vm9DK+MPieRcRUm8f
+	BKWgIktVGM/8GDW2QrXu4yPNKhBy84H5bfn8szPX982mJD0JHSgFdbINN/qeFCXRsn7M0E
+	eaDufMxn7iYn6BNA/z/JeIXgWuDm6/+kNFDB0KOydnLhkpeUWamIImkSPUewFc8uB5dJ8S
+	6IEbryLne+UyDB3ne+27lxFWBKEBw/j7Oul/YiICpWZT0MhAdJJMRq7JkrJeTg==
+Date: Wed, 9 Dec 2026 14:51:49 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ "Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>, Frank Li
+ <Frank.li@oss.nxp.com>, Kieran Bingham <kieran.bingham@ideasonboard.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>, Linus Walleij
+ <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Uwe
+ =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <ukleinek@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Leonardo Costa <leonardo.costa@toradex.com>, Frieder Schrempf
+ <frieder.schrempf@kontron.de>, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, Ernest Van Hoecke
+ <ernest.vanhoecke@toradex.com>, Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?=
+ <u.kleine-koenig@baylibre.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/8] of: base: Fix stack overflow in
+ of_parse_phandle_with_args_map()
+Message-ID: <20261209145149.109ac9bc@bootlin.com>
+In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
+	<20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,114 +85,47 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 13:33:23 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] clk: tc9564: uninitialized adev and UAF in
-  tc9564_reset_auxdev_create()
-- [Medium] clk: tc9564: leak of parent clk reference in pll_register()
---
+Hi Ernest,
 
-commit ec2143b74bdc0d4a9cbc79447e7978bcf2432968
-Author: Alex Elder <elder@kernel.org>
+On Wed, 09 Dec 2026 11:24:16 +0100
+Ernest Van Hoecke <ernestvanhoecke@gmail.com> wrote:
 
-clk: toshiba: introduce a TC9564 clock driver
+> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> 
+> of_parse_phandle_with_args_map() reads the #<stem>-cells property of the
+> provider referenced by the consumer into list_size. It then copies that
+> many cells of the consumer's specifier from out_args->args[] into the
+> on-stack initial_match_array[]. Both arrays hold MAX_PHANDLE_ARGS cells,
+> but list_size is never checked against that limit. A malformed
+> Devicetree with a larger cell count therefore makes the copy read past
+> out_args->args[] and write past initial_match_array[].
+> 
+> Reject a cell count larger than initial_match_array[], as is already
+> done for each provider selected by a <stem>-map entry.
+> 
+> A plain reference to such a provider, without a map, now also fails.
+> Previously it succeeded with the specifier truncated to MAX_PHANDLE_ARGS
+> cells by __of_parse_phandle_with_args().
+> 
+> Fixes: bd6f2fd5a1d5 ("of: Support parsing phandle argument lists through a nexus node")
+> Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+> Link: https://lore.kernel.org/all/aq1CSswlo57jZpMH@monoceros/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
+> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> ---
+> v4: Check against ARRAY_SIZE() and add a BUILD_BUG_ON() (Herve)
+> v3: New patch (Uwe)
+> ---
+>  drivers/of/base.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
 
-This commit adds a platform driver for the Toshiba TC9564 clock controller,
-registering its PLL, fixed-rate clocks, and gate clocks, and creating an
-auxiliary device for the embedded reset controller.
+Reviewed-by: Herve Codina <herve.codina@bootlin.com>
 
-> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
-> new file mode 100644
-> index 0000000000000..b9c0bcb0d92ef
-> --- /dev/null
-> +++ b/drivers/clk/clk-tc9564.c
-> @@ -0,0 +1,341 @@
-
-[ ... ]
-
-> +/* Initialize the PLL (parent is the input oscillator) */
-> +static struct clk_hw *pll_register(struct device *dev)
-> +{
-> +	const char *name __free(kfree) =3D clock_name_alloc(dev, "pll");
-> +	struct clk *parent;
-> +
-> +	if (!name)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	/*
-> +	 * Since we're looking up by devicetree index, we can't be sure the
-> +	 * parent clock is registered yet (it might be an orphan).  If we
-> +	 * look up the parent clock first we can proceed safely (we'll get
-> +	 * -EPROBE_DEFER if it's not ready).
-> +	 */
-> +	parent =3D of_clk_get(dev_of_node(dev), 0);
-> +	if (IS_ERR(parent))
-> +		return ERR_CAST(parent);
-> +
-> +	/* We assume the oscillator runs at 25 MHz, so make sure that's true */
-> +	if (clk_get_rate(parent) !=3D 25000000)
-> +		return ERR_PTR(-EINVAL);
-> +	clk_put(parent);
-
-[Severity: Medium]
-Does this error path leak the parent clock reference from of_clk_get()?
-When the oscillator rate is not 25 MHz, the early return skips
-clk_put(parent), leaking the struct clk and its parent clock provider
-reference.
-
-[ ... ]
-
-> +static void reset_adev_id_free(void *data)
-> +{
-> +	struct auxiliary_device *adev =3D data;
-> +
-> +	ida_free(&reset_ids, adev->id);
-> +}
-> +
-> +/* Create the TC9564 reset auxiliary device; called by probe */
-> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *=
-regs)
-> +{
-> +	struct tc9564_aux_data *aux_data;
-> +	struct auxiliary_device *adev;
-> +	int ret;
-> +	int id;
-> +
-> +	aux_data =3D devm_kzalloc_obj(dev, *aux_data);
-> +	if (!aux_data)
-> +		return -ENOMEM;
-> +	aux_data->regs =3D regs;
-> +
-> +	id =3D ida_alloc(&reset_ids, GFP_KERNEL);
-> +	if (id < 0)
-> +		return dev_err_probe(dev, id, "failed to get reset id\n");
-> +
-> +	ret =3D devm_add_action_or_reset(dev, reset_adev_id_free, adev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	adev =3D __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-> +					      TC9564_RESET_DEV_NAME,
-> +					      aux_data, id);
-> +
-> +	return adev ? 0 : -ENOMEM;
-> +}
-
-[Severity: High]
-Does devm_add_action_or_reset() pass an uninitialized adev pointer here?
-adev is not assigned until __devm_auxiliary_device_create() is called
-afterward, so reset_adev_id_free() will dereference an uninitialized
-pointer on probe unwind or driver removal and crash the kernel.
-
-Even if adev were initialized, __devm_auxiliary_device_create() registers
-auxiliary_device_destroy() after reset_adev_id_free().  Because devres
-runs actions in reverse order, auxiliary_device_destroy() frees auxdev
-before reset_adev_id_free() reads adev->id, causing a use-after-free.
-Passing the allocated id directly (for example via aux_data or
-(void *)(unsigned long)id) avoids both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209132001.1163=
-105-1-elder@riscstar.com?part=3D3
+Best regards,
+Hervé
