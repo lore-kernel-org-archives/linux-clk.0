@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842820;
-	b=Sxzrsd9IpihW9rGEM4FTC28UK5a0Tjt2rxVRieEEefk90yJLS1P0n1UqnXhHnsOEwK9M
-	 8Ngh67tQy/K+9XM5bZZRtzEQBQ8+gMxRe++wvGkA4sc0Enjegnh2+jUXwLrxvP4vvQk7r
-	 R/OX2z6zgeWf3t8D0kAsFGT+/yk5z2PvIfv/1+SgzC6n6pU7+r2gMHf6tpUlaJL/cD32z
-	 J+my1Bn5NMCxus7DK0qlgcvqSp8yWv6hWl5pEqM/xxZfho00Nn2e9rGbtc3IzMMbvNqfW
-	 H5K05XSq9edif7vrrE5s287aJfbxlc1aLPaCe+uzofpDIWM6gFADUdEi0Otn2eaFiLw==
+	t=1796842844;
+	b=jYqpZdN3g3S/bbOiuKxmysLxYbsvF4yq2WsPCoFGcsp/7vMQs0oSJ4TxL2Pf/g1E3u55
+	 oyt/+UqEsD9kFxIPhHCz/5CflA+61XHfatTXlLZG49EQDcdRnQM7vEzzt4ivByd1g9I2z
+	 RTH10BSwvvxKmbPSGtFX2SCbEnRp7FDfJn9Ir99oazmHlex1dm1D+9DGtINLY48SnKrSz
+	 wHVAEPyp84EyACP1hfI12vv2iUVTcsCHO6G7u9+wkJ+sdQwMvSpd9RaxzjILLtyUTQ/cp
+	 O5rLGMc9Oh+0fBcHGgvEW7aw8e/pn79IiKrZgp8g0pdyOrblok11WzY96g1uOnwVpkg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842844;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=;
-	b=ASj3LZt5iP935tmOtsYw+BaZEZWMTCFULVcgpELLs37nQbrYzfIzo/pC/AMUjGb2L7js
-	 Z0niW7MqtzHx77UDcKvWIW6Ktqwv1ScWgLsiXLR+BQSPQsztIVt/RlDqOpMHnMvBsz4L+
-	 yuZUhb9CyrmLLD3vAwaTOHEV0WsCoOnUGupWQ/niTfjnDW+ebA3F2K5dDLvUQ3m+R3t3+
-	 kVytxJcR5z7iqG2lmjZv/dFU+WxEtDIloYlAC5z4qqytG2FvfUEkfo/athevPbXaGCC6E
-	 4kyfGe9+VYonzvqYl1O/hePC1HcYKX5d3q1GLUlMaKFW7zuCUhaG9F2rF6NqrCPN3tw==
+	bh=d0TetmgFiZxhxsDQbKae53RtqsQC7Hi1bFV3x6JYzso=;
+	b=uF2JnohoPaZWYiQaahPsLTqseje5/KwztvUE92Deb/4bQdhokBkTFyWC/uY0Fp8eGOZf
+	 q944Lrla81tIhxkOf8tqBTAQ2JTPzFOZN8wnJhOfuH+xxO9wb9NAn/VbNJr2QrxGTRxYQ
+	 xbX4uoc75hD9D5FRMBy2nnxUtNS3CCQ65ShFZRbuK90ML4MeBrdJzCgpqyFeIdiHQTBPq
+	 iU22JU8p3izr0y3B6lqzu+PQOekAUOFra9uM8W6YsGNtPZPMgBfNH/YfnVyZOePwDuuQ9
+	 GryDGXdr6shItW52x4MVKfQgJpBYxow65w/KBIjBJ2Bp120W8lFaYwxXehYbo81PfHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hI+N7NId;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gjhezvTC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4A6606A33A;
-	Wed,  9 Dec 2026 19:00:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4A6606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5AA606A31A;
+	Wed,  9 Dec 2026 19:00:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B5AA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hI+N7NId
-ARC-Seal: i=1; a=rsa-sha256; t=1796842775; cv=none; 
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gjhezvTC
+ARC-Seal: i=1; a=rsa-sha256; t=1796842783; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=aUJK42Aaxl7zrBDABDV0OUDlA7y5RoqaXxENY4s58JN/9L9DkOExB97mZodBBhkki5iQWvXveSwAseIgzCBpnlYS6n9WPlICmckAe08tg/hZ3pRieHaykML6IWAenMpCIsN9Dr7c+qFL9pxnTiI5wuvRmfCms6/gn1jSaC8v8es=
+	b=MwSXxRlpVeNhvbR8fqrU/cOKiz6XtjKr0DeRA6kQa+nU29EsO/0XEGjxnmuOb+ZY6ulqA3kHalyaZNDI32qQQZkWAPxhypCyLGJpTOSbNF61vyyP5lZ3VvOC6lywLnZYRw9acNKcMt/Q0xJri75ei9GPYXcp8MSmn2BXEfogqA4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796842775; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=; 
-	b=MmHcFRlhAk1iGOaZybwpno0DAHgqeZXxLZ6qbDazb6cG4uA1kljLUyV//mVJ47SHiQrZCM7ygIb+Poh/ThRzXWKgBvLLgncaNLYVR6DqDRkuOQUGv0O1BFnqXCBqMj5RL1TxiTACgsALh3Qy1YNPJkf76QFLb9XbGeYa62x2hSM=
+	t=1796842783; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=d0TetmgFiZxhxsDQbKae53RtqsQC7Hi1bFV3x6JYzso=; 
+	b=Tp0w6W+CB3GOdTmd+Qh1hLhPpwBBKpDVB2eaMB1vhdoXhwfwOvT7Aw8ll8gCj+9KakrGHLkUaAMBEwZe5IVgYvGoHaLalZTZi9Fv0ym5mmkv44XUN/Z4ybWoLBqESUIrj5QkxKg7xE70B7uJHqLVbsqk4ZJEUncamiKaDWWBOwE=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
 	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=hI+N7NIdKcwGE1JejdlsunT3EB10lEKSFtG6CbesSkt0WabJ7TEq4UZkZXdySIusin/h4DsSL2GtR0K1WCwcsokZNVqa6W2QIEYd0rN4DE4nIZl5AsLZFg1dhMYBrwOJNU95/qfpX6WpDKQIv7CXOjcKUC5jNl4kJHsdZalgG4A=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796842774051783.3235393752756;
-	Wed, 9 Dec 2026 10:59:34 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=gjhezvTCpaBgnr8NRW9JMg70ORWZV+NT7vw60B/T4dZeZWOfPA3bd2KTyMhSNelFOZCqGdVeikxijZF+XVTqiPZ2iaWgwOUw8hpA5AxUA47VkPOaJMRaJDXoIg6df8INcUtjZtSn/foQKOi4+9IIjdP7+r1H1LcgRK+Sl4mMUaE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=d0TetmgFiZxhxsDQbKae53RtqsQC7Hi1bFV3x6JYzso=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796842781553105.8312034712934;
+	Wed, 9 Dec 2026 10:59:41 -0800 (PST)
 From: Daniel Almeida <daniel.almeida@collabora.com>
-Date: Wed, 09 Dec 2026 15:58:45 -0300
-Subject: [PATCH v7 1/5] rust: clk: use 'kernel vertical style' for imports
+Date: Wed, 09 Dec 2026 15:58:46 -0300
+Subject: [PATCH v7 2/5] rust: clk: replace `OptionalClk` with
+ `Clk::get_optional()`
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,8 +61,8 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-clk-type-state-v7-1-98ad23e9dc4d@collabora.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-clk-type-state-v7-2-98ad23e9dc4d@collabora.com>
 References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
 In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -90,75 +91,184 @@ Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-Convert all imports to use the new import style. This will make it easier
-to land new changes in the future. Drop the `Result` import, which the
-prelude already provides.
+OptionalClk wraps a Clk whose pointer may be NULL and derefs to it.
+There is no struct optional_clk in C. clk_get_optional() returns a
+struct clk pointer that is NULL when the clock has no producer, and the
+clk functions that Clk wraps accept NULL. The type invariant of Clk
+already allows a NULL pointer, so the wrapper is not needed.
 
-No change of functionality implied.
+Add Clk::get_optional() and remove OptionalClk. Convert tyr, its only
+user.
 
-Link: https://docs.kernel.org/rust/coding-guidelines.html#imports
-Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
-Reviewed-by: Onur Özkan <work@onurozkan.dev>
 Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 Acked-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
 ---
- rust/kernel/clk.rs | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/tyr/driver.rs | 13 +++---
+ rust/kernel/clk.rs            | 98 +++++++++----------------------------------
+ 2 files changed, 25 insertions(+), 86 deletions(-)
 
+diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
+index c2b99d67369f..aeda35b82322 100644
+--- a/drivers/gpu/drm/tyr/driver.rs
++++ b/drivers/gpu/drm/tyr/driver.rs
+@@ -1,10 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0 or MIT
+ 
+ use kernel::{
+-    clk::{
+-        Clk,
+-        OptionalClk, //
+-    },
++    clk::Clk,
+     device::{
+         Bound,
+         Core,
+@@ -120,8 +117,8 @@ fn probe<'bound>(
+     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+         pin_init::pin_init_scope(move || {
+             let core_clk = Clk::get(pdev.as_ref(), Some(c"core"))?;
+-            let stacks_clk = OptionalClk::get(pdev.as_ref(), Some(c"stacks"))?;
+-            let coregroup_clk = OptionalClk::get(pdev.as_ref(), Some(c"coregroup"))?;
++            let stacks_clk = Clk::get_optional(pdev.as_ref(), Some(c"stacks"))?;
++            let coregroup_clk = Clk::get_optional(pdev.as_ref(), Some(c"coregroup"))?;
+ 
+             core_clk.prepare_enable()?;
+             stacks_clk.prepare_enable()?;
+@@ -223,8 +220,8 @@ impl drm::Driver for TyrDrmDriver {
+ 
+ struct Clocks {
+     core: Clk,
+-    stacks: OptionalClk,
+-    coregroup: OptionalClk,
++    stacks: Clk,
++    coregroup: Clk,
+ }
+ 
+ impl Drop for Clocks {
 diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
-index f04f5c4a03d6..c73fe7c57251 100644
+index c73fe7c57251..a16bca9c1bb5 100644
 --- a/rust/kernel/clk.rs
 +++ b/rust/kernel/clk.rs
-@@ -96,11 +96,17 @@ mod common_clk {
-     use super::Hertz;
-     use crate::{
-         device::Device,
--        error::{from_err_ptr, to_result, Result},
--        prelude::*,
-+        error::{
-+            from_err_ptr,
-+            to_result, //
-+        },
-+        prelude::*, //
+@@ -103,10 +103,7 @@ mod common_clk {
+         prelude::*, //
      };
  
--    use core::{ops::Deref, ptr};
-+    use core::{
-+        ops::Deref,
-+        ptr, //
-+    };
+-    use core::{
+-        ops::Deref,
+-        ptr, //
+-    };
++    use core::ptr;
  
      /// A reference-counted clock.
      ///
-@@ -119,9 +125,11 @@ mod common_clk {
-     /// The following example demonstrates how to obtain and configure a clock for a device.
-     ///
-     /// ```
--    /// use kernel::clk::{Clk, Hertz};
-+    /// use kernel::clk::{
-+    ///     Clk,
-+    ///     Hertz,
-+    /// };
-     /// use kernel::device::Device;
--    /// use kernel::error::Result;
-     ///
-     /// fn configure_clk(dev: &Device) -> Result {
-     ///     let clk = Clk::get(dev, Some(c"apb_clk"))?;
-@@ -293,9 +301,11 @@ fn drop(&mut self) {
-     /// device. The code functions correctly whether or not the clock is available.
-     ///
-     /// ```
--    /// use kernel::clk::{OptionalClk, Hertz};
-+    /// use kernel::clk::{
-+    ///     Hertz,
-+    ///     OptionalClk,
-+    /// };
-     /// use kernel::device::Device;
--    /// use kernel::error::Result;
-     ///
-     /// fn configure_clk(dev: &Device) -> Result {
-     ///     let clk = OptionalClk::get(dev, Some(c"apb_clk"))?;
+@@ -175,6 +172,25 @@ pub fn get(dev: &Device, name: Option<&CStr>) -> Result<Self> {
+             })?))
+         }
+ 
++        /// Behaves the same as [`Self::get`], except when there is no clock
++        /// producer. In this case, instead of returning [`ENOENT`], it returns
++        /// a dummy [`Clk`].
++        ///
++        /// Equivalent to the kernel's [`clk_get_optional`] API.
++        ///
++        /// [`clk_get_optional`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_get_optional
++        #[inline]
++        pub fn get_optional(dev: &Device, name: Option<&CStr>) -> Result<Self> {
++            let con_id = name.map_or(ptr::null(), |n| n.as_char_ptr());
++
++            // SAFETY: It is safe to call [`clk_get_optional`] for a valid device pointer.
++            //
++            // INVARIANT: The reference-count is decremented when [`Clk`] goes out of scope.
++            Ok(Self(from_err_ptr(unsafe {
++                bindings::clk_get_optional(dev.as_raw(), con_id)
++            })?))
++        }
++
+         /// Obtain the raw [`struct clk`] pointer.
+         #[inline]
+         pub fn as_raw(&self) -> *mut bindings::clk {
+@@ -280,80 +296,6 @@ fn drop(&mut self) {
+             unsafe { bindings::clk_put(self.as_raw()) };
+         }
+     }
+-
+-    /// A reference-counted optional clock.
+-    ///
+-    /// A lightweight wrapper around an optional [`Clk`]. An [`OptionalClk`] represents a [`Clk`]
+-    /// that a driver can function without but may improve performance or enable additional
+-    /// features when available.
+-    ///
+-    /// # Invariants
+-    ///
+-    /// An [`OptionalClk`] instance encapsulates a [`Clk`] with either a valid [`struct clk`] or
+-    /// `NULL` pointer.
+-    ///
+-    /// Instances of this type are reference-counted. Calling [`OptionalClk::get`] ensures that the
+-    /// allocation remains valid for the lifetime of the [`OptionalClk`].
+-    ///
+-    /// # Examples
+-    ///
+-    /// The following example demonstrates how to obtain and configure an optional clock for a
+-    /// device. The code functions correctly whether or not the clock is available.
+-    ///
+-    /// ```
+-    /// use kernel::clk::{
+-    ///     Hertz,
+-    ///     OptionalClk,
+-    /// };
+-    /// use kernel::device::Device;
+-    ///
+-    /// fn configure_clk(dev: &Device) -> Result {
+-    ///     let clk = OptionalClk::get(dev, Some(c"apb_clk"))?;
+-    ///
+-    ///     clk.prepare_enable()?;
+-    ///
+-    ///     let expected_rate = Hertz::from_ghz(1);
+-    ///
+-    ///     if clk.rate() != expected_rate {
+-    ///         clk.set_rate(expected_rate)?;
+-    ///     }
+-    ///
+-    ///     clk.disable_unprepare();
+-    ///     Ok(())
+-    /// }
+-    /// ```
+-    ///
+-    /// [`struct clk`]: https://docs.kernel.org/driver-api/clk.html
+-    pub struct OptionalClk(Clk);
+-
+-    impl OptionalClk {
+-        /// Gets [`OptionalClk`] corresponding to a [`Device`] and a connection id.
+-        ///
+-        /// Equivalent to the kernel's [`clk_get_optional`] API.
+-        ///
+-        /// [`clk_get_optional`]:
+-        /// https://docs.kernel.org/core-api/kernel-api.html#c.clk_get_optional
+-        pub fn get(dev: &Device, name: Option<&CStr>) -> Result<Self> {
+-            let con_id = name.map_or(ptr::null(), |n| n.as_char_ptr());
+-
+-            // SAFETY: It is safe to call [`clk_get_optional`] for a valid device pointer.
+-            //
+-            // INVARIANT: The reference-count is decremented when [`OptionalClk`] goes out of
+-            // scope.
+-            Ok(Self(Clk(from_err_ptr(unsafe {
+-                bindings::clk_get_optional(dev.as_raw(), con_id)
+-            })?)))
+-        }
+-    }
+-
+-    // Make [`OptionalClk`] behave like [`Clk`].
+-    impl Deref for OptionalClk {
+-        type Target = Clk;
+-
+-        fn deref(&self) -> &Clk {
+-            &self.0
+-        }
+-    }
+ }
+ 
+ #[cfg(CONFIG_COMMON_CLK)]
 
 -- 
 2.56.1
