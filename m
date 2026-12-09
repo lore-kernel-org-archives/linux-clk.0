@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843328;
-	b=F7pAW4XzTB/oAOo2MrqNasd91DSf3oTFvcfyYdwQJ/fOeLf6jaUGBlHMr+JCnxGc+KFg
-	 GdRiHYJ4tml/dGe7/NIj2JApEZKuHYMP2QfAZJljLWX2v8phTiT/+VvPVwgOi70rYYnsl
-	 pKDAHp4eAiSVCfAljyVIIUCo+ry9okyoXeO6ZxK7d5uXgAS482KFdSVZ1orj/7HPuobPB
-	 cCm/ZzvTjb06Rt73F6yHWEO2zfppVOBfGt0va98qOyR15CQmrm0TL4nb3IH7mDJeLxtYG
-	 qCqC8urfwEVssEaYce7in9IPbJbJYZ1Dd69kj44sbkip3ylFEQbpPzFWYPQGx+T6sUw==
+	t=1796843452;
+	b=ZYRB0I6q0JD1ToM4r7BBYB3qSWSNhQ+iFH5NEU2hiDEZgsWU/w2qhpyMwTSjNI7sBkY1
+	 yZyiSVDWBMRZIB0Nub4I2WpTBJkr2jOYWipfjGqoCXyZ8kLMliICTq8Wo6I/F9GOPDjPn
+	 Q0zSmiDg60x7J+YDk4/20UEpi2GntLQRvYH427WpdnPO9L4wnMI/uvbbrMD/pUHp1qG3w
+	 A5/wNqJwKwpEbtJg9QNOyCPE/+R+icHI4bpz3XEdCJ86w+Rgd7wBUI+KD18VKfMVko3rX
+	 FBogGbd8sN2LF/h2jAITnhe4+Kh7C/9SWx7ZfpBG46FjpIiTSO0n2nl6ENgNep+0QbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843328;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nraIMFJihN9He3enZ2QXdXY0cCVhE02fA1+ODPu9YEg=;
-	b=0qMdDb1tlJsmdL8WN3OyqdBhY2UV2DPFDyBQ9yyv9KuwEn8JWJMsDWko4GDMWn553Xji
-	 seKE8a/XNgRI1NThgfNJpBwUr7w/ZLuXhtq4bB2+NdETTToUJDcVvzRfpnYKRNaaqcCZO
-	 y9JdhnTis8wRqF2RpgLul565vQKTUN9YIWmtcZ27jdGs1FYNTU/hMw/9HLNmwYSOLqYTV
-	 QoXBonaYn8+76GoZLc+Ycpo40f63kR/Q+tpSjK2PEaK+ceA1awcU+gxEsid7VXYIjDjOA
-	 zvvEKQeLV6LHWVZZn6zDF70phZvfZtBLRqhzEztd4BD2/iJs0E39ggX1pmkXFb5d50g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843452;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
+	b=4PjZe0HiZD6Hff/LeZFk3xSjrPX3m9VAObylq9+/MWGqQWckPggMMVEQgMiIyg+cGc8F
+	 /71QL7u+Qp4cF5hMzyeOIep55ERkiRjAII1SuoAw61SdaJxtCv2puwDcaD3UkpL7cWb/w
+	 K3q7nTIa8Q/im2PAnNJuqfyrWm8T5COOFePGcqByx114vbZJc8P/a0Zef8WDdHLu3X5c/
+	 i0nTTkv/uBiP1MnSpvyGiXyUdpd699H2tLDIPDgq0drPOGrXIv9XIe6JISqyyIDlMUlHc
+	 p2eOLj0IasSCeRjyzxaxYDndd39RIHRVUWqp1nzVw+dYNv/CuZW6wNi+HcqHUByG2Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQLIYFf8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC46606A31D;
-	Wed,  9 Dec 2026 19:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD50606A31D;
+	Wed,  9 Dec 2026 19:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQLIYFf8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6391F1F0092B;
-	Wed,  9 Dec 2026 19:08:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64621F0092B;
+	Wed,  9 Dec 2026 19:10:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843327;
-	bh=nraIMFJihN9He3enZ2QXdXY0cCVhE02fA1+ODPu9YEg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oQLIYFf8kKNbaSCi7jPuMjo3MKx9w9grFf8c3CP0v0SAeOClGp89iTzic256J+x+Q
-	 MlsFuTEJ0O0NHWhb78f8/CO83hjTqmJBOYoTGWSR4F9hCMHTg3OR5Ssd3rzgYj/ONQ
-	 6UO+ta405J07oW3d9M+PUSVWzhATA+GuS3qoHGzUwQxe8WwUjvXh/QAy3+l1toxGIi
-	 Su0F2XWr5vt2RZ9GUNvA17TxTgHtUY+K+2DMaYeLpzB4FmsavlOIZoVaPYeNyqJ+zB
-	 6IsI+7O9gNFEllk4jxxHiEiSY5oYcZ6G+yt0R27xeqeGXzt8Cz7mjIfa/Y3pj1qDDd
-	 3nhlilu9gfOWQ==
-Message-ID: <sashiko-outbox-259427@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daniel Almeida" <daniel.almeida@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
-References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
- <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796843452;
+	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kVgfYmvN/wPHdG0VlGTRcioUGTkhniOhtjrYkciM14d61mGtvDjjkTFaoLIexTe7h
+	 TQpROYnzHcVTNJbqrH1rLAmVVi4pL6ATALlcWhxfBy6BWm/Br82JXSWqAjtF9adGyx
+	 j02JAkO4bk9VgW7g9A+F4EQVO9pMkLiL16yWL4Q3oDenqUE760wihd6gEUMir9EO75
+	 Pvy5NA0Y+to8irF7gOuBZ0cryFRZhMqLonNSXPFXViLhsKKWT50IP+yRpjUpO0o8rw
+	 l+bx4mMWPmwdPgRc0C7Dlmgrlga6J6VbRYgMskEGAETBRLHt8CLhiuCPQQzCB/qLiL
+	 n1fwC4HAnDwrQ==
+Date: Wed, 9 Dec 2026 13:10:47 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de, 
+	konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
+	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
+	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com, marex@nabladev.com, 
+	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
+Message-ID: <axmnPHSb35fUwQDH@zenbook>
+References: <20261209141839.1235590-1-elder@riscstar.com>
+ <20261209141839.1235590-4-elder@riscstar.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,57 +62,44 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:08:46 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rust: clk: set_rate() called before ExclusiveClk::new() in doc
-  example
---
+On Wed, Dec 09, 2026 at 08:18:36AM -0600, Alex Elder wrote:
+[..]
+> +static void reset_adev_id_free(void *data)
+> +{
+> +	unsigned int id = (unsigned int)data;
 
-commit fa97879c5ebca0a1a56c6d17c55f9a8b134ef457
-Author: Daniel Almeida <daniel.almeida@collabora.com>
+drivers/clk/clk-tc9564.c:233:27: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
 
-rust: clk: add `ExclusiveClk`
+> +
+> +	ida_free(&reset_ids, id);
+> +}
+> +
+> +/* Create the TC9564 reset auxiliary device; called by probe */
+> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
+> +{
+> +	struct tc9564_aux_data *aux_data;
+> +	struct auxiliary_device *adev;
+> +	int ret;
+> +	int id;
+> +
+> +	aux_data = devm_kzalloc_obj(dev, *aux_data);
+> +	if (!aux_data)
+> +		return -ENOMEM;
+> +	aux_data->regs = regs;
+> +
+> +	id = ida_alloc(&reset_ids, GFP_KERNEL);
+> +	if (id < 0)
+> +		return dev_err_probe(dev, id, "failed to get reset id\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
 
-This commit adds ExclusiveClk<T> to rust/kernel/clk.rs, which acquires
-clock rate exclusivity via clk_rate_exclusive_get() and releases it via
-clk_rate_exclusive_put() on drop or into_inner().
+drivers/clk/clk-tc9564.c:255:65: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
 
-> diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
-> index f4f2f8d046af5..bf614f3834d63 100644
-> --- a/rust/kernel/clk.rs
-> +++ b/rust/kernel/clk.rs
-> @@ -802,6 +802,108 @@ fn drop(&mut self) {
+You're looking for "unsigned long" in both cases.
 
-[ ... ]
-
-> +    /// fn lock_rate(dev: &Device<Bound>) -> Result<ExclusiveClk<Enabled=
->> {
-> +    ///     let clk =3D Clk::<Enabled>::get(dev, None)?;
-> +    ///     clk.set_rate(Hertz::from_mhz(24))?;
-> +    ///
-> +    ///     ExclusiveClk::new(clk)
-> +    /// }
-
-[Severity: Low]
-Does this example have a race between clk.set_rate() and
-ExclusiveClk::new()?
-
-clk_set_rate() drops clk_prepare_lock() while the clock is still
-unprotected, and clk_rate_exclusive_get() later locks whatever rate is
-currently active and always returns 0:
-
-CPU0                              CPU1
-clk.set_rate(24 MHz)
-                                  clk_set_rate(other_rate)
-ExclusiveClk::new(clk)  <-- locks other_rate and returns Ok
-
-Drivers copying this pattern on a shared clock could silently lock the
-wrong rate.  Calling ExclusiveClk::new(clk)? before clk.set_rate()
-closes the window, since clk_set_rate() unprotects, updates, and
-re-protects the rate under a single clk_prepare_lock() critical section.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-clk-type-s=
-tate-v7-0-98ad23e9dc4d@collabora.com?part=3D5
+Regards,
+Bjorn
