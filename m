@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796821714;
-	b=N3X5V3UWAwG2fnZYFHYhInLtMv6gnYsf9CxG2IIAsi/ZTInjRigx/P0i1JsNZAUoLCsU
-	 5CKuLKLRN18a1Aqh8vOwr0lj/UjXHPW6spQZnjFpibIilFO0b0fyjWjyYYareVt1+UOIU
-	 q1qPulvg1QlObW+yhnEtreajkBl5jHtBDmpa5W5IzkzFeXE/hiYb9OSeaQcqRoxGay8ZD
-	 D+VC0tnLiZeVu6FmeaxhVJaICk9vSbGSftlPF4HwSox/kUppKavIPy99/TXM4USLnQpei
-	 hkxEv4ba4vckSETu/17Gz2ShzPWsNjRVPAjbrGN0swC89120uboVlEGeVfp7iwp3/FA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821714;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
-	b=U9uWkHJksuTpImREZvSxwWrwuwcK1POcwZQ31ixOpKjshRglFt67KGyqblY2Ss/hB0wN
-	 vCEMKBTrRDl+AHIceK1rshNGDbFWnmY42LaJLpdbhVFMg1SxIyLeSgKnBu6K7S0gzRisZ
-	 FEd6rAvUMXMf7Goll7zYPhY4MPHdlKCjgWbdKBjjULtRHWa3URZIyLfPrCT6tz9LvnqSY
-	 ixA45Fk5O5Az6A9Ut9YdOVjhSYQeY6DPaZiMSC/owubr8bGOAxY91EZXjZiSkv0cwR74R
-	 u7EWMOm4LdTDsqF8EOIlb8Hlky1EiTOU7bcaHR8ToaCV6DZQb+5NXSaGOhbHPB90Kzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UHRXRPyI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796821963;
+	b=V9iyRcDCeAJAV5AaTRvkXNCsrpvt99xkW/dTA71okLyDLSB1FgcLI9yT64RISKDgChKN
+	 bh4WzSlcdN2NmkIcm4qZi5JJCAx/nAA1sZemmkJB6KROk5s/67iUF47L+dbqmSTBFMhJc
+	 6uhog7f+DXhCspwmxx0/qp26IYS+TXNlxjNf4lyQj6Md/9tnum/RPd0ZTyjiMs2gjSQV9
+	 o7U9n0GRpq9LOcDsZcnvIWq1CcnJK2i12AYibJWXp+TNy/NIe0mfyZLbzEj5dOW6n4TTZ
+	 9cVpTQMe+0j7sBhiH3wjgKZtSdfR1xGKwHW4voGwZ/DunZlyhFaKQbJQEShiwczwFxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821963;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=;
+	b=Z6ZEXr3oF+L7pnLJwf9R8OhXU716KtIIrUVjBwH8ZjTfO+7HitnPM9ySwTxQXhx/SUPM
+	 bODPtK47/N5bVrTDKxCzRtGh2DvmUaXcH+eGMV9eATFRSj31dUEnxzGwAw4EHICeaUdvn
+	 NfNteciq+IW4pvcRDuOEprdxRyruB8nByBLEaubjwtpm3JuVEQJb1g5s80sKKEGclK8Yh
+	 XYz5uVLWrjLwibK65l3v91SUnqwLvb+4cxMkFGyRHeN0bhGPPPaLtJrI+ge70dVXLvROj
+	 ONco5ulyymv+edatI2l3nz+8P2DX/vdVaW+sG/+sB4kyYANOqyiDWSj43hYP9poDZmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jZjvne3z;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E9B606A32D;
-	Wed,  9 Dec 2026 13:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E9B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB5A606A32D;
+	Wed,  9 Dec 2026 13:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB5A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UHRXRPyI
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CFE7220013F;
-	Wed, 09 Dec 2026 14:08:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796821710;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
-	b=UHRXRPyIiP3dfWgbaukT/doXZIzKb9A7LtQmE3YPbmrTomKh5Yz6VX1nImovHWvcnUzFw/
-	XiXQbkFuyXAXC0Hy9QSXNEXf6GZ6Htwy2DbU+1FnCNaiZ5YZfAxvrJGHj5Fm7bOndCWent
-	aFMndJzCuDE2WXeB/DJ+8Sy8ylRZCC8ZLAr/E+srFNhEyYrtxxkrgaODETWUmpdjxAOdwl
-	G1mabKfWUjONFQRv3kBCQj3oNiURYYoef/ARXdgn/qmVyyyZslcAt+ZnrdkfsZ/yT7dr7j
-	f1RFe9oJEPbIfalPkVK1hpmGPjKRJrwnqEVeY9Rw6DblmG39+G3LQ2dypQcD/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796821710;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
-	b=CIxWYVhLmrWraHdfqRCYwVOnEFcVqbrQnUyTXf+2MOsv8b1Sa3ahsQTdG+FSBJznjli+Gr
-	SJ1TwjC7UIX6VHgjDAFvzk9qF8SWOI06x4XSsjBrxS2oKP49MziMloUQdi4ZtluLv6Z69N
-	MCKTc68NPwWjsEDi8rMrSUqXVtQc3cj0EZoEb9zF9NTKuousavUcQvNgjHdNXrW9hxtWrg
-	tjoELWpbMFgk9ARwvymGzxgk7/h92g5P2/2k0Un9VHVifqDyOWIomZUI3DtM4ap++0nGVq
-	CQJnNgBMiSpmWEkMnYIJS4JLDoRPhwGzldO3cjO1riXECzHuOulvzltt+Wh8/A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796821710; a=rsa-sha256;
-	cv=none;
-	b=aTZI0fHqDbuA4XiwHbKfsSwmho5rzBa+bQHXf/tchpCxjzdhPs5jBiYLkasXQx12+v/eba
-	n4eiMPIh7WBezx7M5e7Vv9fzPn1xDhs/qbC2Fm+4HTgA+oL9jTqOYFsqtIKUTvL/Hq5hcm
-	QWBxId1vaGOwJMlSYObqnXwakg6vqbG6gtYKBFoYE1O6KX30vN2WyBjmzxaNUmwP4Jt83M
-	jljKK4jA+h09ScemwH+4jsw278gxgXL2yLSVmIjg2WjKRMPM9lG3AR8YAkIMBwkFmMT8Cp
-	8EP1t3hN1+dggRT1cdqIXeFX/Vnr/60keVSGHMykmEPA3dwPutgAq/Klzod6+w==
-Message-ID: <9aae27518dced240b9bc4264c7fff88856043300.camel@pengutronix.de>
-Subject: Re: [PATCH v7 4/6] reset: Add Cortina Systems CS7542 global reset
- controller
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: filipp.dunsky@gmail.com, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Stephen Boyd	 <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, Jerome
- Brunet	 <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:08:30 +0100
-In-Reply-To: <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
-References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
-	 <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jZjvne3z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796821959; x=1797081159;
+	bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=jZjvne3zIRhqSBv1EsziglkjbiI7Y2QM6notN2PsbHUOQCVHiQZYjHUBFPE3O/VWM
+	 Hk2AIKJKKh9ofajMNtDbXhWJqqePdbmxIWvZyR9Qh2XHpxbdV3Ti/nrtYKHKgXDEY8
+	 ErncU2tZpNhOeg72tae4psAcavTGY3uWuQMQgJpjWfELS1HaYZBpJls2AOILT6ESI8
+	 ikTEIxLFQ9/KpR0UeTzo2rWmQWGnt9QBP4mTrcgcerdmnWFtHWoUiXtILsiHkr2ooO
+	 byAY+Y28rson5WWegDLvdJrLl0tJWDCx1b8/KOYbDQIqLaQrVgzsOsC6A2BpOetvu1
+	 yCcAnsEHFbsjg==
+Date: Wed, 09 Dec 2026 13:12:35 +0000
+To: Alexander Letuchiy <asalde.le1@gmail.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev, devicetree@vger.kernel.org
+Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
+Message-ID: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
+In-Reply-To: <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com> <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: d6a061971519b90b12326c558a0f7ef2bc960d0b
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -99,41 +64,102 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Di, 2026-12-08 at 21:33 +0300, Fil Dunsky via B4 Relay wrote:
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
+Hi,
+
+On Monday, December 7th, 2026 at 6:56 PM, Alexander Letuchiy <asalde.le1@gm=
+ail.com> wrote:
+
+> Add the driver for the MT6895 topckgen muxes, dividers and audio
+> clocks. The gates of the multimedia muxes disp0/1, mdp0/1, mminfra,
+> img1, ipe, cam and ccusys are voted through the hardware voter.
 >=20
-> Use the shared syscon regmap to control three PCIe and seven network
-> engine reset signals. PCIe consumers supply their own assert and
-> recovery timing. Verify level transitions of the network resets before
-> the consumer releases DMA buffers. Expose the flash reset on its
-> own line and use the reset core translation for contiguous IDs.
+> The voter registers polled after a vote are named DONE, as in the
+> vendor clkchk-mt6895.c and on MT8196. The vendor clock driver calls
+> them STA, which on MT6895 is the name of the busy registers.
 >=20
-> The clock provider registers early for timers. Match the platform
-> device for the same syscon when reset consumers can probe.
+> The vendor kernel for MT6895 does not describe the UART mux in
+> CLK_CFG_7, so its UART gates have a dangling parent. Describe it as the
+> vendor driver for the closely related MT6983 does: a 1-bit field at
+> bit 8, gate bit 15 and update bit 29, with tck_26m_mx9_ck and
+> univpll_d6_d8 as parents. On MT6895 the preloader selects the second
+> input, and the frequency meter reads 52 MHz there, which matches
+> univpll_d6_d8.
+
+Is tck_26m_mx9_ck a true clock or downstream leftover which can be
+replaced with clk26m?
+
+> mfg_ref_sel and mfgsc_ref_sel are only the reference/bypass parents of
+> the GPU muxes, used while the GPU PLLs relock. Don't let them propagate
+> rate requests, or GPU DVFS could retune MAINPLL through mainpll_d5_d2,
+> as fixed for MT8189 in commit 838ddf25b4f1 ("clk: mediatek: mt8189:
+> Don't let the GPU reference mux retune MAINPLL").
 >=20
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> The EMI muxes emi_n_sel and emi_s_sel have a fourth input, EMIPLL,
+> which the vendor driver does not list; the vendor driver for MT6855
+> does. The bootloader selects it, and the frequency meter reads the same
+> 200 MHz on both muxes and on EMIPLL. EMIPLL itself is not described:
+> it clocks the DRAM and is powered by the SPM and the DRAM firmware, not
+> through its software power bits, so the PLL ops would either take it
+> over at registration or turn it off as unused. The two muxes are
+> therefore orphans.
+>=20
+> Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 > ---
->  drivers/reset/Kconfig        |  10 ++++
->  drivers/reset/Makefile       |   1 +
->  drivers/reset/reset-cs7542.c | 118 +++++++++++++++++++++++++++++++++++++=
-++++++
->  3 files changed, 129 insertions(+)
->=20
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index eda9c698a95f..544cb79fac33 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -73,6 +73,16 @@ config RESET_BRCMSTB_RESCAL
->  	  This enables the RESCAL reset controller for SATA, PCIe0, or PCIe1 on
->  	  BCM7216 or the BCM2712.
-> =20
-> +config RESET_CS7542
-> +	tristate "Cortina Systems CS7542 reset controller"
 
-	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
+...
 
-same as the clock driver?
+> +=09FACTOR(CLK_TOP_MMPLL_D6, "mmpll_d6", "mmpll", 1, 6),
+> +=09FACTOR(CLK_TOP_MMPLL_D6_D2, "mmpll_d6_d2", "mmpll", 1, 12),
+> +=09FACTOR(CLK_TOP_MMPLL_D7, "mmpll_d7", "mmpll", 1, 7),
+> +=09FACTOR(CLK_TOP_MMPLL_D9, "mmpll_d9", "mmpll", 1, 9),
+> +=09FACTOR(CLK_TOP_TVDPLL_D2, "tvdpll_d2", "tvdpll", 1, 2),
+> +=09FACTOR(CLK_TOP_TVDPLL_D4, "tvdpll_d4", "tvdpll", 1, 4),
+> +=09FACTOR(CLK_TOP_TVDPLL_D8, "tvdpll_d8", "tvdpll", 1, 8),
+> +=09FACTOR(CLK_TOP_TVDPLL_D16, "tvdpll_d16", "tvdpll", 1, 16),
+> +=09FACTOR(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2),
+> +=09FACTOR(CLK_TOP_TCK_26M_MX9, "tck_26m_mx9_ck", "clk26m", 1, 1),
+> +=09FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
 
-regards
-Philipp
+Where is ulposc provided?
+
+> +=09FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
+> +=09FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
+> +=09FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
+> +=09FACTOR(CLK_TOP_OSC_D16, "osc_d16", "ulposc", 1, 16),
+> +=09FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
+> +};
+> +
+
+...
+
+> +static const char * const seninf1_parents[] =3D {
+> +=09"tck_26m_mx9_ck",
+> +=09"osc_d2",
+> +=09"univpll_d6_d2",
+> +=09"mainpll_d4_d2",
+> +=09"univpll_d4_d2",
+> +=09"univpll_d7",
+> +=09"mmpll_d6",
+> +=09"univpll_d5"
+> +};
+> +
+> +static const char * const seninf2_parents[] =3D {
+> +=09"tck_26m_mx9_ck",
+> +=09"osc_d2",
+> +=09"univpll_d6_d2",
+> +=09"mainpll_d4_d2",
+> +=09"univpll_d4_d2",
+> +=09"univpll_d7",
+> +=09"mmpll_d6",
+> +=09"univpll_d5"
+> +};
+
+These look identical. Rename array to something like seninf_parents and
+simply use it for seninf1 and seninf2 (and other clocks too, where
+applicable).
+
+Best regards,
+Roman
