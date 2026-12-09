@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826674;
-	b=PrkUHLFXWx39ZIJeSWdjg3wJ2mmtUq6SyFEJzKLrFhZa3euZCSxlFTSgcFHRzSK5UmCp
-	 hkSx/KvrYqJN4CjtNIfug/djVEqM0xqeCGtHdJLmoOZhxKH8ddOnBYP5HY9+QNhVuI+S5
-	 0p8rvW8QBKmhw495ahZ48PAOk2weaUzDL26zdzmCa9C8C+30tH+Cxn4LhCMFj8bWqbjR1
-	 Kg05YJ9npJijfOn7EGNN++3/ayMCIUuLEU9A+e0yuTtM3QQ0dOASbgw+XaOVmQUm+GshU
-	 j3vpHz9jVLqt8FxU3+s/kNjB4N+wVnwn3y5lbHvneCT7yfLpj2ius36Mrn0yDYhGdMg==
+	t=1796826690;
+	b=s0REdsfIgrZfddglCXThY7j4M+jxTa0vE5iX02wJf8XggaKC5KAnC8u5xPY/NHDEIkHq
+	 B34b7I5LMKt/JXXefBfB64AXMpS5WCk73qZGRGNyK46qtqiQUIFJ+a9qt5wrTnM23kFHZ
+	 0OgZvrG1nEH8upDl1S1EYIqf/dZCRCEi2EHx0ks7A+B6nN+NuDMSsOX/FWRdDhBAtZq3u
+	 HLwmT5ucfketP9yUoAHh9zrVHiXm3UwdCfC0YGuoJKMr6+qgCz+9MjPsptc3umAM+8iW5
+	 tqdRO1DeUpCXYgqRITOZJfMm5BPJgJdFIFaOGtBGNBJttntVNyE25rmpQg2a+fNsPqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826690;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ebmPmdxhah+WG0qKgPtAIQj5JCTjJy1grAUDcEWCumo=;
-	b=gpd59FPRq6r4S5V3HC0US2/k32zwGFFPOCGFWQVYlfuOGESLkoXjBn+W2wq+u75eVQuq
-	 UTEcnsiUyxo/0xvtDt/Q22QQMAx/JFQZrjeBniEz++to7O2BOvuv6OIPBOzcYlwRdbOea
-	 iK861BCgIaTHpF+Z9K4HmRe0vtdFvlKTbzqUKFbE34ftknRS2mQDrFyIy/6lc1lGUT6BZ
-	 e8dQpU8aJNLWpN7zp2tdytnPG2AxhKHqNDoaNWVlY9mHqO7AV2uuhuLK/iGRoWH21OwR3
-	 inr+BtC0lFp83j/7ZUllwn+EEA2QO798dbt5OxIkwEbIH2iEC1XHP6GJD58PkiBBK6A==
+	bh=8omR+8XpKjYZjzW7UcWJY30PYf58/zUGEGw30kDsu/w=;
+	b=jMb3Sw8j2/GOcYH3gvNSmCkQIEm+JGXvRTPewunBlh3V5iEtuw9zHtVBzfZj688rd7u2
+	 Ra+VXgwmYOUDS/ACMUrwI/1zygVLuClkmhcj9OaRruNirTwg9hxz7Ip+EWSUbmWe41Wl8
+	 /DpHP4N+bvk+ViI/2XKAOTTidnRyh8EPRX3mp5+7s+f+5zkeSsYXTenQuZ3kNrNitE44U
+	 XL0lbMn/42E+lU+tYMOppR/4g2M7xuOmV9+dgLpCUPxODybHFvTh3e/ygS+DfAFk+uMk5
+	 c1WC4/nmg1JUKY6W4SkVfYJbPjBzz3EkNAvdJ+i/0iufX+ZTdd2FKD6m1IOGdwwfSmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ4PvA50;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSXPLtAU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28551606A31D;
-	Wed,  9 Dec 2026 14:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51223606A32D;
+	Wed,  9 Dec 2026 14:31:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ4PvA50
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C69451F00936;
-	Wed,  9 Dec 2026 14:31:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSXPLtAU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7C71F00A13;
+	Wed,  9 Dec 2026 14:31:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826674;
-	bh=ebmPmdxhah+WG0qKgPtAIQj5JCTjJy1grAUDcEWCumo=;
+	s=k20260515; t=1796826690;
+	bh=8omR+8XpKjYZjzW7UcWJY30PYf58/zUGEGw30kDsu/w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lQ4PvA50flIVlNQZDS1zMOepU/iwBStT4Q5LKgQd4phZ5rIcsK+tS3eMAapSxg90y
-	 vmYGM0Mohdr+7JSCvLCng/Cx7hJqjUcXWq0xEbFYZbpikKNNhqshKLwdlaKIUujaX5
-	 KEWEmZbZLOH2HUME3sIQvWPU/gGmN9wq7qPCwW07Pm7z5WnlJmuqFYjhE3qdpvDmXo
-	 3h1KW0nnj8OLYZg6Lan7GfFBr1h598qYlALZ5G+eOX2gLgh+B6nlDd0bNdkXux8Too
-	 BJWKmg3L3LbThL7hijZS6yPXfR4C9WxWLUlM8T84SsZNVkyy3U6jXlpVf6oBWz4Kee
-	 u15gucxPJvsYw==
-Message-ID: <sashiko-outbox-258918@kernel.org>
+	b=SSXPLtAUHwlzqeuJiGAXWyFK3t1D4B06zgQuaxWbBG+uPM1mgtF7qyog44de7Gz5w
+	 Aj22YRdbVRKAolGTzlmqaxEhuXzOiFbeXl4Wk00F6oyK7WoYMekd5N5Zp5VoNA6J8e
+	 GiTr2zOx2foe2PWaT6wzSh4XEp14wVoqOccmnIa7aLzIZo9C40hRsbUxw4kTFenAmc
+	 Gp1O7W4ZeBKY4UPD4VuVw+BHaJRF9uSBxfSlXysmKDc0otJtFgguJiu83bs1xCExAc
+	 pC0ihWoM/gSL7KC5k6I6D2BbzODrapnl8ijAKTfq2WfSlxKreyiqyOUbH+Y1F2Tf0x
+	 wD/HGmLOxbppw==
+Message-ID: <sashiko-outbox-258919@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564
- clock node
+Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alex Elder" <elder@riscstar.com>
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209141839.1235590-5-elder@riscstar.com>
+In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
 References: <20261209141839.1235590-1-elder@riscstar.com>
- <20261209141839.1235590-5-elder@riscstar.com>
+ <20261209141839.1235590-4-elder@riscstar.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,82 +60,67 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:31:13 +0000
+Date: Wed, 09 Dec 2026 14:31:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: BAR4 translation fails for TC9564
-  clock-controller@1004
-- [High] clk: toshiba: direct int/pointer casts break 64-bit builds in
-  clk-tc9564
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: tc9564: direct int-to-void* casts break 64-bit
+  CONFIG_WERROR builds
 --
 
-commit f2fd9e33ccfab50083de967ab8bd2f4f555a73f7
+commit 1791ab0097713faa3f93e7199f93dca72890262b
 Author: Alex Elder <elder@kernel.org>
 
-arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
+clk: toshiba: introduce a TC9564 clock driver
 
-This commit adds the TC9564 clock and reset controller node under
-pci-ep-bus@4 along with its fixed 25 MHz crystal clock node on the
-QCS6490 RB3 Gen2 board.
+This commit adds a platform clock driver for the Toshiba TC9564 SoC that
+registers its PLL, fixed-rate, and gate clocks and creates an auxiliary
+device for the embedded reset controller.
 
-> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/bo=
-ot/dts/qcom/qcs6490-rb3gen2.dts
-> index 6cdaf5d235461..dc62fc487645d 100644
-> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
+> new file mode 100644
+> index 0000000000000..b3e5e0f2f1014
+> --- /dev/null
+> +++ b/drivers/clk/clk-tc9564.c
 
 [ ... ]
 
-> @@ -979,6 +986,14 @@ pci-ep-bus@4 {
->  					#size-cells =3D <1>;
->  					/* Map 0x0-0x1fffff to BAR 4 */
->  					ranges =3D <0x0  0x4 0x0 0x0  0x200000>;
+> +static void reset_adev_id_free(void *data)
+> +{
+> +	unsigned int id =3D (unsigned int)data;
 > +
-> +					clock-controller@1004 {
-> +						compatible =3D "toshiba,tc9564-clock";
+> +	ida_free(&reset_ids, id);
+> +}
+> +
+> +/* Create the TC9564 reset auxiliary device; called by probe */
+> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *=
+regs)
+> +{
+> +	struct tc9564_aux_data *aux_data;
+> +	struct auxiliary_device *adev;
+> +	int ret;
+> +	int id;
+> +
+> +	aux_data =3D devm_kzalloc_obj(dev, *aux_data);
+> +	if (!aux_data)
+> +		return -ENOMEM;
+> +	aux_data->regs =3D regs;
+> +
+> +	id =3D ida_alloc(&reset_ids, GFP_KERNEL);
+> +	if (id < 0)
+> +		return dev_err_probe(dev, id, "failed to get reset id\n");
+> +
+> +	ret =3D devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
 
-[Severity: High]
-Does the driver for this node fail to build on 64-bit architectures such
-as arm64?
+[Severity: Medium]
+Will these direct casts between 32-bit integers and void * break 64-bit
+builds with CONFIG_WERROR enabled?
 
-In commit "clk: toshiba: introduce a TC9564 clock driver",
-drivers/clk/clk-tc9564.c casts directly between 32-bit int and 64-bit
-void *:
-
-drivers/clk/clk-tc9564.c:reset_adev_id_free() {
-	unsigned int id =3D (unsigned int)data;
-}
-
-drivers/clk/clk-tc9564.c:tc9564_reset_auxdev_create() {
-	ret =3D devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-}
-
-On 64-bit builds these trigger -Wpointer-to-int-cast and
--Wint-to-pointer-cast warnings, which become build errors under
-CONFIG_WERROR=3Dy.  Casting through unsigned long or uintptr_t avoids the
-warnings.
-
-> +						reg =3D <0x1004 0x10>;
-> +						clocks =3D <&tc9564_xo_board>;
-> +						#clock-cells =3D <1>;
-> +						#reset-cells =3D <1>;
-> +					};
-
-[Severity: High]
-Can clock-controller@1004 translate its reg property when dev@0,0 is
-already a static DT node?
-
-dev@0,0 defines placeholder ranges mapping BAR 4 to 0x84000.  Because
-pci_set_of_node() binds this static node during enumeration, the Toshiba
-0x0220 fixup of_pci_make_dev_node() sees pci_device_to_OF_node(pdev) is
-already set and returns without calling of_pci_prop_ranges().
-
-When tc9564_function_probe() calls of_platform_default_populate(), 0x1004
-translates through that stale range to 0x85004, below pcie1's 0x40300000
-MEM window in kodiak.dtsi.  of_bus_default_map() returns OF_BAD_ADDR, so
-tc9564_clk_probe() fails in devm_platform_ioremap_resource() with -EINVAL.
+On 64-bit targets, casting int id to void * and void *data back to
+unsigned int triggers -Wint-to-pointer-cast and -Wpointer-to-int-cast
+(and the Clang equivalents), failing the build under CONFIG_WERROR=3Dy.
+Casting through uintptr_t or unsigned long avoids these warnings.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209141839.1235=
-590-1-elder@riscstar.com?part=3D4
+590-1-elder@riscstar.com?part=3D3
