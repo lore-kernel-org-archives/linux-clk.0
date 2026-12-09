@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843618;
-	b=bCYEa0ot0oDMaVo3d3MeYFLV68O+5shPrWiGs+vpKvpAoHnzbS12hH5Z5d0C9hnWhqCT
-	 NcU5a5krGdBXBBwcX18kmj5/wxWO2xkufmgh4y7K7Qf0PZPw5Dl4k3FV5tkgOnAWaQy5W
-	 +W42Ux+umnRvpZ0rNq7MKHAnGtUrIlboIW2zq6bcFgbWhFSNF6ruBnkKL/I81lykAZ+lf
-	 InQ9lRZXQDMsjbVp5t/LiDRkwTXOCJv3SQaG0ztfmPZFfwiJWzVD9ChA/gxOHwjNFsT/4
-	 XEkVYlZVhhYyPRDAngZmfG9QRU5/5/543hxASCvuZ2s9t51b3Za25ow3viuL4NjTJIw==
+	t=1796843787;
+	b=OC7cyVsrIV4vALjTTng0sGYFtwHkSdaC34yOeRsJ6/vSy2U0ftS9yMSwpjN0sGcUhK8l
+	 1y/WPSxd0C92cnIh0WLke+Kk+7PpnBPwAiG1cnWe8rQcKdwSodvrrHzSCxbF4PsfF+khi
+	 t3Ybqfnm9ZmMBcqzBVVw8H/B8FKIFKsVGeDAPqWh+yzfSI8pqUKjW5qYhXckFOhUHqYWS
+	 erJFdBWmvk7kZjLcFzvJ7LuWHm5zgyN3YAodfcCbuZT1PBAxj0H4Kf4OmANxOWZj/wm2l
+	 z2/jIxbtJXKkrymmQ7PjidL4+2r48V7vnb95py5lfTjIh4zgPIrjschLG7PjTGnamVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843618;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Gf3PMWmXFmcqiVYXe9oFHJWfJEghXu/6SoIEUIDhhME=;
-	b=xnHb6D2roBV7eRR6q4JCeVUrXbF9pdyhi2UNs7KvZw145Avk4uLOPsUHwgNfvNYzQquC
-	 LUAN8ZcBlocEWHUsDIYQGFmecsouMIcD/q0CLmYcJtlsijfN2HoNtccJkborbIIRCuDWT
-	 LBtRGK8485xwtjc+rGXH0cLjx31G/Mnt/bJIWJG0e5FI+iU4pUVrawUMYQKiWIzCmadQY
-	 lW0Yg9f7zpumRbtOLG5TmEzT9mW+ZRjU5S8JXlaxOwvIaydroygMAFw3egDBu7/59DtIv
-	 2+ezoGt00Pk6Y/JLIdlCyjVA32bs8SAQZEIyX/U7kJ+ZCk210bKOaK7Oa988yKvLl9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843787;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YAnWFF5cuKG0lDScYws0IvSu0d9v13SU8HUZtPASSrE=;
+	b=CqSNyzBsSbsMFvbzUxO24gJ8CuOqBQxHoLlcWJIX/SdMlNRYyx+YnwMbdeWxhoBW8T9i
+	 5XPjpurNwym+smlO2ydSHfUqTuppjmVSeg3SCKlpTd5gx8y4tsK/0RmKw7quesSWA0Kyw
+	 UfASC3K8Fc2amm4JUL54vufrqTiatCNckWyXwqAlpxAqGrwpMrEN0RxYlMMQS+REpcOv2
+	 qUu6Nz2IxuIprEvkmsutg9y2ol5+3coi4RAngqWm5IPvSXixFgeVMxZBt9h5Kfsj8ynmj
+	 WFTipVF/GZxVRW/AnrRJpkLPm9wgpL3fkVg+zhUG0c4UpZfhbbNh6NhPsDFRmEFtzFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9T2w2Ap;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBySyH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC7D606A325;
-	Wed,  9 Dec 2026 19:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37984606A31A;
+	Wed,  9 Dec 2026 19:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9T2w2Ap
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96BC81F00A18;
-	Wed,  9 Dec 2026 19:13:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBySyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6181F0092B;
+	Wed,  9 Dec 2026 19:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843618;
-	bh=Gf3PMWmXFmcqiVYXe9oFHJWfJEghXu/6SoIEUIDhhME=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c9T2w2Ap8y05D6SLAMkfxlA9u6Oikcq4G+LdkmB2eEEtJKsGU6H2yNUb52AKgl59P
-	 BHW7iGdoi4KvyMb7B+ofkzggY5w6iQcFwGW3ZBxKi+xIst7L//pe9wpujpHS9l2uke
-	 YQlEoE5R/0/r6B8A+WGBEzs4WSXOzDHX2XbkOKOWaVu8yJTQRct6nQxReRo6qaDMgr
-	 0n9TJ0twmmrrrLdtJEME5FnQ57SVycjINx5rz+Dimb5Knf607T5T5/vm42CXe93H2C
-	 OhZMNEG2L9KxfUcCRZWZEgcIsj1f934HCOKy9wWybBBxBahI608XTEtDe98BMkq8dU
-	 DHLxu7JHE4Z9g==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-Subject: Re: [PATCH] clk: qcom: gcc-sm8550: Do not turn off USB GDSCs during gdsc_disable()
-Date: Wed,  9 Dec 2026 13:13:23 -0600
-Message-ID: <179684360153.665079.8174277956264220681.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-upstream-sm8550-usb-gdsc-v1-1-2c458c26e366@gmail.com>
-References: <20261208-upstream-sm8550-usb-gdsc-v1-1-2c458c26e366@gmail.com>
+	s=k20260515; t=1796843787;
+	bh=YAnWFF5cuKG0lDScYws0IvSu0d9v13SU8HUZtPASSrE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fQQBySyHlxmw/R04QD3ZieCWjrX04hgf1jOjRv6Re17s83i2Glb4fgUKBTuUtfOw5
+	 CMMv4WTRmZkQf6PTf2LwFnjIXDkFFHuKJvaMzmOa2jxK/UD/5rqi3yqLeS0D0KcKGw
+	 +YOM+JeKCdsUyrxhQtaFeoK7JFD3+mqoXFGWlfbM4DaOu4o/GwS+QypKjK6Wly7E8f
+	 /y9PG3nsqR0Gj/BnmAFKDVfrNpjwG+gg2ZNHvXPmStw4U8NT8SuN1Uahcui5vkUL8y
+	 +aGe63dAeSgcb7N8RfL8WD8ecb9eeZ6DpPNcx9mOgcDO9J6TQYE1a9WanPfWgC/kC9
+	 xoSw7VC6wm+6Q==
+Message-ID: <sashiko-outbox-259433@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 3/5] rust: clk: use the type-state pattern
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Almeida" <daniel.almeida@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261209-clk-type-state-v7-3-98ad23e9dc4d@collabora.com>
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+ <20261209-clk-type-state-v7-3-98ad23e9dc4d@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -66,26 +60,60 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 19:16:26 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: clk: Clk doc comment omits Unprepared from atomic-context
+  drop rule
+--
 
-On Tue, 08 Dec 2026 18:41:53 +0100, Zhongyuan Zhang wrote:
-> With PWRSTS_OFF_ON, the USB controller and USB3 PHY power domains are
-> switched off during system suspend when USB wakeup is not enabled. The
-> controller comes back with its flops retained (RETAIN_FF_ENABLE) but its
-> memories cleared: on resume in host mode it issues a DMA write to an
-> unmapped address (arm-smmu context fault on the USB controller's stream
-> ID), xHCI reports a Host System Error, and every device behind the root
-> port is lost until the cable is plugged in again.
-> 
-> [...]
+commit 6bee4a273bbe9a28bd95edb47378adf8691a97f1
+Author: Daniel Almeida <daniel.almeida@collabora.com>
 
-Applied, thanks!
+rust: clk: use the type-state pattern
 
-[1/1] clk: qcom: gcc-sm8550: Do not turn off USB GDSCs during gdsc_disable()
-      commit: 3a553cf01d88d4a11897348b8c854415b1ceafad
+This commit converts the Rust Clk abstraction to a type-state pattern
+with Unprepared, Prepared, and Enabled states that automatically release
+clock references on drop, and updates its in-tree users.
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+> diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
+> index a16bca9c1bb51..5ea2f04f8e6e3 100644
+> --- a/rust/kernel/clk.rs
+> +++ b/rust/kernel/clk.rs
+
+[ ... ]
+
+> @@ -103,12 +106,116 @@ mod common_clk {
+
+[ ... ]
+
+>      /// A reference-counted clock.
+>      ///
+>      /// Rust abstraction for the C [`struct clk`].
+>      ///
+> +    /// A [`Clk`] instance represents a clock that can be in one of seve=
+ral
+> +    /// states: [`Unprepared`], [`Prepared`], or [`Enabled`].
+> +    ///
+> +    /// No action needs to be taken when a [`Clk`] is dropped. The calls=
+ to
+> +    /// `clk_disable()` and `clk_unprepare()` will be made as applicable.
+> +    /// Since `clk_unprepare()` may sleep, a [`Clk<Prepared>`] or a
+> +    /// [`Clk<Enabled>`] must not be dropped in atomic context.
+
+[Severity: Low]
+Can Clk<Unprepared> really be dropped in atomic context?
+
+Drop for Clk<T> unconditionally calls clk_put(), which reaches
+__clk_put() -> clk_prepare_lock() -> mutex_lock(&prepare_lock) under
+CONFIG_COMMON_CLK and may sleep.  Relying on this doc comment to drop
+Clk<Unprepared> under a spinlock or in an interrupt handler would trigger
+a sleep-in-atomic bug.
+
+Should this note state that Clk must not be dropped in atomic context in
+any state?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-clk-type-s=
+tate-v7-0-98ad23e9dc4d@collabora.com?part=3D3
