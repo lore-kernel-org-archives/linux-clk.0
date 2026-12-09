@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804819;
-	b=vSUbyhYQp6VrFdiiOC8aV4LwupJdMRnZ7H6U597XX8TEI/LLbHoCqdo2bCQVoo2FiK+D
-	 C4UmHxbovFTA+LF+L6FHlQSrp2S2AYgX8Qq9mKgfXVRyALldC20K5aRdTpYYwMyA2+AM4
-	 Zu+Gee/RfG7e+2Ek2OXK/Z8B9bb9TS1qCR7iySHSUEKdaFZxmeXMXi6eKINYFQyQJZy06
-	 y6U00J0Dl5z6IAkciyFsisgfh92RGw4T5VEo3jS7+ZvzSq18EMJ+mCL2UTXEqnbYe9zsU
-	 0iaY0lqCv3ysVWUqoTLw6avUnRo+8g0ijXvPCX+5ekA8OFgOwPqBwL8KsRMQ35YZ/UQ==
+	t=1796804853;
+	b=SFNH5VMuRxK94jO+m3Crpwu0UOobjJjwmMIWjdvFEWETtpv5IwbGN0KETcCevWxu5e5b
+	 4tnOl7W7tGOBniRFpWEYfyCnkL3qBqdYjHsoVMHajVLOQmAMEFc0UC+4FhwemEcaisnL0
+	 SCxFWj0C8VwfT0S7ReB3nVQKug7QoOuw9Sp7VhTtIQaGE23WB2TXA6pTit7KyGU/VrLqb
+	 NXRqQ8yIueMexpWaNu7GymmZEbarffhopqIe61mmfc8FRVdoePnOknamkD0LLQy4Pb+oC
+	 4jiGOCMeveNHOf2Oy7LcTawVpzcRqPl+/5lzNDahFBzu5b0S+7PEP2tjJufmEi9fPbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804853;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HADSWXMbbbKhYxQw1DQadf30MGck8w49lp078AqPRAU=;
-	b=vJncCbPgE9pFMDELaUhTGZmcBfWsT6ENb+Zs3/Ud6yMLs2rMs1n2nuKQdVz97S0hhMTR
-	 6Um26HqsnRfC8MThq7NZr+H0Z6YP2Dhkms0WwyafVGEiWXCUqBszHGDRlBZZyZ/ul5AEh
-	 DxuBEWp32xE0v35Wids2qMJrTqMssR5yWe0/fdIunXMs3mVqSrj1MRRK6mxtCR1fmyMfo
-	 9hJkvaVE5r6j32rvgbJsVIlAJu7AvotRmFSUjmgLYj2zZLdS84LRImyiZZVCME9BMwn7H
-	 SQbuRcEmE8obK7wCO8rmMye990TkRDL8e9CdY5iqOBKdK818iBal38qjJoj94haw8Cg==
+	bh=IwNYrl0l/K5wkaj7EkOZStEmfHmM+usqqhOSx745VP8=;
+	b=4NFy7Mbo9tc5z9H+Nsd7G0nforV90pmgQ/Huk130a12PdhkAWwtSJIr77p3T5LNSQEEE
+	 Y6RjL2Qx0oiZ4lYkugYAplXnWyteDhZXldof2QApDgOvV2MhDjeQAiR5l4rZTYfLL38Dv
+	 ArZ5AWa2l2GElaH2NoryQtU7fkznReRe3GB3gNnZ07ohUuGzR40aYuu22uv4nsoXYF7ik
+	 zI6Q+ez1BK2Ez7Hmh+AvJzNMV8KsiBtYbeJBXUMoYfO8PMZEe9uaiMvtWB6XSh/RSE+tv
+	 qGRqkOsZXb2zPWrpuHeqgnoYf7serIztHpms9flRr32aQ2G8WjAe6E72H85wQkpCn2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkm4Seq8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hajpLGn7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6A0606A31D;
-	Wed,  9 Dec 2026 08:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBEE606A32D;
+	Wed,  9 Dec 2026 08:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkm4Seq8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652A91F0092B;
-	Wed,  9 Dec 2026 08:26:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hajpLGn7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E021F0092B;
+	Wed,  9 Dec 2026 08:27:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804819;
-	bh=HADSWXMbbbKhYxQw1DQadf30MGck8w49lp078AqPRAU=;
+	s=k20260515; t=1796804853;
+	bh=IwNYrl0l/K5wkaj7EkOZStEmfHmM+usqqhOSx745VP8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mkm4Seq8Cm2mOVO8YGO/TjS8qtZchdjnul1o+R4uPuHK9mNKRxDtSTnc7ozpgZwhY
-	 dQ0sex8q4MXGyuEE1/oHUseb46n9b4W+Ze/EpNYjgdW4sQb1haC8AkwEDc5cD5CocG
-	 PzrKX0axxuIyRRUqQkrLv6PxeE5SqIXGrf8ldT68c0jz0sV6k3BDOJYwDXgadIZ/Kr
-	 sa4P+KTVUyIdqXO6Nemktk0rvZPfMXNQfGEeuJMSvPp/F8zA6FF/PomTUb8ipo9Dt2
-	 e5FDrhyBlLyj2FflB/xmNItpa0MsZ3PS95pI76YrdUBxaZ02Xpr3gCEdRjnLbkWdXh
-	 C7hHllw84ezaQ==
-Date: Wed, 9 Dec 2026 09:26:55 +0100
+	b=hajpLGn7+8U9Hpd6YKO9cNwiycV+WMR2kCdymg74oSrfMoP1tyDVwEzAGdYyRP9iU
+	 mW8LI+XndzvD6CLLt/snwn1EJV/oxzUjCyBWfVIUGd1Iy6v/bRxz295vbZ7msY1OBt
+	 bZOA1SJ4MgcNvj3Ad3jjL3RAYQHaFh3oSA3R+LKICekIUabOLX3ZBjDyV0ylJaD0rZ
+	 NYIiHTMIiBelJYjs2mSZ+WxXFFsYqLK5qb8+8bow5yQAVAQL5wT1Gv+uE0V6HFpsNl
+	 vWFwmSpJEtxfDMu8uXjgg7bwPCjbhJKGGtw0HXwQbb4DxQkBJZOwCGxeSK9ZvNt1CR
+	 HCijjAEjHJQvg==
+Date: Wed, 9 Dec 2026 09:27:30 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Neil Armstrong <neil.armstrong@linaro.org>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -50,7 +50,7 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v3 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
  audio clock controllers
-Message-ID: <20261209-tidy-icy-mustang-89b2b6@quoll>
+Message-ID: <20261209-micro-heron-of-chaos-ef19ca@quoll>
 References: <20261208-topic-sm8650-el2-clks-v3-0-04b203eaaed8@linaro.org>
  <20261208-topic-sm8650-el2-clks-v3-1-04b203eaaed8@linaro.org>
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -74,12 +74,8 @@ On Tue, Dec 08, 2026 at 12:25:03PM +0100, Neil Armstrong wrote:
 > 
 > Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
->  .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 174 +++++++++++++++++++++
->  .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++++++
->  .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 ++++
->  3 files changed, 251 insertions(+)
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+You have a few Sashiko comments which should be addressed.
 
 Best regards,
 Krzysztof
