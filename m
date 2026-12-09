@@ -1,87 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827995;
-	b=kbcdS27E6ozNx+U4J1PSWFr7Nutr2iBUtudGRS3KnFUtgGACylFz+uPQYUh/2l63P5ZV
-	 Xda0DjyPvRVa4VhbdUyMjRA8yAv9UuvDpb51p1TNhPJXbVvDqDYicnoJIpU7C9lMQnHjY
-	 n6rD1uACRR0l0yzELExsVyT76mTABqGWDQgBn2x40qZZtuuWdASmyfFQXYDQL/yyv7UK1
-	 lWFM3yjhfRJrKP5F1Xh11w34hM2DXIwzSuIdzAmppFiSEjZ1OT5t6UAM+JKqjnYtxoDZv
-	 VAqdelZD2cXy00HVaTqXQlpDk1m1n/gTZQD3W92ONGGNPiJ/nmi4zM4uicSjHXIPXxQ==
+	t=1796829962;
+	b=i3JNp4WfXv4DMSIg6Zs5oefhv12dquQGBCVYEve/2a7o1UaCD19OhYvV6oDe5aeTdqau
+	 6J/uj3oGbo2SQe8xZrQ9rKrPncFTJv3TgAoLs2X4wD35+Z4ploHHZV5o6x8hKGoTaL268
+	 +JjiA0h7jAqMI/NLVn0qRgy3ccaWKjGvuI1T2rX11AA8WntIRF9TikFQNOBR46LU+P6M+
+	 5VvH6DJbyxhfjWzzeqsbt9YfoUYxWQKRVgBBN9dUxMYVIdcBbQLPp3c/uO55yHX6WXyVv
+	 BYVsJJ4cUPSuJrbHRsLwrb2CldJQXLAtJZU3SylhVkJdLtlnrS6nuetYE5LzgAMjBhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FsSGTgRLnWE9Vs/8lQC4RZp6Kk1rsKx8ottmNcMrKh8=;
-	b=e+MNKKMTCFwockX0Sh9vbElcnudAkX+7zaPkjehIBKdG6RSjm5n3ynaioLrhpjZdND+m
-	 kgO/TX82G6l7btoEfJGbF7UEM/x9pML+YgDax2oQY5jObB/mfBqUmT5bx56cHNkXQd/WD
-	 UyTczouMAyT7LWqTQH+jOFYJLCWqxNZKSC2eBDRESfyn2/P7nXqQLF9wj4ZZ2rTEQ+j7P
-	 Xn0RF1u9Xd9HAHiwhhM9vv4lsmexjLHMAyOIviM8aa2rQdUB97WuwCMV5oqTXNfCFvc2u
-	 UJtNlZYZhRuo6UUW6FN4Uor+aw7dMpAhmCh0VRqz4P6j5miTDUFssN00F8IOZqoyLoQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=HPx/bnsUwWzEsD50paK5pzkml9jAnb6k8kfMf18UDc0=;
+	b=TcrUDz4NG2BtqLlcUXsAmjXRFibYi+1CG97VMswuQ3XRefC1wr4UfxSnGyLsOJB9Z5fM
+	 nOiQnnaET8kbo/gYEX/JmJY8Pj+RAnhweAOsUBXypJKYWStLrUpn9UrrL/jKGGibzG2uG
+	 onMJtJcwA84vkv+g9QhEX65Xz3tEqdckG/V16nRPPx9jmLXg0fNfuDeYjdAUPtuQFToBJ
+	 gcO9cAnB0aFYCCgoT0duycbrTGry74AeMUu2RC7giP7Jv67v3W5i3O07KJvjRzZ5KEJVy
+	 nQh+u6G8Ii7+mo0V/irNJpF/CLXMsTC3n4IHELutQVC86CCmEGdVW7lXibxZtqGugeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=TMs7Q7Qt;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Y3Z7EB00;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A473606A33A
-	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 14:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A473606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907EB606A6B6
+	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 15:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 907EB606A6B6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=TMs7Q7Qt
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-862b090e41eso585628a34.0
-        for <linux-clk@vger.kernel.org>; Wed, 09 Dec 2026 06:53:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Y3Z7EB00
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso747914f8f.2
+        for <linux-clk@vger.kernel.org>; Wed, 09 Dec 2026 07:26:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796827994; x=1797432794; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FsSGTgRLnWE9Vs/8lQC4RZp6Kk1rsKx8ottmNcMrKh8=;
-        b=TMs7Q7Qt5+iEVZgaRLyr+Jzlxifk7AUnLkniSDVM0orVfYVp94DKv5kmMOhIiYWkjU
-         4Py4rY4/zYlYx+CmDOQmiqh+sA7VOrr02aqQYtqf+/ma3sb05xqkZPAqkMd/PJuE2ncg
-         Ve/FCVs/CG/UYBTcEZ0LTFLFbu+tEMKOOY2/Igx6MsERR+Auo0a8cyEyk9QJffl/xPZv
-         B2FUm1qAguAqRI+BF7PjbkSe2MKkZLPBfxg/M3Tbz2wcK5GqB+R0PVDn6Xuo9brdifAc
-         V46E83dl+IXcY4+O2EYInnIGUJ48WfandxdslVmE9mhSYHPbJf3c7qde1wNQ1FDO0Gvt
-         DINg==
+        d=baylibre.com; s=google; t=1796829959; x=1797434759; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HPx/bnsUwWzEsD50paK5pzkml9jAnb6k8kfMf18UDc0=;
+        b=Y3Z7EB002MNIhr4+vmBrO+6eRStxGaX7a1SgOtSa+sRUtLJKcdFrbJvRbr0RdwJDwm
+         3iif5nIBkCJ0e/6g3AWEYdy59rjlSXcrVtsTiCMJMWu8Eib+8r7BF1OLFR1bPO8VnBj9
+         Cag7J4XXBpvuXQ5HX/d4ubo6txNsyzqns02oJ231JFwdmFDbuSacgnvCVB+4RwaLRYKa
+         ZtNHlVSACQweQKwYubjcMMMyO1NLksIu0d8sI6+tkDUSEqlOb+hqCd019D7Gc0dW6WBu
+         XiPwT1/hBV4ZuadIMYGhiAvMslfU328dRBNvNMgWWJmMINXF6Sc0RVAmiidZ+WDGo1x4
+         V0dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827994; x=1797432794;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FsSGTgRLnWE9Vs/8lQC4RZp6Kk1rsKx8ottmNcMrKh8=;
-        b=ZYkuUr8/dktzzc1lpvrFDXM3ARp/wiD7Ym5k6ywlw/4b6dLeIS45QELRVFvV3kpkTa
-         7BpJ3ii6Dc7V27ZIPWtsulnf0VhF+aDO4aHQo5cPrMrmVJroRuamdUn23hNhGO5IyAet
-         SFhh1RG01ZWg4WcfVLZ6apcXX1pXNxeSF0q+nJkQiQQnWMFoBOd2xHRJwAEN6Hnsm9fa
-         R2sXQXI0XeuTPsgCAnFCVRsnWWWiEoMGfu/gYUpQL/8dsYHsqdkgBP5MR7YkuERMGwbL
-         vxi7NwU6guVJxrZ3VhIF1m1lClqwLdErrZzWKBqmXraWbqs5LC82TpUATIlBM1tDVgxu
-         qxgA==
-X-Gm-Message-State: APuU4Z8V6nXY0be3v8fDd/faNz2IfmyIsJ5uzMNBACUVwtLdUWl5HXys
-	EBilApFuSd+D86wix12DiaYN9eG6iN8nSQpxGC17SqI1cIX4+HQoPT8sR7/8V4aN1IGRR+f4wZE
-	RPsZ8XV4=
-X-Gm-Gg: AZFdTZfTf47ivA4LzRyJv3VAEvrbK6K185r8yBzhQXGXqbhfZnze9tJ3sOOGM1dkBFC
-	6hg1D8gYNLu9yGCTjb7/7dMHHERVHzHB/aZ+N6Fh2XL00/trKaUS+JGjVeCy8N2JRzjiynFzpOi
-	L0VXtqKv5ZahK8RYMK3hRO2QDdAnDlmJuoDEdiFqUn4OwWycZ3VXzyQsPDaypUXq7Q9/VEVyDvo
-	V4lwYApaMdLEJBpJokGvKSz4My3uULuouWYDE9YyjveR/rel8+wyNL4SmA/PH/arIjzl7gRNpjp
-	w82uknIqt5jkmzHnVKdu9Nq2/3vUWNSLVubR1HtWSeQRLHrxxYnYlFLDQxBwqXkJu879OMmZUzh
-	2T+afhWj76HE7Nc22K89LLLR0J+BlnpDoo27bPxZMkicSY+3S/VX2CdWKYsDR8tA8FFLf8zz2ts
-	olsTOF+YW7mUZZ3yI323d9R/iKBw/2PpPqNzsVPPRhRK7KJp+xuODRkwZJHqmMBxk/gSNaLLFU8
-	E+gGqxrWzNZWGGNxpGBU0qr1qdB3j9FaU23FLOci/Hai78oICkMityQamhbIzs4fX/iPC5/41+m
-	8w7Ga0i415mYYVJBO8Hk+YZQCXQpyzE=
-X-Received: by 2002:a05:6830:7199:b0:862:acfe:9281 with SMTP id 46e09a7af769-8643c4d2ee8mr2214602a34.15.1796827994068;
-        Wed, 09 Dec 2026 06:53:14 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9838d2sm2454330a34.22.2026.12.09.06.53.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 06:53:13 -0800 (PST)
-Message-ID: <85098e37-bc7c-4823-b879-d6373397caa8@riscstar.com>
-Date: Wed, 9 Dec 2026 08:53:13 -0600
+        d=1e100.net; s=20260707; t=1796829959; x=1797434759;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HPx/bnsUwWzEsD50paK5pzkml9jAnb6k8kfMf18UDc0=;
+        b=pfSmoQhBLwrmr5bJzM0om3ifd6Z1wgSyq7HDCsX4DDQtNSsKYYyt35KH87PA7NIiOp
+         XbiBZpfE83tYhEWOppswAB80jLLNDXfbxkcV0U+6sVBxrczBp4cZTd9zOukz2xToyulc
+         BZ5SfAc7MG6aYmNS6Di7FkwOPk3oIy++eT7pQ9zoQ3cUTBn3Ymk8abFTf63xPxNzmRjj
+         HITgfyBfQCQ0Tuxeulljgmgv0jnmdW1bTJSE0IArBdZgSEESFLajdibNECsqllQdTKHg
+         UZ0Yt/G3CHQxWLbC/EIiAtfZlz/eny165pkAO2wWGDpogZtOZJgPt42q7FQK1oK8Notm
+         xWeA==
+X-Forwarded-Encrypted: i=1; AL+hErETKyZE8yVtq5690aEIu0KvPdxDbt14zKLwwUhpItjGT7yTE0P1XzSV4zwm8aQTYI3AlYeFqpohQx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHz+pK/QMiYffGUZPs2TUbGbABkRgpd91FQ99iADnUk459PrTTe
+	J7OnOeOF9SZKy53o0HtyNHYQBaLbQR42yrf2ZrgyxG4rZAOkJpuT+mamP/pyDmM2oW0=
+X-Gm-Gg: AZFdTZccRLA7arbb/9sNI4fSFcE7Ov3SL2nGdnwevm+NzpINIMp8UNseCl0Tbt/pW7V
+	ErKvp+vwINC71aEDbD8i06r7YMieWPDCKHltHhJbONu7KTqZj/ZlYAQntznDXksFOAJZbs6tH3R
+	L9yUkV/uB7ecc/C7l8UTvvANeFJY6uRvcpHscQLJNIghVgWP3NsLN5TgEQekr+Ql+kGX/s0GTKD
+	2X6f7H/zM729Npyz7zuyMVuF/Pui4fc5p+D3J4Et+Sfsh3pPJryQmmo+66l1t5z70C24rr/1/Vf
+	7D3L814s7YgTAec4IRzjwfSH8r1qZlyOjfvuTX9taLn+rGrWZ8I8HUmM6bJqiuBtKntIlSMxp20
+	4YBBoYocQViFsjbrzkwZb5UbfQhOsmbzPttwHh1bCFAdmo71pk6Bt4zeJdElm2O/F+ihWJbiEbG
+	fikZIctpo+6Sma0MvKtPxLUT7/wCQe246vvfsjMAbfNnUsSRzXXM3kRjMq9zYyxpPzlq63pt7M6
+	9cAPsZ/sxmWNkplEKDZxTz8XMO/xuBZlx3Hydt3LRoV6OBhT4N62Y2dtVmm9OeIziX9+da8wwCx
+	mDEvkZSiSTfTYTlqdRFD7UmSJPd58tyrFB4jWOFFyGx6LaZy
+X-Received: by 2002:a05:6000:b88:b0:4aa:d196:f325 with SMTP id ffacd0b85a97d-4e04a26a0f3mr4360451f8f.40.1796829958851;
+        Wed, 09 Dec 2026 07:25:58 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e19604d2e6sm369380f8f.23.2026.12.09.07.25.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:25:58 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -91,101 +89,75 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564
- clock node
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261209141839.1235590-1-elder@riscstar.com>
- <20261209141839.1235590-5-elder@riscstar.com>
- <sashiko-outbox-258918@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-258918@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC 1/2] clk: add CLK_GET_RATE_RECALC_ANCESTORS flag
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Alexey Klimov <alexey.klimov@linaro.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Sam Protsenko <joe.skb7@gmail.com>, 
+ Thomas Turner <tturner@lineageos.org>, linux-clk@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, 
+ "Claude Opus 5.5" <noreply@anthropic.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <20261206-e850_acpm_clks_unstale-v1-1-3eda94959b0b@linaro.org>
+References: <20261206-e850_acpm_clks_unstale-v1-0-3eda94959b0b@linaro.org>
+ <20261206-e850_acpm_clks_unstale-v1-1-3eda94959b0b@linaro.org>
+Date: Wed, 09 Dec 2026 16:25:55 +0100
+Message-Id: <179682995558.3916230.5696101536391650779.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1975; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=T9QpKt3egaz3Mov/hyIMbkIldWyi95go0AvbM4hCIJc=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmSxayh89f0GC3w9uz8kGxjVJfyakfEJWFh75OeJ70PZ
+ 6w6XcPVUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgIk8OcrI8CD/XUW8YMnal0eD
+ D81ScfQ9cDa+PfR17Kssl/iHN8y2vmf4zSZZYiSrs3PbytaaSzfTn/1a72L3aPOPoo1mDScPrAn
+ K5AYA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On 12/9/26 8:31 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] arm64: dts: qcom: BAR4 translation fails for TC9564
->    clock-controller@1004
+> Some clocks sit at the bottom of a chain of PLLs, muxes and dividers that
+> can be reprogrammed without the clock framework knowing about it. On
+> Exynos850, for example, the ACPM firmware reprograms the CPU cluster PLLs
+> on DVFS requests, and potentially on thermal frequency scaling events.
+> ACPM controls different clocks; DVFS clocks is the main usage at this
+> point.
 
-The above is a known and expected problem, fixed by this series:
-   https://lore.kernel.org/lkml/20261105212412.591931-1-elder@riscstar.com/
+Yes, but working behind the framework's back and expecting it to keep
+up just can't work. The framework computes and caches rates from a
+topology it assumes it owns. The flags that bend that rule are
+workarounds, not a model to extend.
 
-> - [High] clk: toshiba: direct int/pointer casts break 64-bit builds in
->    clk-tc9564
+We are receiving more and more (AI assisted) core changes and, TBH, we
+are not very keen on taking them. This adds complexity to something
+already complex, to work around something the driver should not really
+have done.
 
-This is simply repeating the issue reported in patch 3.
+For now, I'd rather clean up the framework and remove flags like
+CLK_RECALC_NEW_RATES. It is another Samsung specific flag, born from the
+same problem: the cpuclk notifiers rewrite the dividers behind the
+framework's back, so the core has to recompute the new rates after them.
 
-					-Alex
+On Exynos850, which side actually owns CPU DVFS: ACPM or the cpuclk
+notifiers in CMU_CPUCL0? Both reprogram the same PLL. If it is ACPM, the
+notifier path should probably go for 850 rather than live alongside it.
+For the stale rate itself, I'd rather see the ACPM clocks as opaque
+firmware endpoints, without the CMU parent, or the firmware reporting the
+rate, than a new core flag.
 
-> 
-> commit f2fd9e33ccfab50083de967ab8bd2f4f555a73f7
-> Author: Alex Elder <elder@kernel.org>
-> 
-> arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
-> 
-> This commit adds the TC9564 clock and reset controller node under
-> pci-ep-bus@4 along with its fixed 25 MHz crystal clock node on the
-> QCS6490 RB3 Gen2 board.
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
->> index 6cdaf5d235461..dc62fc487645d 100644
->> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
->> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-> 
-> [ ... ]
-> 
->> @@ -979,6 +986,14 @@ pci-ep-bus@4 {
->>   					#size-cells = <1>;
->>   					/* Map 0x0-0x1fffff to BAR 4 */
->>   					ranges = <0x0  0x4 0x0 0x0  0x200000>;
->> +
->> +					clock-controller@1004 {
->> +						compatible = "toshiba,tc9564-clock";
-> 
-> [Severity: High]
-> Does the driver for this node fail to build on 64-bit architectures such
-> as arm64?
-> 
-> In commit "clk: toshiba: introduce a TC9564 clock driver",
-> drivers/clk/clk-tc9564.c casts directly between 32-bit int and 64-bit
-> void *:
-> 
-> drivers/clk/clk-tc9564.c:reset_adev_id_free() {
-> 	unsigned int id = (unsigned int)data;
-> }
-> 
-> drivers/clk/clk-tc9564.c:tc9564_reset_auxdev_create() {
-> 	ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-> }
-> 
-> On 64-bit builds these trigger -Wpointer-to-int-cast and
-> -Wint-to-pointer-cast warnings, which become build errors under
-> CONFIG_WERROR=y.  Casting through unsigned long or uintptr_t avoids the
-> warnings.
-> 
->> +						reg = <0x1004 0x10>;
->> +						clocks = <&tc9564_xo_board>;
->> +						#clock-cells = <1>;
->> +						#reset-cells = <1>;
->> +					};
-> 
-> [Severity: High]
-> Can clock-controller@1004 translate its reg property when dev@0,0 is
-> already a static DT node?
-> 
-> dev@0,0 defines placeholder ranges mapping BAR 4 to 0x84000.  Because
-> pci_set_of_node() binds this static node during enumeration, the Toshiba
-> 0x0220 fixup of_pci_make_dev_node() sees pci_device_to_OF_node(pdev) is
-> already set and returns without calling of_pci_prop_ranges().
-> 
-> When tc9564_function_probe() calls of_platform_default_populate(), 0x1004
-> translates through that stale range to 0x85004, below pcie1's 0x40300000
-> MEM window in kodiak.dtsi.  of_bus_default_map() returns OF_BAD_ADDR, so
-> tc9564_clk_probe() fails in devm_platform_ioremap_resource() with -EINVAL.
-> 
+Samsung could definitely help there by moving the DVFS code out of the
+clock notifiers into a proper cpufreq driver. That can be done with an
+auxiliary driver, to keep the DT ABI stable. This concerns the
+Exynos850 cpuclk code too. That would help us tackle the framework
+problems, and eventually maybe give us some wiggle room to consider
+driver-specific workarounds. Right now, it would be more debt that
+gets in the way.
+
+-- 
+Jerome
 
