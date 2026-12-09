@@ -1,60 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821963;
-	b=V9iyRcDCeAJAV5AaTRvkXNCsrpvt99xkW/dTA71okLyDLSB1FgcLI9yT64RISKDgChKN
-	 bh4WzSlcdN2NmkIcm4qZi5JJCAx/nAA1sZemmkJB6KROk5s/67iUF47L+dbqmSTBFMhJc
-	 6uhog7f+DXhCspwmxx0/qp26IYS+TXNlxjNf4lyQj6Md/9tnum/RPd0ZTyjiMs2gjSQV9
-	 o7U9n0GRpq9LOcDsZcnvIWq1CcnJK2i12AYibJWXp+TNy/NIe0mfyZLbzEj5dOW6n4TTZ
-	 9cVpTQMe+0j7sBhiH3wjgKZtSdfR1xGKwHW4voGwZ/DunZlyhFaKQbJQEShiwczwFxA==
+	t=1796822409;
+	b=iCqqN3MZiQ3K97lx3YksznlN/vQOAr/v3y05Ey85Uws54UbWZAy3ZJWVK/6FvOSp71Ha
+	 YAhy29BbeRhxk+1Ld/N6Ng9wM542kyeVGaJz+A6PU5kNBwiyaxx4yUBeBECTes4r0fY5c
+	 4tOYqx+n2NbKJqC4W+iBKv+3U6NozMQ+AyLJIUQWrssDy+Ts8poGTcObYPQfYsjp/ziYw
+	 grICRFzUFVl7Eg3egNACCXEKj5KWhxtpQxMGXOZDkdnhn3yf6JEba1LXyBS3P40EnNdcv
+	 BL+LK2wEQ8gVNCRJgP+4HxcI1cB6KTPmwed6T8Izjkab06oBD/pblhepvq85X8OalUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821963;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=;
-	b=Z6ZEXr3oF+L7pnLJwf9R8OhXU716KtIIrUVjBwH8ZjTfO+7HitnPM9ySwTxQXhx/SUPM
-	 bODPtK47/N5bVrTDKxCzRtGh2DvmUaXcH+eGMV9eATFRSj31dUEnxzGwAw4EHICeaUdvn
-	 NfNteciq+IW4pvcRDuOEprdxRyruB8nByBLEaubjwtpm3JuVEQJb1g5s80sKKEGclK8Yh
-	 XYz5uVLWrjLwibK65l3v91SUnqwLvb+4cxMkFGyRHeN0bhGPPPaLtJrI+ge70dVXLvROj
-	 ONco5ulyymv+edatI2l3nz+8P2DX/vdVaW+sG/+sB4kyYANOqyiDWSj43hYP9poDZmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=m+vj3jeZZ111AY+rqX5+JDVLCJwaiEJTRntHqb+j+Ds=;
+	b=AH5PGB23YWbSdzXLc6cg6bUfoDsivgGSLp1W1RW0oNyyBfmplwVUtZosJEWbDR9YFuyW
+	 sNMGRhx1oRjFXm6TIeM2hC6XHHHHmWuZ+khrA4Ogr9W/5VnN+LCHCwr2LU21OeuZ661Kl
+	 lGpGvhlj3HiHLBAIDyj7r5dA0knHbERksnd6krIxgIFlIZgPAoCLXL+gbaC+X/B7j1/GN
+	 xOqFQdFUu/gZGPdWw2xI6Q+lsKL0etroNPYEvWkbye5zG3wjc8JYlTMW0hj8pL/dmk20H
+	 /SnqLIwlEzMOtbY6Tx20Zu37M8Ss7P0Aas6TkW/Mq1GCSeZt5HD2uDGyHJH3tV4f2iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jZjvne3z;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=PCqsvT2c;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB5A606A32D;
-	Wed,  9 Dec 2026 13:12:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB5A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91A2606A33F
+	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 13:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A91A2606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jZjvne3z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796821959; x=1797081159;
-	bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=jZjvne3zIRhqSBv1EsziglkjbiI7Y2QM6notN2PsbHUOQCVHiQZYjHUBFPE3O/VWM
-	 Hk2AIKJKKh9ofajMNtDbXhWJqqePdbmxIWvZyR9Qh2XHpxbdV3Ti/nrtYKHKgXDEY8
-	 ErncU2tZpNhOeg72tae4psAcavTGY3uWuQMQgJpjWfELS1HaYZBpJls2AOILT6ESI8
-	 ikTEIxLFQ9/KpR0UeTzo2rWmQWGnt9QBP4mTrcgcerdmnWFtHWoUiXtILsiHkr2ooO
-	 byAY+Y28rson5WWegDLvdJrLl0tJWDCx1b8/KOYbDQIqLaQrVgzsOsC6A2BpOetvu1
-	 yCcAnsEHFbsjg==
-Date: Wed, 09 Dec 2026 13:12:35 +0000
-To: Alexander Letuchiy <asalde.le1@gmail.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev, devicetree@vger.kernel.org
-Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
-Message-ID: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
-In-Reply-To: <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com> <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: d6a061971519b90b12326c558a0f7ef2bc960d0b
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=PCqsvT2c
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71c180e6d00so527817eaf.0
+        for <linux-clk@vger.kernel.org>; Wed, 09 Dec 2026 05:20:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796822407; x=1797427207; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m+vj3jeZZ111AY+rqX5+JDVLCJwaiEJTRntHqb+j+Ds=;
+        b=PCqsvT2ceRAU+vpdPofMaOFxi7g54ks6RM8yG0sdp3kzkctR5Xd82oPJL2S/tcbOgk
+         Odk1T0/mcWPkWW7j8NZzQsnzHkH9ZgVO9sMh7GHRukKCK2sxDEPxlqTEPNlMyv6uNRnf
+         O0EsZBOUXMfm+PkDLdCINix6pCKKrXnpzsVVhKY3+KyjKQotPxlQExypE9O4Ly4HdO7U
+         OgfIPk4wK2CuIsKxUCAfdUmkF6QrzARE+KNcQKA+qboiMqSlg4SnUxdTKaIv+J3aXu6I
+         PauRwzAFKobKCgLUealOGw45yO6uAOtmo/8w6Cq0upE1NIhInlfJvzugbPkbXVeWZX+r
+         HHFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822408; x=1797427208;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m+vj3jeZZ111AY+rqX5+JDVLCJwaiEJTRntHqb+j+Ds=;
+        b=pVGuNVJmJNw4cPduMFLybUMkbrvse1TJS/8wIQa7Ua+07g84JnC5CYe4OAK3JEpluI
+         /LAHpCSP5MqiVwZvRgR90fCa6r7GcnxD2EzwE1/i2eO0/83ioqrRd9dP/4NlWgj//UEU
+         xvyCzlsttnm4ofdfy//jWDYOqIhlc7XHcpIJPinsaEAigxt8z0AOmhQNl1vQnzwO3ElG
+         f2KK2aqj2WZUKoTd1TDnvKA3FlKHp0VR6sChv6UQAkfselCCaIeP+YXVPtmDdfa4rT5C
+         ic8f2gOWz3pXqnsrO2122P4rnDgqvjZnpUhy+CdSkgUnqXWoZYv2t7F+Y2SDfftJjc/G
+         WASQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLMGgJ5s1SAty+59vD+IRQyhQFX3cZTgx0zlZF4rKhr58h49ebakfPb94ma4a8xk54IyXgIQyC8rc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VZQKI7lef1Myn0kPtKJoGK6BxbaJEWQJPXzG5XEt/WrTkKMOB
+	p+G2ly90HxtLIm0c2qzyxxIjTwI5wG0NNq6UlEoKemSrLuyoW9+sLZSzk4jevxDcQ/sroJp1iGa
+	nglDjeOE=
+X-Gm-Gg: AZFdTZecNrNyX5dAuCbzVt0Pie7zYlt3JnSvZo1+bGefoSLHrT+W6UCZsyQFgcujPVj
+	jLI+m4hu2pflu+t0D1sJJOdV1KUNUA5IoWPOVj/WrJQWhVsOfnNIVimzW89sq8mbLUcLi9FxzWb
+	0atvKGyWmP4Cq6Bo5oW+25hXZYPoDwF22+VQLRkxvTknvnFgEIQUf5C+/z+0K559dmI9+ZFe907
+	SQWoACy2wFGrEq9mLDtJPytbsYY2iJqQ6ajN4Z22X6Jh+lfCRdRHloWgnE5oAnLzgZb0OcF6v6G
+	EbUDETkGyo/HYkUUY7NcvwM0P//Gyss7huSPBi50ehW5VgOwNDW/0bpTDRCjQwzXW8ZS2G34R1X
+	5n3PWzqQKcETOVWaipbDN/EG/m3mBjM5OZeGt0WMeKdK2qMnyMFS9vfn2/0Fd9eVQqbLUDsRrY1
+	9E53jj3HHjhcz0955Jbpo/GnnSP1pW5YzL6v0T8erM8+4uGJdBJNTFM5CMHWbCdYXtLDhifVCs3
+	zt+RHV/ncXD1QaqjxZ6Idh12vtvSUsE/eMVo3OIjldowQk0CSvvoLab2QgX1ByBYPycdgWag9CV
+	ryB7iDoWwopNmuVnt48QICTcXGRqWTqUA3xC
+X-Received: by 2002:a05:6820:3510:10b0:71a:fb85:d06b with SMTP id 006d021491bc7-71c29bd9b58mr1298255eaf.60.1796822407574;
+        Wed, 09 Dec 2026 05:20:07 -0800 (PST)
+Received: from zippy.localdomain ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac90275sm2246345eaf.8.2026.12.09.05.20.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:20:07 -0800 (PST)
+From: Alex Elder <elder@riscstar.com>
+To: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	p.zabel@pengutronix.de,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	arnd@arndb.de,
+	gregkh@linuxfoundation.org
+Cc: daniel@riscstar.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	fabrice.gasnier@foss.st.com,
+	alexandre.torgue@foss.st.com,
+	marex@nabladev.com,
+	changhuang.liang@starfivetech.com,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 1/4] dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
+Date: Wed,  9 Dec 2026 07:19:58 -0600
+Message-ID: <20261209132001.1163105-2-elder@riscstar.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209132001.1163105-1-elder@riscstar.com>
+References: <20261209132001.1163105-1-elder@riscstar.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,102 +118,203 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Define the binding for the clock and reset controller present in the
+Toshiba TC9564 SoC.
 
-On Monday, December 7th, 2026 at 6:56 PM, Alexander Letuchiy <asalde.le1@gm=
-ail.com> wrote:
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Alex Elder <elder@riscstar.com>
+---
+v6: - Dropped a sentence binding that talked about two clocks being
+      critical.
+    - Added ">" to the description line in the binding so that lines
+      are folded as desired.
+    - Added Rob's Reviewed-by tag.
 
-> Add the driver for the MT6895 topckgen muxes, dividers and audio
-> clocks. The gates of the multimedia muxes disp0/1, mdp0/1, mminfra,
-> img1, ipe, cam and ccusys are voted through the hardware voter.
->=20
-> The voter registers polled after a vote are named DONE, as in the
-> vendor clkchk-mt6895.c and on MT8196. The vendor clock driver calls
-> them STA, which on MT6895 is the name of the busy registers.
->=20
-> The vendor kernel for MT6895 does not describe the UART mux in
-> CLK_CFG_7, so its UART gates have a dangling parent. Describe it as the
-> vendor driver for the closely related MT6983 does: a 1-bit field at
-> bit 8, gate bit 15 and update bit 29, with tck_26m_mx9_ck and
-> univpll_d6_d8 as parents. On MT6895 the preloader selects the second
-> input, and the frequency meter reads 52 MHz there, which matches
-> univpll_d6_d8.
+ .../bindings/clock/toshiba,tc9564-clock.yaml  | 72 +++++++++++++++++++
+ MAINTAINERS                                   | 15 ++++
+ include/dt-bindings/clock/toshiba,tc9564.h    | 26 +++++++
+ include/dt-bindings/reset/toshiba,tc9564.h    | 22 ++++++
+ 4 files changed, 135 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+ create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
+ create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
 
-Is tck_26m_mx9_ck a true clock or downstream leftover which can be
-replaced with clk26m?
+diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+new file mode 100644
+index 0000000000000..4bb3eadd7ffc2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+@@ -0,0 +1,72 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/toshiba,tc9564-clock.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Toshiba TC9564 Clock and Reset Controllers
++
++maintainers:
++  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++  - Alex Elder <elder@kernel.org>
++  - Daniel Thompson <danielt@kernel.org>
++
++description: >
++  The Toshiba TC9564 is an SoC accessed by a host system through the
++  upstream PCIe port on the PCIe switch it implements.  The chip includes
++  an embedded PCIe endpoint that provides access to various peripherals
++  within the SoC via its BARs.  These peripherals include a simple
++  controller to gate internal clocks, and a reset controller.
++
++  The TC9564 chip has a single input clock.  Internally a PLL multiplies
++  that clock, and the PLL signal is divided internally into a set of
++  fixed rate, always-on clocks.
++
++  The clock controller exposes a set of simple gated clocks, which are
++  controlled by two registers.  Each is derived from one of the internal
++  fixed-rate clocks.  A total of 21 gated clocks are implemented within
++  the chip, but support for enabling and disabling only a subset of them
++  is provided at this time.
++
++  The reset controller uses two other registers to control a set of 13
++  resets that can be asserted or deasserted.  Here too, only a subset
++  of the resets can currently be managed.
++
++  Clock IDs are defined <dt-bindings/clock/toshiba,tc9564.h>, and reset
++  IDs are defined <dt-bindings/reset/toshiba,tc9564.h>.
++
++properties:
++  compatible:
++    items:
++      - const: toshiba,tc9564-clock
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  "#clock-cells":
++    const: 1
++
++  "#reset-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - "#clock-cells"
++  - "#reset-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    clock-controller@1004 {
++        compatible = "toshiba,tc9564-clock";
++        reg = <0x1004 0x10>;
++        clocks = <&tc9564_xo_board>;
++        #clock-cells = <1>;
++        #reset-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4ce4a9725d01b..7fbe970eb8bff 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -28877,6 +28877,14 @@ F:	Documentation/devicetree/bindings/media/i2c/toshiba,tc358743.yaml
+ F:	drivers/media/i2c/tc358743*
+ F:	include/media/i2c/tc358743.h
+ 
++TOSHIBA TC9564 CLOCK CONTROLLER DRIVER
++M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++M:	Alex Elder <elder@kernel.org>
++M:	Daniel Thompson <danielt@kernel.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
++F:	include/dt-bindings/clock/toshiba,tc9564.h
++
+ TOSHIBA TC9564 PCI DRIVER
+ M:	Alex Elder <elder@kernel.org>
+ M:	Daniel Thompson <danielt@kernel.org>
+@@ -28884,6 +28892,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/misc/pci1179,0220.yaml
+ F:	drivers/misc/tc9564-pci.c
+ 
++TOSHIBA TC9564 RESET CONTROLLER DRIVER
++M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++M:	Alex Elder <elder@kernel.org>
++M:	Daniel Thompson <danielt@kernel.org>
++S:	Maintained
++F:	include/dt-bindings/reset/toshiba,tc9564.h
++
+ TOSHIBA WMI HOTKEYS DRIVER
+ M:	Azael Avalos <coproscefalo@gmail.com>
+ L:	platform-driver-x86@vger.kernel.org
+diff --git a/include/dt-bindings/clock/toshiba,tc9564.h b/include/dt-bindings/clock/toshiba,tc9564.h
+new file mode 100644
+index 0000000000000..39353a8832fde
+--- /dev/null
++++ b/include/dt-bindings/clock/toshiba,tc9564.h
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++
++/*
++ * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
++ */
++
++#ifndef __CLOCK_TOSHIBA_TC9564_H__
++#define __CLOCK_TOSHIBA_TC9564_H__
++
++/* Clock IDs */
++
++#define TC9564_CLK_I2C		0
++#define TC9564_CLK_PCIE		1
++#define TC9564_CLK_MSIGEN	2
++
++#define TC9564_CLK_MAC0_TX	3
++#define TC9564_CLK_MAC0_RX	4
++#define TC9564_CLK_MAC0_125M	5
++#define TC9564_CLK_MAC0_ALL	6
++
++#define TC9564_CLK_MAC1_TX	7
++#define TC9564_CLK_MAC1_RX	8
++#define TC9564_CLK_MAC1_125M	9
++#define TC9564_CLK_MAC1_ALL	10
++
++#endif /* __CLOCK_TOSHIBA_TC9564_H__ */
+diff --git a/include/dt-bindings/reset/toshiba,tc9564.h b/include/dt-bindings/reset/toshiba,tc9564.h
+new file mode 100644
+index 0000000000000..73af49a0a3bc8
+--- /dev/null
++++ b/include/dt-bindings/reset/toshiba,tc9564.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++
++/*
++ * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
++ */
++
++#ifndef __RESET_TOSHIBA_TC9564_H__
++#define __RESET_TOSHIBA_TC9564_H__
++
++/* Reset IDs */
++
++#define TC9564_RST_MSIGEN	0
++
++#define TC9564_RST_MAC0_MAC	1
++#define TC9564_RST_MAC0_PMA	2
++#define TC9564_RST_MAC0_XPCS	3
++
++#define TC9564_RST_MAC1_MAC	4
++#define TC9564_RST_MAC1_PMA	5
++#define TC9564_RST_MAC1_XPCS	6
++
++#endif /* __RESET_TOSHIBA_TC9564_H__ */
+-- 
+2.53.0
 
-> mfg_ref_sel and mfgsc_ref_sel are only the reference/bypass parents of
-> the GPU muxes, used while the GPU PLLs relock. Don't let them propagate
-> rate requests, or GPU DVFS could retune MAINPLL through mainpll_d5_d2,
-> as fixed for MT8189 in commit 838ddf25b4f1 ("clk: mediatek: mt8189:
-> Don't let the GPU reference mux retune MAINPLL").
->=20
-> The EMI muxes emi_n_sel and emi_s_sel have a fourth input, EMIPLL,
-> which the vendor driver does not list; the vendor driver for MT6855
-> does. The bootloader selects it, and the frequency meter reads the same
-> 200 MHz on both muxes and on EMIPLL. EMIPLL itself is not described:
-> it clocks the DRAM and is powered by the SPM and the DRAM firmware, not
-> through its software power bits, so the PLL ops would either take it
-> over at registration or turn it off as unused. The two muxes are
-> therefore orphans.
->=20
-> Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
-> ---
-
-...
-
-> +=09FACTOR(CLK_TOP_MMPLL_D6, "mmpll_d6", "mmpll", 1, 6),
-> +=09FACTOR(CLK_TOP_MMPLL_D6_D2, "mmpll_d6_d2", "mmpll", 1, 12),
-> +=09FACTOR(CLK_TOP_MMPLL_D7, "mmpll_d7", "mmpll", 1, 7),
-> +=09FACTOR(CLK_TOP_MMPLL_D9, "mmpll_d9", "mmpll", 1, 9),
-> +=09FACTOR(CLK_TOP_TVDPLL_D2, "tvdpll_d2", "tvdpll", 1, 2),
-> +=09FACTOR(CLK_TOP_TVDPLL_D4, "tvdpll_d4", "tvdpll", 1, 4),
-> +=09FACTOR(CLK_TOP_TVDPLL_D8, "tvdpll_d8", "tvdpll", 1, 8),
-> +=09FACTOR(CLK_TOP_TVDPLL_D16, "tvdpll_d16", "tvdpll", 1, 16),
-> +=09FACTOR(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2),
-> +=09FACTOR(CLK_TOP_TCK_26M_MX9, "tck_26m_mx9_ck", "clk26m", 1, 1),
-> +=09FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
-
-Where is ulposc provided?
-
-> +=09FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
-> +=09FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
-> +=09FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
-> +=09FACTOR(CLK_TOP_OSC_D16, "osc_d16", "ulposc", 1, 16),
-> +=09FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
-> +};
-> +
-
-...
-
-> +static const char * const seninf1_parents[] =3D {
-> +=09"tck_26m_mx9_ck",
-> +=09"osc_d2",
-> +=09"univpll_d6_d2",
-> +=09"mainpll_d4_d2",
-> +=09"univpll_d4_d2",
-> +=09"univpll_d7",
-> +=09"mmpll_d6",
-> +=09"univpll_d5"
-> +};
-> +
-> +static const char * const seninf2_parents[] =3D {
-> +=09"tck_26m_mx9_ck",
-> +=09"osc_d2",
-> +=09"univpll_d6_d2",
-> +=09"mainpll_d4_d2",
-> +=09"univpll_d4_d2",
-> +=09"univpll_d7",
-> +=09"mmpll_d6",
-> +=09"univpll_d5"
-> +};
-
-These look identical. Rename array to something like seninf_parents and
-simply use it for seninf1 and seninf2 (and other clocks too, where
-applicable).
-
-Best regards,
-Roman
