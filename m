@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842851;
-	b=CvQR6GJUprnQMn1rfjRROpVCO/BIoUZGqzk0+jIdEcwKvX57tMMnxbTtK7GpODv72TvP
-	 CHS8+bna2K6XEbmcVOVJy3RMoEvXgFUmkEtSX5dPHtS2sVaDGq4fwu/5kIl6qhWtR5FsD
-	 C4BjBrpxMuQzoXKId8Tv4GTH7c/1jZmpt0xWN5cs/De9DMUh8LEh4vvIPOusfu2lkfAqx
-	 lOC4Dxs+D/qUdnDQ1V+BtCz8igqKNdQsRj8MzERWQGbMpgPGFrQYPNXlMdhK+MwE2dFgT
-	 e+Pz90CaPT3nTt927628Lsc2u6CCK+tsWnhBXgVabKTu8GVJh8567BjkYGoGai7K59A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842851;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=3X1P56MXmTNDO8THK7+Y4CroaH3NPQCVGE7kKx5Qiqk=;
-	b=jnlSfNI2mGBdYjsFZqQjCbu5rsTGVif0zsXoZSdC+LcBysyD7EbbTmddzb/DOsLVXMdn
-	 /OfdxD3gghvST19KPcj+L/dlbbNVDnGgZkaOcGHOrSbVJX73yBBz8VSY9nhKKDZzq2MhX
-	 VX7AYwUln+U//ozDxZeB14PGp878lNSqNSPqxFVD6TgcQIsiTC4jopy1qRtdkh331t4/m
-	 GnGr5WURsrSKUOz/nz3m6+tXdG/lkfSjCdLUFaazAp4Pm9yWbCVI5LGA1xkua1w2JRdlA
-	 OxyEj71NEpKcTgGE3cC7fFKclV6gPQTAREThGAXQzGeOwtNEysKxWR2SSBjeEqNGcRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CwGYGh7A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796843328;
+	b=F7pAW4XzTB/oAOo2MrqNasd91DSf3oTFvcfyYdwQJ/fOeLf6jaUGBlHMr+JCnxGc+KFg
+	 GdRiHYJ4tml/dGe7/NIj2JApEZKuHYMP2QfAZJljLWX2v8phTiT/+VvPVwgOi70rYYnsl
+	 pKDAHp4eAiSVCfAljyVIIUCo+ry9okyoXeO6ZxK7d5uXgAS482KFdSVZ1orj/7HPuobPB
+	 cCm/ZzvTjb06Rt73F6yHWEO2zfppVOBfGt0va98qOyR15CQmrm0TL4nb3IH7mDJeLxtYG
+	 qCqC8urfwEVssEaYce7in9IPbJbJYZ1Dd69kj44sbkip3ylFEQbpPzFWYPQGx+T6sUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843328;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nraIMFJihN9He3enZ2QXdXY0cCVhE02fA1+ODPu9YEg=;
+	b=0qMdDb1tlJsmdL8WN3OyqdBhY2UV2DPFDyBQ9yyv9KuwEn8JWJMsDWko4GDMWn553Xji
+	 seKE8a/XNgRI1NThgfNJpBwUr7w/ZLuXhtq4bB2+NdETTToUJDcVvzRfpnYKRNaaqcCZO
+	 y9JdhnTis8wRqF2RpgLul565vQKTUN9YIWmtcZ27jdGs1FYNTU/hMw/9HLNmwYSOLqYTV
+	 QoXBonaYn8+76GoZLc+Ycpo40f63kR/Q+tpSjK2PEaK+ceA1awcU+gxEsid7VXYIjDjOA
+	 zvvEKQeLV6LHWVZZn6zDF70phZvfZtBLRqhzEztd4BD2/iJs0E39ggX1pmkXFb5d50g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQLIYFf8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBFF606A31A;
-	Wed,  9 Dec 2026 19:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBFF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC46606A31D;
+	Wed,  9 Dec 2026 19:08:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CwGYGh7A
-ARC-Seal: i=1; a=rsa-sha256; t=1796842801; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LJe6mZGkNf41D+xi+9MNZx5uohGH4Tn0BBME4hJwufz0ckvkGZWfTXMTJiacIqNcLobQV32MFFx1jRgxYySm/sizeWkNE1Ge2IT7slmpkADXN/pxr9VhH5nL5DYrFQQK0rx8bdisUvd4kB84z/EAA+UrfiW3sr+nz0V7Z69fBQc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796842801; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=3X1P56MXmTNDO8THK7+Y4CroaH3NPQCVGE7kKx5Qiqk=; 
-	b=XMPeWwBdM8S8CH3+p/Em/h4LNZEU3p22x4677CJe1sw0UmNg4ppNqut/vVqKqB1TBb1dOH8E4283sXejPmQtJYmfn5RG1HSnWCE9Zyd0rpXMHKhrgG1SyJlL+4zHXp880zyvRWJ4gDVnIH+h13fN+V9BCKgsQAfvIzyhtRyenIc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=CwGYGh7AkMZSuZgX1IdFlkBpKnNAE6AA/wkOlLg9E0T8b1fawJHvabPDLnakNpNV7ivd27r0azcm+DGOiRW4y14nfOb1Wgl8oQVRhhMsTwr4rfs+AVGXE4mKOLmIo2RV/PTrZKpdpKyCDEpWsOHV+5ZUGWLjkg3rSreiYwwQeDA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=3X1P56MXmTNDO8THK7+Y4CroaH3NPQCVGE7kKx5Qiqk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796842798572647.8556743892667;
-	Wed, 9 Dec 2026 10:59:58 -0800 (PST)
-From: Daniel Almeida <daniel.almeida@collabora.com>
-Date: Wed, 09 Dec 2026 15:58:48 -0300
-Subject: [PATCH v7 4/5] rust: clk: add guards for scoped prepare and enable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQLIYFf8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6391F1F0092B;
+	Wed,  9 Dec 2026 19:08:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796843327;
+	bh=nraIMFJihN9He3enZ2QXdXY0cCVhE02fA1+ODPu9YEg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oQLIYFf8kKNbaSCi7jPuMjo3MKx9w9grFf8c3CP0v0SAeOClGp89iTzic256J+x+Q
+	 MlsFuTEJ0O0NHWhb78f8/CO83hjTqmJBOYoTGWSR4F9hCMHTg3OR5Ssd3rzgYj/ONQ
+	 6UO+ta405J07oW3d9M+PUSVWzhATA+GuS3qoHGzUwQxe8WwUjvXh/QAy3+l1toxGIi
+	 Su0F2XWr5vt2RZ9GUNvA17TxTgHtUY+K+2DMaYeLpzB4FmsavlOIZoVaPYeNyqJ+zB
+	 6IsI+7O9gNFEllk4jxxHiEiSY5oYcZ6G+yt0R27xeqeGXzt8Cz7mjIfa/Y3pj1qDDd
+	 3nhlilu9gfOWQ==
+Message-ID: <sashiko-outbox-259427@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Almeida" <daniel.almeida@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+ <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,327 +60,57 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-clk-type-state-v7-4-98ad23e9dc4d@collabora.com>
-References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Danilo Krummrich <dakr@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
- linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Maurice Hieronymus <mhi@mailbox.org>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Date: Wed, 09 Dec 2026 19:08:46 +0000
 
-The state transitions consume the Clk, so a driver that keeps a
-Clk<Prepared> in its data cannot enable it for a short section without
-moving it out and back in. A clock handle also holds at most one count
-of clk_prepare() and one of clk_enable().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: clk: set_rate() called before ExclusiveClk::new() in doc
+  example
+--
 
-Add EnabledGuard, PreparedGuard and PrepareEnabledGuard, returned by
-Clk::enable_guard(), Clk::prepare_guard() and
-Clk::prepare_enable_guard(). Each guard borrows the Clk, takes its count
-when it is created and releases it when it is dropped. It dereferences
-to the clock in the higher state, so a function that takes a
-&Clk<Enabled> also accepts an EnabledGuard. Several guards may borrow the
-same Clk, and the borrow keeps the Clk from being dropped or moved to
-another state while a guard is alive.
+commit fa97879c5ebca0a1a56c6d17c55f9a8b134ef457
+Author: Daniel Almeida <daniel.almeida@collabora.com>
 
-There are no users yet.
+rust: clk: add `ExclusiveClk`
 
-Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-Suggested-by: Gary Guo <gary@garyguo.net>
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Acked-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
----
- rust/kernel/clk.rs | 218 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 218 insertions(+)
+This commit adds ExclusiveClk<T> to rust/kernel/clk.rs, which acquires
+clock rate exclusivity via clk_rate_exclusive_get() and releases it via
+clk_rate_exclusive_put() on drop or into_inner().
 
-diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
-index 5ea2f04f8e6e..f4f2f8d046af 100644
---- a/rust/kernel/clk.rs
-+++ b/rust/kernel/clk.rs
-@@ -109,6 +109,7 @@ mod common_clk {
-     use core::{
-         marker::PhantomData,
-         mem::ManuallyDrop,
-+        ops::Deref,
-         ptr, //
-     };
- 
-@@ -228,6 +229,11 @@ fn from(err: Error<State>) -> Self {
-     /// `clk_prepare()`, and the [`Enabled`] state is associated with a single
-     /// count of both `clk_prepare()` and `clk_enable()`.
-     ///
-+    /// A shared reference to a [`Clk<Prepared>`] or a [`Clk<Enabled>`] may also
-+    /// be obtained from a [`PreparedGuard`], an [`EnabledGuard`] or a
-+    /// [`PrepareEnabledGuard`]. In that case, the guard owns the counts of that
-+    /// state for as long as the reference is alive.
-+    ///
-     /// All states are associated with a single count of `clk_get()`.
-     ///
-     /// # Examples
-@@ -317,6 +323,43 @@ fn from(err: Error<State>) -> Self {
-     /// }
-     /// ```
-     ///
-+    /// Drivers that keep a clock around in a lower state can take a guard
-+    /// instead of moving the clock through the states, e.g. to have it running
-+    /// for a short section:
-+    ///
-+    /// ```
-+    /// use kernel::clk::{
-+    ///     Clk,
-+    ///     Hertz,
-+    ///     Prepared,
-+    ///     Unprepared,
-+    /// };
-+    ///
-+    /// fn read_rate(clk: &Clk<Prepared>) -> Result<Hertz> {
-+    ///     let enabled = clk.enable_guard()?;
-+    ///
-+    ///     // The clock is enabled until `enabled` goes out of scope.
-+    ///     Ok(enabled.rate())
-+    /// }
-+    ///
-+    /// fn touch_registers(clk: &Clk<Unprepared>) -> Result {
-+    ///     {
-+    ///         let prepared = clk.prepare_guard()?;
-+    ///         let _enabled = prepared.enable_guard()?;
-+    ///
-+    ///         // `_enabled` borrows `prepared`, so the clock is disabled before
-+    ///         // it is unprepared.
-+    ///     }
-+    ///
-+    ///     // Or, alternatively:
-+    ///     {
-+    ///         let _enabled = clk.prepare_enable_guard()?;
-+    ///     }
-+    ///
-+    ///     Ok(())
-+    /// }
-+    /// ```
-+    ///
-     /// [`struct clk`]: https://docs.kernel.org/driver-api/clk.html
-     #[repr(transparent)]
-     pub struct Clk<T: ClkState> {
-@@ -416,6 +459,43 @@ pub fn prepare(self) -> Result<Clk<Prepared>, Error<Unprepared>> {
-                     clk: ManuallyDrop::into_inner(clk),
-                 })
-         }
-+
-+        /// Prepares the clock for the lifetime of the returned guard.
-+        ///
-+        /// Unlike [`Clk::prepare`], this does not consume `self`. The guard
-+        /// dereferences to a [`Clk<Prepared>`].
-+        ///
-+        /// Equivalent to the kernel's [`clk_prepare`] API.
-+        ///
-+        /// [`clk_prepare`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_prepare
-+        #[inline]
-+        pub fn prepare_guard(&self) -> Result<PreparedGuard<'_>> {
-+            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
-+            // for `clk_prepare()`.
-+            to_result(unsafe { bindings::clk_prepare(self.as_raw()) })?;
-+
-+            // INVARIANT: `clk_prepare()` succeeded, so the guard owns a single
-+            // count of it.
-+            Ok(PreparedGuard { clk: self })
-+        }
-+
-+        /// Prepares and enables the clock for the lifetime of the returned guard.
-+        ///
-+        /// Unlike [`Clk::prepare`] followed by [`Clk::enable`], this does not
-+        /// consume `self`. The guard dereferences to a [`Clk<Enabled>`].
-+        ///
-+        /// Equivalent to calling [`Clk::prepare_guard`] followed by
-+        /// [`Clk::enable_guard`], with a single guard holding both counts.
-+        #[inline]
-+        pub fn prepare_enable_guard(&self) -> Result<PrepareEnabledGuard<'_>> {
-+            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
-+            // for `clk_prepare_enable()`.
-+            to_result(unsafe { bindings::clk_prepare_enable(self.as_raw()) })?;
-+
-+            // INVARIANT: `clk_prepare_enable()` succeeded, so the guard owns a
-+            // single count of both `clk_prepare()` and `clk_enable()`.
-+            Ok(PrepareEnabledGuard { clk: self })
-+        }
-     }
- 
-     impl Clk<Prepared> {
-@@ -484,6 +564,27 @@ pub fn enable(self) -> Result<Clk<Enabled>, Error<Prepared>> {
-                     clk: ManuallyDrop::into_inner(clk),
-                 })
-         }
-+
-+        /// Enables the clock for the lifetime of the returned guard.
-+        ///
-+        /// Unlike [`Clk::enable`], this does not consume `self`, so it can be used
-+        /// on a [`Clk<Prepared>`] that is shared or stored in driver data. The
-+        /// clock stays [`Prepared`] through `self`, and the guard dereferences to
-+        /// a [`Clk<Enabled>`].
-+        ///
-+        /// Equivalent to the kernel's [`clk_enable`] API.
-+        ///
-+        /// [`clk_enable`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_enable
-+        #[inline]
-+        pub fn enable_guard(&self) -> Result<EnabledGuard<'_>> {
-+            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
-+            // for `clk_enable()`.
-+            to_result(unsafe { bindings::clk_enable(self.as_raw()) })?;
-+
-+            // INVARIANT: `clk_enable()` succeeded, so the guard owns a single
-+            // count of it.
-+            Ok(EnabledGuard { clk: self })
-+        }
-     }
- 
-     impl Clk<Enabled> {
-@@ -584,6 +685,123 @@ fn drop(&mut self) {
-             unsafe { bindings::clk_put(self.as_raw()) };
-         }
-     }
-+
-+    /// A guard that keeps a [`Clk`] enabled.
-+    ///
-+    /// Returned by [`Clk::enable_guard`]. Dropping it disables the clock again,
-+    /// while the borrowed [`Clk<Prepared>`] keeps it prepared. It dereferences to
-+    /// [`Clk<Enabled>`], so it can be passed wherever an enabled clock is
-+    /// expected.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// The guard owns a single count of `clk_enable()` on `clk`, taken by
-+    /// [`Clk::enable_guard`].
-+    #[must_use = "if unused, the clock will be disabled immediately"]
-+    pub struct EnabledGuard<'a> {
-+        clk: &'a Clk<Prepared>,
-+    }
-+
-+    impl Deref for EnabledGuard<'_> {
-+        type Target = Clk<Enabled>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<Enabled> {
-+            // SAFETY: `Clk<T>` is `#[repr(transparent)]` over the `struct clk`
-+            // pointer for every `T`, so `Clk<Prepared>` and `Clk<Enabled>` have
-+            // the same layout. By the type invariants, the guard owns an enable
-+            // count for as long as the returned reference is alive, and a shared
-+            // reference cannot be used to drop the `Clk`.
-+            unsafe { &*ptr::from_ref(self.clk).cast::<Clk<Enabled>>() }
-+        }
-+    }
-+
-+    impl Drop for EnabledGuard<'_> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, the guard owns a `clk_enable()`
-+            // count on `self.clk`, which this releases.
-+            unsafe { bindings::clk_disable(self.clk.as_raw()) };
-+        }
-+    }
-+
-+    /// A guard that keeps a [`Clk`] prepared.
-+    ///
-+    /// Returned by [`Clk::prepare_guard`]. Dropping it unprepares the clock
-+    /// again, which may sleep. It dereferences to [`Clk<Prepared>`], so it can be
-+    /// passed wherever a prepared clock is expected.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// The guard owns a single count of `clk_prepare()` on `clk`, taken by
-+    /// [`Clk::prepare_guard`].
-+    #[must_use = "if unused, the clock will be unprepared immediately"]
-+    pub struct PreparedGuard<'a> {
-+        clk: &'a Clk<Unprepared>,
-+    }
-+
-+    impl Deref for PreparedGuard<'_> {
-+        type Target = Clk<Prepared>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<Prepared> {
-+            // SAFETY: `Clk<T>` is `#[repr(transparent)]` over the `struct clk`
-+            // pointer for every `T`, so `Clk<Unprepared>` and `Clk<Prepared>`
-+            // have the same layout. By the type invariants, the guard owns a
-+            // prepare count for as long as the returned reference is alive, and
-+            // a shared reference cannot be used to drop the `Clk`.
-+            unsafe { &*ptr::from_ref(self.clk).cast::<Clk<Prepared>>() }
-+        }
-+    }
-+
-+    impl Drop for PreparedGuard<'_> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, the guard owns a `clk_prepare()`
-+            // count on `self.clk`, which this releases.
-+            unsafe { bindings::clk_unprepare(self.clk.as_raw()) };
-+        }
-+    }
-+
-+    /// A guard that keeps a [`Clk`] prepared and enabled.
-+    ///
-+    /// Returned by [`Clk::prepare_enable_guard`]. Dropping it disables and
-+    /// unprepares the clock again, which may sleep. It dereferences to
-+    /// [`Clk<Enabled>`], so it can be passed wherever an enabled clock is
-+    /// expected.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// The guard owns a single count of both `clk_prepare()` and `clk_enable()`
-+    /// on `clk`, taken by [`Clk::prepare_enable_guard`].
-+    #[must_use = "if unused, the clock will be disabled and unprepared immediately"]
-+    pub struct PrepareEnabledGuard<'a> {
-+        clk: &'a Clk<Unprepared>,
-+    }
-+
-+    impl Deref for PrepareEnabledGuard<'_> {
-+        type Target = Clk<Enabled>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<Enabled> {
-+            // SAFETY: `Clk<T>` is `#[repr(transparent)]` over the `struct clk`
-+            // pointer for every `T`, so `Clk<Unprepared>` and `Clk<Enabled>`
-+            // have the same layout. By the type invariants, the guard owns a
-+            // prepare and an enable count for as long as the returned reference
-+            // is alive, and a shared reference cannot be used to drop the `Clk`.
-+            unsafe { &*ptr::from_ref(self.clk).cast::<Clk<Enabled>>() }
-+        }
-+    }
-+
-+    impl Drop for PrepareEnabledGuard<'_> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, the guard owns a count of both
-+            // `clk_prepare()` and `clk_enable()` on `self.clk`, which this
-+            // releases.
-+            unsafe { bindings::clk_disable_unprepare(self.clk.as_raw()) };
-+        }
-+    }
- }
- 
- #[cfg(CONFIG_COMMON_CLK)]
+> diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
+> index f4f2f8d046af5..bf614f3834d63 100644
+> --- a/rust/kernel/clk.rs
+> +++ b/rust/kernel/clk.rs
+> @@ -802,6 +802,108 @@ fn drop(&mut self) {
 
--- 
-2.56.1
+[ ... ]
 
+> +    /// fn lock_rate(dev: &Device<Bound>) -> Result<ExclusiveClk<Enabled=
+>> {
+> +    ///     let clk =3D Clk::<Enabled>::get(dev, None)?;
+> +    ///     clk.set_rate(Hertz::from_mhz(24))?;
+> +    ///
+> +    ///     ExclusiveClk::new(clk)
+> +    /// }
+
+[Severity: Low]
+Does this example have a race between clk.set_rate() and
+ExclusiveClk::new()?
+
+clk_set_rate() drops clk_prepare_lock() while the clock is still
+unprotected, and clk_rate_exclusive_get() later locks whatever rate is
+currently active and always returns 0:
+
+CPU0                              CPU1
+clk.set_rate(24 MHz)
+                                  clk_set_rate(other_rate)
+ExclusiveClk::new(clk)  <-- locks other_rate and returns Ok
+
+Drivers copying this pattern on a shared clock could silently lock the
+wrong rate.  Calling ExclusiveClk::new(clk)? before clk.set_rate()
+closes the window, since clk_set_rate() unprotects, updates, and
+re-protects the rate under a single clk_prepare_lock() critical section.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-clk-type-s=
+tate-v7-0-98ad23e9dc4d@collabora.com?part=3D5
