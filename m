@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842281;
-	b=BIEoVxIh2R1zNsH5Rhdeu2FoxvoInWFsHk9zECmUV7DIOMRz5g+NmUKoQA+9pHq/MYm2
-	 AEqIj0PY9tLr2e1N5b8JTlocuCk+yhNREaT4oOBKH1szasZCMVz1U1tk2papHOkVRbknN
-	 s32X3I/GgrUPa2TpEuQYDpyN3v5huDwX6EEElOftjO22UhI+bx3ojdzRGzepMt8SazcQN
-	 oIq1dpIBD7a4iWkuXB113SVH0fhYWXl58IAdKnINadaTzFOCYzql3C7rcTjiPkWMOEONw
-	 GkTiENT9D6dnv2ODki9d5Mp0tjX8kKX7ruTdM1RztDLK6id8DzJ9nMEQINv7PeOJpyA==
+	t=1796842283;
+	b=kzOVWqNSpEkrRXHhIVIBcRwXgmKIuu6fd+uhRPm8er4R8rdZ1a7ROeFvfDv4hewNTrdk
+	 M+GjPhgtE908CIeHtc7yovHJ9pUFWds5djcRNZgZxLxhfbTwQP6lYKRky4gL2AVoCf9rI
+	 RLxUX7KQK6b6pwDP/tWCpsfIdVBqbiNBmEGytFEePU0Yxzzso8E8yj7TkNK30QqBzVxjk
+	 v617KTaVZ0vzJJkXAr6Uldb7/xFCHDV0QzTfpSVJmIpK9p37eoPnA2gBYXImQtWTEQmK8
+	 fTJYGq48fKw0xM6zgHNVFqDL9WwUnEbgSyX75J/4cSyfinP4YX5a7bPVhjH4bYLYWtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842283;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vSUL8XpFhoalfmhjvPvN//FUNxebl5jmgHi+YdJXxTQ=;
-	b=mWt4IyndvuNL/xwQQ9MqoP3LoA+JTVSfsJJREMDHE2OpfekHrkiIdwnIXwCTgPwo7in2
-	 XC/46/gtewbajE15+ovcatsySHOzyrwTSDvHkwAe4GzYejTSu2TbExhqa/vttcWyXoJTV
-	 +RvdyLUns1KacASDO/4iYUvBnWQJgpBnlR3rUcLVLOv8AQ7YpFjonadcYR0Y81O3MR3XH
-	 gdSlEhVwR/2/SxQav14L0Jy2nvHHkgNczu1wF4wqQBlOUMj9DoIv87IcYfRwQDgmSkmgh
-	 2EPcbZq6RevctsxKBxlz/KMi8QMwd7XKvWfOck88gDXCyIUcwQ4KTzUZL6kE1AKPcTw==
+	bh=KQP4TjD3TAXVCOrxFxFRy1ThMDaUoO3ePQlDslbXlWE=;
+	b=Izb/iL4BMpUuUYnzPBkfEL8Prj4QDHHb9GYZsLru5lhZt7ptJuowfYdyTQWaISpHC1xu
+	 ubft+4Ri7bMv1OY/sEkzmUhBFXqoE9FeL6REQiw0C7JJiiSzodgLqsFhy3x4mKTnhDz0u
+	 GtAN5zCgeEnUQ9P6nV5+VKvIKDWcJ8EWvj5blJ1ApKeeE2J+mnUbkWUQx8xj/kI0a0w+3
+	 wxGptsLKLnaK59EmGHAhA7eiZqlZgpY1Y2jMm909rJCYqVvCwbToes9G/D27ZTtndNF9E
+	 LhLRheF4qTHuO+sUAq6YHJ1Jkd6hrhTIAnfT0MteLln6PBhnzXN2CAh8ubdYi8ll3bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5n3NscE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvJ5riYX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D12606A31A;
-	Wed,  9 Dec 2026 18:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9ACB606A31A;
+	Wed,  9 Dec 2026 18:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5n3NscE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 407B31F0092B;
-	Wed,  9 Dec 2026 18:51:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvJ5riYX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C669C1F00936;
+	Wed,  9 Dec 2026 18:51:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842281;
-	bh=vSUL8XpFhoalfmhjvPvN//FUNxebl5jmgHi+YdJXxTQ=;
+	s=k20260515; t=1796842283;
+	bh=KQP4TjD3TAXVCOrxFxFRy1ThMDaUoO3ePQlDslbXlWE=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=H5n3NscE1d0iTvGPtcNqM78nG7D4HffI9urIwVLBX907IYASkECKIjnXo+ubXsA4D
-	 7lBd1zpNkKMmEp7WEOEydssA8GD/oK4fgk7OnXzYjAjL4egCHpWz0DQdy/AbtUEVJz
-	 ubX8nyEHjFEkzHPib8xY3fBDJkJD1QPdGkissC7O47mJ7n9NyO/LJM/1ADwwdVksXn
-	 iAHWf5H4Bn+gxaJ8nau2RB9w0xDVEW1S+GBB9AKmljlrSYiQ2QLEvh4pAyykWZTT3r
-	 U1WhVZzsL8bT8Q6BXxHx+BRoJ+r4vMMS0rvhk7kmctg80XhL582kAZwWOYC4hmtKbV
-	 3X1A6dF3aZFcQ==
+	b=ZvJ5riYXCQqkD1erlsEySOxL0PZGr6hcHSI8DQd5iwIVg7dFk91LGEQGqvxM7KgCD
+	 eep71v0fALRivhW+B0rbq00tAloi9De5mGcxYUBl015UsSxx764URwT0b5pbGOfpG1
+	 onuLBxAP+5pOtJFHggM3rQ9g13lRdARnHpibR+qVwdZTLv1QLuS1d0wJ77/14gw2fs
+	 0JlCKNtNnQxZtu3NuK8A6CaPUU+MiXIJ6pe7SLgk/bxLVAd9r6rGy7K+lSTa06izmd
+	 SvqbfrgMsXPoAkfr5Yq3zLUbPkJIOmqI5dBHkfZnJedNLm6AD/9589MFergNM0bXcg
+	 alUWFBrGDhjOA==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/6] clk: ux500: Select ARMSS firmware operating points
- in the clock driver
+Subject: Re: [PATCH 2/6] clk: ux500: Move CLKOUT programming to the clock
+ driver
 From: Brian Masney <masneyb@kernel.org>
 To: Linus Walleij <linusw@kernel.org>
 Cc: Ulf Hansson <ulfh@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
@@ -60,94 +60,98 @@ Cc: Ulf Hansson <ulfh@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
  Jerome Brunet <jbrunet+clk@baylibre.com>, Lee Jones <lee@kernel.org>, 
  linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  mfd@lists.linux.dev, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261128-ux500-prcmu-clock-move-v1-1-77c49daad1d2@kernel.org>
+In-Reply-To: <20261128-ux500-prcmu-clock-move-v1-2-77c49daad1d2@kernel.org>
 References: <20261128-ux500-prcmu-clock-move-v1-0-77c49daad1d2@kernel.org>
- <20261128-ux500-prcmu-clock-move-v1-1-77c49daad1d2@kernel.org>
+ <20261128-ux500-prcmu-clock-move-v1-2-77c49daad1d2@kernel.org>
 Date: Wed, 09 Dec 2026 13:51:08 -0500
-Message-Id: <179684226808.342551.841291077796813712.b4-review@b4>
+Message-Id: <179684226808.342551.15691935666882233880.b4-review@b4>
 X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2378; i=masneyb@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2835; i=masneyb@kernel.org;
  s=20250903; h=from:subject:message-id;
- bh=36zqH/OcEmY6ImrAtu/TC3q2j4yvOdEtYSUyD4r4KC0=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIlF8sayV0JyCrpk78UM4lPbNqvKyXCy8uzGI2E1s2xZ
- d/X9ehcRykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABPZ6MbIcDVucdIE94buV3q1
- DLZrDvDIG/+btXue+IWo9pTD3tY3rzP8s3q2aPOeh8e/bQtl3HeocmXvKo7MX6nxOStXFnha8k1
- z5QQA
+ bh=zUifCUE7sboV/Bz3IPIIAKSKdspjK4Alsa67ThuXIc8=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIlFyt93JsbpXUhjEPjcF2Gco/oquYfitcW8O1/XdqtP
+ OXOfm/FjlIWBjEuBlkxRZYluUYFEamrbO/d0WSBmcPKBDKEgYtTACaydCYjQ58Zp5/SqsrPtn+V
+ pj6//UIiZeUZ1btPbXf17mgVXDC3pJ2R4cI++T7/CO+Xsy8aOL99cbn73dVZlkIC7quWuO41C2F
+ WYwMA
 X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
 Hi Linus,
 
-> Move the ARMSS frequency-to-OPP mapping out of the PRCMU driver.
-> Use a single table for rounding and setting rates, preserving the
-> separate maximum frequency for U8520 firmware. Keep the actual ARM
-> OPP request and acknowledgement in the PRCMU mailbox driver.
+> The programmable clock outputs only use MMIO and have no firmware
+> transaction. Move their register definitions, lock and request
+> bookkeeping next to their CCF operations. Use the existing PRCMU
+> register accessors rather than exposing the mapping.
 > 
 > Signed-off-by: Linus Walleij <linusw@kernel.org>
 > ---
->  drivers/clk/ux500/clk-prcmu.c | 61 ++++++++++++++++++++++++++++++++--
->  drivers/mfd/db8500-prcmu.c    | 76 -------------------------------------------
->  2 files changed, 58 insertions(+), 79 deletions(-)
+>  drivers/clk/ux500/clk-prcmu.c    | 87 ++++++++++++++++++++++++++++++++++++++--
+>  drivers/mfd/db8500-prcmu-regs.h  | 16 --------
+>  drivers/mfd/db8500-prcmu.c       | 67 -------------------------------
+>  include/linux/mfd/db8500-prcmu.h |  6 ---
+>  4 files changed, 84 insertions(+), 92 deletions(-)
 >
 > diff --git a/drivers/clk/ux500/clk-prcmu.c b/drivers/clk/ux500/clk-prcmu.c
-> index d89f3b634f8b..842962be7f9e 100644
+> index 842962be7f9e..82c905394eff 100644
 > --- a/drivers/clk/ux500/clk-prcmu.c
 > +++ b/drivers/clk/ux500/clk-prcmu.c
-> @@ -53,11 +53,66 @@ static unsigned long clk_prcmu_recalc_rate(struct clk_hw *hw,
->  	return prcmu_clock_rate(clk->cg_sel);
+> @@ -6,9 +6,11 @@
+>   * Author: Ulf Hansson <ulf.hansson@linaro.org>
+>   */
+>  
+> +#include <linux/bits.h>
+>  #include <linux/clk-provider.h>
+>  #include <linux/mfd/db8500-prcmu.h>
+>  #include <linux/slab.h>
+> +#include <linux/spinlock.h>
+>  #include <linux/io.h>
+>  #include <linux/err.h>
+>  #include "clk.h"
+> @@ -350,13 +352,92 @@ struct clk_hw *clk_reg_prcmu_opp_volt_scalable(const char *name,
+>  			&clk_prcmu_opp_volt_scalable_ops);
 >  }
 >  
-> +static const struct {
-> +	unsigned long db8500_rate;
-> +	unsigned long db8520_rate;
-> +	u8 opp;
-> +} armss_opps[] = {
-> +	{  199680000,  199680000, ARM_EXTCLK },
-> +	{  399360000,  399360000, ARM_50_OPP },
-> +	{  798720000,  798720000, ARM_100_OPP },
-> +	{  998400000, 1152000000, ARM_MAX_OPP },
-> +};
+> -/* The clkout (external) clock is special and need special ops */
+> +/* External programmable clock outputs */
 > +
-> +static unsigned long clk_prcmu_armss_rate(unsigned int index)
+> +#define PRCM_CLKOCR		   0x1CC
+> +#define PRCM_CLKOCR_CLKODIV0_SHIFT	0
+> +#define PRCM_CLKOCR_CLKODIV0_MASK	GENMASK(5, 0)
+> +#define PRCM_CLKOCR_CLKOSEL0_SHIFT	6
+> +#define PRCM_CLKOCR_CLKOSEL0_MASK	GENMASK(8, 6)
+> +#define PRCM_CLKOCR_CLKODIV1_SHIFT	16
+> +#define PRCM_CLKOCR_CLKODIV1_MASK	GENMASK(21, 16)
+> +#define PRCM_CLKOCR_CLKOSEL1_SHIFT	22
+> +#define PRCM_CLKOCR_CLKOSEL1_MASK	GENMASK(24, 22)
+> +#define PRCM_CLKOCR_CLK1TYPE		BIT(28)
+> +
+> +static DEFINE_SPINLOCK(clkout_lock);
+> +
+> +/**
+> + * clk_prcmu_config_clkout - Configure one of the programmable clock outputs.
+> + * @clkout:	The CLKOUT number (0 or 1).
+> + * @source:	The clock to be used (one of the PRCMU_CLKSRC_*).
+> + * @div:	The divider to be applied.
+> + *
+> + * Configures one of the programmable clock outputs (CLKOUTs).
+> + * @div should be in the range [1,63] to request a configuration, or 0 to
+> + * inform that the configuration is no longer requested.
+> + */
+> +static int clk_prcmu_config_clkout(u8 clkout, u8 source, u8 div)
 > +{
-> +	const struct prcmu_fw_version *fw = prcmu_get_fw_version();
+> +	static int requests[2];
+> +	int r = 0;
+> +	unsigned long flags;
+> +	u32 val;
+> +	u32 bits;
+> +	u32 mask;
+> +	u32 div_mask;
 > +
-> +	if (fw && fw->project == PRCMU_FW_PROJECT_U8520)
-> +		return armss_opps[index].db8520_rate;
-> +
-> +	return armss_opps[index].db8500_rate;
-> +}
-> +
-> +static unsigned long clk_prcmu_round_armss_rate(unsigned long rate)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(armss_opps) - 1; i++)
-> +		if (rate <= clk_prcmu_armss_rate(i))
-> +			break;
-> +
-> +	return clk_prcmu_armss_rate(i);
-> +}
-> +
-> +static int clk_prcmu_set_armss_rate(unsigned long rate)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(armss_opps); i++)
-> +		if (rate == clk_prcmu_armss_rate(i))
-> +			return db8500_prcmu_set_arm_opp(armss_opps[i].opp);
-> +
-> +	return -EINVAL;
-> +}
-> +
-> +static int clk_prcmu_set_clock_rate(u8 clock, unsigned long rate)
-> +{
-> +	if (clock == PRCMU_ARMSS)
-> +		return clk_prcmu_set_armss_rate(rate);
-> +
-> +	return prcmu_set_clock_rate(clock, rate);
+> +	BUG_ON(clkout > 1);
+> +	BUG_ON(div > 63);
+> +	BUG_ON((clkout == 0) && (source > PRCMU_CLKSRC_CLK009));
 
-Please make a separate dedicated clk ops for armss.
+Replace BUG_ON() with WARN_ON() and return an error code.
 
 Brian
 
