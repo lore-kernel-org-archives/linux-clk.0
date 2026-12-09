@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.236.127.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800277;
-	b=UeK6ebTVHVZtpJwwkYc+QRl8Rz+m0lzWTkfB6traPoldPGq0HMEfdMkIANq3MsoH1XYu
-	 ZHgMy3E5Nv5cNeCcrdENRABN24wpI94DXfw0hqGPkZryCHSnLHHiEnGb1BCqK3MeA+Svh
-	 CxBeEN/OkBLJS19WnjKoSoAQ0wdDsEuUhlEsRtZyPqy5vbmWPYwLfRtXdPt+WJf5A7szm
-	 29EvUw999r8aZot1MWiguCqoUhaYh5LqYQx9/K1I0tCfAi44oITI5eVrmXbT7TPJ0DAK1
-	 V/NBfPHv+wQaOTB7LBtUkRO/XvVTZSjy38LXT50Be1iNDiwnjmv89gKz6mEGlCRx35A==
+	t=1796801072;
+	b=kFoSWp+arVWnSSr+vtEkLhBZu33h9pkE0b5nyahZbty/HLLSr44mtqE9Dii8JP1BIdLW
+	 hqf0bhvlXZ5fJKIFYtSoBjiGeuuu+HF1+aVhvSzx/61NUPZazlWxrvq6LUYqWZz0sI4eh
+	 rOdMYiPaXWaRnL/3A5i8/02nYBgEVIuGEGqP4N3EhpqoLbMH99FJbNamGtC1CNXlaPACl
+	 klaF8EScrGY0KxNfsUARo3qesJDA0AHfbjMnQ8Bmi/GC41JIs/SRBdnEtkXAEythIUG4O
+	 WIy5o/2xMJtmTtHW+40HdIXHMiuWzR7n19ZvOUZdhDSN1Tnc50los/SLfi5aGlasarA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800277;
-	h=DMARC-Filter:Content-Type:Content-Transfer-Encoding:Message-ID:To:Cc:
-	 Subject:X-Priority:X-Mailer:X-Originating-IP:In-Reply-To:References:
-	 MIME-Version:Received:From:Date:X-HM-Tid:X-HM-MType:X-HM-NTES-SC:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=zBPvwpPD7O9SdVTHY16UYmlayPeoNPmGNSKj/gjvmWw=;
-	b=UjVgBbmBITbUgkWgidnS+J65wuPpLRVWyIB/Pt7StwkltIINhUZ3BXkvm/ZDWwh3OcV9
-	 FRq62KkTdP5vDMFbiZX1U2ni5/+mY7dDXp1X6Ji8lrHhGPBfcX9miBonWKjrS9q3zSmXo
-	 hzu7G9ao89y2ZTdk/TqEg3p7EOf1rkT2wyaAhXJb4jFjD0jVUmeWNjUC1VerS606tOFSv
-	 xq0YTW3xUAPTcwZW/+mjLUhAukoqj3Bt/1y3H9MN4EH9j7huefrSFJf/P/PjJW7loC1YE
-	 zXo/kYWo/04lru5QKM74R8aV/EdkE8qH2kk5MOFPIWXU5DOjF4Zd6SkjEKF/SsUD3lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801072;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4JN2uwdkNpkk4NSo4hFyKHEe3QLHuqAzeKazQkXQM4k=;
+	b=zre25723PAbvf6DXbh1CdOOv/eWQMxqB6UXgPLYmQZdq3oSy6RQ1jZo/ednbu6JRPAol
+	 MUszkCN1mVlcOULLpr0np0bL73GqZTpP5LVuQ9SC9ew45eQts+Gie6VcZ5quSngExa5v2
+	 B6EzCFVdmNA80e6Z4tToGmpi2DxoFQyLy7P1d2K5gFJzS34Bm4ffj74nBG7SBLkaiBirl
+	 P0bgn3ukZ8uin6cOF58SNRK0frMbmUAnP+JKLeHj1T49rkqxmsB3YjfBTlh6og8+ZRkWi
+	 a3CT2Fb49PJYf44gXEfaxnY85FJQgHB1rex7G9P+b5PzNnQEUV8qk09uz3Bep6T7hTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=D6LZty5n;
-	arc=none smtp.remote-ip=115.236.127.41
-Received: from mail-m12741.qiye.163.com (mail-m12741.qiye.163.com [115.236.127.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgFMT2ur;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBEE4606A32D;
-	Wed,  9 Dec 2026 07:11:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEE4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 739F3606A31D;
+	Wed,  9 Dec 2026 07:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=D6LZty5n
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
-Message-ID: <AM*A6QCZLYkXJlSf8qK6xaq8.3.1796800265993.Hmail.202321181@mail.sdu.edu.cn>
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>, abelvesa@kernel.org, 
-	peng.fan@nxp.com, shengjiu.wang@nxp.com, mturquette@baylibre.com, 
-	sboyd@kernel.org, linux-clk@vger.kernel.org, imx@lists.linux.dev
-Subject: =?UTF-8?B?UmU6UmU6IFtQQVRDSCA2LjEyLnkgNi4xOC55XSBjbGs6IGlteDogYXVkaW9taXg6IFByZXZlbnQgYSBkb3VibGUgZnJlZSBvbiByZXNldCBkZXZpY2UgYWRkIGZhaWx1cmU=?=
-X-Priority: 3
-X-Mailer: HMail Webmail Server V2.0 Copyright (c) 2016-163.com web
-In-Reply-To: <2026-12-08-1-daily-reply-0015@kernel.org>
-References: <20261208084118.2613916-1-liguangshuo@mail.sdu.edu.cn> <2026-12-08-1-daily-reply-0015@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgFMT2ur
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB7F1F00936;
+	Wed,  9 Dec 2026 07:24:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796801072;
+	bh=4JN2uwdkNpkk4NSo4hFyKHEe3QLHuqAzeKazQkXQM4k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cgFMT2ur+7YxaINDu6vKWr5HvKDjAea/a6imVinPisVq5rHYcuGNboa9wvmihA+in
+	 onAbrHxwwnJ9ykG5NR5nwtOa/dIX5fJOGh1ri8PoVcM/1U5yzfjSjRI4xoE5yngmFN
+	 feSJB5oT3XsOqH0EE6SpGW5D71h57ODZpiZDKZaB7StS9VCCUU8sgrW1IyeNro0ez4
+	 1ZDzvJ/8GMngrxSY/i7ZdXJVDPspp86MwTTULdxATuDSAjlC+pYJk/zhXjRlmkwBCR
+	 RL7mXyZ52qJENmjmS9jDFW0Q97Rp5UGU0CLTd77Ja9j7lwIOdC0uYvPZ6AK2qLSwg2
+	 ADVMz79252I+w==
+Message-ID: <sashiko-outbox-258231@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10] arm64: dts: amlogic: Add Amlogic S4 Audio
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiebing Chen" <jiebing.chen@amlogic.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261209-audio_drvier-v10-1-c14909a24e18@amlogic.com>
+References: <20261209-audio_drvier-v10-1-c14909a24e18@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -55,44 +59,172 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 202321181@mail.sdu.edu.cn( [101.76.249.61] ) by ajax-webmail ( [127.0.0.1] ) ; Wed, 9 Dec 2026 15:11:05 +0800 (GMT+08:00)
-From: =?UTF-8?B?5p2O5bm/56GV?= <liguangshuo@mail.sdu.edu.cn>
-Date: Wed, 9 Dec 2026 15:11:05 +0800 (GMT+08:00)
-X-HM-Tid: 0aa259a38de6d0cdkusya332d0ba2ac1
-X-HM-MType: 1
-X-HM-NTES-SC: AL0_4z5B86Wr4Tz9jdMF+bhXMVHpP02bZAKsMEiErRSAekjx+ys+KNZNl0PLwl
-	f2MeqR5lbiqKsoq8sm3hZVy9q3VZbEOMDFEZa4X+UkMOBlAr+n1bFFLM0Kg8ILeWXrRW/rGOUvqZ
-	Eh7uCCMTC928ucgy+if+96ezVFUMzxZ2fMYm4=
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUJJVkofTkMfTRofQ0tDGlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0
-	lITkNDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=D6LZty5n658ihslMgvIRTl/f5caqgvQ6Xvy2eMCc6/jSamY3Rg7wmG9BHfqp9UhbGfKst5a11K57Ud48705yBKJu9xWvVZt8LFqxP5eBoDeSKRQ9mKA/Wxdika7LaGSl6H61gDIJTV0Pj/qzlDcOv0EBp+rcQp1l7Auxc8dhDBo=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=zBPvwpPD7O9SdVTHY16UYmlayPeoNPmGNSKj/gjvmWw=;
-	h=date:mime-version:subject:message-id:from;
+Date: Wed, 09 Dec 2026 07:24:31 +0000
 
-SGkgU2FzaGEsCgpUaGFua3MgZm9yIHRoZSByZXZpZXcuCgpGcm9tOiBTYXNoYSBMZXZpbiA8c2Fz
-aGFsQGtlcm5lbC5vcmc+CkRhdGU6IDIwMjYtMTItMDkgMDE6MDE6MTgKVG86ICBzdGFibGVAdmdl
-ci5rZXJuZWwub3JnCkNjOiAgU2FzaGEgTGV2aW4gPHNhc2hhbEBrZXJuZWwub3JnPixhYmVsdmVz
-YUBrZXJuZWwub3JnLHBlbmcuZmFuQG54cC5jb20sc2hlbmdqaXUud2FuZ0BueHAuY29tLG10dXJx
-dWV0dGVAYmF5bGlicmUuY29tLHNib3lkQGtlcm5lbC5vcmcsbGludXgtY2xrQHZnZXIua2VybmVs
-Lm9yZyxpbXhAbGlzdHMubGludXguZGV2LEd1YW5nc2h1byBMaSA8bGlndWFuZ3NodW9AbWFpbC5z
-ZHUuZWR1LmNuPgpTdWJqZWN0OiBSZTogW1BBVENIIDYuMTIueSA2LjE4LnldIGNsazogaW14OiBh
-dWRpb21peDogUHJldmVudCBhIGRvdWJsZSBmcmVlIG9uIHJlc2V0IGRldmljZSBhZGQgZmFpbHVy
-ZT4+IFsgVXBzdHJlYW0gY29tbWl0IDlkOTdhMmZlNDhhZTc3OTc2YmFmZjQ0MWVkZDViMzBlYTRl
-MTc5YzAgXQo+Cj5UaGlzIGlzIGEgb25lLWxpbmUgc3RhYmxlLW9ubHkgZml4LCBidXQgOWQ5N2Ey
-ZmU0OGFlICgiY2xrOiBpbXg6Cj5pbXg4bXAtYXVkaW9taXg6IHVzZSBkZXZtX2F1eGlsaWFyeV9k
-ZXZpY2VfY3JlYXRlKCkgdG8gc2ltcGxlIGNvZGUiKSBpcyBhCj5kaWZmZXJlbnQgYW5kIGxhcmdl
-ciBjaGFuZ2UgdGhhdCBvbmx5IHJlbW92ZXMgdGhlIGJ1ZyBpbiBwYXNzaW5nLCBzbyB3aXRoIHRo
-aXMKPnRhZyA2LjE4IGFuZCA2LjEyIHdvdWxkIHJlYWQgYXMgaGF2aW5nIGEgY29tbWl0IHRoZXkg
-ZG9uJ3QgaGF2ZS4KPgo+Q291bGQgeW91IHJlc2VuZCBpdCBhcyBhIHN0YWJsZS1vbmx5IGZpeCB3
-aXRob3V0IHRoYXQgdGFnLCBzYXlpbmcgd2h5Cj50aGUgdXBzdHJlYW0gY29tbWl0IGlzbid0IGJh
-Y2twb3J0ZWQsIGFuZCBnZXQgYSBtYWludGFpbmVyIGFjaz8KPgo+LS0gCj5UaGFua3MsCj5TYXNo
-YQo+CgpVcHN0cmVhbSBjb21taXQgOWQ5N2EyZmU0OGFlIGNvbnZlcnRzIHRoZSByZWdpc3RyYXRp
-b24gY29kZSB0bwpkZXZtX2F1eGlsaWFyeV9kZXZpY2VfY3JlYXRlKCksIHdoaWNoIGlzIHVuYXZh
-aWxhYmxlIGluIDYuMTIueS4KRm9yIGJvdGggc3RhYmxlIGJyYW5jaGVzLCB0aGUgZG91YmxlIGZy
-ZWUgY2FuIGJlIGZpeGVkIHdpdGggYQpvbmUtbGluZSBjaGFuZ2Ugd2l0aG91dCBiYWNrcG9ydGlu
-ZyB0aGUgbGFyZ2VyIGNvbnZlcnNpb24uCgpJJ2xsIHJlc2VuZCB0aGlzIGFzIGEgc3RhYmxlLW9u
-bHkgZml4IHdpdGhvdXQgdGhlIHVwc3RyZWFtIGNvbW1pdAp0YWcgYW5kIGV4cGxhaW4gdGhpcyBp
-biB0aGUgY29tbWl0IG1lc3NhZ2UuCgpUaGFua3MsCkd1YW5nc2h1bw==
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] arm64: dts: amlogic: dangling SPDIFIN Capture routes fail AQ222
+  sound probe
+- [Medium] arm64: dts: amlogic: missing tohdmitx output link breaks
+  AQ222 HDMI audio
+- [Medium] arm64: dts: amlogic: missing s4-toacodec support and invalid
+  g12a fallback
+- [Low] arm64: dts: amlogic: non-generic audio-spdif node names in AQ222
+  dts
+--
+
+commit c8198ac0f732f18d92ef634e36b4103dbac48c63
+Author: Jiebing Chen <jiebing.chen@amlogic.com>
+
+arm64: dts: amlogic: Add Amlogic S4 Audio
+
+This commit adds the Amlogic S4 audio subsystem device nodes to
+meson-s4.dtsi and enables them with an AXG sound card on the AQ222 board.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts b/arch=
+/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+> index 0a3f81ea0fb0a..18b0614a77475 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+> +++ b/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+
+[ ... ]
+
+> @@ -129,6 +140,198 @@ vddcpu: regulator-vddcpu {
+>  				<699000 98>,
+>  				<689000 100>;
+>  	};
+> +
+> +	dioo2133: audio-amplifier-0 {
+> +		compatible =3D "simple-audio-amplifier";
+> +		enable-gpios =3D <&gpio GPIOH_8 GPIO_ACTIVE_HIGH>;
+> +		VCC-supply =3D <&vcc5v_reg>;
+> +		sound-name-prefix =3D "Analog_PA";
+> +	};
+> +
+> +	spdif_dir: audio-spdif-in {
+> +		compatible =3D "linux,spdif-dir";
+> +		#sound-dai-cells =3D <0>;
+> +		sound-name-prefix =3D "DIR";
+> +	};
+> +
+> +	spdif_dit: audio-spdif-out {
+> +		compatible =3D "linux,spdif-dit";
+> +		#sound-dai-cells =3D <0>;
+> +		sound-name-prefix =3D "DIT";
+> +	};
+
+[Severity: Low]
+Should these nodes use generic audio-codec names (such as audio-codec-0)
+instead of audio-spdif-in and audio-spdif-out?  Devicetree conventions and
+the other Amlogic DTS files use generic audio-codec names for
+linux,spdif-dir and linux,spdif-dit nodes.
+
+[ ... ]
+
+> +				"TODDR_A IN 3", "SPDIFIN Capture",
+> +				"TODDR_B IN 3", "SPDIFIN Capture",
+> +				"TODDR_C IN 3", "SPDIFIN Capture",
+
+[Severity: High]
+As reported by Jerome Brunet on v8 [1], &spdifin lacked pinctrl because
+AQ222 has no SPDIF IN port; after removing dai-link-11, do these remaining
+SPDIFIN Capture routes cause the aq222 sound card probe to fail?
+
+Because &spdifin is no longer referenced by any dai-link or audio-aux-devs
+entry, its component is never bound to the card and no SPDIFIN Capture
+widget exists.  During snd_soc_bind_card(), snd_soc_dapm_add_routes()
+returns -ENODEV for the missing source widget and aborts card
+registration, breaking all audio output on AQ222.
+
+The leftover spdif_dir node and &spdifin { status =3D "okay"; } block (still
+without pinctrl) also remain enabled without a consumer, and dai-link-12
+leaves a numbering gap after dai-link-10.
+
+[ ... ]
+
+> +		/* 8ch HDMI interface */
+> +		dai-link-8 {
+> +			sound-dai =3D <&tdmif_c>;
+> +			dai-format =3D "i2s";
+> +			dai-tdm-slot-tx-mask-0 =3D <1 1>;
+> +			dai-tdm-slot-tx-mask-1 =3D <1 1>;
+> +			dai-tdm-slot-tx-mask-2 =3D <1 1>;
+> +			dai-tdm-slot-tx-mask-3 =3D <1 1>;
+> +			mclk-fs =3D <256>;
+> +			codec-0 {
+> +				sound-dai =3D <&tohdmitx TOHDMITX_I2S_IN_C>;
+> +			};
+> +		};
+> +
+> +		/* spdif hdmi and coax output */
+> +		dai-link-9 {
+> +			sound-dai =3D <&spdifout_a>;
+> +
+> +			codec-0 {
+> +				sound-dai =3D <&spdif_dit>;
+> +			};
+> +
+> +			codec-1 {
+> +				sound-dai =3D <&tohdmitx TOHDMITX_SPDIF_IN_A>;
+> +			};
+> +		};
+> +
+> +		/* spdif hdmi interface */
+> +		dai-link-10 {
+> +			sound-dai =3D <&spdifout_b>;
+> +
+> +			codec {
+> +				sound-dai =3D <&tohdmitx TOHDMITX_SPDIF_IN_B>;
+> +			};
+> +		};
+
+[Severity: Medium]
+Can HDMI audio output work without a downstream DAI link on
+TOHDMITX_I2S_OUT or TOHDMITX_SPDIF_OUT?
+
+meson-s4.dtsi defines no hdmi_tx node and the sound card only connects
+inputs into &tohdmitx.  In g12a-tohdmitx, those inputs terminate in the
+I2S OUT Capture and SPDIF OUT Capture DAI widgets.
+
+Those widgets only become active DAPM sink endpoints when
+soc_dapm_dai_stream_event() starts a stream on the output DAI.  Without an
+output link, DAPM never powers up the I2S OUT EN or SPDIF OUT EN switches,
+leaving HDMI playback non-functional.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi b/arch/arm64/boot/=
+dts/amlogic/meson-s4.dtsi
+> index dfc0a30a6e61b..5470893a18206 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
+
+[ ... ]
+
+> +	toacodec: audio-controller@330740 {
+> +		compatible =3D "amlogic,s4-toacodec",
+> +				 "amlogic,g12a-toacodec";
+> +		reg =3D <0x0 0x330740 0x0 0x4>;
+> +		sound-name-prefix =3D "TOACODEC";
+> +		#sound-dai-cells =3D <1>;
+> +		resets =3D <&clkc_audio AUD_RESET_TOACODEC>;
+> +		status =3D "disabled";
+> +	};
+
+[Severity: Medium]
+Is amlogic,g12a-toacodec a valid fallback compatible for S4 toacodec?
+
+S4 toacodec uses different TOACODEC_CTRL0 mux bit positions and separate
+BCLK/MCLK enable bits, so it is not register compatible with G12A.
+Because amlogic,s4-toacodec is absent from g12a-toacodec.c and
+amlogic,g12a-toacodec.yaml (failing dtbs_check), it matches the fallback.
+
+That binds g12a_toacodec_match_data, writes G12A bitfields into
+TOACODEC_CTRL0, and leaves the S4 BCLK/MCLK gates disabled, breaking
+analog output instead of refusing to match.  Dropping the
+amlogic,g12a-toacodec fallback avoids this silent misbinding.
+
+[1] https://lore.kernel.org/r/179536111581.2728475.9919460533427781841.b4-r=
+eview@b4
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-audio_drvi=
+er-v10-1-c14909a24e18@amlogic.com?part=3D1
