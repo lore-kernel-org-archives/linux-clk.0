@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796807016;
-	b=tB6JLLGE/mAnosPuuO/lCYtFoW4tCqL6sbETeM0zQEqwyXXUaFO7TXE+Y0f4AiSYCbnm
-	 +seLJMRiUnEdAIrH7i5i3Q071oyxKsDuRqXm7QS1HjnHz06LKwGhIO9FzhzqDG6On9gBn
-	 Fdh5tTJPIxrLPTqI2g80Ooya/0SuHScBdTYIf7Jb8cSYryw3e6cmj2F10xUVksKPVrs0p
-	 kU7Sw4lx31UKYEIYdEQmnWiMiicrmfWO0kyGIw/fNshIj2/ISyFTkLcYltW3ic8TnfyWn
-	 P0FwSlDxAqJ4X0YZF0x9uPE5S+fhzruBJeSTva5fejjxb0kw689Aze6/P6lxSODngIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807016;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796807230;
+	b=ioHKisNmY2K2SRY5sMTF8766tn/M5F1eF2dWMnAp9oRolNlz3kArCa0Pp+EYPny69Vjh
+	 0Kow3ROdO4mDc0gceq7cumqAVUn8HWJ0gIP7qDNc/enApbbHWkJlLRb512NCD+opOzQKN
+	 VHg4P7HWt3HX6sf/o3R0QuHP/QFR+VeCtLv9AXCbc64oMKGeooaNm3YfMjKv8h177XYlD
+	 dzPUDYRpfvWjuuqnRMuqUxZmiqh+ZvWV5sUZxktZ74Wz1w8ci8RFXFLJYMMPWX1IZ2ftU
+	 gbiMJqUtlvLqUuw4oINei51IbhdLlKJrbqGgJY3rykkLgobTWA1yroYG6TptSd0jIIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=RNPnP4Fl/Vr8A+b7fxLitNHfg9xImfXD33Pzc01aTRQ=;
-	b=T4pa33H5nlmb//FefSZdXqIOzOath98O2MrsqHVB2qfFvliyxK/OIBcGZ7ZOG5lFo6ga
-	 DjbH24Zev1EqpN32X1jiYSbmGQV4LvZsrbkZtstWTR5OOxVmvCpml/AYS5HGZfj43scEM
-	 UmnbpuKOKHPS/KcebXjkbBo7in+wtZLtc/aAXzcjmiVEgEvfJIBtRvIUNmnYuvueckQJd
-	 RT03MgecTtgge7ahs9a+oqatlzD9X700sMy9584wYVFVjZAAa95KVckDq0DcHbBZiYTuP
-	 exA44xY1TzQXOL40TmJOas3cDKNHZuv2sWD9sQMKpRFE5v7K4I0W9lblRf+frGdWDYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOzjOlUj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	bh=9At6aRAj/2ExvbzHHr0kU0LCz/mOVUqrc8UWIBqxCYo=;
+	b=0DdeeO8WkLGx0yjK1+AonKT6wnWaefs9uoQUK+D49AVdYgaX9A3+/noYxOwmGPEhxvCz
+	 QNMqYbcNJZNhWK441JG1oWJT3aV3Y3DukwgMb/XPvpFIM75xWPoVjABlKMzPNnawsMYPq
+	 vT9CKsKj69iQDe+Ucojh2BLujcbw2/BaOPTDYd/XZP+X6H07193Ft9i9vXbyurtROkJei
+	 Rq46K1E+wwe2JGeuu1mHK0Ccp/kOtb1eubX+9CtMnE1pR0FqHpbHN140WPpg57gKa7Jd0
+	 A155wUallFseCeNG978D2F+rZaYrF9CiSuNLKt4usnTFa70Y+4oAP4KISDmSybHEI8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=silcn+Dd;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639FF606A330
-	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 09:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639FF606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B914606A32D
+	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 09:07:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B914606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOzjOlUj
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso356443f8f.1
-        for <linux-clk@vger.kernel.org>; Wed, 09 Dec 2026 01:03:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796807015; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xe0hb74sy+DlOo9KpTIKbEObtW1wV1DJqclFG6dvXJEvWaLg4r57It4FINMrB0NJON
-         qDXtcPp0zwJZQY0FdwgqOqH72NiblvXLG6O+5/m7mz9w8RkeicK2+g8IOAHmooUlaAPC
-         0U8CMDu+elwuF4TI7GrITY/sRj8dXqt7QVHK8V+L1YjK+Qb0Gww7ESgXkG+vO5YGssAC
-         tI+u+cGP8pppuHpVwOKFcJ4jVo6rOTMoa6t1SnkFShnCZR7KeLDPsnmSGcQLjXjU3/tH
-         6iy+21SeLo4OYqKZmN+hAOtLx1wyqHluwTZZdw30drtL+zaekVttQLXaoTvZp0Yq4+uk
-         0LmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RNPnP4Fl/Vr8A+b7fxLitNHfg9xImfXD33Pzc01aTRQ=;
-        fh=hXpQUoaHBX2yhH6P+S3adk16bhwptqEECE8H8hfnilI=;
-        b=l+R56RNLInUXPKvBvM6k1inDQG7KuOnxIjejZmnFUCCE/Bhgogko+bnR+a2hrnEpUm
-         Gm8c1nCP0vI4r4rKHFh8PluBPThUUzLZGJq/sh/l6eSSc7Y57t479wj8An2D5ssptbZ/
-         0aJycrbhw7hYxzSQssMtBfOc7H4cs86gIMA5g7k2CCyBkxVp/irqiCZiRPluDJgCdSYr
-         0UmjZpI7tEQmeNHrWjIlEZyziDT0tF0P0ou8hRPBoA3cR80hXu3pBzwcudEvqgrhY/hh
-         azKVcsisUReqqS1xmZk8wDjaai8jgrrn3uj8AZjzStwRrOjpf/CLSFTfCN3+i8wehKtN
-         wYiw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=silcn+Dd
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb61185057so3966555e9.1
+        for <linux-clk@vger.kernel.org>; Wed, 09 Dec 2026 01:07:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807015; x=1797411815; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RNPnP4Fl/Vr8A+b7fxLitNHfg9xImfXD33Pzc01aTRQ=;
-        b=zOzjOlUjTKxTo8RING25AXx6+hvdrBbBHjQgo6GXOS5UVGDSnrV1HNdtRd0kILzIf6
-         aghLD5H6LMAW7sHNZBoaodUlPffEbXbU1TAFOK+shFqTCdEReizeuFs26b+HN0HIXQbn
-         RtCkPfSWodefZpOiwB3kEQlk9cnadtTQBFmxyqZP68PONgrWRQ9UXlsFIaNyblNRSKmS
-         DRc6+tsF8MpqOft1sfse4x06dfTnJ6cLRYgIQA0DeopTpmsK0NGq9rb4fp6s3DlW1I/7
-         rzENkvPMXR3qYdMOrhz1SzwHzW/steusp8pC7scsXaz8lDx0syo/FIfZ2e73fQlp7Ymj
-         aLkQ==
+        d=linaro.org; s=google; t=1796807227; x=1797412027; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9At6aRAj/2ExvbzHHr0kU0LCz/mOVUqrc8UWIBqxCYo=;
+        b=silcn+DdyEgXPx2vDsm0QkxVsmvXMuNOWXQqn+rU/tLIztYLp3mRurzs7TFmtcuHzH
+         KoviJ9VWHursp3XZA8XDsu2yqx1BWJNFL0bBL/w6jPsG6e6YzH+3lHWZlkD2w8eywuax
+         JB16qdRMG/wfck0xagtPLAqHw8XVWbzZDd+wf6qjwAQw8QhpiamxiNtfiQS2X3tzT8Yp
+         n10UwOq8DkYca9pkW+wKu8sg82wO+inCQBgSBJxuFMThiuyKe8UHTtK0qTfzlcDqceCf
+         NOTpIpmbqMTs2Ze6Z88BjLgaIN1oW0bvWeBEreZtCO3JupxnWvjfiWBojZmpVyP/3g4n
+         FDBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807015; x=1797411815;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RNPnP4Fl/Vr8A+b7fxLitNHfg9xImfXD33Pzc01aTRQ=;
-        b=WtxDKrI3glJtMVpQfzZNip6EG6m/3M4kroiTw0uu9JcWe8doKwRs0ygU1tI+DW3eGH
-         /zDPhJ1BmvaTONkJKUk9kZKR24a+AqTUcQI/is9wLpRiM27m4VZRtQPaAeHGBQo4eTwN
-         lmkUsnYxNnJDTl3BHYitNnXmi7oRolO+KVdoIr3hztzjUfZY3cbVCHaDWfx8PY5ozsYc
-         Djf0eD8ltkydCZo56JQsX0YgVQYyXo5R0v8udU0cHlgX00QpPS5mUG7tY21AhKgKVVL3
-         uCfaYQk8xgZPqxTLeO0jTol75YR3+6m5fw5OwRzAB5A/ZbXCkXApQbnc7qDudxulUp32
-         /Xjw==
-X-Gm-Message-State: AB4q+uHBdtIfe2v+qzTrA1AKu98uXWNAnskObtc6vtd1MzWrOTDrJHIv
-	7c3wbuuq5FZJ6lK5pQjFFGPcrNxEkBvarpD56vZrbQ58vMWaTy9EWASqWwKqB8LSZgQfJ/k6dx3
-	W8DHeydr6O8P9O7iMhUpuOKHP50hMedw=
-X-Gm-Gg: AZFdTZf2S1gp3vcNn2q+89ekQcjPfIQs3vnHJ2U2ibsvf9y34CM7J+mFMftEGXwc7ep
-	i/WqtRR3MT2OlZtczfFPjf0srETLr9XpKFotR+ELcLjiWFJHOT0vdRGS8dtsibtpGnpmYSZrxpW
-	jLAwsr+i9q+WUs3m2qqKwJwCUNk9i+NpSmP5ZwaDo3lVYzWCgblT9mt/IflQR4Ucwepa4Kc9GR0
-	diX5HKVa6irTnIYdOYRkg8cfLNsi50cU0H+aebYJF9QRkBvePDqZOdkmBYEmUO8WRV5aWOg7VYD
-	7H8HmbSyWsUl4PWx9tT7HR43NGF/Z4CO2uBy3QKyUpUW/o1Vy8Tr5pCHF9BjStHFVyyC4p/AsBo
-	SSuzeNebl1V1jy3Oc3wzvfTvVNfxucMo7v1y2oAm2Pm96gqHVF/pStSOySvQqs3Q6pA46NEJ/Wi
-	UXSMd6JYxSB3VCI05lwhctvMO0XabytWv2lvd35FGRIVLEPseiI+qoRBG7KAqB
-X-Received: by 2002:a05:6000:200f:b0:4ab:f0ca:853e with SMTP id
- ffacd0b85a97d-4e04b4a369bmr3399729f8f.10.1796807014351; Wed, 09 Dec 2026
- 01:03:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796807227; x=1797412027;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9At6aRAj/2ExvbzHHr0kU0LCz/mOVUqrc8UWIBqxCYo=;
+        b=NszILigu0iOqYKQeOc0auSSBRJpoJCS3RQdGfFPHI33Cxcu8dnAUBp8/gFj1lmy3kp
+         3BXgcQaSSLkqmTyCxWr8S4tRkdw4f4Hi2jONFBxRe9aHyCNYh9LcBkHzRWJnEFWFEw/t
+         cEj+1FMROn4oMZnmkQfOY7ZoVAlP7zkZ3RYBXuwnohmRN0jiH87kDlOzpWbXb1pHA0Qb
+         fAylWeHOos+e8hcoTsiqqBopsy73QWW/WkaM5Fm4RAO3RP/JfWif0ywAodlTBCcK0iYw
+         ZWAa2s6HeRQIiVwYkAJFgL6mdTAiN+PY1Oh3xjQdIDylNqQcqNITdSnvrzBvTHU9tUA1
+         fZfg==
+X-Forwarded-Encrypted: i=1; AL+hErHDpihOrph6A5fRWmUc5FO92UTU0Aynb3zwLTSbWPap25lQoIorsyPkBQ8jQ8xPsaC/nLq7TRENRhQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VSm3EqTocGaEc6Rqm1fKHD65Ek5OzMoB/jMGQH07eBmUYxl3Q
+	y4BrUlJPsLVi5IxD0rlYloku6A0RbN3WSz2GC1X3NL4FM2Ux0JiWbgZ8yknR9hJYqSk=
+X-Gm-Gg: AZFdTZczh9sHHU10U2Md4PLxg03nR9+h358+MgKNwzG4oFNJTtAf5XNieMqIhRcFQY9
+	7NCA1NVOESH2o0AVo5OjaBZwqXbPPK2vtRneM0k0ygBNgt9cLoWqf2bOXGV3TNrQGuQHUl6OmG8
+	zHIeDvtJsnyjY6scfJboA8y0HgEs+8uC2LglKXJj50t4KC2nyHfARaQr0NpmNmksMm6YC2Jt3Py
+	D0DFsYxN/GC3IXYnZVqiaemWU0o3VayTJGFuK/X4yqhmGnijOZXmkyROQENYM0Mz9w3ehLLTuIi
+	SV37F7jWNLuSxxDElpyIEgMKynOyhytHyB22Ntqvvcyqo8N/u+GSFnv/s6CEC4mLXhcbtTgmyY+
+	VMn7KVaTmO1SKNbgvsKlMYBXo0H+0jBU4T2tdwT2F0exP0yvdFTQMi5XXQJLacyzdl6UIbIar9+
+	hH7n6bDEB4DSYldDLpWpKpiNZdBLf6mlfoWmSoqVQiAlif8tRTfD+sDtkHNdpS6PEWXafs9km80
+	XW5lYK+nwxvb8YUfot57T7t+UIZioJXG6ZhcHdET4zfdwD4KbNfL/u9XUn/Xm4HeIK3rVh46DbO
+	car3+uZ34devzjGwfFnqAis3WjiHSBRz2Jiid5J9phBNC7uyiA4LiSn8RvbX92+FJ+rQ7A8QQ82
+	CWqA0r4Q=
+X-Received: by 2002:a05:600c:8b56:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bc0ed447dfmr38947085e9.30.1796807227288;
+        Wed, 09 Dec 2026 01:07:07 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:a842:35a4:afda:d9d1? ([2a01:e0a:106d:1080:a842:35a4:afda:d9d1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc12491199sm16051935e9.11.2026.12.09.01.07.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:07:06 -0800 (PST)
+Message-ID: <55461012-fd61-454c-9546-a5e3492b5059@linaro.org>
+Date: Wed, 9 Dec 2026 10:07:05 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -104,71 +93,127 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-b4-mali-c55-renesas-clk-deps-v1-1-d96c96d266f9@kernel.org>
-In-Reply-To: <20261209-b4-mali-c55-renesas-clk-deps-v1-1-d96c96d266f9@kernel.org>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Wed, 9 Dec 2026 09:03:07 +0000
-X-Gm-Features: Aa3M54o9wwq-rQAsGDLscTm_vStWwwkIltz17f5PxS1RpkRTAItiqjGXvjYKsSU
-Message-ID: <CA+V-a8sFYFGdRo-huRRH6UzCvNo0MwYAPOMtyKchT6wSRYDoew@mail.gmail.com>
-Subject: Re: [PATCH] clk: renesas: rzv2h: Select generic PM domains
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-clk@vger.kernel.org, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, linux-renesas-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH] clk: qcom: gcc-sm8550: Do not turn off USB GDSCs during
+ gdsc_disable()
+To: zhongyuan026@gmail.com, Bjorn Andersson <andersson@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+References: <20261208-upstream-sm8550-usb-gdsc-v1-1-2c458c26e366@gmail.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261208-upstream-sm8550-usb-gdsc-v1-1-2c458c26e366@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 11:32=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
-rote:
->
-> The RZ/V2H CPG probe unconditionally registers a generic power domain.
->
-> With a board configuration that selects CLK_RZV2H but leaves
-> PM_GENERIC_DOMAINS disabled, pm_genpd_init() returns -ENOSYS.
-> On the RZ/V2H EVK this prevents the clock and reset providers from
-> coming up, leaving the serial console and SD root device unavailable.
->
-> Select PM and PM_GENERIC_DOMAINS with CLK_RZV2H so the driver can
-> register its power domain independently of the other SoCs selected.
->
-> Fixes: dd22e5621749 ("clk: renesas: Add family-specific clock driver for =
-RZ/V2H(P)")
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+On 12/8/26 18:41, Zhongyuan Zhang via B4 Relay wrote:
+> From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+> 
+> With PWRSTS_OFF_ON, the USB controller and USB3 PHY power domains are
+> switched off during system suspend when USB wakeup is not enabled. The
+> controller comes back with its flops retained (RETAIN_FF_ENABLE) but its
+> memories cleared: on resume in host mode it issues a DMA write to an
+> unmapped address (arm-smmu context fault on the USB controller's stream
+> ID), xHCI reports a Host System Error, and every device behind the root
+> port is lost until the cable is plugged in again.
+> 
+> Keep both domains in retention, as commit 8b75c2973997 ("clk: qcom:
+> gcc-sm8650: Do not turn off USB GDSCs during gdsc_disable()") did for
+> SM8650 and as SC8280XP and X1E80100 already do.
+> 
+> Tested on the Xiaomi 13 Ultra (SM8550; v7.4-rc5 with out-of-tree board
+> support, gcc-sm8550.c is unchanged in linux-next) with a USB hub behind
+> a USB-C DisplayPort monitor: without this change the hub and its devices
+> are gone after a 15 s s2idle suspend; with it they stay enumerated.
+> 
+> Fixes: 955f2ea3b9e9 ("clk: qcom: Add GCC driver for SM8550")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
 > ---
-> Helped by LLM.
+> Same change as the SM8650 one referenced in the commit message. Neil
+> suggested switching SM8550 as well in the SM8450 thread:
+> https://lore.kernel.org/r/c3c3826b-ed90-42b1-998c-7b482b0cb051@linaro.org
+> 
+> Bjorn asked in that thread for a documented reason why retention is
+> needed:
+> https://lore.kernel.org/r/ufhknluapvb24r7p6sykxmj34gtjp6s4mejitj7d67uf6hobdq@4braukg5loxr
+> What I see on SM8550 is the host mode case discussed there: USB wakeup
+> is not enabled, so the domain collapses at system suspend while devices
+> are attached. On resume the controller DMA-writes to an unmapped address
+> (SMMU context fault on its stream ID), xHCI reports a Host System Error
+> and every device is lost. With retention they stay enumerated. I have
+> not measured the power cost of retention against off. Limiting retention
+> to host mode from dwc3-qcom, as suggested there, would also cover this
+> case; until then this matches SM8650, SC8280XP and X1E80100.
+> 
+> Only tested on SM8550 (Xiaomi 13 Ultra); SM8450 also still uses
+> PWRSTS_OFF_ON for these domains but I have no hardware to test it.
 > ---
->  drivers/clk/renesas/Kconfig | 2 ++
->  1 file changed, 2 insertions(+)
->
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-
-But I wonder if the changes should go in drivers/soc/renesas/Kconfig
-for consistency. Geert's call.
-
-Cheers,
-Prabhakar
-
-> diff --git a/drivers/clk/renesas/Kconfig b/drivers/clk/renesas/Kconfig
-> index a02ca6b096c0..1257beca7aad 100644
-> --- a/drivers/clk/renesas/Kconfig
-> +++ b/drivers/clk/renesas/Kconfig
-> @@ -274,6 +274,8 @@ config CLK_RZG2L
->  config CLK_RZV2H
->         bool "RZ/{G3E,V2H(P)} family clock support" if COMPILE_TEST
->         select CLK_RZV2H_CPG_LIB
-> +       select PM
-> +       select PM_GENERIC_DOMAINS
->         select RESET_CONTROLLER
->
->  config CLK_RZV2H_CPG_LIB
->
+>   drivers/clk/qcom/gcc-sm8550.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/clk/qcom/gcc-sm8550.c b/drivers/clk/qcom/gcc-sm8550.c
+> index 80a44ff7d211..ec903f1d13a9 100644
+> --- a/drivers/clk/qcom/gcc-sm8550.c
+> +++ b/drivers/clk/qcom/gcc-sm8550.c
+> @@ -3063,7 +3063,7 @@ static struct gdsc usb30_prim_gdsc = {
+>   	.pd = {
+>   		.name = "usb30_prim_gdsc",
+>   	},
+> -	.pwrsts = PWRSTS_OFF_ON,
+> +	.pwrsts = PWRSTS_RET_ON,
+>   	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+>   };
+>   
+> @@ -3072,7 +3072,7 @@ static struct gdsc usb3_phy_gdsc = {
+>   	.pd = {
+>   		.name = "usb3_phy_gdsc",
+>   	},
+> -	.pwrsts = PWRSTS_OFF_ON,
+> +	.pwrsts = PWRSTS_RET_ON,
+>   	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+>   };
+>   
+> 
 > ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261209-b4-mali-c55-renesas-clk-deps-dff1b0ae6f8c
->
+> base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+> change-id: 20261208-upstream-sm8550-usb-gdsc-be5a4e32ab89
+> 
 > Best regards,
 > --
-> Linus Walleij <linusw@kernel.org>
->
->
+> Zhongyuan Zhang <zhongyuan026@gmail.com>
+
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+
+Thanks,
+Neil
