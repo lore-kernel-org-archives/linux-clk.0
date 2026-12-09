@@ -1,84 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839431;
-	b=wbVRVVicua8uMahVxQ18llEXkYsBCYSg4I8rgbOwlG8u2uuCprqlcJG5kqd8vv+Ns0kg
-	 tHhhltrilkzKxeEMDn92mg3UH1vwSG8XszwuHjSXPkynIQmKMiFAT9xAwi30FX3la9sMr
-	 487l/7v6EdvfHhSOGZhZ8ayVC3SFevz97T6mC0wf7bOx4zroXcYR9f4PrCdmO+9SmeZm0
-	 VJwUOlkWsXnvpqbZhvGAVa04ARkW2Xy9cYv5uglSZNCEqhIWogEWF+lcKcghvqKYF1C+5
-	 3QmH30DdSjogLIWacn8HCMdZUuPld3eV7Uyij7wBzjNpFQPCKwroJgSMGsw7Qdwm7zA==
+	t=1796840284;
+	b=p9J+zpdAEIBUycQhohB6UhE693oaDhod9bXXdEboZIrG1UmEDbvxgL1wppC/uiAfVrBW
+	 +9noxPd4yQRLezPVtAgV2UTi6tCcLaPFQ5Q4dRXDkzKZf3K0fQRTjaNjjcIMtcer9yjnP
+	 IQ1qZqZW5w4OURncjKk0vNpB+a26AP02q7XQOK7TTTMRLh7sn+7O4OKs6bowlM5xVva8A
+	 4IveIEpjbseO+TYMoljtpt3urWVdALcfMG59DjtrvWuwXqcrdEIEVnWR7UCjiIUuxB1b+
+	 YXe9BgHWDfh7n03vcpFWNn5LVug4243ZqHk7JParxvb4iE1XLmk4US537XM6X+h7LuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-	b=Pu5jmSQCulCb+ZqpkahUTGe5zAzV2NfvtE1VgUXhuDuUQQ04R8c0M1f3bQ5fL09joe6o
-	 Byl8rU9Jxc9RIF9muB2Kvc3ksyIr5/WL6CEyWmVR4N0LJW/FrpSMua117O1zpufFsl626
-	 5h+E57TAKOUOccLY0j2u1Ms0edj0buip4WYrpZHU8wwVcPPKSc3qnaTAmGCZJZ9vSssfP
-	 xZoEFO7EfQPz5dmN8oKJlQBDnm+E+kbGa9miecuqwwnDAsaYWBFpf4KiBTOB1r3zxHm+D
-	 QzYLP7SrXYjYSXYM5AJwJd3q1dS2gCJb1+UKR6tttsTGAuSR/SvvLw0cbhMQhBMl6+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840284;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=NYM7ORQTwiKd+U8Gbb7tD4JqDFu7blp6gHEJJZBeNj4=;
+	b=nOYMQ8muhPK0LzY2K3IPFSThWS8VltlqRWJdckvZTnt2HNuVsirzfEBnAhusQZ5I6Shl
+	 clizbvNT89FR2YfXDkZeya766TYGYfKWpmKQL5UOtSVwn8UHyMhaT6A93/P/8w9xBZrYl
+	 92LALDSiFFS6s++P/d2qmu4X8Tw/HAEJW4S8G9evDudpkGbwqkWiwdShZDrcDark8Vh1E
+	 irgIzVyWmy+zm9StonKnE/JTNV/k8Qov70ApDdfthRwH13g485gZeBsc7daeHDFmWo6Wc
+	 1AwIvAF5WOWBNBXAyYRuL4CDO/6TvQRThUUZr+vh1VVOVnlvwkKQuMyGKgmkqsm7RBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8lBesX;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=2X1JIHvX;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0F2606A334
-	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 18:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD0F2606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF40B606A31A
+	for <linux-clk@vger.kernel.org>; Wed,  9 Dec 2026 18:18:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF40B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8lBesX
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so866704f8f.0
-        for <linux-clk@vger.kernel.org>; Wed, 09 Dec 2026 10:03:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796839429; x=1797444229; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-        b=bg8lBesX/UzyUKIfTZ4CHfT9tigvGUfpMs25doF5/6Kz0oUSQcaRwviXp+8U4STtHI
-         vWg/f+eHxm8naNp71bb/wJUS8bZyi7nbhRGj2iHYvtxih6RG7mhV1UP7c1Af9/l33kQZ
-         3M1dpO5qkJu0u5kn0y9RgjgAsHM5bMJghIPxKqTND04jCZO5Ad6ju8sF9BVTSNkNeVVa
-         Bp4E4MzKGiUWn7yUQGhOxORSBS3ikYi64TBpBtlZKdnMVvtKR46uoMsxBdeKFByAY4IB
-         UwA/O8krokPc8vtJ2m/HaAvjs/a5MydNwQgzojbBsWcOK0nTmweMpH9VrFZitnsZjp/m
-         QZbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839429; x=1797444229;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-        b=skoRKm0gwiweZz4jcV4K5PMByukX8Vu+/yNObPlsAv0fst6VErK4MU2nmqx12HfvLL
-         kRjScfuNRkk6prHJa7UYG/7jztW03XgjVgCilLr2GM6EgDU6LxcY48ezVaSl6O1w7oXs
-         DFjXf+GomTBfiQKkLt04FrwVubBXWN6APp68tuWYLgJFmLtP1lcWgm67O+8Zq2oVhQrD
-         3ZhLztnyr81nf8Ez8O12rjqcmSHOzu8bWBkH2bvOZszE8l92JmAtOYxcvIshlBHG/kHy
-         1tjJps7kYzEE4alpRVsz6iaMo8gN67zMeP2HbhhyE5yAIyDeQmvKn4MXYgJteG9wzd/r
-         PWWw==
-X-Forwarded-Encrypted: i=1; AL+hErFDGX7P92ERODzboM7mfKvdzxfgKy39lU/VpPEcxWn/n2KZSNobhvdL1qJ9cj557B/PCt5vQk2d0Po=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeZBqkRWNKV7tJgzLgzvPPEP5X4ZdNPClleDwh/98ro7uGIVjY
-	TRqKjZrfZUUf+ENpY6Lrjpd/6yPQr2dGTP+1PuwMdPdvo9trwvxQTRX0
-X-Gm-Gg: AZFdTZevZXNDtg4V63aULsp8YPkUsF17DnhDJi5dqD+S3JUG94k7NoQzNHFd2TpWH9E
-	EPgfYH6AvHfFSNErMRnVg/6KA4gtdeR4s9nSzgb3laqGgeHbzJKF8o1Y1n1f289hkqypp42zvPv
-	X66umVqaQWhl2/u8BN3rSz2WOEjOgJNN+GdDVXELxDcUTSMfFfSbvhV6C/VuyW61B1gY66OOylp
-	p4rQYKJgAfvtAAfxlk0x+UXdaXrmWn7vWPe8AJ5+q9nJDyfb5+5Ol8X9u4HB9xSXoXVTE/IpvxE
-	w7TiUV678xHQOcK70o5F1quozU9VYmaPh9+p0CbVhCsp61apn9QXioZcIJH9S89c58fVrIEW7Od
-	dCa1sEjzz+jGEPZOVn070u/0QtWqtp46JrR5UKlFU2AFuos/CW3B6pGKcxv9vXrXivaRXejJrco
-	lTFkYrC7yhh0qZrQ/SiE6a8UfVoUzqsIPHfabJcWN0QrhS6DC1cShUUOr9jmNoqIV/i3WzqcMLq
-	JjGfOQt4hUJdtodiCf36kmKATx9eUxCGd6o/u4mw1AEwxhz8brtRlwO8N3BSmXTTWvBuqWmHOQP
-	hOdUfZJq1bns4SYi/PGCJEGM60KvtP+5smUTFZIoVGGvXWftEOC8YzVv
-X-Received: by 2002:a05:6000:4718:b0:48e:6264:c373 with SMTP id ffacd0b85a97d-4e048b6ec66mr6863310f8f.14.1796839428860;
-        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
-Received: from localhost ([188.66.38.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca733asm7783885f8f.4.2026.12.09.10.03.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=2X1JIHvX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:In-Reply-To:References;
+	bh=NYM7ORQTwiKd+U8Gbb7tD4JqDFu7blp6gHEJJZBeNj4=; b=2X1JIHvX2DjD2EZKafdttHQOlp
+	L8FHV7iTPWZgW5lnM6ioDO8jF9jNrvsKScCixQSSvEfe9H94ZrO9Polqn4I6NdgcXRvM3Z7Nu/9Hx
+	7G2kuGIT9ZQirdSGIHCGLQvDAF5IOx2yODdyTS8JuecS54CzpHzLa7RxjkfcfF/S9u1Tlo18XdCMT
+	L1W6ltpuZlBkCwxiUNtufHrSX8qrUaxUpMipytTuL17qbfBzecf6/dQlw+q3o8qZnt5HhcsEDU85i
+	/tz2+SMelFYeGVxToU77Xc9zPcZZ8/8YM8Kjui4LmEH5mVtQB3WQ3oKIaTmJ1QKUmOXJqF8EmzmMh
+	7mT8TKwQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-rockchip@lists.infradead.org
+Subject: [GIT PULL] Rockchip clock changes for 7.5
+Date: Wed, 09 Dec 2026 19:17:55 +0100
+Message-ID: <FfVl1wLOQkGTZ9SHW9E6Zw@sntech.de>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -87,52 +56,133 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 21:03:43 +0300
-Message-Id: <DNGEEZNYTZ5P.3C3PUCBS9BGZW@gmail.com>
-Cc: "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Matthias Brugger"
- <matthias.bgg@gmail.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- <linux-clk@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
-From: "Alexander Letuchiy" <asalde.le1@gmail.com>
-To: "Roman Vivchar" <rva333@protonmail.com>, "Alexander Letuchiy"
- <asalde.le1@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
- <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
-In-Reply-To: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
+Content-Type: text/plain; charset="utf-8"
 
-Hi Roman,
+Hi old and new clock maintainers,
 
-On Wed Dec 9, 2026, Roman wrote:
-> Is tck_26m_mx9_ck a true clock or downstream leftover which can be
-> replaced with clk26m?
+please find below a pull-request with Rockchip clock changes for 7.5
+so for the next merge window.
 
-It's a leftover, the vendor driver just defines it as clk26m with a 1:1
-factor. I removed the other aliases like that but missed this one. Will
-switch to clk26m in v2 and drop the ID.
+Please pull.
 
-> Where is ulposc provided?
+Thanks
+Heiko
 
-Only in the SoC dtsi as a fixed-clock, and that isn't part of this
-series. It's an internal oscillator, so I'll register it in topckgen
-like MT8192 does and remove it from the dts.
 
-> These look identical. Rename array to something like seninf_parents and
-> simply use it for seninf1 and seninf2 (and other clocks too, where
-> applicable).
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Sure, will merge these and the other duplicates (camtg*, apll_i2s* and
-so on).
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-Best regards,
-Alexander
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git =
+tags/v7.5-rockchip-clk1
+
+for you to fetch changes up to d8f34c2d5a2df7f5237f76060dd93df1d0395be2:
+
+  clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing (20=
+26-12-08 23:59:24 +0100)
+
+=2D---------------------------------------------------------------
+New clock controller for RK3572 and a fractional divider type spread
+over multiple registers.
+
+Clocks for the DDR monitor on RK3576, RK3588.
+
+A bunch of fixes for wrong bits/clock relations/driver setup for
+rk3066 PLLs, rk3188, rv1103b, rk3562, rk3576, rk3588 and removal of some
+left over dead code.
+
+=2D---------------------------------------------------------------
+Dustin Lundquist (1):
+      clk: rockchip: pass the mux mask, not its width, for table muxes
+
+Elaine Zhang (4):
+      dt-bindings: clock: rockchip: Add RK3572 CRU
+      clk: rockchip: Add 24-bit fractional divider support
+      clk: rockchip: Add composite clock macro with mux table
+      clk: rockchip: Add RK3572 clock and reset support
+
+Heiko Stuebner (1):
+      Merge branch 'v7.5-shared/clkids' into v7.5-clk/next
+
+Nicolas Frattaroli (6):
+      clk: rockchip: Remove dead code from softrst driver
+      clk: rockchip: softrst: Remove unused num_regs member
+      dt-bindings: clock: rk3588: add PCLK_DDR_MON_CH clocks
+      dt-bindings: clock: rk3576: add more DFI clocks
+      clk: rockchip: rk3588: add PCLK_DDR_MON_CH gate branches
+      clk: rockchip: rk3576: add missing DFI clock branch
+
+Praneeth Balasubramanian (1):
+      clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
+
+Sebastian Reichel (1):
+      clk: rockchip: rk3576: create proper platform device
+
+Shawn Lin (2):
+      clk: rockchip: rk3562: fix wrong gate register for clk_gpll_mux_to_ddr
+      clk: rockchip: rv1103b: fix wrong PMU CLKSEL register on
+
+Tim Surber (1):
+      clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent r=
+ate
+
+Yal=C3=A7=C4=B1n Can (1):
+      clk: rockchip: rk3188: uart0/1 pclk on rk3066 comes from hclk_ahb2apb
+
+Yibo Tan (1):
+      clk: rockchip: Unregister notifier on multi-PLL registration failure
+
+ .../bindings/clock/rockchip,rk3572-cru.yaml        |   57 +
+ drivers/clk/rockchip/Kconfig                       |    7 +
+ drivers/clk/rockchip/Makefile                      |    2 +
+ drivers/clk/rockchip/clk-cpu.c                     |    4 +-
+ drivers/clk/rockchip/clk-fractional-divider-v2.c   |  354 ++++
+ drivers/clk/rockchip/clk-pll.c                     |   13 +-
+ drivers/clk/rockchip/clk-px30.c                    |    3 +-
+ drivers/clk/rockchip/clk-rk3036.c                  |    3 +-
+ drivers/clk/rockchip/clk-rk3128.c                  |    3 +-
+ drivers/clk/rockchip/clk-rk3188.c                  |    8 +-
+ drivers/clk/rockchip/clk-rk3228.c                  |    3 +-
+ drivers/clk/rockchip/clk-rk3288.c                  |    3 +-
+ drivers/clk/rockchip/clk-rk3308.c                  |    3 +-
+ drivers/clk/rockchip/clk-rk3328.c                  |    3 +-
+ drivers/clk/rockchip/clk-rk3368.c                  |    3 +-
+ drivers/clk/rockchip/clk-rk3399.c                  |    6 +-
+ drivers/clk/rockchip/clk-rk3562.c                  |    2 +-
+ drivers/clk/rockchip/clk-rk3568.c                  |    6 +-
+ drivers/clk/rockchip/clk-rk3572.c                  | 2022 ++++++++++++++++=
+++++
+ drivers/clk/rockchip/clk-rk3576.c                  |   43 +-
+ drivers/clk/rockchip/clk-rk3588.c                  |   14 +-
+ drivers/clk/rockchip/clk-rv1103b.c                 |    4 +-
+ drivers/clk/rockchip/clk-rv1108.c                  |    3 +-
+ drivers/clk/rockchip/clk-rv1126.c                  |    6 +-
+ drivers/clk/rockchip/clk.c                         |   12 +-
+ drivers/clk/rockchip/clk.h                         |   93 +-
+ drivers/clk/rockchip/rst-rk3506.c                  |    3 +-
+ drivers/clk/rockchip/rst-rk3528.c                  |    3 +-
+ drivers/clk/rockchip/rst-rk3562.c                  |    3 +-
+ drivers/clk/rockchip/rst-rk3572.c                  |  738 +++++++
+ drivers/clk/rockchip/rst-rk3576.c                  |    3 +-
+ drivers/clk/rockchip/rst-rk3588.c                  |    3 +-
+ drivers/clk/rockchip/rst-rv1126b.c                 |    4 +-
+ drivers/clk/rockchip/softrst.c                     |   54 +-
+ include/dt-bindings/clock/rockchip,rk3572-cru.h    |  561 ++++++
+ include/dt-bindings/clock/rockchip,rk3576-cru.h    |    6 +
+ include/dt-bindings/clock/rockchip,rk3588-cru.h    |    4 +
+ include/dt-bindings/reset/rockchip,rk3572-cru.h    |  713 +++++++
+ 38 files changed, 4647 insertions(+), 128 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/clock/rockchip,rk3572=
+=2Dcru.yaml
+ create mode 100644 drivers/clk/rockchip/clk-fractional-divider-v2.c
+ create mode 100644 drivers/clk/rockchip/clk-rk3572.c
+ create mode 100644 drivers/clk/rockchip/rst-rk3572.c
+ create mode 100644 include/dt-bindings/clock/rockchip,rk3572-cru.h
+ create mode 100644 include/dt-bindings/reset/rockchip,rk3572-cru.h
+
+
+
