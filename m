@@ -1,57 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912756;
-	b=Fj1yi7dhSv8Z4+t5i5quuVjUZx5LXfWWkgbce2l52rH62EBJ8m1uOCny8f6nBqy4HPla
-	 /mKPXwI04WJ9+nnO1TwbluQtaX2KdTk3hteE+TYZucsZS75qHs2h/QpWrEcxWZrOyxyl8
-	 CpMDfZl+Ik5ykpslKA9GyLlWnduFbx1Z9/mtAChPUjgTMCZMZrJTBk0lc7CGeaNyZ6rml
-	 ickrl6Tb/fiad2ssEiUf9Tx4pAjwrvadDpGVy+t786cismjPjVdCyQjJVUN12jzMeRL32
-	 PNYU6IszhBtP1mT5iWTxaxFcogSluplJFMaBoiZs7ppoEzzMsUZRVEsf/8xKN+YnXew==
+	t=1796913647;
+	b=GxzyK69PWIts1D9fS9NM//ZE962P6dD7z3g9LP3wWtQ4tQ4grAmWV4ee763rBWD6qm+b
+	 wTJ22xxvvnTy9mubCNyb7AxZyL1D1Alve5EAVO1Go0NOuR1Zh3P31F8uqLLdk127ABj0c
+	 Tm6B7JDNheU0GwoEawJL3WPLPvdpnPH9emp+mUBo830fbYDZbrg8PfhyjCT6Sxm0N1L7h
+	 1pQRWjtoqlf2berNYfFQrhZbS4gVzdEk3Q+m9CJcWw4ppYvfRaPfgvbSqNcFxBeTbm50t
+	 S2qVkgXyzbZBGYEzn0NPcgsCCGzE/AnkWt95sLjTlbif0OjAy6l+PYsq/bJyqeTYF0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912756;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Jfe5YfJmH3UYZBnJD/9mKXRC8R/gYBSXgtc5K3yLywg=;
-	b=rcgiEEp6LC2p3qPoIslxlydXr6O6DvyB5zzY/xN0gPnb2mKvp2eJeHK7EMMtuwa3pZXQ
-	 sUNn6gZhjcHNXK34fgDF/N6oiiARxI9HX5yJiBi5+3WUBCOD2pwZwGLBbhLN0l44lUe5y
-	 Uz4uPFnv+yGw4nGNRganJheLbFJgDlUzI6SkxiUv7hiHlX75IFajjIsQvIecFDY6Izcer
-	 uQRGl4pP5wNLogGXAsS1a4c2pQtN5QXB/AfAfCz+V6FKUmhPdYaptydMqZztcuLXLllSh
-	 SniF/aPdNRVGzgXxKDhWG72hSO5sk+wWbCdsKihLRDnr8mq4YAEmN8nIHga+6+i6BCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913647;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=MwFjiQIeq8Ve15loYXGurxOD/lphBmTVj35i0330RyY=;
+	b=GrjaDJauRzwu2q6mNicrMA3OI7o0qouKGZIuLgCY396G/7pMS8tNE6uFTn1BIEj6yMrW
+	 14O1ItvYyypWggc791bplFOaz0GrvNiimWja/IJSnKWq+OevCxi+PW/iBw7WXYs51FfCC
+	 rNc2WWCnWrA19ixATmzjfNrK7FYxxyzCg/jTTylIIIdZ57Tn+4LihHbXL3yP4mVmUh/My
+	 jCPnRyqJSKQc12H21NLzpTEozr6p0SsstcDFvVRueanfnMdAb4cdZGQbayW1/x9Xf2wiF
+	 8TGhQpy1bE7+WflSB3g4NUK398owictGLQxv04ZDylQbvEwSfHoaNQU0cI7M90OSZrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5R+8yub;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jX+W7HBG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB33606A31A
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 14:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D5A606A329;
+	Thu, 10 Dec 2026 14:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5R+8yub
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60131F00A07;
-	Thu, 10 Dec 2026 14:25:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jX+W7HBG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1F71F0092B;
+	Thu, 10 Dec 2026 14:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912756;
-	bh=Jfe5YfJmH3UYZBnJD/9mKXRC8R/gYBSXgtc5K3yLywg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H5R+8yubU0RMQcXKQYnLh2oJQssxhqHmNyG7KB0PMLzQIQbXEPXLAuvuw//YxI7BQ
-	 fGDbHx+5asxN9OnFvbOXhr+6E1Nel3/DXxONIQHtwmMCuptQyVpohuqKezCm1b3kVs
-	 RQA9udz+0dejMtn3VHNMZSf9IfioHoLhTLT+K1nnSR78s01K8HJPaA/ahREZ3qgG5x
-	 56U8Otr3dpup9pDha0/pthBnbUzTNFn0u9UX+8UHEFFEiJEy9QklMVbxd6tkHRY0uy
-	 OmsAbwYFs6bnFFkH13cdLSIWDmXXAlzbzK0O6CsFruIr5chPtp00dFCOunm0AZ3JqJ
-	 XiQn4IwKCDLqQ==
-Message-ID: <sashiko-outbox-261277@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 4/4] clk: Search clocks of ACPI device with its
- companion device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Cercueil" <paul.cercueil@bootlin.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261210140456.147872-5-paul.cercueil@bootlin.com>
-References: <20261210140456.147872-1-paul.cercueil@bootlin.com>
- <20261210140456.147872-5-paul.cercueil@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796913646;
+	bh=MwFjiQIeq8Ve15loYXGurxOD/lphBmTVj35i0330RyY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jX+W7HBGDddEZ3CCtpPl//2+ngtHcljGDS9ufbjTQ2y0iIRGIxVALWzRIp3X6XTFf
+	 bXL6CZYcFBzb1U+cTj685ukCSUauQJdG54flQXffOj363DOldDpbFS2GHSDd3PZO2e
+	 +WGHIxcpkSIbog4h+VB3nkFDTedq7Xhrb6YZCsseP/cQvRDHX4n8bnrQ3+2uIJ6dOt
+	 a1/147MIKjAqGqkojxDXfmyD7Gn9n4WB03k9WHvRYFwXm/UI+p4JMY4F5+5IIHrTwL
+	 6N+H28kj8bo+fuGXHlkI1ONgkpRrqI1Q5TVl8E5fBSm3SddLsDGCau4XeYV2qQcF0B
+	 pEBs71N2nRl2w==
+Date: Thu, 10 Dec 2026 09:40:43 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Cc: Cristian Marussi <cristian.marussi@arm.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
+	Alberto Ruiz <aruizrui@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
+	Eric Chanudet <echanude@redhat.com>,
+	Enric Balletbo <eballetb@redhat.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
+Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
+ every clock at boot
+Message-ID: <axq565ZBTk5v5yhg@x1g10>
+References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
+ <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+ <axKlnR6Mz6wt-Edn@pluto>
+ <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,46 +71,76 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:25:55 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: commit message contradicts clk_find_hw_dev() and omits
-  acpi-clk filter
---
+Hi Ghennadi,
 
-commit eff1ef1930cc70ffbe4ce2427b22c368f3080a05
-Author: Paul Cercueil <paul.cercueil@bootlin.com>
+On Mon, Dec 07, 2026 at 08:26:28AM +0200, Ghennadi Procopciuc wrote:
+> Thank you for taking the time to review the series and for the feedback
+> on its intent.
+> 
+> I agree that the SCMI server is supposed to present each agent with a
+> per-agent view: the specification requires that clocks an agent cannot
+> access are not visible to it. Combined with the requirement that clock
+> identifiers are sequential and start from 0, this means the clock IDs
+> seen by an agent depend on how the platform is partitioned; any change
+> in the partitioning renumbers the clocks.
+> 
+> On heterogeneous SoCs, a hardware firewall is often used to split the
+> SoC resources into multiple domains, e.g. Linux and real-time. Users are
+> free to decide which peripherals each domain owns, depending on their
+> needs. For example, in one configuration Linux may boot with only the
+> console and storage, while in another it may own the entire platform, or
+> anything in between.
+> 
+> On the other hand, the clock IDs are referenced directly in the device
+> tree, which is an ABI. If a strictly per-agent enumeration were used,
+> the IDs would change with every partitioning, and a single upstream
+> device tree could no longer describe the platform consumers would get
+> the wrong clocks or fail to probe, which can leave the system unbootable
+> when critical clocks, such as storage or console clocks, are affected.
+> Building a dedicated firmware and device tree for every possible
+> partitioning is not practical.
+> 
+> Given these constraints, the practical choice for such SoCs is a stable,
+> system-wide clock ID space, with access restricted according to the
+> partitioning. This does not have to break the per-agent model: clocks
+> owned by another domain can remain visible as restricted clocks, where
+> the agent can query them but any attempt to change their state, rate or
+> parent is denied, as reported by CLOCK_GET_PERMISSIONS.
 
-> clk: Search clocks of ACPI device with its companion device
->
-> If the device passed as argument to clk_get() has a companion ACPI
-> device, use it to search the clocks, if we can't find the clock using
-> the regular path.
->
-> The argument for this, is that ACPI clocks are registered to clkdev
-> using the companion ACPI device's name, before the regular device object
-> is created.
->
-> Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Putting the ID issue aside: The different configurations of the SoC
+resources will need to be described in device tree with a series of
+dts / dtsi / dtso files. You won't have one single DTS file that works
+with all configurations.
 
-[Severity: Medium]
-Does this commit message still match what clk_find_hw_dev() and
-clk_find() actually do?
+Bringing it back to the ID issue: The issue for SCMI right now is that
+the clock IDs need to start at zero, and be contiguous. How about if in
+the firmware you gave each agent a virtual clock ID that's stored in a
+table and is stable for that configuration, and use that virtual ID to
+map it to the real clock ID in firmware? Then in the relevant DTS files,
+you can just include a header file for the clock IDs that are relevant
+for that particular configuration?
 
-The message describes the ACPI companion lookup as a fallback after the
-regular path fails, but clk_find_hw_dev() passes alt_dev_id into the
-single weighted clk_find() scan.  There, an alt_dev_id + con_id match
-(5) beats dev_id-only (4), and alt_dev_id-only (3) beats con_id-only (2).
+For example, take a look at arch/arm64/boot/dts/qcom/pm7250b.dtsi: It
+uses PM7250B_SID, however that's not actually defined in the file, and
+is defined in the files that include pm7250b.dtsi.
 
-Placing this in clk_find_hw_dev() also applies it to clock parent
-resolution in clk_core_get(), not only clk_get().
+- arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts sets it to 4
+- arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts sets it to 8
+- arch/arm64/boot/dts/qcom/qcm6490-idp.dts sets it to 8
 
-The patch also changes clk_find() to skip wildcard p->con_id =3D=3D NULL
-entries whenever con_id starts with "acpi-clk", affecting all callers
-including non-ACPI lookups and clk_get_sys().  That change is only noted
-below the "---" separator and is omitted from the commit message.
+So you could have different .h files with the various clock ID
+configurations to keep a stable name in device tree, and allow the IDs
+to be different.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210140456.1478=
-72-1-paul.cercueil@bootlin.com?part=3D4
+Separately on your cover letter you mentioned the clk_disable_unused
+step and I have a patch set to improve that.
+
+[PATCH v4 0/9] driver: core: add a shared sync_state helper for clocks, interconnects, power domains
+https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com/
+
+Brian
