@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900194;
-	b=0hcZ2b7y8UWAleNAprQynKRFKhpLKK0DEXGCk/jdB5StxU52+bcu+La2E829uEUYgvZb
-	 5rrlWIweCRyDnr0r+L5soOhFLQEvHLO95eAad98OH0B8WrmVOEE1g1nImHyHpgHZvx9PO
-	 c8BHqSNDWv1A9o98i+1QDpRlUqoStSWYnu1w/ME34I0WDzCf/t4x/AJlv9Ur4a9XclCte
-	 Wv8Hgt6UKjvhc+DeOXBNVLTrA+hqrRcOEYsYxGyoUGPBtWG6Ifv3gYHFNforL+Rz2dk2x
-	 2FB3pyZZNi+SOpynDcf/s/q7ego66pbyMLZJ/R4mkyo/ubv07JYh0hlC536VFIdTMKw==
+	t=1796900293;
+	b=wRGugWnuzqr4i4aWaqfWJmpdDDTNHTUtfF9LvgJlsuvuIKeqfWrHaaNA++V1C7VsuAFM
+	 iFlZEskZRgLOdcVpxvb2jHxSZbnv39ZK0VEU0l0RdkvGMqpWJtS7boeEqV+zolB6kZi25
+	 CXG70jpEqwD5l2IuT8POvk2V1KXxd+q4QXDmTZjIcYBsoke6Dme2YoR+vSackCLRdG6/j
+	 TzRp8/L/1wwoM6XQ9Yn6Gcn9y629D+LkVTl/jY4M+LP5QxlFJ0YM6679L1h306pJyk//p
+	 J4ZcUUAG+hyC7M4TS4tMZOMcS+ZHpaIy0PwhFfKeU/BWZiJRPC/SjqonWeXBdxeVG1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900194;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jByqwF7g841IxyKnpSb2q+QAwCNmV9jfhOUYyOLnSAo=;
-	b=nQTXk9P3EvSNApx4tsTVawR9RNdzxtSP7EU9m7OFjNHeZWD4Puksk+PNLeriUf4qZWop
-	 /btsPsqBqhZNECwg8OeG1nFPxOzgejjm2I4O8xAlNISPiCO8U4JxqSGazTdif0DsX7ke3
-	 vtc+TUBN3Dc5MwiaBWEjG+8uw3KgJ7xDdg204Iyr7nSrDVVDOabHUgwXKi9u3EIYts2n8
-	 rkFnw4ARv72Bwa71rdEWSZlj2t7dprNvYwsPfK0hb2zIhtIhN/TERBOJVrCsr6FzymG92
-	 PR+wh9xssv/Ua/MiLE6J//boSHRR2qxqx9GZX6RrnomBLVh47rFV5a5WJNcVTpDxtpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900293;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=I7f+cj0hKHB+T2AhCQpT2b9VhPI9cFUgODteJBISCTM=;
+	b=I1yGGbBaEMMBOQGgtKv8ExBhwfU5xSB9GqgNIj2EFAZFPf46caLWon7HZajzmeJyAAvH
+	 QjtSBXDae3UlcMNZxJTnnWxgKQFMlmXwTbemMIz2u1XhjDuA7dn/8n9qrc+8E0d42vJmQ
+	 HkqOY2cw4+aO/KwLky2Mv0kG+9Gww2QSINqV7E3NVtVzlju3oGJOnx39a6+eYL1DYPcXG
+	 dzf15bKfgOEqUEXnO3YqqhOkLeOHyO6T6Dx3IhnyhTJCEbcwss3FEe3rg1dBZvwjOPbf0
+	 Q39T0MCGFuVk4ugITfMgcIXABHelDm8Pg/8n80HkjXQvS+RPz5FrSjVxvoZze1vFBhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8DG7rwx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RilEsNxK;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D29606A31D
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 10:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BE2606A323;
+	Thu, 10 Dec 2026 10:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2BE2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8DG7rwx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE4BA1F00936;
-	Thu, 10 Dec 2026 10:56:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796900193;
-	bh=jByqwF7g841IxyKnpSb2q+QAwCNmV9jfhOUYyOLnSAo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G8DG7rwxhKKbfyspANsHR4BBjQpUIua0kqYi9ft8cbiigvVMmpGTJ2LfkTgLLfl5I
-	 rnKLjf4mrmlvmVHW+oiHf55J7y/cFzi0SAwv2GwR7VVIE5FDUduF8hqkJJZExCaZSd
-	 /lNq9W2ogvaWSeoVJj6nPHYmilMS81GA4E3t+t3UPtW5a1ornsoQuLQQu8tjV4lzoI
-	 6bAIYqL39ACjzr1nyluUCALkpPzc8xk/UyDSbG7k2hZymFPzh/nXkGphQ18ADpUyCl
-	 C5chcgy01YJhLy0HTh/wqCeKQGNatD353So9OkbFfOeayIaL2iuwGdKhMryW6QLnbG
-	 2TiruUYjOL8pg==
-Message-ID: <sashiko-outbox-260858@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] clk: send abort notifications when a parent
- change is vetoed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261210-submit-clk-parent-abort-v1-v2-1-5f2e80614941@gmail.com>
-References: <20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com>
- <20261210-submit-clk-parent-abort-v1-v2-1-5f2e80614941@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RilEsNxK
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 9E32EC08CBA;
+	Thu, 10 Dec 2026 10:58:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 28CD5604ED;
+	Thu, 10 Dec 2026 10:58:11 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 446B411ED225D;
+	Thu, 10 Dec 2026 11:58:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796900285; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=I7f+cj0hKHB+T2AhCQpT2b9VhPI9cFUgODteJBISCTM=;
+	b=RilEsNxK+5g4ymZBGrkMLqbhMGn/rK3VcY+KStPEDv4LnWTpkozjz+ePsqN/xsP67MC/xk
+	c1vnaInV89mBobw9Zusaaic3FXadFROcxqqDkhDdUwxfhF8Zqa8xCwgWiRayIUAw1eTy6s
+	Iu0qcRFeFUxGd1mMrbhqcoVacgrNj1QmilnDOEKRAId2O1kO4u3jYXRXxj1a0xFoGY7OoA
+	4Dj/k9x8viR3g9COZR2gykItz/O3NRLbjIrqI6eU6sC/PnuX5CYS0dtvbM0mWCjlrSDMKX
+	fV1UbZjKEkAb3HTh4H46MgM9O5YITe4oDEMNQhn/D5laYC6bF/PrxhvPe73m3Q==
+From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+Date: Thu, 10 Dec 2026 11:57:32 +0100
+Subject: [PATCH 1/4] dt-bindings: clock: add Metanoia MT2824 PLL
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,117 +63,120 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:56:33 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
+References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
+In-Reply-To: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: unpaired or skipped ABORT_RATE_CHANGE within a clk_core
-  on veto
-- [Medium] clk: ABORT_RATE_CHANGE in __clk_speculate_rates() re-runs
-  clk_recalc()
---
+Document the MT2824 PLL clock controller. It takes the external
+reference clock and generates the platform clocks (pclk, pclk/2,
+pclk/4, and the PLL out3 clock). The rates are programmed by the boot
+firmware and are read-only from Linux.
 
-commit a11953997aa78cb24713b9023c4f9d088a33aabf
-Author: James Hilliard <james.hilliard1@gmail.com>
+Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
+---
+ .../bindings/clock/metanoia,mt2824-pll.yaml        | 55 ++++++++++++++++++++++
+ include/dt-bindings/clock/metanoia,mt2824-pll.h    | 16 +++++++
+ 2 files changed, 71 insertions(+)
 
-clk: send abort notifications when a parent change is vetoed
+diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+new file mode 100644
+index 000000000000..83ad8a08fa20
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+@@ -0,0 +1,55 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/metanoia,mt2824-pll.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Metanoia MT2824 PLL Clock Controller
++
++maintainers:
++  - Jun Chang <jun.chang@metanoia-comm.com>
++
++description: |
++  The MT2824 PLL block generates the platform clocks from the external
++  reference: pclk, pclk/2, pclk/4 and pll-out3.
++
++  The clock rates are read-only; the boot firmware programs the PLL.
++
++properties:
++  compatible:
++    const: metanoia,mt2824-pll
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: external reference clock.
++
++  '#clock-cells':
++    const: 1
++    description:
++      See <dt-bindings/clock/metanoia,mt2824-pll.h> for the valid indices.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - '#clock-cells'
++
++additionalProperties: false
++
++examples:
++  - |
++    ext_clk: ext-clk {
++        compatible = "fixed-clock";
++        #clock-cells = <0>;
++        clock-frequency = <20000000>;
++    };
++
++    clock-controller@10040000 {
++        compatible = "metanoia,mt2824-pll";
++        reg = <0x10040000 0x20>;
++        clocks = <&ext_clk>;
++        #clock-cells = <1>;
++    };
+diff --git a/include/dt-bindings/clock/metanoia,mt2824-pll.h b/include/dt-bindings/clock/metanoia,mt2824-pll.h
+new file mode 100644
+index 000000000000..2abe657eff4d
+--- /dev/null
++++ b/include/dt-bindings/clock/metanoia,mt2824-pll.h
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
++/*
++ * Copyright (C) 2026 Metanoia Communications Inc.
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
++#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
++
++#define MT2824_PLL_PCLK		0
++#define MT2824_PLL_PCLK_DIV2	1
++#define MT2824_PLL_PCLK_DIV4	2
++#define MT2824_PLL_OUT3		3
++
++#define MT2824_PLL_NR_CLKS	4
++
++#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H */
 
-This commit changes __clk_speculate_rates() to walk the entire subtree even
-after a veto and updates clk_core_set_parent_nolock() to send
-ABORT_RATE_CHANGE and return -EBUSY when a PRE_RATE_CHANGE notifier objects.
+-- 
+2.56.1
 
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 4f63967250573..4f9daffa4edca 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-
-[ ... ]
-
-> @@ -2287,21 +2292,19 @@ static int __clk_speculate_rates(struct clk_core =
-*core,
-> =20
->  	/* abort rate change if a driver returns NOTIFY_BAD or NOTIFY_STOP */
->  	if (core->notifier_count)
-> -		ret =3D __clk_notify(core, PRE_RATE_CHANGE, core->rate, new_rate);
-> +		ret =3D __clk_notify(core, msg, core->rate, new_rate);
-> =20
-> -	if (ret & NOTIFY_STOP_MASK) {
-> +	if (ret & NOTIFY_STOP_MASK)
->  		pr_debug("%s: clk notifier callback for clock %s aborted with error %d=
-\n",
->  				__func__, core->name, ret);
-> -		goto out;
-> -	}
-> =20
->  	hlist_for_each_entry(child, &core->children, child_node) {
-> -		ret =3D __clk_speculate_rates(child, new_rate);
-> -		if (ret & NOTIFY_STOP_MASK)
-> -			break;
-> +		int child_ret =3D __clk_speculate_rates(child, new_rate, msg);
-> +
-> +		if (child_ret & NOTIFY_STOP_MASK)
-> +			ret =3D child_ret;
->  	}
-> =20
-> -out:
->  	return ret;
->  }
-
-[Severity: Medium]
-Can a clk_core with multiple notifiers still receive unpaired
-ABORT_RATE_CHANGE callbacks here?
-
-__clk_speculate_rates() now continues across child clk_core nodes, but
-__clk_notify() and notifier_call_chain() still stop on NOTIFY_STOP_MASK.
-When an earlier notifier vetoes PRE_RATE_CHANGE, later peers on the same
-clk_core never see PRE_RATE_CHANGE yet are called on ABORT_RATE_CHANGE.
-
-Stateful notifiers like tegra_pmc_clk_notify_cb() then perform an unbalanced
-mutex_unlock() on pmc->powergates_lock.
-
-Conversely, if an earlier notifier returns a NOTIFY_STOP_MASK error on
-ABORT_RATE_CHANGE (as tegra_clock_change_notify() does), __clk_notify()
-returns early and leaves remaining peers on that clk_core uncleaned.
-
-The vetoing notifier itself also gets ABORT_RATE_CHANGE, causing callbacks
-like gt_clk_rate_change_cb() that return NOTIFY_BAD before saving gt_psv_bck
-to write a zero or stale prescaler value to hardware.
-
-[ ... ]
-
-> @@ -2995,11 +2998,14 @@ static int clk_core_set_parent_nolock(struct clk_=
-core *core,
->  		return ret;
-> =20
->  	/* propagate PRE_RATE_CHANGE notifications */
-> -	ret =3D __clk_speculate_rates(core, p_rate);
-> +	ret =3D __clk_speculate_rates(core, p_rate, PRE_RATE_CHANGE);
-> =20
->  	/* abort if a driver objects */
-> -	if (ret & NOTIFY_STOP_MASK)
-> +	if (ret & NOTIFY_STOP_MASK) {
-> +		__clk_speculate_rates(core, p_rate, ABORT_RATE_CHANGE);
-> +		ret =3D -EBUSY;
->  		goto runtime_put;
-> +	}
-
-[Severity: Medium]
-Will calling __clk_speculate_rates() again for ABORT_RATE_CHANGE deliver a
-different new_rate than PRE_RATE_CHANGE did?
-
-Each pass calls clk_recalc() before notifying children.  PRE_RATE_CHANGE
-notifiers such as clk_master_div_notifier_fn() switch to a safe divider that
-.recalc_rate reads, so the ABORT_RATE_CHANGE pass computes a smaller
-new_rate for that clock and its descendants.
-
-Direction-sensitive notifiers like cdns_i2c_clk_notifier_cb() that only
-revert when new_rate > old_rate can then see new_rate <=3D old_rate and skip
-rolling back their divider changes, leaving hardware misconfigured.
-
-Caching the speculated rates before PRE_RATE_CHANGE, as
-clk_core_set_rate_nolock() does with core->new_rate, would keep both passes
-consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-submit-clk=
--parent-abort-v1-v2-0-5f2e80614941@gmail.com?part=3D1
