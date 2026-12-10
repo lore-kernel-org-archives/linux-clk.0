@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908150;
-	b=TS3RWbQFhw6RtWzw2seP/fBHw8gmM0SLd55L7cLw8qSuPejKAo5Vm0enG+JIV43Ywk2x
-	 ekS35TT/arxeSl3vcHQzN9gN8iggXmFrBLGm5MDYJKvow8GmKrxgy6wh+UeWiA0AOLN9d
-	 zMZhDklclXmQSxONeu/bJcrQRIL8WDYyvJNcNgNo8ai1vUIYeqWPZMt4tWjYuBD3z2sVT
-	 D5KW2s+ug63HHPFqnNSfT29ZDTH77INpdLyz6HIQWXe0Z7HfZSLFuQMEZbOSunkrN+pc0
-	 D5cBHkJWv37e0xEdh4M7zGxrqhUPcusHhvuvDPuZzOERS9ftSiPU3vmHh1kbw9vVxnA==
+	t=1796908153;
+	b=KFTVG1jnmuTpLA5tq+bAW+9QasH0wL0osEag/mUm1eL2StcLh70jqdYvx4jV5YGeggZM
+	 Kz7y11DKkADKA/S/svrckNFAEtzvobTg6h5YE9ge56hIoowK2qUxnEzRCyOhf7A9AmNBe
+	 TBO9vfAFqWbQFDY5EEhi0iMdmAFQAqeRh68zXKR8dHen5bJeKTvTWMd4AgpdbnVJ6jQXV
+	 OT/5AfSqjDHyiPAPdRFaWG/Kiky5gsShSzOh2RMuavyK205JsPGvOYLmqyg7gf+OxnOmH
+	 Iyk4Xv8vNi1keYleBqjxRmGGHzE8nCB+pq0u2Dz9VTUce1FakY0lzAdMrlqyrvIMvHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908153;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=rOeC+d9AHx8yTviIgillKwMxcBlQh4SZVCw6cMonf2g=;
-	b=T/yVZy8We209E6zQZKvw4EYJZntE8er54i6fqNuPA8Jt7W3Au2AZI+sC52s842Kj4J3p
-	 nBKMzb6H60dvhgFMDFItRUZR1hByzurFSEXzKPUI7fGEj+CQBDPSuneMEZGouUv1f3Wov
-	 GByFg5T03TvgkI8mryUZqxbc5DNZUqhXXrD2t/oSYMmKKAJDkJqTPwHh13rlghvcaYVj3
-	 HdH8HNR8poW/vvUJdRDE1hhUl5V7/Ww5nicUN6QE3psEkS5ENmP051w19PbJTi2lJ9wHf
-	 3uCEgahT7EBS+5OmzJW7LihUkbJhsxecvY6fIK3DBv21w9oBqtdtHFV8Q5/YVvPxazQ==
+	bh=wUZWsKN2OVI72bANE5Vf9bMn5dUMvFonKuoePQazXzs=;
+	b=cn5Kg2+ZdnrqPeFyQjpbZZOYhTNLymP5Crjh1fNidTn9WcekQcfjuahsUpIpo73R3ODI
+	 UVOE3BmslhiM71l6IuBFHmTeVL+xJN6paMdI8hOmy0FeUA+lVyWiReGuGka4a3vFwAVuf
+	 XBQPxjW5WHV9NCgPY2zegralZFPUxbztvNJuCusRGRbya1iulpLSwopPkiye5t96KdVvO
+	 /xeCE7aKp4QnSGnMR1dLJ6G3MKo6hipL1iFxPS1MSqFBwRSjJD+wLc4Uqj2zFDNG5WaTJ
+	 2fDvyV4ivk45+NB93Vox28HcGJAamVVOb23rcrTYa7S2oUG2SKTe6CSMKgqGj3DlX+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="HiZuC9/Z";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UoH9sOvS;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC510606A327
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 13:09:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC510606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED5F606A334
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 13:09:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED5F606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=HiZuC9/Z
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UoH9sOvS
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 707726ce8;
-	Thu, 10 Dec 2026 21:09:04 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 707726461;
+	Thu, 10 Dec 2026 21:09:06 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 To: sboyd@kernel.org,
 	bmasney+clk@redhat.com,
@@ -51,9 +51,9 @@ Cc: bcm-kernel-feedback-list@broadcom.com,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	masneyb@kernel.org
-Subject: [PATCH v2 1/2] clk: bcm2835: aux: Disable manual unbind
-Date: Thu, 10 Dec 2026 21:09:00 +0800
-Message-ID: <20261210130901.211298-2-liguangshuo@mail.sdu.edu.cn>
+Subject: [PATCH v2 2/2] clk: bcm2835: Disable manual unbind of the CPRMAN driver
+Date: Thu, 10 Dec 2026 21:09:01 +0800
+Message-ID: <20261210130901.211298-3-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210130901.211298-1-liguangshuo@mail.sdu.edu.cn>
 References: <20261210130901.211298-1-liguangshuo@mail.sdu.edu.cn>
@@ -67,37 +67,39 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26012586803a1kunmfeb2d57294816
+X-HM-Tid: 0aa260125f2e03a1kunmfeb2d5729482b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0kaVkxLT05DSkNJTUJCTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSUNNVhhPGRhNHklPH0kZGlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
 	NDVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=HiZuC9/Zy4zRrvg6HWBZvpxfOxOFhM95gjDZoDowgtoyfVilR/aexhwL40goKG+B4+fdXuGZW4pMNXd6AvdnQ+nLwTymmlInqt9xjkkpLF/agRQGeWe/3uFwdYvYt0XaLsaa7mKH1W8Ht2I+uBESgkps5tdvNX8JB9NtPwQ5JGE=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=rOeC+d9AHx8yTviIgillKwMxcBlQh4SZVCw6cMonf2g=;
+	b=UoH9sOvS9hEeID4a07UOc5XWYl/F0WWOSlqvyguAo5Eepam/kTinucofjeEwYwduSGLdl++xQTuBHwvEYitkC8+5qSkRajdLhexHcs1bc70+mKY+8lBOvUYwHojt7m4lyo3awBKERhV70++UB301bRXFQWbakVTDaRYG+fYJoQ0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=wUZWsKN2OVI72bANE5Vf9bMn5dUMvFonKuoePQazXzs=;
 	h=date:mime-version:subject:message-id:from;
 
-Unbinding the auxiliary clock driver releases the register mapping and
-onecell data while the gates and OF clock provider remain registered.
+The CPRMAN driver leaves the OF clock provider and gate clocks
+registered on unbind. The provider then refers to freed onecell data
+and the gates lose their register mapping.
 
-Suppress the bind and unbind attributes for this built-in driver.
+Keep this built-in driver bound by suppressing the sysfs bind and
+unbind attributes.
 
-Fixes: 5e63dcc74b30 ("clk: bcm2835: Add a driver for the auxiliary peripheral clock gates.")
+Fixes: 41691b8862e2 ("clk: bcm2835: Add support for programming the audio domain clocks")
 Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- drivers/clk/bcm/clk-bcm2835-aux.c | 1 +
+ drivers/clk/bcm/clk-bcm2835.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/clk/bcm/clk-bcm2835-aux.c b/drivers/clk/bcm/clk-bcm2835-aux.c
-index 351a63e5cdfc..81193fccd821 100644
---- a/drivers/clk/bcm/clk-bcm2835-aux.c
-+++ b/drivers/clk/bcm/clk-bcm2835-aux.c
-@@ -59,6 +59,7 @@ static struct platform_driver bcm2835_aux_clk_driver = {
+diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
+index ec30ca626cd4..76b0b59d5a4a 100644
+--- a/drivers/clk/bcm/clk-bcm2835.c
++++ b/drivers/clk/bcm/clk-bcm2835.c
+@@ -2361,6 +2361,7 @@ static struct platform_driver bcm2835_clk_driver = {
  	.driver = {
- 		.name = "bcm2835-aux-clk",
- 		.of_match_table = bcm2835_aux_clk_of_match,
+ 		.name = "bcm2835-clk",
+ 		.of_match_table = bcm2835_clk_of_match,
 +		.suppress_bind_attrs = true,
  	},
- 	.probe          = bcm2835_aux_clk_probe,
+ 	.probe          = bcm2835_clk_probe,
  };
