@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907177;
-	b=XiDp25uEa9sGPdu8sgxNh5u5I9zeAFGDhdf2uBvGKtmoM9VwPMiH2MTedDVRzlZWuKjX
-	 NPrV70Py34vtYFoZfGx0z6EHFJYNohseP9WAoYP3jhxoWy0qxvS4Um22biYKJhwyBNUjn
-	 FIUbxarQ6AoAabFCmxWopg2HYxsbWmFprj9ong92Y4K/k80FrqCxKgX8pK1EDNboJdIN1
-	 phd+AU0qQISNruSvZZ3qkzkogVvYoZ5Pwoj4CqIi1cNndnySBX6k4WIxITzXyRh/MGoQn
-	 BXMGUhj5v7waoYG4c/KILKmwFeD0TkhB0/vN4Xk97poYcTRrqwH/MEXfqJx5DGEcxaQ==
+	t=1796907394;
+	b=RnIuTtG0CdUulgKN7JrrFiN4viKo9B422Aiu1XMu973d1lHZQNX+TASsHZuDuuAOVqv0
+	 Kb7fBHv9aSJo5ge6rwoMyQHxAH1AICuIv9gJzmGVjArgnRYYUPNVoex2Di86uiHpr2W/T
+	 lvbWYC3qM6OAUjQZ8zd5W8z1PS6FpVMnCjSPXPXl63wcc1L1W6APdL8nY4KEV3sRfdbgc
+	 cTqlHwbvbLozZZqR35AVVHmxSqgTyAafBJ9KrLxSO9R58qhEUh5nvakVT8ianwsVUkiwG
+	 qtletEW2OIuSnFC9HMCyV4Fm9PqOo6I9wtv2c9dZdBYWc7Vhr8SlPEz7EMgU2IadM3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907177;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=EWEvIf25inbQUgfGldIeXAQ8PYkqGQocXz05cFBMXIw=;
-	b=rENIb3pqW7YcxTux1ljS8DVpedOCYed6nbCsT6xylS8b9gwuEkVobmnLhAUzBx2RvSgt
-	 RSnAFK/1ULIWY3ke2HWaeIYrggBdJ3my8fIw5LHBzhS3wXInft5+Z2RNCz7Q+Eu0M4a3d
-	 Dj+w44Lc3eGXbEcOP+3azVmRh9Uwb1yWkhhDEdm976mtJZewhvf27h3uQPjuiIV5TdDKd
-	 x3BKKvcVlQXDvlmCdjCs4XQnmArLnBfShXMpHP2i+XM12wXmIsrTXnNK9CTLL8VJVWVv+
-	 lj59maVUfr1kd4EK74MuuRC3+lEO/CxFE4BOBnermzMmPOFduLrWyVYs7U4WlX3w6+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907394;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
+	b=PRtOe5V6HQNfHOv16IOfAfVNjQMdatll5nFyJH9xx3V9BInOya7wzEccaFycQ7sFCPoZ
+	 WOovQZfPXr/2q3UgTaOTv6qRZXJqglLI6O0epzMPawozLlodA/UN7RdY4RnegMO7BD5Te
+	 NTeHqLU5VYiBPK6VKLUKwXT6mZNf5X+gdLrMHi/y+/K32ZzR1tm8KNRS1WIYiRg0iWRR+
+	 p/nlG9p0yffWuh+uthTVUkAuYimDdvQmpajZO9ta539Tan3KjJXL0SEZji8IBbRgCrgST
+	 FfT1yFBtSbHmMS2EAfTv7Q8VCyJeaeA7Tq7CaAJ3adtaymzdTjSM98FdVZc8V0z7fBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=gYaALGo1;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756A6606A338
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756A6606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFEC606A32D
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=gYaALGo1
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076ca6d8;
-	Thu, 10 Dec 2026 20:52:51 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	nobuhiro.iwamatsu.x90@mail.toshiba
-Cc: linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	masneyb@kernel.org
-Subject: [PATCH v2] clk: visconti: Fix potential use-after-free of provider data
-Date: Thu, 10 Dec 2026 20:52:50 +0800
-Message-ID: <20261210125250.181888-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A34C1F0092B
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796907394;
+	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jyCTcXP2GNYzRSB23QQ6ORkCzp7VwN1nOzKUZkfk5ELi63txXco9iQyqShdLtn5fI
+	 GJaQ5tvbcjYqm+M4NyxEnaBvV6gIFqjSnTaDf1LWi3dEAL9RbMUs88t3C4vxc0YPxN
+	 cdpOGUu5trnRJ5BqrjBvm5/82Wjt0vUiF4JojcMFAmryDzjiMNAuFRMjNEodbT4eAM
+	 7kFl3J0EekbcKTOuXgTcV0OWkeq7plSvvKveXxbM9lrjK8tDJk+mSkvAzvd+uph7SR
+	 lltcaMKJkNJi6Ypb77jQqhyeSCXtiHXv+JRKDuF29j91fanQiUHMj/PEYWFMp4Dnk4
+	 fSByR8C2mTYjA==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b0082525edso5669861fa.1
+        for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 04:56:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHSzP3PTBRZX8tR2HfIPcXjZNpCJAjK/y0AgW0RxewCHIVzNMTBBgFmxy6eis4nvZkelldG0uLzLO0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrLUwPvkvQ8M1gdLRacbE945PrYByTGSwqUQfPmWf2hYGxYjaT
+	ypFDMSoSVb+V+VQ9rPM2Ycx1qeWe4mbbrBpM146YS5O5TKcoB5Ql0951mmLd80XZIv8kJOz1XqE
+	U8mObnGHzv37aUX0WF+e7UtBDHGROz6o=
+X-Received: by 2002:a05:6512:ba1:b0:5c1:4e30:7632 with SMTP id
+ 2adb3069b0e04-5c3b4b621a3mr1442527e87.26.1796907393329; Thu, 10 Dec 2026
+ 04:56:33 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -57,49 +59,97 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa260037e0e03a1kunm6bd7488b93a3f
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkNJVk5IT0tKH0xPS0xOT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=gYaALGo1UrUgUw9lYYYfc/YrO3cxADLHLRzv7rI+jAKX7zMRWVtutbjZ2mkPsTiA+DCyZ8D/ItBwa/gfMkjYAkR0KJk6gzEgpRrJDhcBT/25ZHQsHAScJJLP/0BZxZ5/YSSRdoAgVy3EY7zg+d12ugniicV4ptxBV91F2CpYkL0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=EWEvIf25inbQUgfGldIeXAQ8PYkqGQocXz05cFBMXIw=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-9-jszhang@kernel.org>
+ <sashiko-outbox-250237@kernel.org>
+In-Reply-To: <sashiko-outbox-250237@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 13:56:19 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
+X-Gm-Features: Aa3M54q4BPEiFMSEq39K2ny5Aijdo96MtpkNNLyBzZ3cvjHMfZBfVeezGzFgt-s
+Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
+Subject: Re: [PATCH v4 08/13] pinctrl: berlin: add Synaptics SL2610 pin
+ controller support
+To: sashiko-reviews@lists.linux.dev
+Cc: Jisheng Zhang <jszhang@kernel.org>, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
+	robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Unbinding the clock driver frees its managed onecell data without
-removing the OF clock provider. A subsequent clock lookup can access
-that freed data.
+On Fri, Dec 4, 2026 at 5:51=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 
-Use managed provider registration to remove it before freeing the data.
+> > +static int sl2610_pinctrl_probe(struct platform_device *pdev)
+> > +{
+> > +     struct device *dev =3D &pdev->dev;
+> > +     const struct berlin_pinctrl_desc *desc =3D
+> > +             (void *)platform_get_device_id(pdev)->driver_data;
+> > +     struct regmap *regmap;
+> > +     int ret;
+> > +
+> > +     regmap =3D syscon_node_to_regmap(dev->parent->of_node);
+> > +     if (IS_ERR(regmap))
+> > +             return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get=
+ syscon regmap\n");
+> > +
+> > +     device_set_node(dev, dev_fwnode(dev->parent));
+> > +     ret =3D devm_add_action_or_reset(dev, sl2610_pinctrl_clear_node, =
+dev);
+> > +     if (ret)
+> > +             return ret;
+>
+> [Severity: Medium]
+> Can reusing the parent syscon node with device_set_node() and clearing it
+> in sl2610_pinctrl_clear_node() misreport the device modalias and race wit=
+h
+> driver binding to cause a NULL pointer dereference?
 
-This issue was found by our static analysis tool under development.
+Eh seems esoteric.
 
-Fixes: b4cbe606dc36 ("clk: visconti: Add support common clock driver and reset driver")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-Changes in v2:
-  - Align the data argument with the first argument (Brian Masney).
-  - Link to v1: https://lore.kernel.org/r/20261128-f81b700d6c-u18-0@mail.sdu.edu.cn
+> > +
+> > +     return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+>
+> [Severity: Medium]
+> When pinconf map allocation fails for these BERLIN_PINCTRLCONF_GROUP
+> controllers, does berlin_pinctrl_dt_node_to_map() leak the reserved
+> pinctrl_map array and any previously duplicated config arrays?
 
- drivers/clk/visconti/clkc-tmpv770x.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Look into this one.
 
-diff --git a/drivers/clk/visconti/clkc-tmpv770x.c b/drivers/clk/visconti/clkc-tmpv770x.c
-index 1e2e8d6437fe..55f46cc0b630 100644
---- a/drivers/clk/visconti/clkc-tmpv770x.c
-+++ b/drivers/clk/visconti/clkc-tmpv770x.c
-@@ -347,7 +347,8 @@ static int visconti_clk_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
--	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, &ctx->clk_data);
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
-+					   &ctx->clk_data);
- }
- 
- static const struct of_device_id visconti_clk_ids[] = {
+> drivers/pinctrl/pinconf-generic.c:pinconf_generic_dump_one() {
+>     ...
+>                 if (ret =3D=3D -EINVAL || ret =3D=3D -ENOTSUPP)
+>                         continue;
+>                 if (ret) {
+>                         seq_printf(s, "ERROR READING CONFIG SETTING %d ",=
+ i);
+>                         continue;
+>                 }
+>     ...
+> }
+>
+> Reading the pinconf-groups debugfs file will therefore print error messag=
+es
+> for every unsupported generic parameter on SL2610 groups and for all
+> parameters on legacy Berlin SoCs.
 
-base-commit: 32583cd2cd3f53ce140e72e1ec33ac2d355ee83c
+Who cares.
+
+> > +static struct platform_driver sl2610_pinctrl_driver =3D {
+> > +     .probe =3D sl2610_pinctrl_probe,
+> > +     .id_table =3D sl2610_pinctrl_ids,
+> > +     .driver =3D {
+> > +             .name =3D "sl2610-pinctrl",
+> > +     },
+> > +};
+> > +module_platform_driver(sl2610_pinctrl_driver);
+>
+> [Severity: High]
+> Can unloading pinctrl-sl2610 or unbinding its platform device via sysfs
+> cause a use-after-free in bound pinctrl consumers?
+
+Just use .suppress_bind_attrs if the module is never meant to
+be unloaded after insertion. At least Sashiko will stop
+moaning about "unbinding from sysfs".
+
+Yours,
+Linus Walleij
