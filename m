@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911359;
-	b=ku/AHS9DRFMcEGgnbftq0DlJPX/prft1LSTqkWRAh867z2GpP90NMAoe37w73imJPxDL
-	 htpMenIeUkarvNbHsLnlF+yjCBHVMqueRb62Hy4z28FQp7hyePLCsUBpueLOGyuyZ8pHI
-	 ancN+EJCV//Bw+R3g1PVQliIWaafrK8VyYxfkH7w5eYqpqHkMwxzGjVujH6p1yzm61o6K
-	 9SYOHKA+BVYBbXI1SIyyjJKG2PdPecJVUnh7mFvh2tfECY7NSuVGWWEnxDkKykeu3AMTk
-	 TffA6KzN8zvKLlb/ZkpYBdZnEeEOl+SIzqInlTTM0+MMYdaCgZ7VGaxcZnOSa/t8LqQ==
+	t=1796911523;
+	b=U5HMzx6Mb+zsouSrv+J9nS5UgkcjSPyCzC23qKn9GGJshUr1aqIa+cMI804BvAIo0/aP
+	 LyCfjMUpOYZMYeGfbdKrqQ4jrvGKT+iZmLq0UP1mLLoOcdlip1z8l9aPp/3HuTwCAqrUm
+	 PLLlGtQNAewhzNMDJx+qTrk1D/hiwb4PhrSq52bXG0PfpTXCD+fLzMbVO+l+ulugj+tuK
+	 Zfsj5WiVpCPs10Oz6uEE/iKBxjKqOZcdCe7W3PRVrGEYAI7qtovz0Fv9jj+UEXHsM1XMB
+	 q/r7uNfNRWPJmD949P8zNzZDlTZnY+1WJfjY4i5CvolS5lu2/fAbE22GuunwAmq1KJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911359;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	b=OEDNde9cdeK5T/FqML+o5STGM7/Ds3oPtEHTaUEBCNngioBrv+eYk/DKFHUyhJ5XM5Ug
-	 Ajm2+nXOCqd8RuvsQpWfLKnOUXMijVe5sVeh+JJ4274pLiLLTGEmJNODPsqqnccjxo7QC
-	 e/uvIbFuQMH1FQ+P73yWlB5tJspSvZ6+475yTV+/lpzibSpB87TZJOZ9+ya295blFmYNS
-	 5qn8uuLoEfiCDH9vucUFUU91ecN4EgLtEzHf1g259UIsc0GOoarhfAva6SR/OsAyfhTFn
-	 +hQSMh6uYnU3oi8qjs3HyYcpn/P9i0RrahLm3/G6gnZt4aCA4Pc5BjVHcplkeYzU1Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911523;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=7dtduGQPm4O8Wc03IOdOroG2I4KXT2gTMqS5JSv3UUQ=;
+	b=osvtowbtDyuucNAVbXVRWQrWND1uScJPPwsUKT9MziRwGF2Sru4NEONNuuSuOzOVjUI+
+	 uNYw+pyCAG3Pk21wyqTRSYFu69ewPEQftR3hAHYQN+vr4vRi9KjicB68b7aWca9LospQ2
+	 3cmV6OTZVGhbMsPabJNmpip89e/k9nHtyTXZhm3GHRMWqYQ5fxyUq8TUbIBr+8Q/hzk2w
+	 dwJtLRc+zd4T2w3meikaXKE4tBH1nW7rfix5HBkkQ3jFMz6+taqpsA53Xn9s/Ttmaf2xP
+	 k2WhSAZZMbg17ZMmQldT/mFO0cL2sD3bTn/+u3rzkc/BXUSJprXzyQYzx2ODgMqI7Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dvK7pjce;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2160C606A325
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 14:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0547606A6A6
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 14:05:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0547606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5A881F00A07
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 14:02:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911358;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CStF3OYDAitKqoE9TsspWLsFkFCNcGnXWyZyRgCgPB5Mblo3+lc8E9bdF21XST2Xo
-	 +HCzDJuL+fuWGlbm1XXCoCiAUpgrkSu5g6BA4a8ojd/YzjK6vfSLrc2BydWM8a6UD9
-	 D4nCWFV9SUTD/xG/6P2p8zFcJTcDTH8Uf16Ca+4gt9BaZ2N0RRCcKn1tGbEYw5uEQG
-	 ouMA83seG8FbvyNWMaGgyjg1vgyA2xzWzibvIgh++1J8g6zYEKdSdZbBrWIltiGgtc
-	 MDLFfOYdRM02B0bHzMlWoHZCeytWXk6J7Y7HOKDc5VOTdSnytVOwKDwn8LnVFGQx/k
-	 EcAUZDmg6tmrA==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39f43238fso1419102e87.3
-        for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 06:02:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFFal/vVCh4Am+Ned8xpERw2ARqKGkmRAKL0FHPrIBfhMmmVfvLmeIvKwywIH/OnLYBzw1Rc5m5W+Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZ3sfhqhS6kjOBVH7kDH4wndlcysuXYqThE9SjK9xN+0FVtEvC
-	vTc6x2cRmgUc5Q20/N9u9hnmrd7iIzW8NwcM4eXD0gBxboZdkN/xGsVrP3+WVEvMqnUcOSWJMdj
-	YcyobeCewM0nZMMs+AH/Pk89dM90Ix1o=
-X-Received: by 2002:a05:6512:3a8b:b0:5c3:a2dc:172f with SMTP id
- 2adb3069b0e04-5c3b4b2c94bmr1521458e87.14.1796911357681; Thu, 10 Dec 2026
- 06:02:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dvK7pjce
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 006CF4E41949;
+	Thu, 10 Dec 2026 14:05:21 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C119D604ED;
+	Thu, 10 Dec 2026 14:05:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E06811ED1283;
+	Thu, 10 Dec 2026 15:05:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796911515; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=7dtduGQPm4O8Wc03IOdOroG2I4KXT2gTMqS5JSv3UUQ=;
+	b=dvK7pjce01y3OoCnV6UMrrvHORTibBSPeRo7D8Jbmr85ZLsVaVYzoCLuUnkH3tIEAUo4ro
+	QTxm8bXiIoFqknZ0Lgvt7X+h91SSqalWabJg5JR1czHJSkZGjTb4c+ha/qZuN+qJezVqk9
+	/zyIY3sZhqrGIWP5xH9t6iqcdfP3pl7A6dHqkgXv/znuNE/mJld/h6/+dI15RzNNgpy4fK
+	69OXzsd8B96PicEn+HzGYSZNeVavU7MJrKHU4QVNozinrT22CwiH3ASYiIH0SJW5i97F+Q
+	sKQCBu5707w00WXq2QEjejHJFrmWKFv/fxT8REtvBftYjAYk8sMkahDrEMUl3g==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>
+Cc: linux-acpi@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	acpica-devel@lists.linux.dev,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v10 0/4] ACPI: Add ACPI 6.5 fixed clock support
+Date: Thu, 10 Dec 2026 15:04:52 +0100
+Message-ID: <20261210140456.147872-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,43 +80,64 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:02:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-X-Gm-Features: Aa3M54rd61j3slgSDC6dTSS9j9rlG3x1ZREnrrt0YlR02dYGz9Az0XaepC6fni0
-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
- selecting I3C power source
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-i3c@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Oct 26, 2026 at 12:36=E2=80=AFPM Diogo Ivo <diogo.ivo.sx@renesas.co=
-m> wrote:
+Hi,
 
-> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
-> pin controller provides a register to select between these two options.
-> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
-> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
-> power source on RZ/G3L SoC.
->
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Here's the v10 of my patchset that adds partial support for ACPI 6.5
+clock resources.
 
-I suppose Geert will merge this?
+It tries to address the concerns that Sashiko had on my v9. The change
+to the clk/clkdev was becoming quite big, so I split it into 3 small
+commits.
 
-Or does it need to absolutely go in with the rest of the series?
+This patchset was tested both for devices that are probed at boot, and
+also through hot-plugging of ACPI tables using configfs. The ACPI
+clocks are correctly probed when a new ACPI device is discovered, before
+the driver probes, and are correctly unregistered when the hot-plugged
+ACPI table is unloaded, after the driver is removed.
 
-Yours,
-Linus Walleij
+The two parts (clk and ACPI) are needed for client code to just
+clk_get() the ACPI clocks, but there is no dependency between the two,
+which means that they can go through different trees if you think it's
+better this way.
+
+Changelog in v10:
+
+[1/4]:
+- Fix deadlock occurring on the error path of acpi_dev_init_clocks()
+- Move the list_empty() check inside acpi_dev_init_clocks(), now
+  protected by the mutex
+- Fix comment clk_get(NULL) -> clk_get(dev, NULL)
+
+[2/4]: New patch
+
+[3/4]: New patch
+
+[4/4]: New patch
+- Move code to clk_find_hw_dev() and pass the alt_dev_id to clk_find().
+- Prevent ACPI clock #0 being returned when requesting the other ACPI
+  clocks.
+
+Cheers,
+-Paul
+
+Paul Cercueil (4):
+  ACPI: Add basic support for ACPI 6.5 fixed clock resources
+  clk: Add helper function clk_find_hw_dev()
+  clk: Update clk_find() to support an alt device name
+  clk: Search clocks of ACPI device with its companion device
+
+ drivers/acpi/internal.h |   3 +
+ drivers/acpi/resource.c | 157 ++++++++++++++++++++++++++++++++++++++++
+ drivers/acpi/scan.c     |   6 ++
+ drivers/clk/clk.c       |   2 +-
+ drivers/clk/clk.h       |   8 +-
+ drivers/clk/clkdev.c    |  48 ++++++++----
+ include/acpi/acpi_bus.h |   1 +
+ 7 files changed, 210 insertions(+), 15 deletions(-)
+
+-- 
+2.47.3
+
