@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796901987;
-	b=fsXGT9jbowHz7Qf25E8eKtFAnv4DzAyActrhXRFA/aupHuO7Yafo49OfopVy7d190ASE
-	 9qwzhrw1Viqqcf3RFxaaJ39DBZM6ecK1A6aG17loHSj+DZxG8Z6EMoQrpKq0Lef4f10lQ
-	 syjnYTna1Ik76UAAC45kf5MzcI7jmAPrJ8HcAOCAfVA610WyWuUWPweE9K3ew0JHZypSo
-	 H/JPv6IImq3GWnS4v5WgrKGJOPvbGJnAkOYm7iGC+8WI7b7UZX+Yz4xHVE0N6v/knjew/
-	 Zg5joFMoWrGV9cL54gmGIiMlvPB2iS8WLSHSfwYQjV9+zbzKHIQycqFbleKfrIADHoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901987;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2wPHBK6WtIxlIZ2bfShj8AQ40TUtlzAbI7t6RwPqmxs=;
-	b=RGaGPt6QqLQFIL0DxWor4bCG7Y+R+I/JMPbDbpYJzXoksTNl6ia4q8Omwd20Lgh18VLB
-	 w+thiyTfHRzo1ASJLTRrdsORoko8zZQZOvwIXayBTi9c/Vv9youj0Cf5l5WistA/1ZW0+
-	 4hzoXH/9BWE/GSffIKX2ovwgvToxbaaPnWHX0fzEM5J1V+hfyX+9f/QCRT3azjZfME6PK
-	 FL1PtlLpjFtSOe6QQFbzoUcsK7tswR9tE6BOXdpGztZtLs/zL3eXlToY1o+XFr9cP4YiZ
-	 A9rRwC+aGm7UqjD1a6E3c3IWx3LZLkxMqLncaSqrfKfS7eWOGc8TRfeu4/ur2X8V/EQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUIUyuhS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAD260A3834;
-	Thu, 10 Dec 2026 11:26:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUIUyuhS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796901987;
-	b=IxQelffp5CtFWPF1/k03Lb29SA1MKfTfVqCvcrBTRXZbnrsx3AdK3qOdM3m/HYV+IpRb
-	 eJHTfMKX0+JCqg8fUyg697FwmMb/sqL2gVA+aYv+F3nWnCJYus7GgiVYiSK2nuThtxCM8
-	 F4G97DaHHM2wlyMjN/IasJw5B3w6LPbKcGniF3Fho7AdEmuseE13bTiMd+imhQiDMEhIE
-	 xAQrh/+bSgCngWyuY4Mfz5fOylnAQdl2XgIGOMxCxjzWbRU4eqkZ4CtkSjDQJ/Ar6gV+4
-	 GUk4JUKcR4DfE8DcWwgPFAwlzTtH1UPQFl87IEkFWyliyWAxfPPoqTkfWKpZpxdqxTw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796901987;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2wPHBK6WtIxlIZ2bfShj8AQ40TUtlzAbI7t6RwPqmxs=;
-	b=CiOrBoC6jGa+QDrCZ8yPnbXsJurvoCyq7+HbdCdEEQ1CnzM1agL0PevoxzOOgmeqPqJ1
-	 IhX6Y0BIkL01emf3OGp5ZFK2zC6DxReQcB3aomndrCAMlG/3X23YXEREMcAquYIxV23JR
-	 H+6VKgt/LI/1BOcJuuTqR4cSm5792J+ncH98T1kk5lCTwb1rKxrR4YmHmzKwlYcqKy1rc
-	 CV0coYMhcP5X21koF6JA7Xg+hvqsPNrOr9GKtBmJJYoNKqDNPqPMUci7mbIpo/qyvetaa
-	 trQ4uVR9ZztOt9OTSUyiwz5ECp0N7buawldn2fIwmY6R0P2WvBf2aaGV+MOkrDzQBDg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796902093;
+	b=5ABNTn+6h9KPYVW47+WV8a3fsBEi2eHqCDQ8pJXF65LNlH9V5h5DtekU23AEXXfAjdbw
+	 nwSRBz/RaFBTNQB+bobCUVKMfBjo7OrgQRx5cq0VMRN5mI6X/aeqH3HZDo6za1cwBvGE9
+	 NXUqd9EXVIMhW7k7fsxtN8ZAYk6h0Mjz7esMoNRjh7TZuUJ+IPwHX2kGGcXUnTgU35Myq
+	 u3Rql4EraMU5ro0Qk6CfL9nv+g3I2bNxwbl8wzCiVq4ix6ZeGOkQoxPq9GOOiJbKI8cxB
+	 ijG60oUNS46Ddjus1osQYvoxeHzM9XTZUcySCBTdV5KmsvQcgM1enF5X2tlB0WVRp3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902093;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=i702wbKn9a1KmL355kphdtQYsJj2KE6rplBv02vFTAw=;
+	b=Ta6HjfUZbioacDo05mKPKY9OvgfggTEODPersupH3UOiOK5jFLjqd3ToKMcY08o9gLcq
+	 wzCvBabRiowrTtwMVsvBcfrhpPEtMG5OHJr8Ee12yd6pryCGPNao+1X5vYfp/633vQNT9
+	 igNVXCytKoX3d8NHAUSISUBjWNHUuGSFDNaGC+uNDChxl9vpz/1sz4H9Zi9xa2AnQokrc
+	 7oyGk4eIbDl+Eh75py+tYLxn/nt9GtUWrQGQ54won4mYp36Vph2Kls0y8ISoaJGY0viF7
+	 eJigRwAPOy+JFD6OX8a4TXlcl3lGrV8XwxcRXJXpOB5/ROBp9MxJwQ/oNuZWmuetyYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EobLODYX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WahPO3Hg;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 858F21F00A1B;
-	Thu, 10 Dec 2026 11:26:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901987;
-	bh=2wPHBK6WtIxlIZ2bfShj8AQ40TUtlzAbI7t6RwPqmxs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZUIUyuhSWnqWiJhW3T0mVoEPCyb532Gz6oc7/YFgUfURJrDtnaYt4P0X+P0Prn9pv
-	 frrW2w9spBvOXJFkxQAFUHSTRNrAt6sPOP4mjItPQC15Xwyj4GF89QSbsHCW/7ROZj
-	 6wOiva8Lr/tIYo3fFJEQLJwsxiVjBfMAuXmcyJm1fm1J3d5+C08m6KcySU69l3bvTb
-	 Jo9JVKOu1z+fZYuq0V7a+MJXqIapUFvBndFckzoqJM1Lh4JgLhFuKU9V3EZm4iILfw
-	 BQ8BVbQsLvS1D0KYaBC1h+uzMQpHyhWr6BAh6A4PsOCAUfvjBY1Ekdp2QLN3/jRhIo
-	 bC17Gd2jR5Mjw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DABC151F92;
-	Thu, 10 Dec 2026 11:26:16 +0000 (UTC)
-From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Thu, 10 Dec 2026 19:25:44 +0800
-Subject: [PATCH RFT v4 09/14] clk: meson: g12a: Model the PLL pre-divider
- as a divider clock
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761D7606A325
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 11:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761D7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EobLODYX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WahPO3Hg
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAJIID2667661
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 11:28:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	i702wbKn9a1KmL355kphdtQYsJj2KE6rplBv02vFTAw=; b=EobLODYXiaiy1xs5
+	xOkxQQfvDU8iHCRwxfONwjBxDJioOplGhA2niSUWQLC7lBW1Aa8bFle6QfaQPzba
+	JG4TXswilPS8tRcf5jlgewxHplpOIxon9KTZeCUv7XfN61cyLD0mxOyU8T/456ue
+	Ws/fcelIpv5+tNgYucFjejCnkuM7T5mvAejNOe7KAeTgcybUMCT0KQt0SXgApLBp
+	WWuXIUSofK0G0lANHRdMzTIRIXWqGga51g7/hE2+TF68QzuWGsP7AOkBibRNpkf7
+	fNmEdtdru+nOWYkFwa68cTTS65GKEUSRqwLUHUJ6Ue+wJ/kHzL2Yn/UlBmT6mMTh
+	NmV9iw==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s079c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 11:28:12 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55c4997063aso3717071cf.2
+        for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 03:28:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796902091; x=1797506891; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i702wbKn9a1KmL355kphdtQYsJj2KE6rplBv02vFTAw=;
+        b=WahPO3Hg4gcjz8dPeuVrqWjb73RcTxYKlKDpPH+/DyAMfrsKka5NJuCTLmXhdYYLOy
+         iHMFxhtzwbVCGWsX2IRvb2RodaLSe2+g3zknpxXaViP720FRXGphQET7A+hYVFkTVfCu
+         f45Tsk7NariybTroUoIkmWd4GSzEbhborEapQImt7+I0Nav5Q03nhstPBx80h+UXdCC4
+         VyT3qkpU09TSosXFgVv+biDSCIfmMELXzqVtS202q/gHlpXIsr5xxptc5bPOTbwqaHod
+         rFxpWlOdP1fqiIj3VZgKe5tNDtkSy+SQr+ens+qOXOr0HQC++kakbQ4Jf/VR27PC8m0E
+         Hw+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796902091; x=1797506891;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i702wbKn9a1KmL355kphdtQYsJj2KE6rplBv02vFTAw=;
+        b=JtB7kAt2pZPl0ylSbToQSMmfb6U9KqWfMCMBgqJDBMyhZugDNEl4sPw74FwPapKpFl
+         WxW4XmZXfLMewhU6a0TPrsTb6lC49A9z6AlawRg+CmtzqYSYoPlp9pQmrSOcguQkdcFc
+         5G5Z2Q+caOHuBcmRdZuXSk0+kb4F/VmbfXbhyQJZj2kwhb4QKkxkGK1P238RbTTUfT7z
+         XF/yxt+60H2A7iWO+IAUmgtrxHhMtbQq7xprmvzeh3br4yA7GqaLYyR3uNrbrtphLteg
+         L6/UwGkyc+LKs3EtpgJK8WHcMZr1k1WYlPReWXrZXVDdhuWzUkEYlJs1idikyCZzaj7/
+         LfJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFGq99Xq5xZBOQ2gZEIuhiUv55qihKbjMLxw0RrubHEgUidlxps7nWFs8gyzz/kQL62GkEdejQY6Xc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NsUddHsNuD4JHHX1nD68xC0vPvMytk/jpp8DNwVp1tn4cs1Tb
+	3qwdDozny8w9F5x/rokU8DOd+2lekQCCbsHA32Z16UWYDTaDgRBGKaOqwu/x7sLCnCqFJJ3V5AV
+	cdbip0m3vo8WgIr7gNeNMn4h63fbizamTbV+N719lEn8rAWo7x2gv9Yiw8vgY+1t2Nf1Da5k=
+X-Gm-Gg: AZFdTZd2oqMICjLQbxVog9fdI5uNAHWJydsShAwR3i8YJczueQxwVKLV0zRalnbCIF4
+	4Ts2QlRMiEgn2ZnANFEwU3u3aEp0QHu3osSx8v8Sn9ZLsJZJlC3b4LL8Q6GaZmBXwrgUenfcuAm
+	WuXjbzvNpAs7SGKXr3ea2Zx4TFYtIm8QdHrPGreuC8PufH6XpuYqEEkaX3Sw+R9naaMxwAItjjM
+	wAMuqw6AjzNbnIoCGIZFUQxAMmeUyQkCGxEfmrg4ZZKUzJjNZs6JSKFfFRoHZiM9aPEeYxznHaf
+	1FkoKITAtYswLN+kogdVtEwadOW4EOON/4jm5rWgjefKPppKJeGcQK82CeakRupM3RzGqrMSqB3
+	6fEV1V8m5V+79ZwHULE+CbOZvUk4MXw+bIiMCP9B7S1UseZR/3L+GjkmnwFNxL19TggaZDFk=
+X-Received: by 2002:a05:622a:a8c8:20b0:54d:abe1:b2bb with SMTP id d75a77b69052e-55e852c52e0mr59156391cf.4.1796902091509;
+        Thu, 10 Dec 2026 03:28:11 -0800 (PST)
+X-Received: by 2002:a05:622a:a8c8:20b0:54d:abe1:b2bb with SMTP id d75a77b69052e-55e852c52e0mr59156111cf.4.1796902090995;
+        Thu, 10 Dec 2026 03:28:10 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc70d5sm176800066b.23.2026.12.10.03.28.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:28:10 -0800 (PST)
+Message-ID: <04d8ffc7-8fea-4897-9f2d-fdf61b5ee998@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 12:28:08 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,576 +115,76 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-meson_refactor_n-v4-9-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
-In-Reply-To: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Michael Turquette <mturquette@baylibre.com>
-Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- Jian Hu <jian.hu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=16871;
- i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=WNDUsZJDhD7nOM/CFW8ASSDP/6+rMsYkBevTfhGcXaQ=;
- b=hLuckzbFjstScswE0p6sXDPHuRfkYT3LQ/ATuZ8MEBDHFLyl7WM9LUsu4l/QkidTDPgcIoHYQ
- /3mKImATZLtA44TqWAIu0V/klMVFsBdx1si5CguLXW+bKcMA/HW5Si2
-X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
- pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
-X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
- auth_id=735
-X-Original-From: Jian Hu <jian.hu@amlogic.com>
-Reply-To: jian.hu@amlogic.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] clk: send abort notifications when a parent change
+ is vetoed
+To: James Hilliard <james.hilliard1@gmail.com>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Thomas Gleixner <tglx@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Brian Masney <masneyb@kernel.org>, linux-clk@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com>
+ <20261210-submit-clk-parent-abort-v1-v2-1-5f2e80614941@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261210-submit-clk-parent-abort-v1-v2-1-5f2e80614941@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX1Nrg25z5EBhb
+ B2/+gg7LwEXSq/IjdLNW1cqc9ZOdwzBwVsej/JCyJu9PnVNQCdmZb42ApVSM2IJC8YITUEP+N+Y
+ YIJ1c4CFYRNAKU1vFP66mS4jOqLNrZQUSCzL3QXpMhQn3ka6mBZefB2UP/hRI6+ka0BeZopjG/w
+ 1tR0+5Xsr5LlVxDupefdNae1quYiyf5HVBalOb3wU2PecnSGRwFe8DBnkE7GgSICmh0UhL9CZ6Y
+ 6GFZuFp+WPxcQ1wHafYepMrUIQ3mAah9bHEXPQrhmnGM6cBGiRhazmUIVGUL82lELKmGWJkw0rY
+ YL4YVx79fo6zn7HnaGnxiLF0OLq9ftrnI/avq2VhU27GoFCK5tnI0z/fWFh5w7R2KJ4Evl76jKL
+ 3O3uCJkvpAMLuKTYANb8VZzG0DNTDjfY1G6kEaBiMtJ8/AyJLblkmpk/V6UWOD//uMorDh8meF2
+ 8ggmpqfT/l0EeeljGUw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX8RVIudjvrDE0
+ HX581gaoa8j0etMbxMNNhdzZLjn4G4/olXvfLW0IWpKDwcG1ZoZiCeV5drGlvZDDXPb33JcXre5
+ nZOFIndSdBNKGijU+pfFP0fJn58DrVM=
+X-Proofpoint-ORIG-GUID: Cu3n_oScR4980OniQM2NWsPFPzqsf2xg
+X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1a8ccc cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=pGLkceISAAAA:8 a=wI8X8pGnlX3JfDpDBf8A:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-GUID: Cu3n_oScR4980OniQM2NWsPFPzqsf2xg
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100045
 
-From: Jian Hu <jian.hu@amlogic.com>
+On 12/10/26 11:42 AM, James Hilliard wrote:
+> When a PRE_RATE_CHANGE notifier rejects a new parent,
+> clk_core_set_parent_nolock() returns without sending
+> ABORT_RATE_CHANGE. Notifiers that accepted the change before the veto
+> are never told that it was cancelled, so their preparations stay in
+> place. For example, the Tegra PMC notifier keeps powergates_lock held,
+> and the xilinx_uartps notifier leaves the UART transmitter and receiver
+> disabled. The caller also receives the positive notifier return value
+> instead of a negative errno.
+> 
+> __clk_speculate_rates() also stops walking the subtree at the first
+> veto, so the notifiers it has not reached yet never see
+> PRE_RATE_CHANGE. Sending ABORT_RATE_CHANGE to the whole subtree would
+> reach them without a matching PRE_RATE_CHANGE.
+> 
+> Notify the whole subtree before checking for a veto, as
+> clk_core_set_rate_nolock() does for a rate change. After a veto, walk
+> the subtree again with ABORT_RATE_CHANGE and the same old and new
+> rates, then return -EBUSY. Every notifier told about the change can
+> then undo its preparations. No rate is recalculated, so the cached and
+> requested rates are left unchanged.
+> 
+> Fixes: b2476490ef11 ("clk: introduce the common clock framework")
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> ---
 
-The pre-divider is currently described by a dedicated n parameter,
-although it is a plain divider between the input clock and the DCO.
+Sashiko has a number of concerns regarding both patches
 
-Model it as a regular divider clock and make it the parent of the DCO.
-
-Signed-off-by: Jian Hu <jian.hu@amlogic.com>
----
- drivers/clk/meson/g12a.c | 256 ++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 198 insertions(+), 58 deletions(-)
-
-diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
-index beed610e4a82..7aefbb724751 100644
---- a/drivers/clk/meson/g12a.c
-+++ b/drivers/clk/meson/g12a.c
-@@ -137,6 +137,24 @@
- #define HHI_SYS1_PLL_CNTL5		0x394
- #define HHI_SYS1_PLL_CNTL6		0x398
- 
-+static struct clk_regmap g12a_fixed_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_FIX_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		/* Fixed PLL pre-divider: divide by 1, 24 MHz input, 2 GHz PLL */
-+		.flags	= CLK_DIVIDER_ONE_BASED,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "fixed_prediv",
-+		.ops = &clk_regmap_divider_ro_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static struct clk_regmap g12a_fixed_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -149,11 +167,6 @@ static struct clk_regmap g12a_fixed_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_FIX_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.frac = {
- 			.reg_off = HHI_FIX_PLL_CNTL1,
- 			.shift   = 0,
-@@ -173,8 +186,8 @@ static struct clk_regmap g12a_fixed_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "fixed_pll_dco",
- 		.ops = &meson_clk_pll_ro_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&g12a_fixed_prediv.hw
- 		},
- 		.num_parents = 1,
- 	},
-@@ -201,6 +214,30 @@ static struct clk_regmap g12a_fixed_pll = {
- 	},
- };
- 
-+/* Force the pre-divider at 1 to minimize PLL jitter */
-+static const struct clk_div_table g12a_pll_prediv_div_table[] = {
-+	{ .val = 1, .div = 1 },
-+	{ /* sentinel */ }
-+};
-+
-+static struct clk_regmap g12a_sys_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_SYS_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= g12a_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "sys_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static const struct pll_mult_range g12a_sys_pll_mult_range = {
- 	.min = 128,
- 	.max = 250,
-@@ -218,11 +255,6 @@ static struct clk_regmap g12a_sys_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_SYS_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = HHI_SYS_PLL_CNTL0,
- 			.shift   = 31,
-@@ -238,12 +270,12 @@ static struct clk_regmap g12a_sys_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "sys_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&g12a_sys_prediv.hw
- 		},
- 		.num_parents = 1,
- 		/* This clock feeds the CPU, avoid disabling it */
--		.flags = CLK_IS_CRITICAL,
-+		.flags = CLK_SET_RATE_PARENT | CLK_IS_CRITICAL,
- 	},
- };
- 
-@@ -265,6 +297,24 @@ static struct clk_regmap g12a_sys_pll = {
- 	},
- };
- 
-+static struct clk_regmap g12b_sys1_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_SYS1_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= g12a_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "sys1_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static struct clk_regmap g12b_sys1_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -277,11 +327,6 @@ static struct clk_regmap g12b_sys1_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_SYS1_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = HHI_SYS1_PLL_CNTL0,
- 			.shift   = 31,
-@@ -297,12 +342,12 @@ static struct clk_regmap g12b_sys1_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "sys1_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&g12b_sys1_prediv.hw
- 		},
- 		.num_parents = 1,
- 		/* This clock feeds the CPU, avoid disabling it */
--		.flags = CLK_IS_CRITICAL,
-+		.flags = CLK_SET_RATE_PARENT | CLK_IS_CRITICAL,
- 	},
- };
- 
-@@ -386,6 +431,24 @@ static struct clk_fixed_factor g12b_sys1_pll_div16 = {
- 	},
- };
- 
-+static struct clk_regmap g12a_gp0_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_GP0_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= g12a_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "gp0_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static const struct pll_mult_range g12a_gp0_pll_mult_range = {
- 	.min = 125,
- 	.max = 255,
-@@ -415,11 +478,6 @@ static struct clk_regmap g12a_gp0_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_GP0_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.frac = {
- 			.reg_off = HHI_GP0_PLL_CNTL1,
- 			.shift   = 0,
-@@ -442,10 +500,11 @@ static struct clk_regmap g12a_gp0_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "gp0_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&g12a_gp0_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -468,6 +527,27 @@ static struct clk_regmap g12a_gp0_pll = {
- 	},
- };
- 
-+static struct clk_regmap sm1_gp1_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_GP1_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		/*
-+		 * The pre-divider: divide by 1, 24 MHz input.
-+		 * The same applies to below.
-+		 */
-+		.flags	= CLK_DIVIDER_ONE_BASED,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "gp1_prediv",
-+		.ops = &clk_regmap_divider_ro_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static struct clk_regmap sm1_gp1_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -480,11 +560,6 @@ static struct clk_regmap sm1_gp1_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_GP1_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.frac = {
- 			.reg_off = HHI_GP1_PLL_CNTL1,
- 			.shift   = 0,
-@@ -504,8 +579,8 @@ static struct clk_regmap sm1_gp1_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "gp1_pll_dco",
- 		.ops = &meson_clk_pll_ro_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&sm1_gp1_prediv.hw
- 		},
- 		.num_parents = 1,
- 		/* This clock feeds the DSU, avoid disabling it */
-@@ -531,6 +606,24 @@ static struct clk_regmap sm1_gp1_pll = {
- 	},
- };
- 
-+static struct clk_regmap g12a_hifi_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_HIFI_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= g12a_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "hifi_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- /*
-  * Internal hifi pll emulation configuration parameters
-  */
-@@ -555,11 +648,6 @@ static struct clk_regmap g12a_hifi_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_HIFI_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.frac = {
- 			.reg_off = HHI_HIFI_PLL_CNTL1,
- 			.shift   = 0,
-@@ -583,10 +671,11 @@ static struct clk_regmap g12a_hifi_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hifi_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&g12a_hifi_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -609,6 +698,24 @@ static struct clk_regmap g12a_hifi_pll = {
- 	},
- };
- 
-+static struct clk_regmap g12a_pcie_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_PCIE_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= g12a_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "pcie_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- /*
-  * The Meson G12A PCIE PLL is fined tuned to deliver a very precise
-  * 100MHz reference clock for the PCIe Analog PHY, and thus requires
-@@ -647,11 +754,6 @@ static struct clk_regmap g12a_pcie_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_PCIE_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.frac = {
- 			.reg_off = HHI_PCIE_PLL_CNTL1,
- 			.shift   = 0,
-@@ -674,10 +776,11 @@ static struct clk_regmap g12a_pcie_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "pcie_pll_dco",
- 		.ops = &meson_clk_pcie_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&g12a_pcie_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -729,6 +832,28 @@ static struct clk_fixed_factor g12a_pcie_pll = {
- 	},
- };
- 
-+static struct clk_regmap g12a_hdmi_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HHI_HDMI_PLL_CNTL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.flags	= CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "hdmi_prediv",
-+		.ops = &clk_regmap_divider_ro_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "xtal",
-+		},
-+		.num_parents = 1,
-+		/*
-+		 * Display directly handle hdmi pll registers ATM, we need
-+		 * NOCACHE to keep our view of the clock as accurate as possible
-+		 */
-+		.flags = CLK_GET_RATE_NOCACHE,
-+	},
-+};
-+
- static struct clk_regmap g12a_hdmi_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -741,11 +866,6 @@ static struct clk_regmap g12a_hdmi_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HHI_HDMI_PLL_CNTL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.frac = {
- 			.reg_off = HHI_HDMI_PLL_CNTL1,
- 			.shift   = 0,
-@@ -765,8 +885,8 @@ static struct clk_regmap g12a_hdmi_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll_dco",
- 		.ops = &meson_clk_pll_ro_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "xtal",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&g12a_hdmi_prediv.hw
- 		},
- 		.num_parents = 1,
- 		/*
-@@ -4594,9 +4714,13 @@ static struct clk_hw *g12a_hw_clks[] = {
- 	[CLKID_VCLK2_VENCLMMC]		= &g12a_vclk2_venclmmc.hw,
- 	[CLKID_VCLK2_VENCL]		= &g12a_vclk2_vencl.hw,
- 	[CLKID_VCLK2_OTHER1]		= &g12a_vclk2_other1.hw,
-+	[CLKID_FIXED_PREDIV]		= &g12a_fixed_prediv.hw,
- 	[CLKID_FIXED_PLL_DCO]		= &g12a_fixed_pll_dco.hw,
-+	[CLKID_SYS_PREDIV]		= &g12a_sys_prediv.hw,
- 	[CLKID_SYS_PLL_DCO]		= &g12a_sys_pll_dco.hw,
-+	[CLKID_GP0_PREDIV]		= &g12a_gp0_prediv.hw,
- 	[CLKID_GP0_PLL_DCO]		= &g12a_gp0_pll_dco.hw,
-+	[CLKID_HIFI_PREDIV]		= &g12a_hifi_prediv.hw,
- 	[CLKID_HIFI_PLL_DCO]		= &g12a_hifi_pll_dco.hw,
- 	[CLKID_DMA]			= &g12a_dma.hw,
- 	[CLKID_EFUSE]			= &g12a_efuse.hw,
-@@ -4619,6 +4743,7 @@ static struct clk_hw *g12a_hw_clks[] = {
- 	[CLKID_VAPB_1]			= &g12a_vapb_1.hw,
- 	[CLKID_VAPB_SEL]		= &g12a_vapb_sel.hw,
- 	[CLKID_VAPB]			= &g12a_vapb.hw,
-+	[CLKID_HDMI_PREDIV]		= &g12a_hdmi_prediv.hw,
- 	[CLKID_HDMI_PLL_DCO]		= &g12a_hdmi_pll_dco.hw,
- 	[CLKID_HDMI_PLL_OD]		= &g12a_hdmi_pll_od.hw,
- 	[CLKID_HDMI_PLL_OD2]		= &g12a_hdmi_pll_od2.hw,
-@@ -4694,6 +4819,7 @@ static struct clk_hw *g12a_hw_clks[] = {
- 	[CLKID_CPU_CLK_AXI]		= &g12a_cpu_clk_axi.hw,
- 	[CLKID_CPU_CLK_TRACE_DIV]	= &g12a_cpu_clk_trace_div.hw,
- 	[CLKID_CPU_CLK_TRACE]		= &g12a_cpu_clk_trace.hw,
-+	[CLKID_PCIE_PREDIV]		= &g12a_pcie_prediv.hw,
- 	[CLKID_PCIE_PLL_DCO]		= &g12a_pcie_pll_dco.hw,
- 	[CLKID_PCIE_PLL_DCO_DIV2]	= &g12a_pcie_pll_dco_div2.hw,
- 	[CLKID_PCIE_PLL_OD]		= &g12a_pcie_pll_od.hw,
-@@ -4821,9 +4947,13 @@ static struct clk_hw *g12b_hw_clks[] = {
- 	[CLKID_VCLK2_VENCLMMC]		= &g12a_vclk2_venclmmc.hw,
- 	[CLKID_VCLK2_VENCL]		= &g12a_vclk2_vencl.hw,
- 	[CLKID_VCLK2_OTHER1]		= &g12a_vclk2_other1.hw,
-+	[CLKID_FIXED_PREDIV]		= &g12a_fixed_prediv.hw,
- 	[CLKID_FIXED_PLL_DCO]		= &g12a_fixed_pll_dco.hw,
-+	[CLKID_SYS_PREDIV]		= &g12a_sys_prediv.hw,
- 	[CLKID_SYS_PLL_DCO]		= &g12a_sys_pll_dco.hw,
-+	[CLKID_GP0_PREDIV]		= &g12a_gp0_prediv.hw,
- 	[CLKID_GP0_PLL_DCO]		= &g12a_gp0_pll_dco.hw,
-+	[CLKID_HIFI_PREDIV]		= &g12a_hifi_prediv.hw,
- 	[CLKID_HIFI_PLL_DCO]		= &g12a_hifi_pll_dco.hw,
- 	[CLKID_DMA]			= &g12a_dma.hw,
- 	[CLKID_EFUSE]			= &g12a_efuse.hw,
-@@ -4846,6 +4976,7 @@ static struct clk_hw *g12b_hw_clks[] = {
- 	[CLKID_VAPB_1]			= &g12a_vapb_1.hw,
- 	[CLKID_VAPB_SEL]		= &g12a_vapb_sel.hw,
- 	[CLKID_VAPB]			= &g12a_vapb.hw,
-+	[CLKID_HDMI_PREDIV]		= &g12a_hdmi_prediv.hw,
- 	[CLKID_HDMI_PLL_DCO]		= &g12a_hdmi_pll_dco.hw,
- 	[CLKID_HDMI_PLL_OD]		= &g12a_hdmi_pll_od.hw,
- 	[CLKID_HDMI_PLL_OD2]		= &g12a_hdmi_pll_od2.hw,
-@@ -4921,6 +5052,7 @@ static struct clk_hw *g12b_hw_clks[] = {
- 	[CLKID_CPU_CLK_AXI]		= &g12a_cpu_clk_axi.hw,
- 	[CLKID_CPU_CLK_TRACE_DIV]	= &g12a_cpu_clk_trace_div.hw,
- 	[CLKID_CPU_CLK_TRACE]		= &g12a_cpu_clk_trace.hw,
-+	[CLKID_PCIE_PREDIV]		= &g12a_pcie_prediv.hw,
- 	[CLKID_PCIE_PLL_DCO]		= &g12a_pcie_pll_dco.hw,
- 	[CLKID_PCIE_PLL_DCO_DIV2]	= &g12a_pcie_pll_dco_div2.hw,
- 	[CLKID_PCIE_PLL_OD]		= &g12a_pcie_pll_od.hw,
-@@ -4936,6 +5068,7 @@ static struct clk_hw *g12b_hw_clks[] = {
- 	[CLKID_VDEC_HEVCF]		= &g12a_vdec_hevcf.hw,
- 	[CLKID_TS_DIV]			= &g12a_ts_div.hw,
- 	[CLKID_TS]			= &g12a_ts.hw,
-+	[CLKID_SYS1_PREDIV]		= &g12b_sys1_prediv.hw,
- 	[CLKID_SYS1_PLL_DCO]		= &g12b_sys1_pll_dco.hw,
- 	[CLKID_SYS1_PLL]		= &g12b_sys1_pll.hw,
- 	[CLKID_SYS1_PLL_DIV16_EN]	= &g12b_sys1_pll_div16_en.hw,
-@@ -5089,9 +5222,13 @@ static struct clk_hw *sm1_hw_clks[] = {
- 	[CLKID_VCLK2_VENCLMMC]		= &g12a_vclk2_venclmmc.hw,
- 	[CLKID_VCLK2_VENCL]		= &g12a_vclk2_vencl.hw,
- 	[CLKID_VCLK2_OTHER1]		= &g12a_vclk2_other1.hw,
-+	[CLKID_FIXED_PREDIV]		= &g12a_fixed_prediv.hw,
- 	[CLKID_FIXED_PLL_DCO]		= &g12a_fixed_pll_dco.hw,
-+	[CLKID_SYS_PREDIV]		= &g12a_sys_prediv.hw,
- 	[CLKID_SYS_PLL_DCO]		= &g12a_sys_pll_dco.hw,
-+	[CLKID_GP0_PREDIV]		= &g12a_gp0_prediv.hw,
- 	[CLKID_GP0_PLL_DCO]		= &g12a_gp0_pll_dco.hw,
-+	[CLKID_HIFI_PREDIV]		= &g12a_hifi_prediv.hw,
- 	[CLKID_HIFI_PLL_DCO]		= &g12a_hifi_pll_dco.hw,
- 	[CLKID_DMA]			= &g12a_dma.hw,
- 	[CLKID_EFUSE]			= &g12a_efuse.hw,
-@@ -5114,6 +5251,7 @@ static struct clk_hw *sm1_hw_clks[] = {
- 	[CLKID_VAPB_1]			= &g12a_vapb_1.hw,
- 	[CLKID_VAPB_SEL]		= &g12a_vapb_sel.hw,
- 	[CLKID_VAPB]			= &g12a_vapb.hw,
-+	[CLKID_HDMI_PREDIV]		= &g12a_hdmi_prediv.hw,
- 	[CLKID_HDMI_PLL_DCO]		= &g12a_hdmi_pll_dco.hw,
- 	[CLKID_HDMI_PLL_OD]		= &g12a_hdmi_pll_od.hw,
- 	[CLKID_HDMI_PLL_OD2]		= &g12a_hdmi_pll_od2.hw,
-@@ -5189,6 +5327,7 @@ static struct clk_hw *sm1_hw_clks[] = {
- 	[CLKID_CPU_CLK_AXI]		= &g12a_cpu_clk_axi.hw,
- 	[CLKID_CPU_CLK_TRACE_DIV]	= &g12a_cpu_clk_trace_div.hw,
- 	[CLKID_CPU_CLK_TRACE]		= &g12a_cpu_clk_trace.hw,
-+	[CLKID_PCIE_PREDIV]		= &g12a_pcie_prediv.hw,
- 	[CLKID_PCIE_PLL_DCO]		= &g12a_pcie_pll_dco.hw,
- 	[CLKID_PCIE_PLL_DCO_DIV2]	= &g12a_pcie_pll_dco_div2.hw,
- 	[CLKID_PCIE_PLL_OD]		= &g12a_pcie_pll_od.hw,
-@@ -5205,6 +5344,7 @@ static struct clk_hw *sm1_hw_clks[] = {
- 	[CLKID_TS_DIV]			= &g12a_ts_div.hw,
- 	[CLKID_TS]			= &g12a_ts.hw,
- 	[CLKID_GP1_PLL_DCO]		= &sm1_gp1_pll_dco.hw,
-+	[CLKID_GP1_PREDIV]		= &sm1_gp1_prediv.hw,
- 	[CLKID_GP1_PLL]			= &sm1_gp1_pll.hw,
- 	[CLKID_DSU_CLK_DYN0_SEL]	= &sm1_dsu_clk_dyn0_sel.hw,
- 	[CLKID_DSU_CLK_DYN0_DIV]	= &sm1_dsu_clk_dyn0_div.hw,
-
--- 
-2.47.1
-
-
+Konrad
