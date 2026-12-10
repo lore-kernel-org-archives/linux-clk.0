@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900970;
-	b=KqItzVK7XWD//Ua2X/87Hzyxjd9cSxusyaSeQdD1Ij2pR5ZTc3K+1sZM3edHMbbGOrQl
-	 sZ1gZ9r4SCDxX+Oz4SkpONVvm9KBlp8VrGAEXOQhutDmT46VuKsCHw7XXTau16v3Xd24C
-	 EsYpzk3hbB8nQv0oNamDGgyE0uqFcf/4GjMQ9DgEqypE0EL1PYJaSlrFCkPMWZBan9z87
-	 KppwrR0ofT2RBiQ9FeZ1V3WUrjNujuWsX2rC5SjLrH4d4P3ys+U0jR/sUwUWLzpR4nn61
-	 EoccyCCUqkvvgy5/ifxNRZQDk6plUVKRxjGOLuxZytFmJ9Zb6mtPniBfnrpbhbrU4VA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900970;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aT25N8E+yIKiNz6uwinCpfgplw6jY6otFFlqCJOjSr8=;
-	b=JztOiWMDgXAz/v1shLxu1ay7gXidwOaEcaxG6W8qLo73MJv43zQHIXX9++9iWdq2FiF3
-	 EhwObyji8BqlnQfL8EiGHtdyZWgU/52LC+y+w9bQ1uzXyUPzPnT+o1MLsxh6436U1XZHi
-	 Pfw0lGsBWmFGtx6lQVDGYDJs+evZMoMCatUYotphx2GPFbT9JumYvSOnDvBR5z81t5Z1+
-	 MsxLddA/mO8aaHnQu7zA3MkkcDl46Yg26DNM6TuHxaEaJy9EgIqI868yC2Id2t/Pk9yAy
-	 5donsUzZKSMYBGgPYtueG0ArzbwYT0ApRl4V6bjR8ejQ5dNHR9WJ84Pcq48s3V26tBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E03CQ9KX;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796901979;
+	b=nuAKdzHLoUYifXtP1n9OChf9OIJFVFEL9QhRNO5OVd79CCHORF5yRWjyC9P8wCjuYkde
+	 ZSmyjbjvnQX1hDcXtl8bpUQDgcF+vwHwJMbOY/yoPyUNug/mQfGxxKXlpbnlO+7/Vwbn7
+	 72VD12M1m8S+F8wR8BYSboyGDpHJAp1Nn3CYKTx7E17QLTrAhd1+NFruYRrA8vKcUPeG/
+	 BDN07qJbNPm23OOzS9/sCYxmab0CZvQ1ySbfschoOk6Dw+9oEP54YD7OGUeWsdE63wQRW
+	 Q4AGmdEWmf3uSzdrN0auVXfVbR3qpInt8SNxDYlOu7cA3jPOi3g7ch2RfjaaNuHeonQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901979;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8doVtS9HpgaW4Lw/SnfMbzdRyDIStSNKd1LJ8R6uPtQ=;
+	b=YcehHiJ5jhDrX91FwQiZOVNLpwe2BFdnNsuh/AuLsW1wz8BbYV2KO51aWBQPf9GHOYT1
+	 WNuJaEWg55JABZcK0VWkK0Ii17MKisbcoKG7uUARo58uS3NgeYbUlX106feKMog0ocp1a
+	 BTT1A/Vzf6EnnbgTBJRZcQb/Qc2uUa0GsMPHHY/gjMfdI5RspIAec7Jr57/23A1gIJm3u
+	 u5qESa+RUvSiscEJEJ3TsiDmNzVWSdHEpZtc/NEvthyA4ZR3Fxs4utkyaGlxK21u0UkUI
+	 fqF/dxdW00JfWFBuJWgC9v4UiALXQQdTBn2E8yzZAj7fINBxdkPlJm9M/tV+nwl25cA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1CVHRqa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBB3606A33B;
-	Thu, 10 Dec 2026 11:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798C6606A32E;
+	Thu, 10 Dec 2026 11:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E03CQ9KX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C311F0092B;
-	Thu, 10 Dec 2026 11:09:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1CVHRqa
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796901979;
+	b=tqpJrPdHSESDB81QQuUf0ThMP79sjZl8sUDjGTywhe6fV73H0jBUmeiK9Hy06wyEE4QZ
+	 hokSzZax4ZS/KF90fvI54QtVBGW8avTc6UplJYLaY4yKLmUGaRuZ6mBft0n8TLaZFwZgh
+	 4R50+PwOGm7XrQGFh+AzmTlhOU+4WTAWR8fd4lOSSLOaBrVcQYVnyJVfU4nTu9qGHn8Vl
+	 ILD/80c3fYR3TJgmgPBudP8OXBnlxUPvQDc40MbTIazqqP0tTehWGCajika0lCP7xqXH3
+	 /dbRnkNZAsFhDYj28dKRO9O4CHyFDL/rbC3hciNVPC0z5HQEXJUSFbFpLYQuJtfrgNA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796901979;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8doVtS9HpgaW4Lw/SnfMbzdRyDIStSNKd1LJ8R6uPtQ=;
+	b=bB18Qi4/Hzyq96qxFGFs6GCGbxdRpi/YnHrEV8RSFAQGFTp4fQ5BHhItkf4gSOUvfYvk
+	 3oJ9zWmXqv1kWvFajEgojJgqstA3Lj8aaLswJjpCLUEy03Ae7fMHSsXAd+6lnzBiyTYlg
+	 7b/eTmdYpjE7qfNo0FfnJx/DqzjPqYAgJPPXEIHrVtyy8gI75DqZi0CkE9FCseCA2Ccnx
+	 zU11hkN5SEZjrmc12i+BCLPh/Qyt03CpW8toTlwCjrkehx58FOi3S+ky4QosNT7oFu8fj
+	 4Dt6dXSZWhEOQewsOJYZ39fqfQ/DfonsPdmCa34+SZ1bwrgoAaqqK2ENbtt3BKwviFw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BC54C1F00A21;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796900969;
-	bh=aT25N8E+yIKiNz6uwinCpfgplw6jY6otFFlqCJOjSr8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E03CQ9KXAI0BrEc3X85WfDwuj6Oqe74d8nrDGi1BUWzukiperYV95tX7g/95C8t2h
-	 RCxz3KTpL1iPWzPLh1x9fHcV3u3kM75e9OFf/KGn/usEtv4XEAfl5Fpsp89V6qcqa9
-	 lnsLMV+ftpOCW4vkP89zyz90qwmaL6IqzFcMNJKsJ/Vn61zKSlSTvsF/W4s5xYVYZY
-	 pTYxP45/d3AwxsXJeMgRTW2MB8pCx/+zI3DX71e4lZgMg4PPfTj1aSgAdRzG/5jCaK
-	 kV/u1TpoWPLaHFF018ujx89GGHrm51ZaDFX27UpY04xnAVoSTMM69/ZKGiDDReX9q4
-	 Jt2wW12AH2fyQ==
-Message-ID: <sashiko-outbox-260882@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate
- clocks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-mt2824-clk-v1-2-3b9858947189@bootlin.com>
-References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
- <20261210-mt2824-clk-v1-2-3b9858947189@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796901979;
+	bh=8doVtS9HpgaW4Lw/SnfMbzdRyDIStSNKd1LJ8R6uPtQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=U1CVHRqakhGWdqH8Yb8IUED3eQZ+Sabl5Hjsp4FkUKudoOwLBn0dg5bSEccFsg4h/
+	 mLSiZu9vvjYVQRUsWL8tnSCpYN7iGC6TVabvoCS8xnBp4UU+un2vytLwY3keArwc6f
+	 dYHPHzqQFgAyDEYvcROt0KwPHb/qLggiJPq1ibYw9/g49KABIxUHpoxCgKr4GBdDBP
+	 AoyieIINcHeMc7FLRKNxrsEK1yDnYcUYYBXAr1o+ZPrn1a/CJmrYLJ4hUGo8JaEszc
+	 ohqsYsnUDx0yx55Ze60uEr8qC+PMJvDTsA5ldVcry+Cu59Aqzzc/6qLqGxkIUNluvX
+	 0GuA3L5KNb6Vw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 431C351F71;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
+From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
+Date: Thu, 10 Dec 2026 19:25:36 +0800
+Subject: [PATCH RFT v4 01/14] clk: divider: Fix a division by zero in
+ divider_ro_determine_rate()
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,71 +83,129 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:09:29 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-meson_refactor_n-v4-1-c9c808b4a7ad@amlogic.com>
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+In-Reply-To: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Michael Turquette <mturquette@baylibre.com>
+Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ Jian Hu <jian.hu@amlogic.com>, Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=3353;
+ i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
+ bh=hEEZlQFOpA6kqdWNSObQQypOIfNxPbXtnb2b5eCA8bY=;
+ b=wZi5C+kpaRChOB4pGUqAY2W+34YyLEXSMKlgfCP9AhkTDyhxkLU0H30JyNeQncjrxSj62dX+0
+ yx4h+68U+lsDKdvuY1567t/ryHPvqg4K1Xynfw/uVuzfQc5bqHkoswX
+X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
+ pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
+X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
+ auth_id=735
+X-Original-From: Jian Hu <jian.hu@amlogic.com>
+Reply-To: jian.hu@amlogic.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: clock: unregistered metanoia vendor prefix in
-  mt2824-cfg-clk
-- [Low] dt-bindings: clock: MT2824_CLK_NR_CLKS count exported in DT ABI
-  header
---
+From: Jian Hu <jian.hu@amlogic.com>
 
-commit 457c47680030e820dc110a22285c268610b17da3
-Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+divider_ro_determine_rate() decodes the divisor from the register with
+_get_div() and then uses it as a divisor. Nothing guarantees that the
+decoded value is not zero: a divider table may not describe the value read
+from the register, and CLK_DIVIDER_ONE_BASED encodes a register value of
+zero as a divisor of zero.
 
-dt-bindings: clock: add Metanoia MT2824 CFG gate clocks
+With CLK_SET_RATE_PARENT this asks the parent to round a rate of zero,
+without it DIV_ROUND_UP_ULL() is called with a zero divisor, which is
+undefined and divides by zero.
 
-This commit adds the Devicetree binding schema and clock index header for
-the Metanoia MT2824 CFG clock gate provider.
+Treat a zero divisor as a bypass when CLK_DIVIDER_ALLOW_ZERO is set and
+fall back to a divisor of one with a warning when the clock does not set it.
 
-> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-=
-clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.=
-yaml
-> new file mode 100644
-> index 0000000000000..dc6f49c75a348
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.yaml
+Since _get_div() now handles CLK_DIVIDER_ALLOW_ZERO, the condition of the
+WARN in divider_recalc_rate() is always true; simplify it while at it.
 
-[ ... ]
+Fixes: b15ee490e163 ("clk: divider: read-only divider can propagate rate change")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/sashiko-outbox-242919@kernel.org/
+Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+---
+ drivers/clk/clk-divider.c | 39 ++++++++++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
-> +properties:
-> +  compatible:
-> +    const: metanoia,mt2824-cfg-clk
+diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+index f68216c65d3d..731eb00f7bed 100644
+--- a/drivers/clk/clk-divider.c
++++ b/drivers/clk/clk-divider.c
+@@ -94,17 +94,26 @@ static unsigned int _get_table_div(const struct clk_div_table *table,
+ static unsigned int _get_div(const struct clk_div_table *table,
+ 			     unsigned int val, unsigned long flags, u8 width)
+ {
++	unsigned int div;
++
+ 	if (flags & CLK_DIVIDER_ONE_BASED)
+-		return val;
+-	if (flags & CLK_DIVIDER_POWER_OF_TWO)
+-		return 1 << val;
+-	if (flags & CLK_DIVIDER_MAX_AT_ZERO)
+-		return val ? val : clk_div_mask(width) + 1;
+-	if (flags & CLK_DIVIDER_EVEN_INTEGERS)
+-		return 2 * (val + 1);
+-	if (table)
+-		return _get_table_div(table, val);
+-	return val + 1;
++		div = val;
++	else if (flags & CLK_DIVIDER_POWER_OF_TWO)
++		div = 1 << val;
++	else if (flags & CLK_DIVIDER_MAX_AT_ZERO)
++		div = val ? val : clk_div_mask(width) + 1;
++	else if (flags & CLK_DIVIDER_EVEN_INTEGERS)
++		div = 2 * (val + 1);
++	else if (table)
++		div = _get_table_div(table, val);
++	else
++		div = val + 1;
++
++	/* A zero divisor is a bypass for the clocks which allow it */
++	if (!div && (flags & CLK_DIVIDER_ALLOW_ZERO))
++		div = 1;
++
++	return div;
+ }
+ 
+ static unsigned int _get_table_val(const struct clk_div_table *table,
+@@ -143,9 +152,8 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
+ 
+ 	div = _get_div(table, val, flags, width);
+ 	if (!div) {
+-		WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
+-			"%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+-			clk_hw_get_name(hw));
++		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
++		     clk_hw_get_name(hw));
+ 		return parent_rate;
+ 	}
+ 
+@@ -380,6 +388,11 @@ int divider_ro_determine_rate(struct clk_hw *hw, struct clk_rate_request *req,
+ 	int div;
+ 
+ 	div = _get_div(table, val, flags, width);
++	if (!div) {
++		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
++		     clk_hw_get_name(hw));
++		div = 1;
++	}
+ 
+ 	/* Even a read-only clock can propagate a rate change */
+ 	if (clk_hw_get_flags(hw) & CLK_SET_RATE_PARENT) {
 
-[Severity: Medium]
-Does the metanoia vendor prefix exist in
-Documentation/devicetree/bindings/vendor-prefixes.yaml?
+-- 
+2.47.1
 
-There is no "^metanoia,.*" entry in vendor-prefixes.yaml, which causes
-make dt_binding_check to fail validation on this schema and checkpatch.pl
-to warn on consumers.  A prerequisite patch registering the vendor prefix
-should precede this binding.
 
-[ ... ]
-
-> diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/includ=
-e/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> new file mode 100644
-> index 0000000000000..5557373b0c0ee
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-
-[ ... ]
-
-> +#define MT2824_CLK_OTG		23
-> +#define MT2824_CLK_MSHC		24
-> +
-> +#define MT2824_CLK_NR_CLKS	25
-
-[Severity: Low]
-Should MT2824_CLK_NR_CLKS be dropped from this binding header?
-
-It is a driver-internal clock count rather than a valid clock index,
-contradicting the #clock-cells description, and exporting it as part of
-the stable DT ABI creates a conflict if new clocks are added later.  The
-driver can derive the count privately from its gate table instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-mt2824-clk=
--v1-0-3b9858947189@bootlin.com?part=3D2
