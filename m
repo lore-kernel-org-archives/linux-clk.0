@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903450;
-	b=OebVo2uR1wjiGwkG7fmZrNg9VMyTc1xZzb3fS2wCgzZnAPhXTyz1Ks88slD2YvJ27Cik
-	 aPzUIt2UOfTb0bcy5Lj57RAGNniU3P6Z78746WBRz9tDA0NFXY68AUm7wOwTy1uxGOvie
-	 gvdqaoQvchpFveYlMKwR8N/muos4nLkOkI14YBC7Rsmjk7Ut3dN70xvfqYfqk5Qu25J+A
-	 ALIsNzPo8QAuYlWueGGPhpjdlNBa/HNq2Hfta9h/4TX52qRPLvZ310EvzI+mNUjUBuB1W
-	 8lPEvWsuJ5OU1fTaZ76KBMpiU/KdIVEq9RBzD5ylO/5hATlZ/jh0REPMFViHnqezvqg==
+	t=1796903604;
+	b=HtcbN//LCv5APAcMBZjM6PfqwdF5I1Ji2PMonS+ZttQAC7MNU/aCnUQTFX65coLaD2wf
+	 LzoM/6PYxQlIQozKaKf326IqX6j/WuhcWGSQXIvba2Ywt0IF1OeIXIU4P+GUhb3ackha2
+	 3FlTjYIdi9u7yXftoL5WB7MKLH2/k4Lv6tUH5I0g+8qCVcX2K/wZ+A+KRDEYhhF2bcOYM
+	 oInOPz4rExxt0ZsZHBIVObR9mfL7wsq/55zq/j4b1ZU0wRmLYHz6a6PH8Hp9SjhAUIrAE
+	 x7uuBP34JlyRMRkRLOES4feQssuVR744qS8wlrOsy25Hnx1SK66qOmfBbs6q9IpTEJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903604;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=u8t3rN9yVRr64rp5912w57N6AafSjeNHQjGiJRcF+VI=;
-	b=ctZBoKPQ5D8RaCXlkZr7M1TGRo5NV1+1x/n4aerhlzSzXIxY3pmbplaUmgRX2ZC2h9jK
-	 eGhX6gAuWfKh2tcDwGPCC/tTl3YT/8Oxt56pzC2qQSq/DBSa2x+KxAJ7EVglJHXUwdccS
-	 +GR56uD3oKh75TJrj2F8ThjiqNV4q+qzmj8ESPznbdpoIUxEObRc7X52L+eJKHUiAPgb4
-	 7Cj75pg8T3VIpc02BC8iUPQcDyuIDMq7QjKzKu8mhUfl88Q1GyGZee61MBXOdJrGzcUsY
-	 Q7+x7jiA51b+5/IbcEvDQj4zBRkSZfmRZrnwD93neYX1+annNKeF9FdFyiRZBz9DrJw==
+	bh=8rqFxLVVN+iRBP0hAIhiOYfc1gTqvrEiZI6wOENi43o=;
+	b=ddEps4RLtnGEwv2yfmrO7gXb+TFlW7MFGuMANLblDiC29bwIdMRhImj+VMXRD9vKCrWM
+	 hXK5Bgj85Ig6/YLEVJB56PXDAnlp/8sAjagXUfj9YDUFRi2q71FTD8z47idjxD5DGoU+8
+	 sKsj0ZzTnbc9VWD42f4xgtW6fM1h7tWffNK/oq8yS/VTsYHFHFU9ZIWx1IeX9Fk9wh+71
+	 PgDTBeoTPiIB2PW9vfEXU3gYaW8n82e8/OltejKWyjE+jqMeB4ZRidQUdAPFlFlHSTgXM
+	 5KQTnJGrBt4VvKqd7MjHxa+IA8rafSf1s2OciRGi9zaR7uBS+rRyxHyMf51qoHEPbcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPt0b50w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gC1vHFeP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59E8606A31A;
-	Thu, 10 Dec 2026 11:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E32D606A33C;
+	Thu, 10 Dec 2026 11:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPt0b50w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664CF1F0092B;
-	Thu, 10 Dec 2026 11:50:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gC1vHFeP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B1E1F00936;
+	Thu, 10 Dec 2026 11:53:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903449;
-	bh=u8t3rN9yVRr64rp5912w57N6AafSjeNHQjGiJRcF+VI=;
+	s=k20260515; t=1796903603;
+	bh=8rqFxLVVN+iRBP0hAIhiOYfc1gTqvrEiZI6wOENi43o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CPt0b50wrb4qr/BIR0krfDmYPAAHIh6rEmuQGPxIAKD38sVn/KZPDzx/GVcKO+VXP
-	 1Cb/QcdGO/cYfhwhkJBi83WrdGSnUO4hzT4nf9Kh3syQ8qBiKGvJQWBgnN/4m9oZp/
-	 mk/8ZtgpFLxFW5woVTVMP/KSiM0/HylgHd4tQGXBZwB0aFZoMUmkpUsk9I1rD/S57g
-	 ubYr56R1MfqQu+Jnxp4JzMBge6Ix4fqNtVb+JmL6VC7cfuopCcyQ8T8JFmCKrKAgaU
-	 egf7fjq4X7azOy/g4CA2k4oQtBpVWKLcOnhI7FsAfaUj0IBx1OoT3wkTJ4Mbnd3Ii9
-	 gaHbh/HXLQOtw==
-Message-ID: <sashiko-outbox-260948@kernel.org>
+	b=gC1vHFePFimI4aqJjS/8u47TdjFJnqbQhU3aObO+zIrYEKOIgF4T8wl8cAZNhakoI
+	 LT0zdqoHkfD8Y8XGuqylqjNqJLSo/Cmk6OXHXMzHLil8aatZJuFsC6etsKpArjkmu4
+	 ifIQwlktlUR97Z1WglSj5jyHUDpZSfhkIK7FudmdlzEJM5T0QlT3ahvARkj6VpER9z
+	 a/XXyI8UPrKhOasJDCttGkSVSnSEYry6Q+wtly3yHrfEmYhxXrQpr+a7wPBmnXN3Pb
+	 LOK+NBPtkQeZF2e7onHlD5IeF5Gttm3bHhD+oyswrzTIembHazKyzp/wnSr7IKKpR9
+	 aCpLbBzt2VvXQ==
+Message-ID: <sashiko-outbox-260953@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 02/14] clk: divider: Add CLK_DIVIDER_INVALID_ZERO
- flag
+Subject: Re: [PATCH RFT v4 10/14] clk: meson: meson8: Model the PLL
+ pre-divider as a divider clock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jian Hu" <jian.hu@amlogic.com>
 Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
+In-Reply-To: <20261210-meson_refactor_n-v4-10-c9c808b4a7ad@amlogic.com>
 References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-10-c9c808b4a7ad@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,67 +61,64 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:50:48 +0000
+Date: Thu, 10 Dec 2026 11:53:21 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] clk: divider: divide-by-zero in divider_get_val() on zero
-  recalc_rate
+- [Medium] clk: meson: meson8b: single-entry prediv tables report 0 Hz
+  for valid N
 --
 
-commit 24f67a187b3a43bff680836b43f4d947d5b64bf8
+commit 7b37b750a8a70079107e1573066038bec716cd64
 Author: Jian Hu <jian.hu@amlogic.com>
 
-clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
+clk: meson: meson8: Model the PLL pre-divider as a divider clock
 
-This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider clocks where
-a zero divisor is invalid return 0 from divider_recalc_rate() and -EINVAL
-from divider_ro_determine_rate().
+This commit replaces the embedded n pre-divider parameter in the Meson8,
+Meson8b, and Meson8m2 PLL DCO clocks with separate divider clocks wired
+as their parents, and updates the GP PLL parameter table accordingly.
 
-> diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
-> index 731eb00f7bede..cc9f5cc67d4d3 100644
-> --- a/drivers/clk/clk-divider.c
-> +++ b/drivers/clk/clk-divider.c
-> @@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, =
-unsigned long parent_rate,
+> diff --git a/drivers/clk/meson/meson8b.c b/drivers/clk/meson/meson8b.c
+> index bc029c6ab622d..41919e950a0bc 100644
+> --- a/drivers/clk/meson/meson8b.c
+> +++ b/drivers/clk/meson/meson8b.c
+
+[ ... ]
+
+> @@ -185,17 +201,42 @@ static struct clk_regmap meson8b_fixed_pll =3D {
+>  	},
+>  };
 > =20
->  	div =3D _get_div(table, val, flags, width);
->  	if (!div) {
-> +		if (flags & CLK_DIVIDER_INVALID_ZERO)
-> +			return 0;
+> +/* Force the pre-divider at 1 to minimize PLL jitter */
+> +static const struct clk_div_table meson8b_pll_prediv_div_table[] =3D {
+> +	{ .val =3D 1, .div =3D 1 },
+> +	{ /* sentinel */ }
+> +};
 > +
->  		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
->  		     clk_hw_get_name(hw));
->  		return parent_rate;
+> +static struct clk_regmap meson8b_hdmi_prediv =3D {
+> +	.data =3D &(struct clk_regmap_div_data){
+> +		.offset =3D HHI_VID_PLL_CNTL,
+> +		.shift	=3D 10,
+> +		.width	=3D 5,
+> +		.table	=3D meson8b_pll_prediv_div_table,
+> +		.flags	=3D CLK_DIVIDER_INVALID_ZERO,
+> +	},
 
-[Severity: High]
-Can returning 0 from divider_recalc_rate() trigger a divide-by-zero in
-divider_get_val()?
+[Severity: Medium]
+Can this single-entry divider table combined with CLK_DIVIDER_INVALID_ZERO
+cause divider_recalc_rate() to report 0 Hz for valid boot-time pre-divider
+settings?
 
-When clk_set_rate() updates an ancestor while a writable divider with
-CLK_DIVIDER_INVALID_ZERO (or a writable divider beneath it) has a zero
-divisor, clk_calc_subtree() stores 0 in child->new_rate and
-clk_change_rate() then calls core->ops->set_rate() with rate =3D=3D 0.
+Previously, meson_clk_pll_recalc_rate() divided by any non-zero 5-bit n
+value (1..31).  With a table-backed divider, _get_table_div() returns 0
+for any register value not in the table, which divider_recalc_rate()
+converts to 0 Hz when CLK_DIVIDER_INVALID_ZERO is set.
 
-clk_divider_set_rate() passes that 0 directly to divider_get_val(), which
-does not guard against a zero rate:
-
-drivers/clk/clk-divider.c:divider_get_val() {
-    ...
-	div =3D DIV_ROUND_UP_ULL((u64)parent_rate, rate);
-
-	if (!_is_valid_div(table, div, flags))
-		return -EINVAL;
-    ...
-}
-
-On architectures that trap on integer division by zero (or with
-CONFIG_UBSAN_DIV_ZERO), this causes a kernel oops.  On arm64 without UBSAN
-trapping, div evaluates to 0 and _is_valid_div() accepts it when table is
-NULL and CLK_DIVIDER_POWER_OF_TWO is unset, corrupting the divider.
-
-Returning -EINVAL from divider_get_val() when !rate (or !div) avoids both.
+If the bootloader leaves HDMI PLL, SYS PLL (meson8b_sys_prediv), or GP PLL
+(meson8m2_gp_prediv with meson8b_gp_prediv_div_table) using any other
+valid pre-divider value, the pre-divider, PLL, and downstream clocks will
+report 0 Hz until reprogrammed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-meson_refa=
-ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D2
+ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D10
