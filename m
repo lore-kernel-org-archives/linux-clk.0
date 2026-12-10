@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930999;
-	b=jt6OM3dTBlr9bwxKuu1OPZ8U0Dl7cq+oz1P3frIkh1sw1HaRjWxq3y9n9ycV0+FrZoni
-	 cPtWGkudC3vJ60zJqA443tSvHFuwI8Io1mla+uPRJM+VAxcgLWZA8RxOU62X79YGZRu9b
-	 24fkdxj0oWJEsXYOU3Z59wxK7HX+wlYdzDF2xAmFGvP9Jh4SvVIfIffelraFVIABmbbHD
-	 wKkfCkb0ixfMCj4lHEHyIBqjyqhJYGrkwV5DdnzyvWrPW/ZylrUm57C44zZzsZ58ZMj3R
-	 /iUXa72bmrIcdZ+My8cKYJEVUV27V31QYFREHJp50eNrgDyTzqp/mxQm/mY5r116PeQ==
+	t=1796931155;
+	b=HXscbiX8rDA6cepy75LZJLArfDzymkSUFRr+BAGpcI6Li1ldJeILxrCQXC3XJbj2U+IC
+	 qhyxGmER5F9YadLJX8J+pV1WVTJBLzVbMIdceSD6hbdC7z2CUwN61jsZqR7mOe1XBpm5j
+	 pKfThzuNgrtyFNl8jWnSivvEvYSoI+gfrUIgO0ap6RtqPTEqLgTp8/OwUh8Hg15zzunpB
+	 BUt8TPbwnisdNPAbKXtOGFfEm4DZ3HQGc7MdcaGJhMPhv19uphkvmEjQiyxBs7Klm/fR+
+	 AP2BcAfkDvPVXLaRaP4iS4+jWY61nTNJ6yydYMOUfpfR9DdvHiK+LY1fLicr/6Ui9tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931155;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
-	bh=+kETmVLAaSQZqKaHhlu+WyHBf96SLEnt/Nyf6UtY3vs=;
-	b=tn7PSp+9WDAWsR3CZZiQFBmcj5oOq/mxCtpfF/x7CUDrg8GlT8HSWUPFvM1mMlo0V2DA
-	 Iz7bs/88wwwZTzrk2jYRPRcf3w6sDShE2RZIMJjY31VASzyVBHS1Cdd1XXHKHORHs/N/8
-	 jX3Oc2KV4IKyEUukY4PUueeScgBeg/eff1BzqjKm+j4k18iO4Zk3CLo3SOFXKLmyOXHxr
-	 fSQUguJEIYLgKQUOJkL3rbaYa0aA5V0K2VIz5XoagsGerf5+mBD6yRoBNZ1NAer4EdZTs
-	 IjFqigxXM9NneMnoyLzytNC8x4uU46SJ5GXwdWXCEiOabudOXF7lFX0hcRfTLgIlkew==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=6+2hKqrDTmk/4j1HtyRBS+M03/C5uMEG4lSipl26YHA=;
+	b=32lcUxwyI9vM3BndpTFyQGWbV5WEzT8yIIlWWa0A7W1Nwq1P0ia6oLvbiCrURwWOt2JO
+	 9NtT0ZS7wY3l5ieYNHYwXXHVSxLNIJe39LO8QtHkVS5hMKEGM9W5/bxoeODa5xlYQN0gy
+	 O8TPx2k3mr7+Pg7wugHXV9SE94+cppPaX/3D/XcTbnxDEEs6POqCoeEKGnhFn8N4NAS/T
+	 MhXQRzvL4wR69dbIGz9/1QUTZKHmp4J7jYviAqdZcA7gV4oAzZugLSz2KIIUqukC3usJi
+	 ffYVe5S1K6xRm93AZxd7dkpv+4bOLdkctbQSdFa8r0BLi/ZrQZqzQcruDVvN75zE1mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cx5Edcgu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dO/yGvYo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455C3606A325
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 19:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4501B606A31A;
+	Thu, 10 Dec 2026 19:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cx5Edcgu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E031F00936;
-	Thu, 10 Dec 2026 19:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dO/yGvYo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FABF1F0092B;
+	Thu, 10 Dec 2026 19:32:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796930998;
-	bh=+kETmVLAaSQZqKaHhlu+WyHBf96SLEnt/Nyf6UtY3vs=;
+	s=k20260515; t=1796931154;
+	bh=6+2hKqrDTmk/4j1HtyRBS+M03/C5uMEG4lSipl26YHA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cx5EdcguBm+4Jw/rR0XdrGavj7wLxSgK9mvXOlD+6RbZXAVsaE1Exn16gNki8y1y6
-	 elkxLNF2wiUp4r4jkKDmHmTRxgndpa7jiFun+Bl3VkopbBJvxQWQhiwUj2h4ajwi0i
-	 5SPp5ds7Kuly6XIslY0MfiOG6Mj39pwFS5GX8nwIGU9+20wSZpypPyorI/CaamQ7Y1
-	 +1JcTL1yEIn8RBLp/xIiSbA6Zws9KZY6Kwb5hpqpDLhCFnlYBXV3iQfz4I34bq/pcv
-	 fDRkv3HwNzfB9cjAQRTgQw0nhhrpKbxOLBaiGQz/vef7K8KGUS9ojqJrS6Vu74foM9
-	 JO51KKhIzBH5w==
-Date: Thu, 10 Dec 2026 14:29:56 -0500
+	b=dO/yGvYoCJEfmh5PcYWtbPFI3LbLy1naZZf0ONlLTsci+I4Y8S6UelU0C+/fyiYnw
+	 Un4bR/KEkDpzklXc4PvcuvciTGYk4oCfzgY36pmhyVc4bCFlXSNvQm//WY3VJLyTZt
+	 Lqgb5eGhGGDSQnTfXjLrG4Hx+69tAXYptm20sqFVzxjwUhepQFdDtzT67TSNvNrHnj
+	 KrHJFa9XxuCuo+mfm6aJjbXb0AFNG5JE+4nF2cFNcI6wVReXCImWrjhHQxkcfSjPSE
+	 laS0bHHLi+9/uW9X7kcbk03dVYStrg5xkbOs8GZ4JAj5ogJxds0B3MrRcieQO53Glf
+	 CNE1I2afq79Ug==
+Date: Thu, 10 Dec 2026 14:32:32 -0500
 From: Brian Masney <masneyb@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [GIT PULL] Rockchip clock changes for 7.5
-Message-ID: <axr9tHakGK-f7ZKt@x1g10>
-References: <FfVl1wLOQkGTZ9SHW9E6Zw@sntech.de>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org
+Subject: Re: [GIT PULL] Allwinner clk changes for 7.5
+Message-ID: <axr-UNRHaPS2UOEV@x1g10>
+References: <axrtS-g701UJumBb@home.wens.tw>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -58,131 +60,115 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <FfVl1wLOQkGTZ9SHW9E6Zw@sntech.de>
+In-Reply-To: <axrtS-g701UJumBb@home.wens.tw>
 User-Agent: Mutt/2.4.3 (2026-10-09)
 
-On Wed, Dec 09, 2026 at 07:17:55PM +0100, Heiko Stuebner wrote:
-> Hi old and new clock maintainers,
-> 
-> please find below a pull-request with Rockchip clock changes for 7.5
-> so for the next merge window.
-> 
-> Please pull.
-> 
-> Thanks
-> Heiko
-> 
-> 
+On Fri, Dec 11, 2026 at 02:19:55AM +0800, Chen-Yu Tsai wrote:
 > The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
 >   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
 > are available in the Git repository at:
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git tags/v7.5-rockchip-clk1
+>   https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-clk-for-7.5
 > 
-> for you to fetch changes up to d8f34c2d5a2df7f5237f76060dd93df1d0395be2:
+> for you to fetch changes up to b5bf2acdefc53631921a0877243bc2c9bf18143e:
 > 
->   clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing (2026-12-08 23:59:24 +0100)
-> 
-> ----------------------------------------------------------------
-> New clock controller for RK3572 and a fractional divider type spread
-> over multiple registers.
-> 
-> Clocks for the DDR monitor on RK3576, RK3588.
-> 
-> A bunch of fixes for wrong bits/clock relations/driver setup for
-> rk3066 PLLs, rk3188, rv1103b, rk3562, rk3576, rk3588 and removal of some
-> left over dead code.
+>   clk: sunxi-ng: a523: export the main CCU OF module alias (2026-12-03 21:37:29 +0800)
 > 
 > ----------------------------------------------------------------
-> Dustin Lundquist (1):
->       clk: rockchip: pass the mux mask, not its width, for table muxes
+> Allwinner Clock Changes for 7.5
 > 
-> Elaine Zhang (4):
->       dt-bindings: clock: rockchip: Add RK3572 CRU
->       clk: rockchip: Add 24-bit fractional divider support
->       clk: rockchip: Add composite clock macro with mux table
->       clk: rockchip: Add RK3572 clock and reset support
+> The main addition this cycle is support for the Allwinner A733 main CCU
+> and PRCM (R-CCU) clock and reset controllers, along with dual-pattern
+> SDM support in the sunxi-ng library. The A733 DT bindings and header
+> IDs are shared with the A733 DTS changes, if we do end up landing them
+> this cycle.
 > 
-> Heiko Stuebner (1):
->       Merge branch 'v7.5-shared/clkids' into v7.5-clk/next
+> For Display Engine 3.3, the clock and reset definitions were fixed, and
+> the plane-mapping registers are now exported via a regmap for the DRM
+> driver rather than being preset by the clock driver.
 > 
-> Nicolas Frattaroli (6):
->       clk: rockchip: Remove dead code from softrst driver
->       clk: rockchip: softrst: Remove unused num_regs member
->       dt-bindings: clock: rk3588: add PCLK_DDR_MON_CH clocks
->       dt-bindings: clock: rk3576: add more DFI clocks
->       clk: rockchip: rk3588: add PCLK_DDR_MON_CH gate branches
->       clk: rockchip: rk3576: add missing DFI clock branch
+> Several bugs across existing drivers and helpers were also fixed:
+> - Avoid 32-bit overflow in N-K-M rate calculations on 32-bit ARM
+> - A31: fix LCD CH0 and IEP clock mux bit widths
+> - R40: select REGMAP_MMIO in Kconfig
+> - H6: allow the S/PDIF clock to set the audio PLL rate, and keep both
+>   parents enabled while switching the VP9 clock
+> - H616: gate PLLs via their output enable bit instead of powering them
+>   down, register CPU and GPU PLL notifiers before their mux notifiers,
+>   fix the EMAC 25 MHz clock parent/divider, and allow S/PDIF to set the
+>   audio PLL rate
+> - A523: export OF module aliases for the main and MCU CCU drivers
 > 
-> Praneeth Balasubramanian (1):
->       clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
+> ----------------------------------------------------------------
+> Arun Iyengar (4):
+>       clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider
+>       clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate
+>       clk: sunxi-ng: h616: Gate the PLLs with their output enable bit
+>       clk: sunxi-ng: h616: Register GPU PLL notifier before mux notifier
 > 
-> Sebastian Reichel (1):
->       clk: rockchip: rk3576: create proper platform device
+> Chen-Yu Tsai (1):
+>       Merge branch 'sunxi/shared-dt-ids-for-7.5' into sunxi/clk-for-7.5
 > 
-> Shawn Lin (2):
->       clk: rockchip: rk3562: fix wrong gate register for clk_gpll_mux_to_ddr
->       clk: rockchip: rv1103b: fix wrong PMU CLKSEL register on
+> Herman verschooten (1):
+>       clk: sunxi-ng: sun6i-a31: Fix LCD CH0 and IEP clock mux widths
 > 
-> Tim Surber (1):
->       clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
+> Ilya Titov (1):
+>       clk: sunxi-ng: h616: register CPU PLL notifier before mux notifier
 > 
-> Yalçın Can (1):
->       clk: rockchip: rk3188: uart0/1 pclk on rk3066 comes from hclk_ahb2apb
+> Jernej Skrabec (4):
+>       clk: sunxi-ng: h6: Let the SPDIF clock set the audio PLL rate
+>       clk: sunxi-ng: h6: Keep both parents running while switching VP9 clock
+>       clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions
+>       clk: sunxi-ng: de2: Export register regmap for DE33
 > 
-> Yibo Tan (1):
->       clk: rockchip: Unregister notifier on multi-PLL registration failure
+> Junhui Liu (8):
+>       dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
+>       clk: sunxi-ng: sdm: Add dual patterns support
+>       clk: sunxi-ng: a733: Add PRCM CCU
+>       clk: sunxi-ng: a733: Add PLL clocks support
+>       clk: sunxi-ng: a733: Add bus clocks support
+>       clk: sunxi-ng: a733: Add mod clocks support
+>       clk: sunxi-ng: a733: Add bus clock gates
+>       clk: sunxi-ng: a733: Add reset lines
 > 
->  .../bindings/clock/rockchip,rk3572-cru.yaml        |   57 +
->  drivers/clk/rockchip/Kconfig                       |    7 +
->  drivers/clk/rockchip/Makefile                      |    2 +
->  drivers/clk/rockchip/clk-cpu.c                     |    4 +-
->  drivers/clk/rockchip/clk-fractional-divider-v2.c   |  354 ++++
->  drivers/clk/rockchip/clk-pll.c                     |   13 +-
->  drivers/clk/rockchip/clk-px30.c                    |    3 +-
->  drivers/clk/rockchip/clk-rk3036.c                  |    3 +-
->  drivers/clk/rockchip/clk-rk3128.c                  |    3 +-
->  drivers/clk/rockchip/clk-rk3188.c                  |    8 +-
->  drivers/clk/rockchip/clk-rk3228.c                  |    3 +-
->  drivers/clk/rockchip/clk-rk3288.c                  |    3 +-
->  drivers/clk/rockchip/clk-rk3308.c                  |    3 +-
->  drivers/clk/rockchip/clk-rk3328.c                  |    3 +-
->  drivers/clk/rockchip/clk-rk3368.c                  |    3 +-
->  drivers/clk/rockchip/clk-rk3399.c                  |    6 +-
->  drivers/clk/rockchip/clk-rk3562.c                  |    2 +-
->  drivers/clk/rockchip/clk-rk3568.c                  |    6 +-
->  drivers/clk/rockchip/clk-rk3572.c                  | 2022 ++++++++++++++++++++
->  drivers/clk/rockchip/clk-rk3576.c                  |   43 +-
->  drivers/clk/rockchip/clk-rk3588.c                  |   14 +-
->  drivers/clk/rockchip/clk-rv1103b.c                 |    4 +-
->  drivers/clk/rockchip/clk-rv1108.c                  |    3 +-
->  drivers/clk/rockchip/clk-rv1126.c                  |    6 +-
->  drivers/clk/rockchip/clk.c                         |   12 +-
->  drivers/clk/rockchip/clk.h                         |   93 +-
->  drivers/clk/rockchip/rst-rk3506.c                  |    3 +-
->  drivers/clk/rockchip/rst-rk3528.c                  |    3 +-
->  drivers/clk/rockchip/rst-rk3562.c                  |    3 +-
->  drivers/clk/rockchip/rst-rk3572.c                  |  738 +++++++
->  drivers/clk/rockchip/rst-rk3576.c                  |    3 +-
->  drivers/clk/rockchip/rst-rk3588.c                  |    3 +-
->  drivers/clk/rockchip/rst-rv1126b.c                 |    4 +-
->  drivers/clk/rockchip/softrst.c                     |   54 +-
->  include/dt-bindings/clock/rockchip,rk3572-cru.h    |  561 ++++++
->  include/dt-bindings/clock/rockchip,rk3576-cru.h    |    6 +
->  include/dt-bindings/clock/rockchip,rk3588-cru.h    |    4 +
->  include/dt-bindings/reset/rockchip,rk3572-cru.h    |  713 +++++++
->  38 files changed, 4647 insertions(+), 128 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/clock/rockchip,rk3572-cru.yaml
->  create mode 100644 drivers/clk/rockchip/clk-fractional-divider-v2.c
->  create mode 100644 drivers/clk/rockchip/clk-rk3572.c
->  create mode 100644 drivers/clk/rockchip/rst-rk3572.c
->  create mode 100644 include/dt-bindings/clock/rockchip,rk3572-cru.h
->  create mode 100644 include/dt-bindings/reset/rockchip,rk3572-cru.h
+> Pengpeng Hou (3):
+>       clk: sunxi-ng: r40: select REGMAP_MMIO
+>       clk: sunxi-ng: a523: export the MCU CCU OF module alias
+>       clk: sunxi-ng: a523: export the main CCU OF module alias
+> 
+> Romain TISSERAND (1):
+>       clk: sunxi-ng: nkm: avoid 32-bit overflow in rate calculations
+> 
+>  .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  |  107 +
+>  drivers/clk/sunxi-ng/Kconfig                       |   12 +
+>  drivers/clk/sunxi-ng/Makefile                      |    4 +
+>  drivers/clk/sunxi-ng/ccu-sun50i-h6.c               |    9 +-
+>  drivers/clk/sunxi-ng/ccu-sun50i-h616.c             |   59 +-
+>  drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c         |    1 +
+>  drivers/clk/sunxi-ng/ccu-sun55i-a523.c             |    1 +
+>  drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c           |  277 +++
+>  drivers/clk/sunxi-ng/ccu-sun60i-a733.c             | 2402 ++++++++++++++++++++
+>  drivers/clk/sunxi-ng/ccu-sun6i-a31.c               |   12 +-
+>  drivers/clk/sunxi-ng/ccu-sun8i-de2.c               |   82 +-
+>  drivers/clk/sunxi-ng/ccu_nkm.c                     |   30 +-
+>  drivers/clk/sunxi-ng/ccu_sdm.c                     |   52 +-
+>  drivers/clk/sunxi-ng/ccu_sdm.h                     |   29 +-
+>  .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  |  291 +++
+>  .../clock/allwinner,sun60i-a733-r-ccu.h            |   38 +
+>  .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  |  129 ++
+>  .../reset/allwinner,sun60i-a733-r-ccu.h            |   23 +
+>  18 files changed, 3492 insertions(+), 66 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
+>  create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c
+>  create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+>  create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
+>  create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
+>  create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
+>  create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
 
 Pulled into clk-next
 
