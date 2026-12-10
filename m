@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.102
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796876678;
-	b=ZZMfuuIqckncShcImoX5nSPhV6tgTVLY1h4arqDbEMlHqPsw5p+X4KCp6IeIRLOag32/
-	 0DqO2zq0sQfnLi6Ha7T6OMuAiAEcO8FbcurOZhyVXyWyV+WWNNs7cN2Ayd0Pf5U/TWtCC
-	 FcvvFtg7MhbJ/GN6ezX0xVdRmdXn4fHdV/tYNt7GtkWyD/8WGeCmxjaX1cf7ycpwvKFSK
-	 P9f162wZZRbCaZoaA6t/l+hrEq9ZqadwAQ/Uca05ipV/jrnmcNvXUN4JnnB4buDZn+LRM
-	 6j9FsAi1ucFAq6QXGkC5ZRVb73Bq1bESKENNz8N390m21h+TCHwhFEh9FBqCWzIyxqw==
+	t=1796876679;
+	b=aYqstVl+ptWvQCIjg2S3M3VhMf4mKx6HV0P7pjp8Wocb6N9wMvD1ZNGvA6tJAWgeCH46
+	 S+0xhbmXM9AnQa1sh0E99a39OohXFuhRa6i0gHkIYRiiCiGWoQ+k2iX52Hh8EMkgP9+2/
+	 5Oym7TNmVy4mXFe3wLMCLt3w/JPvCXg7TeWww3ScXtuaXqG/HTcJE3t2SkILY1EH02+QP
+	 jCcmtr50iM+lDTPKqFqlcFCpPcXhviwUZrCAtEMOAxJ7ZGNchvLVN1FpXi7ISakfxcPuw
+	 c4R/KGQ6mpSc5ukh9bwYT6FllnOhwEMBk9LQiyvJgLnb1uHIo1HiMksjD0uasclwaWQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796876678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796876679;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
 	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -23,12 +23,12 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7eBDP4Kc8egU9qT5sSRm4VEgOoB+MswikgjZgi1vrrA=;
-	b=UEvHaml66qybrxfL3OYnw4HfR+3Bz75IGwT/nFsDuZlkmBETHvfu5CgVn5GINXMBybas
-	 4OEQRAUVYGSXZ2Ja1Mv6m/eoqtzdow7btyBH02AjOUyD3yA5KoaKNvj67NC4dlvDMksow
-	 R0xC1V8Vrh7NUrOj8RuuEciOiTrshtkT9vhKsMqrpGPfPnwVjGBe2ZbbGGC11jbbyL70S
-	 c3t18HKKDUeHFlMKb8oZg6cAckv36MU/FseI8U23ADf64qQZuepCV+Tt3ZrKVhsxHYcqC
-	 uFB/jHZQ+LxmHbYZoDHHIxPDL8Rktg4ITBjgVbZegg8H1tfsvqW4TLJdY+PAHjE6fTQ==
+	bh=47Hii5TsO7z+DRaCx6o3NpYB7wsO83k00yxbn2+zJ/A=;
+	b=N+66FnGC1CNbIwrUaguNx/2in1mwmyug2aocEMS989YWInGAuwzk9g0a1h/WHDpGv4kz
+	 cFzznQPB7qZ89Gfvpillzdg5B1bgFCm9p0fefVbIsXbsxBRa+41Ydl0qsM01cOVFGr9CB
+	 f4/e91RfTpx9aD/JWlWopqksaszPEHfPpX3rImuW+I3nXaurFLiVp7akkicPIPxiOpRtp
+	 3LSGf1TEW0kDm+G31TdtxVZfyVwp/I2h58A1T7rF0cTuxTFNUAzmNZj/Ois0N02ExnJ5R
+	 hfDv03nIZhpp3qUo2NLx4RdKs4vobjU/n22vD4lnHj83sFKiOCO2//0m6arZ0xGn68A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=starfivetech.com;
 	spf=pass smtp.mailfrom=starfivetech.com;
@@ -36,18 +36,18 @@ ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2102.outbound.protection.partner.outlook.cn [139.219.17.102])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A7F606A325;
-	Thu, 10 Dec 2026 04:24:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A7F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BA1606A32E;
+	Thu, 10 Dec 2026 04:24:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BA1606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=UCECZsRwRJxnJEr2idDjVJfHeupA6YmNX1i817phemjN5fZhr3Xhc1DBdmalpjz61IGGnhgEWL/8FKVRqwUA0q+deGG7RPspbtMD1BxM5XPKj2A1brDjk+7uDMVFjYkJtLOVKeWBYTd2t1YGgjJ/xVdAvSbRCtyhO6HOfzlQ5g+kkfhNL0N5ykPrZ5426IJdou0jaLGNQFoH8co5c/zZhuQ7GbsUj4YGi4IrYKwibfzjajjX83ihyLl0vE4EkPdNIvpijzzY3Xk9dwExh3BnNkGJaxIGrbQla6FjJo5BPlByQlWonsCg6YizPWjncn3KN4NpT8HKEZuTf+N/KiqDQg==
+ b=E9LkSn0tCsYpC+3FH+PMsobJt1qgFxAfHBCWof8YyHc0nduKNW6o3czIAXxJyiDnZaYPEWnYN4Zft4Zfw64ezoNl6bEggBnUaMdvPfVvTOhR3eSsmiWILl3I1Rfx4mQL4dHO/JnCGM5eme3490GwjmxulCHypZKLgWnWs897ZN7iuG7L9TrM3UmpOP8nfEE96S9d2CtinOGfEdrM1Onz95Jbmc8yG4+rJSe9+LJgock02tmK8gGMMKD20qU0e56/g/wtV/6+nEp0X+QheAYF3Nt5jRlAY3fdka1LyWSh7vDQXryd+jQSw8JibO1Ms8ZgF8Y3F4w3vABtrVh8xHqG9w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7eBDP4Kc8egU9qT5sSRm4VEgOoB+MswikgjZgi1vrrA=;
- b=Bu715n9dVCgC+AwsMABLR4jazXiqdl6+BdUN+0uR96sdZDyhp21Dy6Q7/n7vqFYnArwUcWIVC/zKvZSM6Nm4YwLdxv+KnUVYCooPY47156XzBtZqBJpbT0A7rYdB59ADulRxp1lkJvpHN7SzIkddXNO9StOyoUEIpauY93rfztR7cSrwXhjWnaHr+kHvC+oqmKqeFm7tO7wkQz0jcBAnfPvXBMNJ0vyN84sntVu2bBmAZmrAyaBi92Dt7vWroJ7iEzHju4jnCPWhA1Sm8VH9+1cLm8FX/by6mFaH17ntOox5sHvZJh8r+fl50IOlLJzlD5y0OVc/uw3k3XAygEpvyQ==
+ bh=47Hii5TsO7z+DRaCx6o3NpYB7wsO83k00yxbn2+zJ/A=;
+ b=XOv8BC0j6Yeua1oInh/NiPSRWfryMlNl9E1lNaHspzzbD39l6auSedD42Rk46xd1psmJ/gwo8b4//uzd3Z7fN2nFxrOGOPTcFDHO1TsA4WOLOi5ka+QqkSENMVyo+t91u0T7SezqvdDffObBR7cMe4mVysjpmbAltw7SsUxQC+vaE5m5+oD3Bgvbfj691TuUJY0sFHq4bmx4dC4HYXzl2l/bS+tdv+nRVTJmiPwHfthQxflMzu26EQn0tmNuQjpgJbzV/2yv7qGLuI0re3r+JbfbLbJwb6Xvl0eFrBGqSp0HlfPc1f4HcKE6M7ExHXmyV2cphPXfJQWsuYN66+li1g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -57,7 +57,7 @@ Received: from NT0PR01MB1216.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c510:11::9) by NT0PR01MB1328.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c510:11::7) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 04:24:24 +0000
+ 2026 04:24:25 +0000
 Received: from NT0PR01MB1216.CHNPR01.prod.partner.outlook.cn
  ([fe80::1666:48e8:19e9:ad29]) by
  NT0PR01MB1216.CHNPR01.prod.partner.outlook.cn ([fe80::1666:48e8:19e9:ad29%6])
@@ -70,9 +70,9 @@ To: Brian Masney <bmasney@redhat.com>,
 Cc: linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Changhuang Liang <changhuang.liang@starfivetech.com>
-Subject: [PATCH v7 1/2] reset: starfive: jhb100: Add System-2 reset controller support
-Date: Wed,  9 Dec 2026 20:24:12 -0800
-Message-Id: <20261210042413.44951-2-changhuang.liang@starfivetech.com>
+Subject: [PATCH v7 2/2] clk: starfive: Add JHB100 System-2 clock generator driver
+Date: Wed,  9 Dec 2026 20:24:13 -0800
+Message-Id: <20261210042413.44951-3-changhuang.liang@starfivetech.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261210042413.44951-1-changhuang.liang@starfivetech.com>
 References: <20261210042413.44951-1-changhuang.liang@starfivetech.com>
@@ -92,123 +92,214 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: NT0PR01MB1216:EE_|NT0PR01MB1328:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7486bc92-08a8-4df8-63f0-08df56757879
+X-MS-Office365-Filtering-Correlation-Id: 5c441a65-af6b-4ffc-ec5f-08df567578c2
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
 	BCL:0;ARA:13230040|23010399003|366016|376014|52116014|1800799024|56012099006|18002099003|22082099003|10067099003|261026135527099003|261026140227099003|261026121527099003|261026130827099003|261028144727099003|261021133027099003|261021121427099003|261021135927099003|261021130227099003|261021123027099003|261009223027099003|261022113327099003|261022105027099003|261022075727099003|261022115727099003|261102123227099003|38350700014;
 X-Microsoft-Antispam-Message-Info:
-	gfk5gMfh5ia9r3GDPnIt7JiaFqm2Tz0mGLHBKZtK6YliKjajcMZcHXqDycMNRNhoKgOY7KTX9lz2DENP/+v0YW7h7D2rAg/SHEN9QuPKaF2VFx+wiF+RrY+lt92dxLuR0Oes69xjZVkveHcroGoFND2SHnGeXjSaY4UKLXYPMaKtXBh/n4nn7PXpd4lRW/typRzpaiPt2bWkvgGdlALpd8LOszPYeiBMg41KG5K3w3bGyIa+aKwEDkTv5j1dnR3j2KNXiSdPmKYHpXHBPfiHCGiInMIWdK1NIqvAj+0Jrah1tUmcr83oVg4rTqK6KwqKLdQF4Wr/YTWnkTblY+MEXktCFtsHVsAmOPuxOVayZ6PZT8GsRZLNchhS2O2q5JWnsHLA0AdU2rtugLYln2RPn+QmBpFBCHNwCTzsbbp0Bhs5K1DzwWHFOk+uwPLCb1t0ok6oMyWLGrl4DRNn1tTWVQ7vCGiyiWhLXzZmB2A0lZXTdfCv2vHplOaxvgeVCo5VhZXLdXnNxocFPUMlhK6JOx42lZvy8P4tQGFwwZsAWXcUq9pOD68aow8+9RkZdCwq
+	omksWVrN/p8Asm+8umKaYmPA1VdTuzqeIKDd+uoQob98KS/mSZZSUq4lhkWTE2M6wa7mIkfMLKLhVztvWUDL8jX1w3JtOJNsL7czxsalUFp0BChBFmvBqGwhthpOTWknl+AThfOHfSKRj/A98a86IwqK/8zA560F65jTPDJ2KqzjE06VVQpxkcLFY9DSAnS8hi2g43LRGKg/kel9h3VcWTHFVwBcXnOJCw9rwl47YTqs008C3Iwu0Raya5j7yFv/Zyv4tGlQTPnq2+cTU9NhYYclDjr5iipQGUpsog8jxjqGKmWetUeVN17TknO1bBvQX7Y6Na0gjgjs2Bue80cMuGSiQmA0m17zetgd0GSsvTzcufGCG6J4+ERg7e8uLU5G/g3spB67hwJRiBEynJP48R1fzvsE6BpRF7pWZ4DPR+u4QiddwmcoHrJK5G3DUfFG+v0i+pc/HKoyHSh4FzHp9SQLG7no4FU4DG17y7GSm7p4Q5tfH7VJXekrYPtckfdoscclVBsG8MsVYpV/2uQc//vhl287oFXD4+6ucZV8cZtmPqyMtm/cdLDp5ExT7NP4
 X-Forefront-Antispam-Report:
 	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1216.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(52116014)(1800799024)(56012099006)(18002099003)(22082099003)(10067099003)(261026135527099003)(261026140227099003)(261026121527099003)(261026130827099003)(261028144727099003)(261021133027099003)(261021121427099003)(261021135927099003)(261021130227099003)(261021123027099003)(261009223027099003)(261022113327099003)(261022105027099003)(261022075727099003)(261022115727099003)(261102123227099003)(38350700014);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?0SRya4DVdYDfCx9Kb8PU31yyNBUUZyt79rV5kIO5296E9XS9VKNkHu3g3HRo?=
- =?us-ascii?Q?laXfvDvFAlCb7pYjDeaDZ2bHipm6nGt7avqBUaAJbHKPTH8/P/GYu1oCce9H?=
- =?us-ascii?Q?T9gAmA/zy2bdHMJkjIsgmVRL25jvoXI4tBZofuYY46I3z/Q05quiHaf28bCr?=
- =?us-ascii?Q?WIQa3dHFOKj8W/dr0UgY9Py44obB4lKAWdy42hYaJK0kiT7oul/EXWXyZh3v?=
- =?us-ascii?Q?org6+1wXcgOZa+hUoqkGRSxXkIkx7VD2nqmEOlEZx1ceqHM0NB+fpVpqSUlq?=
- =?us-ascii?Q?xbO5PAomtLrQL5wVxI1fGPcEzO96ATVk5vp/peRFOTRj1FMH+vYBTNy0hn/y?=
- =?us-ascii?Q?bqguanf8cj1CDtjIsMT2PZUoROXKCMTgB7LMhPrh2X+0Z491J4Mk1n8K37eQ?=
- =?us-ascii?Q?Fu5bh5uOgCIqNMAgSN+WQ6coruMJPOADpEii1I36c2ZH1hhBqjpiiQIvyvfS?=
- =?us-ascii?Q?ylJh4XP5PvGBdQDoCWkYRVpadOEg43JRaKGkfhR2E6cqJzy8J1QGCZmT0fVx?=
- =?us-ascii?Q?NIYSdUD3n1D4Op2aIPsLHrsAO0FxN4g8C36B1M+LJZRmOste3OXug57hWkrK?=
- =?us-ascii?Q?bBc280LsT+bLH9nl0j3eWEnaUZele6GcMqizxVDU2044L0Cq5CdJlVDflA/w?=
- =?us-ascii?Q?mbHuhAFwxV7E/plbK+IcIjtYtqav0U3sFahJZKhXx5KL/LVVkd0k0tEYrKX3?=
- =?us-ascii?Q?KNAbCfKaYVwmwLPGNuzjaLY/5AmvQa3M63U6gXotwsx+eUa9H3Koktpumb5w?=
- =?us-ascii?Q?3hLZ1gBzeoKWrLiS1qVzz5R7K8doKAvNlNwwSmHP26PovZttpxLF8gz60A5o?=
- =?us-ascii?Q?VaAUz7gSs6E7Nb96CJwfVshtyWBz/fpaNMuUbm0rUNqqGXTr3FIfocPmACeQ?=
- =?us-ascii?Q?6MslwPH+p8bTuOF5JCsqseji6DT2L643GdZiwjRdrxTzJuYzMMUzixFcTcoa?=
- =?us-ascii?Q?oaa6n1tOmFrxcyvRyBF/KMK+LoS+KsnBVRvElSo7S4gmw90WoscL4R6KIdMj?=
- =?us-ascii?Q?l6HO5UmQXIRtmv/I1QFYZH/18dQ8ScNtobdXLbY/To9d9v47PV6ZfYGTdzBt?=
- =?us-ascii?Q?+BFbVOVJDmwKH+GfKQyRb7Sh0DOPIqDmSEQRpR0lmXTUhY421OBBo/8sVwvb?=
- =?us-ascii?Q?1pdqaL+8E8XkXkHES0r4zFU92WszbsJ/wdxwaE/O5ZYO460wQYSwbAHKjrXw?=
- =?us-ascii?Q?eucwEp/Ohr4n3jZbZwX9DDx2HocgWJkvhjZ1MdoeLrgvtn6fVkbYoQLnSuUZ?=
- =?us-ascii?Q?nahbhu0YxT4EKJzJ5yM+XwL3UDVYY+VYTKn8SZiaQs+Om2gJ+CxQssctgJ6H?=
- =?us-ascii?Q?g4UByP1qGsrNuieRF73neJscB5rhH0rRIKTxTykuyhOWSHQCJCMVvHu43FqI?=
- =?us-ascii?Q?L+cmNkjGlfVdK9P8lJUNW0JrpVxwYF+mZBxmRTPyQH3UOmj5moRjO3fBN2Xl?=
- =?us-ascii?Q?LWroxof5EdV89ASwC43GADaZ9skTZMP6+ae9gacqE9CDdWoqCB/KFYX1QNL+?=
- =?us-ascii?Q?zkNpslLg+7wGzTpWn2OwQ4mwyZo5Jn5UNdfupR605zYbKEYpv8eG0UWpYjSZ?=
- =?us-ascii?Q?RQAnaEXPKWho6GUeviNZnEe0w9nm3Cu13KR06zRIqV8aapz4QangVGjYb6uX?=
- =?us-ascii?Q?td71ZAbENBbKJPHqHvOcjUHiky5QAIgTSkb2sP2ZeWW7RoND1U4QXl2YlzsH?=
- =?us-ascii?Q?ABGPptobTQd93BTze8mLLVuSRFsKVIhpp1syGEUy8zWd1436J+IBjFC1Zzbq?=
- =?us-ascii?Q?LaQAK7Nz78Hx6dHfnRjrERMtVPU3mS0T59nugXmCZpA7uReX/c6z?=
+	=?us-ascii?Q?HaAQsEcoDf25W+x/saCZKPaI1jOdv9SyuPz2G90lYM0rkFnvRWn7AUbeZiJ9?=
+ =?us-ascii?Q?hkpJrYkCHAOsug/yhmk40W2Phcu3IfdtNeBAw6blYtyNQhqRcKkNCV35VSMM?=
+ =?us-ascii?Q?3+EQOz0wWKNlm+J7SvT7hGSIddcR49DAuMADjmOIigOyqB/szhn86sy9+Ihd?=
+ =?us-ascii?Q?gPwgzzafCzsXM93yNqxeNZ+v/TcvgsJdAjz9sZLkQ/dNAYIPlxdgtGSYbpFg?=
+ =?us-ascii?Q?HNSE51O/vfKVRUAwZ1Iy08nslnQltddpdZRDOGEngFw3HET3qpPRjtIqYmNQ?=
+ =?us-ascii?Q?fZFG0bGihdAryemcMzgliZIWpdoS0/jkzX6BR89MvbnGVvXEtlmizylP9H1s?=
+ =?us-ascii?Q?TnLXJM1nXZHp7Rm48ZP7XyLIb2rmNX1zS4FrbtRpp3ZDwzMA/l0EPL8RSw+a?=
+ =?us-ascii?Q?iPIFeXUdaSFkExpgj2eaxOQjLVE3WWTaQbYiD/p+I/WgEcms682N4xLcqyOb?=
+ =?us-ascii?Q?HHeQPycgEJDjkBy/NDkBZvLYj89i7GUEX/0i4lfS51O2DpqepyUrNc5WhGH2?=
+ =?us-ascii?Q?xNOW1JHCyoCx6Z9G+mKCvPD1YoTHtqiYl0XHHSMOzP9Zpyqx4sbhc3JgWLNd?=
+ =?us-ascii?Q?sqng0XAz76yqm+r9Ig0jc7pZ5tevhreEA7MRHZvnOablceCJq2AL4vwJHw9Z?=
+ =?us-ascii?Q?rTHpwy0Fytv2yYeMCYlEihUOCvW1LQd/I96Vkdf8nEHQXCDhBpSg9Bi4ublF?=
+ =?us-ascii?Q?AFspQB9He4D8nFl2siOvMiHil3qgdw5G6ABmw9rZ8HAXVgyGDVr0YZFgwyn7?=
+ =?us-ascii?Q?FQRXl+Fag19bouhjadj8UZzEHO0kkNaY3cLFQ2una2BsdkGAq91EBvBJLIy3?=
+ =?us-ascii?Q?hQW/i1MFrQ9T0E9WUNfPpog3oiTC+oQLG5kR1+nV8f/w+LGnXmuNlPeRe+ca?=
+ =?us-ascii?Q?wK5gyujCsiBRo9BQPhCakucxBsOI9J+PvDjR9jsitkog7hC01vBwkrCM+tR2?=
+ =?us-ascii?Q?0AiJd6RSxjWWTx8ubB3TdpFLwP9z46oNZMZMLYqunZ7dQORhly9q8/QTzURZ?=
+ =?us-ascii?Q?ZSmnyDL+L1zCIzIPMi0/5a5t5yun//CiU0+V2mLFxXK9Mp8Rjd3DSexrTdHb?=
+ =?us-ascii?Q?MrQzmW9m7pGGIaM60aLHeZcdcEsKFWa8N+wL3nm+UL0clIM1V75Hqi7fZJQU?=
+ =?us-ascii?Q?nePisr9QMoS814ZX+AM52KI3D5uQI5hPlQaWX2S9P+Xw8jeHB1JvYNsmpdMD?=
+ =?us-ascii?Q?3PRyVHfEQV0iGmO5dXZRsTrE/7qZWobaIhca1x2jEOoYAFkb8GKl1zt54a0w?=
+ =?us-ascii?Q?lv+asrSPz4C1RFODsQbS6nte3RC5Ja3zZIdcEy27z4oDWY/8z9F68x3EpuOU?=
+ =?us-ascii?Q?OyELhr9mrIqwJUIy4u3auv7iKpfCU3iTFzaR4zyRudnaoc6unk+w7mBxgZzx?=
+ =?us-ascii?Q?HyDo6pf7vPZq6DkHnTXTXhOmjTStQertoY1R2gmHLd/Gw0e8rRcuGEGjiJAE?=
+ =?us-ascii?Q?aGm6fdDwPdnNp+YjZE3xDTmO+R/RRwWcm0bXg6yrlBJPQW/GspP1qeu3/olu?=
+ =?us-ascii?Q?2/J9ZA52f7s7AmYYlkOET30kH3LkxTlaUzMOxvoxdZQkjo3T7ktqdzZ1vPQ3?=
+ =?us-ascii?Q?9S0rLqfaulBEZ8+eo0l3W7CVzxRPPSRkzDmu3Rqw0Jln36Ln+iOOB1DgnZgA?=
+ =?us-ascii?Q?tpurUCg+GC4H6Kmxo68Xaa/CduzI2ott8spklFWrPe146adj7/tyGtGx30kz?=
+ =?us-ascii?Q?LTusGat1N7QXJ7T2HuPyk97kDUwaoUVj666qvP7oMcyE7EqZ5T8qkqDjTjRG?=
+ =?us-ascii?Q?OFt04nyz3pclZsWqW3TZrwy2bBrE2D3c7gTA6ovbIhnQSFhQ7RUr?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7486bc92-08a8-4df8-63f0-08df56757879
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5c441a65-af6b-4ffc-ec5f-08df567578c2
 X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1216.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 04:24:24.2962
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 04:24:24.7982
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7J4lhQT95n6x8ICBIEwR/uDMEhqrIbUgpN2Ps0dt5878nxRgmuJeWKaDLsClqWr0wRDUA/VCmR5i801kpO6dmnQNXePPKei87AQqCHbYpPqTJ1E9aSiiOXydGCXbIDFy
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1sFZ2fdp1PzlDN0svK2+3R2G6bD75sOyj7k+ZFo5W81BsY+1C/D5oUA3247Evt/e7hyfLA5eZRhndvhTlDJPnUfwkm31a8VkCOaJBHt1yA4Gxcvrkw5trUcvkhLu5eqL
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1328
 
-Add the reset controller of the JHB100 System-2 clock and reset
-generator (SYS2CRG) to the JHB100 reset driver. Its reset IDs do not map
-one-to-one to the hardware reset bits, so the controller is registered
-with a reset ID map.
+Add support for JHB100 System-2 clock generator (SYS2CRG).
 
 Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
 ---
- .../reset/starfive/reset-starfive-jhb100.c    | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ drivers/clk/starfive/Kconfig                  |  10 ++
+ drivers/clk/starfive/Makefile                 |   1 +
+ .../clk/starfive/clk-starfive-jhb100-sys2.c   | 113 ++++++++++++++++++
+ 3 files changed, 124 insertions(+)
+ create mode 100644 drivers/clk/starfive/clk-starfive-jhb100-sys2.c
 
-diff --git a/drivers/reset/starfive/reset-starfive-jhb100.c b/drivers/reset/starfive/reset-starfive-jhb100.c
-index 2170c88810db..df3285fe34a2 100644
---- a/drivers/reset/starfive/reset-starfive-jhb100.c
-+++ b/drivers/reset/starfive/reset-starfive-jhb100.c
-@@ -57,6 +57,39 @@ static const struct jh71x0_reset_info jhb100_sys1_info = {
- 	.map = jhb100_sys1_map,
- };
+diff --git a/drivers/clk/starfive/Kconfig b/drivers/clk/starfive/Kconfig
+index 324a04f0880b..80be7dff387a 100644
+--- a/drivers/clk/starfive/Kconfig
++++ b/drivers/clk/starfive/Kconfig
+@@ -92,3 +92,13 @@ config CLK_STARFIVE_JHB100_SYS1
+ 	help
+ 	  Say yes here to support the system-1 clock controller on the
+ 	  StarFive JHB100 SoC.
++
++config CLK_STARFIVE_JHB100_SYS2
++	bool "StarFive JHB100 system-2 clock support"
++	depends on ARCH_STARFIVE || COMPILE_TEST
++	select CLK_STARFIVE_JH71X0
++	imply RESET_STARFIVE_JHB100
++	default ARCH_STARFIVE
++	help
++	  Say yes here to support the system-2 clock controller on the
++	  StarFive JHB100 SoC.
+diff --git a/drivers/clk/starfive/Makefile b/drivers/clk/starfive/Makefile
+index 0061550e0f7e..29cdef20575e 100644
+--- a/drivers/clk/starfive/Makefile
++++ b/drivers/clk/starfive/Makefile
+@@ -13,3 +13,4 @@ obj-$(CONFIG_CLK_STARFIVE_JH7110_VOUT)	+= clk-starfive-jh7110-vout.o
  
-+static const unsigned int jhb100_sys2_map[] = {
-+	[JHB100_SYS2RST_JTAG0_MST_WRAP_HRESETN]				= 2,
-+	[JHB100_SYS2RST_JTAG0_MST_WRAP_APB_PRESETN]			= 3,
-+	[JHB100_SYS2RST_JTAG1_MST_WRAP_HRESETN]				= 4,
-+	[JHB100_SYS2RST_JTAG1_MST_WRAP_APB_PRESETN]			= 5,
-+	[JHB100_SYS2RST_HUSBCMN_HOSTCMN_RSTN_BUS_NCNOC_INIT]		= 8,
-+	[JHB100_SYS2RST_HUSBCMN_RSTN_HOSTCMN_CRG]			= 9,
-+	[JHB100_SYS2RST_HUSBCMN_HOSTUSB0_RSTN_BUS_NCNOC_BMC_TARG]	= 10,
-+	[JHB100_SYS2RST_HUSBCMN_HOSTUSB0_RSTN_BUS_NCNOC_HOST_TARG]	= 11,
-+	[JHB100_SYS2RST_HUSBCMN_RSTN_BMC_CRG]				= 12,
-+	[JHB100_SYS2RST_HUSBCMN_RSTN_HOSTUSB0_CRG]			= 13,
-+	[JHB100_SYS2RST_HUSBCMN_HOSTUSB1_RSTN_BUS_NCNOC_BMC_TARG]	= 14,
-+	[JHB100_SYS2RST_HUSBCMN_HOSTUSB1_RSTN_BUS_NCNOC_HOST_TARG]	= 15,
-+	[JHB100_SYS2RST_HUSBCMN_RSTN_HOSTUSB1_CRG]			= 16,
-+	[JHB100_SYS2RST_BMCPERIPH1_RSTN_CRG]				= 17,
-+	[JHB100_SYS2RST_BMCPERIPH1_RSTN_BUS]				= 18,
-+	[JHB100_SYS2RST_BMCPERIPH0_RSTN_CRG]				= 19,
-+	[JHB100_SYS2RST_BMCPERIPH0_RSTN_BUS]				= 20,
-+	[JHB100_SYS2RST_GPU0_RSTN_CRG]					= 21,
-+	[JHB100_SYS2RST_GPU0_RSTN_BUS]					= 22,
-+	[JHB100_SYS2RST_GPU0_HOST_PCIE_RST_N]				= 23,
-+	[JHB100_SYS2RST_GPU1_RSTN_CRG]					= 24,
-+	[JHB100_SYS2RST_GPU1_RSTN_BUS]					= 25,
-+	[JHB100_SYS2RST_GPU1_HOST_PCIE_RST_N]				= 26,
+ obj-$(CONFIG_CLK_STARFIVE_JHB100_SYS0)		+= clk-starfive-jhb100-sys0.o
+ obj-$(CONFIG_CLK_STARFIVE_JHB100_SYS1)		+= clk-starfive-jhb100-sys1.o
++obj-$(CONFIG_CLK_STARFIVE_JHB100_SYS2)		+= clk-starfive-jhb100-sys2.o
+diff --git a/drivers/clk/starfive/clk-starfive-jhb100-sys2.c b/drivers/clk/starfive/clk-starfive-jhb100-sys2.c
+new file mode 100644
+index 000000000000..98c09e925ed4
+--- /dev/null
++++ b/drivers/clk/starfive/clk-starfive-jhb100-sys2.c
+@@ -0,0 +1,113 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * StarFive JHB100 System-2 Clock Driver
++ *
++ * Copyright (C) 2024 StarFive Technology Co., Ltd.
++ *
++ * Author: Changhuang Liang <changhuang.liang@starfivetech.com>
++ *
++ */
++
++#include <dt-bindings/clock/starfive,jhb100-crg.h>
++#include <linux/init.h>
++#include <linux/platform_device.h>
++
++#include "clk-starfive-jh71x0.h"
++
++/* external clocks */
++#define JHB100_SYS2CLK_OSC			JH71X0_EXT_PARENT("osc")
++#define JHB100_SYS2CLK_PLL1			JH71X0_EXT_PARENT("pll1")
++#define JHB100_SYS2CLK_GPU0_NCNOC_INIT		JH71X0_EXT_PARENT("gpu0_ncnoc_init")
++#define JHB100_SYS2CLK_GPU1_NCNOC_INIT		JH71X0_EXT_PARENT("gpu1_ncnoc_init")
++
++static const struct jh71x0_crg_clk_data jhb100_sys2crg_clk_data[] = {
++	/* jtag mst */
++	JH71X0__DIV(JHB100_SYS2CLK_JTAGM0_HCLK, "jtagm0_hclk", 6,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0__DIV(JHB100_SYS2CLK_JTAGM1_HCLK, "jtagm1_hclk", 6,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0__DIV(JHB100_SYS2CLK_JTAGM0_ATPG, "jtagm0_atpg", 12,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0__DIV(JHB100_SYS2CLK_JTAGM1_ATPG, "jtagm1_atpg", 12,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0__DIV(JHB100_SYS2CLK_JTAGM0_ATPG_TCLOCK, "jtagm0_atpg_tclock", 2,
++		    JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM0_ATPG)),
++	JH71X0__DIV(JHB100_SYS2CLK_JTAGM1_ATPG_TCLOCK, "jtagm1_atpg_tclock", 2,
++		    JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM1_ATPG)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG0_MST_WRAP_HCLK, "jtag0_mst_wrap_hclk",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM0_HCLK)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG0_MST_WRAP_CLK_JTAG, "jtag0_mst_wrap_clk_jtag",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM0_HCLK)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG0_MST_WRAP_APB_PCLK, "jtag0_mst_wrap_apb_pclk",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM0_ATPG)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG0_MST_WRAP_ATPG_TCLOCK, "jtag0_mst_wrap_atpg_tclock",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM0_ATPG)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG1_MST_WRAP_HCLK, "jtag1_mst_wrap_hclk",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM1_HCLK)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG1_MST_WRAP_CLK_JTAG, "jtag1_mst_wrap_clk_jtag",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM1_HCLK)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG1_MST_WRAP_APB_PCLK, "jtag1_mst_wrap_apb_pclk",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM1_ATPG)),
++	JH71X0_GATE(JHB100_SYS2CLK_JTAG1_MST_WRAP_ATPG_TCLOCK, "jtag1_mst_wrap_atpg_tclock",
++		    0, JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM1_ATPG)),
++	/* hostusbcmn */
++	JH71X0__DIV(JHB100_SYS2CLK_HOSTUSB_NCNOC_TARG, "hostusb_ncnoc_targ", 12,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0__DIV(JHB100_SYS2CLK_HOSTUSBCMN_CFG_500, "hostusbcmn_cfg_500", 4,
++		    JHB100_SYS2CLK_PLL1),
++	/* bmcperiph1 */
++	JH71X0__DIV(JHB100_SYS2CLK_BMCPER1_NCNOC_TARG, "bmcper1_ncnoc_targ", 6,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0__DIV(JHB100_SYS2CLK_BMCPER1_CFG_250, "bmcper1_cfg_250", 5,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0__DIV(JHB100_SYS2CLK_BMCPER1_CFG_143_DFT, "bmcper1_cfg_143_dft", 8,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0_GATE(JHB100_SYS2CLK_BMCPER1_CFG_143, "bmcper1_cfg_143", 0,
++		    JH71X0_INT_PARENT(JHB100_SYS2CLK_BMCPER1_CFG_143_DFT)),
++	/* bmcperiph0 */
++	JH71X0__DIV(JHB100_SYS2CLK_BMCPER0_NCNOC_TARG, "bmcper0_ncnoc_targ", 6,
++		    JHB100_SYS2CLK_PLL1),
++	/* gpu0 */
++	JH71X0__DIV(JHB100_SYS2CLK_GPU0_NCNOC_TARG, "gpu0_ncnoc_targ", 12,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0_GATE(JHB100_SYS2CLK_GPU0_BUS_CLK, "gpu0_bus_clk", 0, JHB100_SYS2CLK_GPU0_NCNOC_INIT),
++	JH71X0_GATE(JHB100_SYS2CLK_GPU0_APB_CLK, "gpu0_apb_clk", 0,
++		    JH71X0_INT_PARENT(JHB100_SYS2CLK_GPU0_NCNOC_TARG)),
++	JH71X0_GATE(JHB100_SYS2CLK_GPU0_OSC_CLK, "gpu0_osc_clk", 0, JHB100_SYS2CLK_OSC),
++	/* gpu1 */
++	JH71X0__DIV(JHB100_SYS2CLK_GPU1_NCNOC_TARG, "gpu1_ncnoc_targ", 12,
++		    JHB100_SYS2CLK_PLL1),
++	JH71X0_GATE(JHB100_SYS2CLK_GPU1_BUS_CLK, "gpu1_bus_clk", 0, JHB100_SYS2CLK_GPU1_NCNOC_INIT),
++	JH71X0_GATE(JHB100_SYS2CLK_GPU1_APB_CLK, "gpu1_apb_clk", 0,
++		    JH71X0_INT_PARENT(JHB100_SYS2CLK_GPU1_NCNOC_TARG)),
++	JH71X0_GATE(JHB100_SYS2CLK_GPU1_OSC_CLK, "gpu1_osc_clk", 0, JHB100_SYS2CLK_OSC),
++	/* main icg */
++	JH71X0_GATE(JHB100_SYS2CLK_MAIN_ICG_EN_JTAG0, "main_icg_en_jtag0", 0,
++		    JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM0_HCLK)),
++	JH71X0_GATE(JHB100_SYS2CLK_MAIN_ICG_EN_JTAG1, "main_icg_en_jtag1", 0,
++		    JH71X0_INT_PARENT(JHB100_SYS2CLK_JTAGM1_HCLK)),
 +};
 +
-+static const struct jh71x0_reset_info jhb100_sys2_info = {
-+	.nr_resets = ARRAY_SIZE(jhb100_sys2_map),
-+	.assert_offset = 0x88,
-+	.status_offset = 0x8c,
-+	.map = jhb100_sys2_map,
++static const struct jh71x0_crg_domain_info jhb100_sys2crg_info = {
++	.clk_data	= jhb100_sys2crg_clk_data,
++	.num_clk	= ARRAY_SIZE(jhb100_sys2crg_clk_data),
++	.rst_name	= "jhb100-r-sys2",
 +};
 +
- static int jhb100_reset_probe(struct auxiliary_device *adev,
- 			      const struct auxiliary_device_id *id)
- {
-@@ -82,6 +115,10 @@ static const struct auxiliary_device_id jhb100_reset_ids[] = {
- 		.name = "clk_starfive_jh71x0.jhb100-r-sys1",
- 		.driver_data = (kernel_ulong_t)&jhb100_sys1_info,
- 	},
++static const struct of_device_id jhb100_sys2crg_match[] = {
 +	{
-+		.name = "clk_starfive_jh71x0.jhb100-r-sys2",
-+		.driver_data = (kernel_ulong_t)&jhb100_sys2_info,
++		.compatible = "starfive,jhb100-sys2crg",
++		.data = &jhb100_sys2crg_info,
 +	},
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(auxiliary, jhb100_reset_ids);
++	{ /* sentinel */ }
++};
++
++static struct platform_driver jhb100_sys2crg_driver = {
++	.probe = jh71x0_crg_probe,
++	.driver = {
++		.name = "clk-starfive-jhb100-sys2",
++		.of_match_table = jhb100_sys2crg_match,
++		.suppress_bind_attrs = true,
++	},
++};
++builtin_platform_driver(jhb100_sys2crg_driver);
 -- 
 2.25.1
 
