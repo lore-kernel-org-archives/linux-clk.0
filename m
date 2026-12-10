@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906878;
-	b=wYeOMIE6wiTrinHPtGb+PTv6H7/GyoDch6SfpuSCmEVI9n2h3L9TVpgWF6FC68CH33Wg
-	 WLhsszrTXly9O2A4yULeaj3v2Tca9WTZncdk7pDquOumDgK7dEDWf8BVpIUn3AhguC4aL
-	 7ddmUogpvO7Sm61yJx/9ujir62UN80jYIipOhosQS8Zdsbehlt67cDijiemVlmcyctgEE
-	 icr829IXZalQISL8bFj4uB7I5gMSNEAIbfT+qaKb55ISFXs/1ssKanV76w9lP9YME846B
-	 E3ptzvVocsWQ5BKa4G2ASuBe2kfDEGLkcEzI48kwm3f1eYFD+Szx2BvV1fstj4WBz6Q==
+	t=1796907008;
+	b=endeFQE76l4ho+k6i2aAsid0UbcmmBhr6142xO7lk1YAR09TgZN3PPoJQpkxsakTDyod
+	 NZ5EcvwXNl81LQ5SdDsE7cb8ICncfESdGc4S5an79uwF6YoJLkiGOp7/e4ohZQmDeNgZ0
+	 9oTFqzINVatT+9vkPiJKZW+mkdEmsOUdLEOcu2OXmNY2UOZY+duIQPyNC80/DrbdZ7eTn
+	 E7fzTbZs9pVHlCnAtqCfDqiJuGd+5zWh9qJqC+X967ER7BhlBCw6gCKnx8GsfVX1QZtHN
+	 7eFHxtv3C2/fSy3CAqh4NEO7OpDAWXVeKI1Yyb58PN5lw/PxOiyMVM6ttRWDujt2sVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906878;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FBMrW8ZUl9ML8p4H59rncX5nu5+8wMs0+ly/3JIWLx0=;
-	b=q0LNj+d+cGRG7vBhpeVPeAg+Qqz0tLF0wO7SdqTrJffcqVE+XtbmCap6xt2SLXBiTvdi
-	 Uv35Rv5sVGZkyWfYOVG2URDqAUttADXQzWMz4pZz8tIWf8cp/Pcu7/MKgC9sz3/vgt+iU
-	 nsIzjL9JtZ2R83oAoT7GW7IYZPMR2wAXvEDni48lAcXeUJgEHWzQwsgonNRa9DimdMbD8
-	 g9PRAZm0NSZvlrvx/pOleRAL1ju+8KbmwafWz+ARZvfy2mqzJxCqHPhpOg9IxdgBfVjLn
-	 UWPCZGi7SiwmnhZtr3OWkd1JZ/mZ2Ae7C9odEYlwt/YaVwtACqWxvZSuI3/IoszAUOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907008;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=pJMMR0QVPy+TcvTCH/tJv4Wo0U7GJo7tMgeMnQVV/bU=;
+	b=TgEEnpCP/ie8Cep92rFmbYw1j7OIScfi2A64YVgGNhzp820vwJvGcPyJXy93OSq65ojc
+	 af5ZriJ7LGUYGZAqpC/GLfEu6vfM9B7gWXRGtJj6Ul92W4vN5vMhYDqCGanSmNwbqYPqu
+	 +T9s593+9fkaeSJTE7fwZNpQ9HB5bO7vvdB54bese09TAMnHHL7zYnA02k5Ec6PjQw/Xl
+	 FlxTewiE3QLjrU27bZIiZHci278qqFtZqkulDuOm7FxKFBbCIQWZ4sPksW9eOnhpj3k6P
+	 c8ibUT2uT2ySQpbRdwW7EYlASbRt09ChapKT5dluKIPqla6y+gMYd3Z4f2U9lui292w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIA8pOT4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Mby4KWFY;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99527606A33A
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0B8606A31A
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:50:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIA8pOT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88851F00A13
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:47:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906877;
-	bh=FBMrW8ZUl9ML8p4H59rncX5nu5+8wMs0+ly/3JIWLx0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mIA8pOT4eLkLEV/IOLLjsmVyi0pm7gugRlAtkAl0Iy6rR0DsTjafKlw/h6R0SFS5u
-	 fIC+z991zddbeRju6DTh8l01KesUjUw5+45KcmYFoQxjUFsp2tNGs/ozqOoAhr1sQX
-	 gpyibORetuywMO6a4Lk13T1fMlPhy2OEF/NTJYUo8FD9Fi9scz9zWNQhOMoUWdeu3f
-	 3b9poMBkMCx6Ri4mhAr1FB0HWeyZVftmSqMnWlCE1A9tELJqxvIn5+JI0VQkuNl4Vk
-	 iMjmMYmVgmoECjHN9v8PrjjXXG8la4dgGCYY66xfebXUeivlPq4oG2Bvpk9bZmD/E8
-	 k3SXJsFwtejiA==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2431839e87.1
-        for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 04:47:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHCCitufZfcBsphRPqw8vcR65dlY/avcwXXZZrwhDKYRAnAhUkmF6KEpdFPAz/LSB1BuCYzMMKjXSU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxJt4oq0n2165NlxR9Y3ziuBiLKfacD/lyzXh1ge3KlElu2CF/
-	d7RkWsShSNZX4kQU7g0n3KnaJa3U8E92Zdg5ra7tdCCr1aQEMTwGA8mWLxbulaVj9au29HwqBqx
-	NFKVnN248nCAkxowdQu46mrL3R834LWY=
-X-Received: by 2002:a05:6512:31cf:b0:5c3:9936:bab2 with SMTP id
- 2adb3069b0e04-5c3b4ca7eabmr1345612e87.62.1796906876708; Thu, 10 Dec 2026
- 04:47:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Mby4KWFY
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076bbd76;
+	Thu, 10 Dec 2026 20:50:03 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: jbrunet@baylibre.com
+Cc: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH] clk: bm1880: Release clocks before unmapping their registers
+Date: Thu, 10 Dec 2026 20:50:02 +0800
+Message-ID: <20261210125002.180668-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179637262495.3916230.8575397708031870219.b4-review@b4>
+References: <20261130-7242f82796-u06-0@mail.sdu.edu.cn> <179637262495.3916230.8575397708031870219.b4-review@b4>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,35 +60,26 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-3-jszhang@kernel.org>
-In-Reply-To: <20261204140732.31223-3-jszhang@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:47:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jLknqmhXjSGjBRGoMGODP7vf8PE+pb-VeAV2XFBvH9Bc3g@mail.gmail.com>
-X-Gm-Features: Aa3M54q0NZJtIHDXPkOvyFaJgS4zjwKgxPxev42xsR5PmjktEqIQQLIe3Zn9HGU
-Message-ID: <CAD++jLknqmhXjSGjBRGoMGODP7vf8PE+pb-VeAV2XFBvH9Bc3g@mail.gmail.com>
-Subject: Re: [PATCH v4 02/13] pinctrl: berlin: use u16 instead of u8 for the offset
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
-	Richard GENOUD <richard.genoud@posteo.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26000ee8703a1kunm713aa4a8937e1
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTxgeVk4aGEJCTk8fHU9JTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Mby4KWFYUDHJmQ6PFm8fcCpev4ZsOwC92jqjpRgLsaFhlhaPkYysAGRgL3+PBjnbW0RwEhGr8jWYTRbLHPl0Fn/Vle8yK65B6o7zTHJLWu+VbcUOfogw2aSygA03o6dSacDuKcOjB5rbtFslOLIGprs2JYOD7wGCsszRrFa2YbM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=pJMMR0QVPy+TcvTCH/tJv4Wo0U7GJo7tMgeMnQVV/bU=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 4, 2026 at 3:28=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> w=
-rote:
+Hi Jerome,
 
-> The u8 may not be enough for newer Synaptics SoCs.
->
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+Thanks for the review. I can pass dev directly to the registration
+helpers and keep the PLL helper's base argument.
 
-Patch applied to the pinctrl tree.
+Would you prefer me to wait for the core change you linked to and
+drop the local copies of the init data? If so, I'll send v2 on top
+of that change.
 
-Yours,
-Linus Walleij
+Thanks,
+Guangshuo
