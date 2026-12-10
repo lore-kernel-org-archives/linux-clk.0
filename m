@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796885877;
-	b=xu6DKUqZkojmhS4eqsuEpCNYlQVpzKuIhw2z33DgAYOvKtkgSKjJkXK4EOOvM3eSQfB1
-	 1rO0Obzk+ol7T0Zje32NQnZoGESg2XARfZ9vB/0UIQv3fUKkFMWRbFTB+96ycwloSLcry
-	 yEqDQWNQkS1kn+19BkS5mtDdPBQyyKYa/J3WMeiaV/WPTWYGXjbpbGk/stmJJU8F1FOJn
-	 oSRZT9B+l9wdfu/PMQoEjjdUbHUNYwgkeNYTJ48UxEkORFmJzmNbAHA01/bTJoJujTLTw
-	 FUXjmX+DNPsTZmi4f3q9SW+f4M8/8f1b+utwgUXjCHgNIrfjfwFlxZokqUJnP+51YdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885877;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SRyAljXahiofXcfWixrnuqIT12Eg+IeqCNlYIgEh/7k=;
-	b=VM22j2DLGkJVMcBbz8q2xCX/g+Wc3MCGviIbhNFjDAHPVl0BZ8mEhNKcVx6zP+zOLMFl
-	 +ijh6XXvOJH1ByCmPbpdsvfdGQGtG/4V6Y5ELMwSpQ+Z2OJ8zpOfhhpMZ7veX6QD283rX
-	 lOfQ1aiVxA7sEcD3meL/mHpSO/0cufkOYceUbkluCevq8q3uUJCMATCUf1YJUr71dWq/w
-	 s6c6THLEXdWCQUqmbxuOs4Bb3cK1KtLFrzEAbKz3Ht3SYAZhHvALUjtHsBM4dBimkDbgF
-	 AQSYiMNZRvUWdnb1H25wXChu4XgJ+B9ENhVuDpCYB1jvtPNXSgGBLkC7aw1e5HCvweQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGMZA24q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796885918;
+	b=XENhZ28z/xTn9NYHFq5M6D7MaQjtXEwwtm3aAieujteT7RZS8/YGJmDm8m8eHweCLF6f
+	 ET94pw0QjrbyCYfE4bG7Ik42fRhiJN7zb0zPWxRuNKazpJ1fWZ36Hh+EEiLakADKh8gw6
+	 uNWLVcdwNav0d8E+GlT3v5Wd8BArjeCvkZ3WP3pBkOc0Bvp5IjK6YBJ34RKAEQnYdv18C
+	 v5ZdGSwolHMtPHiN3eFCymZCHZ5CRfknejMA4FEYFTLa4MrRTsdcthICDV3nAqpbhGdGC
+	 hIpd0HBUe05dQ4Bg3xUo4lPgY1esia9oINcmlfh888ui8vJNw3DU18hzxOcUY22bhww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885918;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FHI8ZoNRtAPtnv4FyDRq35AVwMZlU17IqbPJ3UY9UXg=;
+	b=fN9y9SVM0UXlz/E6Xj7QSzgC4KYmM2JBXMRuSd6LOQNjqhYBtoWB1rWwC8DwZvdnizsb
+	 sZSNrIQeyxkjEqx8TdvlbT3ByFQbIrYWu+jx4nCG420bQOH0ZFb2pvJm82n4u+NjGNcTs
+	 h7Umm7I/vn+vBMU6kl1OvE1Pm7zLgB1gxpXetDxobaU/mn9EasGs7TsA+7ZHEklLjx/kj
+	 iNdd2NBEjwEtB5bS9WmoWgcpmy3fhi6pKxb9V71LWLQ/q1STACGz4Rb7tTpw0U+aoUUZk
+	 eXvu0SUMXKT0h5F8slQkcVY4l7wE2VdoUClynJrkUD7n0oiiwxUKRhEL+NBEYpQMr3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km90dt+C;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9857D606A32F;
-	Thu, 10 Dec 2026 06:57:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB91606A31A;
+	Thu, 10 Dec 2026 06:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGMZA24q
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796885877;
-	b=ebAryyRUwlfOpUny0XFz8LveZv+k6sIiyzDomHff8JMVtopXoToGD6riubDI/y6I9x6+
-	 NrkNtH8P2yH1z0SFA79v4C7LQBvZ/ZScCJ6Gq9VBvUoKXQ0YQh7pzsfMG/SlShneS+WnN
-	 KU23mFjTDaKVhAyU7lnIwVTlKBrx5by43r7jct3smj+PauXfrdXGnJldcYzY3YnTPK07m
-	 9tRxiuG49OQl6LWh5TQsQPaB/zdaQN1WpMvN7ne8SmblQbB1TY6iRSHNlQjXCVBBl+/a+
-	 BeOg76R4IuwjbkvN/cyHLyatO3YtuYrVqfhpdC7a74SK/U2SmsIITDdKfzb3hDSG70A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796885877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SRyAljXahiofXcfWixrnuqIT12Eg+IeqCNlYIgEh/7k=;
-	b=zXEejI+rjT+g0zXRt0aV86Q9gYmtA+DixkgPKsv8CgV4t+zupqYgJXVjkNEfSJX8qpen
-	 lRXv0lNtrjk3o0MCsc6xRv7Sa5FtIRqQ9rh1GkrQW9xadflGcKWT4M4srD1eZaJ3HoCU3
-	 C8ukq9xJtr+GWyrxXTMOiPiFIPPDDba9lpgsJkm5X5XivDO8JI8X/U6+ZxCWLUtKHQbLr
-	 fCe6gzITps/s3iBURhTDb1UEQFe3GSj92YmPg8QEdVWhpG18SV72UJbrvguLkYOIuc1/+
-	 8ewi6gYJcvlx29i7VSIBVomlQLIRDz3H4tNIRtwQKOk/Cr9j6YfkAG8MECHUqcuyXVw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 55BC61F00A04;
-	Thu, 10 Dec 2026 06:57:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km90dt+C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613B01F00A06;
+	Thu, 10 Dec 2026 06:58:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796885877;
-	bh=SRyAljXahiofXcfWixrnuqIT12Eg+IeqCNlYIgEh/7k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jGMZA24qhrnd4FOwce0IAJ6q+JVvJ6l908gJPj75mVmAcPtKBjFzXQ6F0lYGEq98N
-	 lTAhgXpOnNWsLJPq1hfv1tunJh0DIaxI9a0je0x5syadDUa+Ow6Petc0P7z3dcLP1J
-	 vtkaIGuTIyPFIYoBUSjjUUbFq5VsVH5qZtM/qp+5KQleSiYuBYvm8jHI5AovwemUOs
-	 Gs4CjelT/wLAp547kpql1gM/cotjgbraIoaHyXtRcwe9yP84moA93wM22bp4cl8plI
-	 7z+IClpaawWvoeE9lLJlguW5xopoiS4SrG6mDfGQ1z9nqYFBbaFO7bXqZpiD+IzjJ6
-	 5ZSiS+3lioTig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D52AC51E30;
-	Thu, 10 Dec 2026 06:57:55 +0000 (UTC)
-From: Mingjie Shen via B4 Relay <devnull+shen497.purdue.edu@kernel.org>
-Date: Thu, 10 Dec 2026 01:57:05 -0500
-Subject: [PATCH 2/2] clk: ti: Remove the unused TI_CLK_CLKCTRL_COMPAT
- legacy naming
+	s=k20260515; t=1796885917;
+	bh=FHI8ZoNRtAPtnv4FyDRq35AVwMZlU17IqbPJ3UY9UXg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=km90dt+CkZhMg8Y3engnRB3acIODZqjtWJv2v0cSDSQVw6jAVpGf75MxMIypvl2IO
+	 tV36nLUuwr76yMnojT399oGuWNVhzyES8Fvhsvt3ZOmINtkScwj0NRhv6EpOahXrcJ
+	 H0beoVcYL8osSm1JqsR9RMo3rvZ8nP8s+PTyfscV58LCL7GYhicY+A8NuaF4xFUstW
+	 BB22ephjYlrhwL0+Q/l1/JXJegVBNv/QJX4pHfPEtkAw5++093PAKsVeNrKkxmcqoW
+	 ATXmUklGfyRVx9JpSnzuAEuxjT5/P4jAOkZmTTxMjRPqQ6CoLZ8xRt8MUwBCuPWvQC
+	 hEVXy8Qi/3ynA==
+Message-ID: <sashiko-outbox-260366@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 09/14] clk: samsung: exynos8855: add block hsi clock
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Raghav Sharma" <raghav.s@samsung.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210065023.3056582-10-raghav.s@samsung.com>
+References: <20261210065023.3056582-1-raghav.s@samsung.com>
+ <CGME20261210063312epcas5p42c38489349d8732cbcb1c2058a6decf3@epcas5p4.samsung.com>
+ <20261210065023.3056582-10-raghav.s@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,233 +62,111 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-clk-ti-clkctrl-clkdm-oob-v1-2-3f06e4b26fa0@purdue.edu>
-References: <20261210-clk-ti-clkctrl-clkdm-oob-v1-0-3f06e4b26fa0@purdue.edu>
-In-Reply-To: <20261210-clk-ti-clkctrl-clkdm-oob-v1-0-3f06e4b26fa0@purdue.edu>
-To: Tero Kristo <kristo@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Tony Lindgren <tony@atomide.com>
-Cc: linux-omap@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Mingjie Shen <shen497@purdue.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796885875; l=7153;
- i=shen497@purdue.edu; s=20261208; h=from:subject:message-id;
- bh=P0B/3hlahm22MX6J0kl245Uov57smqpDEpA3CpjBrek=;
- b=l3nhRnEt/aqzdYevlcI/lI1Hb4l+nxMynGWQFlsug6RYQIzODiTGNai6KTSEhdj3bV/vmLI1/
- N4ZRotSnyhxCrfWf+O/PgLd1ehmsaXtWImE5nB4zW9CUvwVFObbNsVS
-X-Developer-Key: i=shen497@purdue.edu; a=ed25519;
- pk=rs2rPQlpawFh2T+3EKQj3jd+QRFMHIBWwdxiQd1iiCA=
-X-Endpoint-Received: by B4 Relay for shen497@purdue.edu/20261208 with
- auth_id=1790
-X-Original-From: Mingjie Shen <shen497@purdue.edu>
-Reply-To: shen497@purdue.edu
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 06:58:36 +0000
 
-From: Mingjie Shen <shen497@purdue.edu>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: samsung: exynos8855: CMU_HSI parents bypass CMU_TOP
+  output gates
+- [Medium] clk: samsung: exynos8855: post-init UAF via __init probe and
+  hsi_cmu_info
+--
 
-Commit 255584b13834 ("clk: ti: Stop using legacy clkctrl names for omap4
-and 5") removed the only code that set TI_CLK_CLKCTRL_COMPAT, so the code
-that tests the flag is dead. Remove the flag and that code from
-clkctrl_get_clock_name(), _ti_omap4_clkctrl_setup() and
-ti_dt_clocks_register().
+commit 9ec541c03d89bc76814a035d1feb99515ca67ab3
+Author: Raghav Sharma <raghav.s@samsung.com>
 
-The removed clkdm name code also overflowed its buffer. vsprintf() skips
-the alphanumeric characters after %pOFn, so kasprintf("%pOFnxxx")
-reserved no room for "xxx", and the strcat() of "clkdm" wrote 3 bytes
-past the end.
+clk: samsung: exynos8855: add block hsi clock support
 
-No functional change.
+This commit adds CMU_HSI clock definitions and registers the
+samsung,exynos8855-cmu-hsi compatible in the Exynos8855 clock driver.
 
-Signed-off-by: Mingjie Shen <shen497@purdue.edu>
----
- drivers/clk/ti/clk.c     | 15 +----------
- drivers/clk/ti/clkctrl.c | 68 +++++++++++++-----------------------------------
- include/linux/clk/ti.h   |  1 -
- 3 files changed, 19 insertions(+), 65 deletions(-)
+> diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/c=
+lk-exynos8855.c
+> index a264cd6ddaa84..1524969b27bae 100644
+> --- a/drivers/clk/samsung/clk-exynos8855.c
+> +++ b/drivers/clk/samsung/clk-exynos8855.c
 
-diff --git a/drivers/clk/ti/clk.c b/drivers/clk/ti/clk.c
-index efdb6ab4a5be..de82222ad5a7 100644
---- a/drivers/clk/ti/clk.c
-+++ b/drivers/clk/ti/clk.c
-@@ -156,7 +156,7 @@ static struct device_node *ti_find_clock_provider(const char *name)
- void __init ti_dt_clocks_register(struct ti_dt_clk oclks[])
- {
- 	struct ti_dt_clk *c;
--	struct device_node *node, *parent, *child;
-+	struct device_node *node;
- 	struct clk *clk;
- 	struct of_phandle_args clkspec;
- 	char buf[64];
-@@ -167,9 +167,6 @@ void __init ti_dt_clocks_register(struct ti_dt_clk oclks[])
- 	int ret;
- 	static bool clkctrl_nodes_missing;
- 	static bool has_clkctrl_data;
--	static bool compat_mode;
--
--	compat_mode = ti_clk_get_features()->flags & TI_CLK_CLKCTRL_COMPAT;
- 
- 	for (c = oclks; c->node_name != NULL; c++) {
- 		strcpy(buf, c->node_name);
-@@ -194,16 +191,6 @@ void __init ti_dt_clocks_register(struct ti_dt_clk oclks[])
- 			continue;
- 
- 		node = ti_find_clock_provider(buf);
--		if (num_args && compat_mode) {
--			parent = node;
--			child = of_get_child_by_name(parent, "clock");
--			if (!child)
--				child = of_get_child_by_name(parent, "clk");
--			if (child) {
--				of_node_put(parent);
--				node = child;
--			}
--		}
- 
- 		clkspec.np = node;
- 		clkspec.args_count = num_args;
-diff --git a/drivers/clk/ti/clkctrl.c b/drivers/clk/ti/clkctrl.c
-index 2e4ff9f32803..6eedeb3e4934 100644
---- a/drivers/clk/ti/clkctrl.c
-+++ b/drivers/clk/ti/clkctrl.c
-@@ -250,13 +250,12 @@ static struct clk_hw *_ti_omap4_clkctrl_xlate(struct of_phandle_args *clkspec,
- /* Get clkctrl clock base name based on clkctrl_name or dts node */
- static const char * __init clkctrl_get_clock_name(struct device_node *np,
- 						  const char *clkctrl_name,
--						  int offset, int index,
--						  bool legacy_naming)
-+						  int offset, int index)
- {
- 	char *clock_name;
- 
- 	/* l4per-clkctrl:1234:0 style naming based on clkctrl_name */
--	if (clkctrl_name && !legacy_naming) {
-+	if (clkctrl_name) {
- 		clock_name = kasprintf(GFP_KERNEL, "%s-clkctrl:%04x:%d",
- 				       clkctrl_name, offset, index);
- 		if (!clock_name)
-@@ -267,16 +266,6 @@ static const char * __init clkctrl_get_clock_name(struct device_node *np,
- 		return clock_name;
- 	}
- 
--	/* l4per:1234:0 old style naming based on clkctrl_name */
--	if (clkctrl_name)
--		return kasprintf(GFP_KERNEL, "%s_cm:clk:%04x:%d",
--				 clkctrl_name, offset, index);
--
--	/* l4per_cm:1234:0 old style naming based on parent node name */
--	if (legacy_naming)
--		return kasprintf(GFP_KERNEL, "%pOFn:clk:%04x:%d",
--				 np->parent, offset, index);
--
- 	/* l4per-clkctrl:1234:0 style naming based on node name */
- 	return kasprintf(GFP_KERNEL, "%pOFn:%04x:%d", np, offset, index);
- }
-@@ -293,9 +282,7 @@ _ti_clkctrl_clk_register(struct omap_clkctrl_provider *provider,
- 	struct omap_clkctrl_clk *clkctrl_clk;
- 	int ret = 0;
- 
--	init.name = clkctrl_get_clock_name(node, clkctrl_name, offset, bit,
--					   ti_clk_get_features()->flags &
--					   TI_CLK_CLKCTRL_COMPAT);
-+	init.name = clkctrl_get_clock_name(node, clkctrl_name, offset, bit);
- 
- 	clkctrl_clk = kzalloc_obj(*clkctrl_clk);
- 	if (!init.name || !clkctrl_clk) {
-@@ -516,7 +503,6 @@ static void __init _ti_omap4_clkctrl_setup(struct device_node *node)
- 	struct clk_hw_omap *hw;
- 	struct clk *clk;
- 	struct omap_clkctrl_clk *clkctrl_clk = NULL;
--	bool legacy_naming;
- 	const char *clkctrl_name;
- 	u32 addr;
- 	int ret;
-@@ -585,7 +571,6 @@ static void __init _ti_omap4_clkctrl_setup(struct device_node *node)
- 
- 	provider->base = of_iomap(node, 0);
- 
--	legacy_naming = ti_clk_get_features()->flags & TI_CLK_CLKCTRL_COMPAT;
- 	clkctrl_name = clkctrl_get_name(node);
- 	if (clkctrl_name) {
- 		provider->clkdm_name = kasprintf(GFP_KERNEL,
-@@ -601,39 +586,23 @@ static void __init _ti_omap4_clkctrl_setup(struct device_node *node)
- 	 * The code below can be removed when all clkctrl nodes use domain
- 	 * specific compatible property and standard clock node naming
- 	 */
--	if (legacy_naming) {
--		provider->clkdm_name = kasprintf(GFP_KERNEL, "%pOFnxxx", node->parent);
--		if (!provider->clkdm_name) {
--			kfree(provider);
--			return;
--		}
--
--		/*
--		 * Create default clkdm name, replace _cm from end of parent
--		 * node name with _clkdm
--		 */
--		provider->clkdm_name[strlen(provider->clkdm_name) - 2] = 0;
--	} else {
--		provider->clkdm_name = kasprintf(GFP_KERNEL, "%pOFn", node);
--		if (!provider->clkdm_name) {
--			kfree(provider);
--			return;
--		}
--
--		/*
--		 * Create default clkdm name, replace _clkctrl from end of
--		 * node name with _clkdm. Without the _clkctrl suffix, there
--		 * is no clkdm name.
--		 */
--		if (!strends(provider->clkdm_name, "clkctrl")) {
--			kfree(provider->clkdm_name);
--			provider->clkdm_name = NULL;
--			goto clkdm_found;
--		}
-+	provider->clkdm_name = kasprintf(GFP_KERNEL, "%pOFn", node);
-+	if (!provider->clkdm_name) {
-+		kfree(provider);
-+		return;
-+	}
- 
--		provider->clkdm_name[strlen(provider->clkdm_name) - 7] = 0;
-+	/*
-+	 * Create default clkdm name, replace _clkctrl from end of node name
-+	 * with _clkdm. Without the _clkctrl suffix, there is no clkdm name.
-+	 */
-+	if (!strends(provider->clkdm_name, "clkctrl")) {
-+		kfree(provider->clkdm_name);
-+		provider->clkdm_name = NULL;
-+		goto clkdm_found;
- 	}
- 
-+	provider->clkdm_name[strlen(provider->clkdm_name) - 7] = 0;
- 	strcat(provider->clkdm_name, "clkdm");
- 
- 	/* Replace any dash from the clkdm name with underscore */
-@@ -685,8 +654,7 @@ static void __init _ti_omap4_clkctrl_setup(struct device_node *node)
- 			init.flags |= CLK_SET_RATE_PARENT;
- 
- 		init.name = clkctrl_get_clock_name(node, clkctrl_name,
--						   reg_data->offset, 0,
--						   legacy_naming);
-+						   reg_data->offset, 0);
- 		if (!init.name)
- 			goto cleanup;
- 
-diff --git a/include/linux/clk/ti.h b/include/linux/clk/ti.h
-index 8b29cd7db15c..b5cde3522120 100644
---- a/include/linux/clk/ti.h
-+++ b/include/linux/clk/ti.h
-@@ -305,7 +305,6 @@ struct ti_clk_features {
- #define TI_CLK_DPLL4_DENY_REPROGRAM		BIT(1)
- #define TI_CLK_DISABLE_CLKDM_CONTROL		BIT(2)
- #define TI_CLK_ERRATA_I810			BIT(3)
--#define TI_CLK_CLKCTRL_COMPAT			BIT(4)
- #define TI_CLK_DEVICE_TYPE_GP			BIT(5)
- 
- void ti_clk_setup_features(struct ti_clk_features *features);
+[ ... ]
 
--- 
-2.56.0
+> +/* List of parent clocks for Muxes in CMU_HSI */
+> +PNAME(mout_clkcmu_hsi_noc_user_p) =3D { "oscclk", "dout_clkcmu_hsi_noc" =
+};
+> +PNAME(mout_clkcmu_hsi_ufs_embd_user_p) =3D { "oscclk", "dout_clkcmu_hsi_=
+ufs_embd" };
 
+[Severity: Medium]
+Do these user mux parents bypass the CMU_TOP output gates
+gout_clkcmu_hsi_noc and gout_clkcmu_hsi_ufs_embd?
 
+In CMU_TOP, top_div_clks (dout_clkcmu_hsi_*) and top_gate_clks
+(gout_clkcmu_hsi_*) both parent directly to mout_clkcmu_hsi_* in
+parallel.  That leaves both gates as childless leaf clocks with dead
+CLK_SET_RATE_PARENT flags and without CLK_IGNORE_UNUSED.
+
+If manual clock gating fallback runs (for instance, when a DT node uses
+a reg size other than 0x10000 so samsung_is_auto_capable() returns
+false), clk_disable_unused() disables both gates and cuts off the clock
+supply to CMU_HSI, hanging subsequent HSI and UFS accesses.
+
+Should dout_clkcmu_hsi_* be parented to gout_clkcmu_hsi_* (or, if the
+hardware gates sit after the dividers, should gout_clkcmu_hsi_* be
+parented to dout_clkcmu_hsi_* and used as the CMU_HSI parents)?
+
+[ ... ]
+
+> +static const struct samsung_cmu_info hsi_cmu_info __initconst =3D {
+> +	.mux_clks               =3D hsi_mux_clks,
+> +	.nr_mux_clks            =3D ARRAY_SIZE(hsi_mux_clks),
+> +	.gate_clks              =3D hsi_gate_clks,
+> +	.nr_gate_clks           =3D ARRAY_SIZE(hsi_gate_clks),
+> +	.nr_clk_ids             =3D CLKS_NR_HSI,
+> +	.clk_regs               =3D hsi_clk_regs,
+> +	.nr_clk_regs            =3D ARRAY_SIZE(hsi_clk_regs),
+> +	.sysreg_clk_regs	=3D dcrg_memclk_sysreg,
+> +	.nr_sysreg_clk_regs	=3D ARRAY_SIZE(dcrg_memclk_sysreg),
+> +	.clk_name               =3D "bus",
+> +	.auto_clock_gate        =3D true,
+> +	.gate_dbg_offset        =3D EXYNOS8855_HSI_GATE_DBG_OFFSET,
+> +	.option_offset          =3D CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
+> +	.drcg_offset            =3D EXYNOS8855_DRCG_EN_OFFSET,
+> +	.memclk_offset          =3D EXYNOS8855_MEMCLK_OFFSET,
+> +};
+> +
+>  static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+>  {
+>  	const struct samsung_cmu_info *info;
+> @@ -2207,6 +2379,9 @@ static int __init exynos8855_cmu_probe(struct platf=
+orm_device *pdev)
+> =20
+>  static const struct of_device_id exynos8855_cmu_of_match[] =3D {
+>  	{
+> +		.compatible =3D "samsung,exynos8855-cmu-hsi",
+> +		.data =3D &hsi_cmu_info,
+> +	}, {
+
+[Severity: Medium]
+Can storing __initconst hsi_cmu_info in persistent
+exynos8855_cmu_of_match[] cause a use-after-free after free_initmem()?
+
+exynos8855_cmu_driver is registered with platform_driver_register(),
+which leaves exynos8855_cmu_probe() (__init) and the __initconst
+hsi_cmu_info and clock tables reachable after init memory is freed.
+Setting suppress_bind_attrs =3D true does not block post-init probing.
+
+After boot, adding a samsung,exynos8855-cmu-hsi node via a DT overlay
+(or binding via driver_override and /sys/bus/platform/drivers_probe)
+invokes platform_probe() -> exynos8855_cmu_probe(), executing freed
+.init.text and reading freed .init.rodata.
+
+Additionally, exynos8855_cmu_probe() passes of_device_get_match_data()
+directly to exynos_arm64_register_cmu() without checking for NULL, which
+would cause a NULL pointer dereference if matched via driver_override on
+an unrelated platform device.
+
+Should the probe path and CMU data stay out of __init/__initconst with a
+NULL check on info, or use builtin_platform_driver_probe() after DT
+devices are populated?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210065023.3056=
+582-1-raghav.s@samsung.com?part=3D9
