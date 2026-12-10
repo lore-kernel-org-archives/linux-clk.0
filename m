@@ -1,55 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905798;
-	b=iQeJHbBkD4JYSd6e249KMNBVrhwxBilbZ3xO8NxMw15txpwiir5phlJTp7550dv1zIIn
-	 qzpikXvwlpvRuLOptrn+U6PKyk9DaAV7JF8c73idvdr7V94NTlBzA9FtYKaK0SP3/uDFQ
-	 sRaGZ/+kUfiCBE77jQMqH8hnVmvI/ljxvQBEQyKraddODuKTxRMxQFp1vfwIVqcC0ihOa
-	 5nRuKRHm/yy8+gOKnfL98TjPS9q8QK3vAKByA9y8n+9Fz2SSNAB2LOPlbH8Axmsi5y92A
-	 c2SAiFhoCE0pNmKumFLPgzGoRIXq7gn+V37XuCeY4230IwfEDcZb0Kr4YmFPWQcXFcw==
+	t=1796906742;
+	b=TcLEfDdfHRrY/m4/OtjmK0cnO7XHAWLcRM8Y+04Ye0tjMSsRidz/QaXcPZ3/byilBIk+
+	 MIEIM+vNl6xQN7Q4tDNqHdSk3GUzTPqQ8fl95irRef92qO4mLnONqJ3UFTZAMUgBoQNUq
+	 McqXBKtxpZpOUhlB7Twb/FKAT9+KAftGwhMb6nwjDNUEme/cLaE7+PHw/KJwQezqD5Oc1
+	 EnGUapawv/yW64D6ZoUk+VEioMV2Rrt6CLB5J6fEJaeCIdCQaebxqR/KC/jSClYqPhPqO
+	 Nh0TIxUE47Ro8B3lhpIw42oM5sqMRwupTOdgg2QUjVSbko8uyrI2TvipdIwmJJjOIEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905798;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=g4zcaKmicO7EkAoTlajFaGCSiZklBQn9lahJC98/yc4=;
-	b=wZQG5KBT236GRvXqpgIXblaGDdzm0AD2hw7lduTt748Bwe43uuK7QCxtxpIU/LMoJtr+
-	 gZNAJQ5dpoT6xI+41ZptbChJ9Q4xXsBSxQI5FDAjUQ/d6YXTyGPi+VzlDgBicMfCu0oBP
-	 S1um7ZKFMG6cKzfwUqTK2QKVhJ4so2PzarmX4QGYICnfQfSaMUzWZ6z3Fi9XJ5Do4lwBc
-	 zvTvrjKvMDvzFFR2cVtzOZOTuK9iCSffNYJBFo7ZjNt/K2Ml4hqlm/orOW95uJH1Rdcto
-	 dQ447vhM0XhTgQSW4nnpywTL/Ct2kqc5kzC2OU3bDIOlzkbIr6r/4b/YgczmzokmgTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906742;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=RpV8IpWdLqTN/20z5+X6D7fbINHg9M63wYLOl02tnFc=;
+	b=em1P8HEXiJzqBEGyh+ShcchMoTwsMh1imU8lqu7NQJPdk5TzW24wZ5PeZlMa2zCW95nY
+	 1KVdLu3K3y+eXP8uQZH5rHWtI//oOrWK/JbzCiPO4x2jfIejTuwIUZXnpQzPrSKo3q435
+	 pKVN15ehYJfHklwnNKAX5s/NHoAbT5qP1I0A6BuQPRSJ+bYPLpwyJkLNOvCB7Gtv0QJXz
+	 j52KbQpAEvD9fJBJMXQruTMK3qJLOlPZLwOU+YG+MrOOfsmGiwE75DgzoGbhilyLPp8ly
+	 VgtI++s5V38eQw1byMmRHS5t8iX+Y0Hwy/begVlSefnMbq4NHQcF09pygc8RMhyX6Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLtqAbp7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U+jTNWh0;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC66606A32D
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D51F3606A325
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D51F3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLtqAbp7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EBBB1F00A1F
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:29:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905798;
-	bh=g4zcaKmicO7EkAoTlajFaGCSiZklBQn9lahJC98/yc4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CLtqAbp7HxSDLfMdQepW64xdtCf/xOO+uDbohRZkcFpzzk4fzxCgPDCELnnwBiL0d
-	 tTR+xmppy7/yJtCTYQePwHH4yIKaZqjqgWSkoiPMKKyCjTcJADBoz5xZ0S75Po3ylz
-	 R7RblrsduywVK5a5t52Hbfmf2tm5atuvDOxOFAitXBbx3J1tTUWinCO1g+SojfI5K/
-	 ih/dKDijx2qSnNaZTFxfon3UzBJJpG5mYTTC6JDJ51lysOmsPKi+Z4MIn0XvPYEDSW
-	 O+Xd2npgKPNVhNKIRDNUHvrm0xPqgjsmHozKj2Dq85t/5QJIcbrBoFWfdEJGFni2Ij
-	 NzGMKKrXgS+eg==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso6310721fa.3
-        for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 04:29:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGMo3+PDgtQ2wpwmOVEDq50ocVAq0m4xSMACfi0vplzEEqKAZFkO4U3Ro18P/y7sao2AHiTqzcF1aQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiCNxOvhl5ImJMAJrvrxtzpXPTEKHLNrdUhj1ByjJV0E+pIEGq
-	irpeGikZX75rDRi1PA7NQ+OZSM0joNOvsfv+Wx7nN8m5LGHLqul5QYQyS4ECne6yjgXezuS3ZU5
-	FAJ4VBaSXXNAGa6Ml0RfyVjiGsfP37y8=
-X-Received: by 2002:a05:6512:b9b:b0:5c3:80c9:2b91 with SMTP id
- 2adb3069b0e04-5c3b4bfc43cmr1637578e87.54.1796905796754; Thu, 10 Dec 2026
- 04:29:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U+jTNWh0
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a3788;
+	Thu, 10 Dec 2026 20:45:37 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: peng.fan@oss.nxp.com
+Cc: abelvesa@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	m202171776@hust.edu.cn,
+	dzm91@hust.edu.cn,
+	lyx2022@hust.edu.cn,
+	zero12113@hust.edu.cn,
+	mr.bossman075@gmail.com,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/2] clk: imx: Manage the OF clock providers for i.MX8M and i.MX93
+Date: Thu, 10 Dec 2026 20:45:36 +0800
+Message-ID: <20261210124536.151416-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130032042.109355-1-peng.fan@oss.nxp.com>
+References: <20261128-f81b700d6c-u08-1@mail.sdu.edu.cn> <20261130032042.109355-1-peng.fan@oss.nxp.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,39 +71,26 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
- <179683320689.90236.9542022765678895560.b4-ty@b4> <20261209162359.GP12361@kernel.org>
-In-Reply-To: <20261209162359.GP12361@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:29:43 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn+Zhm_7ujwuraFkKNjYDf4KUfm=xYY87zhv-09at1BQQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p4Uqhh2dzKSvITJuTwVkAf42dms_B7jy_1-flzKTjuoVCMa9EZoISAA4c
-Message-ID: <CAD++jLn+Zhm_7ujwuraFkKNjYDf4KUfm=xYY87zhv-09at1BQQ@mail.gmail.com>
-Subject: Re: [PATCH v6 0/6] BCMBCA PMB power, clock, reset and hardware
- monitoring support
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Rafal Milecki <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25ffcddf103a1kunm593e4e95933e2
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHhlDVh4eGk0fTh8dQ0lJSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=U+jTNWh01PIF85fiZTopgYqn9rrQSC8FErMdFQj8fLioZbOpOBo9rnrBIcRQhnQ3VTYir+2kBFeXgkIJ23bH9PJ3xVQd97WNsrzB0zMHc5zf5n0iKY10xVtoHyo3wtYZk55w7o+9Qo1TLH+eBINNlZ3Yn+Hb8XvCtyYzzIEevE0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=RpV8IpWdLqTN/20z5+X6D7fbINHg9M63wYLOl02tnFc=;
+	h=date:mime-version:subject:message-id:from;
 
-On Wed, Dec 9, 2026 at 5:24=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+Hi Peng,
 
-> > Applied, thanks!
-(...)
-> Sent for build testing.  When all is clear, I'll send out the PR.
+Thanks for the review. I shouldn't have assumed that runtime
+unload was supported just because a driver can be modular.
 
-Thanks a lot Lee, really appreciated!
+Would you prefer to prevent manual unbind on these controllers
+and leave the provider registration alone? If that's the intended
+behaviour, I'll take that direction for v2.
 
-Yours,
-Linus Walleij
+Thanks,
+Guangshuo
