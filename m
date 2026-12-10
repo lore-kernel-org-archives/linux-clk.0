@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885763;
-	b=4F9GCi9kdRH3UtlHoglD3CYyG8KpSywGWO9DoS222hsuqMHL+NllBta75/S9begBlbRm
-	 0bjkVCwVUwBNM8y6KsnwvfMq/7PYUAkMFY2pW7/SQmGtLIVH5O6JtpXrNYA4UqFvd/ru4
-	 miu6/3A3yRs65YCnCV0bY69hZ9HJASoeet3Aokt4hedjgYBxhYwZWGoSjPI4gnvSQ0RsB
-	 EzwJnuQyPD/kZW9F5lD0POiP5mqHcqG8vxs4hseLKNv0xCM53WJhRhHPAo2cZiSTKkA0f
-	 f90NM5BCHEghj1QGQWnkzYqG7PzfOWsQeEw0qWXctWux5eddo5WOfZGhfRMH8zv2y7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885763;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SHHTvPEA+fwTEooKUJPFSm1aCSxLu8vHx+ZO9V5rk40=;
-	b=bF3k9OboKVkXud1SYaZp4a/oafeI9hXeA4DIElFHfS9P9UpEaRbImaPqgXBKCXLcB+zt
-	 j6LYUtf6R2P8KIzCI8ULRMu4uRHs6fc0u6vnsBsy7eGOuYWql1cpJd/8KmVEk5FZLpv7C
-	 3TIh7OLKAB8dGt+W3cZlnBcgyG2wYU44667eKPsxWZ1rac1yo2rcpX4WdoqmCsR6DAHvZ
-	 1bRdMj8h3GVooXU6m43kGo1tgW3wJhxCDhz79tX4FToUa0r4+cufi+gpQHfnQv4m7I0OV
-	 WN6wH2+7d6wE/zJlInS+GcPgsiI7K9H77aqqgAAY9mtVZ5De9ld6C+ZS0L3C1AngpsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jj5qKWUV;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796885877;
+	b=ssaMcO7VYgfrZsWRFy0BoeXxp1zO6mZQ/CSZpIMEB5Wzfbfee+ONaZKG7fTRR0ijz/mK
+	 CZB++20qBqyIdU1UOV7ptA9MUV7hPLbDrGmdH6hhelMn8iqP3KHBwduTBBcUp4FFvmr8E
+	 PVwcOuxXI3PHr2MsBxTuYzSn6wYV+pgeTCLNY86JYTn8JvzYc1bdbrf+xknEIWsYwxqzM
+	 SnaPWXLths7PNsC1MPRNRsmh0pTxroyTd4tu0KlbiKwqYQ/B+1vQFK0m9in2x6GvksNZr
+	 ch0HZodPEDeQo+kwvKPlyN4KUWgqu5ee+olQCQbY49V14Dp/LGkuvodnBCTmzMg5J8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885877;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nmBAEvsQikbNWe1qu+be0yF6/ZiwIf2IDYoZUhtGz5E=;
+	b=iDNAuQbn17ZKChck6yt5CnLxa4QVh8MvGULz55ejcaWKt6R7Rvl507CGlREhzsOjXVK9
+	 7C40o59FYJ5tSvjQvfnW/uWUUdUhTlxrC0RTbfVYGrMBndTQJzHI8EIZWGSDQH0uUmozD
+	 XudBeQTeIpGkUNoa8MjrSrZ9fxvVgHmwTwy6HcG6x1vB5fbBRks1IOKFOsQNy+ffRa4Vi
+	 L9prcd4SOx5eB65ccL4jty7QI4wMu2M40ejOEGLEYsNlPZNdHoiwErKeS3rgyyM6UFmKe
+	 8l6KI9DT6Zm9xQUrJjzUAxBk/Df3Vx4GyY39k3FvxzYE93LEr6X8n16BoqGA4H4HCyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Th/wMNq+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80095606A31A;
-	Thu, 10 Dec 2026 06:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9AF606A31D;
+	Thu, 10 Dec 2026 06:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jj5qKWUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBD581F00936;
-	Thu, 10 Dec 2026 06:56:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th/wMNq+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796885876;
+	b=CpLpfi+/W56uEiiMAuFYNbHMYnUl60aVfBu3bVy5gAlf7hiZJONkFL68TmqQIlRfLiLR
+	 exEi/i5/JuO068oIeQCiwDqItO5bn5nAP2TUfB9edNib+gKpXDfQ7lnGdp1bcRdYD0ywC
+	 jHl28Flvssbz4TwXFQsdI9OnVsy6WEyet/6XTaCed2AvCkGrC/lrmwk+7wZCErg/g5qwQ
+	 9KgVr4h2CknY+ZExMIpyqEZq+DxRuU6bG4raUE3Am+27Se1hLy8a7Ti0o5kndvdjtByyn
+	 C1xf6sVzzfAiLm8htuVRCFsg6ouHogLiK8WxznNf85ej6sVXw4Ri7L8IxQRSBDcyVdw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796885876;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nmBAEvsQikbNWe1qu+be0yF6/ZiwIf2IDYoZUhtGz5E=;
+	b=nqxmPslcXZtUecHhMDjs5woqM8oXBFs6kwE/w3C516PW8D+E7pTJR/hsWu5jBPcRlAyB
+	 fBAQaJrpZGGW6f7oEiHXzdJLnApHtF/dgld6Ls8qaIh0AFO9wxj6xWD7+HXUK+VHlF7Qf
+	 ALIn8hhCf/4xutV8hbGDaK2D0TygjRL5zp6U71y/i2GKhrpj6QXiJKSYLI+YDMxGV+WPC
+	 yco9ba8FBpbbtcXEqFBnadWXG7HHmeUVnMv2/tqRMMCGCwvj0eNDL2wYrMNnHWvTS6aWH
+	 3TaqnZpVlNDuu5j4uU0MtFcR+YPQsM2n9nTHKk9cHjgNSqzyHJwudcYHkqSRQmFBV6A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 29F9D1F00936;
+	Thu, 10 Dec 2026 06:57:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796885763;
-	bh=SHHTvPEA+fwTEooKUJPFSm1aCSxLu8vHx+ZO9V5rk40=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jj5qKWUVHe1eB43i7MAvXETstQtZvi5ktahkdL+xerexnMnquGpwTWbvxKMnSJ+kJ
-	 o9du7j3uLPHf5DUnJh0Kd6x1R1j+NIGS6hm6wBloH5N5dUje2eOYpubwQhpXMa1fY0
-	 fTC6oW47focVwRIuDVAWdrqNngseVXNSsld+iIMGNxt3PHmt8B4nc5WbboZXQrXPOx
-	 ABfcO7fvpGlfsQfiGyaNwYl8lOnbmx6v8mV+nekvGBGnlV3wGmuM2kjg83OlqEMQAU
-	 FP/UvXPihKlCoDxFP7FYDu3vOPnVMg/PFXHnsTR8bDuVxFDV08fk2w4fD5d2LeZMzB
-	 VswJB0osWXA2g==
-Message-ID: <sashiko-outbox-260361@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/14] clk: samsung: exynos8855: add block usb clock
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Raghav Sharma" <raghav.s@samsung.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210065023.3056582-11-raghav.s@samsung.com>
-References: <20261210065023.3056582-1-raghav.s@samsung.com>
- <CGME20261210063315epcas5p35554bcfa7b71c28addbb8a3af48ea8e9@epcas5p3.samsung.com>
- <20261210065023.3056582-11-raghav.s@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796885876;
+	bh=nmBAEvsQikbNWe1qu+be0yF6/ZiwIf2IDYoZUhtGz5E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Th/wMNq+hc9KomYSbY3C+4G4tO6W1FZS7JdoxEkmHKKC3AITVIgB8Kzt0NSNJ4p9v
+	 iaGpn59jBaoSq5oMqbpw9BKY1F9CPC56NzBE2UpCDqt+Gq2AFVkSFMBHGXtRkmZDxY
+	 FzNRFh+I3Cko27+j+N06Bg3hu9zBLVPiBV2kw9vD5/lVj8cFbZjA/bs6F/N1RFEwV6
+	 A3sMBrbD0ozwsfotgsOUjkiuwFlZjmIXOk/DJpovzEPoI+m4FYJn10xlO5XW8gj1Mi
+	 VEXrboP6r0MT/jfMfgIuNEUFsCKT/5OAvYRKEgve3NgzuxaQ6IaUq28GNHCmnnUGJ1
+	 l9FtP6ugzfM2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AAAAC51E19;
+	Thu, 10 Dec 2026 06:57:55 +0000 (UTC)
+From: Mingjie Shen via B4 Relay <devnull+shen497.purdue.edu@kernel.org>
+Date: Thu, 10 Dec 2026 01:57:04 -0500
+Subject: [PATCH 1/2] clk: ti: clkctrl: Fix the out-of-bounds write in the
+ default clkdm name
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,59 +83,85 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:56:02 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-clk-ti-clkctrl-clkdm-oob-v1-1-3f06e4b26fa0@purdue.edu>
+References: <20261210-clk-ti-clkctrl-clkdm-oob-v1-0-3f06e4b26fa0@purdue.edu>
+In-Reply-To: <20261210-clk-ti-clkctrl-clkdm-oob-v1-0-3f06e4b26fa0@purdue.edu>
+To: Tero Kristo <kristo@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Tony Lindgren <tony@atomide.com>
+Cc: linux-omap@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mingjie Shen <shen497@purdue.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796885875; l=2102;
+ i=shen497@purdue.edu; s=20261208; h=from:subject:message-id;
+ bh=M5oxxQF/B6dEG4Gc6zOGB/62N1MHixfEdk0L+SNeSY0=;
+ b=aaiLq+W9QVy3/9mJgCnciRVQOgnkr772rugU5ZnoQo6rk8shbuzeGotSYu7GM79sXQyMdGltD
+ DRX11oW9uVPB/ZGlHrMRRujq7zNlBaYA0hX0YgaE1h3Ug1+ZbgLYFgB
+X-Developer-Key: i=shen497@purdue.edu; a=ed25519;
+ pk=rs2rPQlpawFh2T+3EKQj3jd+QRFMHIBWwdxiQd1iiCA=
+X-Endpoint-Received: by B4 Relay for shen497@purdue.edu/20261208 with
+ auth_id=1790
+X-Original-From: Mingjie Shen <shen497@purdue.edu>
+Reply-To: shen497@purdue.edu
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: samsung: exynos8855: CMU_USB parents bypass CMU_TOP
-  output gates
---
+From: Mingjie Shen <shen497@purdue.edu>
 
-commit aeda887246129a7f122300378247da4312da2bda
-Author: Raghav Sharma <raghav.s@samsung.com>
+A clkctrl node with neither clock-output-names nor a ti,clkctrl-<name>
+compatible gets its clkdm name from its node name.
+_ti_omap4_clkctrl_setup() replaces the clkctrl suffix of the node name
+with clkdm:
 
-clk: samsung: exynos8855: add block usb clock support
+	provider->clkdm_name[strlen(provider->clkdm_name) - 7] = 0;
+	...
+	strcat(provider->clkdm_name, "clkdm");
 
-This commit adds CMU_USB clock definitions and registers the
-samsung,exynos8855-cmu-usb compatible in the Exynos8855 clock driver.
+It does not check that the node name ends with clkctrl. For a node name
+shorter than 7 characters, strlen() - 7 wraps around, and the zero byte
+is written before the clkdm_name array. strcat() then writes past its
+end.
 
-> diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/c=
-lk-exynos8855.c
-> index 1524969b27bae..4f9edfc55f3e1 100644
-> --- a/drivers/clk/samsung/clk-exynos8855.c
-> +++ b/drivers/clk/samsung/clk-exynos8855.c
+The dm814x and dm816x clkctrl nodes are named clk and have taken this
+path since commit 255584b13834 ("clk: ti: Stop using legacy clkctrl
+names for omap4 and 5") stopped setting TI_CLK_CLKCTRL_COMPAT for them.
+For each of them, the zero lands 4 bytes before the 4-byte buffer, and
+strcat() writes 5 bytes past its end. The resulting clkdm name clkclkdm
+matches no clockdomain, so their clocks get no clockdomain.
 
-[ ... ]
+Give a node whose name does not end with clkctrl no clkdm name.
+omap2_init_clk_clkdm() skips the clocks without one, so the clocks of
+the dm814x and dm816x nodes named clk still get no clockdomain.
 
-> +/* List of parent clocks for Muxes in CMU_USB */
-> +PNAME(mout_clkcmu_usb_noc_user_p) =3D { "oscclk", "dout_clkcmu_usb_noc" =
-};
-> +PNAME(mout_clkcmu_usb_usb20drd_user_p) =3D { "oscclk", "dout_clkcmu_usb_=
-usb20drd" };
-> +PNAME(mout_clk_usb_usb20drd_p) =3D { "oscclk_usb_link", "mout_clkcmu_usb=
-_usb20drd_user" };
+Fixes: 255584b13834 ("clk: ti: Stop using legacy clkctrl names for omap4 and 5")
+Signed-off-by: Mingjie Shen <shen497@purdue.edu>
+---
+ drivers/clk/ti/clkctrl.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-[Severity: Medium]
-Do dout_clkcmu_usb_noc and dout_clkcmu_usb_usb20drd bypass the CMU_TOP
-output gates gout_clkcmu_usb_noc and gout_clkcmu_usb_usb20drd?
+diff --git a/drivers/clk/ti/clkctrl.c b/drivers/clk/ti/clkctrl.c
+index f779906cc8ef..2e4ff9f32803 100644
+--- a/drivers/clk/ti/clkctrl.c
++++ b/drivers/clk/ti/clkctrl.c
+@@ -622,8 +622,15 @@ static void __init _ti_omap4_clkctrl_setup(struct device_node *node)
+ 
+ 		/*
+ 		 * Create default clkdm name, replace _clkctrl from end of
+-		 * node name with _clkdm
++		 * node name with _clkdm. Without the _clkctrl suffix, there
++		 * is no clkdm name.
+ 		 */
++		if (!strends(provider->clkdm_name, "clkctrl")) {
++			kfree(provider->clkdm_name);
++			provider->clkdm_name = NULL;
++			goto clkdm_found;
++		}
++
+ 		provider->clkdm_name[strlen(provider->clkdm_name) - 7] = 0;
+ 	}
+ 
 
-In top_div_clks, both dividers parent directly to mout_clkcmu_usb_noc and
-mout_clkcmu_usb_usb20drd instead of gout_clkcmu_usb_noc and
-gout_clkcmu_usb_usb20drd.  That leaves both gates in top_gate_clks as
-childless leaves with no CLK_IGNORE_UNUSED or CLK_IS_CRITICAL flag.
+-- 
+2.56.0
 
-When CMU_TOP runs in manual gating mode (for example, if a DT reg size
-other than 0x10000 makes samsung_is_auto_capable() return false),
-exynos_arm64_init_clocks() switches those gates to manual control.
 
-Because enabling CMU_USB clocks never enables those gates,
-clk_disable_unused() turns both off at late_initcall_sync, cutting off
-CMU_USB supply clocks and hanging later USB accesses.
-
-Parenting dout_clkcmu_usb_noc and dout_clkcmu_usb_usb20drd to their
-respective gout_clkcmu_usb_* gates, matching the mout -> gout -> dout
-chain in clk-gs101.c, would keep both gates in the clock path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210065023.3056=
-582-1-raghav.s@samsung.com?part=3D10
