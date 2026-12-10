@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928520;
-	b=k+tZyC6iV+bwc0ufJ3M/7/RS340wv/4IZshgHw+Bwh4wHf1q5wgzmBQCSwiqc6w0nkZt
-	 bHB8U9kARY3gZzLyfCptVd1fLJ2DgqeI/hkIo5zs19EKf57u+3TmlN2x9Q3iFDGcI4XZj
-	 rDvYFB8uz9WenPZA1ZAkXvFxn59rE9912MhHFElvcV+KHLXiYQWLwvJe5mHdT60ndYZC5
-	 IhJ9P01PBGIejexWhf/15erftQdRdlKyvtKS7CSGxNMCGtbMYJJCuIKqNT99DT2pFT2nN
-	 spCvik+HTWRs1PH3hVcyy6aknNQRX3AcSS238k0/7TloMVYJO58khZIZaLYkStnVgwg==
+	t=1796928881;
+	b=rWvUa0PHux+pEQkNq11XrqUuXsH6xpQuoz/b5XUisRhs1ttrdycLCNE1emC0Wt2Md6lT
+	 A09+JERnJsabeWGdrrx5PSCl+SX8ajWdtEiFzqclhNi4IoDQwqbsCoYIPZsw1d+SG0+Km
+	 qq9Ulv2lB5731Nc5WF0Igql1p5SnfSj53ZNvbCCB8Q4J8Layi/EUkGVzmlAvLJEwgCmnk
+	 QO4z/HGNzsbMxPFIlt5/smJAhjSysDSFJNeJTIBT5aZvd0PrdLNdTaddxPrXqMyqDTmri
+	 YwibtZBgUvC/gtYZfOZ2QG16/bi52/uniaZgfzA1logTnbWyA8U4uGKmrF4RI70+eyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928881;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UDqWi9yPlM2xzg8zvyOdSiHEMTEcqrxdHs4TXdlY20w=;
-	b=jp5a9HqqcrIp024ORGXK+C0CxSC2ELJ+Nz3fElJv79ypLa3uE1ZP4DBHIzv1+6WIfKZa
-	 EuPOPWt/Ee899gP26M7WpDsC/SNn8V7r8K8c0Qe4mNBbVL7OVzagZsNEjSE/HVObsYzXK
-	 AVeQJC510SRaVMUi9zjeeuWmc5TPsA1c5I51cIgOjV2/y460o9oE+kuTbdIZB+vOI5WEy
-	 6+PiXv2ntMkSAgYsBTQ3OvhgLEhCjk6l+WhDPf8G6jLGrQpA5Kp537KOrtjT/qtyHV+83
-	 8l/gbLGfCq7JaSfpj14WAPbuhNHKW/qKSPv5JCtp/NnA4CoulZJMQiVimXLfaS/EYZw==
+	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=;
+	b=McGFOrzKBf2qk6d8SER+zweIhGFj+sKBNrCKKurm+HNebAxLtyy+vXyU2OKom4z0hGGd
+	 BFh66dZloL7I4+vHIpOfrfsYP/bcR7TS+LElrRIi4miks5YpZOXnPi3eYUcP/H4hHFcco
+	 jpsOZWF8JQjaf2LdKIv+N91wEMqRuS6kAXePuWKocqpgUsShE2B4drBkm6P+FFfTTynbM
+	 cR4h3yIqEx8ITj0m/OdFxBVu+At02iM0+LN8ZmBP6V9uwoayixp3fkzbnU01kM9Im9hab
+	 ZQu6V7pbu0HBUzGSN+0py+6HXjNmEUqbE7KJKW2kkaGKVEB/OFotRWRhqnFRg7izR4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVvxI7Vp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maqrMVaF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B83606A31D;
-	Thu, 10 Dec 2026 18:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43648606A31A;
+	Thu, 10 Dec 2026 18:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVvxI7Vp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0A41F0092B;
-	Thu, 10 Dec 2026 18:48:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maqrMVaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3431F0092B;
+	Thu, 10 Dec 2026 18:54:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928520;
-	bh=UDqWi9yPlM2xzg8zvyOdSiHEMTEcqrxdHs4TXdlY20w=;
+	s=k20260515; t=1796928880;
+	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UVvxI7VpCdfQrr20b5Ma5VLvrCBnM4CXxOqkDzddixc1FZwQvWvvFNWS246Tc0sE/
-	 guZIm9wVYvfWL4xohaaUVsUxhvb73ssnwzKY2j75HVre54DQTQljLeBjnJhzF864qK
-	 I+J7l2nLicxDPTP1YhD7yvLs6tKL00ilWfU6CiCpdJXX1NOv1lIr3rue8givXuOVDD
-	 bs+sj+WDntfUdXPr8qDBa4hogxQ7b2NXYY992FFevViqgXXatk6PSHCGK57+xXS/HC
-	 guC7KetMsL389awCB2ePeGi1vzNZNA8gFJdc0V3oDOoCBUH563Gtv/BMzgV32kMcFO
-	 9aUNzmesgsa7A==
-Date: Thu, 10 Dec 2026 18:48:36 +0000
+	b=maqrMVaF3XO9wZfz0UEz/G1jLWRMgiEG7Pqe3vX7tO/8FOoBef2vCTazaB8YWgJBh
+	 EjzqjAadozO2Ivc5+5l2G34zyP6yXaY69RQiNvDCtYYUF+kqsuNThn6N4WIAz3zLPb
+	 6nUUYsJjhVU761m8oEGY8r7MZyYSDYehpEBmZY8a8eS7yzDaQDRePRLYrwUpJmLOrr
+	 AXI1jjTVAx3ysOjy0z10RzN1T79F677gk+J/hbbRRKIKrJysn/aJABTlLjGGRrtiCq
+	 EtiVLzjA8fgzt+Ipeua5wA+mBUWf6F4VjkBuRWoPgs/vSW9tbKjkMQu2sv2JdKhykl
+	 F13Ih+e7lx8qA==
+Date: Thu, 10 Dec 2026 18:54:36 +0000
 From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+To: Emfox Zhou <emfox@debian.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jun Chang <jun.chang@metanoia-comm.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: clock: add Metanoia MT2824 PLL
-Message-ID: <20261210-nuclear-tipoff-bc3d2d2c0667@spud>
-References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
- <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
+Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
+Message-ID: <20261210-aviation-catcall-6e911dcccdd3@spud>
+References: <20261210082710.7-1-emfox@debian.org>
+ <20261210082710.7-2-emfox@debian.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -66,146 +65,151 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5h0WTDgZI9FwI3gJ"
+	protocol="application/pgp-signature"; boundary="Yr3tf83WmYOnmqGd"
 Content-Disposition: inline
-In-Reply-To: <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
+In-Reply-To: <20261210082710.7-2-emfox@debian.org>
 
---5h0WTDgZI9FwI3gJ
-Content-Type: text/plain; charset=iso-8859-1
+--Yr3tf83WmYOnmqGd
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 11:57:32AM +0100, Beno=EEt Monin wrote:
-> Document the MT2824 PLL clock controller. It takes the external
-> reference clock and generates the platform clocks (pclk, pclk/2,
-> pclk/4, and the PLL out3 clock). The rates are programmed by the boot
-> firmware and are read-only from Linux.
+On Thu, Dec 10, 2026 at 04:27:09PM +0800, Emfox Zhou wrote:
+> The eMMC PLL on the MStar M7642 (MediaTek MT9652) has no continuous
+> frequency control: it is programmed from a table of sixteen enumerated
+> settings, each an integer part, a 16-bit fractional part and a post
+> divider.
 >=20
-> Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
+> The gate is not part of the PLL block but lives in CLKGEN0, hence the two
+> register ranges.
+>=20
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 > ---
->  .../bindings/clock/metanoia,mt2824-pll.yaml        | 55 ++++++++++++++++=
-++++++
->  include/dt-bindings/clock/metanoia,mt2824-pll.h    | 16 +++++++
->  2 files changed, 71 insertions(+)
+>  .../bindings/clock/mstar,m7642-emmc-pll.yaml  | 71 +++++++++++++++++++
+>  MAINTAINERS                                   |  1 +
+>  2 files changed, 72 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/clock/mstar,m7642-e=
+mmc-pll.yaml
 >=20
-> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.=
-yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+> diff --git a/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll=
+=2Eyaml b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
 > new file mode 100644
-> index 000000000000..83ad8a08fa20
+> index 000000000000..03da95b40ba7
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
-> @@ -0,0 +1,55 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +++ b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+> @@ -0,0 +1,71 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 > +%YAML 1.2
 > +---
-> +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-pll.yaml#
+> +$id: http://devicetree.org/schemas/clock/mstar,m7642-emmc-pll.yaml#
 > +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +title: Metanoia MT2824 PLL Clock Controller
+> +title: MStar M7642 eMMC PLL
 > +
 > +maintainers:
-> +  - Jun Chang <jun.chang@metanoia-comm.com>
+> +  - Emfox Zhou <emfox@debian.org>
 > +
 > +description: |
-> +  The MT2824 PLL block generates the platform clocks from the external
-> +  reference: pclk, pclk/2, pclk/4 and pll-out3.
+> +  The eMMC PLL on the MStar M7642 (sold by MediaTek as the MT9652).
 > +
-> +  The clock rates are read-only; the boot firmware programs the PLL.
-
-Then it is probably not read only? E.g. if there was firmware using this
-devicetree node the statement here would be false.
-
+> +  The block has no continuous frequency control: it is programmed from a
+> +  table of enumerated settings, each an integer part, a 16-bit fractional
+> +  part and a post divider.  Only the rates present in that table are
+> +  accepted by the driver.
 > +
 > +properties:
 > +  compatible:
-> +    const: metanoia,mt2824-pll
+> +    const: mstar,m7642-emmc-pll
 > +
 > +  reg:
-> +    maxItems: 1
+> +    items:
+> +      - description: eMMC PLL programming registers
+> +      - description: clock gate for the eMMC PLL in CLKGEN0
+> +
+> +  reg-names:
+> +    items:
+> +      - const: pll
+> +      - const: gate
 > +
 > +  clocks:
-> +    maxItems: 1
-> +    description: external reference clock.
+> +    items:
+> +      - description: reference oscillator the PLL multiplies
 > +
-> +  '#clock-cells':
-> +    const: 1
-> +    description:
-> +      See <dt-bindings/clock/metanoia,mt2824-pll.h> for the valid indice=
-s.
+> +  clock-names:
+> +    items:
+> +      - const: ref
+> +
+> +  "#clock-cells":
+> +    const: 0
 > +
 > +required:
 > +  - compatible
 > +  - reg
+> +  - reg-names
 > +  - clocks
-> +  - '#clock-cells'
+> +  - clock-names
+> +  - "#clock-cells"
 > +
 > +additionalProperties: false
 > +
 > +examples:
 > +  - |
-> +    ext_clk: ext-clk {
+> +    xtal: oscillator {
 > +        compatible =3D "fixed-clock";
 > +        #clock-cells =3D <0>;
-> +        clock-frequency =3D <20000000>;
+> +        clock-frequency =3D <12000000>;
 > +    };
 
-Drop this node, the tooling will falsify providers.
+Please drop the provider node, the tooling will falsify one for you.
 
 > +
-> +    clock-controller@10040000 {
-> +        compatible =3D "metanoia,mt2824-pll";
-> +        reg =3D <0x10040000 0x20>;
-> +        clocks =3D <&ext_clk>;
-> +        #clock-cells =3D <1>;
-> +    };
-> diff --git a/include/dt-bindings/clock/metanoia,mt2824-pll.h b/include/dt=
--bindings/clock/metanoia,mt2824-pll.h
-> new file mode 100644
-> index 000000000000..2abe657eff4d
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/metanoia,mt2824-pll.h
-> @@ -0,0 +1,16 @@
-> +/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
-> +/*
-> + * Copyright (C) 2026 Metanoia Communications Inc.
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
-> +#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
-> +
-> +#define MT2824_PLL_PCLK		0
-> +#define MT2824_PLL_PCLK_DIV2	1
-> +#define MT2824_PLL_PCLK_DIV4	2
-> +#define MT2824_PLL_OUT3		3
-> +
+> +    emmc-pll@1f247e00 {
+> +        compatible =3D "mstar,m7642-emmc-pll";
+> +        reg =3D <0x1f247e00 0x100>, <0x1f201790 0x4>;
 
-> +#define MT2824_PLL_NR_CLKS	4
+This looks wrong, probably the "gate" register region should actually be
+a reference to some other syscon.
 
-Drop this, it does not belong in a binding.
+Additionally, perhaps the whole model here is wrong and instead of
+having one clock, you actually have two: the pll itself and the gate.
+
+Given the name of the region the gate is in, I find that to be probable.
 
 pw-bot: changes-requested
 
 Thanks,
 Conor.
 
-> +
-> +#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H */
+> +        reg-names =3D "pll", "gate";
+> +        clocks =3D <&xtal>;
+> +        clock-names =3D "ref";
+> +        #clock-cells =3D <0>;
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2f49dfb82fa2..4cc274b02d8b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -3328,6 +3328,7 @@ S:	Maintained
+>  W:	http://linux-chenxing.org/
+>  T:	git https://github.com/linux-chenxing/linux.git
+>  F:	Documentation/devicetree/bindings/arm/mstar/*
+> +F:	Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+>  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
+>  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
+>  F:	arch/arm/boot/dts/sigmastar/
 >=20
-> --=20
-> 2.56.1
->=20
+> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 
---5h0WTDgZI9FwI3gJ
+--Yr3tf83WmYOnmqGd
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr0AwAKCRB4tDGHoIJi
-0sCuAP42mYskG8AxMUYMo6XvHDk//DZEomcYf24UizeXY8n4NgEA1hFc1NPmHxUx
-aHFLNLLab6heKEd8EU0DbcSspxw0tQg=
-=MSj3
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr1bAAKCRB4tDGHoIJi
+0kC8AQDwp8ijFWsBwCGzfsKqcsnhnPRxIc4v64b5/B1FBz8RSgEAlgIa15WeD+WR
+DMCPXLxKV7aog6vchjA4d+VUVRsVRwc=
+=Zwbb
 -----END PGP SIGNATURE-----
 
---5h0WTDgZI9FwI3gJ--
+--Yr3tf83WmYOnmqGd--
