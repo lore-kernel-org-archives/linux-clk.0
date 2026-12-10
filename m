@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907008;
-	b=endeFQE76l4ho+k6i2aAsid0UbcmmBhr6142xO7lk1YAR09TgZN3PPoJQpkxsakTDyod
-	 NZ5EcvwXNl81LQ5SdDsE7cb8ICncfESdGc4S5an79uwF6YoJLkiGOp7/e4ohZQmDeNgZ0
-	 9oTFqzINVatT+9vkPiJKZW+mkdEmsOUdLEOcu2OXmNY2UOZY+duIQPyNC80/DrbdZ7eTn
-	 E7fzTbZs9pVHlCnAtqCfDqiJuGd+5zWh9qJqC+X967ER7BhlBCw6gCKnx8GsfVX1QZtHN
-	 7eFHxtv3C2/fSy3CAqh4NEO7OpDAWXVeKI1Yyb58PN5lw/PxOiyMVM6ttRWDujt2sVg==
+	t=1796907038;
+	b=a2OZI8mEHvcMqcpox4PafT5AwquPOePctGA/xKveK8Bq144Cvg6NF+5bf4qyi5kC1wxf
+	 kLr5YTE9AHhQmS32aOqt7uHOBqhJYGwFfPuEmJCRyRjTo5elaITdVk5eGFE/R/U8gYq7C
+	 Srq+9MFIn2wm3fLE4JxRx/asfUG3EQN3G6ok5YyBfB7/LUGEwIxm7SU1QGOaoyohXrWs/
+	 NvjuEVG8nE+p/Tdccs5QqDjE90BC5/BPxRP+cfkKDy8mXodH07/VO+lVOP+PS6TlAMWvM
+	 0WjTNxHVUSRtZgAlpsu6CN0SBQenn0ZXkRswivifmgSs/YGEIxvr9YqgEYOZvjRHGoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907008;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=pJMMR0QVPy+TcvTCH/tJv4Wo0U7GJo7tMgeMnQVV/bU=;
-	b=TgEEnpCP/ie8Cep92rFmbYw1j7OIScfi2A64YVgGNhzp820vwJvGcPyJXy93OSq65ojc
-	 af5ZriJ7LGUYGZAqpC/GLfEu6vfM9B7gWXRGtJj6Ul92W4vN5vMhYDqCGanSmNwbqYPqu
-	 +T9s593+9fkaeSJTE7fwZNpQ9HB5bO7vvdB54bese09TAMnHHL7zYnA02k5Ec6PjQw/Xl
-	 FlxTewiE3QLjrU27bZIiZHci278qqFtZqkulDuOm7FxKFBbCIQWZ4sPksW9eOnhpj3k6P
-	 c8ibUT2uT2ySQpbRdwW7EYlASbRt09ChapKT5dluKIPqla6y+gMYd3Z4f2U9lui292w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907038;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CAaV9NvUolrJzmp5ZMAqrim3+f1uZwuh86YFRqO+tt4=;
+	b=ngBdb9+AtTqeuO2lifi9bOWZnLtL/fvCg3Dy61JCO0ZKS+gUC1sofFvdrXvoWi/5tAAI
+	 gYu31O59ssrMQ35FxUXadO2EqusOzppQi/1M4kxj0ze3kDuKqOaXwWytGSUQZPPMSZBWK
+	 X4bIXH3+xgaXELfs7AAfgF2RTgyzJdbSXc8Dj3luqQEduo+Am0ewt5HYVD/PRVxxitUSM
+	 08QAZBG5J2U9AhwX9f+TIhdX3/nxAr5URjhVTPQNAYzwMf1m1H+zcFlRORFXmTQVF/ijP
+	 lTrrzSgjEHMeH1R6jzrTLQPKCstrWjrjgDJcsvdVKJz/v8Uw0Opfdgd/ahPYf/T/mow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Mby4KWFY;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq8SIIPC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0B8606A31A
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD5E606A331
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Mby4KWFY
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076bbd76;
-	Thu, 10 Dec 2026 20:50:03 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: jbrunet@baylibre.com
-Cc: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH] clk: bm1880: Release clocks before unmapping their registers
-Date: Thu, 10 Dec 2026 20:50:02 +0800
-Message-ID: <20261210125002.180668-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179637262495.3916230.8575397708031870219.b4-review@b4>
-References: <20261130-7242f82796-u06-0@mail.sdu.edu.cn> <179637262495.3916230.8575397708031870219.b4-review@b4>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq8SIIPC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A1171F00A06
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 12:50:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796907038;
+	bh=CAaV9NvUolrJzmp5ZMAqrim3+f1uZwuh86YFRqO+tt4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Sq8SIIPCKjjxnkWiBhVmKL2ztB+OH1u4gJ/Xo3GienA2nHjqvLT94WpKkpqpRfxiz
+	 SMkHilE60WZSPYkO5wVt3hdFBgiccW6pRTZB3cnR5tc+p23BqN1yXNCf5edoNCyKdX
+	 T5pfmnyDLTPewpRtPhPJMEj5yt1NXYvKhbnH1t/OqXEkDJJr86J0aruDA6aETZi/Qr
+	 qqVJpTap3BSHyKAYOY8KFGasLQejHZNdNj+nZkiRBbRRwmWpz8NtXNGDDhJoNduM3O
+	 iQXkKn7QdSBPBqVDzcJNIS4NzHIrgtNR7fpxtWlxHhvXY21wAtYhLux2LZS+vy/atH
+	 uVZgfeIBw6RZw==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so702654e87.1
+        for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 04:50:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEhLaIHQ7uXQSWZa2sf8DD4QJ2Xa91XOIVbCyoUO/QUuPLL+veaPlaE8TXyoc77ScXtzduNYNBOvOE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEa7mw27afbTe+UeiMVocos+/n6gvimt9kPSOTbJzBjjitQpkQf
+	QVBEu1bI/Q/EmQEtdJ6zsHmbHxlbEgeyIvL9raBPu7cWr/trQa/aLpRX34vaW0h0kiPASz9BT2s
+	Shkyi+R81tPKg69NzjmgMeaI57CPpy0k=
+X-Received: by 2002:a05:6512:3a87:b0:5c3:a767:375a with SMTP id
+ 2adb3069b0e04-5c3b4bbf542mr1714716e87.42.1796907037176; Thu, 10 Dec 2026
+ 04:50:37 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,26 +59,96 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26000ee8703a1kunm713aa4a8937e1
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTxgeVk4aGEJCTk8fHU9JTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Mby4KWFYUDHJmQ6PFm8fcCpev4ZsOwC92jqjpRgLsaFhlhaPkYysAGRgL3+PBjnbW0RwEhGr8jWYTRbLHPl0Fn/Vle8yK65B6o7zTHJLWu+VbcUOfogw2aSygA03o6dSacDuKcOjB5rbtFslOLIGprs2JYOD7wGCsszRrFa2YbM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=pJMMR0QVPy+TcvTCH/tJv4Wo0U7GJo7tMgeMnQVV/bU=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-4-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-4-jszhang@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 13:50:23 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnbvh4aLxcMOb6OGE7QBTOkGSipDE-PwkD20=C49JTx2A@mail.gmail.com>
+X-Gm-Features: Aa3M54o0JMqyUNNXhgr_0GSKI7mY_kj7A_F0hAYBaIduv4HMA235MWpCAbfKhuo
+Message-ID: <CAD++jLnbvh4aLxcMOb6OGE7QBTOkGSipDE-PwkD20=C49JTx2A@mail.gmail.com>
+Subject: Re: [PATCH v4 03/13] pinctrl: berlin: enable module build support
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
+	Richard GENOUD <richard.genoud@posteo.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Jerome,
+Hi Jisheng,
 
-Thanks for the review. I can pass dev directly to the registration
-helpers and keep the PLL helper's base argument.
+On Fri, Dec 4, 2026 at 3:28=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> w=
+rote:
 
-Would you prefer me to wait for the core change you linked to and
-drop the local copies of the init data? If so, I'll send v2 on top
-of that change.
+> For Android GKI + vendor_dlkm deployments, where vendor-specific
+> drivers must be kept separate from the GKI vmlinux and loaded as
+> modules from the vendor partition, we need to enable module build
+> support for berlin pinctrl drivers.
+>
+> To acchive this goal:
+>
+> 1.Use devm_* APIs to alloc memory, so that we don't need to care free whe=
+n
+> unloading.
+>
+> 2.Export two symbols which will be used by SoC pinctrl drivers.
+>
+> 3.Add MODULE_LICENSE and MODULE_DESCRIPTION
+>
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 
-Thanks,
-Guangshuo
+Okay
+
+> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
+lin.h
+> index 7e7096842eda..8ff70d682593 100644
+> --- a/drivers/pinctrl/berlin/berlin.h
+> +++ b/drivers/pinctrl/berlin/berlin.h
+> @@ -20,6 +20,8 @@ struct berlin_desc_group {
+>         u16                             offset;
+>         u8                              bit_width;
+>         u8                              lsb;
+> +       u16                             conf_offset;
+> +       u8                              conf_bits;
+>         struct berlin_desc_function     *functions;
+>  };
+>
+> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
+>         unsigned                        ngroups;
+>  };
+>
+> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,         \
+> +               _conf_offset, _conf_bits, ...)                          \
+> +       {                                                               \
+> +               .name =3D _name,                                         =
+ \
+> +               .offset =3D _offset,                                     =
+ \
+> +               .bit_width =3D _width,                                   =
+ \
+> +               .lsb =3D _lsb,                                           =
+ \
+> +               .conf_offset =3D _conf_offset,                           =
+ \
+> +               .conf_bits =3D _conf_bits,                               =
+ \
+> +               .functions =3D (struct berlin_desc_function[]){          =
+ \
+> +                       __VA_ARGS__, { } },                             \
+> +       }
+
+What does this change have to do with the patch topic?
+
+It should be a separate patch or merged into another patch
+I think.
+
+Also look into Sashiko's comments but seems to me to
+be fixed later in the series.
+
+Yours,
+Linus Walleij
