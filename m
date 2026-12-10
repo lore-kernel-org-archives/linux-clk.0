@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903213;
-	b=TVHST8/7c67bF6ghhS8YGcjr+zD5Hcb46drzReXV6qw/PREwkgUR+5KHy2YjvYRNZB0+
-	 5U4EeK9txJnao+g0aWDpP29gEOdbARxLBKVAPRvjbM1cdmGRNZQa1SJFINPqaUvpVYT70
-	 NtCbL9eDMWyJHRBKEPs4j2u8e+Qfptd6ejvTiU209+w2X21blYeuljDgaLyGcK94/xEoT
-	 YP6bLuP8vppmsA/K/adhZLOH8C+Nl2El2HJip6KgFPYHWueuI5jUd44ELG90jfX7Zw+UY
-	 RL25/yjvXw2Qb/vUh6hSYPL61bh9aefMr+SQmmKZIXKj4Pu0t6JpvUwNeF6bJMVRUwA==
+	t=1796903272;
+	b=RejZuRltVud16/kagiaAgziDfAIoDgXzbspvCsj4G4yaTB9eXq4GE6RsPXXgjxSdBNdF
+	 Wcckd+eV+9D9xuo3A70a2T8YyOxhaR4g+I/ggDtpzLgwHjriMyzSIi0sXuEH4NqRPnQr8
+	 6ZiUH6PqtEJDCZhpoJmtTKiocbUbG/G8Wand3t1rsckEZNwM2OKNZ/tOaTCueMafsmUor
+	 2uS2bBsfE/s0WKhxO0tQ0AospePzaCnGJUlPODjga7fs4WtE06bStNkp9CbGoTi8jbfHZ
+	 s9Beuj9qY5wbkj56yecyJNboko+UY5ZIlUnt74jyjMF+IO8OqkFcZ75El5VbvCjmKVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903272;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pci9hUPaqwmgzE53GJXrhrXHs8a/qO4tymWf4G/tAyg=;
-	b=iLG+sxiTebuideisE71VBRZuwUNnDSOwW1HQb3yygXzjcxNsmdtEMUWAl1TTZ787E9UF
-	 78kzfKygrp8QfB8xTRQKQiKgSV8YFOZ/pz42Tq6qamTzY9P4qVI9LJXTjtICtL5hwmqGj
-	 Wdug2gXbuqVhsdRxUMydIL+m2zLZqM6oMGNODx2g1vzZZW48rME8mZRWOSr8toYgE+2xo
-	 MMw5y2pHRSPAzmL/qgbEMPmAchNB/yWneunHAKieId3aT73ftVmTV5f1tzY6Rm8E1YoCh
-	 8kszhRC8hhR4U8k52N9XpYrbYSkjt+J9oqYKEfPMLERL8oqHswIUS9mKZvjhX13PA1A==
+	bh=xloXmNfrD3SPaRRmwr698zQNMoxJiUpCgdrREKgVVC8=;
+	b=NPULNfipj1dl9hBBaBTGil3v+GRPC8qrhvFo1i1TU0OxREX04q7eQFlJb3MG8TxRWCn5
+	 wjsxdlf5Dwd3dgjvr54nvG3goAcpWEeL/8k8WVXfle+QvTu9xpXP/vjlN7xQJRNnmPPUU
+	 EYO+Mt35A+I49lEJ7hOKbQ8Fol9Tnl6aXYWwaiV1wX6Hh622XrLeVLL7xnHK9Kzm3d6MJ
+	 k348myH3FImhZkMfzBoRT/JCbAoqbXN35qH7jYH7P6aD73wyAZxysQTV/m0ZORJDu3Kc2
+	 xuIrn+Wy/CbcI6d0jaTVMetx5jFWI2l0pzgZQJ9x0gA/3cAoKgwVdrZ+3BJGH1KqPtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxtZTUfp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io67hZ6D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD548606A330;
-	Thu, 10 Dec 2026 11:46:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7395606A31A;
+	Thu, 10 Dec 2026 11:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxtZTUfp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3C51F00936;
-	Thu, 10 Dec 2026 11:46:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io67hZ6D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DDAE1F0092B;
+	Thu, 10 Dec 2026 11:47:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903213;
-	bh=pci9hUPaqwmgzE53GJXrhrXHs8a/qO4tymWf4G/tAyg=;
+	s=k20260515; t=1796903272;
+	bh=xloXmNfrD3SPaRRmwr698zQNMoxJiUpCgdrREKgVVC8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NxtZTUfpJUxRGYpU9O2qtU/SSD8BMoRyMauYh1Gn44gyaw8SDXhTG5TFLs+Ao5ApG
-	 1xiXN4LudEJqzExptWmtNahYS+AAyinAf9+JEwE7ur2nEvKRpLtOhGGavHfY32awDO
-	 QIWngTPPc+2g0ndxzYrmnW+jBT1d6MzUhsyH3o/0guMpfll9xCDJbCv955Te2AlDpV
-	 mwue939SAut8ah3UgFfPSE6lwHcbcjS0hS01YAV/MiLfJGNKpJccxBO6xDQbtF/e2I
-	 TDMiLaFwdRfF4fMCumCJEWnOlpUNQTjnMpk77XrYXN0wrf5e9yXDkwBdxwwaHcEuC9
-	 CroMLBPgS7TbA==
-Message-ID: <sashiko-outbox-260942@kernel.org>
+	b=Io67hZ6DsQz29EyuG+pmzdQQ0f9hlax5JITLQ3Qm76g1VfC0wc9U98yeBoBMbIAxU
+	 yJtBHmFZE0GAlIa0MGz4m94IidLye/QlAnDge1jXDwp2Tlfh66DWo05JsCu/kLM0ew
+	 C4nxxVcaDHH2esahA8nDrBYKeqsj/TY1mIu9ziN8SddvzalUh+HHZT/HF8qYeL+/K3
+	 mr2s3viMpVdQIuU9JiXv6UBpKgL4NGpP7ugWJQB8tzh7EJi2nKAZdlMHJjyYh8wn2U
+	 iaNULXgSmMwKGnI7o52g3xzng1NioNq42lJ/wUUXgtXUMoofFJBO6a8iF5LDOg5VOI
+	 ITGRH6hCxR64w==
+Message-ID: <sashiko-outbox-260945@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 08/14] clk: meson: gxbb: Model the PLL
+Subject: Re: [PATCH RFT v4 09/14] clk: meson: g12a: Model the PLL
  pre-divider as a divider clock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jian Hu" <jian.hu@amlogic.com>
 Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
+In-Reply-To: <20261210-meson_refactor_n-v4-9-c9c808b4a7ad@amlogic.com>
 References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-9-c9c808b4a7ad@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,87 +61,51 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:46:52 +0000
+Date: Thu, 10 Dec 2026 11:47:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] clk: meson: gxbb: HDMI pre-dividers use ALLOW_ZERO instead of
-  INVALID_ZERO
-- [Low] clk: meson: gxbb: redundant duplicate gxl_gp0_prediv clock
-  definition
+- [Medium] clk: meson: g12a: removing PLL n breaks clk_set_rate() until
+  later patch
+- [Medium] clk: meson: g12a: wrong zero-divisor flag on g12a_hdmi_prediv
 --
 
-commit 2f11ddcd7b26641826e9e3ffcd54fb53e990dac4
+commit ebf1b488d4138a81efa049693a1402baa9be4f1f
 Author: Jian Hu <jian.hu@amlogic.com>
 
-clk: meson: gxbb: Model the PLL pre-divider as a divider clock
+clk: meson: g12a: Model the PLL pre-divider as a divider clock
 
-This commit splits the PLL pre-dividers out of the GXBB and GXL PLL DCO
-definitions into separate regmap divider clocks and converts the GP0 PLL
-parameter tables to pll_mult_range descriptions.
+This commit models the G12A/G12B/SM1 PLL pre-dividers as separate divider
+clocks, removes the dedicated n parameter from the PLL DCO clocks, and
+reparents each DCO to its pre-divider clock.
 
-> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index 2d5128c0bf9e6..69ba06c367f24 100644
-> --- a/drivers/clk/meson/gxbb.c
-> +++ b/drivers/clk/meson/gxbb.c
+> diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
+> index beed610e4a825..7aefbb7247517 100644
+> --- a/drivers/clk/meson/g12a.c
+> +++ b/drivers/clk/meson/g12a.c
 
 [ ... ]
 
-> @@ -192,6 +210,29 @@ static struct clk_fixed_factor gxbb_hdmi_pll_pre_mul=
-t =3D {
+> @@ -201,6 +214,30 @@ static struct clk_regmap g12a_fixed_pll =3D {
 >  	},
 >  };
 > =20
-> +static struct clk_regmap gxbb_hdmi_prediv =3D {
+> +/* Force the pre-divider at 1 to minimize PLL jitter */
+> +static const struct clk_div_table g12a_pll_prediv_div_table[] =3D {
+> +	{ .val =3D 1, .div =3D 1 },
+> +	{ /* sentinel */ }
+> +};
+> +
+> +static struct clk_regmap g12a_sys_prediv =3D {
 > +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_HDMI_PLL_CNTL,
-> +		.shift	=3D 9,
+> +		.offset =3D HHI_SYS_PLL_CNTL0,
+> +		.shift	=3D 10,
 > +		.width	=3D 5,
-> +		/* The pre-divider: divide by 1, 48 MHz input */
-> +		.flags	=3D CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
-> +	},
-
-[ ... ]
-
-> +static struct clk_regmap gxl_hdmi_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_HDMI_PLL_CNTL,
-> +		.shift	=3D 9,
-> +		.width	=3D 5,
-> +		/*
-> +		 * The pre-divider: divide by 1, 24 MHz input.
-> +		 * The same applies to below.
-> +		 */
-> +		.flags	=3D CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
-> +	},
-
-[Severity: Medium]
-Should gxbb_hdmi_prediv and gxl_hdmi_prediv use CLK_DIVIDER_INVALID_ZERO
-instead of CLK_DIVIDER_ALLOW_ZERO?
-
-With CLK_DIVIDER_ALLOW_ZERO, _get_div() turns an uninitialized zero
-pre-divider into a divide-by-1 bypass.  When HHI_HDMI_PLL_CNTL[13:9] reads
-zero out of reset before the DRM driver programs the HDMI PLL,
-divider_recalc_rate() reports 48 MHz on GXBB or 24 MHz on GXL instead of
-0 Hz, and divider_ro_determine_rate() succeeds instead of returning -EINVAL.
-
-Before this change, meson_clk_pll_recalc_rate() returned 0 when n =3D=3D 0,
-and meson_hdmi_pll_set_params() always programs N =3D 1 (0x200) rather than
-0.  Earlier commit "clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag" in
-this series added CLK_DIVIDER_INVALID_ZERO for this reset state.
-
-[ ... ]
-
-> +static struct clk_regmap gxbb_gp0_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_GP0_PLL_CNTL,
-> +		.shift	=3D 9,
-> +		.width	=3D 5,
-> +		.table	=3D gxbb_gp0_pll_prediv_div_table,
-> +		.flags =3D CLK_DIVIDER_INVALID_ZERO,
+> +		.table	=3D g12a_pll_prediv_div_table,
+> +		.flags	=3D CLK_DIVIDER_INVALID_ZERO,
 > +	},
 > +	.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "gp0_prediv",
+> +		.name =3D "sys_prediv",
 > +		.ops =3D &clk_regmap_divider_ops,
 > +		.parent_data =3D &(const struct clk_parent_data) {
 > +			.fw_name =3D "xtal",
@@ -149,32 +113,104 @@ this series added CLK_DIVIDER_INVALID_ZERO for this reset state.
 > +		.num_parents =3D 1,
 > +	},
 > +};
-
-[ ... ]
-
-> +static struct clk_regmap gxl_gp0_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_GP0_PLL_CNTL,
-> +		.shift	=3D 9,
-> +		.width	=3D 5,
-> +		.table	=3D gxbb_gp0_pll_prediv_div_table,
-> +		.flags	=3D CLK_DIVIDER_INVALID_ZERO,
-> +	},
-> +	.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "gp0_prediv",
-> +		.ops =3D &clk_regmap_divider_ops,
->  		.parent_data =3D &(const struct clk_parent_data) {
->  			.fw_name =3D "xtal",
+> +
+>  static const struct pll_mult_range g12a_sys_pll_mult_range =3D {
+>  	.min =3D 128,
+>  	.max =3D 250,
+> @@ -218,11 +255,6 @@ static struct clk_regmap g12a_sys_pll_dco =3D {
+>  			.shift   =3D 0,
+>  			.width   =3D 8,
+>  		},
+> -		.n =3D {
+> -			.reg_off =3D HHI_SYS_PLL_CNTL0,
+> -			.shift   =3D 10,
+> -			.width   =3D 5,
+> -		},
+>  		.l =3D {
+>  			.reg_off =3D HHI_SYS_PLL_CNTL0,
+>  			.shift   =3D 31,
+> @@ -238,12 +270,12 @@ static struct clk_regmap g12a_sys_pll_dco =3D {
+>  	.hw.init =3D &(struct clk_init_data){
+>  		.name =3D "sys_pll_dco",
+>  		.ops =3D &meson_clk_pll_ops,
+> -		.parent_data =3D &(const struct clk_parent_data) {
+> -			.fw_name =3D "xtal",
+> +		.parent_hws =3D (const struct clk_hw *[]) {
+> +			&g12a_sys_prediv.hw
 >  		},
 >  		.num_parents =3D 1,
+>  		/* This clock feeds the CPU, avoid disabling it */
+> -		.flags =3D CLK_IS_CRITICAL,
+> +		.flags =3D CLK_SET_RATE_PARENT | CLK_IS_CRITICAL,
 >  	},
 >  };
 
-[Severity: Low]
-Is gxl_gp0_prediv needed here?  It is identical to gxbb_gp0_prediv, so
-gxl_gp0_pll_dco and gxl_hw_clks[CLKID_GP0_PREDIV] can share
-&gxbb_gp0_prediv.hw directly, like gxbb_fixed_prediv and gxbb_sys_prediv.
+[Severity: Medium]
+Does removing .n from the writable PLL DCO clocks (g12a_sys_pll_dco,
+g12b_sys1_pll_dco, g12a_gp0_pll_dco, g12a_hifi_pll_dco, and
+g12a_pcie_pll_dco) break clk_set_rate() at this commit?
+
+When a pre-divider register reads 0 out of reset (for example on
+CLKID_GP0_PLL configured via assigned-clocks at boot),
+divider_recalc_rate() returns 0 Hz because of g12a_pll_prediv_div_table
+and CLK_DIVIDER_INVALID_ZERO, leaving the pre-divider, DCO, and PLL
+cached at 0 Hz.
+
+At this commit, meson_clk_pll_determine_rate() passes
+req->best_parent_rate (0 Hz) straight to meson_clk_get_pll_settings()
+without querying req->best_parent_hw, so rounding fails and returns 0.
+Because that matches the cached 0 Hz rate, clk_core_set_rate_nolock()
+returns 0 silently without programming the pre-divider or PLL, and a
+later clk_prepare_enable() busy-waits 100 ms in meson_clk_pll_wait_lock()
+and fails with -EIO.
+
+Commit "clk: meson: pll: Remove the dedicated n parameter" later in the
+series adds parent-rate negotiation to meson_clk_pll_determine_rate();
+introducing that before this patch would preserve bisectability.
+
+[ ... ]
+
+> @@ -729,6 +832,28 @@ static struct clk_fixed_factor g12a_pcie_pll =3D {
+>  	},
+>  };
+> =20
+> +static struct clk_regmap g12a_hdmi_prediv =3D {
+> +	.data =3D &(struct clk_regmap_div_data){
+> +		.offset =3D HHI_HDMI_PLL_CNTL0,
+> +		.shift	=3D 10,
+> +		.width	=3D 5,
+> +		.flags	=3D CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
+> +	},
+> +	.hw.init =3D &(struct clk_init_data){
+> +		.name =3D "hdmi_prediv",
+> +		.ops =3D &clk_regmap_divider_ro_ops,
+> +		.parent_data =3D &(const struct clk_parent_data) {
+> +			.fw_name =3D "xtal",
+> +		},
+> +		.num_parents =3D 1,
+> +		/*
+> +		 * Display directly handle hdmi pll registers ATM, we need
+> +		 * NOCACHE to keep our view of the clock as accurate as possible
+> +		 */
+> +		.flags =3D CLK_GET_RATE_NOCACHE,
+> +	},
+> +};
+
+[Severity: Medium]
+Should g12a_hdmi_prediv use CLK_DIVIDER_INVALID_ZERO instead of
+CLK_DIVIDER_ALLOW_ZERO?
+
+With CLK_DIVIDER_ALLOW_ZERO, _get_div() maps an uninitialized zero
+pre-divider (for example on headless boot before DRM configures HDMI) to
+a divisor of 1.  That causes g12a_hdmi_prediv to report 24 MHz instead of
+0 Hz (and divider_ro_determine_rate() to succeed instead of returning
+-EINVAL), so g12a_hdmi_pll_dco and its children report a bogus non-zero
+rate whenever m or frac is non-zero.
+
+Previously, meson_clk_pll_recalc_rate() returned 0 Hz when n =3D=3D 0,
+matching the hardware encoding where N =3D 1 is divide-by-1 and N =3D 0 is
+invalid.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-meson_refa=
-ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D8
+ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D9
