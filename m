@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900967;
-	b=DdlP8D8B4bFmt9VXUcDr6L9Pn+ZjXgCPRkziq7KW4+CqRXwAIlpnivyrc6fL+h2V00i6
-	 nIqHrYdoL1WmCJPCe89bvjOs6m6Jx8qbnNQgXNWwfYlmpq4w1b6qOFBaVYtKI14dT5E54
-	 LiMCQzkQGoAD3dEJIG9s/PR65vsfyuLj82GOs6Rt6b0W3P2Wa/1Vn5IpqiKxm6xOCl/EX
-	 RY7b5bu4+X7kXJulEbepZcMYSDCSioqiF/of8z0EVA3WPdSkaz+ixn8kCTcQOjFhUpKOt
-	 AClL5SEa8uJ+f6TIHWKjp5Q1mPCRchAj6vSxkczoOqJJa40ULYkhHYjBdOkEJ/7lN/w==
+	t=1796900970;
+	b=KqItzVK7XWD//Ua2X/87Hzyxjd9cSxusyaSeQdD1Ij2pR5ZTc3K+1sZM3edHMbbGOrQl
+	 sZ1gZ9r4SCDxX+Oz4SkpONVvm9KBlp8VrGAEXOQhutDmT46VuKsCHw7XXTau16v3Xd24C
+	 EsYpzk3hbB8nQv0oNamDGgyE0uqFcf/4GjMQ9DgEqypE0EL1PYJaSlrFCkPMWZBan9z87
+	 KppwrR0ofT2RBiQ9FeZ1V3WUrjNujuWsX2rC5SjLrH4d4P3ys+U0jR/sUwUWLzpR4nn61
+	 EoccyCCUqkvvgy5/ifxNRZQDk6plUVKRxjGOLuxZytFmJ9Zb6mtPniBfnrpbhbrU4VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900967;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+da1nfUGdCaJXy1Py5UvJ6q3aBP6kE4ni9YHeYTZWVw=;
-	b=Ia58B6OacNkb4UyGawxzFGuO/6hC2qBipMAfShfWdKQzGe/7GM/kEY8q35uKUcNKOePq
-	 pIcywlfjLwE+ZlQeaZb5dgsPrR1L95oDvbUa0DTMhaxYJ7INCBb5fhJC9L/pnpz9Ea7T+
-	 Xf/1+rtCzT67bAa5Sn3kmklhwSMAGkPSpSsm6jajrryQuKrgpbG1Nmqr3tHYpYHnmZt5y
-	 c5460ZDO9kV2qlARa7+mznjE8jQd3A2c3X7UUC/gV+/9+VOmelPwUKNYHzpfKUAnPofdS
-	 P/RVcSUR9hjVpNjeB0WHcndN7BNpnKU4dztWXuhWqAXznW/5Yt+XxYU1Sk3PTiLntDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900970;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aT25N8E+yIKiNz6uwinCpfgplw6jY6otFFlqCJOjSr8=;
+	b=JztOiWMDgXAz/v1shLxu1ay7gXidwOaEcaxG6W8qLo73MJv43zQHIXX9++9iWdq2FiF3
+	 EhwObyji8BqlnQfL8EiGHtdyZWgU/52LC+y+w9bQ1uzXyUPzPnT+o1MLsxh6436U1XZHi
+	 Pfw0lGsBWmFGtx6lQVDGYDJs+evZMoMCatUYotphx2GPFbT9JumYvSOnDvBR5z81t5Z1+
+	 MsxLddA/mO8aaHnQu7zA3MkkcDl46Yg26DNM6TuHxaEaJy9EgIqI868yC2Id2t/Pk9yAy
+	 5donsUzZKSMYBGgPYtueG0ArzbwYT0ApRl4V6bjR8ejQ5dNHR9WJ84Pcq48s3V26tBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E03CQ9KX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6952606A31D;
-	Thu, 10 Dec 2026 11:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6952606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id 15A6510041D; Thu, 10 Dec 2026 12:09:17 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 3B256C07CF; Thu, 10 Dec 2026 10:17:16 +0100 (CET)
-Date: Thu, 10 Dec 2026 10:17:16 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Brian Masney <masneyb@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alban Bedel <albeu@free.fr>,
-	Antony Pavlov <antonynpavlov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, Nicolas Thibert <nithibert@gmail.com>
-Subject: Re: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
-Message-ID: <axpuHB45Zt7yZZoj@alpha.franken.de>
-References: <20261208232309.156415-1-rosenp@gmail.com>
- <axoGL6B8q5x8Teko@x1g10>
- <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBB3606A33B;
+	Thu, 10 Dec 2026 11:09:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E03CQ9KX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C311F0092B;
+	Thu, 10 Dec 2026 11:09:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796900969;
+	bh=aT25N8E+yIKiNz6uwinCpfgplw6jY6otFFlqCJOjSr8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E03CQ9KXAI0BrEc3X85WfDwuj6Oqe74d8nrDGi1BUWzukiperYV95tX7g/95C8t2h
+	 RCxz3KTpL1iPWzPLh1x9fHcV3u3kM75e9OFf/KGn/usEtv4XEAfl5Fpsp89V6qcqa9
+	 lnsLMV+ftpOCW4vkP89zyz90qwmaL6IqzFcMNJKsJ/Vn61zKSlSTvsF/W4s5xYVYZY
+	 pTYxP45/d3AwxsXJeMgRTW2MB8pCx/+zI3DX71e4lZgMg4PPfTj1aSgAdRzG/5jCaK
+	 kV/u1TpoWPLaHFF018ujx89GGHrm51ZaDFX27UpY04xnAVoSTMM69/ZKGiDDReX9q4
+	 Jt2wW12AH2fyQ==
+Message-ID: <sashiko-outbox-260882@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate
+ clocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-mt2824-clk-v1-2-3b9858947189@bootlin.com>
+References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
+ <20261210-mt2824-clk-v1-2-3b9858947189@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,165 +61,71 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
+Date: Thu, 10 Dec 2026 11:09:29 +0000
 
-On Wed, Dec 09, 2026 at 06:11:46PM -0800, Rosen Penev wrote:
-> On Wed, Dec 9, 2026 at 5:53 PM Brian Masney <masneyb@kernel.org> wrote:
-> >
-> > Hi Rosen,
-> >
-> > On Tue, Dec 08, 2026 at 03:23:02PM -0800, Rosen Penev wrote:
-> > > The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
-> > > arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
-> > > clock before the driver core is up. This series replaces it with a new
-> > > driver in drivers/clk.
-> > >
-> > > Only the reference and CPU clocks are registered early, with
-> > > CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
-> > > plat_time_init(). A platform driver bound to the same node registers the
-> > > DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
-> > > returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
-> > >
-> > > Patches 1 and 2 move the two remaining non-clock duties out of the arch
-> > > clock code, so that it only uses its own registers and the clk API: the
-> > > QCA956x timer interrupt workaround, and the reference clock that is
-> > > read from the bootstrap pins when the device tree has no rate. Patches 3
-> > > and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
-> > > patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
-> > > driver, and patch 7 removes the old code.
-> > >
-> > > Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
-> > > DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
-> > > of the old code. The serial console, both GMACs, the PCIe PLL with a
-> > > QCA9880 behind it, and the WMAC all work, and no devices are left
-> > > deferred. The debugfs clk_summary, consumers included, is the same as
-> > > with v2, and stays the same when the clock-frequency of the reference
-> > > clock node is removed. These results are from v3; v4 only changes the
-> > > QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
-> > > use. v6 was booted on the C7 again: same rates and clk_summary, no
-> > > deferred devices, and the PLL and watchdog drivers bound. The other SoCs are
-> > > not tested on hardware. For each SoC the rate calculation was compiled
-> > > in userspace together with the old code and fed 2 million random
-> > > register sets. The results are identical, except where the old code
-> > > overflowed 32 bits with register values that no real setup uses, and on
-> > > QCA956x, where v4 fixes the upper fractional part of the PLLs.
-> > >
-> > > The series is based on next-20261207, which has commit ee9a78f4e103
-> > > ("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
-> > > from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
-> > > 7 removes, so patch 6 carries it over to the new driver.
-> > >
-> > > Changes in v6:
-> > > - Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
-> > >   COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
-> > >   make it depend on HAS_IOMEM (review feedback).
-> > > - Take the early provider down while the platform driver fills in its
-> > >   clocks, and register it again, so that no lookup races with the
-> > >   update and orphans of the new clocks are reparented (review feedback).
-> > > - Register the platform driver at arch_initcall, so that the DDR and
-> > >   AHB clocks are there before the drivers that use them probe (review
-> > >   feedback). The ath79 watchdog, which got stuck at -EBUSY after a
-> > >   deferred probe, is fixed in a separate patch to the watchdog tree.
-> > > - Register the reference clock from the bootstrap pins only for an
-> > >   available fixed-clock node without a rate, and skip disabled PLL nodes
-> > >   (review feedback). A PLL node without the clocks property, which the
-> > >   binding has always required, is reported and not handled; the commit
-> > >   message of patch 2 now says so.
-> > >
-> > > v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gmail.com
-> > >
-> > > Changes in v5:
-> > > - Rebase on next-20261207.
-> > > - Use the mean of the dithered QCA953x CPU PLL fraction in the new
-> > >   driver, as commit ee9a78f4e103 now does in the arch code. Not tested
-> > >   on QCA953x hardware.
-> > >
-> > > v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
-> > >
-> > > Changes in v4:
-> > > - Fix the upper fractional part of the QCA956x PLLs, which the old
-> > >   code computed as (hfrac >> 13), always 0, and follow the formula in
-> > >   the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
-> > >   differ from the old code on QCA956x (review feedback). This part tested on
-> > >   Archer C7 v4.
-> > >
-> > > v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
-> > >
-> > > Changes in v3:
-> > > - Register the reference clock read from the bootstrap pins as the
-> > >   provider of the reference clock node instead of with clkdev, so that
-> > >   its other consumers, such as the AR933x UART, find it and fw_devlink
-> > >   doesn't hold the platform driver back when the device tree has no
-> > >   rate. Drop the clk_get_sys() fallbacks (review feedback).
-> > > - Wait for the PCIe PLL update to finish after each write in unprepare
-> > >   too (review feedback).
-> > > - Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
-> > > - Drop ATH79_CLK_END from the binding header instead of growing it, as
-> > >   the number of clocks is not ABI, after moving the old clock code off
-> > >   it (review feedback).
-> > >
-> > > v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
-> > >
-> > > Changes in v2:
-> > > - Post the new driver as one patch, instead of moving
-> > >   arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
-> > >   patches (review feedback).
-> > > - Register only the reference and CPU clocks with CLK_OF_DECLARE, and
-> > >   the others from a platform driver (review feedback).
-> > > - Describe the SoCs with match data, and read the CPU, DDR and AHB
-> > >   selection of AR934x and later with one function.
-> > > - Keep mapping the AR934x SRIF block from its fixed address. It lies
-> > >   inside the wireless MAC registers, which ath9k claims, so it can't be
-> > >   a reg entry of the PLL node.
-> > > - Drop the clkdev registrations, which have no users.
-> > >
-> > > Claude Code (Claude Opus 5.5) was used while preparing this series. It
-> > > wrote most of the new driver from the old one, together with the
-> > > userspace test of the rate calculation. I reviewed and tested every
-> > > change and take responsibility for it.
-> > >
-> > > Rosen Penev (7):
-> > >   MIPS: ath79: apply the QCA956x timer workaround in setup
-> > >   MIPS: ath79: move the bootstrap reference clock to setup
-> > >   MIPS: ath79: stop using ATH79_CLK_END
-> > >   dt-bindings: clock: ath79: drop ATH79_CLK_END
-> > >   dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
-> > >   clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
-> > >   MIPS: ath79: remove the old clock code
-> > >
-> > >  MAINTAINERS                           |   8 +
-> > >  arch/mips/ath79/Makefile              |   2 +-
-> > >  arch/mips/ath79/clock.c               | 688 ---------------------
-> > >  arch/mips/ath79/setup.c               | 119 ++++
-> > >  drivers/clk/Kconfig                   |  12 +
-> > >  drivers/clk/Makefile                  |   1 +
-> > >  drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
-> > >  include/dt-bindings/clock/ath79-clk.h |   4 +-
-> > >  8 files changed, 966 insertions(+), 691 deletions(-)
-> > >  delete mode 100644 arch/mips/ath79/clock.c
-> > >  create mode 100644 drivers/clk/clk-ath79.c
-> > >
-> > >
-> > > base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-> >
-> > This series doesn't apply to my tree, and I don't know which tree the
-> > commit 065bc586f60ad077f3887e9d1ebf3b8b9600aecf is from.
-> linux-next
-> Turns out, it doesn't apply to clk-next since it's missing a commit
-> from arch/mips . I'll just include it in the new driver.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: clock: unregistered metanoia vendor prefix in
+  mt2824-cfg-clk
+- [Low] dt-bindings: clock: MT2824_CLK_NR_CLKS count exported in DT ABI
+  header
+--
 
-having the same patch in two trees doesn't sound like a way forward.
+commit 457c47680030e820dc110a22285c268610b17da3
+Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
 
-As this series also touches arch/mips merging via mips-next might be
-the better option.
+dt-bindings: clock: add Metanoia MT2824 CFG gate clocks
 
-Brian, if you are ok with that, I need your Acked-bys for the clk parts.
+This commit adds the Devicetree binding schema and clock index header for
+the Metanoia MT2824 CFG clock gate provider.
 
-Thomas.
+> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-=
+clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.=
+yaml
+> new file mode 100644
+> index 0000000000000..dc6f49c75a348
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.yaml
 
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: metanoia,mt2824-cfg-clk
+
+[Severity: Medium]
+Does the metanoia vendor prefix exist in
+Documentation/devicetree/bindings/vendor-prefixes.yaml?
+
+There is no "^metanoia,.*" entry in vendor-prefixes.yaml, which causes
+make dt_binding_check to fail validation on this schema and checkpatch.pl
+to warn on consumers.  A prerequisite patch registering the vendor prefix
+should precede this binding.
+
+[ ... ]
+
+> diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/includ=
+e/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
+> new file mode 100644
+> index 0000000000000..5557373b0c0ee
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
+
+[ ... ]
+
+> +#define MT2824_CLK_OTG		23
+> +#define MT2824_CLK_MSHC		24
+> +
+> +#define MT2824_CLK_NR_CLKS	25
+
+[Severity: Low]
+Should MT2824_CLK_NR_CLKS be dropped from this binding header?
+
+It is a driver-internal clock count rather than a valid clock index,
+contradicting the #clock-cells description, and exporting it as part of
+the stable DT ABI creates a conflict if new clocks are added later.  The
+driver can derive the count privately from its gate table instead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-mt2824-clk=
+-v1-0-3b9858947189@bootlin.com?part=3D2
