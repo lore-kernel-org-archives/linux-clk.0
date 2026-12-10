@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894097;
-	b=fMb1OgwgnTZCr4C9+SPK2lV7jWVOIAqEVGNu4GjGc7P02MRT0r9YfjiKhFm+21qlixgN
-	 ytLymKDmxOQaCXFW6shulB0FTAiijmOBS+77gGfn1I8mLqFuekipDIyt61s3Fan7TehRH
-	 z4u9HCsylF5pOlH7LMzOwn4j5heixHm0p/6PazHxO1wD0rEDjM8QFsPmdDIP3VjjOgCzs
-	 IBlSFtc+1g6XEzjq72aYtQN/qFaaI58ZYCe9Edb2JVeT7WG8XkgKRqkSb+zkhpNFzuaXH
-	 Jmr6KiVvewPsrWBONeHc14JkqN6vDUwsn64SeKOUfUkHunPNfhy9dflzrG9+MeGLZKA==
+	t=1796894412;
+	b=UPca0kcQbGn2kuwvob7dk40LJoBc2Ut5BVtAD6MVm443rlJxxjqDRJpJWC0JGHA/2tbO
+	 llISKb9rpKnc5v6UevlkUcsFwWORhOFwho2iCF8eb19zQWoZiN+hgcm88wfcuXJl5j32m
+	 IuHJsPosEFQl5iAAqItJYfKVvptax1EGDv/zSClSrydL5OWWbGgB8oSeaw399l+u/+L54
+	 Nxf3LGGreqY1DbQoPwROl2B+NIW04+oHNR0AnOgfd+ef+C5UEMivMRW/YCkXRW9KT1d8l
+	 Ho9RcZlNHAZdhyW/Phv14FeIfQAqW7uSfZ8Sn+Sk3CUA2XQfZYCBKMS9xawthgeEDrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894412;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ttHZH0dr+qYxuJYIvi8EVPx+6bMS49Vbvk5lYkHO/Os=;
-	b=kpDOwYULhCm6rXNDe1iDWm6FybP0ulbiJuG0U3Cl1yYTeGYGDVlyTUCt3KT1YDlHS2wV
-	 tOsVCMPsM5wzz0fRWEsjMAWT7OMRHaPl9RXLBQesvF/dbmuilrAalc3ix7gCtoEsmbCUm
-	 CJ8mDCHK/Jo59j1lNpKzHbwQWLBbG+7HsPpX5zKocCXaMfm1GuWfPj4+raBKceY2tu8pZ
-	 zBiMKthLdwcHK/MLtpxuKy20QRYP2MfsWJOjf0DlEOpZv/67u5CKFf+U9tQasL+IHw8y+
-	 ie6QiyzfJrYOaAHRBFqOE/Fz1U7ChoffYsn81WdANofLU1SYHd/60MghmLaloPt+ZHA==
+	bh=PqlDSGVsZe2rNrm8Kpqs6JJ2bTuvZSPRi+EhV/SlWEI=;
+	b=feOpUN+URx1fK83ZpkCmlo/c6kwTu6twIF39IGuzq4ajmR6pfNrMP/t8zCDSaknm5Vla
+	 e29Zvnf/Z/lpDrI5SbFCsiZicz1YBlCNFd/CGE4Ih1dt08/WkdOGP9C1eErRiVomkG3t6
+	 OkQpMr3p/2dsx4hZQYEr9ic3T6bWd+sqn724TRPrF3DqmxSNo07NbMkoadZM1x/Bs/4Dc
+	 VUeGDtAXvUEueLfhiaIvPTymz4wIdfTAieY4pEcAOGQQ/eh5MM77qTc0Z3dLGasTjDU5X
+	 7sm4cqQQ90tLtcs3Yg1pi93ZH5VStt5b++jfoaPrGIUjjne99vAyvWQHFaGsnjjg1pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdMOZpeP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fS22suqR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E604606A31D;
-	Thu, 10 Dec 2026 09:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B35606A31A;
+	Thu, 10 Dec 2026 09:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdMOZpeP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8D81F0092B;
-	Thu, 10 Dec 2026 09:14:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fS22suqR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5391E1F00936;
+	Thu, 10 Dec 2026 09:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894096;
-	bh=ttHZH0dr+qYxuJYIvi8EVPx+6bMS49Vbvk5lYkHO/Os=;
+	s=k20260515; t=1796894411;
+	bh=PqlDSGVsZe2rNrm8Kpqs6JJ2bTuvZSPRi+EhV/SlWEI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hdMOZpePNZyHZXHAxxw/15pVlTfodtA/YcDp5JwfwXoHKlSoLXVSg9R53r14E1W6m
-	 3MFzNEf88LmjI/VwRHOoj4qfn1QglxpxXJiIH3TUEdNgfG+plgbA2in789qew6wHdl
-	 T+vapFVQoz9JuvxalY6SQUHrIkPD8MYiJ6TJxGFqd2pZf/O8tr2wqziMPzMzMXhhpo
-	 OFsccLzWqMw1beW5EfFs4n3YqvSX3usNEwVOqbDFyEq+P2hKlZOYGrpXzpFUbS0iLK
-	 3ehsqlaQkYu8Kr0RM7I9YoXuIANkrHTHz6QjvbIWWDsqH5QFSm2E/+UbBpZqbWcFeP
-	 WEWMCfhdoN/LA==
-Message-ID: <sashiko-outbox-260644@kernel.org>
+	b=fS22suqRRFq50e1wjKlqGCcv/7LAH6oz2JX1ojeIkcPBWnTmuM4A/Xs0TsHPrb9fZ
+	 jtypAjyOg8pe3iHtcpWgPsHc9J23ey6YSoW/VR9oEG6ovdaCMUMXbb54hscxer7CI9
+	 vcJ1K8G8vt8Ueb4WiXwrer/dbjKW0gGZsdSR5r6MUrsMHuAKGLRrKlvhZjTSVHzf42
+	 3ksA5/FJYYTr8s9v5qdPKyS3JCYAuwVgfXhujbKC0l8UCxQkVc2Pyhp5ztl4T4UNbH
+	 y1WwzpC07RJF0aMIqV8frfl9iqwxxKZ2dFIpe2w6114PH69vmTr+GG06ACwPVP5wt0
+	 ZTiaXUKg4lAug==
+Message-ID: <sashiko-outbox-260652@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core
- & audio clock controllers
+Subject: Re: [PATCH v4 2/2] clk: qcom: add SM8650 LPASS core & audio clock
+ controllers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Neil Armstrong" <neil.armstrong@linaro.org>
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-topic-sm8650-el2-clks-v4-1-6f67aecea077@linaro.org>
+In-Reply-To: <20261210-topic-sm8650-el2-clks-v4-2-6f67aecea077@linaro.org>
 References: <20261210-topic-sm8650-el2-clks-v4-0-6f67aecea077@linaro.org>
- <20261210-topic-sm8650-el2-clks-v4-1-6f67aecea077@linaro.org>
+ <20261210-topic-sm8650-el2-clks-v4-2-6f67aecea077@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,119 +61,173 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:14:56 +0000
+Date: Thu, 10 Dec 2026 09:20:10 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] dt-bindings: clock: split four divergent SM8650 LPASS
-  controllers into schemas
-- [Low] dt-bindings: clock: missing per-entry items descriptions for
-  clocks
-- [Low] dt-bindings: clock: duplicate required power-domains across all
-  allOf branches
+- [High] clk: qcom: AB-BA deadlock between prepare_lock and pm_clk in
+  lpassaudiocc
+- [Low] clk: qcom: lockdep recursive clock_mutex in nested lpassaudiocc
+  pm_clk
+- [Low] clk: qcom: SM_LPASS_CORECC_8650 missing PM_CLK Kconfig
+  dependency
 --
 
-commit d9ea1b2432c748764ab395d01341a774973abe8d
+commit 703e9913c9e36accd9f3bee9b6176594ec8c610e
 Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-dt-bindings: clock: qcom: add SM8650 LPASS core & audio clock controllers
+clk: qcom: add SM8650 LPASS core & audio clock controllers
 
-This commit adds the devicetree binding schema and clock/power-domain ID
-headers for the SM8650 LPASS HM, core, audio, and AON clock controllers.
+This commit adds the SM8650 LPASS HM, core, audio, and AON clock
+controller drivers, using pm_clk runtime PM to manage the iface clock
+for the audio and AON controllers.
 
-> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscor=
-ecc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.=
-yaml
+> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+> index 44bc5241b1596..c626a705a92d4 100644
+> --- a/drivers/clk/qcom/Kconfig
+> +++ b/drivers/clk/qcom/Kconfig
+> @@ -2034,6 +2034,18 @@ config SM_GPUCC_8750
+>  	  Say Y if you want to support graphics controller devices and
+>  	  functionality such as 3D graphics.
+> =20
+> +config SM_LPASS_CORECC_8650
+> +	tristate "SM8650 LPASS Core & Audio Clock Controller"
+> +	depends on ARM64 || COMPILE_TEST
+> +	select SM_GCC_8650
+> +	select QCOM_GDSC
+> +	default m if ARCH_QCOM
+
+[Severity: Low]
+Should SM_LPASS_CORECC_8650 depend on PM_CLK (or PM)?
+
+lpass_cc_sm8650_probe() unconditionally calls devm_pm_clk_create(),
+which compiles to a stub returning -EINVAL when CONFIG_PM_CLK is
+disabled.  Since none of ARM64, ARCH_QCOM, QCOM_GDSC, or SM_GCC_8650
+select PM, building with CONFIG_PM disabled leaves both lpassaoncc and
+lpassaudiocc unable to probe.
+
+[ ... ]
+
+> diff --git a/drivers/clk/qcom/lpassaudiocc-sm8650.c b/drivers/clk/qcom/lp=
+assaudiocc-sm8650.c
 > new file mode 100644
-> index 0000000000000..de8a621da0075
+> index 0000000000000..935e2779a7b74
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
-> @@ -0,0 +1,175 @@
+> +++ b/drivers/clk/qcom/lpassaudiocc-sm8650.c
 
 [ ... ]
 
-> +  clocks:
-> +    minItems: 1
-> +    maxItems: 3
+> +static int lpass_cc_sm8650_probe(struct platform_device *pdev,
+> +				 const struct qcom_cc_desc *desc)
+> +{
+> +	struct clk *iface;
+> +	int ret;
 > +
-> +  clock-names:
-> +    minItems: 1
-> +    items:
-> +      - const: bi_tcxo
-> +      - const: iface
-> +      - const: tx_mclk
+> +	ret =3D devm_pm_clk_create(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	iface =3D clk_get(&pdev->dev, "iface");
+> +	if (IS_ERR(iface))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(iface),
+> +				     "failed to get iface clock\n");
+> +
+> +	ret =3D pm_clk_add_clk(&pdev->dev, iface);
+> +	if (ret) {
+> +		clk_put(iface);
+> +		return ret;
+> +	}
 
 [Severity: Low]
-Should clocks use an items list with a per-entry description instead of
-only minItems and maxItems?
+Can chaining lpassaudiocc's iface clock onto lpassaoncc trigger a
+lockdep recursive-locking warning on psd->clock_mutex?
 
-Each controller takes a fixed set of clocks whose positional entries
-differ across variants (iface is LPASS_AON_CC_MAIN_RCG_CLK_SRC on
-lpassaudiocc and LPASS_CORE_CC_CORE_CLK on lpassaoncc), and neither the
-top-level property nor the allOf branches describe them.
+lpassaudiocc's iface clock (lpass_aon_cc_main_rcg_clk_src) is supplied
+by lpassaoncc, and both iface clocks omit .disable, so
+clk_is_enabled_when_prepared() returns true and both devices acquire
+psd->clock_mutex in pm_clk_resume() and pm_clk_suspend().
 
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - '#clock-cells'
-
-[Severity: Low]
-Can power-domains be moved into the top-level required list?  All four
-compatibles in the enum list power-domains under required in their
-respective allOf branches, so moving it here removes the four-way
-duplication if this schema remains combined.
+Because pm_clk_init() initializes every device's psd->clock_mutex with
+the same static lockdep class, booting without DL_FLAG_PM_RUNTIME device
+links (such as fw_devlink=3Don, permissive, or off) causes
+pm_clk_resume(lpassaudiocc) -> clk_prepare_enable() ->
+clk_pm_runtime_get() -> pm_clk_resume(lpassaoncc) to nest two
+psd->clock_mutex locks of the same class, disabling lockdep for the rest
+of the boot.
 
 > +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sm8650-lpasshm
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names:
-> +          maxItems: 1
-> +      required:
-> +        - power-domains
-> +        - '#power-domain-cells'
+> +	/*
+> +	 * TOFIX: the clk core calls clk_pm_runtime_get() with prepare_lock
+> +	 * held, while pm_clk_suspend() takes prepare_lock to unprepare the
+> +	 * iface clock, which can deadlock against a concurrent runtime
+> +	 * suspend. Same issue as the other pm_clk based clock controllers.
+> +	 */
+> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (ret)
+> +		return ret;
 > +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sm8650-lpasscorecc
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names:
-> +          maxItems: 1
-> +        required-opps: false
-> +        '#power-domain-cells': false
-> +      required:
-> +        - power-domains
+> +	ret =3D pm_runtime_resume_and_get(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D qcom_cc_probe(pdev, desc);
+> +
+> +	pm_runtime_put_sync(&pdev->dev);
+> +
+> +	return ret;
+> +}
+> +
+> +static int lpass_audio_cc_sm8650_probe(struct platform_device *pdev)
+> +{
+> +	return lpass_cc_sm8650_probe(pdev, &lpass_audio_cc_sm8650_desc);
+> +}
+> +
+> +static const struct dev_pm_ops lpass_audio_cc_sm8650_pm_ops =3D {
+> +	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+> +};
 
-[Severity: Low]
-Should these four controllers be split into separate schema files instead
-of using four per-compatible if/then blocks in one new binding?
+[Severity: High]
+Can this cause an ABBA deadlock between prepare_lock and runtime PM on
+lpassaoncc and lpassaudiocc?
 
-The four blocks differ in clock counts and meanings (1, 1, 2, and 3
-clocks), required-opps support (only lpasshm), and power-domain provider
-cells (only lpasshm and lpassaoncc), so every compatible in the enum
-needs its own allOf branch.
+Unlike pm_clk controllers whose iface clock uses clk_branch2_ops, both
+iface clocks here omit .disable (lpass_core_cc_core_clk uses
+clk_branch2_aon_ops and lpass_aon_cc_main_rcg_clk_src uses
+clk_rcg2_ops).  clk_is_enabled_when_prepared() therefore returns true,
+so pm_clk_suspend() and pm_clk_resume() acquire psd->clock_mutex and
+call clk_disable_unprepare() / clk_prepare_enable(), taking
+prepare_lock.
 
-Splitting them (similar to qcom,aoncc-sm8250.yaml and
-qcom,audiocc-sm8250.yaml) avoids the per-compatible conditionals and
-property toggles and lets each schema declare its exact clocks and cells
-directly.
+Meanwhile, devm_pm_runtime_enable() runs before qcom_cc_probe(), so
+every registered clock has core->rpm_enabled set and acquires
+prepare_lock before calling clk_pm_runtime_get() -> rpm_resume().
+
+CPU0                              CPU1
+----                              ----
+lpass_cc_sm8650_probe()
+  qcom_cc_probe()
+  pm_runtime_put_sync()
+    rpm_suspend()
+      status =3D RPM_SUSPENDING
+      pm_clk_suspend()
+        lock(&psd->clock_mutex)
+                                  clk_prepare()
+                                    lock(&prepare_lock)
+                                    clk_pm_runtime_get()
+                                      rpm_resume()
+                                        wait on wait_queue
+        clk_disable_unprepare()
+          lock(&prepare_lock)  <-- blocks on CPU1
+
+ *** DEADLOCK ***
+
+This wedges both threads uninterruptibly and stalls all subsequent clock
+prepare, unprepare, rate change, and reparent operations system-wide, in
+addition to a lockdep circular dependency between psd->clock_mutex and
+prepare_lock.  The TOFIX comment notes the hazard, but it can trigger
+during normal boot (such as probe's trailing pm_runtime_put_sync() or
+clk_disable_unused()) and normal audio runtime activity.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
-50-el2-clks-v4-0-6f67aecea077@linaro.org?part=3D1
+50-el2-clks-v4-0-6f67aecea077@linaro.org?part=3D2
