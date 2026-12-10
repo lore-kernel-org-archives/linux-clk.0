@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867025;
-	b=fS8CzrByrW6o5zCkyNSaS6w4kPEe2YWUoTO+pzIRF4GpyVearSla1eYePZEbjXjOXlWr
-	 0gMulHuRV1+0AJBLFV4XtwyJm1CMOio89RbW+r4CrAXG2POEKVgF3D5tPE+AwEcyV3BPx
-	 I+hdxt4hFk5ZJlP3hcac+kmtskk1xf75bfI+C6Pwxf50DpUDBgy7EsOQbiiNzK8T+CY6M
-	 Jp/LSC5kb+mDlYAtwmjHvJFIi9nhuuEs97TGStutOaAMUNceyaaxoSh0AKSyOst8jyxhm
-	 p1RZGc+KbZt/Bkkm/ymoai7K3v7joI9oeddls5M1h0C8AbCuxZVCNRXjDAMRYQdxcDA==
+	t=1796867026;
+	b=My1lrJfnWy+DEMuMQRNvT1GswUrEX7zeXLK/JC5M7yxQFyEADMVm4Mpg8AA76kgKtmFA
+	 pLZWS6hN0PX0WthpCtQjbsTBzSzGScBi1ma0sUPg+A8U71KwkXB5kKz79LmQbvxr8a7iw
+	 SgCErE9rfiIky799FCJ+nfcw1TiTic4jqA8WBzI39uR5g/E992nFqUKRo4qWj1WbRu27o
+	 GCUQsp1Ki5JYN4lOpxQeC0uZ6Ew4HvdtkgWcZU3HML9PcYRxLwnTbqYwUDlTRfyfddubS
+	 b4BqYbajxM9TQJ4skw96quaEQkUe46bHLRRZ5e6MaJ7B4R3apVN5nlg1jAJTsVriF6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867026;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=l5HwXlzRAXGTApmw52DzYdosMsKaPMuikNFBN5GZA4Q=;
-	b=VYtib+EjeiLRY+yrCw0xmthLSmOv+E2t70KPuQjM6OjrElDumn3gGoTvNhZAUXhPzjPV
-	 7wSIAcQxjPBiy5r12L080hRmafC0GWa1ferMJEqvfrrkDQ9cRZq0nIJ30wrTSBlOpnJCe
-	 /A0RdfwJiQVuethsVgooZzxevRRgbTlrs9eux1B+4L+FXCNul1kgv6AURcqTHVv9t4fr+
-	 mxuNmmB1skC75mt+hAQQeOcF9DbxqxPvWESPRNprkqcRUilxr9xwhE39PZeiVVgzDWyqX
-	 ehjAe+SQwF2ZjGazK0LDnSNJBvdtVSPxie1zcqjSZhTjdLn9DwowPPfsfSwgaHFyP6Q==
+	bh=xdF9Slb35/IWzcflBH+dcjUtt2QDQE4Ux4R6+FsgB+g=;
+	b=jdtiQldYoKXUSlkT67Tnge9j6wMfHqu6rLRDiPTIoEqEcRPDyKLhRHcjcTz9ISDomD08
+	 0bkvKTCsO42o6ARZgjQ0YPM/0YS47Go7/dYQ3USfKDisRr53csziQSeMDPBBtUyQA+6y0
+	 EYM9kX3zIgXpsnh9xfX+AmlPUz0Bh0S9xVoicAaW9Q8rEJCUJgmjtO8EXiJx6MBq/JT/K
+	 LrYsoUnZzSktYMfvK4EqNeWAOp/tL+7lHHgqs9+ljM28QDGjYDy/bXcLiA9axT95MdJXn
+	 L3HyKmigaDAByYoZa71PPnhNwTH4XV/GZjfjKcUVQjKjxzQ0kJO5fACoLb4PX59NfSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdmLJJzN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mF6wNCED;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80572606A31A
-	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 01:43:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F621606A323
+	for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 01:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdmLJJzN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925421F00A07;
-	Thu, 10 Dec 2026 01:43:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mF6wNCED
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 737421F00936;
+	Thu, 10 Dec 2026 01:43:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867025;
-	bh=l5HwXlzRAXGTApmw52DzYdosMsKaPMuikNFBN5GZA4Q=;
+	s=k20260515; t=1796867026;
+	bh=xdF9Slb35/IWzcflBH+dcjUtt2QDQE4Ux4R6+FsgB+g=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=DdmLJJzNaFOwBYVv3pyJFGJZqEm2ivJf3j1XLei/HohjoiTsZ2vNY662I2EyIRaBP
-	 Bl8+gfC6bIi8XiULVn/98D0viN0EMEg5DSIIGeShCTs+5dZS5wO4MJVm4xqGHGe2Qw
-	 7ZLXo5Z43HspopM0dq3zY4K8lFHhowroaW9z0usk7ekVQ7t0PhOHfxHFaAVK1AhoVl
-	 SgwLt+jhM2pNnc0/pURssHrxfiDWp4sXUnOf6g2ZAS18P/qhHe5/uwdO93H8oDbbEG
-	 MVx8M5l7bwlopm+X7m+/VaAxREBztkA0ivJHBX9D+rcHqgRncMtSBJBaR+H3qim7XO
-	 p9Ha4XByTPVkg==
+	b=mF6wNCEDrA6CypeBrA6oVfKgpOwJSL1fVt4mazhNlvYYizSRaWGyAqcF+WSWozzR3
+	 BDgMhSi8Mnj/zBGq4fish9sE2pggQhcEugNcs7U4+ui2E3nhIi9a6QmkgHxqjk3PBm
+	 dTOivMGy0Gb28Wojq8oQSnwUec4moAz9X+SX0uqqcxuAEd9k5+eggKPp8fugbEqpxW
+	 YAPxf7VpRg0C5Ep5UQY2y9k650enFVltBfQp0n0e1uuVcFmsamkjmrOSzJd2KD7agS
+	 BSeaoXFN7oX66WzAsWJmI0MWRQU9j/oYO9cDn/IsgabNjaOVg4j8RXFhq8D18C0mPb
+	 cwrhi7y/ZFbsg==
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -51,56 +51,239 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] clk: Skip parent enable when reparenting
- unprepared orphan clocks
+Subject: Re: [PATCH v2 2/2] clk: tests: Add orphan reparenting tests for
+ CLK_OPS_PARENT_ENABLE
 From: Brian Masney <masneyb@kernel.org>
 To: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Brian Masney <masneyb@kernel.org>, 
  linux-clk@vger.kernel.org
-In-Reply-To: <20261208-clk-orphan-reparent-unprepared-v2-1-d961c19c6cca@gmail.com>
+In-Reply-To: <20261208-clk-orphan-reparent-unprepared-v2-2-d961c19c6cca@gmail.com>
 References: <20261208-clk-orphan-reparent-unprepared-v2-0-d961c19c6cca@gmail.com>
- <20261208-clk-orphan-reparent-unprepared-v2-1-d961c19c6cca@gmail.com>
+ <20261208-clk-orphan-reparent-unprepared-v2-2-d961c19c6cca@gmail.com>
 Date: Wed, 09 Dec 2026 20:43:31 -0500
-Message-Id: <179686701165.360995.6777692436715784037.b4-review@b4>
+Message-Id: <179686701165.360995.8884109150726404372.b4-review@b4>
 X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1552; i=masneyb@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7372; i=masneyb@kernel.org;
  s=20250903; h=from:subject:message-id;
- bh=KXjowPLqiHoGGO0y92ORIIRZCjJXw5lrqrEXEYz96TI=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLKlmI9MeHxy+bZ1jbWvfRgF3XrcXbbz6Zk8cUyTl513b
- ttybXfNjlIWBjEuBlkxRZYluUYFEamrbO/d0WSBmcPKBDKEgYtTACZiUMPwP45NZ3qeoNFxNV3x
- 0sM8CV92TgxfL3lcViDj3TL1uFUH5jL8s91ln6kaMONULPOKKX7tkdU/2GY/ufPnTMGUtBan57t
- 6eQE=
+ bh=h7tiCh4O7uij3sm+7ubuuAu66dcA88nbf575cxNCaJQ=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLKlmE/6h972yM6aOCkj0qMtc+eDSwE9nmt2Wa3ouLFBr
+ DW1LI2po5SFQYyLQVZMkWVJrlFBROoq23t3NFlg5rAygQxh4OIUgInUxTIyzD22v0fsQZHPldTz
+ 2TGKuqfUrP7ysQtIv3vMs8h09rqHngz/HRLW7Jmqsl3k+BftXwnp7mW13t+23ghua16efHfBATE
+ ODgA=
 X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-> Commit 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
-> reverted commit f8f8f1d04494 ("clk: Don't touch hardware when reparenting
-> during registration") so prepared or critical orphans migrate their
-> prepare/enable counts to newly registered parents via
-> __clk_set_parent_before() and __clk_set_parent_after().
+> Add a KUnit suite covering CLK_OPS_PARENT_ENABLE orphan clocks whose
+> parent registers after the child:
 > 
-> When an orphan clock has prepare_count == 0 and carries
-> CLK_OPS_PARENT_ENABLE, however, __clk_set_parent_before() still calls
-> clk_core_prepare_enable(parent) and __clk_set_parent_after() immediately
-> calls clk_core_disable_unprepare(parent), even though
-> clk_core_reparent_orphans_nolock() never invokes ops->set_parent() and
-> has no prepare/enable count to migrate. On platforms where a parent clock
-> is active from the bootloader (e.g. continuous-splash display paths) or
-> lives behind an unpowered domain during probe, that redundant enable and
-> disable cycle needlessly toggles hardware state during registration.
+> - Unprepared: updates parent and rate without preparing or enabling the
+>   parent.
+> - Prepared only: migrates prepare count, leaves the parent disabled, and
+>   balances on clk_unprepare().
+> - Prepared and enabled: migrates prepare and enable counts and balances
+>   on clk_disable_unprepare().
 > 
-> Only call __clk_set_parent_before() and __clk_set_parent_after() when
-> orphan->prepare_count is non-zero; otherwise update the software tree
-> directly with clk_reparent() under clk_enable_lock().
-> 
-> Fixes: 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
 > Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+> ---
+>  drivers/clk/clk_test.c | 239 +++++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 239 insertions(+)
+>
+> diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
+> index 0505ed357b20..a8faed01fd3b 100644
+> --- a/drivers/clk/clk_test.c
+> +++ b/drivers/clk/clk_test.c
+> @@ -1443,6 +1443,244 @@ clk_orphan_two_level_root_last_test_suite = {
+>  	.test_cases = clk_orphan_two_level_root_last_test_cases,
+>  };
+>  
+> +struct clk_orphan_parent_enable_parent_ctx {
+> +	struct clk_hw hw;
+> +	unsigned int prepare_count;
+> +	unsigned int unprepare_count;
+> +	unsigned int enable_count;
+> +	unsigned int disable_count;
 
-Reviewed-by: Brian Masney <masneyb@kernel.org>
+These names collide with the names in the clk core. How about prepare
+calls / unprepare_calls / etc?
 
-Jerome: I'm particularly interested in getting your feedback on this
-since you worked on this problem before.
+> +};
+> +
+> +struct clk_orphan_parent_enable_ctx {
+> +	struct clk_orphan_parent_enable_parent_ctx parent_ctx;
+> +	struct clk_hw orphan_hw;
+> +	bool orphan_registered;
+> +	bool parent_registered;
+> +};
+> +
+> +/* Unregister the child before the parent. */
+> +static void clk_orphan_parent_enable_unregister(void *data)
+> +{
+> +	struct clk_orphan_parent_enable_ctx *ctx = data;
+> +
+> +	if (ctx->orphan_registered)
+> +		clk_hw_unregister(&ctx->orphan_hw);
+> +	if (ctx->parent_registered)
+> +		clk_hw_unregister(&ctx->parent_ctx.hw);
+> +}
+> +
+> +static int clk_orphan_parent_enable_prepare(struct clk_hw *hw)
+> +{
+> +	struct clk_orphan_parent_enable_parent_ctx *ctx =
+> +		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
+> +
+> +	ctx->prepare_count++;
+> +	return 0;
+> +}
+> +
+> +static void clk_orphan_parent_enable_unprepare(struct clk_hw *hw)
+> +{
+> +	struct clk_orphan_parent_enable_parent_ctx *ctx =
+> +		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
+> +
+> +	ctx->unprepare_count++;
+> +}
+> +
+> +static int clk_orphan_parent_enable_enable(struct clk_hw *hw)
+> +{
+> +	struct clk_orphan_parent_enable_parent_ctx *ctx =
+> +		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
+> +
+> +	ctx->enable_count++;
+> +	return 0;
+> +}
+> +
+> +static void clk_orphan_parent_enable_disable(struct clk_hw *hw)
+> +{
+> +	struct clk_orphan_parent_enable_parent_ctx *ctx =
+> +		container_of(hw, struct clk_orphan_parent_enable_parent_ctx, hw);
+> +
+> +	ctx->disable_count++;
+> +}
+> +
+> +static unsigned long clk_orphan_parent_enable_recalc_rate(struct clk_hw *hw,
+> +							  unsigned long parent_rate)
+> +{
+> +	return DUMMY_CLOCK_INIT_RATE;
+> +}
+> +
+> +static const struct clk_ops clk_orphan_parent_enable_parent_ops = {
+> +	.prepare = clk_orphan_parent_enable_prepare,
+> +	.unprepare = clk_orphan_parent_enable_unprepare,
+> +	.enable = clk_orphan_parent_enable_enable,
+> +	.disable = clk_orphan_parent_enable_disable,
+> +	.recalc_rate = clk_orphan_parent_enable_recalc_rate,
+> +};
+> +
+> +static struct clk_orphan_parent_enable_ctx *
+> +clk_orphan_parent_enable_register_orphan(struct kunit *test)
+> +{
+> +	struct clk_orphan_parent_enable_ctx *ctx;
+> +	int ret;
+> +
+> +	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx);
+> +	KUNIT_ASSERT_EQ(test,
+> +			kunit_add_action_or_reset(test,
+> +						  clk_orphan_parent_enable_unregister,
+> +						  ctx),
+> +			0);
+> +
+> +	ctx->orphan_hw.init = CLK_HW_INIT("test-orphan-parent-enable-child",
+> +					  "test-orphan-parent-enable-parent",
+> +					  &clk_dummy_single_parent_ops,
+> +					  CLK_OPS_PARENT_ENABLE);
+> +	ret = clk_hw_register(NULL, &ctx->orphan_hw);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +	ctx->orphan_registered = true;
+> +	KUNIT_ASSERT_NULL(test, clk_hw_get_parent(&ctx->orphan_hw));
+> +
+> +	return ctx;
+> +}
+> +
+> +static int
+> +clk_orphan_parent_enable_register_parent(struct clk_orphan_parent_enable_ctx *ctx)
+> +{
+> +	int ret;
+> +
+> +	ctx->parent_ctx.hw.init =
+> +		CLK_HW_INIT_NO_PARENT("test-orphan-parent-enable-parent",
+> +				      &clk_orphan_parent_enable_parent_ops,
+> +				      0);
+> +
+> +	ret = clk_hw_register(NULL, &ctx->parent_ctx.hw);
+> +	if (!ret)
+> +		ctx->parent_registered = true;
+> +
+> +	return ret;
+> +}
+> +
+> +/*
+> + * Reparenting an unprepared CLK_OPS_PARENT_ENABLE orphan updates its
+> + * parent and rate without preparing or enabling the parent.
+> + */
+> +static void clk_test_orphan_parent_enable_unprepared(struct kunit *test)
+> +{
+> +	struct clk_orphan_parent_enable_ctx *ctx;
+> +	struct clk *orphan_clk;
+> +	int ret;
+> +
+> +	ctx = clk_orphan_parent_enable_register_orphan(test);
+> +	orphan_clk = clk_hw_get_clk_kunit(test, &ctx->orphan_hw, __func__);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, orphan_clk);
+> +	KUNIT_ASSERT_EQ(test, clk_get_rate(orphan_clk), 0);
+> +
+> +	ret = clk_orphan_parent_enable_register_parent(ctx);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+> +	KUNIT_EXPECT_PTR_EQ(test, clk_hw_get_parent(&ctx->orphan_hw),
+> +			    &ctx->parent_ctx.hw);
+> +	KUNIT_EXPECT_EQ(test, clk_get_rate(orphan_clk), DUMMY_CLOCK_INIT_RATE);
+> +	KUNIT_EXPECT_FALSE(test, clk_hw_is_prepared(&ctx->parent_ctx.hw));
+> +	KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&ctx->parent_ctx.hw));
+> +	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.prepare_count, 0);
+> +	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.unprepare_count, 0);
+> +	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.enable_count, 0);
+> +	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.disable_count, 0);
+> +}
+> +
+> +/*
+> + * Reparenting a prepared CLK_OPS_PARENT_ENABLE orphan migrates its
+> + * prepare count while leaving the parent disabled.
+> + */
+> +static void clk_test_orphan_parent_enable_prepared(struct kunit *test)
+> +{
+> +	struct clk_orphan_parent_enable_ctx *ctx;
+> +	struct clk *orphan_clk;
+> +	int ret;
+> +
+> +	ctx = clk_orphan_parent_enable_register_orphan(test);
+> +	orphan_clk = clk_hw_get_clk_kunit(test, &ctx->orphan_hw, __func__);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, orphan_clk);
+> +	KUNIT_ASSERT_EQ(test, clk_prepare(orphan_clk), 0);
+
+After clk_prepare() succeeds, use kunit_add_action_or_reset() for the
+cleanup to unprepare.
+
+> +
+> +	ret = clk_orphan_parent_enable_register_parent(ctx);
+> +	if (ret) {
+> +		clk_unprepare(orphan_clk);
+> +		KUNIT_ASSERT_EQ(test, ret, 0);
+> +	}
+> +
+> +	KUNIT_EXPECT_PTR_EQ(test, clk_hw_get_parent(&ctx->orphan_hw),
+> +			    &ctx->parent_ctx.hw);
+> +	KUNIT_EXPECT_EQ(test, clk_get_rate(orphan_clk), DUMMY_CLOCK_INIT_RATE);
+> +	KUNIT_EXPECT_TRUE(test, clk_hw_is_prepared(&ctx->parent_ctx.hw));
+> +	KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&ctx->parent_ctx.hw));
+> +	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.prepare_count, 1);
+> +	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.unprepare_count, 0);
+> +	KUNIT_EXPECT_EQ(test, ctx->parent_ctx.enable_count,
+> +			ctx->parent_ctx.disable_count);
+
+Hardcode the check for 1 here to make it clear about the expected
+values.
 
 Brian
 
