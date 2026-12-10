@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926800;
-	b=r0yUotX0q9Iv067tvErpVYYH037cHyI91hS+eKsTdbQoSDVGmozpNluvMmTX5PQjmTHs
-	 aicebL+xAcaunu7+/Pbqjei5HZlnNq6HrU8JnPHrRVIAEega4+7+uKYJpuJoj162NDsT3
-	 LBZRXDanFNz0RloeWYp19cWFcaBpMB2PyWvXM0HyzBNzC9yJtpoTs6tNFem2EiOSg/5O6
-	 wrMG4fCJYZOQ0lEiN7y1cxDQwaCYYeuk/pD9ctN56msFQh/TKi9YPD+r0S5o6jQ2zUmtZ
-	 sQcjZWC/uERNt1VpOh2h/PRK982cK+WNJyk/iWXh3f7zp3ELFcvSBwOIiBDiviVjEUA==
+	t=1796928520;
+	b=k+tZyC6iV+bwc0ufJ3M/7/RS340wv/4IZshgHw+Bwh4wHf1q5wgzmBQCSwiqc6w0nkZt
+	 bHB8U9kARY3gZzLyfCptVd1fLJ2DgqeI/hkIo5zs19EKf57u+3TmlN2x9Q3iFDGcI4XZj
+	 rDvYFB8uz9WenPZA1ZAkXvFxn59rE9912MhHFElvcV+KHLXiYQWLwvJe5mHdT60ndYZC5
+	 IhJ9P01PBGIejexWhf/15erftQdRdlKyvtKS7CSGxNMCGtbMYJJCuIKqNT99DT2pFT2nN
+	 spCvik+HTWRs1PH3hVcyy6aknNQRX3AcSS238k0/7TloMVYJO58khZIZaLYkStnVgwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928520;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=iIylibi0B/n5IFi5SjgUavOE5S6axjJabzVgOSeL8k0=;
-	b=AFMwx5RN7Uw8VgSlCqusqzORrOoXBNfcZegUDMa1Oxzp6leGs9FG0jJLv9DSXKjYscUX
-	 UlnXSoVEOSPlbH8R6iPVjrglSXSoYEVGx/6zGfeujP2Wkv3280di41Yrt/dE9/S49XtCQ
-	 27J54fFWSkXcdt2GDMSmtliuIc5PyKZvlFXY/l4Phtvg6ljfiQ+oxkVoxybVR8XU20g5X
-	 SHEFfdn9DNK5XkwnskKmwdw962wuYpdjiJ2daEwAp/FLzZUrtbVWIYid1Onugk+V2j6xM
-	 NP2C9St6QP05ECPROzyyEKZsniewaHC7ueDqNSz7lpivzcNDX4IhNfddaUvB5dIKIjA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UDqWi9yPlM2xzg8zvyOdSiHEMTEcqrxdHs4TXdlY20w=;
+	b=jp5a9HqqcrIp024ORGXK+C0CxSC2ELJ+Nz3fElJv79ypLa3uE1ZP4DBHIzv1+6WIfKZa
+	 EuPOPWt/Ee899gP26M7WpDsC/SNn8V7r8K8c0Qe4mNBbVL7OVzagZsNEjSE/HVObsYzXK
+	 AVeQJC510SRaVMUi9zjeeuWmc5TPsA1c5I51cIgOjV2/y460o9oE+kuTbdIZB+vOI5WEy
+	 6+PiXv2ntMkSAgYsBTQ3OvhgLEhCjk6l+WhDPf8G6jLGrQpA5Kp537KOrtjT/qtyHV+83
+	 8l/gbLGfCq7JaSfpj14WAPbuhNHKW/qKSPv5JCtp/NnA4CoulZJMQiVimXLfaS/EYZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMskYqUm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVvxI7Vp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2734606A680;
-	Thu, 10 Dec 2026 18:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B83606A31D;
+	Thu, 10 Dec 2026 18:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMskYqUm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53A5E1F0092B;
-	Thu, 10 Dec 2026 18:19:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVvxI7Vp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0A41F0092B;
+	Thu, 10 Dec 2026 18:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926800;
-	bh=iIylibi0B/n5IFi5SjgUavOE5S6axjJabzVgOSeL8k0=;
-	h=Date:From:To:Cc:Subject;
-	b=TMskYqUmnifrNHk5Dg0hOVu1VefKM4lQFmcVZvjkIydYKeMWohEVng//0gS68+qJj
-	 vROt8jkbDuhGC1KyuCdU/VVxDNzlFQ2kXkqw+dD5BCTuae4NRYipBscqYHGHA90NB3
-	 QSPFn28Uf4JGLkjKqypo7tKgphm64F7LWfqsLn5S5y5RMQaiQm4thKO0GWdxIC/vOJ
-	 OcrGvJBjnUvLXdrqexwaZm+1osEumsq7d47eXMJExIyI1UyUryH522UTEULdXLbtms
-	 LxbjZ+qCQJOefp/WQRs0orGpKtUhV/S/BxhEmhNX8BjfNRGuXYkTLAhV7+OgpA3GDq
-	 aPIvrzj5eAQkA==
-Date: Fri, 11 Dec 2026 02:19:55 +0800
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org
-Subject: [GIT PULL] Allwinner clk changes for 7.5
-Message-ID: <axrtS-g701UJumBb@home.wens.tw>
+	s=k20260515; t=1796928520;
+	bh=UDqWi9yPlM2xzg8zvyOdSiHEMTEcqrxdHs4TXdlY20w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UVvxI7VpCdfQrr20b5Ma5VLvrCBnM4CXxOqkDzddixc1FZwQvWvvFNWS246Tc0sE/
+	 guZIm9wVYvfWL4xohaaUVsUxhvb73ssnwzKY2j75HVre54DQTQljLeBjnJhzF864qK
+	 I+J7l2nLicxDPTP1YhD7yvLs6tKL00ilWfU6CiCpdJXX1NOv1lIr3rue8givXuOVDD
+	 bs+sj+WDntfUdXPr8qDBa4hogxQ7b2NXYY992FFevViqgXXatk6PSHCGK57+xXS/HC
+	 guC7KetMsL389awCB2ePeGi1vzNZNA8gFJdc0V3oDOoCBUH563Gtv/BMzgV32kMcFO
+	 9aUNzmesgsa7A==
+Date: Thu, 10 Dec 2026 18:48:36 +0000
+From: Conor Dooley <conor@kernel.org>
+To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jun Chang <jun.chang@metanoia-comm.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: clock: add Metanoia MT2824 PLL
+Message-ID: <20261210-nuclear-tipoff-bc3d2d2c0667@spud>
+References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
+ <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -58,136 +66,146 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="c8awdPubEktpyf+r"
+	protocol="application/pgp-signature"; boundary="5h0WTDgZI9FwI3gJ"
 Content-Disposition: inline
+In-Reply-To: <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
 
-
---c8awdPubEktpyf+r
-Content-Type: text/plain; charset=us-ascii
+--5h0WTDgZI9FwI3gJ
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On Thu, Dec 10, 2026 at 11:57:32AM +0100, Beno=EEt Monin wrote:
+> Document the MT2824 PLL clock controller. It takes the external
+> reference clock and generates the platform clocks (pclk, pclk/2,
+> pclk/4, and the PLL out3 clock). The rates are programmed by the boot
+> firmware and are read-only from Linux.
+>=20
+> Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+> Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+> Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
+> ---
+>  .../bindings/clock/metanoia,mt2824-pll.yaml        | 55 ++++++++++++++++=
+++++++
+>  include/dt-bindings/clock/metanoia,mt2824-pll.h    | 16 +++++++
+>  2 files changed, 71 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.=
+yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+> new file mode 100644
+> index 000000000000..83ad8a08fa20
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+> @@ -0,0 +1,55 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-pll.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Metanoia MT2824 PLL Clock Controller
+> +
+> +maintainers:
+> +  - Jun Chang <jun.chang@metanoia-comm.com>
+> +
+> +description: |
+> +  The MT2824 PLL block generates the platform clocks from the external
+> +  reference: pclk, pclk/2, pclk/4 and pll-out3.
+> +
+> +  The clock rates are read-only; the boot firmware programs the PLL.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Then it is probably not read only? E.g. if there was firmware using this
+devicetree node the statement here would be false.
 
-are available in the Git repository at:
+> +
+> +properties:
+> +  compatible:
+> +    const: metanoia,mt2824-pll
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +    description: external reference clock.
+> +
+> +  '#clock-cells':
+> +    const: 1
+> +    description:
+> +      See <dt-bindings/clock/metanoia,mt2824-pll.h> for the valid indice=
+s.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - '#clock-cells'
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    ext_clk: ext-clk {
+> +        compatible =3D "fixed-clock";
+> +        #clock-cells =3D <0>;
+> +        clock-frequency =3D <20000000>;
+> +    };
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-clk-for-7.5
+Drop this node, the tooling will falsify providers.
 
-for you to fetch changes up to b5bf2acdefc53631921a0877243bc2c9bf18143e:
+> +
+> +    clock-controller@10040000 {
+> +        compatible =3D "metanoia,mt2824-pll";
+> +        reg =3D <0x10040000 0x20>;
+> +        clocks =3D <&ext_clk>;
+> +        #clock-cells =3D <1>;
+> +    };
+> diff --git a/include/dt-bindings/clock/metanoia,mt2824-pll.h b/include/dt=
+-bindings/clock/metanoia,mt2824-pll.h
+> new file mode 100644
+> index 000000000000..2abe657eff4d
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/metanoia,mt2824-pll.h
+> @@ -0,0 +1,16 @@
+> +/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
+> +/*
+> + * Copyright (C) 2026 Metanoia Communications Inc.
+> + */
+> +
+> +#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
+> +#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
+> +
+> +#define MT2824_PLL_PCLK		0
+> +#define MT2824_PLL_PCLK_DIV2	1
+> +#define MT2824_PLL_PCLK_DIV4	2
+> +#define MT2824_PLL_OUT3		3
+> +
 
-  clk: sunxi-ng: a523: export the main CCU OF module alias (2026-12-03 21:37:29 +0800)
+> +#define MT2824_PLL_NR_CLKS	4
 
-----------------------------------------------------------------
-Allwinner Clock Changes for 7.5
+Drop this, it does not belong in a binding.
 
-The main addition this cycle is support for the Allwinner A733 main CCU
-and PRCM (R-CCU) clock and reset controllers, along with dual-pattern
-SDM support in the sunxi-ng library. The A733 DT bindings and header
-IDs are shared with the A733 DTS changes, if we do end up landing them
-this cycle.
+pw-bot: changes-requested
 
-For Display Engine 3.3, the clock and reset definitions were fixed, and
-the plane-mapping registers are now exported via a regmap for the DRM
-driver rather than being preset by the clock driver.
+Thanks,
+Conor.
 
-Several bugs across existing drivers and helpers were also fixed:
-- Avoid 32-bit overflow in N-K-M rate calculations on 32-bit ARM
-- A31: fix LCD CH0 and IEP clock mux bit widths
-- R40: select REGMAP_MMIO in Kconfig
-- H6: allow the S/PDIF clock to set the audio PLL rate, and keep both
-  parents enabled while switching the VP9 clock
-- H616: gate PLLs via their output enable bit instead of powering them
-  down, register CPU and GPU PLL notifiers before their mux notifiers,
-  fix the EMAC 25 MHz clock parent/divider, and allow S/PDIF to set the
-  audio PLL rate
-- A523: export OF module aliases for the main and MCU CCU drivers
+> +
+> +#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H */
+>=20
+> --=20
+> 2.56.1
+>=20
 
-----------------------------------------------------------------
-Arun Iyengar (4):
-      clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider
-      clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate
-      clk: sunxi-ng: h616: Gate the PLLs with their output enable bit
-      clk: sunxi-ng: h616: Register GPU PLL notifier before mux notifier
-
-Chen-Yu Tsai (1):
-      Merge branch 'sunxi/shared-dt-ids-for-7.5' into sunxi/clk-for-7.5
-
-Herman verschooten (1):
-      clk: sunxi-ng: sun6i-a31: Fix LCD CH0 and IEP clock mux widths
-
-Ilya Titov (1):
-      clk: sunxi-ng: h616: register CPU PLL notifier before mux notifier
-
-Jernej Skrabec (4):
-      clk: sunxi-ng: h6: Let the SPDIF clock set the audio PLL rate
-      clk: sunxi-ng: h6: Keep both parents running while switching VP9 clock
-      clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions
-      clk: sunxi-ng: de2: Export register regmap for DE33
-
-Junhui Liu (8):
-      dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
-      clk: sunxi-ng: sdm: Add dual patterns support
-      clk: sunxi-ng: a733: Add PRCM CCU
-      clk: sunxi-ng: a733: Add PLL clocks support
-      clk: sunxi-ng: a733: Add bus clocks support
-      clk: sunxi-ng: a733: Add mod clocks support
-      clk: sunxi-ng: a733: Add bus clock gates
-      clk: sunxi-ng: a733: Add reset lines
-
-Pengpeng Hou (3):
-      clk: sunxi-ng: r40: select REGMAP_MMIO
-      clk: sunxi-ng: a523: export the MCU CCU OF module alias
-      clk: sunxi-ng: a523: export the main CCU OF module alias
-
-Romain TISSERAND (1):
-      clk: sunxi-ng: nkm: avoid 32-bit overflow in rate calculations
-
- .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  |  107 +
- drivers/clk/sunxi-ng/Kconfig                       |   12 +
- drivers/clk/sunxi-ng/Makefile                      |    4 +
- drivers/clk/sunxi-ng/ccu-sun50i-h6.c               |    9 +-
- drivers/clk/sunxi-ng/ccu-sun50i-h616.c             |   59 +-
- drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c         |    1 +
- drivers/clk/sunxi-ng/ccu-sun55i-a523.c             |    1 +
- drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c           |  277 +++
- drivers/clk/sunxi-ng/ccu-sun60i-a733.c             | 2402 ++++++++++++++++++++
- drivers/clk/sunxi-ng/ccu-sun6i-a31.c               |   12 +-
- drivers/clk/sunxi-ng/ccu-sun8i-de2.c               |   82 +-
- drivers/clk/sunxi-ng/ccu_nkm.c                     |   30 +-
- drivers/clk/sunxi-ng/ccu_sdm.c                     |   52 +-
- drivers/clk/sunxi-ng/ccu_sdm.h                     |   29 +-
- .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  |  291 +++
- .../clock/allwinner,sun60i-a733-r-ccu.h            |   38 +
- .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  |  129 ++
- .../reset/allwinner,sun60i-a733-r-ccu.h            |   23 +
- 18 files changed, 3492 insertions(+), 66 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
- create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c
- create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733.c
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
-
---c8awdPubEktpyf+r
-Content-Type: application/pgp-signature; name="signature.asc"
+--5h0WTDgZI9FwI3gJ
+Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmsa7UkACgkQOJpUIZwP
-JDAnrw//RoW+Vc2rHgjx+cS+SbxN6GGrq7gHuuOHHbxACAYA5J+3Mxa4uWb1FEY+
-necCCrRPMiPEBzeqPEufRDdbBw3AbM2fjpxq9AeVkb05eS2rMYcOwyy1fuBefy69
-LoLrcH7RWjDGqH+cfbqHZCp9PNl4RyA5Hf+mkd/sNebGTf8Ly6gwnZaTh9DmH1j3
-KsIBHvwR/j6JJ4GwbqnA8/PfMzb/DEF11je2+lY++oZQwGnmJRV0Bd1MmVUwx/Ap
-VP9QZ8LphTSFYcwC7n0a1483LXYnKNZ3i5zr5KeO89C4K7Cu6wPbGhZouGaYqE8h
-0x4+pLJl9KJP6mz6mDeA//zmSNLEvrba7LIP6rs9Uq93EtGtr3FMI95yU6DVuEzz
-+4k2JdFLRytw8pTB4s3SdL+v45aFpHZw0sdNrPkYwPRxSwELfkw8L7azYuIwDjKy
-Y/2ApZqXXvi88pg0/51FS0+dXSEOnYL5/ciOsiHjp9qSksw/qeUSGogGCgSTdgR3
-qxI7klhr6y7TVPjQRgeb3BdDujKXH/iIYksEwekICqOvnNpHhTbkZRWnxkDCRDB+
-c0Zh1YYGZBz4V2DfuILV+85OabfjRXLSxu/MdWs/ltwtCV0gsvf2siee83nELm6n
-JYFWVQPOwFX7VNHh/7G/XlsmKWmCNMmaELfhLALSIdMNrBoIOMA=
-=G5Vt
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr0AwAKCRB4tDGHoIJi
+0sCuAP42mYskG8AxMUYMo6XvHDk//DZEomcYf24UizeXY8n4NgEA1hFc1NPmHxUx
+aHFLNLLab6heKEd8EU0DbcSspxw0tQg=
+=MSj3
 -----END PGP SIGNATURE-----
 
---c8awdPubEktpyf+r--
+--5h0WTDgZI9FwI3gJ--
