@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797021769;
-	b=30YIIQc+TTDIf7PgKitLBsRfJ6SHqIssWYqQ8aQLjHLe3dUs09zpZaXVJIzGtuZaPFD3
-	 HnM9a1E9ao0I+lO5JIqdyaLvd4d7Gu7HDPXaPJncrjQFBUqcheayJAKmp9H/YXgn3Ygq+
-	 LEXUDz38zWSIID4oKrq8ND7tOiZmqJ+uPYovcNamjw19O8P2iIxXjccwqkmOkYrPI4A6s
-	 kB2wypK3LzKOzo9jwDGp1b9b1VZerI0W4STZyHCnKe/HjrK+GBH+psOJ++wnswfLiiRGv
-	 9Fp0IaLka5Uzf8uu8KYKjPd4NGO+i+Q5oOj//csHfv0EwkW6YLdgl2flGbtJz9i3hyA==
+	t=1797021770;
+	b=PYHlSVkcqjntM8WTFktXWMPLMF6Yh4jpZojY3YawS1UiCdSItibddplGi4ZWAkwTZ2q4
+	 r4R/0ika43uCTeIphPuO1u8fhY53SCDrRdP9A9qN50e03JMLhkKzYpJ5UD/o7HTyJ6kRk
+	 vAfrNdcnrl3I/alvPwlsz9tompa7IHxH/aWmmoCY+yZMImiJCn6xapehR5cSEKWIfDPXd
+	 sEvggKV6+DpFgZqR5kW/6HL6xT8Wy3TWLQOQKG+JRx5Ncn0TfSsM/OK+0ufqW8LNCEQyU
+	 a2CN6zlE0y8bu5ZCRak/XBktBFGX5Mtq2XjveIT+FdoNq0dmV8CcvciGzAE4z111jXw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021770;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Yt60Ai7svMXTLTMZYCfnXoDbBRK/ysxfAPSDmXjjhnw=;
-	b=ukyd8gQzBYcTq63nVW0IiykTckWRiotVfvPBIQ4ihAFdCpmWH3e75DEhHcO7urqEFXOx
-	 JT5Af6Frr8rDhZNO8cl4iNzcoH/b2sYZvOf+Z0NF6v0ykx8QA2OLVDDom6wtfWroYWvcS
-	 o4lbQ1Bcu2Ucmw7h/Y2SGG9KT8kYU39fKLKwvtgAS9tnKTmMcAcJxy5K1CWvmna1dCu81
-	 fwstlq80wZoZcLV+8ZjgMOWAGGVPwyS1Ed2ZzIUd2eEJyYdEI60Fnax3RAInbm5nvAJSB
-	 irIjkj/mGzhtKR8HWdcz8iXLPUPArCtKAQkX6bzeqFbYetwRo8T+V5440iZ/mugfIqA==
+	bh=cCr++6Gj2YBmL3rujsYjZAmEoME2hcUQP21k4Eb1kJU=;
+	b=BsVc1dlFaxFSwD3sIgiyrz2sf1cKj4vkK/cEzRLIN3Hyh9TepI2q7Gtjf+GX0BKoRa8O
+	 JQwp5tpLHUSvwFLKkiFFTH61VeUIxVfcjBMJYpmB59Cje+C0/N1CVWPsTMRvxNAuPcZ8r
+	 ChsqK9SPrVLfhCr1XyiVFKVjfDs1MdjPEHvNnUQXShCyZu7kqwLtBWY171CPuRkoDQ8jJ
+	 BbC5j/s3oN2yiKFARBvXuGnxBFQH0zZ3iU/FqOVVcrYpa1YbrMDt8IQXQ8ljJjGbXACls
+	 NKGhD+oJXZHrizCRmA9g2lSYdVZg548ccBG3E8r5vk4Coe9QAZOm0zcKEtxvQbgAoOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mw5e1q/U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrZS3PW+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1835606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F257B606A32F
 	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 20:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mw5e1q/U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrZS3PW+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797021769;
-	b=PklTEH7gENamLVCpBe7PTTTG81BKujxaKHCjjtJQRFxGw6feBEBpN93o4frYNsEzWZcH
-	 NG4YnLRbUk9Y91ID+Vn7dx8nQkRJZRhJl0sRWsC4Zq0PEcKI73zVmvCQ+pMISqTVQi1OF
-	 JUecFq3jD4Hi3HUP6dXhFsX51zEwN4amoRd656nX7Yjjmn4GU97SSzxJP98nfZo/rDggg
-	 xl2CUGMT3H8oSMC2//nvq4ibhrUE1HCkHQ6AafY9SVxr8/FdDVrtJ66FNHHN1LS5UbY/d
-	 yVDUfNSDTcAdmsj++Z0q8JwsGV+UR7rB3u5ngTGU4C86AhxxIXN+EyG+yuYVqWTQkLA==
+	b=kOsOXn26wVQFN5QeCzqpjyimIDBSkx0NcazcYFsm0i1zl6OW/FDgkPIgNZ9qjy27oyEf
+	 1SvGiu+UaItc7PJXnZm7B3kI+ctI9AYjyg8rbH381fZfuUcBhQ4z3jIDkbkQlx8T5IzHM
+	 pXb9ivJlg/GFWhyDwmDnXd/8pxDJo5RX9ccCbjTBaJA0+gFpV+xAuOcUIK//h1oemFBFo
+	 9NKDU8IjWjpCAJsZspbe7dwmNMo9AydFLBG2ylItlClirQ2xIvrcTTZHTSWTDIwLUuXwB
+	 c3adELvDUn20NRZO8xN+CqpeG78H3A0fPAeGm0ZMB0RK6Hd9bJbSaG/J2rMf88bpcSg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797021769;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Yt60Ai7svMXTLTMZYCfnXoDbBRK/ysxfAPSDmXjjhnw=;
-	b=KCb8KecQvr4WOWR2SH8XW8NIFE3Lxn93kM6JA8Cy0TFv2BR9xQOmI6xidcV1Fs8qgsgg
-	 Y8VAQYYEocr2UP0a/DRHoMA6NIlW6LlAkbYwa9nOSFmR6+vs6Sc2Nv5dFt4Wiio7wy5j4
-	 /JgcCA1LExj8X6B56Ta5MDG3i479CSskmPurCLI+gi3y9bNTYJv6pxBPdUHp6MfcttNaY
-	 1IGmlbtsEb3TFn+HqnFC4ltU/ZeiU7Wa8ENQ5ZHqB22SzGfFFeaPt9qQ2PUCQ7cmOLD56
-	 oQ4/0D1rEZlcrW2W4ESKp17gyJSSsmqgZrntQTnAKxgn8vvP+BOb7oq+EujBxqiskDQ==
+	bh=cCr++6Gj2YBmL3rujsYjZAmEoME2hcUQP21k4Eb1kJU=;
+	b=C7E5Jzwhum0eiEI+00ToSIZSeen/dUtcmN0817II6MrTd6QHGusWJnzh8tji5zkgBgSr
+	 YYxhSwgeexiAaSgkQrFUmqWv5pvdVHw9/6QVrxzUq7Rt4OGJI7MQqFq/zZCwHRlHeUzoz
+	 y9bjZKFvFUUmptSFyzOqG8z8JdB1ABJeDEppbln+TV7BR5zhuqKupcfloP3FvQMSo+Ho7
+	 VY31PbwiRf0R0bbI5xceZ403lFObejG7HtlSb7d+oa8oRZIdXsbF0Ekn4IK8lFTOQwekL
+	 nDLK6dSEhuln3VRq69J/AeAPnUh1V8HXEUCnlOzB8lPj3r/9mfgoexNMKobFfdYayXw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 122A41F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3A0AA1F01569;
 	Fri, 11 Dec 2026 20:42:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797021769;
-	bh=Yt60Ai7svMXTLTMZYCfnXoDbBRK/ysxfAPSDmXjjhnw=;
+	bh=cCr++6Gj2YBmL3rujsYjZAmEoME2hcUQP21k4Eb1kJU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mw5e1q/USNb8z9CfilhB23OkJXv1S3ZFww70nmD2DwL7vPAV3ts/wGCEwuszqql15
-	 3r2drhOT842ts4W1PDO0lidrPLqB0rnla/0GHLM43E1B9HvCy2/4viGTjLw+ZJsnLo
-	 QvtY8xmjp/KRrQWGuWJScc6SvF1jMC1zgPFW6qG9/X22RyCWVwzAJKWMnfiIlGqJei
-	 BArsL60tQ+IW8XMuB1bUoZO3xuIMrOXoEwIpyyVmslFGXG3MLNI2Pt78ejU6asGZgu
-	 gcy7q/TwO42zLXYlB6XCRrkDuSx6DWlm0iBtDlnRtJqKi3d25f1P1XICAU6H2ZiFs7
-	 /svIEFlAb6mCQ==
+	b=BrZS3PW+xlXUPBAEP7jTf7iY7vX1KQBLqUHRK7w0jmpA1AHEvbP40yUAoHu363E1N
+	 HiOL4xVUe4oPr2jpPQ+0qcC3OBfgQMb3F40c9SqZYSTDDalbi1xi33p/3emBYYx7v/
+	 nsTPXr5hd7gpwgqlSB55NlJP541Z3Yu873i9ioqt50RPgHdUyEdqdnYnpI43HS/X0l
+	 /zfzUCicnhKLCI1fqgxNcZze6LpJe4mw45zshTKMS77oI9cMott7gpdXh36sddTXdu
+	 jnUhX0KvfEbfKlw4dwhhhLQFUwqqd+tI60D/YVzr9eMCF1pfZ18X8H/iGTXGuwA8EI
+	 syBAfCvoM1R2Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 923D652A90;
+	by lkml.kernel.org (Postfix) with ESMTP id BE05A52A94;
 	Fri, 11 Dec 2026 20:42:48 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Fri, 11 Dec 2026 21:41:50 +0100
-Subject: [PATCH RFC/RFT 07/11] clk: meson: pll: avoid infinite recursion
- when rolling back rate
+Date: Fri, 11 Dec 2026 21:41:51 +0100
+Subject: [PATCH RFC/RFT 08/11] clk: meson: gxbb: only expose vid_pll input
+ 4 for vclk2_sel
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-aml_pll_clock-v1-7-2c8087f6b0f1@aliel.fr>
+Message-Id: <20261211-aml_pll_clock-v1-8-2c8087f6b0f1@aliel.fr>
 References: <20261211-aml_pll_clock-v1-0-2c8087f6b0f1@aliel.fr>
 In-Reply-To: <20261211-aml_pll_clock-v1-0-2c8087f6b0f1@aliel.fr>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -95,13 +95,13 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,
 Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
  Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2575;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2207;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=TIEIEdxqb/zbCpAawFd3rjlwHyercD5cBByO7pEpI24=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7ZMgv2S9AXiBQ2ZP03Xyx6qUnF99/GS6L0szyds23xj1
- xQfZwrsKGVhEONikBVTZOmfa3ni3eWjZ77uUU+BmcPKBDKEgYtTACZybTXDP6MjjZm+WzcIz/k+
- 4+IRC1NZ3f2cC7WO7NhampGzLGHjoS8M/71Y5DOyrC7bdxw6qbsmz+fnyizJzw/nN7NNND5rvJ6
- BjQUA
+ bh=UJ3rWMvtYSMzO66jQZ3Ypi7w5BS25GngbISe0QZR6vc=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7ZMguMntg/3LQ5+7QxJ/n4yh9nK4ewbDpX8VU+2Hvwzs
+ y306yHjjlIWBjEuBlkxRZb+uZYn3l0+eubrHvUUmDmsTCBDGLg4BWAiuy4xMvybZRBvLfXq6Sdp
+ kZ9smk//sXLqh2dHN92X6E2yf9vQyMvIcNSTf8usJQfm3rDtPRP5h22v0qKnXrNOPhWoPbenLOj
+ 0HV4A
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -112,75 +112,66 @@ Content-Transfer-Encoding: 7bit
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-When the PLL fails to lock after a rate change, meson_clk_pll_set_rate()
-tries to restore the old rate by calling itself. If the PLL cannot lock
-on the old rate either, this recurses indefinitely, as noted by the
-existing FIXME.
+On GXBB/GXL/GXM, the vclk_sel and vclk2_sel muxes expose vid_pll on two
+inputs: index 0 and index 4. The parent array currently lists
+gxbb_vid_pll.hw at both positions. Since clk_set_parent() resolves the
+requested parent by looking up its clk_hw in that array, it always
+matches index 0 and the input at index 4 can never be selected through
+the clock framework.
 
-Remove the part of the FIXME about infinite recursion
+As a consequence, the meson DRM driver has to bypass the CCF and write
+the mux field of HHI_VIID_CLK_CNTL directly to select index 4 for
+vclk2 on these SoCs, while G12A uses index 0 and could already go
+through clk_set_parent().
+
+Describe input 4 as the only vid_pll parent of vclk2_sel so
+clk_set_parent(vid_pll) reproduces it.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/clk/meson/clk-pll.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ drivers/clk/meson/gxbb.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-index 2caca36f7105..27baf9d23fed 100644
---- a/drivers/clk/meson/clk-pll.c
-+++ b/drivers/clk/meson/clk-pll.c
-@@ -463,8 +463,9 @@ static void meson_clk_pll_disable(struct clk_hw *hw)
- 		meson_parm_write(clk->map, &pll->current_en, 0);
- }
+diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+index d30c38a31f85..bcaa2c24086c 100644
+--- a/drivers/clk/meson/gxbb.c
++++ b/drivers/clk/meson/gxbb.c
+@@ -2074,11 +2074,24 @@ static struct clk_regmap gxbb_vclk_sel = {
+ 	},
+ };
  
--static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
--				  unsigned long parent_rate)
-+static int __meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
-+				    unsigned long parent_rate,
-+				    bool try_rollback)
- {
- 	struct clk_regmap *clk = to_clk_regmap(hw);
- 	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
-@@ -501,20 +502,31 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
- 
- 	ret = meson_clk_pll_enable(hw);
- 	if (ret) {
--		pr_warn("%s: pll %s didn't lock, trying to set old rate %lu\n",
--			__func__, clk_hw_get_name(hw), old_rate);
--		/*
--		 * FIXME: Do we really need/want this HACK ?
--		 * It looks unsafe. what happens if the clock gets into a
--		 * broken state and we can't lock back on the old_rate ? Looks
--		 * like an infinite recursion is possible
--		 */
--		meson_clk_pll_set_rate(hw, old_rate, parent_rate);
-+		if (try_rollback)
-+			pr_warn("%s: pll %s didn't lock with rate %lu\n",
-+				__func__, clk_hw_get_name(hw), rate);
-+		else
-+			pr_err("%s: pll %s didn't lock with rate %lu\n",
-+				__func__, clk_hw_get_name(hw), rate);
++static const struct clk_hw *gxbb_vclk2_parents[] = {
++	&gxbb_fclk_div4.hw,	/* hw value 1 */
++	&gxbb_fclk_div3.hw,	/* 2 */
++	&gxbb_fclk_div5.hw,	/* 3 */
++	&gxbb_vid_pll.hw,	/* 4 */
++	&gxbb_fclk_div7.hw,	/* 5 */
++	&gxbb_mpll1.hw,		/* 6 */
++};
 +
-+		/* FIXME: Do we really need/want this HACK ? */
-+		if (try_rollback && old_rate) {
-+			pr_warn("%s: trying to restore old rate %lu\n",
-+				__func__, old_rate);
-+			__meson_clk_pll_set_rate(hw, old_rate, parent_rate,
-+						 false);
-+		}
- 	}
- 
- 	return ret;
- }
- 
-+static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
-+				  unsigned long parent_rate)
-+{
-+	return __meson_clk_pll_set_rate(hw, rate, parent_rate, true);
-+}
++/* Input 0 is a duplicate of vid_pll (input 4), leave it out */
++static u32 gxbb_vclk2_parents_val_table[] = { 1, 2, 3, 4, 5, 6 };
 +
- /*
-  * The Meson G12A PCIE PLL is fined tuned to deliver a very precise
-  * 100MHz reference clock for the PCIe Analog PHY, and thus requires
+ static struct clk_regmap gxbb_vclk2_sel = {
+ 	.data = &(struct clk_regmap_mux_data){
+ 		.offset = HHI_VIID_CLK_CNTL,
+ 		.mask = 0x7,
+ 		.shift = 16,
++		.table = gxbb_vclk2_parents_val_table,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "vclk2_sel",
+@@ -2088,8 +2101,8 @@ static struct clk_regmap gxbb_vclk2_sel = {
+ 		 * vid_pll, fclk_div4, fclk_div3, fclk_div5,
+ 		 * vid_pll, fclk_div7, mp1
+ 		 */
+-		.parent_hws = gxbb_vclk_parents,
+-		.num_parents = ARRAY_SIZE(gxbb_vclk_parents),
++		.parent_hws = gxbb_vclk2_parents,
++		.num_parents = ARRAY_SIZE(gxbb_vclk2_parents),
+ 		.flags = CLK_SET_RATE_NO_REPARENT | CLK_GET_RATE_NOCACHE,
+ 	},
+ };
 
 -- 
 2.56.1
