@@ -1,70 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980049;
-	b=YrS0XI5+PMlfNZADqZNenauX6afGbYt5yLbSbCylGCkcYTXznHky3XXYmss482giH+tz
-	 j3zNnRkSpkj+BhJ2OvYTKh7e7t73S0P38SBr72vi86oMcv5NxKtOoSQ+oUZzl7K7wIrSM
-	 icl0kcuZ69QBXc7OPOgDN2SN13NcqD87HxpX0qcYhhWpWf8dXCEXTVbOa1CWnPACgPq6d
-	 /kINMb/wEsqF1iCxjvdN6S/UgFSdZ4NyTubZOrSQXvpWXIWjC3a0So3940UgUMhzg2Zrt
-	 rV7XACY+5CxPZBA3qzmW8+owXcDRyNzaC16QkPO0ragG8f4cpkHx/KJOapEc0jF5PRQ==
+	t=1796983675;
+	b=HwhxCumGLj2Pr7cODy0fYceScuEN36LmmMdRHYpH60CgUWXgbFxQ/s3FWppTejThQw3G
+	 6g+tl9sRBYhvkklNxUn9Kd8naJbDxtZfS9CcHjPNuIMR0uVSUgd+jFu6XiXjjY447JSkG
+	 fl8UEgoFLJH1OR3TEDarWkwzENkwHusSRTGOVqUDm8fN7pCgEaXJWkjzpv5FaiD1toT/i
+	 sUI+Cfz6PaBDLFuib6w+xTV4lrmzOBwrKJEK36Q3G/zyTlodcWtjZoCzAqHd+KTy9Yx0/
+	 adY2Ba0KennPk49Npm+3t5aPkkcePp0NqtKWjh97EB0opTMlMM752KMs3RJa6Ug/lDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980049;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
-	b=p5euBMjpqQ3YeV3EW6ThwAiOUJ7LFSYBntlKfiFkieq9KfPU74NXoMpb+WFn1B2yYSVJ
-	 ygL4bgd+EHBUEi8jUDJ9TkbUxci5xqWH6Nw8ecWw0m2QFwysnFFrlKQDY3fDHjSBF7jPi
-	 xpPoxCUyRrCMP+CzkE3FkUVemzxYB6Jb6nQeu1Nl9Jl2+klB4Kl2d7cF7XN3D0Qd6ZQDi
-	 0T3ER6Gz/Wt//hRRyX8FhLd3Vv0GTgrq4yzFbTpgRi9IuplHwf83LlEKNAzdsmTxRj1ud
-	 /7rd1Agx5Bv1BlIE3wW/uUfnkqQAUpo6sI5PXQalB8g1bPDUJuqjboRP0NipWAZoR4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983675;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wkUC8+aescNFQNI3G++ROaF6BUjvHp1IHanFPRWUzw0=;
+	b=ZP/rmgzWo2CMb5ue+ovtSGHKzFsgcDjN2z8CBFcfnvFqaoV3mpOoLcSKOyqDX57S6qWW
+	 8qdUL99CX7ZlFxhPmu+VrwZDudb4BraWLPfL7dzSWvkY64xfX/IiMlNVcvSqzaYt0gp35
+	 bGN6GjK+xl5/vah9KYpHHmlUE6RKn2lugKN1JTzTkrg3lPobn5asH391629Pxn7w3LYzl
+	 8zWAZ1abgwsjgMIUC262igR2BVoPUb9WwVyOncoUbApq9+NteWlRm9ZnlwZc6Rqwmxkx6
+	 h1dJjap7T2MGNuJwTvpAImGl0o3t10OOO2JEHoGcurmdKmLx472ekTFQCeGuELIslYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hY2PRxbH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E10606A31A;
-	Fri, 11 Dec 2026 09:07:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C7B606A31A;
+	Fri, 11 Dec 2026 10:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8851F0093B;
-	Fri, 11 Dec 2026 09:07:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hY2PRxbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC551F0093B;
+	Fri, 11 Dec 2026 10:07:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796980049;
-	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YwN3b9+8DWtkHwNLpXOxk3nfCmHXXqOPLjntXh+PoYEBuCfLcv5e14Y8+q246XvOh
-	 CsPcvZeKIUwr/Solk6BU+z2+OAUR59TVmCqdgOcFAAoPpzSZ2Wbul2geJl04F3DrLd
-	 /BVbxhsWmcQAFWz0U6G1MFG7emj6elct0IMmqqaVZT5LrsV17+OIpPnCTzJPXAQlTi
-	 lQcjB/lXWDtuaONxnBBQj8oC1PMkd4A5lPd8efi8dBvAriOT7Xy1th1AKr3fV8KbUz
-	 dOfGEAVM6mOkbVJs7wFJKur5bP5E6WHSVmN5LJYt1WchEww+/NtV5PAU3dBdWblVMM
-	 n+V9AI7d1GzwA==
-Date: Fri, 11 Dec 2026 09:07:22 +0000
-From: Lee Jones <lee@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	=?iso-8859-1?Q?Rafal_Milecki?= <rafal@milecki.pl>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	s=k20260515; t=1796983674;
+	bh=wkUC8+aescNFQNI3G++ROaF6BUjvHp1IHanFPRWUzw0=;
+	h=From:To:Cc:Subject:Date;
+	b=hY2PRxbHOPuBREzx+UawO1c8B2mbkOgqcJpJjGTnRxLjmtD9xWzIjSY8e9NU0+VLQ
+	 aJKzftA2Ml5moNaH9G//I+3ZlwS2RcMymDBJIIklAUKHXoT1hNTJbXcSwAPncVdDvW
+	 C36oVvqzgvAvC2Hz0QsKdvQ4l/fooYLJxXGLA6/8Vxi9zLm34JXZ8at9LqQgqCqfl6
+	 edkr99tHIGDgSR+pSzQNn9lqaOBmfJUduuUM+X6IcwLr6sElo3IADDybh3FB4DDadA
+	 vRE2bKnEDEM3jAZYbqFZy3uFMJsx4pI9F35O4xA/lp4rSuUrzsdXuSkOhPmWfYUz+2
+	 saIsjxAJJWEZw==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: Ulf Hansson <ulfh@kernel.org>,
+	David Lechner <david@lechnology.com>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-Subject: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain and
- Reset due for the v7.5 merge window
-Message-ID: <20261211090722.GH49569@kernel.org>
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+Cc: linux-pm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev() callback
+Date: Fri, 11 Dec 2026 11:07:33 +0100
+Message-ID: <20261211100733.562390-1-geert@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -74,87 +83,419 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-Enjoy!
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+R-Car X5H Module Controller (MDLC) power domain specifiers contain both
+domain/provider-specific and module/consumer-specific parts.  The latter
+cause issues when a device is part of multiple power domains:
+  - The genpd_xlate_t callback to look up a PM Domain is passed an
+    of_phandle_args structure, so the translation function has access to
+    the full power domain specifier.
+  - The optional callback to attach a device to a PM Domain is passed
+    only the domain and device, so it has no direct access to the power
+    domain specifier.
+    r8a78000_mdlc_attach_dev() works around this by parsing the
+    "power-domains" property of the device, but that works only when it
+    contains a single item.  When the property contains multiple items,
+    there is no reliable way to find out the relevant one.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Fix this by passing the full power domain specifier to the
+generic_pm_domain.attach_dev() callback, too, and to the intermediate
+genpd_add_device() function.  Adjust its lifetime in
+__genpd_dev_pm_attach() accordingly.
 
-are available in the Git repository at:
+Update all .attach() callbacks to take the new parameter.
+Simplify omap_prm_domain_attach_dev() and r8a78000_mdlc_attach_dev() by
+using the passed genpdspec instead of reparsing "power-domains".
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-clk-hwmon-pmdomain-reset-v7.5
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+---
+This also seems to match the problem description in the comments at the
+top of drivers/pmdomain/imx/scu-pd.c, mentioning both the need for
+device-specific "resource ids" and supporting multiple domains.
 
-for you to fetch changes up to dfd4a7553060162cdc220ef82fad72e2b3133abe:
+Tested on R-Car X5H Ironhide and BeagleBone Black.
+Changes to other drivers were compile-tested.
 
-  hwmon: Add Broadcom PMB PVTMON monitoring (2026-12-11 09:04:06 +0000)
+	Hi Ulf,
 
-----------------------------------------------------------------
-Immutable branch between MFD, Clk, HWMON, PM Domain and Reset due for the v7.5 merge window
------BEGIN PGP SIGNATURE-----
+This conflicts with the pmdomain patches in "[PATCH v7 00/14] R-Car X5H
+Ironhide CPG/MDLC SCMI remapping support"[1], which you haven't applied
+yet.  I can rebase and resend this patch or the other series upon
+request.
 
-iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsbvSAACgkQUa+KL4f8
-d2FOXQ/8CJhtdiYI+2nkez5ldqpKgtHXpcm1EVkFVj/meZRjxkv7GxHkog3yVzyD
-nd9mro18Ex0ZFeeSLF9J9nOORwxuAyq2DcHMJ6oou32S5ZB8QId3HUDkY4fx5dji
-Lz9I28HnB/iYz3z0c7La6/p3a12RCeyzh3zZpd0KQaxk1/W5tz7rL3YW68L2zKh5
-l19227qB8oAbTHwWx65dyDsaFNZy/xO8y8C5/uRiQ+Hcy0FqEbsZN8VtszuCIuPZ
-XzgtEo556A1ld/Gq5OQ8VFLflWzo9M6kIbAoPIniLlv5T70WoGFUlLpCM0a7qD0y
-IbEZJaGLZCqfveB00O7SB/4uMcVhZ2V5JaRamDVBDrZVY1DUjpvDAZZgM+TKg02D
-J2JeiDyc/4kKew9zCyH7yFVTuPUra7n4BCrpmY00AiU5dk4i1rjBhbBBzKnUnuwD
-Mr6I83KOlQO665IXGSaetu+1+mQyekxmVSZbjnPI0K2KFDqAERbY2SD16JF8pMzA
-WMKTgTI3hTY8CL7jRegPvwLgIa8dB5Hn1hhpaZhQH5Q1YCcqC7vnIbALspb8a1EE
-Kl34ujuBx5h3pa8fLN+qzyqqjOpOAyL06Spjn5OzQKvv6JWRMX/PedyiRfrzpzfJ
-c9oSr7whuh01R4OHEWTbQF1UoEpttNNxmhz49gVmAGpjlR3HI+c=
-=z4AM
------END PGP SIGNATURE-----
+Thanks!
 
-----------------------------------------------------------------
-Linus Walleij (6):
-      dt-bindings: mfd: Describe the BCM6846 PMC complex
-      mfd: bcmbca-pmb: Add a shared BCMBCA PMC3 PMB transport
-      pmdomain: bcm: Add BCMBCA PMB power domains
-      reset: Add BCMBCA block resets through the PMB
-      clk: bcm: Add BCMBCA PMB clocks
-      hwmon: Add Broadcom PMB PVTMON monitoring
+[1] https://lore.kernel.org/all/cover.1796043912.git.geert+renesas@glider.be
 
- .../devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml  | 238 +++++++++++++
- Documentation/hwmon/bcm_pmb_pvtmon.rst             |  53 +++
- Documentation/hwmon/index.rst                      |   1 +
- MAINTAINERS                                        |  15 +
- drivers/clk/bcm/Kconfig                            |  11 +
- drivers/clk/bcm/Makefile                           |   1 +
- drivers/clk/bcm/clk-bcmbca-pmb.c                   | 382 +++++++++++++++++++++
- drivers/hwmon/Kconfig                              |  18 +
- drivers/hwmon/Makefile                             |   1 +
- drivers/hwmon/bcm_pmb_pvtmon.c                     | 231 +++++++++++++
- drivers/mfd/Kconfig                                |  12 +
- drivers/mfd/Makefile                               |   1 +
- drivers/mfd/bcmbca_pmc3_pmb.c                      | 291 ++++++++++++++++
- drivers/pmdomain/bcm/Kconfig                       |  10 +
- drivers/pmdomain/bcm/Makefile                      |   1 +
- drivers/pmdomain/bcm/bcmbca-pmb.c                  | 279 +++++++++++++++
- drivers/reset/Kconfig                              |  13 +
- drivers/reset/Makefile                             |   1 +
- drivers/reset/reset-bcmbca-pmb.c                   | 227 ++++++++++++
- include/dt-bindings/clock/brcm,bcm6846-pmb.h       |  42 +++
- include/dt-bindings/power/brcm,bcm6846-pmb.h       |  12 +
- include/dt-bindings/reset/brcm,bcm6846-pmb.h       |  11 +
- include/linux/mfd/bcmbca-pmb.h                     |  11 +
- 23 files changed, 1862 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml
- create mode 100644 Documentation/hwmon/bcm_pmb_pvtmon.rst
- create mode 100644 drivers/clk/bcm/clk-bcmbca-pmb.c
- create mode 100644 drivers/hwmon/bcm_pmb_pvtmon.c
- create mode 100644 drivers/mfd/bcmbca_pmc3_pmb.c
- create mode 100644 drivers/pmdomain/bcm/bcmbca-pmb.c
- create mode 100644 drivers/reset/reset-bcmbca-pmb.c
- create mode 100644 include/dt-bindings/clock/brcm,bcm6846-pmb.h
- create mode 100644 include/dt-bindings/power/brcm,bcm6846-pmb.h
- create mode 100644 include/dt-bindings/reset/brcm,bcm6846-pmb.h
- create mode 100644 include/linux/mfd/bcmbca-pmb.h
+ drivers/clk/davinci/psc.c                    |  3 ++-
+ drivers/clk/renesas/clk-mstp.c               |  3 ++-
+ drivers/clk/renesas/r9a06g032-clocks.c       |  3 ++-
+ drivers/clk/renesas/renesas-cpg-mssr.c       |  3 ++-
+ drivers/clk/renesas/rzg2l-cpg.c              |  4 +++-
+ drivers/clk/renesas/rzv2h-cpg.c              |  4 +++-
+ drivers/pmdomain/arm/scmi_perf_domain.c      |  3 ++-
+ drivers/pmdomain/core.c                      | 14 +++++++-----
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c |  3 ++-
+ drivers/pmdomain/qcom/cpr.c                  |  3 ++-
+ drivers/pmdomain/renesas/r8a78000-mdlc.c     | 24 ++++++++------------
+ drivers/pmdomain/rockchip/pm-domains.c       |  3 ++-
+ drivers/pmdomain/ti/omap_prm.c               | 24 +++++++-------------
+ drivers/pmdomain/xilinx/zynqmp-pm-domains.c  |  3 ++-
+ include/linux/clk/renesas.h                  |  7 ++++--
+ include/linux/pm_domain.h                    |  3 ++-
+ 16 files changed, 57 insertions(+), 50 deletions(-)
 
+diff --git a/drivers/clk/davinci/psc.c b/drivers/clk/davinci/psc.c
+index 73dce7ce2be6cc88..58fc22e69c633c06 100644
+--- a/drivers/clk/davinci/psc.c
++++ b/drivers/clk/davinci/psc.c
+@@ -174,7 +174,8 @@ static const struct clk_ops davinci_lpsc_clk_ops = {
+ };
+ 
+ static int davinci_psc_genpd_attach_dev(struct generic_pm_domain *pm_domain,
+-					struct device *dev)
++					struct device *dev,
++					const struct of_phandle_args *genpdspec)
+ {
+ 	struct davinci_lpsc_clk *lpsc = to_davinci_lpsc_clk(pm_domain);
+ 	struct clk *clk;
+diff --git a/drivers/clk/renesas/clk-mstp.c b/drivers/clk/renesas/clk-mstp.c
+index 0ab3b290aa631111..3a27c57a9efe5aec 100644
+--- a/drivers/clk/renesas/clk-mstp.c
++++ b/drivers/clk/renesas/clk-mstp.c
+@@ -249,7 +249,8 @@ static void __init cpg_mstp_clocks_init(struct device_node *np)
+ }
+ CLK_OF_DECLARE(cpg_mstp_clks, "renesas,cpg-mstp-clocks", cpg_mstp_clocks_init);
+ 
+-int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device *dev)
++int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device *dev,
++			const struct of_phandle_args *genpdspec)
+ {
+ 	struct device_node *np = dev->of_node;
+ 	struct of_phandle_args clkspec;
+diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
+index 77c6ac903bbfb8c2..1a130fa874cc4554 100644
+--- a/drivers/clk/renesas/r9a06g032-clocks.c
++++ b/drivers/clk/renesas/r9a06g032-clocks.c
+@@ -768,7 +768,8 @@ static int create_add_module_clock(struct of_phandle_args *clkspec,
+ }
+ 
+ static int r9a06g032_attach_dev(struct generic_pm_domain *pd,
+-				struct device *dev)
++				struct device *dev,
++				const struct of_phandle_args *genpdspec)
+ {
+ 	struct device_node *np = dev->of_node;
+ 	struct of_phandle_args clkspec;
+diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas/renesas-cpg-mssr.c
+index 42236917a830ecce..847e2b586f57aa21 100644
+--- a/drivers/clk/renesas/renesas-cpg-mssr.c
++++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+@@ -615,7 +615,8 @@ static bool cpg_mssr_is_pm_clk(const struct of_phandle_args *clkspec,
+ 	}
+ }
+ 
+-int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device *dev)
++int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device *dev,
++			const struct of_phandle_args *genpdspec)
+ {
+ 	struct cpg_mssr_clk_domain *pd = cpg_mssr_clk_domain;
+ 	struct device_node *np = dev->of_node;
+diff --git a/drivers/clk/renesas/rzg2l-cpg.c b/drivers/clk/renesas/rzg2l-cpg.c
+index a69e5433d0c74fd8..7b7f96e127a75b00 100644
+--- a/drivers/clk/renesas/rzg2l-cpg.c
++++ b/drivers/clk/renesas/rzg2l-cpg.c
+@@ -2533,7 +2533,9 @@ static bool rzg2l_cpg_is_pm_clk(struct rzg2l_cpg_priv *priv,
+ 	}
+ }
+ 
+-static int rzg2l_cpg_attach_dev(struct generic_pm_domain *domain, struct device *dev)
++static int rzg2l_cpg_attach_dev(struct generic_pm_domain *domain,
++				struct device *dev,
++				const struct of_phandle_args *genpdspec)
+ {
+ 	struct rzg2l_cpg_priv *priv = container_of(domain, struct rzg2l_cpg_priv, genpd);
+ 	struct device_node *np = dev->of_node;
+diff --git a/drivers/clk/renesas/rzv2h-cpg.c b/drivers/clk/renesas/rzv2h-cpg.c
+index 589c4d56ded06de2..c9067341279bad4a 100644
+--- a/drivers/clk/renesas/rzv2h-cpg.c
++++ b/drivers/clk/renesas/rzv2h-cpg.c
+@@ -1459,7 +1459,9 @@ static bool rzv2h_cpg_is_pm_clk(struct rzv2h_cpg_pd *pd,
+ 	}
+ }
+ 
+-static int rzv2h_cpg_attach_dev(struct generic_pm_domain *domain, struct device *dev)
++static int rzv2h_cpg_attach_dev(struct generic_pm_domain *domain,
++				struct device *dev,
++				const struct of_phandle_args *genpdspec)
+ {
+ 	struct rzv2h_cpg_pd *pd = container_of(domain, struct rzv2h_cpg_pd, genpd);
+ 	struct device_node *np = dev->of_node;
+diff --git a/drivers/pmdomain/arm/scmi_perf_domain.c b/drivers/pmdomain/arm/scmi_perf_domain.c
+index b1d20fecaf3e43fa..fcd9b896bb0c0f44 100644
+--- a/drivers/pmdomain/arm/scmi_perf_domain.c
++++ b/drivers/pmdomain/arm/scmi_perf_domain.c
+@@ -44,7 +44,8 @@ scmi_pd_set_perf_state(struct generic_pm_domain *genpd, unsigned int state)
+ }
+ 
+ static int
+-scmi_pd_attach_dev(struct generic_pm_domain *genpd, struct device *dev)
++scmi_pd_attach_dev(struct generic_pm_domain *genpd, struct device *dev,
++		   const struct of_phandle_args *genpdspec)
+ {
+ 	struct scmi_perf_domain *pd = to_scmi_pd(genpd);
+ 	int ret;
+diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
+index 4e0a76f1f08fc64f..c4e9291140aafd4e 100644
+--- a/drivers/pmdomain/core.c
++++ b/drivers/pmdomain/core.c
+@@ -2046,7 +2046,8 @@ static int genpd_get_cpu(struct generic_pm_domain *genpd, struct device *dev)
+ }
+ 
+ static int genpd_add_device(struct generic_pm_domain *genpd, struct device *dev,
+-			    struct device *base_dev)
++			    struct device *base_dev,
++			    const struct of_phandle_args *genpdspec)
+ {
+ 	struct genpd_governor_data *gd = genpd->gd;
+ 	struct generic_pm_domain_data *gpd_data;
+@@ -2062,7 +2063,7 @@ static int genpd_add_device(struct generic_pm_domain *genpd, struct device *dev,
+ 
+ 	gpd_data->hw_mode = genpd->get_hwmode_dev ? genpd->get_hwmode_dev(genpd, dev) : false;
+ 
+-	ret = genpd->attach_dev ? genpd->attach_dev(genpd, dev) : 0;
++	ret = genpd->attach_dev ? genpd->attach_dev(genpd, dev, genpdspec) : 0;
+ 	if (ret)
+ 		goto out;
+ 
+@@ -2101,7 +2102,7 @@ int pm_genpd_add_device(struct generic_pm_domain *genpd, struct device *dev)
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&gpd_list_lock);
+-	ret = genpd_add_device(genpd, dev, dev);
++	ret = genpd_add_device(genpd, dev, dev, NULL);
+ 	mutex_unlock(&gpd_list_lock);
+ 
+ 	return ret;
+@@ -3249,7 +3250,7 @@ int of_genpd_add_device(const struct of_phandle_args *genpdspec, struct device *
+ 		goto out;
+ 	}
+ 
+-	ret = genpd_add_device(genpd, dev, dev);
++	ret = genpd_add_device(genpd, dev, dev, genpdspec);
+ 
+ out:
+ 	mutex_unlock(&gpd_list_lock);
+@@ -3508,8 +3509,8 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device *base_dev,
+ 
+ 	mutex_lock(&gpd_list_lock);
+ 	pd = genpd_get_from_provider(&pd_args);
+-	of_node_put(pd_args.np);
+ 	if (IS_ERR(pd)) {
++		of_node_put(pd_args.np);
+ 		mutex_unlock(&gpd_list_lock);
+ 		dev_dbg(dev, "%s() failed to find PM domain: %ld\n",
+ 			__func__, PTR_ERR(pd));
+@@ -3518,7 +3519,8 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device *base_dev,
+ 
+ 	dev_dbg(dev, "adding to PM domain %s\n", pd->name);
+ 
+-	ret = genpd_add_device(pd, dev, base_dev);
++	ret = genpd_add_device(pd, dev, base_dev, &pd_args);
++	of_node_put(pd_args.np);
+ 	mutex_unlock(&gpd_list_lock);
+ 
+ 	if (ret < 0)
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index 093f8fac2a2cd708..695eadb9d1761205 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -633,7 +633,8 @@ static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+ 	complete(&mb->rx_done);
+ }
+ 
+-static int mtk_mfg_attach_dev(struct generic_pm_domain *pd, struct device *dev)
++static int mtk_mfg_attach_dev(struct generic_pm_domain *pd, struct device *dev,
++			      const struct of_phandle_args *genpdspec)
+ {
+ 	struct mtk_mfg *mfg = mtk_mfg_from_genpd(pd);
+ 	struct dev_pm_opp_data *so = mfg->stack_opps;
+diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
+index 4e86ffc85a5b390d..cf0d5bcde7c84f78 100644
+--- a/drivers/pmdomain/qcom/cpr.c
++++ b/drivers/pmdomain/qcom/cpr.c
+@@ -1428,7 +1428,8 @@ static int cpr_power_on(struct generic_pm_domain *domain)
+ }
+ 
+ static int cpr_pd_attach_dev(struct generic_pm_domain *domain,
+-			     struct device *dev)
++			     struct device *dev,
++			     const struct of_phandle_args *genpdspec)
+ {
+ 	struct cpr_drv *drv = container_of(domain, struct cpr_drv, pd);
+ 	const struct acc_desc *acc_desc = drv->acc_desc;
+diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+index 75de869872de9e82..8738ea83194509c2 100644
+--- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
++++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+@@ -136,36 +136,32 @@ static const struct reset_control_ops r8a78000_mdlc_reset_ops = {
+ };
+ 
+ static int r8a78000_mdlc_attach_dev(struct generic_pm_domain *domain,
+-				    struct device *dev)
++				    struct device *dev,
++				    const struct of_phandle_args *genpdspec)
+ {
+-	struct device_node *np = dev->of_node;
+ 	struct r8a78000_mdlc_priv *priv;
+-	struct of_phandle_args pd_spec;
+ 	const struct mod_map *map;
+ 	unsigned int id;
+-	int ret;
+ 
+-	ret = of_parse_phandle_with_args(np, "power-domains",
+-					 "#power-domain-cells", 0, &pd_spec);
+-	if (ret < 0)
+-		return ret;
++	if (!genpdspec) {
++		dev_err(dev, "No genpdspec for domain %s\n", domain->name);
++		return -ENODEV;
++	}
+ 
+ 	scoped_guard(mutex, &r8a78000_mdlc_lock) {
+ 		hlist_for_each_entry(priv, &r8a78000_mdlc_list, link) {
+-			if (priv->np == pd_spec.np)
++			if (priv->np == genpdspec->np)
+ 				break;
+ 		}
+ 	}
+ 
+ 	if (!priv) {
+-		dev_err(dev, "%s: MDLC %pOF not found\n", __func__, pd_spec.np);
+-		of_node_put(pd_spec.np);
++		dev_err(dev, "%s: MDLC %pOF not found\n", __func__,
++			genpdspec->np);
+ 		return -ENODEV;
+ 	}
+ 
+-	id = pd_spec.args[1];
+-	of_node_put(pd_spec.np);
+-
++	id = genpdspec->args[1];
+ 	map = mod_map_find(priv->mod_map, id);
+ 	if (!map) {
+ 		dev_err(dev, "Unknown module 0x%x\n", id);
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index 17a6334b0b9fd6f8..6699663719987a95 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -781,7 +781,8 @@ static int rockchip_pd_power_off(struct generic_pm_domain *domain)
+ }
+ 
+ static int rockchip_pd_attach_dev(struct generic_pm_domain *genpd,
+-				  struct device *dev)
++				  struct device *dev,
++				  const struct of_phandle_args *genpdspec)
+ {
+ 	struct clk *clk;
+ 	int i;
+diff --git a/drivers/pmdomain/ti/omap_prm.c b/drivers/pmdomain/ti/omap_prm.c
+index eb4ce7cf9c176936..ca329525af5f701c 100644
+--- a/drivers/pmdomain/ti/omap_prm.c
++++ b/drivers/pmdomain/ti/omap_prm.c
+@@ -633,25 +633,17 @@ static int omap_prm_domain_attach_clock(struct device *dev,
+ }
+ 
+ static int omap_prm_domain_attach_dev(struct generic_pm_domain *domain,
+-				      struct device *dev)
++				      struct device *dev,
++				      const struct of_phandle_args *genpdspec)
+ {
+-	struct of_phandle_args pd_args;
+-	struct omap_prm_domain *prmd;
+-	struct device_node *np;
++	struct omap_prm_domain *prmd = genpd_to_prm_domain(domain);
+ 	int ret;
+ 
+-	prmd = genpd_to_prm_domain(domain);
+-	np = dev->of_node;
+-
+-	ret = of_parse_phandle_with_args(np, "power-domains",
+-					 "#power-domain-cells", 0, &pd_args);
+-	if (ret < 0)
+-		return ret;
+-
+-	if (pd_args.args_count != 0)
+-		dev_warn(dev, "%s: unusupported #power-domain-cells: %i\n",
+-			 prmd->pd.name, pd_args.args_count);
+-	of_node_put(pd_args.np);
++	if (!genpdspec)
++		dev_warn(dev, "%s: no genpdspec\n", prmd->pd.name);
++	else if (genpdspec->args_count != 0)
++		dev_warn(dev, "%s: unsupported #power-domain-cells: %i\n",
++			 prmd->pd.name, genpdspec->args_count);
+ 
+ 	ret = omap_prm_domain_attach_clock(dev, prmd);
+ 	if (ret)
+diff --git a/drivers/pmdomain/xilinx/zynqmp-pm-domains.c b/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
+index 892c0709334094a9..f31a5bbf02640de5 100644
+--- a/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
++++ b/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
+@@ -150,7 +150,8 @@ static int zynqmp_gpd_power_off(struct generic_pm_domain *domain)
+  * Return: 0 on success, error code otherwise
+  */
+ static int zynqmp_gpd_attach_dev(struct generic_pm_domain *domain,
+-				 struct device *dev)
++				 struct device *dev,
++				 const struct of_phandle_args *genpdspec)
+ {
+ 	struct zynqmp_pm_domain *pd = to_zynqmp_pm_domain(domain);
+ 	int ret;
+diff --git a/include/linux/clk/renesas.h b/include/linux/clk/renesas.h
+index c9495558cd5c0b3e..e4f805c77b2fb154 100644
+--- a/include/linux/clk/renesas.h
++++ b/include/linux/clk/renesas.h
+@@ -17,10 +17,12 @@
+ struct device;
+ struct device_node;
+ struct generic_pm_domain;
++struct of_phandle_args;
+ 
+ void cpg_mstp_add_clk_domain(struct device_node *np);
+ #ifdef CONFIG_CLK_RENESAS_CPG_MSTP
+-int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device *dev);
++int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device *dev,
++			const struct of_phandle_args *genpdspec);
+ void cpg_mstp_detach_dev(struct generic_pm_domain *unused, struct device *dev);
+ #else
+ #define cpg_mstp_attach_dev	NULL
+@@ -28,7 +30,8 @@ void cpg_mstp_detach_dev(struct generic_pm_domain *unused, struct device *dev);
+ #endif
+ 
+ #ifdef CONFIG_CLK_RENESAS_CPG_MSSR
+-int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device *dev);
++int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device *dev,
++			const struct of_phandle_args *genpdspec);
+ void cpg_mssr_detach_dev(struct generic_pm_domain *unused, struct device *dev);
+ #else
+ #define cpg_mssr_attach_dev	NULL
+diff --git a/include/linux/pm_domain.h b/include/linux/pm_domain.h
+index a382b88a023221cf..a2f6a745814cf339 100644
+--- a/include/linux/pm_domain.h
++++ b/include/linux/pm_domain.h
+@@ -237,7 +237,8 @@ struct generic_pm_domain {
+ 	bool (*get_hwmode_dev)(struct generic_pm_domain *domain,
+ 			      struct device *dev);
+ 	int (*attach_dev)(struct generic_pm_domain *domain,
+-			  struct device *dev);
++			  struct device *dev,
++			  const struct of_phandle_args *genpdspec);
+ 	void (*detach_dev)(struct generic_pm_domain *domain,
+ 			   struct device *dev);
+ 	unsigned int flags;		/* Bit field of configs for genpd */
 -- 
-Lee Jones
+2.43.0
+
