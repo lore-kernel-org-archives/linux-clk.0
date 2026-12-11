@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010065;
-	b=Cf7XvHF9/EI2v5pMwv6Uaip2Ak/QANqRInXbkyQMVxGASTKmAjW4U2aHkN2Z8Qzdb2F7
-	 AIt2IWcWsXJmBEwQ4QNfc4dx07iloaQ2BGoOuXRGLGd5TgRu+nKxHWG10uOk/nTJi/weC
-	 CXEQp/H7g3qxVYGj+e/vVT17L1vVJwwY1tTd3q1yJQxKtVrh+qwygHTm8Cv8Q5bE9NfgI
-	 yueiLb0bMSE32WLBCUkYjyGu2Gvx6TXu1qZhhVy+IU4fp6oZBFT2Fs9gHsrVDQtVtV1nA
-	 whlSe2pWG1WXdXdWkkIIK/icbVCL0jnfDgr57yxmhORVDvAOnL9dkDZGAF35vuz+2xQ==
+	t=1797015978;
+	b=4JZDQEuj193eIqz/8JbXi9lDJ3wWiy1j18ygl45OFeLRfj2zujl1UZsJx7ekbep8JDX5
+	 sVRPZf2iEkX7f408vvppZeSAKM25l5LcXqGfPJ/Qsb42mo1H0ZNcHMUwio5sQEkvI9BsQ
+	 5NOsi2li89h7o4rnzpSy5RTTaPXhe/ffKQ3UGoOorS7i66HmsIkgZI0vpWMelStXvTdYL
+	 D78+tVTgvNL5hycQXZf6MGbM09EgX8hl3WkCCZX9Y6R/3meXXP9IL3BbUeMIeG8iVSHvG
+	 DPopoHt28JMOX2I+OjE07FXReJUc625iN+jBo7vrcF1Oi98aJOF1YpAUJM+XmazuxUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010065;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2fObs21JqtukHx18Fmnz976fptTLQmZeNsrY9gi2Yb8=;
-	b=WyveI1xdwowggtH4u+5A6LTsXdOwHto8ckjJ+5Y32vkIoL2TgjqclT2Sn8j6wlIC7TUL
-	 lhmWHn4/Zh7LR8IIvgF0aU0SrHHLIOPxUJE+ErsVq3fkv35q6D/PQ9DBikiozmnjwp6XE
-	 G3DHGN6HKA4bDp4xIV3aaBrzbeVa5U8/awPJxIKiz5ywcKk2xZrsRBVYNJ4ezYSbseWfS
-	 jjBHQjhKZOiKqZdfVqXg/gc1GunZARMAU6KaYbRdQ0uEa3gJzga2lVm4HoZNyScQeq/Ep
-	 oSWwwFxmEqgh6YV4pgH2WD0DKyFODp0SLyeWQge62MowYIrfqCfDJd7mzZQcB1/R90w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015978;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=O0HBc2gUlSG0sBT3q5egIPgUKzG4s9nvFtit6dJH6wg=;
+	b=xn4PAc7/U1nLoiX3aUqpPW2BmVVO5fXPePykAdfiPz/wrDhMIPaB6xBqINVxkeQu1AXn
+	 L47GxuWVsD5B6J6Jm1c3a1OJalClv2tDev2wkjl+W5xTfbp2hf8uQFnWKh9hw01xakjpH
+	 weybcirQi7U0Ovg79BRrncogsppziUrFUQyR70GANSnwj9JFX+VCNqEeR81geYUiNNcI+
+	 a0U1jYO2is5eZVuvoaigRGQ6JaXG9beuz8Po6tk0HkY38S3B5UtHljZmXrChBLdY9h0e6
+	 xrZQfJnmvhXAh73pHd1GaKaK0vD+AtkQU8tnEaiqV/cR9C3jqND2Vh1PqimNRanU+CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSM6wBhF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEk6gfZ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF309606A336;
-	Fri, 11 Dec 2026 17:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E95606A31A
+	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 19:06:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSM6wBhF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449BC1F01565;
-	Fri, 11 Dec 2026 17:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEk6gfZ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8931F01565
+	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 19:06:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010065;
-	bh=2fObs21JqtukHx18Fmnz976fptTLQmZeNsrY9gi2Yb8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=fSM6wBhFDQ773kCy5EF927DuEUCC7bsJU1QsLJZI6omH9s1E61mYRcAeLDEaQ4aX4
-	 zV4aJUMVGKCFBIxDIOB4dqiuI9EUOkLf4tysPUxBGEIHbjA/BWCjyHLtDqQLddoG4r
-	 2f5p/l5iS9tK54h/QvsjebLYbHENYuj7CMpf2htKxvJ4iiAJx24co7fSpO6Xeu0R27
-	 II3uFLQcqqYIDc6pzD+BVncR2RX/Qb9DnIOwr7KLXlI2TxUqy0oxwseO+TD5/bCI2i
-	 hTtGsbDh5U/GwckU+JKcwgS6AClt6Fq3btHcoNgkKvTvc8TQy8I0KlfhXQvbWpl/b+
-	 0XoB3XX4eFIhQ==
-From: Brian Masney <masneyb@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, John Crispin <john@phrozen.org>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Vitaliy Sochnev <sochnev.v.74@gmail.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
- Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
- zhengping.zhang@airoha.com, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261211074444.1685895-1-john@phrozen.org>
-References: <20261211074444.1685895-1-john@phrozen.org>
-Subject: Re: [PATCH v3 0/6] clk: en7523: add support for Airoha AN7589
-Message-Id: <179701003017.65042.1978040369076910049.b4-ty@b4>
-Date: Fri, 11 Dec 2026 12:27:10 -0500
+	s=k20260515; t=1797015978;
+	bh=O0HBc2gUlSG0sBT3q5egIPgUKzG4s9nvFtit6dJH6wg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=aEk6gfZ78BI/JMF85KeICeaT88MvUBojRPSMzoiDzoeFKHEWMsA+ukEsgs+VFV5O9
+	 SlJy8eon1TVq7reubFAVZon/vV1QiOhdp3eVfv8GjMkmjBe6xqdDoPGOmi3oxYwVxg
+	 sDGa2ailVPiu/W7bF+4USwawIfnvDI3ZxaXVMuBaU8pSjTYS9DAl/6PNJT0jloagn1
+	 H8zVFwBh9JMBfBYQRoQXy2R0bGWDGy6HFONnaf3CVEnoD8hRmTGNxVr1MFubcdSKZz
+	 nBu2HEfhdm+bHY6LR1SH6jZV8cqsAxZdBx6BQtekF+oDvByHPw830B8XjzoFmdiusn
+	 /D0PGz8248iZw==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so1019099e87.3
+        for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 11:06:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHycw3xw84Qci0G2DYUNtmHWOh9htHND+Am2GbnhMYnm4ILlR8subqpBVowDu7DtaeC1zLVKm+8BA0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH01pQjujkEsCF8csGMtGHAo8AavTAOIA2vTbl7qbUGctCQOx26
+	aXkTU8RkTCcNdNi3riEyIahvOdGrDx6GMhcV8lNIFmPvblUvPzZjz/9SGQLmNuaqDQDW+ndaDNf
+	UmFz7a5o1zmLS8z86Z7J4w7XvcMujpzc=
+X-Received: by 2002:a05:6512:6d3:b0:5c1:5c55:2d2d with SMTP id
+ 2adb3069b0e04-5c5055342acmr877281e87.26.1797015976530; Fri, 11 Dec 2026
+ 11:06:16 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -68,52 +59,86 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1441; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=+nPEQc+Ri7/tr4HzogZfvMxUn9QZSDgCW9Lkum1zgd0=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJljLrXRX6ccK3s2JnHzw+fignca6Lya191Rh/jfsW1x
- dfun06P6ShlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAi038wMny/X+E96ZXOxUmb
- vrP1MSfui1+qeXixUCfX4dBMdqYFq78zMsz8OOn+t1D95RPeSzyMuLja2upEtXip2W5f2UCpq2z
- iTPwA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+In-Reply-To: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 11 Dec 2026 20:06:03 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
+X-Gm-Features: Aa3M54o2-K-Kpnw90tkabR_K-BP0Ae_e-55UKoQvTcX9bYeW81gwAC_CW12Y5iI
+Message-ID: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
+Subject: Re: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Russell King <linux@armlinux.org.uk>, 
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, 
+	Pawel Chmielewski <pawel.chmielewski@intel.com>, linux-acpi@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	acpica-devel@lists.linux.dev, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+	gregory.clement@bootlin.com, maxime.chevallier@bootlin.com, 
+	thomas.richard@bootlin.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Fri, Dec 11, 2026 at 1:26=E2=80=AFPM Paul Cercueil <paul.cercueil@bootli=
+n.com> wrote:
+>
+> Hi,
+>
+> Here's the v11 of my patchset that adds partial support for ACPI 6.5
+> clock resources.
+>
+> It addresses comments from the never-happy Sashiko.
 
-On Fri, 11 Dec 2026 08:44:38 +0100, John Crispin wrote:
-> clk: en7523: add support for Airoha AN7589
-> 
-> This adds the clocks and resets of the Airoha AN7589 to the en7523
-> driver. The SCU is close to the EN7581 one, with wider mux fields,
-> different base rates, a few new clocks and a third reset bank.
-> 
-> Patches 1 and 2 are the bindings. Patch 3 moves the clock registration
-> of the AN7583 into a helper and patch 4 is the AN7589 driver side,
-> which uses it. Patches 5 and 6 are for the MDIO controllers, which sit
-> inside the SCU register space as children of the clock controller: 5
-> allows the child nodes and 6 creates the devices. The AN7583 needs the
-> same.
-> 
-> [...]
+That still complains about a possible NULL pointer deref in patch 3:
 
-Applied, thanks!
+https://sashiko.dev/#/patchset/20261211122620.106367-1-paul.cercueil%40boot=
+lin.com
 
-[1/6] dt-bindings: arm: airoha: add AN7589 chip SCU
-      https://git.kernel.org/clk/linux/c/865292ed0b2e
-[2/6] dt-bindings: clock: airoha: add AN7589
-      https://git.kernel.org/clk/linux/c/81ecee41ba3d
-[3/6] clk: en7523: factor out the AN7583 clock registration
-      https://git.kernel.org/clk/linux/c/27bb6b05140c
-[4/6] clk: en7523: add support for Airoha AN7589
-      https://git.kernel.org/clk/linux/c/10c33ffe29cf
-[5/6] dt-bindings: clock: airoha: allow MDIO controllers under the SCU
-      https://git.kernel.org/clk/linux/c/250abca0ae98
-[6/6] clk: en7523: populate SCU child devices
-      https://git.kernel.org/clk/linux/c/caff890fe7bb
+Is this real?
 
-Best regards,
--- 
-Brian Masney <masneyb@kernel.org>
+> The two parts (clk and ACPI) are needed for client code to just
+> clk_get() the ACPI clocks, but there is no dependency between the two,
+> which means that they can go through different trees if you think it's
+> better this way.
 
+Well, I guess it's better to route them together, but then I'd like to
+get a tag on the clk part from someone.
+
+Anyway, I think that this has just missed the mark for 7.5 because
+I'll be sending pull requests for it next week and I want stuff to get
+some linux-next coverage before I request it to be pulled.  Sorry
+about that.
+
+So please take your time, make Sashiko happy and target 7.6.
+
+> Changelog in v11:
+>
+> [2/4]:
+>   Instead of adding a new helper clk_find_hw_dev(), reuse
+>   clk_find_hw() and pass it a new parameter.
+>
+> [4/4]:
+>   Reword commit message
+>
+> Cheers,
+> -Paul
+>
+> Paul Cercueil (4):
+>   ACPI: Add basic support for ACPI 6.5 fixed clock resources
+>   clk: Pass struct device to clk_find_hw()
+>   clk: Update clk_find() to support an alt device name
+>   clk: Search clocks of ACPI device with its companion device
+>
+>  drivers/acpi/internal.h |   3 +
+>  drivers/acpi/resource.c | 157 ++++++++++++++++++++++++++++++++++++++++
+>  drivers/acpi/scan.c     |   6 ++
+>  drivers/clk/clk.c       |   2 +-
+>  drivers/clk/clk.h       |   3 +-
+>  drivers/clk/clkdev.c    |  48 ++++++++----
+>  include/acpi/acpi_bus.h |   1 +
+>  7 files changed, 205 insertions(+), 15 deletions(-)
+>
+> --
+> 2.47.3
+>
