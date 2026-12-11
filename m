@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999965;
-	b=AOOda8gCp1OFvkJzhiWjy3wi1Hf+TB/BpvTCSF1LFb3+O6iQYn01EYp295jUHAh4KT+v
-	 oucI7/spITS7h+aPjJI9L8G7R9eyHiedxwXCJQu2QJkW2ZkqxlxrlHQT1hvjzkepP3u/2
-	 r1t/oMMeeZ+vkvUKcHNZws+CpG76jw/UCHVtYi20sTnaz1kV/xZd8Oa+tq2eJnK8msbVy
-	 6WuJdLRdA2oMnno+JbMeFq77uTAWrm/AAtyJmRTQAiy7zi/SZGhZYNq5G96iL/FhWVgiH
-	 nyclc2Vtx7azEexUb8E2xZlCzXyhDdyk9a14f2vzi1CIZuhA66uonadTF+EH9N3bEZQ==
+	t=1797000003;
+	b=YCHasrZpZ0nN8T9eMG2ohepUvRY4HVgLf0kSG74btpDfv37xOhpzE63N0u3XOk0djAJI
+	 GgE2kLwqm5gV7oJmWgiVfWCCVCXgVzMIzoXKga5f82FMPPEPdUfrvSwFj1tnzsNp1Bigw
+	 7dcE3r9sivDmwFD71AMRcPWCU77fRhKsCeiaMrkOMvKpyKD9G7xV/aVu5IRivgv9fOmlv
+	 JB5Flr4n0U0QbBOWkQYID2VwjDhgi6ogtFfGW58YW6W0YBWFnmIP7Ogstiz2YdOVJK7xK
+	 f4lkWgkZRBVe+X7yE7bxTvKxWjsk71utETeObcR7Y+OmyaO67kNaNQL1+WixzAagaOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000003;
 	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=gTPuE9qEx/r8adDJKbihIjqi/mNxC2hqxTsvaJhOp8A=;
-	b=J+OIbdoFbz1FX/95w96jOuIFygZ0CuLoqiG0jXN6/4ID/H5Vril7KIZgcIIKT+GjWKXR
-	 zQf5B3eN1SS8jbe8HtfBSHVci4B7s2VsBdur4TCCCqw4QMgTeESyaQNHVIA7/AsclO4tX
-	 axBTWX9cV1MLFLeERustQ0Hw2O0MJu06nT7Z7lJH5PGNDJcHoBlcKUVZ38PMYZOFqDRkc
-	 F11HwSgZOV25KJSdt8hfzw/QbDfyjDtUDj3OtlfZxhqdbi9BysDkpb4q1KTIVeLmxhS8h
-	 BJQ7s0TP3o4EsrTIIpo8hImUYL2jOWAapf6OKoKhTNZ7fS04FTgd87W/o3M0nlzVKIw==
+	bh=SM99CBgfMvjmOmY1rBJ4wW8F42RuhGF0h6YljwiAA2g=;
+	b=Ejdo4M9iRd+OQ6hAAXyQcuDDvUV/w8nK2/UyE/mBrdKDIXsg+9HS3qAaDFEWabR4Um2/
+	 uuXNW8oppUWfrZxhGOTu6Yr6b8ybY/zhM6wWZlov+GAs/8dl3tp80TCeMH/t/Med6FhjF
+	 FizBIPgU0Q6iLUYamyeDxpAZgM1ofmPn/VpvAuYdzAq+vi+gY4GDJ4N9cvSPjq8WPJmoo
+	 aNneXKiUjqfQnDwDA0DlQ0TKkNh0g0OHBJaCzygKh51zf8c65kEtVlkgoq75ogsFhvTl2
+	 t+SkYcEFL0A2n8eMrZif1U6/M596BuBKRpUIL56zItlFG4cvEE8JQ9qc6u+86qNDISg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=phrozen.org;
 	spf=pass smtp.mailfrom=phrozen.org;
@@ -25,19 +25,19 @@ Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0952F606A31A;
-	Fri, 11 Dec 2026 14:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0952F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A272D606A31D;
+	Fri, 11 Dec 2026 14:40:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A272D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
 Received: from [2a04:4540:1402:71fc:cde6:631c:ea80:5413]
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xc1mL-00110q-2o;
-	Fri, 11 Dec 2026 15:39:21 +0100
-Message-ID: <3caa3b1f-b690-420b-acbe-b260c1e099b3@phrozen.org>
-Date: Fri, 11 Dec 2026 15:39:21 +0100
+	id 1xc1my-00112F-31;
+	Fri, 11 Dec 2026 15:40:00 +0100
+Message-ID: <f473dd5f-5ab9-4381-8c3c-b0d6ffb178b6@phrozen.org>
+Date: Fri, 11 Dec 2026 15:40:00 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -48,86 +48,67 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/6] clk: en7523: add support for Airoha AN7589
+Subject: Re: [PATCH v3 1/6] dt-bindings: arm: airoha: add AN7589 chip SCU
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org
 References: <20261211074444.1685895-1-john@phrozen.org>
- <20261211074444.1685895-5-john@phrozen.org>
- <sashiko-outbox-262833@kernel.org>
+ <20261211074444.1685895-2-john@phrozen.org>
+ <sashiko-outbox-262815@kernel.org>
 Content-Language: en-GB
 From: John Crispin <john@phrozen.org>
-In-Reply-To: <sashiko-outbox-262833@kernel.org>
+In-Reply-To: <sashiko-outbox-262815@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 11.12.26 09:01, sashiko-bot@kernel.org wrote:
+On 11.12.26 08:51, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] clk: en7523: an7589_clk_hw_init() omits REG_PCIE_HB_RST reset
->   pulse
+> - [Low] dt-bindings: arm: airoha: an7589-chip-scu implicitly allows
+>   thermal cells
 > --
 > 
-> commit 3efc8cd2eb62a8f3a88134d97f65840896394861
+> commit 151a3dffa8d81798e8ef00ce3ff8480d9fe62006
 > Author: John Crispin <john@phrozen.org>
 > 
-> clk: en7523: add support for Airoha AN7589
+> dt-bindings: arm: airoha: add AN7589 chip SCU
 > 
-> This commit adds clock and reset controller support for the Airoha AN7589
-> SoC to clk-en7523.
+> This commit adds the airoha,an7589-chip-scu compatible string to the Airoha
+> chip SCU binding.
 > 
->> diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
->> index 5a9b2d09f7698..775f114d071eb 100644
->> --- a/drivers/clk/clk-en7523.c
->> +++ b/drivers/clk/clk-en7523.c
-> 
-> [ ... ]
-> 
->> @@ -1692,6 +1980,24 @@ static int an7583_clk_hw_init(struct platform_device *pdev,
->>  	return en7581_serdes_phy_register(dev);
->>  }
+>> diff --git a/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml b/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
+>> index 4a10d024f5fa5..a0b9c426a5956 100644
+>> --- a/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
+>> +++ b/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
+>> @@ -20,6 +20,7 @@ properties:
+>>        - enum:
+>>            - airoha,en7581-chip-scu
+>>            - airoha,an7583-chip-scu
+>> +          - airoha,an7589-chip-scu
+>>        - const: syscon
 >>  
->> +static int an7589_clk_hw_init(struct platform_device *pdev,
->> +			      struct clk_hw_onecell_data *clk_data)
->> +{
->> +	struct en_clk_priv *priv = platform_get_drvdata(pdev);
->> +	struct device *dev = &pdev->dev;
->> +	int ret;
->> +
->> +	ret = an7583_register_clocks(pdev, clk_data);
->> +	if (ret)
->> +		return ret;
->> +
->> +	clk_data->hws[EN7523_CLK_GSW] = ERR_PTR(-ENOENT);
->> +
->> +	return en7581_reset_register(dev, priv->base, an7589_rst_map,
->> +				     ARRAY_SIZE(an7589_rst_map),
->> +				     an7589_rst_ofs);
->> +}
+>>    reg:
 > 
-> [Severity: Medium]
-> Should an7589_clk_hw_init() pulse REG_PCIE_HB_RST in REG_RST_CTRL1?
+> [Severity: Low]
+> Should airoha,an7589-chip-scu allow #thermal-sensor-cells?
 > 
-> Both en7581_clk_hw_init() and an7583_clk_hw_init() pulse REG_PCIE_HB_RST
-> during init, added for EN7581 in 584dfca970a2 ("clk: en7523: reset PCIE HB
-> on init for AN7581") to prevent PCIe instability and link training failures
-> on warm reboot.
+> The schema defines #thermal-sensor-cells with AN7583's sensor mapping (0
+> bandgap, 1 GbE, 2 CPU), and its if/then block only disallows it for
+> airoha,en7581-chip-scu.  Adding airoha,an7589-chip-scu without updating that
+> conditional silently allows #thermal-sensor-cells on AN7589.
 > 
-> AN7589 uses en7581_pci_enable() (which does not touch REG_RST_CTRL1) and
-> maps AN7589_PCIE_HB_RST to the same bit 29, while no in-tree PCIe driver
-> asserts that reset.  If AN7589 shares the warm-boot quirk, omitting this
-> pulse can leave the PCIe host bridge in a stale state across warm reboots.
+> If AN7589 does not expose those same sensors, should the conditional also
+> exclude airoha,an7589-chip-scu (or invert the check to allow the property
+> only on airoha,an7583-chip-scu)?
 > 
 
 
-The AN7589 does not need the pulse, so it is left out on purpose.
-Tested on the EVB with multiple warm boot cycles.
+Yes, it should. The AN7589 chip SCU has thermal sensors, so the
+property stays allowed.
 
-I will send PCIe support for the AN7589 as its own series, with a
-patch that adds the correct PCIe reset logic for this SoC.
+I will send thermal support for the AN7589 as its own series. That
+series adds the sensor map of this SoC to the description.
 
           John
-
-
