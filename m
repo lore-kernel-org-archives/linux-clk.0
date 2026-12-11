@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796961218;
-	b=4ZxCVejkMmNyFPgzCzc/j6Ez6EZeDTEAWE0W0mbvKigEhlb7/H0+p86mO8Zz5F16GMo6
-	 Q6D94LdoLmLTo/6SwTjWUNLrGOl32lNsj/DnMCYdjOx5rI/RNX459w8zN8O9lzfelm54Z
-	 JKCed+fv9/KYYL5qZZxrCwDraQKsMxVot3w4q2kbPESLFon2GpVm91liTPX9pc3mZW3Iu
-	 LAzhB8RTaDuW7ibKMg+u2uaUwntDzoEi2FfwMl4KFOtHrO/v1LJF4xyNndb0Q/+uI10I3
-	 YXdmsOCSN4vhJ6nAjrWbwnicsgZWwzkGoPDVRC2twopmvogAVdzQKkZbCK3GI6rmyjw==
+	b=sZnBBMVvL0v5lwhdHnlFmnAs3hkBV0C+H4fae1QtyLqaCpxfkL2tq/2FBXO/ol0liIsn
+	 x/+yThWyZdGsFy+wR5wknvDa2PBhGVg9+t9o1wyzAqa9CVgt7fLxrEv+R0m95VLfv0DLZ
+	 l+HewWOE674MTiuwrDyP+ym9WXvrtomHeMopgTxX7lC/TgJv6FripYh3Vmo/089/ZbmYg
+	 apXUnLvySIB69zcjhw+0mAnBa6MP144vXz26pSAd0GyrLW8mTCHGAcwOmZ/mXkjl/KPEj
+	 +3Hs0KhRuRQYEAiai47j8mLIScvgXZLljtE0IS565k4IAKOnHue/9kCFHDUOS8FNXFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796961218;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GE1Nk/Giyfy78MJRGE48Q/Gm9dEc7JjaG5ufhcYWJcg=;
-	b=ABebGGxNpuyPjc6rD/e1OiVGlprCofazpqS4QDPcUnzU+8zU/8h5uURo8PNGAh52ZcS9
-	 NfHjEXrzSlAtYFnVosLAgoOOtLCfTxUm1xILI3UrJ/XHpHOYn5lnCgYV+b0rZXamV3FLe
-	 zGsrelqj+OHp5WZWO4mgUpeYW9wnn76LYxLqxr4ZpL7UsokdB8A2PdcS+wHjICxXwp/RQ
-	 kUW80TlSLes3kUGNUQr6gR9oUipuXvJo5N0kJcYP6UQ6wuic3Kv8PjcBr4xlTeB82TkXH
-	 zviXt9bw3EGURpOUCuyndOb7xPZDJxXjmfF+JjtWQQ9Snfj4w+PAjgti3F4PWirmG+A==
+	bh=xLKE7LBRaPURB4pB1pE6WjSDub4tQPWTRjw1JPI9gA8=;
+	b=J6Io8SMvBDB1YRPkTlipZSxH1nMcdKRUxBCT/IPLqrLYA3jDusbXX3xsk7y8G28NOIRo
+	 M6UXAjeEvWWtufsl+qreCzFV09o3swX4Jm7kH3kgjGEaJ0uIk1SSa2B8qYPBeg3Mm3Ma6
+	 dgsZZ9mPAJ7Ji36BISBX78N8LtUaw/StgnJsZr7hAAH/F+UfCVAfxCFVcOv5Yaii3sta1
+	 ++cLVP6Usy/tmMOIPIGt4U+qxlf4MEaNpD0WKz5rin44nERwcM7d+zjdnQRqPqim0S31a
+	 FmhwjxYpoyEeEYar4W8rEaMf7xyHLco6TR/MLZdA8KzjkABoFdLFwATAbHriCAM8bkQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCtLDsHp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R6H/T0SH";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 233D8606A68D;
-	Fri, 11 Dec 2026 03:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EF9606A33C;
+	Fri, 11 Dec 2026 03:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCtLDsHp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6H/T0SH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796961218;
-	b=GnhbkdC3WyvYH4x9nEoQ9LsYxo4xiuUUB+9b+aXSwnzvAnkI0l9aky5uZ80y4MjSDh9Z
-	 VypFB1LSASaItpG+KITt07/suXMjuZ3hh5tjSQ6tYmkXUIEJajnwWObtIAN0YNfIpCP8c
-	 wPTXcoUn1CJn2WwrxXwN+dMJgnZEiTHLiMRaU3iSqOKyzdVAp/PxYg3mJA4Fecsdi8YXS
-	 AX90ZkGuQDeWAN1YYKMjadxpH5SBWgIQ89pTDr0fjM2cpGVdo/nNBWSMTwXQfqKDIsDWt
-	 QHps68rWQ4/gCfhWkX+PvwBmoDLK3lfxN+tgTczxab8wlCFE0QOlQGasg5aiLU0o3cg==
+	t=1796961217;
+	b=oQujc9je+jUZzw9+OvudnpDpbnxXbWlmCCl0SylRs44HpKNdXi+c7MPr52cHQ12kLjNW
+	 Yew8ufYRyUyPrWYO9H9tqW7VDqTFpEZEHE/RuHWqp5+OmZEMNrQR1DeL9oOFJNFj51q4u
+	 WcIWWnOmncY72T5zHtpMqc3cEAFMHGYwAYxiXhEfZopGnr+Io52jJyMe4ag8WeEvHel8V
+	 I2pWR8bhke00EhyW71YHmPeH35mg8YlRYjPF+9f2OnR8IyMbXL9q3qpAQeKD+t8Tgp5kx
+	 NvNtpc8+Gw1qsNmI+u7ow/IjOkccZmr7MZISizyXtsmPoPguDryC3haSQSQaggNAUog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796961218;
+	c=relaxed/relaxed; t=1796961217;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GE1Nk/Giyfy78MJRGE48Q/Gm9dEc7JjaG5ufhcYWJcg=;
-	b=LJCOipRrY/JSOP+KzsiwLcvLsPEMWR9TU8ogwT9lqEcfrmu3h65PZ/GMCjOJLYNf3RZz
-	 VfCXcEkYdC9ucH2L5MoqbmGJn3wH+3s2F9rjIRsq/5+OmRTr1lyrRi+E/jBbDarSwRTY3
-	 L4YyNVSIhqvSScKD5Edi//nXnVyl1nEC6peL75Mee4WfWFB+DEP8+zlrcGnPVfGtwsf57
-	 zLtE4fLZZceys8pv0QywZUzW6Hnsj0hzkW/rbhGdYOowlFlH2T5IpSLbaXRzRSmEF7VUg
-	 L+Wrw7YAzUPQJ2/XtD24oa+6b76SWTaEvgOZGAOoyYguS7EccTTRyYoASWirh9ohArA==
+	bh=xLKE7LBRaPURB4pB1pE6WjSDub4tQPWTRjw1JPI9gA8=;
+	b=d4/gdgh5xGRmr7ejrOH8i30+VMZss+9PEH4H3EKrbtSzPG4Q28TMHoTo32RaMhw7Y29H
+	 2fzVm04X7bgyZSlWynfoafxh3TNJJPGy2Qy7A6AChE3YrLJOOuh5NbjnyXpX16q3Y+JF/
+	 DifBSbB6eWUpx81Qn1f5W+g0FHVg7557WTXWw/Y2MGpIFfPmYAh2uToujKI6MvvUh55OM
+	 LDs17dRVWbRaXUZlnU8MDcUUCtWrMmC1BG9dM/4FZ/O5ppAUPUYmZ9wJopwqx/TCjHc6i
+	 L5HJwNRa7W7m7ssKcO8B6WmAzrJL9k7TkFz3Lc8VtLIn4VylxitdctT8tTKfu4MrBnQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 09D7E1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id F1AF81F00A11;
 	Fri, 11 Dec 2026 03:53:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796961217;
-	bh=GE1Nk/Giyfy78MJRGE48Q/Gm9dEc7JjaG5ufhcYWJcg=;
+	bh=xLKE7LBRaPURB4pB1pE6WjSDub4tQPWTRjw1JPI9gA8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nCtLDsHpxGfb1kKBsHvbJANhY9l4ppu0Cw5cUy17Et9XOd05YKjSHpUL/kzh6XOl7
-	 DJVsSDtF24fzceqHvjPyAXt0M20ZtrGVi8r18mS9j4D+Rk2r8kwucB8kawurD2nF+M
-	 lfNt9mX5TTa1ul6JuJMGaSd7NysBkvttJKVAERFziy/6f+f6/yH1qluYR3SCCY+4ZI
-	 vC/CrQfmjoSRQ/kmK7bHN+FPepEv+rTK343TyKvE4UcxmTovksrAxBZ8QBKthlDZIz
-	 1t3009WZRfiOAJ6h2O++WKdDDfFXhx8iLb7O+b8J9kEi3PILhuGkUPX9t62j0NNKKp
-	 ZPaj98hqfvS9g==
+	b=R6H/T0SHwH+QkTRP10DrpTLGsObWZCO1PxSqGX2svGvehYVT/VQt0iBa4Dvehg/b0
+	 vEoUZx9fGubbywfWiz8qZ3dvuHs8HQ7JeN0uWM4v6m+ntUnGQVK7RcKptz2VUiGY7c
+	 bLxGnceFWucKFCgwZWAgBLuNlSi5mrSZkn5FlEwdRDw+8O53QTzqhmXFof7U90dFw5
+	 F/QFJT+k/VII2ub3zPUD9MRSSuCcnstMuuos1CCb9FoQEJqoC2rXAy0C4HyQ2kESU6
+	 y4+o7Q+t0CEr2uvTb9CCmQsz4wQY7saZGpDO1O5silVGrQ/nawwxo2ZWTh/6TFi2oW
+	 24tD2pxf1pmdg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 89B5B524AD;
-	Fri, 11 Dec 2026 03:53:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 22835524B9;
+	Fri, 11 Dec 2026 03:53:35 +0000 (UTC)
 From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Thu, 10 Dec 2026 22:53:32 -0500
-Subject: [PATCH v7 3/6] clk: siflower: Add SF19A2890 clock manager driver
+Date: Thu, 10 Dec 2026 22:53:35 -0500
+Subject: [PATCH v7 6/6] reset: Add Siflower SF19A2890 peripheral reset
+ driver
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-sf19a2890-sysm-v7-3-5a360dda8091@telaak.dev>
+Message-Id: <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
 References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
 In-Reply-To: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -97,11 +98,11 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=19286;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=9687;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=v9utWpZgbsk56aGBPWYssnvn0jg72r8XU625dnjgERc=;
- b=UocVGGqnWBFE5mz4iNjfhB/EA/mDcERe8P5NFXfC9+842tTIq+tqSwYxRDLKv0V8Xs+d75fGe
- +OHRvsL/qRDBSIgIA//4PkA6IzlEq4wQgJh9frs+IH7A19sRZKUfdWm
+ bh=OKsKsDatsTuqyMhli7OeqeWWQASAMUH8rf9gRtqSWEc=;
+ b=eMsRUbQAUWX8ydqiKV+6ejiZ3D4AxR3N5H53WJGfG+Dh2uma+CNSLQdKiapzTXsQcAvKel+FG
+ YWt699g360lDlXVa84blhjqmwpbdVoQ9hMJwHVK2wHv+q5bmTvg7JHO
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
 X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
@@ -112,609 +113,272 @@ Content-Transfer-Encoding: 7bit
 
 From: Joseph Telaak <joseph@telaak.dev>
 
-Add a driver for the clock manager of the Siflower SF19A2890: the CPU,
-DDR and common PLLs, and the muxes with dividers that derive the bus,
-CPU and peripheral clocks from them. The GIC timer probes before the
-platform bus and needs the CPU clock, so the driver registers that clock
-and its PLLs early, from CLK_OF_DECLARE_DRIVER, and the other clocks from
-a platform driver.
+Add a driver for the resets of the Siflower SF19A2890 peripheral clock
+and reset managers. It binds to the auxiliary device that their clock
+driver creates and uses the registers that driver has mapped. Where an
+IP has a reset line for each of its clock domains, as the PL011 UARTs
+and the PL022 SPI controller do, one reset drives all of them, since
+they have to be asserted together.
 
-Based on the driver in Chuanhong Guo's SF19A2890 branch.
+Based on the reset part of the driver in Chuanhong Guo's SF19A2890
+branch.
 
-Link: https://github.com/981213/linux/commit/0466d6303c25
+Link: https://github.com/981213/linux/commit/37c81bebaf54
 Co-developed-by: Chuanhong Guo <gch981213@gmail.com>
 Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- MAINTAINERS                          |   1 +
- drivers/clk/Kconfig                  |   1 +
- drivers/clk/Makefile                 |   1 +
- drivers/clk/siflower/Kconfig         |  11 +
- drivers/clk/siflower/Makefile        |   2 +
- drivers/clk/siflower/clk-sf19a2890.c | 514 +++++++++++++++++++++++++++++++++++
- 6 files changed, 530 insertions(+)
+ MAINTAINERS                               |   1 +
+ drivers/reset/Kconfig                     |  13 ++
+ drivers/reset/Makefile                    |   1 +
+ drivers/reset/reset-sf19a2890-periphcrm.c | 191 ++++++++++++++++++++++++++++++
+ 4 files changed, 206 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 45e28b15355e..822b7026363f 100644
+index b48723db1451..0b8ec8b87fdb 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25823,6 +25823,7 @@ M:	Joseph Telaak <joseph@telaak.dev>
- L:	linux-clk@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
-+F:	drivers/clk/siflower/clk-sf19a2890.c
+@@ -25826,6 +25826,7 @@ F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
+ F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-periph-crm.yaml
+ F:	drivers/clk/siflower/clk-sf19a2890-periphcrm.c
+ F:	drivers/clk/siflower/clk-sf19a2890.c
++F:	drivers/reset/reset-sf19a2890-periphcrm.c
  F:	include/dt-bindings/clock/siflower,sf19a2890-clk.h
+ F:	include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h
  
- SILEAD TOUCHSCREEN DRIVER
-diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-index 97db129f184e..b42935754a89 100644
---- a/drivers/clk/Kconfig
-+++ b/drivers/clk/Kconfig
-@@ -538,6 +538,7 @@ source "drivers/clk/renesas/Kconfig"
- source "drivers/clk/rockchip/Kconfig"
- source "drivers/clk/samsung/Kconfig"
- source "drivers/clk/sifive/Kconfig"
-+source "drivers/clk/siflower/Kconfig"
- source "drivers/clk/socfpga/Kconfig"
- source "drivers/clk/sophgo/Kconfig"
- source "drivers/clk/spacemit/Kconfig"
-diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index 99377a13ebc5..6f5a1c027ef2 100644
---- a/drivers/clk/Makefile
-+++ b/drivers/clk/Makefile
-@@ -161,6 +161,7 @@ obj-y					+= renesas/
- obj-$(CONFIG_COMMON_CLK_ROCKCHIP)	+= rockchip/
- obj-$(CONFIG_COMMON_CLK_SAMSUNG)	+= samsung/
- obj-$(CONFIG_CLK_SIFIVE)		+= sifive/
-+obj-y					+= siflower/
- obj-y					+= socfpga/
- obj-y					+= sophgo/
- obj-y					+= spacemit/
-diff --git a/drivers/clk/siflower/Kconfig b/drivers/clk/siflower/Kconfig
-new file mode 100644
-index 000000000000..ad1b04b4bb9b
---- /dev/null
-+++ b/drivers/clk/siflower/Kconfig
-@@ -0,0 +1,11 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config CLK_SF19A2890
-+	bool "Clock driver for Siflower SF19A2890"
+diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+index eda9c698a95f..672fa4a934b8 100644
+--- a/drivers/reset/Kconfig
++++ b/drivers/reset/Kconfig
+@@ -295,6 +295,19 @@ config RESET_SCMI
+ 	  This driver uses SCMI Message Protocol to interact with the
+ 	  firmware controlling all the reset signals.
+ 
++config RESET_SF19A2890_PERIPHCRM
++	tristate "Siflower SF19A2890 peripheral reset controller"
 +	depends on MACH_SIFLOWER_MIPS || COMPILE_TEST
-+	default MACH_SIFLOWER_MIPS
++	depends on OF
++	select AUXILIARY_BUS
++	select REGMAP
++	default CLK_SF19A2890_PERIPHCRM
 +	help
-+	  Supports the clock manager of the Siflower SF19A2890: its PLLs
-+	  and the muxes and dividers that feed the CPU, the buses and the
-+	  peripherals. The GIC timer runs from the CPU clock, so a kernel
-+	  for this SoC needs it built in.
-diff --git a/drivers/clk/siflower/Makefile b/drivers/clk/siflower/Makefile
++	  Supports the resets of the peripheral clock and reset managers of
++	  the Siflower SF19A2890, one manager for each peripheral block.
++	  The driver binds to the auxiliary device that their clock driver
++	  creates, so it needs CLK_SF19A2890_PERIPHCRM to do anything.
++
+ config RESET_SIMPLE
+ 	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
+ 	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
+diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+index 489fafd6bbe3..d4b707505c3d 100644
+--- a/drivers/reset/Makefile
++++ b/drivers/reset/Makefile
+@@ -39,6 +39,7 @@ obj-$(CONFIG_RESET_RASPBERRYPI) += reset-raspberrypi.o
+ obj-$(CONFIG_RESET_RZG2L_USBPHY_CTRL) += reset-rzg2l-usbphy-ctrl.o
+ obj-$(CONFIG_RESET_RZV2H_USB2PHY) += reset-rzv2h-usb2phy.o
+ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
++obj-$(CONFIG_RESET_SF19A2890_PERIPHCRM) += reset-sf19a2890-periphcrm.o
+ obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
+ obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
+ obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
+diff --git a/drivers/reset/reset-sf19a2890-periphcrm.c b/drivers/reset/reset-sf19a2890-periphcrm.c
 new file mode 100644
-index 000000000000..3f4d689f7d9b
+index 000000000000..db6b5bef30a6
 --- /dev/null
-+++ b/drivers/clk/siflower/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_CLK_SF19A2890) += clk-sf19a2890.o
-diff --git a/drivers/clk/siflower/clk-sf19a2890.c b/drivers/clk/siflower/clk-sf19a2890.c
-new file mode 100644
-index 000000000000..18b4fbc9aba4
---- /dev/null
-+++ b/drivers/clk/siflower/clk-sf19a2890.c
-@@ -0,0 +1,514 @@
++++ b/drivers/reset/reset-sf19a2890-periphcrm.c
+@@ -0,0 +1,191 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+
-+#define pr_fmt(fmt) "sf19a2890-clk: " fmt
-+
-+#include <linux/bitfield.h>
-+#include <linux/clk-provider.h>
-+#include <linux/device-id/of.h>
-+#include <linux/io.h>
-+#include <linux/math64.h>
-+#include <linux/of_address.h>
-+#include <linux/platform_device.h>
-+#include <linux/slab.h>
-+
-+#include <dt-bindings/clock/siflower,sf19a2890-clk.h>
-+
-+#define CLK_SF19A2890_NR_CLKS	(CLK_MUXDIV_NPU_PE + 1)
-+
-+#define REG_PLL_BASE		0x0
-+#define REG_PLL_PD		0x0
-+#define  PLL_PD			BIT(0)
-+#define  PLL_PD_VCO		BIT(1)
-+#define  PLL_PD_POSTDIV		BIT(2)
-+#define  PLL_PD_4PHASE		BIT(3)
-+#define  PLL_PD_DAC		BIT(4)
-+#define  PLL_PD_DSM		BIT(5)
-+
 +/*
-+ * PLL_PARAM is a 48-bit value put into 6 registers, 8-bit per register:
-+ * REFDIV = PLL_PARAM[47:42]
-+ * POSTDIV2 = PLL_PARAM[41:39]
-+ * POSTDIV1 = PLL_PARAM[38:36]
-+ * FRAC = PLL_PARAM[35:12]
-+ * FBDIV = PLL_PARAM[11:0]
++ * Siflower SF19A2890 peripheral reset driver
++ *
++ * The peripheral clock and reset managers keep their resets in the first
++ * register of the block. Their clock driver creates an auxiliary device for
++ * them, and this driver uses the clock driver's regmap.
 + */
 +
-+#define REG_PLL_PARAM(_x)	(0x4 + (_x) * 4)
-+#define  PLL_REFDIV_HI		47
-+#define  PLL_REFDIV_LO		42
-+#define  PLL_POSTDIV2_HI	41
-+#define  PLL_POSTDIV2_LO	39
-+#define  PLL_POSTDIV1_HI	38
-+#define  PLL_POSTDIV1_LO	36
-+#define  PLL_FRAC_HI		35
-+#define  PLL_FRAC_LO		12
-+#define  PLL_FRAC_BITS		(PLL_FRAC_HI - PLL_FRAC_LO + 1)
-+#define  PLL_FBDIV_HI		11
-+#define  PLL_FBDIV_LO		0
++#include <linux/auxiliary_bus.h>
++#include <linux/bits.h>
++#include <linux/device.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/regmap.h>
++#include <linux/reset-controller.h>
 +
-+#define REG_PLL_CFG 0x1c
-+#define  PLL_CFG_BYPASS		BIT(0)
-+#define  PLL_CFG_SRC		GENMASK(2, 1)
-+#define  PLL_CFG_OCLK_SEL	BIT(3)
-+#define  PLL_CFG_OCLK_GATE	BIT(4)
-+#define  PLL_CFG_LOAD_DIVS	BIT(5)
++#include <dt-bindings/clock/siflower,sf19a2890-periph-crm.h>
 +
-+#define REG_PLL_LOCK 0x20
++#define REG_RESET	0x0
 +
-+/*
-+ * Read-only register indicating the value of the hardware clock source
-+ * override pin. When the first bit of this register is set, PLL clock
-+ * source is forced to the 40M oscillator regardless of PLL_CFG_SRC
-+ * value.
-+ */
-+#define REG_PLL_SRC_OVERRIDE 0x24
-+
-+struct sf_clk_common {
-+	void __iomem *base;
-+	struct clk_hw hw;
-+};
-+
-+struct sf19a2890_clk {
-+	struct sf_clk_common common;
-+	u32 offset;
-+};
-+
-+#define SF_CLK_COMMON(_name, _parents, _op, _flags)				\
-+	{								\
-+		.hw.init = CLK_HW_INIT_PARENTS_DATA(_name, _parents, _op,	\
-+						    _flags),		\
-+	}
-+
-+static inline struct sf_clk_common *hw_to_sf_clk_common(struct clk_hw *hw)
-+{
-+	return container_of(hw, struct sf_clk_common, hw);
-+}
-+
-+static inline struct sf19a2890_clk *cmn_to_clk(struct sf_clk_common *cmn_priv)
-+{
-+	return container_of(cmn_priv, struct sf19a2890_clk, common);
-+}
-+
-+static inline u32 sf_readl(struct sf_clk_common *priv, u32 reg)
-+{
-+	return readl(priv->base + reg);
-+}
-+
-+static inline void sf_writel(struct sf_clk_common *priv, u32 reg, u32 val)
-+{
-+	writel(val, priv->base + reg);
-+}
-+
-+static u32 sf_pll_param_get(struct sf19a2890_clk *priv, u32 hi, u32 lo)
-+{
-+	struct sf_clk_common *cmn = &priv->common;
-+	u32 ret = 0;
-+	int reg_hi = hi / 8;
-+	int reg_lo = lo / 8;
-+	u32 reg_hi_pos = hi % 8;
-+	u32 reg_lo_pos = lo % 8;
-+	int i;
-+
-+	if (reg_hi == reg_lo) {
-+		u32 mask = (BIT(reg_hi_pos - reg_lo_pos + 1)) - 1;
-+		u32 reg_val = sf_readl(cmn, priv->offset + REG_PLL_PARAM(reg_hi));
-+
-+		return (reg_val >> reg_lo_pos) & mask;
-+	}
-+
-+	ret = sf_readl(cmn, priv->offset + REG_PLL_PARAM(reg_hi)) & (BIT(reg_hi_pos + 1) - 1);
-+	for (i = reg_hi - 1; i > reg_lo; i--)
-+		ret = (ret << 8) | sf_readl(cmn, priv->offset + REG_PLL_PARAM(i));
-+	ret = (ret << (8 - reg_lo_pos)) |
-+	      (sf_readl(cmn, priv->offset + REG_PLL_PARAM(reg_lo)) >> reg_lo_pos);
-+
-+	return ret;
-+}
-+
-+static unsigned long sf19a28_pll_recalc_rate(struct clk_hw *hw,
-+					     unsigned long parent_rate)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+	u32 refdiv = sf_pll_param_get(priv, PLL_REFDIV_HI, PLL_REFDIV_LO);
-+	u32 fbdiv = sf_pll_param_get(priv, PLL_FBDIV_HI, PLL_FBDIV_LO);
-+	u32 postdiv1 = sf_pll_param_get(priv, PLL_POSTDIV1_HI, PLL_POSTDIV1_LO);
-+	u32 postdiv2 = sf_pll_param_get(priv, PLL_POSTDIV2_HI, PLL_POSTDIV2_LO);
-+	u32 pll_pd = sf_readl(cmn_priv, priv->offset + REG_PLL_PD);
-+	u64 rate;
-+	u32 frac;
-+
-+	if (!refdiv || !postdiv1 || !postdiv2)
-+		return 0;
-+
-+	rate = div_u64((u64)parent_rate * fbdiv, refdiv);
-+
-+	/* With the DSM on, the VCO runs at parent / refdiv * (fbdiv + frac / 2^24) */
-+	if (!(pll_pd & PLL_PD_DSM)) {
-+		frac = sf_pll_param_get(priv, PLL_FRAC_HI, PLL_FRAC_LO);
-+		rate += div_u64((u64)parent_rate * frac, refdiv) >> PLL_FRAC_BITS;
-+	}
-+
-+	return div_u64(rate, postdiv1 * postdiv2);
-+}
-+
-+static u8 sf19a28_pll_get_parent(struct clk_hw *hw)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+	u32 cfg;
-+
-+	if (sf_readl(cmn_priv, priv->offset + REG_PLL_SRC_OVERRIDE))
-+		return 1;
-+
-+	cfg = sf_readl(cmn_priv, priv->offset + REG_PLL_CFG);
-+
-+	return (FIELD_GET(PLL_CFG_SRC, cfg) == 1);
-+}
-+
-+static const struct clk_ops sf19a28_pll_ops = {
-+	.recalc_rate = sf19a28_pll_recalc_rate,
-+	.get_parent = sf19a28_pll_get_parent,
-+};
-+
-+static const struct clk_parent_data clk_pll_parents[] = {
-+	{ .fw_name = "osc12m" },
-+	{ .fw_name = "osc40m" },
-+};
-+
-+#define SF19A28_PLL(_name, _offset, _flags)				\
-+	struct sf19a2890_clk _name = {					\
-+		.common = SF_CLK_COMMON(#_name, clk_pll_parents,	\
-+					&sf19a28_pll_ops, _flags),	\
-+		.offset = REG_PLL_BASE + (_offset),			\
-+	}
-+
-+static SF19A28_PLL(pll_cpu, 0x0, 0);
-+static SF19A28_PLL(pll_ddr, 0x40, 0);
-+static SF19A28_PLL(pll_cmn, 0x80, 0);
-+
-+#define REG_MUXDIV_BASE		0x400
-+#define REG_MUXDIV_CFG		0x0
-+#define  MUXDIV_USE_NCO		BIT(3)
-+#define  MUXDIV_SRC_SEL		GENMASK(2, 0)
-+#define REG_MUXDIV_RATIO	0x4
-+#define  MUXDIV_RATIO_MAX	0xff
-+#define REG_MUXDIV_NCO_V	0x8
-+#define REG_MUXDIV_EN		0xc
-+#define REG_MUXDIV_XN_DIV_RATIO	0x10
-+#define  MUXDIV_XN_DIV_MAX	3
-+
-+static unsigned long sf19a28_muxdiv_recalc_rate(struct clk_hw *hw,
-+						unsigned long parent_rate)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+	u32 div;
-+
-+	div = sf_readl(cmn_priv, priv->offset + REG_MUXDIV_RATIO) + 1;
-+
-+	return parent_rate / div;
-+}
-+
-+/*
-+ * A muxdiv is a mux and a divider. A rate request keeps the parent that the
-+ * bootloader or assigned-clock-parents selected, and only picks a divider.
-+ */
-+static int sf19a28_muxdiv_determine_rate(struct clk_hw *hw,
-+					 struct clk_rate_request *req)
-+{
-+	unsigned int div;
-+
-+	if (!req->rate)
-+		div = MUXDIV_RATIO_MAX + 1;
-+	else
-+		div = DIV_ROUND_CLOSEST(req->best_parent_rate, req->rate);
-+
-+	if (!div)
-+		div = 1;
-+	else if (div > MUXDIV_RATIO_MAX + 1)
-+		div = MUXDIV_RATIO_MAX + 1;
-+
-+	req->rate = req->best_parent_rate / div;
-+
-+	return 0;
-+}
-+
-+static int sf19a28_muxdiv_set_rate(struct clk_hw *hw, unsigned long rate,
-+				   unsigned long parent_rate)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+	unsigned int div;
-+
-+	if (!rate)
-+		return -EINVAL;
-+
-+	div = DIV_ROUND_CLOSEST(parent_rate, rate);
-+	if (div < 1)
-+		div = 1;
-+	else if (div > MUXDIV_RATIO_MAX + 1)
-+		div = MUXDIV_RATIO_MAX + 1;
-+	div -= 1;
-+
-+	sf_writel(cmn_priv, priv->offset + REG_MUXDIV_RATIO, div);
-+
-+	return 0;
-+}
-+
-+static int sf19a28_muxdiv_enable(struct clk_hw *hw)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+
-+	sf_writel(cmn_priv, priv->offset + REG_MUXDIV_EN, 1);
-+
-+	return 0;
-+}
-+
-+static void sf19a28_muxdiv_disable(struct clk_hw *hw)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+
-+	sf_writel(cmn_priv, priv->offset + REG_MUXDIV_EN, 0);
-+}
-+
-+static int sf19a28_muxdiv_is_enabled(struct clk_hw *hw)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+
-+	return !!sf_readl(cmn_priv, priv->offset + REG_MUXDIV_EN);
-+}
-+
-+/* MUXDIV_SRC_SEL values of clk_muxdiv_parents */
-+static const u32 sf19a28_muxdiv_table[] = { 0, 1, 2, 4, 6 };
-+
-+static u8 sf19a28_muxdiv_get_parent(struct clk_hw *hw)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+	u32 cfg = sf_readl(cmn_priv, priv->offset + REG_MUXDIV_CFG);
-+
-+	return clk_mux_val_to_index(hw, sf19a28_muxdiv_table, 0, FIELD_GET(MUXDIV_SRC_SEL, cfg));
-+}
-+
-+static int sf19a28_muxdiv_set_parent(struct clk_hw *hw, u8 index)
-+{
-+	struct sf_clk_common *cmn_priv = hw_to_sf_clk_common(hw);
-+	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
-+	u32 cfg = sf_readl(cmn_priv, priv->offset + REG_MUXDIV_CFG);
-+
++struct sf19a2890_periphrst_data {
 +	/*
-+	 * Change only the source. MUXDIV_USE_NCO switches the divider to a
-+	 * fractional mode this driver does not support, so it stays as the
-+	 * bootloader set it: clear on every muxdiv of the GL-SFT1200.
++	 * A reset mask that covers several bits drives the reset lines of all
++	 * the clock domains of one IP, which have to be asserted together.
 +	 */
-+	cfg &= ~MUXDIV_SRC_SEL;
-+	cfg |= FIELD_PREP(MUXDIV_SRC_SEL, clk_mux_index_to_val(sf19a28_muxdiv_table, 0, index));
-+	sf_writel(cmn_priv, priv->offset + REG_MUXDIV_CFG, cfg);
++	const u32 *masks;
++	unsigned int num_resets;
++};
 +
-+	return 0;
++struct sf19a2890_periphrst {
++	struct reset_controller_dev rcdev;
++	struct regmap *regmap;
++	const u32 *masks;
++};
++
++static inline struct sf19a2890_periphrst *
++rcdev_to_periphrst(struct reset_controller_dev *rcdev)
++{
++	return container_of(rcdev, struct sf19a2890_periphrst, rcdev);
 +}
 +
-+static const struct clk_parent_data clk_muxdiv_parents[] = {
-+	{ .hw = &pll_cpu.common.hw },
-+	{ .hw = &pll_ddr.common.hw },
-+	{ .hw = &pll_cmn.common.hw },
-+	{ .fw_name = "osc12m" },
-+	{ .fw_name = "osc40m" },
-+};
-+
-+static const struct clk_ops sf19a28_muxdiv_ops = {
-+	.recalc_rate = sf19a28_muxdiv_recalc_rate,
-+	.determine_rate = sf19a28_muxdiv_determine_rate,
-+	.set_rate = sf19a28_muxdiv_set_rate,
-+	.enable = sf19a28_muxdiv_enable,
-+	.disable = sf19a28_muxdiv_disable,
-+	.is_enabled = sf19a28_muxdiv_is_enabled,
-+	.get_parent = sf19a28_muxdiv_get_parent,
-+	.set_parent = sf19a28_muxdiv_set_parent,
-+};
-+
-+#define SF19A28_MUXDIV(_name, _offset, _flags)				\
-+	struct sf19a2890_clk _name = {					\
-+		.common = SF_CLK_COMMON(#_name, clk_muxdiv_parents,	\
-+					&sf19a28_muxdiv_ops, _flags),	\
-+		.offset = REG_MUXDIV_BASE + (_offset),			\
-+	}
-+
-+/*
-+ * The bus clocks and the DDR PHY's clock have no consumer in the device tree,
-+ * but the CPU, the memory and every peripheral depend on them, so they must
-+ * never be gated.
-+ */
-+static SF19A28_MUXDIV(muxdiv_bus1, 0x0, CLK_IS_CRITICAL);
-+static SF19A28_MUXDIV(muxdiv_bus2, 0x20, CLK_IS_CRITICAL);
-+static SF19A28_MUXDIV(muxdiv_bus3, 0x40, CLK_IS_CRITICAL);
-+static SF19A28_MUXDIV(muxdiv_cpu, 0x100, 0);
-+static SF19A28_MUXDIV(muxdiv_pbus, 0x120, CLK_IS_CRITICAL);
-+static SF19A28_MUXDIV(muxdiv_mem_phy, 0x140, CLK_IS_CRITICAL);
-+static SF19A28_MUXDIV(muxdiv_uart, 0x180, 0);
-+static SF19A28_MUXDIV(muxdiv_eth_ref, 0x200, 0);
-+static SF19A28_MUXDIV(muxdiv_eth_byp_ref, 0x220, 0);
-+static SF19A28_MUXDIV(muxdiv_eth_tsu, 0x240, 0);
-+static SF19A28_MUXDIV(muxdiv_gmac_byp_ref, 0x260, 0);
-+static SF19A28_MUXDIV(muxdiv_m6250_0, 0x280, 0);
-+static SF19A28_MUXDIV(muxdiv_m6250_1, 0x2a0, 0);
-+static SF19A28_MUXDIV(muxdiv_wlan24_plf, 0x2c0, 0);
-+static SF19A28_MUXDIV(muxdiv_wlan5_plf, 0x2e0, 0);
-+static SF19A28_MUXDIV(muxdiv_usbphy_ref, 0x300, 0);
-+static SF19A28_MUXDIV(muxdiv_tclk, 0x320, 0);
-+static SF19A28_MUXDIV(muxdiv_npu_pe, 0x340, 0);
-+
-+static struct clk_hw *const sf19a2890_hws[CLK_SF19A2890_NR_CLKS] = {
-+	[CLK_PLL_CPU] = &pll_cpu.common.hw,
-+	[CLK_PLL_DDR] = &pll_ddr.common.hw,
-+	[CLK_PLL_CMN] = &pll_cmn.common.hw,
-+	[CLK_MUXDIV_BUS1] = &muxdiv_bus1.common.hw,
-+	[CLK_MUXDIV_BUS2] = &muxdiv_bus2.common.hw,
-+	[CLK_MUXDIV_BUS3] = &muxdiv_bus3.common.hw,
-+	[CLK_MUXDIV_CPU] = &muxdiv_cpu.common.hw,
-+	[CLK_MUXDIV_PBUS] = &muxdiv_pbus.common.hw,
-+	[CLK_MUXDIV_MEM_PHY] = &muxdiv_mem_phy.common.hw,
-+	[CLK_MUXDIV_UART] = &muxdiv_uart.common.hw,
-+	[CLK_MUXDIV_ETH_REF] = &muxdiv_eth_ref.common.hw,
-+	[CLK_MUXDIV_ETH_BYP_REF] = &muxdiv_eth_byp_ref.common.hw,
-+	[CLK_MUXDIV_ETH_TSU] = &muxdiv_eth_tsu.common.hw,
-+	[CLK_MUXDIV_GMAC_BYP_REF] = &muxdiv_gmac_byp_ref.common.hw,
-+	[CLK_MUXDIV_M6250_0] = &muxdiv_m6250_0.common.hw,
-+	[CLK_MUXDIV_M6250_1] = &muxdiv_m6250_1.common.hw,
-+	[CLK_MUXDIV_WLAN24_PLF] = &muxdiv_wlan24_plf.common.hw,
-+	[CLK_MUXDIV_WLAN5_PLF] = &muxdiv_wlan5_plf.common.hw,
-+	[CLK_MUXDIV_USBPHY_REF] = &muxdiv_usbphy_ref.common.hw,
-+	[CLK_MUXDIV_TCLK] = &muxdiv_tclk.common.hw,
-+	[CLK_MUXDIV_NPU_PE] = &muxdiv_npu_pe.common.hw,
-+};
-+
-+/*
-+ * The MIPS GIC timer runs from the CPU clock and probes from
-+ * TIMER_OF_DECLARE() in time_init(), before the platform bus. Register that
-+ * clock and the PLLs it may run from early, and the others at probe.
-+ */
-+static const unsigned int sf19a2890_early_clks[] __initconst = {
-+	CLK_PLL_CPU,
-+	CLK_PLL_DDR,
-+	CLK_PLL_CMN,
-+	CLK_MUXDIV_CPU,
-+};
-+
-+static struct clk_hw_onecell_data *sf19a2890_clk_data;
-+static void __iomem *sf19a2890_clk_base;
-+
-+static void __init sf19a2890_clk_early_init(struct device_node *node)
++static int sf19a2890_periphrst_update(struct reset_controller_dev *rcdev,
++				      unsigned long id, bool assert)
 +{
-+	struct clk_hw_onecell_data *data;
-+	void __iomem *base;
-+	unsigned int i;
++	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
++	u32 mask = rst->masks[id];
++
++	return regmap_update_bits(rst->regmap, REG_RESET, mask,
++				  assert ? mask : 0);
++}
++
++static int sf19a2890_periphrst_assert(struct reset_controller_dev *rcdev,
++				      unsigned long id)
++{
++	return sf19a2890_periphrst_update(rcdev, id, true);
++}
++
++static int sf19a2890_periphrst_deassert(struct reset_controller_dev *rcdev,
++					unsigned long id)
++{
++	return sf19a2890_periphrst_update(rcdev, id, false);
++}
++
++static int sf19a2890_periphrst_status(struct reset_controller_dev *rcdev,
++				      unsigned long id)
++{
++	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
++	u32 reg;
 +	int ret;
 +
-+	data = kzalloc_flex(*data, hws, CLK_SF19A2890_NR_CLKS);
-+	if (!data)
-+		return;
++	ret = regmap_read(rst->regmap, REG_RESET, &reg);
++	if (ret)
++		return ret;
 +
-+	data->num = CLK_SF19A2890_NR_CLKS;
-+	/* The clocks registered at probe defer until then */
-+	for (i = 0; i < data->num; i++)
-+		data->hws[i] = ERR_PTR(-EPROBE_DEFER);
-+
-+	base = of_iomap(node, 0);
-+	if (!base) {
-+		pr_err("failed to map the registers\n");
-+		goto err_free;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(sf19a2890_early_clks); i++) {
-+		unsigned int id = sf19a2890_early_clks[i];
-+		struct clk_hw *hw = sf19a2890_hws[id];
-+
-+		hw_to_sf_clk_common(hw)->base = base;
-+		ret = of_clk_hw_register(node, hw);
-+		if (ret) {
-+			pr_err("failed to register clock %u: %d\n", id, ret);
-+			goto err_unregister;
-+		}
-+		data->hws[id] = hw;
-+	}
-+
-+	ret = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, data);
-+	if (ret) {
-+		pr_err("failed to add the clock provider: %d\n", ret);
-+		goto err_unregister;
-+	}
-+
-+	sf19a2890_clk_data = data;
-+	sf19a2890_clk_base = base;
-+
-+	return;
-+
-+err_unregister:
-+	while (i--)
-+		clk_hw_unregister(data->hws[sf19a2890_early_clks[i]]);
-+	iounmap(base);
-+err_free:
-+	kfree(data);
++	return !!(reg & rst->masks[id]);
 +}
 +
-+CLK_OF_DECLARE_DRIVER(sf19a2890_clk, "siflower,sf19a2890-clk", sf19a2890_clk_early_init);
++static const struct reset_control_ops sf19a2890_periphrst_ops = {
++	.assert = sf19a2890_periphrst_assert,
++	.deassert = sf19a2890_periphrst_deassert,
++	.status = sf19a2890_periphrst_status,
++};
 +
-+static void sf19a2890_clk_unpublish(void *data)
-+{
-+	struct clk_hw **hw = data;
-+
-+	WRITE_ONCE(*hw, ERR_PTR(-EPROBE_DEFER));
-+}
-+
-+static int sf19a2890_clk_probe(struct platform_device *pdev)
-+{
-+	struct clk_hw_onecell_data *data = sf19a2890_clk_data;
-+	struct device *dev = &pdev->dev;
-+	unsigned int i;
-+	int ret;
-+
-+	if (!data)
-+		return -ENODEV;
-+
-+	for (i = 0; i < data->num; i++) {
-+		struct clk_hw *hw = sf19a2890_hws[i];
-+
-+		/* Registered early */
-+		if (!IS_ERR(data->hws[i]))
-+			continue;
-+
-+		hw_to_sf_clk_common(hw)->base = sf19a2890_clk_base;
-+		/* Published first, so its orphans find it as it registers */
-+		WRITE_ONCE(data->hws[i], hw);
-+		ret = devm_clk_hw_register(dev, hw);
-+		if (ret) {
-+			WRITE_ONCE(data->hws[i], ERR_PTR(-EPROBE_DEFER));
-+			return dev_err_probe(dev, ret, "failed to register clock %u\n", i);
-+		}
-+
-+		ret = devm_add_action_or_reset(dev, sf19a2890_clk_unpublish, &data->hws[i]);
-+		if (ret)
-+			return ret;
++#define RST_DATA(_name)							\
++	static const struct sf19a2890_periphrst_data sf19a2890_##_name##_rst = { \
++		.masks = sf19a2890_##_name##_masks,			\
++		.num_resets = ARRAY_SIZE(sf19a2890_##_name##_masks),	\
 +	}
 +
-+	return 0;
-+}
++static const u32 sf19a2890_single_masks[] = { BIT(0) };
 +
-+static const struct of_device_id sf19a2890_clk_dt_ids[] = {
-+	{ .compatible = "siflower,sf19a2890-clk" },
++RST_DATA(single);
++
++/* The two sides of an asynchronous AXI bridge */
++static const u32 sf19a2890_gmac_masks[] = { [RST_GMAC] = GENMASK(1, 0) };
++
++RST_DATA(gmac);
++
++/* The AXI slave, AXI master and platform domains */
++static const u32 sf19a2890_wlan_masks[] = { GENMASK(2, 0) };
++
++RST_DATA(wlan);
++
++/* The DWC2 controller's clock domains, then the PHY's */
++static const u32 sf19a2890_usb_masks[] = {
++	[RST_USB] = GENMASK(2, 0),
++	[RST_USB_PHY_POR] = BIT(3),
++	[RST_USB_PHY] = BIT(4),
++};
++
++RST_DATA(usb);
++
++/* The PL022's PRESETn and nSSPRST */
++static const u32 sf19a2890_spi_masks[] = { [RST_SPI] = GENMASK(5, 4) };
++
++RST_DATA(spi);
++
++/* Each PL011's PRESETn and nUARTRST */
++static const u32 sf19a2890_uart_masks[] = {
++	[RST_UART0] = BIT(0) | BIT(4),
++	[RST_UART1] = BIT(1) | BIT(5),
++	[RST_UART2] = BIT(2) | BIT(6),
++};
++
++RST_DATA(uart);
++
++static const struct of_device_id sf19a2890_periphrst_ids[] = {
++	{ .compatible = "siflower,sf19a2890-gmac-crm", .data = &sf19a2890_gmac_rst },
++	{ .compatible = "siflower,sf19a2890-gpio-crm", .data = &sf19a2890_single_rst },
++	{ .compatible = "siflower,sf19a2890-i2c-crm", .data = &sf19a2890_single_rst },
++	{ .compatible = "siflower,sf19a2890-pwm-crm", .data = &sf19a2890_single_rst },
++	{ .compatible = "siflower,sf19a2890-rf-crm", .data = &sf19a2890_wlan_rst },
++	{ .compatible = "siflower,sf19a2890-spi-crm", .data = &sf19a2890_spi_rst },
++	{ .compatible = "siflower,sf19a2890-timer-crm", .data = &sf19a2890_single_rst },
++	{ .compatible = "siflower,sf19a2890-uart-crm", .data = &sf19a2890_uart_rst },
++	{ .compatible = "siflower,sf19a2890-usb-crm", .data = &sf19a2890_usb_rst },
++	{ .compatible = "siflower,sf19a2890-wdt-crm", .data = &sf19a2890_single_rst },
++	{ .compatible = "siflower,sf19a2890-wlan24-crm", .data = &sf19a2890_wlan_rst },
++	{ .compatible = "siflower,sf19a2890-wlan5-crm", .data = &sf19a2890_wlan_rst },
 +	{ /* sentinel */ }
 +};
 +
-+static struct platform_driver sf19a2890_clk_driver = {
-+	.probe	= sf19a2890_clk_probe,
-+	.driver = {
-+		.name			= "sf19a2890-clk",
-+		.of_match_table		= sf19a2890_clk_dt_ids,
-+		.suppress_bind_attrs	= true,
-+	},
++static int sf19a2890_periphrst_probe(struct auxiliary_device *adev,
++				     const struct auxiliary_device_id *id)
++{
++	const struct sf19a2890_periphrst_data *data;
++	const struct of_device_id *match;
++	struct sf19a2890_periphrst *rst;
++	struct device *dev = &adev->dev;
++
++	/* The OF node is the parent's, so device_get_match_data() cannot be used */
++	match = of_match_node(sf19a2890_periphrst_ids, dev->of_node);
++	if (!match)
++		return -ENODEV;
++	data = match->data;
++
++	rst = devm_kzalloc_obj(dev, *rst);
++	if (!rst)
++		return -ENOMEM;
++
++	rst->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!rst->regmap)
++		return -ENODEV;
++
++	rst->masks = data->masks;
++	rst->rcdev.owner = THIS_MODULE;
++	rst->rcdev.nr_resets = data->num_resets;
++	rst->rcdev.ops = &sf19a2890_periphrst_ops;
++	rst->rcdev.of_node = dev->of_node;
++	rst->rcdev.dev = dev;
++
++	return devm_reset_controller_register(dev, &rst->rcdev);
++}
++
++static const struct auxiliary_device_id sf19a2890_periphrst_aux_ids[] = {
++	{ .name = "clk_sf19a2890_periphcrm.reset" },
++	{ /* sentinel */ }
 +};
-+builtin_platform_driver(sf19a2890_clk_driver);
++MODULE_DEVICE_TABLE(auxiliary, sf19a2890_periphrst_aux_ids);
++
++static struct auxiliary_driver sf19a2890_periphrst_driver = {
++	.probe = sf19a2890_periphrst_probe,
++	.id_table = sf19a2890_periphrst_aux_ids,
++};
++module_auxiliary_driver(sf19a2890_periphrst_driver);
++
++MODULE_AUTHOR("Chuanhong Guo <gch981213@gmail.com>");
++MODULE_AUTHOR("Joseph Telaak <joseph@telaak.dev>");
++MODULE_DESCRIPTION("Siflower SF19A2890 peripheral reset driver");
++MODULE_LICENSE("GPL");
 
 -- 
 Git-155)
