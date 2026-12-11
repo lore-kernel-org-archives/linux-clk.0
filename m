@@ -1,55 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994979;
-	b=1MgJBd6Gfn/MuvTnf7lwSBeOrrGpndUZjlP5Uv3gjbtAJ4kdr+zluz43sPJNWdigZqsJ
-	 ak7BgZtGO1aK2EJVYrar3hknq6w1Sx6VOB06kJZUxVtWNkln4quaNPmOugI7ySnCoeBkA
-	 6uS0P419x5DGiXtW4U0qJgUOfKmMYkjcYBBeXwzV6MtaGW9qFPQ78HMUev8gf2gcsPBNY
-	 k5q3EjCHa2qbQeu/0t/kg9cYbc7KQH1/2U3z6+DpjXaPZ8CEjhEmB5yZlClXpMGx6WN6K
-	 C7YnYFeuhUKxHNu1D/AAIHhK1zpQ5e5wbc4DDT4p2i/aSLHktWY3IbO8uMWD+247LHQ==
+	t=1796995487;
+	b=DmKGeBQPl3PVUNs5zGZl4GImoU5pNWUUKxX1/hHkcFXORhJYU15X8V79v2/u1Mu6WWZB
+	 oGBnVIfg0MF08S1cPHMCDOlyean1DUbVZ5KLuEXeFyAyxLUi2HFlJAyWqj3UiU7+5Y6oQ
+	 CyloJQmuQscA8BZjDgQEUDp43m5DsuzV755UxCBfa+2bDfICoaKbY6OVc00Ls+nFS/lnn
+	 qq0CuFC0Pz+EkU35R5Y4n9xUP+VhI81sFcHVdhZJadFq27Xiti2dp5sil6QBzV2DkFomN
+	 uJD95iMMuk21I+qpM9O16tZOd486kDimA/tZVC6fDceRBZeA7YZ63rOoPKM2lWlYmTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994979;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
-	b=kJTNjndg119QXVThCjFq/P1oVf9xPsWcWb5Kavt6OnUVT1y47ux+m52v6jDGKNpQn5KH
-	 BS891tb/usD2F38VAccLgpC2ooW0NH61FNdqguJNCeOd3ANbf/M/k72RmfJxg2qMGmh2e
-	 UGm57F8b3KUpYZ/ygRwBqvt2tJDnvwMu5d6ei1sAqH/+0fIgKkWzjbWvMRwq7ipkOWvrL
-	 HKbwG0YKmQ0fvJHj8IWs0Lh84UmrrPkXpyMsnNmH7uK8cGJ9QORAyowuqV6Yu/4xWe5YP
-	 M1wzqofKRKMUp1mN/M4mAtAXvJI9++CVIBU3NrIw5nhJIhozJ7twpaFS1u+oxS98/uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995487;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
+	 Reply-To:Subject:To:Cc:References:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=Qs8o6LDwjYUsG/pd5WVhlz2FALs4g3B9XO963XaN/gg=;
+	b=4VeTOuMdjgAM5Pgxc3OnL4AiUww0ThtBgzpZqYZOUxcK161ELdGZWI2TFVZE1sznB5dr
+	 P57k7TS4C85+kRzaD5dd6zMA+9JpNX3wWXIhq8BdUxFPrdhBVWGIsTo8d8bl9Sy54wsTj
+	 kekILnjxwIeNdrOQqjw4k8rnEnwS3cB/mrEF3uzFGzAPQaTUz0eOWmTMMwulRslRVfgOX
+	 xkZB9U6KwO77oz1vd7atEHIdvo+9GUEbF9SRmFShDjmxp8hypWitBelDieUlC7jruZMB8
+	 G960nYWa3XvjXBLeDcDkLJ5dn5XCN12AG7lp1AWxEMzfXg+IasVnAwnU+w9ER3ANSog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEk2neLN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60854606A31A
-	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 13:16:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEk2neLN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD8031F00A04
-	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 13:16:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994978;
-	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jEk2neLN3ShPVk8TeULMwWkizn8V/RThidZ8R0tbXcxBmiTeh6kJFvuTFPqkIdUhX
-	 EiVdJGjg+GyQvZmGQHk1iplVbgcvOUEmeuPgdfix8wbTCboZAcpz9pWF0edSWCQkEr
-	 iXr42QLGbah7XxLPIPYwZ8wkgTNgqDOpZr4uNj3tSGq6LePDm5yf8l9F85XJljs0WO
-	 RgfPmBmCxa+5opGgmtAki2OH6HzlK3a6GaWm5lKfWPjdhqtmdKKSypEJOHP7gCU+uN
-	 rZORHE7EeVF0DTT/35XgoD3Mp4NceKB0QieY56fLY9M6mpvtNSaoBssSk1a5SuB3p4
-	 0KlYA9O2K+mHw==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so9455321fa.0
-        for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 05:16:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHSzDP8DbIAKMjRSDskHuNFtQ7dfEon7MUxja89sztVcjRSq4K6jUYzBJhMpUqD3PBJsUkhn3sG+Y4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoVpJB0yF7wt0LHDbWbWw6TO1RStJIyEwoWSiqi2yHXXOvX5MR
-	znd4Ak1oOai6Mdu+IW99ERj8Hgz6rKxjq6TzqXd15LzH5ujKjz4tBGkmIr5AstrF91JBD/6mnvD
-	B424d4olXkktQN/D0kmt8CKMCuptQZWo=
-X-Received: by 2002:a05:6512:b94:b0:5c3:99f8:fb6d with SMTP id
- 2adb3069b0e04-5c50552ac61mr614256e87.22.1796994977707; Fri, 11 Dec 2026
- 05:16:17 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AC1606A31A;
+	Fri, 11 Dec 2026 13:24:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AC1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: esmtpgz12t1796995338tb49583db
+X-QQ-Originating-IP: pmlnJGJ+8SExZBy8H36vM4jEusqTmJelFkur8wi7tRM=
+Received: from [127.0.0.1] ( [180.159.160.209])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 21:22:16 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 15803211331038017217
+Message-ID: <C506D99DBFE0881D+0f86a89e-a991-4cbf-806e-6268447bd10e@radxa.com>
+Date: Fri, 11 Dec 2026 21:22:16 +0800
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,57 +50,65 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
- <20261211090722.GH49569@kernel.org> <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
-In-Reply-To: <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:16:04 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
-X-Gm-Features: Aa3M54qLbrNjaDvMPBa0nmDK9QxNSyGb3gx6oOv3nIPKmMgGdqQMVXgKNBSMvVg
-Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
-Subject: Re: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain
- and Reset due for the v7.5 merge window
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Rafal Milecki <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Reply-To: sophon@radxa.com
+Subject: Re: [PATCH] clk: qcom: gcc-sc8280xp: Allow PCIe GDSCs to power off
+To: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ Johan Hovold <johan@kernel.org>
+References: <20261206-sc8280xp_gdsc_allow_poff-v1-1-4ffa9a8a9e7d@oldschoolsolutions.biz>
+From: Xilin Wu <sophon@radxa.com>
+Organization: Radxa Computer (Shenzhen) Co., Ltd
+In-Reply-To: <20261206-sc8280xp_gdsc_allow_poff-v1-1-4ffa9a8a9e7d@oldschoolsolutions.biz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: Mee1Vp/QiDAWGCx4fYlQM1O3SlMCQ4uWrCuDy51DbXJ9iHwFDtQ6K6BN
+	O94y9ZNgnaGnzJDCgYpH8aXgY2SjAkcatBcksPlsWMxKzhDYXo+c8JwO5PaoRVqNpTOyw9H
+	tSdsBwXEELGWFpQLRsSWqjqIAgE7BCXams5G6fXeBbftH/GRIWFs6GosYBvzl8o4rmSUjsY
+	EW10OguBtXy7RCt4asgiodcnbvZEvYbwsNR0BfGApBJXjbv1o/nwhyntiK0ahic6jrPWpc0
+	V4cXmrKIEq8/OHLCU3kICuG25f5gTZA38pYcp0rR/o8kRWWtdTtLM/lG21k1ZoVAffqBMh/
+	H/clSC2ouVLF40C2muvwtUttS5kFkflorRCksLUGkvnWLZsmz1Sb0jmoeVRtJdPZE/DwxJ/
+	cunjeMt4+ybGBMbSRmSehJBHbBmJcRBdTaXPGX+7ow7xx4KA92zd9fly9LliXGwt7M7WO9f
+	DRhZ5u2Y41igLfYhETEtR7wbHd9y3ZHQYaxZM/+wGdQBwXsKTqsZtYjj6fuaUTg1azhwSOs
+	BjjyyBNG7h8Qk5Qstb8EYhyW+ZxdplwzDY1cundorzGErUjebYMHp/a92Bi5F1LSwMM94d3
+	7rR2ywNx9d62uJjHKziWuHBoVpgSBdNH+kB2mNgTuYYHqS3V2WE8SPiAk3VBzxCtCdKfQNF
+	APXUwRPBymwg/Fg7Kp4OURWMjBFs44tZWeAqzv8TOP8X4kpw1sKEYMNWfLDQYB2yDtSqAlM
+	fJGr7G4yoQqYz8xQmJs3qzqmB4XkXXMOLgCILhZGUNW1Gbu6rf6D7XPCrexEImUUXKjgTp+
+	QycurybrVef8wJLskOPrey2tkHfFMOQTQSy+aBi173oveUYes0wqY1dADCe8TTzotidqZo8
+	MjIUTkTgKvdqxLkFw6Sf4yEVY1d+K79V1M0ZfKu4SnUtkbxtgRNlDwqizRYXu3Na49BPlfa
+	PPtVu1g8d+sa0Nf5AiiEVKKekT8gh6B86PnNFn6OP1sro67oNl2uzAXlKaeEFradUXxeXiD
+	9iW2AbW9sAL1U6CVTrcCDfEm876TqYdZc1lPap/qLyu9yXJrF0ZzYUwwf2fE0=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-On Fri, Dec 11, 2026 at 12:29=E2=80=AFPM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
+On 12/7/2026 4:50 AM, Jens Glathe wrote:
+> The SC8280XP PCIe GDSCs were programmed as PWRSTS_RET_ON so they would
+> stay powered when the controller had no system-suspend support.
+> gdsc_disable() is a no-op for that state, so the domains remain on
+> across s2idle even after qcom_pcie_suspend_noirq() has torn the host
+> down.
+> 
+> The Qualcomm PCIe driver now shuts the host down in suspend_noirq and
+> reinitializes it on resume, as on X1E80100, whose PCIe GDSCs already
+> use PWRSTS_OFF_ON.  Switch the five SC8280XP PCIe GDSCs to
+> PWRSTS_OFF_ON so they can power off once the host has entered D3cold.
+> 
+> Tested on the Lenovo ThinkPad X13s: the PCIe GDSCs powered off during
+> s2idle (pm_genpd usage incremented, resume was clean).
+> 
+> Assisted-by: Grok Bot
+> Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+> ---
 
-> Alright, so it looks like you decided to pick up the bcm pmdomain
-> changes as well. I still don't have anything queued for that, so this
-> should be fine as is.
->
-> Rather than pulling this, I will just defer to queue anything for the
-> bcm pmdomain until the next release cycle, to make sure we prevent
-> conflicts.
+Hi. This patch breaks AOSD here (Radxa Dragon Q8B) by causing the board 
+to reset every time it tries to resume. The power usage during suspend 
+is exactly the same with or without that patch.
 
-The driver is pretty simplistic so I don't foresee any urgent fixes
-for it this year.
-
-Maybe this was the first MFD driver with a power domain cell?
-
-I'm kind of used to Lee's large-ish immutable branches since there
-are often GPIO and pin control in the MFDs. If I see conflicts or
-new development I just take a deep breath and pull it all in and
-put some fixes on top.
-
-The only problem is that all the other commits from that branch
-end up in my shortlog in the pull request to Torvalds, but I usually
-just write that in my pull request letter and that's fine.
-
-Yours,
-Linus Walleij
+-- 
+Best regards,
+Xilin Wu <sophon@radxa.com>
