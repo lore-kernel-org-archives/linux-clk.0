@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976953;
-	b=pl578emG3+lhED9hCIniGcoF1Gw2ky0IBxSiDbMsf14vcKVaN5QH/XuF6oVHuqRPAaq7
-	 L6ZTBY8k5k2/UAfwjl+kViV4CGh9gc84aoE26KZLKf2KPxLwG5MUIincCkYqPDHhWXABS
-	 u5RR6qfibIioe9TCVNoA5JLT9Z+S826z2MWEDBSVfTp0a4MXf9XBhZVfZFQXuHTiRO5IE
-	 67JXUmWhjZiKtfcOTKn9QyPD0ESqi4vpv1++fehEp5c3LdyUeIk9UyGZ9XF3H+IOgz3zU
-	 r6oYjqfqnG9mp5koA+N2mMtToP+3YzbkZiKxUxhmrf5T8J7Sg4ziAExUDQZBZivgurA==
+	t=1796977051;
+	b=AnqjdxzF2XX/iX6PuSGBbwaG75vcnb3fIOwv5ju92PAki3UWFhUCQlQzhM/nPbScXLxO
+	 KMZrbt9e31jCYuWBa/iXGbobELa3bT0IaaFCTYTxyNAP+eGK5aXG6ZPahbTm+LkJzVGEX
+	 Wo7MYlSN5cJInkkxEh41KRIspWTsqjUmMfpeLCdXwDS2JTreb5hQBZH+qBIZ3ZTIJXg0W
+	 fBwGkptg6fb2R4i6v+IBWii1O6sgw9JMNAhZyMZ3jgmR4nSz7fnB+snwRu9NaSyxAzJOi
+	 2BInPNolCIlpUNw1HEkRvELJEx4grJ0GEuaAHg+SSIUejncTizrZ3+pI+jrWp+29AWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977051;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mD6nI4f8L6OSC1X/C6R79dV1uxtUl4KfP0IhxWCyGJk=;
-	b=oMKpTZmla4w2UCBY1s7GNBCGjmLRkuStXlENJBemqEbUQqLFn6dv/f05+WXllUA0Jukk
-	 3YAUXcdO0FB2YdSjA87QwgB6rtOxkLvimxKxVmFBJ2vzsv9lZAyeq45yNvBon7dBJw4Mm
-	 968FhdjmHC1rZDLh9fHz1zx7kvAKQpMONcmSEVu3MQoOcpkKTG/uKzbK7h/fxUGDHBX8z
-	 CpT210xTd+/Rp8zB1cX+igWpnNt2Zj2FluRMqB92lPOgy2B/BMitgoPTbBAXRtTAwbAmL
-	 lpC+oE7PcKjHnf7nTtW/FX9JM5QDefMqmd9F+lOruRlJwn5tXEwZOftfc3WntXh2cUQ==
+	bh=7dLWdn8crRNdovTiYoYu9h9yz9EdtwJ26+XrFgaHEHo=;
+	b=FPjm1btN0iCJjE0U5MH7IvUOSYRQ3Am6/zvDyfSl7JrEaVOJwMMxnSg4yYMVs09Kc12k
+	 a11BBWkPJYBxTtCfzRfV0f5ipg7DVhu/k/BXVWcB4eDxVKp70GRjBmNJ1/IX3/5JfuRPW
+	 KMsk9YLh6HXTyUmArn7KruAmLMtMTCCQWv9fzE12HCtny6mX+b1PfmJz2ZTzftxFRXSw0
+	 w5WoiCZeBfPRCGfCJ2ueyiVOYnrCT2VXVy614GQezml8Daj+HkYujlDvrHqU+pj5MmZP/
+	 rGPKN/kWwdQ9k4RxbZ1e1gDBROmw3tniODtdjf8xn2+O5fzEtgERuYOhy64qCkUdmtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDIN6v3C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+FNj8km;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14737606A31A;
-	Fri, 11 Dec 2026 08:15:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8991C606A325;
+	Fri, 11 Dec 2026 08:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDIN6v3C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C1DB1F00A04;
-	Fri, 11 Dec 2026 08:15:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+FNj8km
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1D61F0092B;
+	Fri, 11 Dec 2026 08:17:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796976952;
-	bh=mD6nI4f8L6OSC1X/C6R79dV1uxtUl4KfP0IhxWCyGJk=;
+	s=k20260515; t=1796977051;
+	bh=7dLWdn8crRNdovTiYoYu9h9yz9EdtwJ26+XrFgaHEHo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KDIN6v3CK2MluFujMvQROOmdNs489jhn0j7/P7RtkZ+zTJIR9WrPBAQjLQVygd4Gk
-	 GbUW6ehSVZMcPZFOvbcG+WCtoCdco9K1sCLiaFuI9i8IWgVO1fPEdcp7zB4Li0VG++
-	 mrwpQO2Wg7zpFmv6mHQ12J8Ad3uorwpNcPWDKPKhveWj060IMkuC+3FmckTtiwVNwY
-	 ztuZc2a2XZRazAp1wGGz+5b4RTOl79gMfdw8BhVFU67HJaFAmmPSLR/sDkCLYNItlb
-	 CKlpIlOsBJDNfWAWzEVbHuY88g/7395eDyL+ZI/SEso6S2Y3SdZ4Auz72q9inQ6OM5
-	 DYeT+P7Ll306g==
-Message-ID: <sashiko-outbox-262866@kernel.org>
+	b=U+FNj8km3HGvpbS9xxboG5o1TEmQaLKM+By0h2kr1BacMUgCVseQ3kM4zMjBr3Haz
+	 tfPqF0i0F0QS9JslL7J2UTrv6ggrECXvGIhzIUBpl/AKBkTQmCXB3XDKHQ2fb4tqG3
+	 rJN8cXYB1eiChQ116xTpXaFDTTvZP0HA1jFVmSK6iTAZWMGGX8Dyi1gcxOywXVA0im
+	 /EMwwaC+YL0fCP08/Y31vEGKcc0APSVmZ8uVTeDFZOft1wfbVY7r6d9e3CbdVojebZ
+	 Z4lBvHGBmHOUd++aHLdW66qawF/vzHkT0NFjnyyk12TJnuOtT37UW9FoXaEnRcEL+e
+	 +jU7Q3RYaRTLA==
+Message-ID: <sashiko-outbox-262871@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: clock: Add X1600 CGU support
+Subject: Re: [PATCH v11] arm64: dts: amlogic: Add Amlogic S4 Audio
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
-References: <cover.1796976210.git.hns@goldelico.com>
- <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
+To: "Jiebing Chen" <jiebing.chen@amlogic.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261211-audio_drvier-v11-1-68ab40a96691@amlogic.com>
+References: <20261211-audio_drvier-v11-1-68ab40a96691@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -60,62 +59,60 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:15:52 +0000
+Date: Fri, 11 Dec 2026 08:17:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: clock: ingenic,cgu.yaml description still says only
-  2 clocks
+- [Medium] arm64: dts: amlogic: possible wrong TDMIN loopback mux
+  indices on AQ222
 --
 
-commit 1140e0828e740a031bcdc5be88cb53a445f08503
-Author: H. Nikolaus Schaller <hns@goldelico.com>
+commit 482bdceebe5ffaaf76276ec98dcd33988de56958
+Author: Jiebing Chen <jiebing.chen@amlogic.com>
 
-dt-bindings: clock: Add X1600 CGU support
+arm64: dts: amlogic: Add Amlogic S4 Audio
 
-This commit adds the ingenic,x1600-cgu compatible and its three-clock
-input configuration to the Ingenic CGU schema, along with the X1600 CGU
-clock identifier header.
+This commit adds the audio device nodes for the Amlogic S4 SoC and enables
+basic audio support on the Amlogic AQ222 board.
 
-> diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/D=
-ocumentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> index 509df06b9c9d8..4babab0d06321 100644
-> --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> @@ -28,10 +28,49 @@ select:
->            - ingenic,jz4770-cgu
->            - ingenic,jz4780-cgu
->            - ingenic,x1000-cgu
-> +          - ingenic,x1600-cgu
->            - ingenic,x1830-cgu
->    required:
->      - compatible
-> =20
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ingenic,x1600-cgu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: External oscillator clock
-> +            - description: 32 kHz RTC clock
-> +            - description: 12 MHz USB PHY reference clock
-> +        clock-names:
-> +          items:
-> +            - const: ext
-> +            - const: rtc
-> +            - const: clk12m
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts b/arch=
+/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+> index 0a3f81ea0fb0a..9086954d64f5c 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+> +++ b/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+[ ... ]
+> @@ -129,6 +140,141 @@ vddcpu: regulator-vddcpu {
+[ ... ]
+> +	sound {
+> +		compatible =3D "amlogic,axg-sound-card";
+[ ... ]
+> +		audio-routing =3D "TDMOUT_A IN 0", "FRDDR_A OUT 0",
+[ ... ]
+> +				"TDMIN_A IN 0", "TDM_A Capture",
+> +				"TDMIN_A IN 1", "TDM_B Capture",
+> +				"TDMIN_A IN 3", "TDM_A Loopback",
+> +				"TDMIN_A IN 4", "TDM_B Loopback",
+> +				"TDMIN_B IN 0", "TDM_A Capture",
+> +				"TDMIN_B IN 1", "TDM_B Capture",
+> +				"TDMIN_B IN 3", "TDM_A Loopback",
+> +				"TDMIN_B IN 4", "TDM_B Loopback",
+> +				"TDMIN_C IN 0", "TDM_A Capture",
+> +				"TDMIN_C IN 1", "TDM_B Capture",
+> +				"TDMIN_C IN 3", "TDM_A Loopback",
+> +				"TDMIN_C IN 4", "TDM_B Loopback",
 
-[Severity: Low]
-Should the top-level description in ingenic,cgu.yaml also be updated?  It
-still states that clock signals are "derived from only 2 external source
-clocks", which contradicts the three input clocks required for
-ingenic,x1600-cgu here.
+[Severity: Medium]
+Should the TDM_A and TDM_B Loopback routes on TDMIN_A, TDMIN_B, and TDMIN_C
+use IN 13 and IN 14 instead of IN 3 and IN 4?
+
+In meson-s4.dtsi the TDMIN nodes use compatible =3D "amlogic,sm1-tdmin".  On
+SM1, the TDMIN loopback mux inputs moved from IN 3/4 to IN 13/14, as seen in
+43ffb52862c6 ("arm64: dts: meson: vim3: enable hdmi audio loopback").
+
+Since axg-tdmin maps IN 0..15 directly to the TDMIN_CTRL selector without
+per-SoC remapping, using G12A's IN 3 and IN 4 will select the wrong hardware
+input and break internal TDM loopback capture if S4 shares SM1's mux wiring.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796976210.gi=
-t.hns@goldelico.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-audio_drvi=
+er-v11-1-68ab40a96691@amlogic.com?part=3D1
