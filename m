@@ -1,43 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000003;
-	b=YCHasrZpZ0nN8T9eMG2ohepUvRY4HVgLf0kSG74btpDfv37xOhpzE63N0u3XOk0djAJI
-	 GgE2kLwqm5gV7oJmWgiVfWCCVCXgVzMIzoXKga5f82FMPPEPdUfrvSwFj1tnzsNp1Bigw
-	 7dcE3r9sivDmwFD71AMRcPWCU77fRhKsCeiaMrkOMvKpyKD9G7xV/aVu5IRivgv9fOmlv
-	 JB5Flr4n0U0QbBOWkQYID2VwjDhgi6ogtFfGW58YW6W0YBWFnmIP7Ogstiz2YdOVJK7xK
-	 f4lkWgkZRBVe+X7yE7bxTvKxWjsk71utETeObcR7Y+OmyaO67kNaNQL1+WixzAagaOw==
+	t=1797000287;
+	b=tADFIzvyF72hAQtgOyHR6KH87rYchwmXnJssKyYifsVb5qra4ADUuQH4BnCXrcsEBMwf
+	 rrgAeekjDugwYPgCtwDzg/TEKmz5iFXKRemSKwczBlh6Lw274PZMsIwsHX817ewIUp95+
+	 6oLykgvmPKltHu91A0Gnm2OilqnzT7W3v8uujqATyItnUlQ3/Cg4NEeqHL+JzMMiJhHk5
+	 oDwTfk1pDg0UuxSFwcKAHhwbDc9GSN5kbojcPCu3PlEITrkXd9SiIs7cIni9+FSGuGzQs
+	 af9PC7V9NVRYnXNZxvrqWoDL5TP+aaL8YxGmjeIXNnKkbQ5ycYTGGEzJ3a+von88J4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000003;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SM99CBgfMvjmOmY1rBJ4wW8F42RuhGF0h6YljwiAA2g=;
-	b=Ejdo4M9iRd+OQ6hAAXyQcuDDvUV/w8nK2/UyE/mBrdKDIXsg+9HS3qAaDFEWabR4Um2/
-	 uuXNW8oppUWfrZxhGOTu6Yr6b8ybY/zhM6wWZlov+GAs/8dl3tp80TCeMH/t/Med6FhjF
-	 FizBIPgU0Q6iLUYamyeDxpAZgM1ofmPn/VpvAuYdzAq+vi+gY4GDJ4N9cvSPjq8WPJmoo
-	 aNneXKiUjqfQnDwDA0DlQ0TKkNh0g0OHBJaCzygKh51zf8c65kEtVlkgoq75ogsFhvTl2
-	 t+SkYcEFL0A2n8eMrZif1U6/M596BuBKRpUIL56zItlFG4cvEE8JQ9qc6u+86qNDISg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000287;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nk/TdbevO3vws3wCQXbf93dN9vAo/S+JPEeh0c6VFN4=;
+	b=jUpnxwzI7joiXj/eASMHIJbwC+4+0E+2h/0qFkogCxd4W20FKusOp/+YY9HpIv+z7W2H
+	 /cb49EO6hljhgs3waOdY30a2Wp8oKOgpuoA7cYzsGXS3dKQU7POWADioUHiFkszN9qbqp
+	 B5O4vhCDjLyOEnMofgPVJ3UM3dKpPvy332gfuRHBJqhLlndt/HByWpU/YkXzej/qLV3W5
+	 oG/KgjGBN5AClblRaca1twjS6VGzgmYGh8s4zMlLTOF3JyLGIn2KoyGgtqVJDqvayjvNq
+	 tP7bP20SgB2gFXow+o08Evy4eKPgRXyEtkMpyBAODwKEAdsXIB9tl2LWNn4fjrr62pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A272D606A31D;
-	Fri, 11 Dec 2026 14:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A272D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1402:71fc:cde6:631c:ea80:5413]
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xc1my-00112F-31;
-	Fri, 11 Dec 2026 15:40:00 +0100
-Message-ID: <f473dd5f-5ab9-4381-8c3c-b0d6ffb178b6@phrozen.org>
-Date: Fri, 11 Dec 2026 15:40:00 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837EF606A31A;
+	Fri, 11 Dec 2026 14:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837EF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id 458FD100417; Fri, 11 Dec 2026 15:44:44 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id B4118C07CF; Fri, 11 Dec 2026 15:44:27 +0100 (CET)
+Date: Fri, 11 Dec 2026 15:44:27 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
+Cc: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
+	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	linux-mips@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org
+Subject: Re: [PATCH 3/4] clk: eyeq: add EyeQ6H I2C clocks
+Message-ID: <axwMSxWONnvGcXwD@alpha.franken.de>
+References: <20261127-b4-eyeq6h-i2c-v1-0-d3232984fe83@bootlin.com>
+ <20261127-b4-eyeq6h-i2c-v1-3-d3232984fe83@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -47,68 +60,51 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/6] dt-bindings: arm: airoha: add AN7589 chip SCU
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261211074444.1685895-1-john@phrozen.org>
- <20261211074444.1685895-2-john@phrozen.org>
- <sashiko-outbox-262815@kernel.org>
-Content-Language: en-GB
-From: John Crispin <john@phrozen.org>
-In-Reply-To: <sashiko-outbox-262815@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-b4-eyeq6h-i2c-v1-3-d3232984fe83@bootlin.com>
 
+On Fri, Nov 27, 2026 at 05:09:51PM +0100, Gregory CLEMENT wrote:
+> Add the EyeQ6H I2C serial and peripheral clocks. The I2C controllers
+> need these clocks.
+> 
+> Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+> ---
+>  drivers/clk/clk-eyeq.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/clk/clk-eyeq.c b/drivers/clk/clk-eyeq.c
+> index ae0faee316890..712824d6bb1b3 100644
+> --- a/drivers/clk/clk-eyeq.c
+> +++ b/drivers/clk/clk-eyeq.c
+> @@ -828,7 +828,10 @@ static const struct eqc_match_data eqc_eyeq6h_west_match_data = {
+>  };
+>  
+>  static const struct eqc_clock eqc_eyeq6h_east_clks[] = {
+> -	PLL_FRACG(0, PARENT_BY_FWNAME, "pll-east", "ref", 0x074),
+> +	PLL_FRACG(EQ6HC_EAST_PLL, PARENT_BY_FWNAME, "pll-east", "ref", 0x074),
+> +
+> +	FF(EQ6HC_EAST_PER_OCC, EQ6HC_EAST_PLL, "east-per-occ", NULL, 1, 10),
+> +	FF(EQ6HC_EAST_I2C_SER, EQ6HC_EAST_PLL, "east-i2c-ser", NULL, 1, 40),
+>  };
+>  
+>  static const struct eqc_match_data eqc_eyeq6h_east_match_data = {
+> @@ -1237,6 +1240,7 @@ static const struct eqc_clock eqc_eyeq6h_west_early_clks[] = {
+>  
+>  	FF(EQ6HC_WEST_PER_OCC, EQ6HC_WEST_PLL_PER, "west-per-occ", NULL, 1, 10),
+>  	FF(EQ6HC_WEST_PER_UART, EQ6HC_WEST_PER_OCC, "west-per-uart", NULL, 1, 1),
+> +	FF(EQ6HC_WEST_I2C_SER, EQ6HC_WEST_PLL_PER, "west-i2c-ser", NULL, 1, 40),
+>  };
+>  
+>  static const struct eqc_early_match_data eqc_eyeq6h_west_early_match_data __initconst = {
+> 
+> -- 
+> 2.53.0
 
+If I get an acked-by from CLK People, I'll pick this series up for mips-next.
 
-On 11.12.26 08:51, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: arm: airoha: an7589-chip-scu implicitly allows
->   thermal cells
-> --
-> 
-> commit 151a3dffa8d81798e8ef00ce3ff8480d9fe62006
-> Author: John Crispin <john@phrozen.org>
-> 
-> dt-bindings: arm: airoha: add AN7589 chip SCU
-> 
-> This commit adds the airoha,an7589-chip-scu compatible string to the Airoha
-> chip SCU binding.
-> 
->> diff --git a/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml b/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
->> index 4a10d024f5fa5..a0b9c426a5956 100644
->> --- a/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
->> +++ b/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
->> @@ -20,6 +20,7 @@ properties:
->>        - enum:
->>            - airoha,en7581-chip-scu
->>            - airoha,an7583-chip-scu
->> +          - airoha,an7589-chip-scu
->>        - const: syscon
->>  
->>    reg:
-> 
-> [Severity: Low]
-> Should airoha,an7589-chip-scu allow #thermal-sensor-cells?
-> 
-> The schema defines #thermal-sensor-cells with AN7583's sensor mapping (0
-> bandgap, 1 GbE, 2 CPU), and its if/then block only disallows it for
-> airoha,en7581-chip-scu.  Adding airoha,an7589-chip-scu without updating that
-> conditional silently allows #thermal-sensor-cells on AN7589.
-> 
-> If AN7589 does not expose those same sensors, should the conditional also
-> exclude airoha,an7589-chip-scu (or invert the check to allow the property
-> only on airoha,an7583-chip-scu)?
-> 
+Thomas.
 
-
-Yes, it should. The AN7589 chip SCU has thermal sensors, so the
-property stays allowed.
-
-I will send thermal support for the AN7589 as its own series. That
-series adds the sensor map of this SoC to the description.
-
-          John
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
