@@ -1,50 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009939;
-	b=qVyDzca9g/KJIyfsp27LD6t6UflLGFDBsQeU8oQpIWVFBBrYZ3qa+NKTNcTwogvRe9ot
-	 rwHe1ZG3yyQkRWgJ/zxoJRYy73tf6qGK/DDD/pMnI+5rT7pfl5TOg6AC69iXw6FfPYlmG
-	 GE9sMT2B5bTxymZcDVxVV3c8Zje08x++4sFIFrFyLLIRDW2SsVVIcMyD4tyBdeDz2KBTb
-	 MV/mlrPSdUjELaUzCCP7pDmeYimGVs5Y3As7v4rXwsm+J/pi+gidhol6A+9Yc51Ce9Xaz
-	 rbCSlrMvymfse6nvkCVE9Uhuu70NL0H8V2o/zompmTKSYRSr7Z6lr7A1uoM2/AcbCCA==
+	t=1797010065;
+	b=Cf7XvHF9/EI2v5pMwv6Uaip2Ak/QANqRInXbkyQMVxGASTKmAjW4U2aHkN2Z8Qzdb2F7
+	 AIt2IWcWsXJmBEwQ4QNfc4dx07iloaQ2BGoOuXRGLGd5TgRu+nKxHWG10uOk/nTJi/weC
+	 CXEQp/H7g3qxVYGj+e/vVT17L1vVJwwY1tTd3q1yJQxKtVrh+qwygHTm8Cv8Q5bE9NfgI
+	 yueiLb0bMSE32WLBCUkYjyGu2Gvx6TXu1qZhhVy+IU4fp6oZBFT2Fs9gHsrVDQtVtV1nA
+	 whlSe2pWG1WXdXdWkkIIK/icbVCL0jnfDgr57yxmhORVDvAOnL9dkDZGAF35vuz+2xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009939;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:From:Subject:Cc:To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C28aMv4g2Oh3l4XBpNhImy8gSWNHHaoWawXzxUYJkgk=;
-	b=SLB2NJ8qxT8babmS+bA6tuPqL46Oxmu5dn19QQa8e1whpD9pCn4Gzkw24YlF6FA007L9
-	 hQswROoVnRoVStImuPQD5qc5YZhtEfvsErxCD1b1+fRNW7PsrrOpyHS5+lTLsmTvbwnVY
-	 VVGy9/tqb7twyUK+fGgi39Yxue6DQsHI61S3paEhF7PXZa4Dcrog7yGDF1hQV0ucNYjS2
-	 EYRA67gsHbmPdTBAnDXZL+GBGjh3GZoybslVI9NqTqbnUeZE8HECyofM2wUG2q70SZycp
-	 B8aJQcVQ+CAjcqljOqIDFlCs2+HlOJnPS5SIlc4dKLj28NlgxwHPRTHbwqClThrfqWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010065;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2fObs21JqtukHx18Fmnz976fptTLQmZeNsrY9gi2Yb8=;
+	b=WyveI1xdwowggtH4u+5A6LTsXdOwHto8ckjJ+5Y32vkIoL2TgjqclT2Sn8j6wlIC7TUL
+	 lhmWHn4/Zh7LR8IIvgF0aU0SrHHLIOPxUJE+ErsVq3fkv35q6D/PQ9DBikiozmnjwp6XE
+	 G3DHGN6HKA4bDp4xIV3aaBrzbeVa5U8/awPJxIKiz5ywcKk2xZrsRBVYNJ4ezYSbseWfS
+	 jjBHQjhKZOiKqZdfVqXg/gc1GunZARMAU6KaYbRdQ0uEa3gJzga2lVm4HoZNyScQeq/Ep
+	 oSWwwFxmEqgh6YV4pgH2WD0DKyFODp0SLyeWQge62MowYIrfqCfDJd7mzZQcB1/R90w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=TqSQaEpz;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSM6wBhF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41823606A31A
-	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 17:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41823606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF309606A336;
+	Fri, 11 Dec 2026 17:27:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=TqSQaEpz
-Received: from [192.168.0.43] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 07623448;
-	Fri, 11 Dec 2026 18:22:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797009770;
-	bh=3JpKzxVFnW1Tps/gmKdqkwV8e2O6cT4swvZrx0TthYc=;
-	h=Date:From:Subject:Cc:To:From;
-	b=TqSQaEpzb3st+NmYLtLfM1WCpvUE9YG9UwvhKhrj33Ae+Eqs7DCyd8iLUrtsv9C9W
-	 yD4XkWKEO7FwDddOxjINSFAp6vWkGRBTWr29vDiFxOxVdYQYz6inHASn1nYOlHkjff
-	 zE6dKMOMBdspBSNOeCIZ+LCBuAp++VkV+L4wc8SU=
-Message-ID: <82f4c16e-11cf-41e7-97b9-172b9eda6958@ideasonboard.com>
-Date: Fri, 11 Dec 2026 17:25:32 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSM6wBhF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449BC1F01565;
+	Fri, 11 Dec 2026 17:27:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010065;
+	bh=2fObs21JqtukHx18Fmnz976fptTLQmZeNsrY9gi2Yb8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fSM6wBhFDQ773kCy5EF927DuEUCC7bsJU1QsLJZI6omH9s1E61mYRcAeLDEaQ4aX4
+	 zV4aJUMVGKCFBIxDIOB4dqiuI9EUOkLf4tysPUxBGEIHbjA/BWCjyHLtDqQLddoG4r
+	 2f5p/l5iS9tK54h/QvsjebLYbHENYuj7CMpf2htKxvJ4iiAJx24co7fSpO6Xeu0R27
+	 II3uFLQcqqYIDc6pzD+BVncR2RX/Qb9DnIOwr7KLXlI2TxUqy0oxwseO+TD5/bCI2i
+	 hTtGsbDh5U/GwckU+JKcwgS6AClt6Fq3btHcoNgkKvTvc8TQy8I0KlfhXQvbWpl/b+
+	 0XoB3XX4eFIhQ==
+From: Brian Masney <masneyb@kernel.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, John Crispin <john@phrozen.org>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Christian Marangi <ansuelsmth@gmail.com>, 
+ Vitaliy Sochnev <sochnev.v.74@gmail.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+ Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
+ zhengping.zhang@airoha.com, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261211074444.1685895-1-john@phrozen.org>
+References: <20261211074444.1685895-1-john@phrozen.org>
+Subject: Re: [PATCH v3 0/6] clk: en7523: add support for Airoha AN7589
+Message-Id: <179701003017.65042.1978040369076910049.b4-ty@b4>
+Date: Fri, 11 Dec 2026 12:27:10 -0500
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -54,55 +68,52 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-From: Dan Scally <dan.scally@ideasonboard.com>
-Subject: Storing and restoring clock state through hibernation
-Cc: "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>, peng.fan@nxp.com,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1441; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=+nPEQc+Ri7/tr4HzogZfvMxUn9QZSDgCW9Lkum1zgd0=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJljLrXRX6ccK3s2JnHzw+fignca6Lya191Rh/jfsW1x
+ dfun06P6ShlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAi038wMny/X+E96ZXOxUmb
+ vrP1MSfui1+qeXixUCfX4dBMdqYFq78zMsz8OOn+t1D95RPeSzyMuLja2upEtXip2W5f2UCpq2z
+ iTPwA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Hello all
 
-I'm working with the imx8mp on the CCM driver at drivers/clk/imx/clk-imx8mp.c and need to restore 
-clock state on the other side of a hibernate-to-disk event. I see other drivers 
-(drivers/clk/imx/clk-imx8mp-audiomix.c for example) do a fairly straightforward readl() of a table 
-of registers at suspend() and a writel() at resume() which is an option here, but I would prefer a 
-nicer API. I see a couple of drivers (drivers/clk/at91/pmc.c and drivers/clk/tegra/clk-tegra210.c) 
-call clk_save_context() and clk_restore_context() as part of their syscore_ops which seems like a 
-promising approach, and I'm just looking for a bit of advice on it.
+On Fri, 11 Dec 2026 08:44:38 +0100, John Crispin wrote:
+> clk: en7523: add support for Airoha AN7589
+> 
+> This adds the clocks and resets of the Airoha AN7589 to the en7523
+> driver. The SCU is close to the EN7581 one, with wider mux fields,
+> different base rates, a few new clocks and a third reset bank.
+> 
+> Patches 1 and 2 are the bindings. Patch 3 moves the clock registration
+> of the AN7583 into a helper and patch 4 is the AN7589 driver side,
+> which uses it. Patches 5 and 6 are for the MDIO controllers, which sit
+> inside the SCU register space as children of the clock controller: 5
+> allows the child nodes and 6 creates the devices. The AN7583 needs the
+> same.
+> 
+> [...]
 
-I can't use clk_save_context() and clk_restore_context() directly because the functions check the 
-entire clock tree and many of the clocks come from different devices which might be sitting on power 
-domains that have been disabled (since syscore_suspend() comes after the device power management 
-steps in hibernate()) and so they can't be handled through syscore. For similar reasons we can't 
-just export clk_core_save_context() and clk_core_restore_context() and run them for a provider's 
-clocks - some of them will inevitably have children that sit on shut-down power domains. We could 
-add and export something like clk_hw_save_context() and clk_hw_restore_context() and run that 
-explicitly for the clk_hws that are created by a driver and that might provide a nice way to access 
-those callbacks in a provider driver's syscore or device power management suspend and resume 
-operations for just the clocks that it itself exports - I gave that a try for the gate clocks from 
-clk-imx8mp.c and it seems to work nicely.
+Applied, thanks!
 
-When I try to adapt the same method for the composite clocks that clk-imx8mp.c creates though I run 
-into issues; for example I implemented the clk_composite_restore_context() operation such that the 
-mux_ops.set_parent(), rate_ops.set_rate() and gate_ops.enable() / disable() ops were called (in that 
-order), but when restoring the vpu_g2 clock I hit a stall when writing to 0xa180 to set the parent.
+[1/6] dt-bindings: arm: airoha: add AN7589 chip SCU
+      https://git.kernel.org/clk/linux/c/865292ed0b2e
+[2/6] dt-bindings: clock: airoha: add AN7589
+      https://git.kernel.org/clk/linux/c/81ecee41ba3d
+[3/6] clk: en7523: factor out the AN7583 clock registration
+      https://git.kernel.org/clk/linux/c/27bb6b05140c
+[4/6] clk: en7523: add support for Airoha AN7589
+      https://git.kernel.org/clk/linux/c/10c33ffe29cf
+[5/6] dt-bindings: clock: airoha: allow MDIO controllers under the SCU
+      https://git.kernel.org/clk/linux/c/250abca0ae98
+[6/6] clk: en7523: populate SCU child devices
+      https://git.kernel.org/clk/linux/c/caff890fe7bb
 
-My questions are; does this come across as a good approach (I.E. implementing .save_context() and 
-.restore_context() ops for the clk_hw's that clk-imx8mp creates, and calling them at syscon 
-.suspend() and .resume() time) that's worth persevering in? Particularly given some of the clk_hws 
-use ops that are not imx8mp specific my hope is that this would make it easier to extend the same 
-thing to other SoCs as well as being nicer code-wise. If the approach is thought worthwhile, should 
-I be aware of any constraints when working with the clk-imx8mp clocks that might be behind the 
-stalls? I haven't delved into it to figure out what happened yet; the implementation was fairly 
-naive and didn't check for enabled or correctly rated parent clocks nor account for any of the flags 
-from include/linux/clk-provider.h, and my assumption at present is that one of those pitfalls is 
-behind the issues, but I thought I'd mention it in case something else sprang to mind!
-
-Many thanks
-Dan
+Best regards,
+-- 
+Brian Masney <masneyb@kernel.org>
 
