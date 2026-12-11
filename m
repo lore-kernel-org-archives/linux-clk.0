@@ -1,80 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974265;
-	b=QfrX/KhYPEltpbcaT6NjlTBIQcdcOqzd0ceeywVtsTJ0FtWbmPTboLcxpdJEKCQjJiTu
-	 oP94mVnQrh8uMC1DaU/aT/B+sB0DhuFXBX331E7Xv9qRE9qGnbcN+0MJF9JUdP+5w/wsk
-	 jewepoc4sLwiedWx8K7c+Jx4viRUFKW3neQqVy8PTBud2GJVoJ6nQow7y/GLJk40M0lRE
-	 f6szyzlB0UEPJeUGf16arI3fpQNLXsFAViR908rhggaHJVX/KTOtTGvYR5tI9x7uA0YQG
-	 HfhBLF9X81R1CbFUhKTL63aCRKVsCiZ2pGD10MiUoC5FnCUBfT/0Pmng55RgxkaDRAw==
+	t=1796975102;
+	b=cqF24urIzrV+HasSWoAImT7dEuFBQV3tr2IETmgrV0p3mCLG7Wwnq/dZ1p2+lH6Aah+t
+	 EFO3sEC+r9edHwqhDnDvet71PPIVKbK0PE9MKBXl6ZlgoYFLSCECmvFtqBVNOcsG07fu2
+	 QywyODZTu26FFFTzlWCpm3R9Rbm+THRPHMq5RcFzhBpUMPZa6wsrFddb8Vhul4kzJx9a1
+	 LxMhC3KMYSbN3Li1pBX91KUXAecypAcT49x5meEbcuCSIOhwh1SCOrFjYx4v9/hhraevG
+	 MxUPvcXYt0CnP/QDQsnRc4t3uhKgf+1xzR5J0gChDVHserEWUQuJSmID9WDmaaYjjyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974265;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dNH/5U0kmoTepGyxyvvzwKkfDbitMCu6mut5vaQ4wkw=;
-	b=GKoiXRNQBg3a6wxbEELI9n8M/FUAZyxWxKipsd9IIWlRnu6146vLWvYIOru5lKRUerYJ
-	 JqftXYV3xRBLaErbqeYjJjBpomViFaNQ/zHU/qAoJ9Qm9qfBV+uQ754hj72o07OKN/WB2
-	 9zjMqC5mHu1IvnkxpAY+f6woPsCT5HvfXG+9ovztehRjvgOpB0zoc0gmk0yvt8H0eKzef
-	 1j/Nf+AX8KyRTgPisWbyTpCCtliyfj7Ca8hBvjzE7ogSsrdQJNxaYw5FEhKDo/jy89xN9
-	 Q+uVAbYwA/CDG2ln0m1VD4rMnqvMjR3IxY2u4sopPZl+DQPNocGgGhPL4A9qOunfvyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975102;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DyUSgQg+y+xqtcBTVJjeh0VFrFQaspzlk10c9vPUBO0=;
+	b=O7ubiKnKeiILLVLSZ4RPQsbwlrAl8VzK2AmGSExtFnJ1Zj7ODGR/0PNW8RXDwf93eKtc
+	 EjckGyhvaossMib9KfLm/9WasOsvo40LAU8c+zP7gbh81ZETCShl53yzaJb6CXzLYOIoR
+	 smpvoaXNRhst0ysDaUvbLhKWYjlwmKffJbfnzibBFz1wSbVA38l8ul2sH0W9T4lzFNKnQ
+	 Y7toC1z8qpli4cmUvbEhN66q9KeoE9xZWVyIjjxklUfPcv002RY6PolWLij+UpnVPy3Ih
+	 bd2MFAr8ruCfc+xGAf6Q9pzrlHzCBMzGtzgqwOTUz+JKlyRvDoJ0fBtsOKrMwZOwkIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C78606A31A
-	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 07:31:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C78606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55c5b6584ceso4621491cf.2
-        for <linux-clk@vger.kernel.org>; Thu, 10 Dec 2026 23:31:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796974264; x=1797579064;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dNH/5U0kmoTepGyxyvvzwKkfDbitMCu6mut5vaQ4wkw=;
-        b=bKX782VNycrgjwxizhjEPqvhNV8h8hcSaUh1I9OzHW0ir7vmTFJS0LZ+N/QBNQYowh
-         v/gIFyZxcwXeXixh0OGcsQzgL6T75G1rj92yvVqVlb+PW73OZxaWIYoKLFUmGyydjOgK
-         dFo3WjolI3L4PVgpHFDe/VzuzvobsOyNxifnVSKxps+DgRi70v3JqySTsrdRQHXqpw/N
-         9YWaDU3peV/W19+uc6rK6sf29QtvXp8DUwSjJRlJXTT0cqbBvJxe1ALfFr2TNkkxS06D
-         cdAfvRGLie/It1UXHT66Mury+rc8mcE9gmg/MOF60NbOqSc2bZFzYJlwmm6ZHDcFjaZd
-         7FjQ==
-X-Forwarded-Encrypted: i=1; AL+hErG9Yk9ThrKgXrGEH+/bzmV+/lZNQiJv/MOa8Ffgxd/EaPt+WgBwLw6cVxQ2miLLusuXn0gQz79pq40=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tlWXF+i4KH65CVtukPrfB1Uqo3LrBuR7qB+jX9iP1QbRQlMi2
-	t+/Axn6fANJx+UZsj7yrOXrtwBt2136wzb5STiq0hqaVdHnhfE3c6/JCXIz7PclG
-X-Gm-Gg: AZFdTZcusI2NqZvaz77Enmh3h5FTMW1r0O6WKkL/Zz6ywi/Mnm8EbAXg0zTWJ45Y/Ct
-	rOnC3b5n8o8Z6Gusm8q85touAqPfPhvkCP/U6EEpY8hhWDxm8QWXQngo8jrEpayoyNJmDSCUO4n
-	MJfpBBtxtGRQ/8GsMKg2fJdOrJoAEUkdRqtYHAZjsZ/2OQNF7yedqDRyRi3hHfkld1sE/RRLj1k
-	jDewayofnR0tKKPS2J2vA0lJ/hZTBk5Bq93C3oEUTxBcr5zOwQODhoHalEt1KG8WS/zYFwdDTHq
-	UUYEi6Ur1PG4gYYbnfnYWGuHxBhdDkvQTU8PAjZfFjH9ajtNHpg+GqjOOrdy5E1aDwhsV8c+TCQ
-	Ho9cZBeg9ck85e+H301J1xc+2KVuBUSAdarc6OIuVc2/1yJvRwmRsJ3+QDlmW9dRvL97+I1PdAm
-	Q6Rv8HfeRXy9NvDLV8D816NMRi9vAPo0tHQd4Y5oQ6WtuX6cWUZyKsU4gFHtmLr+/IFV37BI663
-	YuopXsQex/qgQNGY/rhGkrQLaD6Zzzt11LjtwXl8xYPwUoPgOxYFeNGFTnT4fSemHBvAFC1/plQ
-	5NfCJKE2MgYEbExht7Gp8c+XuIcEzxzuNsJhp4thivDHwBbny4X1CiPbtXYY4/zs/n2+8Lfp8tS
-	xDHQh/34GhUweVIcqNJbnvA5qovOKf1zjQAxhPiuhJmy6vic89IJ0
-X-Received: by 2002:ac8:5fd1:0:b0:533:3af3:43b9 with SMTP id d75a77b69052e-55e990f596emr34806591cf.44.1796974263943;
-        Thu, 10 Dec 2026 23:31:03 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a5638d6sm11429591cf.5.2026.12.10.23.31.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 23:31:03 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: Brian Masney <masneyb@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E532C606A327;
+	Fri, 11 Dec 2026 07:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E532C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1402:71fc:9235:72b9:7188:4cc5] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xbvJB-000iU9-19;
+	Fri, 11 Dec 2026 08:44:49 +0100
+From: John Crispin <john@phrozen.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH v7 1/6] clk: Allow handing out a clk_hw before registration is complete
-Date: Fri, 11 Dec 2026 02:31:00 -0500
-Message-ID: <20261211073100.24843-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-262556@kernel.org>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev> <20261210-sf19a2890-sysm-v7-1-5a360dda8091@telaak.dev> <sashiko-outbox-262556@kernel.org>
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Felix Fietkau <nbd@nbd.name>,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v3 0/6] clk: en7523: add support for Airoha AN7589
+Date: Fri, 11 Dec 2026 08:44:38 +0100
+Message-Id: <20261211074444.1685895-1-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -86,32 +72,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 04:10:59AM +0000, sashiko-bot@kernel.org wrote:
-> Can this hit a use-after-free on clk_core when a clock is unregistered?
->
-> clk_hw_create_clk() assumes hw->core under clk_prepare_lock() is either
-> NULL or a live clk_core, and unconditionally calls kref_get(&core->ref).
-> However, clk_unregister() sets clk->core->ops = &clk_nodrv_ops and drops
-> clk_prepare_lock() without clearing clk->core->hw->core, then releases the
-> last reference via kref_put(&clk->core->ref, __clk_release) and frees
-> clk_core:
+This adds the clocks and resets of the Airoha AN7589 to the en7523
+driver. The SCU is close to the EN7581 one, with wider mux fields,
+different base rates, a few new clocks and a third reset bank.
 
-Right, nothing clears hw->core when a clock is unregistered. As far as I
-can tell that window is there without this patch too, for a consumer
-that got the clk_hw from a provider just before the provider went away.
-This patch adds a second way in: a provider that hands out its clk_hws
-before registering them and unregisters them when its probe fails, as
-the SF19A2890 clock manager in 3/6 does.
+Patches 1 and 2 are the bindings. Patch 3 moves the clock registration
+of the AN7583 into a helper and patch 4 is the AN7589 driver side,
+which uses it. Patches 5 and 6 are for the MDIO controllers, which sit
+inside the SCU register space as children of the clock controller: 5
+allows the child nodes and 6 creates the devices. The AN7583 needs the
+same.
 
-Since clk_hw_create_clk() now reads hw->core under clk_prepare_lock(),
-clearing it under the same lock in clk_unregister() closes both:
+This is based on clk-pile (25716b8a2178).
 
-	hash_del(&clk->core->hashtable_node);
-	hlist_del_init(&clk->core->child_node);
-	clk->core->hw->core = NULL;
+Tested on the AN7589 EVB.
 
-A lookup that races the unregister then gets -EPROBE_DEFER instead of
-a freed clk_core.
+Changes in v3:
+- new patch 3/6, an7583_register_clocks() holds the steps that the
+  AN7583 and the AN7589 share (Brian)
+- the AN7589 uses the helper and num_clocks has a comment (4/6, Brian)
+- the MDIO child nodes are limited to the AN7583 and AN7589 (5/6,
+  Brian). Dropped the Reviewed-by of Rob on this patch as the schema
+  changed.
+- added the tags of Rob on 1/6 and 2/6
+- v2: https://lore.kernel.org/r/20261201193657.3072138-1-john@phrozen.org
 
-Thanks,
-Joseph
+Changes in v2:
+- rebased on the applied AN7583 series, which made "decouple base clock
+  count from clock ID count" obsolete, so that patch is gone
+- reworked the reset header, a few names and bits changed
+- the AN7589 gets its own rule forbidding #phy-cells
+- MDIO2 reset is bit 12, not 13
+- dropped the SSTR/PCIC writes at probe
+- fixed the commit messages, the chip SCU has the clock source and
+  divider registers, not the PCIe ones
+- v1: https://lore.kernel.org/r/20261124101220.3888170-1-john@phrozen.org
+
+John Crispin (6):
+  dt-bindings: arm: airoha: add AN7589 chip SCU
+  dt-bindings: clock: airoha: add AN7589
+  clk: en7523: factor out the AN7583 clock registration
+  clk: en7523: add support for Airoha AN7589
+  dt-bindings: clock: airoha: allow MDIO controllers under the SCU
+  clk: en7523: populate SCU child devices
+
+ .../bindings/arm/airoha,en7581-chip-scu.yaml  |   1 +
+ .../bindings/clock/airoha,en7523-scu.yaml     |  39 +-
+ drivers/clk/clk-en7523.c                      | 366 +++++++++++++++++-
+ include/dt-bindings/clock/en7523-clk.h        |   9 +
+ .../dt-bindings/reset/airoha,an7589-reset.h   |  88 +++++
+ 5 files changed, 485 insertions(+), 18 deletions(-)
+ create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
+
+
+base-commit: 25716b8a2178093b15071a0989e9c3afbf1e1ece
+-- 
+2.34.1
+
