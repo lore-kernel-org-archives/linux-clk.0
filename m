@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796997592;
-	b=sSi/uKdLPR5+orUAszyx94kyPOe7AzZm6qMcT1lBe9ltkLX32wj779ilIHtWyoSG9pwg
-	 U1vgsl9GlzjMB9zhSrPp1wh6B3Zw3xENdHrm7IC4Bmsvhmn+oZFSCOpiANZROhA68HnPV
-	 XDg9l2Z+w24Eo9lZiX7k631D9ryfgKVTApOGDLAO0RWds3HEul+IIj1OV6jaMWBQOSQeX
-	 5L+8HM1s4UxbiDqPLiBpRxTE94+yzO71JYiRJzls8NG7qv9k4L6oRdRNlS4CcXrLJYqc2
-	 0YYRi7pMXI0gUedtqJc3eWpmoZyPkK+3GOyosmBCeef04YwNpEIqP1aO1m/43CzJcHw==
+	t=1796998196;
+	b=RKndVlu31kEsj/WH7Mpue79Ezy0L6rkmV5Lt6NHSMtaISKyIz1HpPaVC6ITi00PMjCUv
+	 b47kVFb+JyqauMr1O4C2Wbram1CADKMpf3ElmDpBcoymj/efJxOXKTf171eUO9JDlVdlR
+	 0gu4iGfmcjukqSxALyPCgxurTN2QKqTcVLHrYvxPA5i2KG1LVVe/uLnXIeknelVNxl8pC
+	 EsCFe+SkLDzvRf+XV6OVwiDae6d4Nrxn6t8/LPYRpOl9v9mEAvwXrzTTpKkrUdCQzzQDS
+	 I1UHCnQnfolQbnf7guTyCfJHrs18d4m26revbJEpB5hXAegP8WWoz5YG1T9/IdTbeLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997592;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
-	b=2IRX7Z3l3GwkWeJt7H4xGbyX8khBconT8fqVK3HiXTQno8gufe3nJRbkWrwDZ9wull7D
-	 mwLFf3aDB1gNPNmALT9OMVLc+SQkqsDfyEuBFdVdme1w47gzFsVVrXliZSlkl9mRBt6Vk
-	 Nx2n7SUjj1GuoFAWtgvXkejac0dJJrRK0i8wVQGHEfmkbCbDaexYMp9jTeADAVRjlNrCa
-	 PE3o0/czIXSXFL6PjbtZdvE1no8RXmosHRSaN2AdTD3OmsIq4fOqHkOVDdhWgvQxk1HRF
-	 WWJfhjkbzHagp1BPlIj/0vQSec7uaq6s9vr06Kvu7DsVnttQPpZD8x04iBtLDXCx4mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998196;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
+	b=ViHkaID+HZ4xAOxcyYYcW2AbVJRik17Qd8ccepGrtxLPXrkHcytRP+/IyOqjuDZZa2JD
+	 US46Ll9rje2CH1nueb99RtN1z+j0R3CY4utBZAE2KQHiVslOW195NGAhQGX1f0JwecCFa
+	 um3xW7M/Cl7gyvaO/M4Byiy8FEoIzmtoaEsfPCFsiWEC7M4iytyeKO7zmm+Kx4K46Ocu3
+	 J+DMIz5cRJf1RwPLtHLtuU8Qdylq/aP1RaN/RMpNg9UrnXP9bWnWPY3pzLb9rZVb4OFxe
+	 TYikL1xVBjMvv6Ig2aQYzPr6QOZuyDiL3S54HtlSdoUEMtTdPHI9ewBD5jlZj372MkQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="ejAOEW+/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=thingy.jp;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=WX2SNIqS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8622606A327;
-	Fri, 11 Dec 2026 13:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8622606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5AD606A338
+	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 14:09:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E5AD606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ejAOEW+/
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D9233202B03;
-	Fri, 11 Dec 2026 14:59:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796997588;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
-	b=ejAOEW+/whBFTMwzTHgQox6IHWARPzcK7xel+FpBl1eyF1IODbUlAe8m7s0tDd9wifuLei
-	Oprn2qyQXrdf9VWsIFzx2d3d4yUekrhuS7HzkvyrsZJu3viZo5S1aQeAHCjTxj/DJdlZ4s
-	XfLb4WWyB5Tgyb7i0MTWYjygBXL8V+jSb42TR7JwBGdFuZqN0xc7mofZDqiMbQWrRKiKNm
-	q4c3NJRDa8tWRv9WY8zi+fj0H83IXsZkt9zFgrF/ZAO4heykgVa0eXcv8QVpZ3uqz2MR/W
-	dT5AHOra32R/KewZJgQEMErPl7FJniMQlarz1Nf55Y/G513VG1pmjTfDmGgI6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796997588;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
-	b=EJRiiH7byw9NiGnVFzvwU5YZdhxfokMFTXFAw1/0M1EqrB6BN67qq9S7pH4l7Fv68JcZgF
-	kAPuYC/q0+df5SEZuD+ezi3d985/WYC1tdaziw9SFVd6Wgrc4HmY1sUpUTGBa8WZnnfvxv
-	ABVBzcqTcevCK2VuCY7Y9DS1vUNli9Dyz8OYIqJKGosxdzcnjQ7rrszuFZVadSzyDElncl
-	U6lvR0cUftj8rtUQJzRRcEBONyDXhCYg3jPiMD6Sywh3xbb4h8CDsWFPb00WBvLborodcH
-	Fa48oUUsanCAqqamPyCBehEnp5C3t6jd0ETqSB0YYa5kFxovphH/eONjX+yELg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796997588; a=rsa-sha256;
-	cv=none;
-	b=VJEwq/Eh7ZykcSvqNFnimcsVJQzUd+Jh5TAzwufYAbx4sVirQC9Z6gQz/2Om3Op8bs1PkM
-	X1I3lmIARE2SZhaHhO3O2xOSbVImLW9mRFkB+JpxeI8suKwhZBlX1KHIyvAZoxpaFiwW34
-	UOD1+nyYw2V59ovJfkSgGJ40fLgoktBf6zVWenF1toD4xwW5vjraIlRHH0dznAvclDL8G4
-	rHqY+vDbsBGXJujOGELpAUnkzf4l8j5ozHvTyaZNwIxiSPQepETBfZpHE6yBIPacvHyHIa
-	oZ5JQ9RAbMLqdJ1T1CNZBXcBLghOJaoGAdHCX3E5bnVDXdMIGbwI35E4KbSWIA==
-Message-ID: <c2f4a364d3ca1b63314b755190057a0ce72fe9b2.camel@pengutronix.de>
-Subject: Re: [PATCH v7 6/6] reset: Add Siflower SF19A2890 peripheral reset
- driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: joseph@telaak.dev, Stephen Boyd <sboyd@kernel.org>, Brian Masney	
- <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Rob
- Herring	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley	 <conor+dt@kernel.org>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Chuanhong Guo
-	 <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, Uwe
- =?ISO-8859-1?Q?Kleine-K=F6nig?=
-	 <u.kleine-koenig@baylibre.com>, linux-mips@vger.kernel.org, 
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 14:59:48 +0100
-In-Reply-To: <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
-	 <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=WX2SNIqS
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b546061d58so2141131c88.1
+        for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 06:09:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796998194; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hRzp0S8jz2pqvDysQZ9qVUg34VpcIVY54yPExzl4ZzBaUB9yqmoy/QF/DxBw0ti+0j
+         AGh+saQOQ5I0nxuT8TkVAEON0ebA4fy065WnuUmiQKOKKYC6+O8AUHJqFpU0wJ8t2RDK
+         JDeePmeCCSgjR3Ku6eTVgtiCw1GS2RYs7yZC9FYd8cGNDNUcBq9PJxzL0U3LpJLFzCTG
+         lxYsV5fJE86hDURWSSvvBUWsgfbCuRu8xi4q2Itguwj74M/q1OVEpXjnxuxGXCbtY0e/
+         OBNwpHclj6wDZc9dbUBVV/GTdn+0LMYHLk32YudumN7vDHfesQak3hmRj9BSbdGagDy6
+         iK5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
+        fh=qV0DUgMNXvzgk917791QE184QYLDL87zMyR/cyPuYJM=;
+        b=KOLKAtgdrLNdWrnoIBMtxB27LueNTaKxxzvY0toWOHBOLsmryv0YgF9n8q26n98SpP
+         o2r0mIQKK7ce9TbYthNvvJh+0o/7IieHKq76uGfmJi2/o548YpX68OSG1BMLDbj+Jn0X
+         hcfhaIZsduPMdNwYdntIUUijHdJ7OFolnIwQJpLNL1rTjTuuaqEjMIGuPDhdAhkeNOzl
+         x+QRWelGPvJ8LA16VpfhiWKgD47GO78wpExguqp3XEJj9oACWGUWqyhS2LINKFKikw31
+         fY0h1z6fJJ8bF4gHcp8oRKtPjYTN2PmsUzBYTM3R7h0RdPxzHZhgdWMgy7xOyPj31WGq
+         tmiA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thingy.jp; s=google; t=1796998194; x=1797602994; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
+        b=WX2SNIqSZrMJig1q73Vqbvs2lbYT96G7ShZ9bIVvVCmgTqB/Qn+Rs19L9caOF5/VaI
+         zxXpL3dgeVJxdPr8xfbqOTki6fbO78xv3nsbHkMpbtFCBkK1bgPHSE3jf52Hu6jtN7PU
+         9YTyv6FybttxvlsN/u4uvlL7RFcbvvxBim3N0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796998194; x=1797602994;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1B4MZfe3LGsiEfcHkq0OSrELW2JjDUixAoWlAI2fkHM=;
+        b=RI9fLtWtkFtbl5MhbdLm2voZstlf8KkcVNA8iWpgAktcn/KwyTGlW1f1549F1Yuqxe
+         bgSm/Hlf5Hsu+0l7qh2+CRg0IxM2HncjNRjuOF/mSeqfrP0LtMKHUWtXbCobuP/ZD40A
+         iopqLb/5qb54cwEz21Kh5c2Z7qMWDAJqGL1XE7Gic2o+UwcmAXy0ZZa/Sywc4hAMJ6TT
+         lnDJPoagtEbeMHc2XDi8XxUOmhBweR9wIWNhcosPOjBlvLB+onrr5chz0NWbimRyboqH
+         Y1YEM4I5x8X8HFewL3as1P8rKd9vcb3uXapfKjWr2UL34lVTzO/uIWd2zEeMsMjVrM3y
+         KUdg==
+X-Forwarded-Encrypted: i=1; AL+hErFFTVQh5GJj7rAlU/aufN6rWnjBjvV5cx5yDG3+y+0vhhhLz1kB2O547Sw45CvT0HWE981AduMDqJo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+caQRaGFriQ2Wh8P5XTREry63GbK1xk/q1Q5D/81DGX/PZk3R6
+	zdmQIVxuptwJckiCtAtMZaWVllifgwSFi5uhOEcPmqQKrmpqn5o8Vnmu651J00lszlR/vtiIPnV
+	ulWPal7l194ZSoc5zEIhz5YWXaFjd18rOEbbd4zBxoA==
+X-Gm-Gg: AZFdTZdd2slvFDsUH7S+RiNbeaeUzDaj26SjcIyjx7FNZA1sT5RWM4/LDV1Qck+XVDa
+	PNC0e76DqDZw4A38WFIByLDMkZyKzkNtiuHkKftgPbDFfVi2nwmlF+Dn96QeYsMClSaFZuD6kqX
+	Ob1saeFcI6XNRJuKBUV8Al0fYGtgUoaV0SZXtdtC3YR9gdpsvV5MpPPb3nQ2HOhCe3DSJ16ebc4
+	bxQs8rpkXNK3Myk7a+hYMw3emmn8FlDhBv6pydJBd30ZVMgCK7KsDxYEBROcZCErezR4ckRxr4J
+	rno72OL6Yoi0nDtOXk3pWFv2DggqN2f9wwlp5MKkwmCDy+c2NFt6XQYd47oK32ySsVBgjGfdxCB
+	BdfkEyOyV5CnYr785L7be0h22xbSOC4bt6HDxBbCsDGU+1FCK8qYg7/qyaaGME8z6Gk3MwyRspB
+	zsrv3m
+X-Received: by 2002:a05:7022:1703:b0:1a7:216d:157c with SMTP id
+ a92af1059eb24-1b614f23791mr2540825c88.34.1796998193967; Fri, 11 Dec 2026
+ 06:09:53 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -101,85 +101,42 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
+From: Daniel Palmer <daniel@thingy.jp>
+Date: Fri, 11 Dec 2026 23:09:42 +0900
+X-Gm-Features: Aa3M54rl0B_KmjLCV537AxXsrguCC1Y6OCHzzGYN0G6zX6Sh9ydrt8s3gH8jZdc
+Message-ID: <CAFr9PX=bnNzVOozQofh2F2UyNAikQvizZxa=rbF088jyEY48nQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/9] ARM: sigmastar: Fix DT warnings, enable in multi_v7_defconfig
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Russell King <linux@armlinux.org.uk>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Do, 2026-12-10 at 22:53 -0500, Joseph Telaak via B4 Relay wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
->=20
-> Add a driver for the resets of the Siflower SF19A2890 peripheral clock
-> and reset managers. It binds to the auxiliary device that their clock
-> driver creates and uses the registers that driver has mapped. Where an
-> IP has a reset line for each of its clock domains, as the PL011 UARTs
-> and the PL022 SPI controller do, one reset drives all of them, since
-> they have to be asserted together.
->=20
-> Based on the reset part of the driver in Chuanhong Guo's SF19A2890
-> branch.
->=20
-> Link: https://github.com/981213/linux/commit/37c81bebaf54
-> Co-developed-by: Chuanhong Guo <gch981213@gmail.com>
-> Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
->  MAINTAINERS                               |   1 +
->  drivers/reset/Kconfig                     |  13 ++
->  drivers/reset/Makefile                    |   1 +
->  drivers/reset/reset-sf19a2890-periphcrm.c | 191 ++++++++++++++++++++++++=
-++++++
->  4 files changed, 206 insertions(+)
->=20
-[...]
-> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
-> index 489fafd6bbe3..d4b707505c3d 100644
-> --- a/drivers/reset/Makefile
-> +++ b/drivers/reset/Makefile
-> @@ -39,6 +39,7 @@ obj-$(CONFIG_RESET_RASPBERRYPI) +=3D reset-raspberrypi.=
-o
->  obj-$(CONFIG_RESET_RZG2L_USBPHY_CTRL) +=3D reset-rzg2l-usbphy-ctrl.o
->  obj-$(CONFIG_RESET_RZV2H_USB2PHY) +=3D reset-rzv2h-usb2phy.o
->  obj-$(CONFIG_RESET_SCMI) +=3D reset-scmi.o
-> +obj-$(CONFIG_RESET_SF19A2890_PERIPHCRM) +=3D reset-sf19a2890-periphcrm.o
->  obj-$(CONFIG_RESET_SIMPLE) +=3D reset-simple.o
->  obj-$(CONFIG_RESET_SKY1) +=3D reset-sky1.o
->  obj-$(CONFIG_RESET_SKY1_AUDSS) +=3D reset-sky1-audss.o
-> diff --git a/drivers/reset/reset-sf19a2890-periphcrm.c b/drivers/reset/re=
-set-sf19a2890-periphcrm.c
-> new file mode 100644
-> index 000000000000..db6b5bef30a6
-> --- /dev/null
-> +++ b/drivers/reset/reset-sf19a2890-periphcrm.c
-> @@ -0,0 +1,191 @@
-[...]
-> +static int sf19a2890_periphrst_update(struct reset_controller_dev *rcdev=
-,
-> +				      unsigned long id, bool assert)
-> +{
-> +	struct sf19a2890_periphrst *rst =3D rcdev_to_periphrst(rcdev);
-> +	u32 mask =3D rst->masks[id];
-> +
-> +	return regmap_update_bits(rst->regmap, REG_RESET, mask,
-> +				  assert ? mask : 0);
+Hi Angelo,
 
-	regmap_assign_bits(rst->regmap, REG_RESET, mask, assert);
+On Fri, 11 Dec 2026 at 22:58, Angelo Compagnucci
+<angelo.compagnucci@gmail.com> wrote:
+>
+> This is v3 of Daniel's "Sigmastar DT warnings fixing" series. v2 has
+> been idle since January, so I am reposting it with the review
+> addressed.
 
-[...]
+Thanks for doing this!
 
-> +static int sf19a2890_periphrst_status(struct reset_controller_dev *rcdev=
-,
-> +				      unsigned long id)
-> +{
-> +	struct sf19a2890_periphrst *rst =3D rcdev_to_periphrst(rcdev);
-> +	u32 reg;
-> +	int ret;
-> +
-> +	ret =3D regmap_read(rst->regmap, REG_RESET, &reg);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return !!(reg & rst->masks[id]);
+> I am working on the mainline support of the SigmaStar
+> SSD202D boards, like the Industio Purple Pi R1.
 
-Would instead checking for (reg & rst->masks[id] =3D=3D rst->masks[id]) be
-valid, given that they always have to be set together? If so you could
-use regmap_test_bits().
+I'm not sure what parts of the SSD202D you are using but it's (I
+think) fully reverse engineered now including the DDR init so you
+don't need any blobs.
+Maybe we can work out the bits you need and split them out of the >700
+commit monster branch I have and send them first?
 
-regards
-Philipp
+Cheers,
+
+Daniel
