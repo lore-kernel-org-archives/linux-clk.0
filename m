@@ -1,86 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978764;
-	b=WtN7zAKJ2Y5tEOL6TV4GIoid96clOC4E6bw4doJxt0TGqyN8OoYRRHsVTd0bcb8HqBcU
-	 oVkIgXAIhm+UUpTuxLuYFloKnk9A5c+hQQ5Mhfw4jD5R2OmNZgDLM5M+ssXgC72Z7TFSp
-	 57Fv3juNwy23iHR/s4o+xquLVOuhoP/kTQcvBzoxAUgKSyJyU2vpbD4DAZ5hxs6Dtjo3C
-	 KjVRXHMpN2t1PkJDsBMNbF/VHOSjrPHhDnCsJiwroPrWQBUg3S8Jxoz6nIRowBj/hSGPS
-	 1WdKOESF/dBpXfpwWeEDXa0rYTdv4k3bPXrYo5nfUYC15Ab267E38zWG8OjpWvjyn4A==
+	t=1796979459;
+	b=16drR+s/uEQLVSHLBMDK2aQS6IG1THSP2XBrtwcuzFvxl53vmmWLUhamUUoj7PeHi8F2
+	 gtDTzHFuz6AYl6aVnXTXRZlmLOHpn82rwcTOPKl8vXdbd7dQptEd6xPq/UF3N9NUENXWu
+	 i8WIIk/pGwh6p6CNQMAopcXOBkOxiHQRnbOwpEC9v0pkeSX3F7jo8Ms68xYfbDveIqddY
+	 yFb3ssmXMueOEyQZ/HOw+lzrb857Uc8nE0QNnVOCopNm8Hews0LuJR0ZKxueb0SOeFcX/
+	 hfyG1gBmZy3lsPxpLLPFXUfNcA438qMrF+qcbveX48LNa5d7BvUdfQMkHr85UAvkiCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978764;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FPLTTFaqgGbimoTzMIaLIGzD82xK5g8e651mfTvZL1c=;
-	b=wNfQsjAmSQCDwPFYvdQWSF+Aa2Q/M4G15/JAl1O5loK/o/GmHL0OzrlHb9xYnSN1r5h7
-	 qhm4BR57FEr9GL1SO/BMY1QJKsmsnzHW18m4krRRWDqABU41pKpkebpvHJyQS3T7D1tug
-	 gW70Bo/whSd3/NmnOEM4iK3jYX4Lr+7cmS+qiiBd7eQ2uZHWwQjbhUSJk2q9dczEEYiY3
-	 Fl+x//3wXqxxcL8NEBYd1Ox+35fyjc+Gm7wEjVdMO/eyt/41oE+Wl3xo063YXOX1lXp+9
-	 FewQXDbI5PKf+of2yU1Gi32S0Bz9RlpMKz4aw205RiqRt8v/loy01HwaTvN+oiMEjlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979459;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=e6/TciI94wKdkn0VktxM/Cwf2ltZckJLcHNhbzJUAhM=;
+	b=zRB3r0dqYP3WQGADGONFERW45laLFc9rEHb7ULwk9vP3ygq98e8liRLQCXbRq1w6Larn
+	 3aH0E3pTXXI8j57OWN6dFOVFQQh+OPFbDiQRjQ4Wo8/8U6DCI4BFhPsD4UvBQ5A4YyA7M
+	 nMwKaB2DwsFexMscvAjN1adVK8GiPXttwj6bw4dGI1vFGtucG6Aq1KtyS5tDzzcmPvXgX
+	 5GqmQJyd1Zl+1JAlyzAAO2T3Sk31E9rbp+MyfzRASd+g5oAAfIpXDJ5RPuz+Imo86ljAZ
+	 l5VAdZpVQxWUwOQjHnmG3upvuLopyaK/iWhLwSX7KyuFiDEQIBTlNt8dAPVb0xF1A5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ABr1prIe;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxkbeW16;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15147606A686;
-	Fri, 11 Dec 2026 08:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15147606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B37606A681;
+	Fri, 11 Dec 2026 08:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ABr1prIe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796978759; x=1828514759;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FPLTTFaqgGbimoTzMIaLIGzD82xK5g8e651mfTvZL1c=;
-  b=ABr1prIeBd8MSuBp9GPxefCIeGKKsGFhZ5MTFSHUAQ1ePofM6H9iHaNj
-   v7n3t9jP7Dqe1HG2ZOuABn4WzB08olbJx9mhL9m8+8Dq6dQc3qr1PIyAz
-   jH/MieXvMbf32R41GVr4F7Z3x43iDTZhSy8DCBmTvC9Gjm64S2wTmmGW1
-   n5iLdau3vXoSzOzNFdKbEu8zMr/WZx5euYl1aGugzgn1BiWU9XjyDArNE
-   YCXkfLlzbqwAzRLc/pN8a8g5DYFGRmXN9cKBzcdkw/fo87ctda/EE8wUF
-   sGcPlSLqnQB7CAlg9jSh7j+AfRxESlwcG9br1y5rGcm5ufDWzSEjE1B0r
-   Q==;
-X-CSE-ConnectionGUID: SI3KBMWdRlKOR6pDPdlEOA==
-X-CSE-MsgGUID: cmz1eUk3Sb2zRPE2vE1cUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5872560"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5872560"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 00:45:58 -0800
-X-CSE-ConnectionGUID: EIJn+kDpSYuLSqBtmv5R2w==
-X-CSE-MsgGUID: KHWSSIKGRzCUm9snpVqx0w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16227752"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 11 Dec 2026 00:45:53 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbwGD-000000008pv-1iYC;
-	Fri, 11 Dec 2026 08:45:49 +0000
-Date: Fri, 11 Dec 2026 16:44:54 +0800
-From: kernel test robot <lkp@intel.com>
-To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	arnd@arndb.de, gregkh@linuxfoundation.org
-Cc: oe-kbuild-all@lists.linux.dev, daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
-	marex@nabladev.com, changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-Message-ID: <20261211163734.QvXumxWf-lkp@intel.com>
-References: <20261209141839.1235590-4-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxkbeW16
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80C21F0092B;
+	Fri, 11 Dec 2026 08:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979459;
+	bh=e6/TciI94wKdkn0VktxM/Cwf2ltZckJLcHNhbzJUAhM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lxkbeW16gzO1OUUF6vFbtMgvUJ/nMFXbnAsS8aXeY8PoCfabp267KPXRvX+SQRcbb
+	 oNLMizNL4v3GDcue19V7pQcIBiguHkvtCAbBhkUUBZ4AHgYUcmp8qJr2mbSiFKZf97
+	 K+FZVEEC2/wfd0pLVC6gLSjKlCEPGW0O4fAxINKRn2Fml6/r4PTjOut0KEbF4cjzAA
+	 ocEF6TC+35567jrjqXcRV8msIH5/ZbFzrOJt8+E6dBOCowQBNOpRBO9OKg5sU25T/i
+	 S3ptmEe5XYZsZjPHFg28m6niJptmLp0HFtVBRWQWV0ERCyh/J/Uv+9kQ2cTgN2Ty3z
+	 4a34bvfIID9bw==
+Date: Fri, 11 Dec 2026 09:57:37 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
+	Felix Fietkau <nbd@nbd.name>, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+	lei.dong@airoha.com, Linqi.zhang@airoha.com,
+	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH v3 1/6] dt-bindings: arm: airoha: add AN7589 chip SCU
+Message-ID: <axu7AfA02O7rFR15@lore-desk>
+References: <20261211074444.1685895-1-john@phrozen.org>
+ <20261211074444.1685895-2-john@phrozen.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -90,86 +68,59 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="16UBHQdcNzju5Dtj"
+Content-Disposition: inline
+In-Reply-To: <20261211074444.1685895-2-john@phrozen.org>
+
+--16UBHQdcNzju5Dtj
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+Content-Transfer-Encoding: quoted-printable
 
-Hi Alex,
+> Add the compatible for the AN7589 chip SCU. As on the EN7581 and AN7583
+> it carries the clock source and divider registers used by the SCU clock
+> controller.
+>=20
+> Signed-off-by: John Crispin <john@phrozen.org>
+> Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-kernel test robot noticed the following build warnings:
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+> ---
+> v3: added the Acked-by of Rob
+> v2: fixed the commit message, the chip SCU has the clock source and
+>     divider registers, not the PCIe ones
+>=20
+>  .../devicetree/bindings/arm/airoha,en7581-chip-scu.yaml          | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu=
+=2Eyaml b/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
+> index 4a10d024f5fa..a0b9c426a595 100644
+> --- a/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
+> +++ b/Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml
+> @@ -20,6 +20,7 @@ properties:
+>        - enum:
+>            - airoha,en7581-chip-scu
+>            - airoha,an7583-chip-scu
+> +          - airoha,an7589-chip-scu
+>        - const: syscon
+> =20
+>    reg:
+> --=20
+> 2.34.1
+>=20
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Alex-Elder/dt-bindings-toshiba-introduce-toshiba-tc9564-clock-yaml/20261209-081834
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209141839.1235590-4-elder%40riscstar.com
-patch subject: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-config: alpha-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211163734.QvXumxWf-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211163734.QvXumxWf-lkp@intel.com/reproduce)
+--16UBHQdcNzju5Dtj
+Content-Type: application/pgp-signature; name=signature.asc
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211163734.QvXumxWf-lkp@intel.com/
+-----BEGIN PGP SIGNATURE-----
 
-All warnings (new ones prefixed by >>):
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu7AQAKCRA6cBh0uS2t
+rJPEAQDopp9vLPnSwK2Sq4vdwWEuPsFHVMscwjqZHB+tSTtqPgEAzlTUfyYmBW6J
+PpLENRffQzzRNdtynQMZsrKF+MaXJgQ=
+=2XhN
+-----END PGP SIGNATURE-----
 
-   drivers/clk/clk-tc9564.c: In function 'reset_adev_id_free':
->> drivers/clk/clk-tc9564.c:233:27: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     233 |         unsigned int id = (unsigned int)data;
-         |                           ^
-   In file included from include/linux/device.h:31,
-                    from include/linux/auxiliary_bus.h:11,
-                    from drivers/clk/clk-tc9564.c:7:
-   drivers/clk/clk-tc9564.c: In function 'tc9564_reset_auxdev_create':
->> drivers/clk/clk-tc9564.c:255:65: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-     255 |         ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-         |                                                                 ^
-   include/linux/device/devres.h:283:49: note: in definition of macro 'devm_add_action_or_reset'
-     283 |         __devm_add_action_or_reset(dev, action, data, #action)
-         |                                                 ^~~~
-
-
-vim +233 drivers/clk/clk-tc9564.c
-
-   230	
-   231	static void reset_adev_id_free(void *data)
-   232	{
- > 233		unsigned int id = (unsigned int)data;
-   234	
-   235		ida_free(&reset_ids, id);
-   236	}
-   237	
-   238	/* Create the TC9564 reset auxiliary device; called by probe */
-   239	static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-   240	{
-   241		struct tc9564_aux_data *aux_data;
-   242		struct auxiliary_device *adev;
-   243		int ret;
-   244		int id;
-   245	
-   246		aux_data = devm_kzalloc_obj(dev, *aux_data);
-   247		if (!aux_data)
-   248			return -ENOMEM;
-   249		aux_data->regs = regs;
-   250	
-   251		id = ida_alloc(&reset_ids, GFP_KERNEL);
-   252		if (id < 0)
-   253			return dev_err_probe(dev, id, "failed to get reset id\n");
-   254	
- > 255		ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-   256		if (ret)
-   257			return ret;
-   258	
-   259		adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-   260						      TC9564_RESET_DEV_NAME,
-   261						      aux_data, id);
-   262	
-   263		return adev ? 0 : -ENOMEM;
-   264	}
-   265	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--16UBHQdcNzju5Dtj--
