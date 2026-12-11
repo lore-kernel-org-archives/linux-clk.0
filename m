@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975102;
-	b=cqF24urIzrV+HasSWoAImT7dEuFBQV3tr2IETmgrV0p3mCLG7Wwnq/dZ1p2+lH6Aah+t
-	 EFO3sEC+r9edHwqhDnDvet71PPIVKbK0PE9MKBXl6ZlgoYFLSCECmvFtqBVNOcsG07fu2
-	 QywyODZTu26FFFTzlWCpm3R9Rbm+THRPHMq5RcFzhBpUMPZa6wsrFddb8Vhul4kzJx9a1
-	 LxMhC3KMYSbN3Li1pBX91KUXAecypAcT49x5meEbcuCSIOhwh1SCOrFjYx4v9/hhraevG
-	 MxUPvcXYt0CnP/QDQsnRc4t3uhKgf+1xzR5J0gChDVHserEWUQuJSmID9WDmaaYjjyg==
+	t=1796975103;
+	b=3Mujmfear2oF4lAz4+qKRG7yupGp3nJWWcwAl/sMiffqYROzbyUL3G1tm1eSzfrfwjuC
+	 +x8Y6bKv27iV0qw0zsmHOA7M9zmPAFoot1tZXlS/QU3OTUh5mYf2TBGbgVDBI6jsirUu0
+	 vvp9WbEKJ8ZWIIwoZHSVVO+7dk5XwGeuVHzhpl6krrKb3T5pleoyoPYbyg2onm54HV49B
+	 Wt+ndXa77IGkB3QJsHMZuTZYKOvaKHGA5Co/OwCi+t4GOWOPNkyDZxWrCIpT2uznVAFBY
+	 4yXu16q1kcCGmBdK3CT7btThqPLYQuePQoa3PG5w84wlHAqxYI703LCio60KbOs3GRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975103;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DyUSgQg+y+xqtcBTVJjeh0VFrFQaspzlk10c9vPUBO0=;
-	b=O7ubiKnKeiILLVLSZ4RPQsbwlrAl8VzK2AmGSExtFnJ1Zj7ODGR/0PNW8RXDwf93eKtc
-	 EjckGyhvaossMib9KfLm/9WasOsvo40LAU8c+zP7gbh81ZETCShl53yzaJb6CXzLYOIoR
-	 smpvoaXNRhst0ysDaUvbLhKWYjlwmKffJbfnzibBFz1wSbVA38l8ul2sH0W9T4lzFNKnQ
-	 Y7toC1z8qpli4cmUvbEhN66q9KeoE9xZWVyIjjxklUfPcv002RY6PolWLij+UpnVPy3Ih
-	 bd2MFAr8ruCfc+xGAf6Q9pzrlHzCBMzGtzgqwOTUz+JKlyRvDoJ0fBtsOKrMwZOwkIg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=HzYaYQyu4pjjUR/3Vs9LGR22Rc8Xh0cmtSXG7I0WZIM=;
+	b=qDuqftGQ3lb4uRtDIr6UvZHGJMNJmyQQ3TBrQddhddCxSOOvgX2LBqeVJsLNcI4grrlT
+	 GluDkRU4JUdWYDrBzL+OPb7uNVWHKzaA3glm3Fw0IObDGDVDEb5NfXCl9tbPFSN2GogBA
+	 FyNag9g4/52eSEGyp8UWwR5gThxCjOSvxsjzJXXlHDz6zUlRsOL0TXwMH3w14VQwR/7kD
+	 40+kgjVgZNmS/4GucUveTjh8icyQwrGX6A/kTAbVTGklaP5KiHQXlCvfSs3y5bSN0aILH
+	 rTHVqI0BZhfOsTBpxKmAzuOR3YL5yRKCb7Qt3FPX1PVCiMU89D8Dw+hN13Zuwh0hhpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=phrozen.org;
 	spf=pass smtp.mailfrom=phrozen.org;
@@ -24,17 +24,17 @@ Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E532C606A327;
-	Fri, 11 Dec 2026 07:45:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E532C606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13346606A334;
+	Fri, 11 Dec 2026 07:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13346606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
 Received: from [2a04:4540:1402:71fc:9235:72b9:7188:4cc5] (helo=bertha10..)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xbvJB-000iU9-19;
-	Fri, 11 Dec 2026 08:44:49 +0100
+	id 1xbvJC-000iU9-1w;
+	Fri, 11 Dec 2026 08:44:50 +0100
 From: John Crispin <john@phrozen.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -57,10 +57,12 @@ Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
 	upstream@airoha.com,
 	Weifeng.xu@airoha.com,
 	zhengping.zhang@airoha.com
-Subject: [PATCH v3 0/6] clk: en7523: add support for Airoha AN7589
-Date: Fri, 11 Dec 2026 08:44:38 +0100
-Message-Id: <20261211074444.1685895-1-john@phrozen.org>
+Subject: [PATCH v3 2/6] dt-bindings: clock: airoha: add AN7589
+Date: Fri, 11 Dec 2026 08:44:40 +0100
+Message-Id: <20261211074444.1685895-3-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211074444.1685895-1-john@phrozen.org>
+References: <20261211074444.1685895-1-john@phrozen.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -72,60 +74,196 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This adds the clocks and resets of the Airoha AN7589 to the en7523
-driver. The SCU is close to the EN7581 one, with wider mux fields,
-different base rates, a few new clocks and a third reset bank.
+Add the AN7589 SCU. Like the AN7583 it has a single register range and
+needs the chip SCU phandle, but it has no serdes PHY. So only require
+'#phy-cells' on the AN7583 and forbid it on the AN7589.
 
-Patches 1 and 2 are the bindings. Patch 3 moves the clock registration
-of the AN7583 into a helper and patch 4 is the AN7589 driver side,
-which uses it. Patches 5 and 6 are for the MDIO controllers, which sit
-inside the SCU register space as children of the clock controller: 5
-allows the child nodes and 6 creates the devices. The AN7583 needs the
-same.
+Add the eight new clock IDs after the AN7583 MDIO clocks and a reset
+header for reset control registers 2, 1 and 3. The layout is close to
+the EN7581 one but not identical. Most notably bits 3 to 5 of register
+2 are UART3, HSUART and HSUART2 on this SoC. Reserved bits get no ID.
 
-This is based on clk-pile (25716b8a2178).
+The PERST outputs in PCIC are left out for now, nothing uses them.
 
-Tested on the AN7589 EVB.
-
-Changes in v3:
-- new patch 3/6, an7583_register_clocks() holds the steps that the
-  AN7583 and the AN7589 share (Brian)
-- the AN7589 uses the helper and num_clocks has a comment (4/6, Brian)
-- the MDIO child nodes are limited to the AN7583 and AN7589 (5/6,
-  Brian). Dropped the Reviewed-by of Rob on this patch as the schema
-  changed.
-- added the tags of Rob on 1/6 and 2/6
-- v2: https://lore.kernel.org/r/20261201193657.3072138-1-john@phrozen.org
-
-Changes in v2:
-- rebased on the applied AN7583 series, which made "decouple base clock
-  count from clock ID count" obsolete, so that patch is gone
+Signed-off-by: John Crispin <john@phrozen.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+---
+v3: added the Reviewed-by of Rob
+v2:
+- rebased on the applied AN7583 series
 - reworked the reset header, a few names and bits changed
 - the AN7589 gets its own rule forbidding #phy-cells
-- MDIO2 reset is bit 12, not 13
-- dropped the SSTR/PCIC writes at probe
-- fixed the commit messages, the chip SCU has the clock source and
-  divider registers, not the PCIe ones
-- v1: https://lore.kernel.org/r/20261124101220.3888170-1-john@phrozen.org
 
-John Crispin (6):
-  dt-bindings: arm: airoha: add AN7589 chip SCU
-  dt-bindings: clock: airoha: add AN7589
-  clk: en7523: factor out the AN7583 clock registration
-  clk: en7523: add support for Airoha AN7589
-  dt-bindings: clock: airoha: allow MDIO controllers under the SCU
-  clk: en7523: populate SCU child devices
-
- .../bindings/arm/airoha,en7581-chip-scu.yaml  |   1 +
- .../bindings/clock/airoha,en7523-scu.yaml     |  39 +-
- drivers/clk/clk-en7523.c                      | 366 +++++++++++++++++-
- include/dt-bindings/clock/en7523-clk.h        |   9 +
- .../dt-bindings/reset/airoha,an7589-reset.h   |  88 +++++
- 5 files changed, 485 insertions(+), 18 deletions(-)
+ .../bindings/clock/airoha,en7523-scu.yaml     | 22 ++++-
+ include/dt-bindings/clock/en7523-clk.h        |  9 ++
+ .../dt-bindings/reset/airoha,an7589-reset.h   | 88 +++++++++++++++++++
+ 3 files changed, 117 insertions(+), 2 deletions(-)
  create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
 
-
-base-commit: 25716b8a2178093b15071a0989e9c3afbf1e1ece
+diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
+index 0d5f89187525..7dc929f8586a 100644
+--- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
++++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
+@@ -32,6 +32,7 @@ properties:
+     items:
+       - enum:
+           - airoha,an7583-scu
++          - airoha,an7589-scu
+           - airoha,en7523-scu
+           - airoha,en7581-scu
+           - econet,en751221-scu
+@@ -73,7 +74,9 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          const: airoha,an7583-scu
++          enum:
++            - airoha,an7583-scu
++            - airoha,an7589-scu
+ 
+     then:
+       properties:
+@@ -83,12 +86,27 @@ allOf:
+       required:
+         - airoha,chip-scu
+         - '#reset-cells'
+-        - '#phy-cells'
+ 
+     else:
+       properties:
+         airoha,chip-scu: false
+ 
++  - if:
++      properties:
++        compatible:
++          const: airoha,an7583-scu
++    then:
++      required:
++        - '#phy-cells'
++
++  - if:
++      properties:
++        compatible:
++          const: airoha,an7589-scu
++    then:
++      properties:
++        '#phy-cells': false
++
+   - if:
+       properties:
+         compatible:
+diff --git a/include/dt-bindings/clock/en7523-clk.h b/include/dt-bindings/clock/en7523-clk.h
+index 0fbbcb7b1b25..136cbbea1f81 100644
+--- a/include/dt-bindings/clock/en7523-clk.h
++++ b/include/dt-bindings/clock/en7523-clk.h
+@@ -17,4 +17,13 @@
+ #define AN7583_CLK_MDIO0	9
+ #define AN7583_CLK_MDIO1	10
+ 
++#define AN7589_CLK_EFUSE	11
++#define AN7589_CLK_TINY_NPU	12
++#define AN7589_CLK_ECC		13
++#define AN7589_CLK_PM_UPS	14
++#define AN7589_CLK_DQ_UPS	15
++#define AN7589_CLK_TM_UPS	16
++#define AN7589_CLK_ACP		17
++#define AN7589_CLK_MDIO2	18
++
+ #endif /* _DT_BINDINGS_CLOCK_AIROHA_EN7523_H_ */
+diff --git a/include/dt-bindings/reset/airoha,an7589-reset.h b/include/dt-bindings/reset/airoha,an7589-reset.h
+new file mode 100644
+index 000000000000..2eafff5aa452
+--- /dev/null
++++ b/include/dt-bindings/reset/airoha,an7589-reset.h
+@@ -0,0 +1,88 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Author: John Crispin <john@phrozen.org>
++ */
++
++#ifndef __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_
++#define __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_
++
++/* RST_CTRL2 */
++#define AN7589_XPON_PHY_RST		 0
++#define AN7589_GPON_OLT_RST		 1
++#define AN7589_CPU_TIMER2_RST		 2
++#define AN7589_UART3_RST		 3
++#define AN7589_HSUART_RST		 4
++#define AN7589_HSUART2_RST		 5
++#define AN7589_I2C2_RST			 6
++#define AN7589_XSI_MAC_RST		 7
++#define AN7589_XSI_PHY_RST		 8
++#define AN7589_NPU_RST			 9
++#define AN7589_I2S_RST			10
++#define AN7589_TRNG_MSTART_RST		11
++#define AN7589_USB1_QP_RST		12
++#define AN7589_USB0_QP_RST		13
++#define AN7589_HSDMA_RST		14
++#define AN7589_EMMC_RST			15
++#define AN7589_SOE_RST			16
++#define AN7589_PCIE2_RST		17
++#define AN7589_USB_HOST_P1_RST		18
++#define AN7589_MDIO0_RST		19
++#define AN7589_MDIO1_RST		20
++/* RST_CTRL1 */
++#define AN7589_PCM1_ZSI_ISI_RST		21
++#define AN7589_FE_PDMA_RST		22
++#define AN7589_FE_QDMA_RST		23
++#define AN7589_PCM_SPIWP_RST		24
++#define AN7589_EIP_RST			25
++#define AN7589_TIMER_RST		26
++#define AN7589_PCM1_RST			27
++#define AN7589_UART_RST			28
++#define AN7589_GPIO_RST			29
++#define AN7589_GDMA_RST			30
++#define AN7589_I2C_MASTER_RST		31
++#define AN7589_PCM2_ZSI_ISI_RST		32
++#define AN7589_SFC_RST			33
++#define AN7589_UART2_RST		34
++#define AN7589_GDMP_RST			35
++#define AN7589_FE_RST			36
++#define AN7589_USB_HOST_P0_RST		37
++#define AN7589_GSW_RST			38
++#define AN7589_SFC2_PCM_RST		39
++#define AN7589_PCIE0_RST		40
++#define AN7589_PCIE1_RST		41
++#define AN7589_CPU_TIMER_RST		42
++#define AN7589_PCIE_HB_RST		43
++#define AN7589_XPON_MAC_RST		44
++/* RST_CTRL3 */
++#define AN7589_I2C3_RST			45
++#define AN7589_I2C4_RST			46
++#define AN7589_I2C5_RST			47
++#define AN7589_OPTL_SYS_RST		48
++#define AN7589_MCPP_DISPATCH1_RST	49
++#define AN7589_MCPP_DISPATCH2_RST	50
++#define AN7589_MCPP_DISPATCH3_RST	51
++#define AN7589_MCPP_REORDER1_RST	52
++#define AN7589_MCPP_REORDER2_RST	53
++#define AN7589_MCPP_REFILLER_RST	54
++#define AN7589_NPU_NIQ_RST		55
++#define AN7589_NPU_NEQ_RST		56
++#define AN7589_MDIO2_RST		57
++#define AN7589_XPON_BM_RST		58
++#define AN7589_ETH0_10G_MAC_PM_RST	59
++#define AN7589_ETH0_10G_MAC_TOD_RST	60
++#define AN7589_ETH0_10G_MAC_RST		61
++#define AN7589_ETH0_10G_PHY_RST		62
++#define AN7589_ETH0_10G_PHY_RG_RST	63
++#define AN7589_ETH1_10G_MAC_PM_RST	64
++#define AN7589_ETH1_10G_MAC_TOD_RST	65
++#define AN7589_ETH1_10G_MAC_RST		66
++#define AN7589_ETH1_10G_PHY_RST		67
++#define AN7589_ETH1_10G_PHY_RG_RST	68
++#define AN7589_AI_NPU_RST		69
++#define AN7589_TIMER2_RST		70
++#define AN7589_SPIM0_RST		71
++#define AN7589_SPIM1_RST		72
++#define AN7589_SPIM2_RST		73
++#define AN7589_SPIM3_RST		74
++
++#endif /* __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_ */
 -- 
 2.34.1
 
