@@ -1,59 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009201;
-	b=z7B87iV1/dBB2TldzUndLWu3o/pa1eNTEwXFHfLHaIzPBaSi8LOINkYu3f47WZnNkhrj
-	 jNhk5Ru0cJ7zEv+V+9vTINEOVWq05G/qidMwa3zRnssFSSkb7cTDEbUAziPjkWKUNrV/L
-	 nFhIEXhwYiMYzBB70FXD1lr+4P3mQe9vEhf4nLht9s1zsd9d7TUYQ0nXHxYrnszpaH7t+
-	 itUZWHh/hs0QX7zO7EYkvobsd2O/dZsC8o4cKZTy1GASExbXGuls4M+cdL/SZige5Lo99
-	 sZi8Ub6GaRU3Bo1gjQ9wcWMDSwGwqhSOvrb9aCkXXKk5IScK6vA/E+LlN7jYR3OW0Jg==
+	t=1797009939;
+	b=qVyDzca9g/KJIyfsp27LD6t6UflLGFDBsQeU8oQpIWVFBBrYZ3qa+NKTNcTwogvRe9ot
+	 rwHe1ZG3yyQkRWgJ/zxoJRYy73tf6qGK/DDD/pMnI+5rT7pfl5TOg6AC69iXw6FfPYlmG
+	 GE9sMT2B5bTxymZcDVxVV3c8Zje08x++4sFIFrFyLLIRDW2SsVVIcMyD4tyBdeDz2KBTb
+	 MV/mlrPSdUjELaUzCCP7pDmeYimGVs5Y3As7v4rXwsm+J/pi+gidhol6A+9Yc51Ce9Xaz
+	 rbCSlrMvymfse6nvkCVE9Uhuu70NL0H8V2o/zompmTKSYRSr7Z6lr7A1uoM2/AcbCCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009201;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=f0qXyTknp7zllKlRxkB3jAbsc3m1xn2Z4NOaDHqB/JU=;
-	b=QIcYM2V20VCjsT2f6mMCa5ZyJzX6li+lcCBiLEQ2nODiHdrfKmKNEkbzq8qcqHi51Epd
-	 F7HielgYU8bG3JgaawslyxuMYCnjozR/0JEKYw2X423usl2R6cCXjSxxcaehcWpKLcp5c
-	 UjUH8a5FXvS2igMtq7oJoavUFX7R2zg3RMdZr9URb5xpinYeQzoryzWG4f5sSmOjp3pWt
-	 WaSBuK3ToRAjU/Y4oIFvPmZdNGcnKKwTRsOTSUMY0zUD/m33dT2JFxCwfTUeTMwgFczh3
-	 PEHWUxsg3xzVSC8aLclF/kMFxcgHI8bo7gcJqexazBW8hrUjSkJTgH3lPsqjFMSVIig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009939;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:From:Subject:Cc:To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=C28aMv4g2Oh3l4XBpNhImy8gSWNHHaoWawXzxUYJkgk=;
+	b=SLB2NJ8qxT8babmS+bA6tuPqL46Oxmu5dn19QQa8e1whpD9pCn4Gzkw24YlF6FA007L9
+	 hQswROoVnRoVStImuPQD5qc5YZhtEfvsErxCD1b1+fRNW7PsrrOpyHS5+lTLsmTvbwnVY
+	 VVGy9/tqb7twyUK+fGgi39Yxue6DQsHI61S3paEhF7PXZa4Dcrog7yGDF1hQV0ucNYjS2
+	 EYRA67gsHbmPdTBAnDXZL+GBGjh3GZoybslVI9NqTqbnUeZE8HECyofM2wUG2q70SZycp
+	 B8aJQcVQ+CAjcqljOqIDFlCs2+HlOJnPS5SIlc4dKLj28NlgxwHPRTHbwqClThrfqWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjW2UFtZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=TqSQaEpz;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C30606A32E
-	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 17:13:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41823606A31A
+	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 17:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41823606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjW2UFtZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860351F01568;
-	Fri, 11 Dec 2026 17:13:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009201;
-	bh=f0qXyTknp7zllKlRxkB3jAbsc3m1xn2Z4NOaDHqB/JU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DjW2UFtZKI0oWA9tEJNgADZQrPLXfygLPOJscFMVWdOWFkubWclsn95meo+7p6Il7
-	 PLuAYXgKNtqxDIlqVpVwU1Qz4BOKvj02wFiSYXonnHFMwpuW8XYwjWlQJbAwWPUaEd
-	 PO35HDlOSPZ4rfm1HDdsZrRR253qBIpXrh+3JBLvGDvAF6QY9kZtm51WAchj+6GlaM
-	 LbNS2a3baEXaxhjB1DZb2AVLj0YEt7flmnE1Y0XC2tQQG5eRy3LhUl1lAREu3z3AGD
-	 Kr1n2u+FAKs85nMEW9QBqQMkDleioOgIxQnAqX7A8y7V0tu9GldQfPABwdLulsraKc
-	 zTGSWelnUAkBQ==
-From: Brian Masney <masneyb@kernel.org>
-To: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, 
- mturquette@baylibre.com, eric@anholt.net, swarren@wwwdotorg.org, 
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: bcm-kernel-feedback-list@broadcom.com, linux-clk@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- masneyb@kernel.org
-In-Reply-To: <20261210130901.211298-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210130901.211298-1-liguangshuo@mail.sdu.edu.cn>
-Subject: Re: [PATCH v2 0/2] clk: bcm2835: Prevent manual unbind of the
- clock drivers
-Message-Id: <179700919288.65042.2202778065163044783.b4-ty@b4>
-Date: Fri, 11 Dec 2026 12:13:12 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=TqSQaEpz
+Received: from [192.168.0.43] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 07623448;
+	Fri, 11 Dec 2026 18:22:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797009770;
+	bh=3JpKzxVFnW1Tps/gmKdqkwV8e2O6cT4swvZrx0TthYc=;
+	h=Date:From:Subject:Cc:To:From;
+	b=TqSQaEpzb3st+NmYLtLfM1WCpvUE9YG9UwvhKhrj33Ae+Eqs7DCyd8iLUrtsv9C9W
+	 yD4XkWKEO7FwDddOxjINSFAp6vWkGRBTWr29vDiFxOxVdYQYz6inHASn1nYOlHkjff
+	 zE6dKMOMBdspBSNOeCIZ+LCBuAp++VkV+L4wc8SU=
+Message-ID: <82f4c16e-11cf-41e7-97b9-172b9eda6958@ideasonboard.com>
+Date: Fri, 11 Dec 2026 17:25:32 +0000
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -63,42 +54,55 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+From: Dan Scally <dan.scally@ideasonboard.com>
+Subject: Storing and restoring clock state through hibernation
+Cc: "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>, peng.fan@nxp.com,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=872; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=TGLpLHnurJx+u0uwW+nXtteok8S7eRz0aa22kVglNhY=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJl9LXe3tm9ep6z9a7L/pVyxtMvPGiLmrz7UaN6C+dO+
- Ucr9NWedpSyMIhxMciKKbIsyTUqiEhdZXvvjiYLzBxWJpAhDFycAjCRJdsYGd666uyIiWA1NWfQ
- u8PJZvCtTiZrzbxrT8otZywVn1wQ5cDw37+yJtew7+VsDfYgNsVbC37oHFns/WDOkvsK3Nllv9Z
- w8wIA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
+Hello all
 
-On Thu, 10 Dec 2026 21:08:59 +0800, Guangshuo Li wrote:
-> clk: bcm2835: Prevent manual unbind of the clock drivers
-> 
-> Both built-in BCM2835 clock drivers leave clocks registered on unbind.
-> Disable manual unbind for both so the clocks retain their register
-> mappings and provider data.
-> 
-> Changes in v2:
->   - Suppress manual unbind in both drivers as suggested by Brian.
->     Managing the OF providers alone would still leave gates registered.
->   - Link to v1: https://lore.kernel.org/linux-clk/20261128-f81b700d6c-u05-0@mail.sdu.edu.cn/
-> 
-> [...]
+I'm working with the imx8mp on the CCM driver at drivers/clk/imx/clk-imx8mp.c and need to restore 
+clock state on the other side of a hibernate-to-disk event. I see other drivers 
+(drivers/clk/imx/clk-imx8mp-audiomix.c for example) do a fairly straightforward readl() of a table 
+of registers at suspend() and a writel() at resume() which is an option here, but I would prefer a 
+nicer API. I see a couple of drivers (drivers/clk/at91/pmc.c and drivers/clk/tegra/clk-tegra210.c) 
+call clk_save_context() and clk_restore_context() as part of their syscore_ops which seems like a 
+promising approach, and I'm just looking for a bit of advice on it.
 
-Applied, thanks!
+I can't use clk_save_context() and clk_restore_context() directly because the functions check the 
+entire clock tree and many of the clocks come from different devices which might be sitting on power 
+domains that have been disabled (since syscore_suspend() comes after the device power management 
+steps in hibernate()) and so they can't be handled through syscore. For similar reasons we can't 
+just export clk_core_save_context() and clk_core_restore_context() and run them for a provider's 
+clocks - some of them will inevitably have children that sit on shut-down power domains. We could 
+add and export something like clk_hw_save_context() and clk_hw_restore_context() and run that 
+explicitly for the clk_hws that are created by a driver and that might provide a nice way to access 
+those callbacks in a provider driver's syscore or device power management suspend and resume 
+operations for just the clocks that it itself exports - I gave that a try for the gate clocks from 
+clk-imx8mp.c and it seems to work nicely.
 
-[1/2] clk: bcm2835: aux: Disable manual unbind
-      https://git.kernel.org/clk/linux/c/c7775de9f51a
-[2/2] clk: bcm2835: Disable manual unbind of the CPRMAN driver
-      https://git.kernel.org/clk/linux/c/25547fcb3b2d
+When I try to adapt the same method for the composite clocks that clk-imx8mp.c creates though I run 
+into issues; for example I implemented the clk_composite_restore_context() operation such that the 
+mux_ops.set_parent(), rate_ops.set_rate() and gate_ops.enable() / disable() ops were called (in that 
+order), but when restoring the vpu_g2 clock I hit a stall when writing to 0xa180 to set the parent.
 
-Best regards,
--- 
-Brian Masney <masneyb@kernel.org>
+My questions are; does this come across as a good approach (I.E. implementing .save_context() and 
+.restore_context() ops for the clk_hw's that clk-imx8mp creates, and calling them at syscon 
+.suspend() and .resume() time) that's worth persevering in? Particularly given some of the clk_hws 
+use ops that are not imx8mp specific my hope is that this would make it easier to extend the same 
+thing to other SoCs as well as being nicer code-wise. If the approach is thought worthwhile, should 
+I be aware of any constraints when working with the clk-imx8mp clocks that might be behind the 
+stalls? I haven't delved into it to figure out what happened yet; the implementation was fairly 
+naive and didn't check for enabled or correctly rated parent clocks nor account for any of the flags 
+from include/linux/clk-provider.h, and my assumption at present is that one of those pitfalls is 
+behind the issues, but I thought I'd mention it in case something else sprang to mind!
+
+Many thanks
+Dan
 
