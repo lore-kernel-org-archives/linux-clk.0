@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998243;
-	b=1sw5TuCsa8JL+vNXXuDScLuuaZO+9M+zN6RidNCa8uJbS9V9bTxa/AyWrfUcQAmYGhQy
-	 IxYrbjFtNyas3nbnXxnX56MTDNdTDvw7ROmK2NsYER9A6dXsP6hNWg9l4KLXD9963YL+m
-	 B84xP+ydcwNrF8TJwaE95ziN4JTz/JJ8aQ4T6nIpLTbNkxb0gifknWTL7dNK1ntaimyi1
-	 G7Ulf28gEq4M3YOp335eGdPoBJO91KxA+Gos30ceBGhGHrdNUTVyXLrNbgMRx7azHJ1e9
-	 WIrwoMOlRIixrazGCD63yiKRz6gXq25hU8Cz1Zmw+IU6UXkL6e5IPKfyrAgYbn8aYhQ==
+	t=1796998789;
+	b=tyFl5JrYCfnD3ad42HL3x4S+5A/IfYDM96AthcySGW1FIJFScxMNLO8dSCV1Vqj+NC4/
+	 MOhYBhFZQEDkXyOjAq7lOnsBrBK5Mp9Vi3Q0C0VyZQqyeNFifjBs/JKmtBzTmTnVQ6nbS
+	 jUOIkrrr6uxy2GnmoGWc+oEkY/ClzO4XTUPNs61jgzg49rnOUpJ0gTVpg968J4sgdKaaD
+	 L6657Z3Mojp6EOemsGODJFi/sTGSMVa/MAbj5pK5OrKF88NSe2bA77q23hvAmPaTuwIzi
+	 gCapbhk7xWGeXtT6L/x3KdV/gV7K62JLXddlENj+C7Wfk9A/13xmJUv3pHPAudNEskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998243;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aWa+eTUQ1ip2jCKk7wpGQMPCtujYtEAQK6C8NzQT5Dk=;
-	b=mSpl/kB6AEAAUsJO+yjJYgdn7VL3hR6rd+9r0X8PJGts5F51+bM6fxksLrjFqCfQ5Ukm
-	 Gf2vhplqnnYt2h2QsPqU+uTCvjFPjfcypxBeX5ix1+YYwr+//ZWEdzxTTs8mxg4WDy6Xv
-	 v/sH0lgivNNlIjwX/6vp4h+hLYpdEHMfwH1Vj6dWT6qy3V/XokXWHy+AzR4JKTHcNCRGf
-	 xTzH80QMzI3xjPy+UfIqB3ntG7VccspRz7+lVWN+/+Q1iXfoj8ITB2PAm+wKoTx1LJoDE
-	 jc4vCu3OsaaAin8OjqhldZQPcBCWgt55+T0SD7WrJcXGsj4JswF4qsfCxtiLCOyyD3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998789;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=uc1mChMdR5guaSaSDO83ljwZCOcZvoVQFigVXj7GQoA=;
+	b=qjtwaETAx8FH5VdH7ZCc0QyjO41BFVzcQnVL0hCJvbGitJ8xNedz8skpW386Z2M4UjCE
+	 LBu5TAv6XYa/B0NiAxD1N729E5gS0i/7NZ8pDAlv5NtmxRV6B41wTy+FYzpfmN4Lp9TWv
+	 0KoaFDglRvgikBNevcsoUuqYDUfEPrv1j3Czxuvt5Fqcq5BMEbZ6Uo8Hbdi+IE9ujH5fE
+	 oG4XSwz+UV/MtXGT1CdnaQXsqqtX50lY6TbWEYjHaPtMj3LFMs7+deyKl3DxI4gWZKQqd
+	 AGSFqT6zlTXtv4wA6//16+8Yk4tyt7Gj0bVxHqRuyXT5ZRvpdw45nKPX35zeeMJwiEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE9VHOuN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvTOkSma;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC73606A33C;
-	Fri, 11 Dec 2026 14:10:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49647606A31A;
+	Fri, 11 Dec 2026 14:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE9VHOuN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3504D1F00A04;
-	Fri, 11 Dec 2026 14:10:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvTOkSma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07BD51F0093B;
+	Fri, 11 Dec 2026 14:19:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998243;
-	bh=aWa+eTUQ1ip2jCKk7wpGQMPCtujYtEAQK6C8NzQT5Dk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FE9VHOuNQKgCUO5l8B+2z7UUM/Gbo2hWG04pbb5l2y4nY0HRuTRq1tZsnuioecaaE
-	 3DRsWFGS6fzqdOhcRoroPVjhSCqK4dp/VYj57QNxh0sm9JfBltwFmFTZmYRGMmHbmY
-	 ZEr5c9svgymSj1UMFWNcmUYvpHQiRlzb2hHOZDY9nZYBt0AnSSPiIqrmlcKZQzuFeC
-	 /OA/BlWk6YtZv6MWxAb+2VXpCt0b2qN1oAxpEXeqS95gcIloeezjb8eKdiJBYGkwF9
-	 +yI0jx9Cmfm7QjjeQ3CgYum7IcF0e050zhUcjcvbr399OVv8n/avtWBwE3NPJf3Npt
-	 JfmD8/b6iGjqQ==
-Message-ID: <sashiko-outbox-263625@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/9] ARM: dts: sigmastar: breadbee: Correct LED names
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211135837.1216279-4-angelo.compagnucci@gmail.com>
-References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
- <20261211135837.1216279-4-angelo.compagnucci@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796998788;
+	bh=uc1mChMdR5guaSaSDO83ljwZCOcZvoVQFigVXj7GQoA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PvTOkSmaTQyBYmlCqonmzZW2mo7l83n8xUlKy7CqcNGBaBrUWoVgXfnXiTg08TsjL
+	 78p3aNgGTyzUDeeOcBqEE+XDs467gZoSA5Al8Tb3rO1gUFMT5sy4+umtY7MiMKNO91
+	 oS2IlDuE/8tyMxwfLd5kVg3Leuu0WAecxlpQc9Hxdtza1YSLkEVbXwtzqJxYXzFequ
+	 gu7nubIRJq2Vi8KU/voSxCG6HqbhMoT8J2jCMW4YN0UoXtZGvBAA1pVjma2MoalAyn
+	 PTirNff9PiGZPm5f2V3xBDaa/wvCxfmuH3nVZtiv/l1NQghdZnBYptPUFuTOhasaAV
+	 uetGmWZtlhbXg==
+Date: Fri, 11 Dec 2026 09:19:46 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, imx@lists.linux.dev,
+	NXP Linux Team <linux-imx@nxp.com>, linux-clk@vger.kernel.org,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: Re: [GIT PULL] clk: imx: Updates for v7.5
+Message-ID: <axwGguGWPXwiGaNd@x1g10>
+References: <20261211103238.1888385-1-abel.vesa@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,56 +59,50 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:10:42 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211103238.1888385-1-abel.vesa@oss.qualcomm.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: sigmastar: LED node rename breaks userspace sysfs
-  ABI
---
+On Fri, Dec 11, 2026 at 12:32:38PM +0200, Abel Vesa wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/abelvesa/linux.git/ tags/clk-imx-7.5
+> 
+> for you to fetch changes up to ef22a96a4d7de7d67e91a766f1b47b40f25b1f57:
+> 
+>   clk: imx: imx8ulp: select REGMAP_MMIO (2026-12-05 23:58:51 +0200)
+> 
+> ----------------------------------------------------------------
+> i.MX clock changes for 7.5
+> 
+> - Harden the i.MX8QXP LPCG clock-indices parsing: reject duplicate
+>   indices, prevent a stack overflow when too many indices are given,
+>   and return an error if the parent names cannot be read.
+> - Fix a potential integer overflow in the PLL14xx rate calculation.
+> - Select REGMAP_MMIO for the i.MX8ULP clock driver.
+> 
+> ----------------------------------------------------------------
+> Abel Vesa (3):
+>       clk: imx: imx8qxp-lpcg: Reject duplicate clock indices
+>       clk: imx: imx8qxp-lpcg: Fix stack overflow with too many clock indices
+>       clk: imx: imx8qxp-lpcg: Return an error if the parent names cannot be read
+> 
+> Florin Pavelescu (1):
+>       clk: imx: pll14xx: Fix potential integer overflow
+> 
+> Pengpeng Hou (1):
+>       clk: imx: imx8ulp: select REGMAP_MMIO
+> 
+>  drivers/clk/imx/Kconfig            |  1 +
+>  drivers/clk/imx/clk-imx8qxp-lpcg.c | 20 +++++++++++++++++++-
+>  drivers/clk/imx/clk-pll14xx.c      |  2 +-
+>  3 files changed, 21 insertions(+), 2 deletions(-)
 
-commit 08c337e0bdaeb4bd7431a0255237cdcddd18fde5
-Author: Daniel Palmer <daniel@0x0f.com>
+Pulled into clk-next
 
-ARM: dts: sigmastar: breadbee: Correct LED names
-
-This commit renames the gpio-leds child nodes in the BreadBee common
-devicetree include from "red" and "yellow" to "led-red" and "led-yellow"
-to satisfy devicetree schema validation.
-
-> diff --git a/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.d=
-tsi b/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi
-> index 99f5a5603dc7d..71da10d9228f7 100644
-> --- a/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi
-> +++ b/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi
-> @@ -33,11 +33,11 @@ vcc_io: regulator-io {
-> =20
->  	leds {
->  		compatible =3D "gpio-leds";
-> -		red {
-> +		led-red {
->  			gpios =3D <&gpio MSC313_GPIO_SR_IO16 GPIO_ACTIVE_HIGH>;
->  			linux,default-trigger =3D "activity";
->  		};
-> -		yellow {
-> +		led-yellow {
->  			gpios =3D <&gpio MSC313_GPIO_SR_IO17 GPIO_ACTIVE_HIGH>;
->  			linux,default-trigger =3D "heartbeat";
->  		};
-
-[Severity: Medium]
-Does renaming these LED nodes break userspace expecting
-/sys/class/leds/red and /sys/class/leds/yellow?
-
-Because neither node sets label, color, or function, led_compose_name()
-falls back to the node name, changing the sysfs paths to
-/sys/class/leds/led-red and /sys/class/leds/led-yellow (and the GPIO
-consumer names) on BreadBee and BreadBee Crust.
-
-Adding label =3D "red" and label =3D "yellow" preserves the existing sysfs
-ABI while satisfying devicetree validation; otherwise the commit message
-should note the userspace-visible change.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211135837.1216=
-279-1-angelo.compagnucci@gmail.com?part=3D3
+Brian
