@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089563;
-	b=YUnnaCVOZfkRm5NBaI9N/ukp48Pt9MFsh+hqSs3+A0E8Mt4ZZnnaGGiCZMuNW957WUnZ
-	 OGF8xYFOD2k+yWietodk9yeg1OPRrcnF7EdSjR89kmKP1gyLHczJEi4r0Xi1FBkS+m9Br
-	 Anz1vIhfOfQLWnYlxC1jXU6IPdLy0Y7DKBBdchOyuBBIbZBKV4q8RzAFY6lahPegKJ372
-	 304hbZxQQk2oyo+hobpscJbuz2giALc90AmNLamG+qz3NudBzmRKHn4tOyB7POnb2Jb/S
-	 XGuS/lFQU8zRM29yNyVG7uJWOJxS3ikieVYxi8WaJ7YOpV8Y7ixIfX4IKz1swJgk4yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
-	b=BX6BXigduMWSZyrFAvYSS7q+U1qvbzKbyPJ+WV1C5L79GR7jrhzkpN7OPceO5PUKM9j8
-	 3ijvPDoC8TqH3zLw9V2CauxZDtXoDxeuoO2hxrBJbDw9tdW1ITQc11wP/ymnuTAqywiHx
-	 6fSkN1VZW5Jxja/SUTzVMOoW6ovifUyPk6OFWNZuPEMRxLZ0hP6+B6f+iW5BEx82Wx6YN
-	 Sap7qL4D51kDBNfoA1OFlUXEZOcXlPlv/PRAq5FiS2wygk9AuyqsQhUl9+/2TODnmxf8r
-	 zbdMJO5ZNBhfAsQ/2xBR5599RTAfnAEHEhyPKFlsxVgv4UQ8HOretEI6SBXLkBIo8RQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heUK1nUy;
-	arc=none smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797105472;
+	b=KdcgqFakW0/ePDNwCOtKXOgo2UYXszNzMh+HaUAEj1rrG7cdpA2XLMr0cOxC2Je9dEKb
+	 NqnpeYHwXhKgbu7TYO3EZvritRVaQsB/o0s//kEYO3EnAxzEtTOWyeDgjlE4s19rSs8qJ
+	 1Nhz8TWAwdYDCjLMXCCF3W1UJGzuxg6hVMVR+q1soDN7nQX7uuMS/8+ne9iXGQpcAQs3k
+	 jUFU5IwRNiwUpKnj/qMRTgj8AOr4avs+oKXxQjOX3R5Gk1saECfB5fX5FxoktkKH5wN/T
+	 YXLyMCMdCN22Oe/L7MoGsi2ddNaffze45z6Aq+AvJPgubQKRW3FdTqrwOSpH/+HrXFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105472;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kvpen1OdlBBI3yJc+OkU/8jfLK4DYKsiXtfSqdP+Du0=;
+	b=iqdC7NMdkpd4oc3scNeSjHvdbVur6q3CepSg+ITLUvcKIAHCzNhcngZ6qWwlxgjKV4S6
+	 oH7tzXnBsZFYGFEEmY3fKMEw3TuRzPQqLSp3mKhN5mXaXSk0PdDQgdf8m7z8x81jHSSCA
+	 HLZBSXPf9ax2s6AKLYK4m/61fRaeFCoKrpg7Yys9Wyo9NqdZ/AysaBLFlmI2r8v8vZL58
+	 WgkIxoj8k+jRsYkDeRXOc3CECN8RIKrauChHxIl9l85/l3VbtKRmuVaxNxHbYVGpolSFf
+	 V1eyXBYpRxrV1egwwTaurPD+vsk9jgMLsa2/ep+QrwNKUlBYDT+hKa3Je+1Xm+4J6dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d42EkhB8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82861606A31D;
+	Sat, 12 Dec 2026 19:57:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d42EkhB8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797105472;
+	b=pysZDYcp3g3/YkZQyfgt7S5uYp3ORqhn6XAyeysXXxPGBlcp2RqJAwvQZrXsq1d+Z3z8
+	 kUXpLjm8+xW3OxQIKD7vUdXWHuiXi8uIuNq6pWnuYIyAAkaqLXab2G2x4cSiO/g3XPVMe
+	 +6Ei1jl6rS8tcwWz4p+JeW2Aodi2QchNyaovD4VhPhqNl3BxGQgkzFzo2mT4rH0MmCPNd
+	 uowR56tFN23lZ4T+CxicktblhKWyPNEa3OwPaD6Z9nLwuR/bUbjupm1GKGpdKYQIht0Xk
+	 grhRGOL+n3SHBzwD5QXifBk826nROO+WUElkr4oZYGVaQn6vV9T45MnP4DbOG5Vebdw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797105472;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kvpen1OdlBBI3yJc+OkU/8jfLK4DYKsiXtfSqdP+Du0=;
+	b=lHRGt6V6D6cLCkoLHvy9kkvk46SPnt6G95K/bf+YIPsiR+aAbbL5njJP3XmuRlfGJf2Y
+	 lAlozj+Lplpc4HzOZf9MKsTJ9kaLpuFTUcbwZjv76rS5F3+VDcPKmg4OhB6DuNtH0VdLh
+	 HLMxW6Zv30OogKEjmdoUsBQ4EAIIFk/bwI7ZEd/0074KIMKt2dYaS0bRaT7IscUsNSpnT
+	 5KNYnuB5BzKgY7aoyONNYswf7PcUJd/vw3xEbU9qkqywY6YuGiJFImn2I1Yh/w8Jngh4S
+	 RYf7zxxQvMRnO5GqZkab+/PcZND/gN9u6fEyR0fO2Cc2mdpTH6SIVorQSlbpHRctHKg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3167E606A327
-	for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 15:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3167E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heUK1nUy
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3974c774fso1465522e87.3
-        for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 07:32:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797089561; x=1797694361; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
-        b=heUK1nUy07qSKaeBc1FgyISmx0iQxWXku5lcfc8vqfVz+mhTNiDtQvoP4J29SuJgVi
-         UfeZg6MY4TzGb4znr1zbBTn69WqYSGcCoppySpj4TW7cxOajS4u2eTTmHugmTJpR+Kop
-         6h0QuBblZe3BxMqhdicw1kecXacLhQd13pc0oG0+1RubWDgqaDpRnog9HK8ArDiD/dMP
-         w9Vkrt4Wik42bccD8PaC8SogUPof/17u/jcNJ4BlwOl3qfrYuticneZugupo0nJ7K0Aq
-         LQcUOpL2kNfSlIBaFXEKWrNNXyVdu7/p1bB5E3Ew8yf4+NFSK5wJ6IJOLwxjlrOxzaVC
-         KxjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797089561; x=1797694361;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
-        b=AYuT9caq8d3Urv0zhCmGYPOZczFfW6nBE18PJq8naz8tS2DMACIYFdJDq3d24t+qsw
-         ugFYrIILnEci8+gTWN94drpAnZiZ8JzyOv/XE9Dpmh/j9e1a3YBnFk5lFGVZQzVcI/T6
-         DJNawl1iIdezoEgVz9hkIzmgJooQm+TA6nq7SyQ83vvklc6PLe5aY9HaF7EXjs9MyDXi
-         mpCBvfK+JiId7FwvRyfpyzAUfUtbxmfx2Eyu1xrhmK0dPoBQkoPJ+qXeZtgfZQ1zasfP
-         34COmyqa740qQ04Y2BDX+6AGC7udUxzS7lHAUCLxCW9vBZOtGBA3WAxSyGBXobOVT1ly
-         GSvg==
-X-Forwarded-Encrypted: i=1; AL+hErG0oOFvzfD1uVvNIIEdfcxj36Lbgc//Y83931dHubQ5ML2Rphp9gta2kecf23/Kp05Eyd0ZAeMCAKU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvtzWlpEdYfjEzCnMaxjpRTdpqxnLrg8YJkzkipZGMx/iepPnP
-	uwjZtNgmDLjfweGBru28KlNIIWrN2BCMa/IQBsxssM1V42W6yI8BA1EP
-X-Gm-Gg: AZFdTZdOQ6jgzctsn8fV4hIeK1YVIYK8izXJjezpWcs6I0i4q5r9wnflB6KaYOaDh8a
-	pk7m7DzdwBnmmuB0RetCXElWH16btt4oo1Pl56LVRuXSumQ63hYhIb5sjQcqoTU+ZxZlBM1zkEI
-	xoAQU79MM+m46BgmXzVPAfkO39qAKosslGCvfioVe6mb+R+aHpH4JyoJXLkrVABQuTqAGXJhATi
-	FTH9zV+T4GVbBUkV2nt4yiqu6tNTcPSu31NwlOJFP1g/aUSukyI0ptRovZBfhzgg6H8JWrA1let
-	PIZQkAUV1OAppJsusNeW0ZNGS7oPa8ecL/MQyOV2cJjsC3v8lK+N5IxEMO98d8GmAHsclsV8j4s
-	j/qoc5X8tb7CJtvCatfplyTCG71zeYRuWifesLadvoVS1K0l6yMk9QYMZpktnEYiDBD1e99f+qC
-	PRjf5+FOn7g1fBnHlWT7wDmwX5SGSM77g8ozMi4++SW6YPGhpXyvG+p9InQUAYCFGXvIlQzIedW
-	laQue95achTMeZVzfUTltb+OESZbXKhl5SDbgMyIg46pnTykz9RTWnoOAZdWNFMb4b0tXXKsVwn
-	FRj2HL73o9Ldsd0HbIg1Wedeirbzr2DGwgwW3Q0bcqjUPjN6Ntz00pSSx98LVQ1eYHFEak9Hajh
-	6
-X-Received: by 2002:a05:6512:2c90:b0:5c3:9d02:116d with SMTP id 2adb3069b0e04-5c518484922mr318391e87.3.1797089561125;
-        Sat, 12 Dec 2026 07:32:41 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af8a5bfsm152131e87.18.2026.12.12.07.32.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:32:40 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>,
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
-In-Reply-To:
- <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
-References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
- <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
- <179685725722.364129.13176771017870447526.b4-review@b4>
- <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
-Date: Sat, 12 Dec 2026 18:32:09 +0300
-Message-ID: <179708952929.5.17479795124274054889.cs7542-pcie-enable@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.kernel.org (Postfix) with ESMTPS id 7140C1F00936;
+	Sat, 12 Dec 2026 19:57:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797105471;
+	bh=kvpen1OdlBBI3yJc+OkU/8jfLK4DYKsiXtfSqdP+Du0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=d42EkhB8IhK6/jyx4b2OJtxcNpvgLe894wiQDEmvA4rWeIgzNFv0lmIN0In5pIBdx
+	 HNq9KFOEqB6yEQF+oAopgQdS/aYvMxA0okA+LPZLPdTYQSwoFtvEUv2x61Nfk65X0P
+	 sFJD34vmq/zrOktGkJ7J0+U6LhHSXGikl90BZ3uCXbHp8oRIV6DmmiAi9hLjec4AyY
+	 edkK/QclCdzfY/BVVv2I72a1Sc2/4cIGrRUc4F4OyF966nM/DhUO+GVFBPmKb602nT
+	 Rm78PTTkZq/OxcJiSsSWJ+XYYl8Xs9MuZwHBJ68sa2v0YQT94WRUWzaLrLVSjFcCyI
+	 I+OraHRaEgdsg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BAB715303A;
+	Sat, 12 Dec 2026 19:57:50 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 19:57:50 +0000
+Subject: [PATCH] clk: sunxi-ng: h616: Lower the GPU bypass clock to 300 MHz
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -109,41 +82,88 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-h616-gpu1-clk1-300mhz-v1-1-782d4541f7a7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDuQiRCxVyldmDia0WolUZGKd
+ 2/U5Vv8v0PkIBzhme0QeJUo3zGBHhk4X40to9TJoJU2pEmjN2SwnRZC9+kJc6UG/0Nb5o01xEV
+ VE6R2CtzIdn1f79txsR27+ZzBcfwBwe/m+HkAAAA=
+X-Change-ID: 20261212-h616-gpu1-clk1-300mhz-b93fb61e7ad1
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797105470; l=2104;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=DbPtpNikmUw1deo4oqx3plT3CMf+6s/2ZSkll7arnq0=;
+ b=CILkSYiAchi8r03vPccQIjZ6W2DaOODZ6NWlXVyRIMrjgPRqLA1P453RuqxFMZjCxtcYpqFRL
+ VkwiTGYpD0NCRg6H+uSltR9CKSIhmnc1iIZ5rKl57405d/r4uJr0ROp
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Brian,
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-I tried your divider model on Almond+. Registering CPU and APB early
-and AXI at subsys_initcall time worked with the A9 timer. I'll keep
-the PCIe enables out of the initial clock series.
+Chen-Yu Tsai pointed out that the GPU runs from GPU_CLK1 while the GPU
+PLL changes rate. GPU_CLK1 is 400 MHz, so on a switch between the 306
+and 336 MHz operating points queued in sunxi/dt-for-7.5 the GPU briefly
+runs at 400 MHz on 0.81 V, where that table allows at most 336 MHz.
+No failure from this was seen in testing.
 
-For a follow-up, I measured serialized reads of the local root port
-ID (DBI) and wrapper status (APP) on all three ports. These are A9
-cycles per additional read including the interconnect and a DSB.
-The AXI ratios come from the firmware tables.
+Set the GPU_CLK1 divider to 4, for 300 MHz, below the lowest point.
 
-  CPU MHz   CPU/APB   CPU/AXI     DBI     APP
-      400         4         3    80.7   144.1
-      600         6         4    98.6   186.9
-      700         7         5   116.6   226.0
-      750         5         5   117.0   226.7
+Suggested-by: Chen-Yu Tsai <wens@kernel.org>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Tested on an Orange Pi Zero2: with the GPU held on GPU_CLK1 at 810 mV
+hot, 400 MHz for 1936 s and 300 MHz for 1924 s under dEQP-GLES3 gave
+no failures in either arm. The patch is OPP conformance only.
+Developed with Claude (Anthropic) as a coding assistant; I reviewed and tested it.
+---
+ drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The register path tracks AXI, but the enables also affect the link.
-In a RAM kernel at 750 MHz, with both Wi-Fi drivers unloaded and bus
-mastering disabled on both endpoints, I cleared GLOBAL_CONFIG bit 10
-or 12 for 180 us and restored it before reading any PCIe registers.
-I left PCIe2 (USB) enabled throughout.
+diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+index 8f53605eaafa..8a6d3ee52ce4 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
++++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+@@ -1164,7 +1164,7 @@ static struct ccu_mux_nb sun50i_h616_gpu_nb = {
+ 	.common		= &gpu0_clk.common,
+ 	.cm		= &gpu0_clk.mux,
+ 	.delay_us	= 1, /* manual doesn't really say */
+-	.bypass_index	= 1, /* GPU_CLK1@400MHz */
++	.bypass_index	= 1, /* GPU_CLK1@300MHz */
+ };
+ 
+ static struct ccu_pll_nb sun50i_h616_pll_gpu_nb = {
+@@ -1224,11 +1224,11 @@ static int sun50i_h616_ccu_probe(struct platform_device *pdev)
+ 	writel(val, reg + SUN50I_H616_PLL_AUDIO_REG);
+ 
+ 	/*
+-	 * Set the input-divider for the gpu1 clock to 3, to reach a safe 400 MHz.
++	 * Set the input-divider for the gpu1 clock to 4, to reach a safe 300 MHz.
+ 	 */
+ 	val = readl(reg + SUN50I_H616_GPU_CLK1_REG);
+ 	val &= ~GENMASK(1, 0);
+-	val |= 2;
++	val |= 3;
+ 	writel(val, reg + SUN50I_H616_GPU_CLK1_REG);
+ 
+ 	/*
 
-Over each 192 us observation window the selected port counted only
-2 incoming SKP ordered sets, versus 37 on the other Wi-Fi port. The
-selected ports counted 19 and 20 TS1s respectively, versus zero on
-the other port. On PCIe0 I caught Recovery.RcvrLock with rdlh_link_up
-still set. I stopped the test there. The subsequent reboot stalled
-and I had to power-cycle the board.
+---
+base-commit: b5bf2acdefc53631921a0877243bc2c9bf18143e
+change-id: 20261212-h616-gpu1-clk1-300mhz-b93fb61e7ad1
 
-I can't tell whether each enable gates several clocks or the AXI
-latency comes from the interconnect alone. Is there a way you would
-recommend representing this control in CCF without claiming an
-unverified parent or rate?
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
-Thanks,
-Fil
+
