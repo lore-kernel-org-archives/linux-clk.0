@@ -1,106 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797030934;
-	b=4do/98nZPRXKM8lgbgn3Q3s/Sf0axWpz+aiQTdgTVzOZrF3qFOsjMXNS2JeXIY6zAE6K
-	 aZ82Pz6UVs5ltNzpXa+mniAnyFFf1MoaJhQ9vCkYc1WA7bbkwfOIRpjrbMToXn+zY4XNQ
-	 kZxa8nNQ0OvV6ZNujDcoTB4ye7C2kDAe9SQi0pVjpMTz2sXaGmb+2UxVQOcaAqNtIjE+N
-	 v8EvNXzgReuSnwT1x0S+3JjQsIcE0tGuZUx1FCYGUdEuWlw+fijpw5RbDx29WT7COPWAn
-	 MDKKklCYn4ORVVvRGWFhbbZtRskDKzVUUBj5XPhRJ5q0Be0egWycOfR2JnxWdEssfQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030934;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797034735;
+	b=LwYRRbT6ufjQ/gNaYVTeaTl/6RUz5yghPBssInUWR9SUnzBDmo2y/2JXkey9h5BUFiVs
+	 LWgyHp/FUvoF5UtZf9oxjmkD3Gvr/P1YiwNqTrUwh0mqPcQioZh5ROb1LSfQxEgUUi8Fm
+	 vY1i4xTeXY0+D0LyvdN+frD0vY2QaBDGYRnJK7LbmSby26NfRIuZZ+n6QCauy18sC7nsK
+	 JvQhcEZLf5tprYVDZZYTA7Tu5+jU1ztowOZB5YBG0eyOTNLkdhD5oE/xD/dUUIMrb/6XS
+	 qPo1kcHSQPe2wyt6nG621vB28ojvawbkQdM9ZpQMG0tTWWS4ZBq2qBhUQyzNqCeSwKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034735;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=labxJfMupURhhpEfyzLCsyNhQGa4Bj1EKaj835OZ5J8=;
-	b=EPWHWrcq9frZ6F4JdwL9J6Sl39MHw8VN3HBoFT/eUOqLUA7urHYlJFq3luo9TFvHlZSk
-	 AN+4urH2fC2u1jbeCv3PJrVK5Av8FAvtEdRU5/+bHa6dr+2oepTZgIAr893cL8nKZ89go
-	 tzI8NC+vrSo92x6i1itBk63VNCuoxOzl/fwg0rYJQ8vzq4QAS3MMBBXuwfc5AA7hv3lqm
-	 2uY0ZEijMXGlfghRUHvnmRwZiEg7cn3R4CvYjcOC6xGKwhcIh4KFWDdVXQrJOLPUeFlJN
-	 uvOA+3EljAGsZqUarlV7synsUPRLyqhQf6yljmsEqCZLAvoGuX80PQRXPTIq4yi6rDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="V/pD3KYm";
-	arc=fail smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=hOx+dM1+/U8TZbktRgg1wL5nTUJ8R8/4fwklhYIWtvc=;
+	b=tUDFbcgwk/EPw7PRyLZnpnK6u/+CcdTNdtNoaTBKM8aGyFK9x7O9Pc/KLgJaJ7gquq9X
+	 cZNkMFISeZRtb7+3u6MBgQvN6xqYJ6BhRp+hemRKbcsoPLIiYSDZ1qIeyisSJ1FbAmJX5
+	 Ri6Tmq+/2KfQQgYX90OkF197il+E2hm80zMvVz8pTSBryeeJs01pcAZb+agXnnuR4L0Kn
+	 hArHeOSVcuNkWLZMlHoWaehz0lVCSsYtlBoYU1zNBOXdlQhAcqXy9vrmfravP4q7MYT7V
+	 uyI9CatK8JMygjFL0NsmKnVzArVSe6TlN6UkuYh4HuVfje5HeHfiGMQjw1ChqtcI9cA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QzMwY82Z;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F1C606A31A
-	for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 23:15:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8F1C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F083606A31D
+	for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 00:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F083606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/pD3KYm
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f037bc348dso11921645ad.0
-        for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 15:15:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797030933; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZI235CZcNfov86wJOam2NMlhh9rouVOOrZ0EPlW8jB1Sy5w6jE1uYaCdoMEo4Sw5mY
-         YhGOMU/TP2cvwLtcJsiefdAYp7K2+/PXUW1K0Ov80VBPX8mi/8/oKXxdyTYfh3YBKWf/
-         6IDEcRE8m1ZiM5ADL5nCWd8ataGTPQ1gzZJn4agkqkqlnNTZjVNgf23XF3hz3EWrfyTv
-         2HrR1wAMdXifJWjOXbDhxzlS7hX94++Me346ZVtqBQdkXBAsQ6wxe86LPpy+KyUPx5ug
-         YyE8CsxdgulL2+JiFxp+Vw6Ej+VgD90qtT9Mphc31WrhKK4zBCkvF2/dEXb3jaI/NATL
-         HfEg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=labxJfMupURhhpEfyzLCsyNhQGa4Bj1EKaj835OZ5J8=;
-        fh=2VELt6OBoN8AElETXaMDHQRyfgWohTBE0O5yhxIEVqo=;
-        b=KwF6d/YtDh3M/gG+f5TCO3hsEY8C5/xTEw0Fbi2TpYJiUtIFaHYA/daHow5Kd9cJld
-         qUyP+WWYyHbptVWOlVhKtbnNYOIjHcr79AfW4ywo527lGfQ5DCZc0vGR7auzVSgXXyND
-         iNmwrFqGCISocSD/rI7Ibdu+y1WXLLquLmupjHXwPocQW1744W49ECr+4+SxfkUOQIYO
-         /Db/46W8lI6JxjHG6G2MxH8BSLfZeVlLSCe06JbXlTOjXJ0O5vSlITKUtTKx6D+5rE6z
-         Jz5lEIrhFC59/YXbl1NCE0pkJI+HoLwiKkxSUk2V/xE9dwB9padhMQ02g6Loqy82YGe2
-         EjPA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QzMwY82Z
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2761c69fbso2152440c88.0
+        for <linux-clk@vger.kernel.org>; Fri, 11 Dec 2026 16:18:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797030933; x=1797635733; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=labxJfMupURhhpEfyzLCsyNhQGa4Bj1EKaj835OZ5J8=;
-        b=V/pD3KYmh/CJg/R2BEFTOEwWvKCL1BXe432xd+Kvryfws94/NRH35duqoAgw2uBHOy
-         vrfww7UUPo4b9e8jKkb8Q59Zr2PUn/zx8wf/d+quMbZNSpZ4Fn7Mhvm53cMqqqRB1xr4
-         FUbqwRZjcN7qLAiLih3KCLt+r6gOabsbFRwsYo6jkiprT+gnYuyEARgenuhJJMC5IexQ
-         d3D2ZeeJgzmlzvfYdFfbX5caZTJI6ZI4kSVFpYIk82HGJ5g/TvAg/RqD9SaCmA4B+1wI
-         clqvoQxPRdmgsIvzQkucq+9iFRHZd94kKws0Obw5Nrlu4PaYiLbWMq+X0lsVcEaOS+Gg
-         Ew3g==
+        d=chromium.org; s=google; t=1797034734; x=1797639534; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hOx+dM1+/U8TZbktRgg1wL5nTUJ8R8/4fwklhYIWtvc=;
+        b=QzMwY82Z2i1mf5QFZAwYHTrAhIVrgh1iskwpuynXBgHxKwjeejwUpzcDGjex0oijyD
+         CSw9VClZEoM4IqIoaJsR2v81z4H03yBOl8e1tWS9QytKWkX16TQWN1io6sFdyYks3rUM
+         wXZBbCbAuI4AitpM3WdYR7lw9qBDpFwUUVD5w=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797030933; x=1797635733;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=labxJfMupURhhpEfyzLCsyNhQGa4Bj1EKaj835OZ5J8=;
-        b=uv6Z8lU8fWmq2d2yLuctVfhJnrBsO+ZmuhIk+kI3ird6zVRrBEp4RAZWJDICZ/1Z4l
-         tkPejpi5Yj+Osa7CC6rJqPo75hx2ZPe6S9MSoGSuibV8ANLUkWRK3xPHP0Ijd5TpQVld
-         TlSxZn+2i+z2o9BvMKJbr4zt5vIK3oUR/755TzmaaU41JdoeIf+jecNPibnzHg2L4D6m
-         nkwHn7r6w8JnBo/Nc3A6MtsXsXXRy6HnZp55U+xrM1guCGhp1rejlfzFDv6ArKnjZsr8
-         hPeM7VYrFJvUOI5UikZ+jk07wwCV3MdGiBohUrWi7A88nb/zBSeSY1WiHBzeDDNWAQh2
-         qUdw==
-X-Forwarded-Encrypted: i=1; AL+hErF6rLgr5RqJQlsCmw3Uz7hCiCMexLZ3IAaY7du6OgEw4ycVPdvBEBIZkVleoKgfBNKOeFBsQwG9TKk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbpnZL+kqgWEoGNfUqaKVA7HpxQ7auFXE7WrcVkZqNajYKqeZW
-	mI9wBjZdXWr1GL4zuZR45Poyr0pArUxqj5XSaVbvJq5HB9WNo38/3LxgJFRXHJRyRf6D4sni7Nd
-	C3jVjOAkcp/4unHi5lczPUEd8QWxr5vE=
-X-Gm-Gg: AZFdTZe30LsNc/JKWeVXySo7sQ6vpVeO//0rpISDrmqhwES8go1PsVm6curxGA2gS5e
-	IDqd+RS5vw9yY4E1bdZiQp0wxsKTkcGSVxnCa6HOAhqArdqSJF1zpi4qYfFF61ykILPLRCkLvbD
-	azSQGdvvmtaIIbmNHN7xeMiltuuRjCdU1BALHGaoMPFBbmNvnnu412Uajow5LEzvuCDjrY+wD0r
-	TwPmbY193v+U6h8Gcq3/HX+0i/w86FXnrzsUtiV3wBW4AiGBMaqb5fFqCTvTFipREQqOuxSHPQd
-	XLh67vYFKlL66LtV0yIlQDsPVib9VkQDm290jZJJs7j6BVFtZlhfowQTFJiu97n+CX/1XnTqF+i
-	qeVBIYdE6bkjPI+oYCAFgKFe4czXd/GbuHUeC3RjMzNiEfwUX4S6O3tHotGxCGlmhJr6JaMykdX
-	ig22QwIWXR3eq4dOPvQ2RhQTojlAewsOnZa+eQH+rNAtUUsTLgsTrAt9Sm+GJF5gqE/19VejMEm
-	ncA541cgj1WshNtxosZNy0uFPU/MQSh9bJTeXqwCXbI2jjEQtHn3DTMWjoGgrjpSoIs2063wa3E
-	KPEBPjpJOKtZHit6KooTjLWQBwwgYMlN7app5a1o
-X-Received: by 2002:a17:903:985:b0:2f0:313b:3fa0 with SMTP id
- d9443c01a7336-2f49f55aa3amr1046255ad.45.1797030932978; Fri, 11 Dec 2026
- 15:15:32 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 11 Dec 2026 23:15:31 +0000
-In-Reply-To: <90e24f40-92dc-45e9-9759-286e476ad093@oss.qualcomm.com>
-References: <20261110173354.41274-1-jesse.casco@gmail.com> <90e24f40-92dc-45e9-9759-286e476ad093@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1797034734; x=1797639534;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hOx+dM1+/U8TZbktRgg1wL5nTUJ8R8/4fwklhYIWtvc=;
+        b=KKyImxb19ez1uuxRnW9Gdg5M02wyzJR3PKDpTlF7ZYsbjZUg9t93JDZ+RBP47bsAbB
+         jnM/vpwtTLxa2hoUVgINgwEjRHxd30IcsQeSX/Gjt05Vn9iJWsjJWfWXEkuPti3i1eyO
+         MM2bLJvmvYKkvuJyDlRYoHyHHkSvfYKjKwsuNwIw1IRGSVM11QjcwWM32eBT0uWbOGaH
+         OUCpTbMHTZoO1yu/rTLVg1coy2t192KH1C8PFN+wTd/StQXWF5ztXFKNqTsC6sY6Vntf
+         c8eiLJ4bFgMeCkWVFMfdz5WtYyhpIyypuydJ2QNoCpgMkABDGOwiWkiigApu09eVLkLv
+         IGPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLvp1RLO6ehVImEmHN66iJrgNTaQ3q/QzLuAb6wjKdZt0BYcRQxGuNd0LYofrNadztG3o+2g3/j8M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QPVfW+cf9htc3dS+31Vzla9BVCT0srGhwbAqm29b6XQBDY06Y
+	gXkeVekdV8wajgKNPn32xMTVFdv4zMMb7oRHrpYlF0x3saacZhXrPd9g4NnD027wEw==
+X-Gm-Gg: AZFdTZdYHSMwsbEEy4eayo89SiZKP6Ur+MLKgZ5vjQxWIQSQyxqrCdP3NLFzXIyP/ZY
+	Vr2mSwMilcAmg2X3Rrg+5cBI72935HyP2FxiSoS/9osbVWgZjRx/RyPxa4mdNjbo3fHc1+IBsAk
+	yy7EbAAkxGbZeMkf0jP3eHbOIUfHGIcB62zOg89DlxMj2IbRjXMwuDnFq4lmN9g2sI/t7CuhdpZ
+	JcG5HTrjVCVhQEgtzrd2weBqWDnkbxOhVxoaqjvqrzNLu54LkHbQrYgooGWhFLANAXd0J54JFnD
+	0gsSgAoT16ftH/2YX80AWq1YtQ/Ke/W4PJ7ozG0D3RRes7d7Ccha+MhLLnKxo5oajnVzT1P3Wtx
+	6BAIKqIOKAMbn5WMtUViSoeYO0gLObL5woeIyKP09Vn9mGhF9/k9c1Jr03OXmf64ytSW9gxsIw0
+	T2neq7+ugvG2GBsIzu3izrweddBLRuLkMzb0MaQA6paaAniKsmaLdo7eOcFtsnEUeOgzHuDKKr4
+	IkB7OUEqUlDZQUEzQYsmIizlbJAMK8aR8257gKTAb7RpAoE7jPhmNtEZUv1Js5kbDH8lwtSvRoa
+	fUDvSdzyfg6YOrc/BMCvxpH+6PxqdLdzDZzJUdAJ6W3ccqaw0P1FnUE97sg1c0sF0HN0/kTwgKM
+	dX/9HugbGVGuFBQ==
+X-Received: by 2002:a05:701b:2406:b0:1b2:559b:67ed with SMTP id a92af1059eb24-1b621bd190emr256146c88.26.1797034734065;
+        Fri, 11 Dec 2026 16:18:54 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:216c:74e7:c388:89e3])
+        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b622068077sm707194c88.2.2026.12.11.16.18.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 16:18:53 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:18:51 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Radu Rendec <radu@rendec.net>,
+	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
+	linux-clk@vger.kernel.org, Douglas Anderson <dianders@chromium.org>,
+	devicetree@vger.kernel.org, linux-pm@vger.kernel.org,
+	Mariano Marciello <mmarciello@google.com>,
+	google-soc@lists.linux.dev
+Subject: Re: [PATCH v2 3/9] pmdomain: google: Add CPM power-domain driver
+Message-ID: <axyS6z5thLT99u0h@google.com>
+References: <20261125000349.3385325-1-briannorris@chromium.org>
+ <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
+ <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
+ <axsFEJe0WMpfkRtH@google.com>
+ <CAPx+jO_n4JfHynP982fyUNq32m=HFnzo-6biweDZtCnkPWqc8w@mail.gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -110,23 +113,278 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jesse Casco <jesse.casco@gmail.com>
-Date: Fri, 11 Dec 2026 23:15:31 +0000
-X-Gm-Features: Aa3M54rM_6qSaJ2e-tTnTsxdrHY6nZWefxKdich89XKvG7qHL_bsfR3YPvtPb34
-Message-ID: <CAEaxeoQz1XGU3QUsPyYiS2XwsVcwfGtnvP_8FCTOnYya=6RJgg@mail.gmail.com>
-Subject: Re: [PATCH] clk: qcom: gdsc: unwind power domains when registration fails
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Jesse Casco <jesse.casco@gmail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Herman van Hazendonk <github.com@herrie.org>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-arm-msm@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPx+jO_n4JfHynP982fyUNq32m=HFnzo-6biweDZtCnkPWqc8w@mail.gmail.com>
 
-On Fri, Dec 11, 2026 at 05:05:02PM +0100, Konrad Dybcio wrote:
-> Do you think we could introduce a devm_pm_genpd_init() instead?
+Hi Ulf,
 
-Yes, though provider and subdomain removal still have to run ahead of
-pm_genpd_remove(), and a new pmdomain helper wouldn't be suitable for
-stable. Happy to send that as a follow-up if you want this fix in
-first, or I can spin a v2 with devm_pm_genpd_init() instead.
+On Fri, Dec 11, 2026 at 11:55:19AM +0100, Ulf Hansson wrote:
+> On Thu, Dec 10, 2026 at 9:01 PM Brian Norris <briannorris@chromium.org> wrote:
+> >
+> > Hi Ulf,
+> >
+> > On Thu, Dec 10, 2026 at 03:58:20PM +0100, Ulf Hansson wrote:
+> > > On Wed, Nov 25, 2026 at 1:07 AM Brian Norris <briannorris@chromium.org> wrote:
+> > > >
+> > > > The Central Power Manager (CPM) is a co-processor on the Google Tensor
+> > > > SoCs, as used on Pixel phones. Among other features, CPM manages most of
+> > > > the power domains on these SoCs. We talk to the CPM over a pair of
+> > > > mailboxes, and we hide many of these details beneath a
+> > > > cpm_send_message() API.
+> > > >
+> > > > Tensor SoCs consist of various regions called Subsystem Wrappers
+> > > > (SSWRP). SSWRPs and their sub-domains can be powered on and off by
+> > > > interfacing with the Local Power and Clock Manager (LPCM) associated
+> > > > with each SSWRP. Thus, the power-domain mapping tends to consist of a
+> > > > "LPCM ID" (the SSWRP) and a "subdomain ID", although the mappings are
+> > > > complicated enough we simply expose a single "power domain ID" in the
+> > > > device tree binding, and figure out the rest of the details by per-SoC
+> > > > tables.
+> > > >
+> > > > Most of the complexity in this driver is in the hardware tables, and the
+> > > > mappings between domains.
+> > > >
+> > > > Because it may be useful both for reviewers familiar with the downstream
+> > > > Linux support for these devices, or for future developers looking at
+> > > > adapting/improving/adding further features later on, it's worth noting
+> > > > some major deviations from the downstream drivers:
+> > > >
+> > > >  * Use auxiliary_bus. The whole CPM-interface structure was reworked for
+> > > >    upstream Linux, so rather than a bunch of DT nodes and platform
+> > > >    devices, most/all CPM services are simply instantiated as auxiliary
+> > > >    devices from the CPM driver, and share the same CPM DT node.
+> > > >
+> > > >  * As a corollary to the DT restructuring: we eliminate the use of
+> > > >    per-domain DT nodes. Downstream DTs would describe each power domain
+> > > >    as its own node (with #power-domain-cells = <0>), and a variety of
+> > > >    custom DT properties ("irq-safe", "always-on"). These are all encoded
+> > > >    in the driver's per-SoC tables instead, and devices simply use a
+> > > >    single cell (power domain ID) to refer to which domain they use.
+> > > >
+> > > >  * Use devm more heavily
+> > > >
+> > > >  * Drop 'no-auto-resume' feature. This was a Pixel optimization to avoid
+> > > >    excessive power-on latency during system resume. It required unsound
+> > > >    overrides to basic genpd functionality. I assume it should be
+> > > >    replaced by more aggressive use of direct-complete eventually.
+> > > >
+> > > >  * Drop CPM_LGA_LSIO_S_CLI_GPIO_IRQ_SAFE_ID,
+> > > >    CPM_LGA_LSIO_N_CLI_GPIO_IRQ_SAFE_ID, and
+> > > >    CPM_LGA_LSIO_E_CLI_GPIO_IRQ_SAFE_ID. They were not actually used
+> > > >    downstream.
+> > > >
+> > > >  * Drop debugfs test helpers
+> > > >
+> > > >  * Replace a downstream "GENPD_FLAG_ALWAYS_ON" (but only during system
+> > > >    suspend) feature with simply applying GENPD_FLAG_ACTIVE_WAKEUP to the
+> > > >    SSWRP_AOC domain. This domain is for an "Always On Compute" subsystem
+> > > >    on the SoC, but it also can be powered off temporarily for reset or
+> > > >    similar. Any drivers for this component should simply manage its
+> > > >    wakeup status properly, to ensure it stays "on" in the appropriate
+> > > >    system suspend states.
+> > > >
+> > > > Signed-off-by: Brian Norris <briannorris@chromium.org>
+> > > > ---
+> > > >
+> > > > Changes in v2:
+> > > >  * Move pmdomain per-SoC info from .h to .c file
+> > > >  * Remove custom pmdomain debugfs 'state' (get/set on/off) file
+> > > >  * Restructure pmdomain SoC tables for simplicity and readability
+> > > >  * adapt to cpm_* interface changes (devm_cpm_register_rx_callback(),
+> > > >    ...)
+> >
+> >
+> > > > diff --git a/drivers/pmdomain/google/cpm-power-lga.c b/drivers/pmdomain/google/cpm-power-lga.c
+> > > > new file mode 100644
+> > >
+> > > [...]
+> > >
+> > > > +static const struct cpm_power_domain_desc lga_pm_domains[] = {
+> > > > +       [PD_SSWRP_AOC] = {
+> > > > +               .name = "sswrp-aoc-pd",
+> > > > +               .type = CPM_PD_LPB,
+> > > > +               .lpb_id = LPB_ID_AOC,
+> > > > +               .flags = GENPD_FLAG_ACTIVE_WAKEUP,
+> > > > +               .on_at_init = true,
+> > > > +       },
+> > > > +       [PD_AOC_CORE] = {
+> > > > +               .name = "aoc-core-pd",
+> > > > +               .type = CPM_PD_LPCM,
+> > > > +               .lpcm_id = LPCM_GENPD_SSWRP_AOC,
+> > > > +               .subdomain_id = SUB_AOC_CORE,
+> > > > +               .on_at_init = true,
+> > > > +               .parent_id = PD_SSWRP_AOC,
+> > >
+> > > I think it's better to model the PM domain hierarchy properly with
+> > > separate PM domains/genpds.
+> >
+> > To be clear, I think I'm already doing this? See how cpm-power.c
+> > registers all domains (pm_genpd_init()) and then for those with
+> > .parent_id, locates the proper parent and calls
+> > pm_genpd_add_subdomain().
+> >
+> > > Moreover, we have generic power domain DT
+> > > bindings to use to describe parent/childs domains, I think it would be
+> > > better to use them rather than hard coding them here.
+> >
+> > May I ask: why? It feels like this complicates things (see below), and
+> > I'm not sure where it really reduces hard coding or makes things more
+> > flexible -- we need fairly large tables of fixed per-SoC details in
+> > either case, but now we need to split them across DT and driver, and
+> > avoid any mismatches.
+> >
+> > Is the main advantage in utilizing shared registration code (at the
+> > expense of a more complex DT binding)?
+> 
+> By describing them in DT, we can allow fw_devlink to see them and all
+> that comes with it.
+
+What are those benefits? Notably, I think you're not actually suggesting
+a new 'struct device' in here, and fw_devlink only operates at that
+level. So I don't think there are any new devlinks here that didn't
+already exist.
+
+> > > Please see the power-domains-child-ids DT property along with the
+> > > genpd of helper function of_genpd_add_child_ids().
+> >
+> > I'm not sure if I understand your full suggestion, so I'd like to map
+> > out what I'm interpreting, and see whether the implications make sense.
+> >
+> > For the DT: it currently looks like:
+> >
+> >         cpm: power-controller {
+> >                 compatible = "google,lga-cpm";
+> >                 #power-domain-cells = <1>;
+> >                 #clock-cells = <1>;
+> >                 ...
+> >                 // potentially future additions, where CPM may control
+> >                 // an external PMIC or other components:
+> >                 pmic {
+> >                         ...
+> >                         regulators { ... };
+> >                         ...
+> >                 };
+> >         };
+> >
+> > I think you're essentially requesting:
+> >
+> >         cpm: system-controller {
+> >                 compatible = "google,lga-cpm";
+> >                 #clock-cells = <1>;
+> >                 ...
+> >                 cpm_pd: power-controller {
+> >                         // does this need its own 'compatible' ?
+> >
+> >                         #power-domain-cells = <1>;
+> >                         power-domains = <&cpm_pd PD_SSWRP_AOC>, /* ~21 more entries */ ...;
+> >                         power-domains-child-ids = <PD_AOC_CORE>, /* ~21 more entries */ ...;
+> >                 };
+> 
+> No, this looks awkward. The node has a cyclic dependency to itself.
+
+Notably, the only current DTS user (commit d6ee7c681427 ("ARM: dts:
+ux500: Add power domains"), in linux-next) also has cyclic
+dependencies...
+
+> Instead, the "cpm: system-controller" is probably the correct place to
+> specify the parent domain with a #power-domain-cells = <1>.
+> 
+> Then for the child power domains, a child node in DT should be used.
+> Along the lines of:
+> 
+> cpm_pd_child: power-controller {
+>       #power-domain-cells = <1>;
+>       power-domains = <&cpm PD_SSWRP_AOC>, /* ~21 more entries */ ...;
+>       power-domains-child-ids = <PD_AOC_CORE>, /* ~21 more entries */ ...;
+> };
+
+Hmm, I'm still not sure how that one will turn out. The hierarchy here
+is up to 4 levels deep, so that's a lot of new artificial
+power-controller nodes. And it means my genpd driver now has to
+dynamically walk its descendants to create a bunch of providers.
+
+And it again makes it even harder for the clock driver to find the
+correct power controller node. (Or, perhaps I'm doing it all wrong in
+patch 4?)
+
+All in all, it feels like power-domains-child-ids is most relevant for a
+cross-provider hierarchy, and not necessarily for an intra-provider
+hierarchy.
+
+> >
+> >                 // potentially future additions, where CPM may control
+> >                 // an external PMIC or other components:
+> >                 pmic {
+> >                         ...
+> >                 };
+> >         };
+> >
+> > Notably, this requires a new node because I do not want 'cpm' to have
+> > its own 'power-domains' property -- doing so would create ambiguity for
+> > the other functions within this multi-device (i.e., it would appear to
+> > be describing domains that should also attach to the clock controller,
+> > reset controller, irqchip, ...).
+> 
+> Not sure what the problem is with that. We have plenty of cases where
+> a device node represents a provider of multiple types (clks,
+> power-domain, reset, etc).
+
+I was specifically talking about the 'power-domains' property, as placed
+on the same node as the clock controller.
+
+In such a case auxiliary_bus_probe() -> dev_pm_domain_attach() would
+(try to) attach those domains to all of the above devices, which is
+semantically wrong (even though it will fail, as there is likely more
+than 1 domain entry).
+
+But I see you were suggesting inventing new DT nodes for these
+sub-power-controllers. So that concern is not relevant.
+
+> In many of those case, it also make sense to spin of an auxiliary
+> device/driver per provider type from the parent platform driver.
+> Except that it makes sense from high level point of view, it also
+> allows us to put the clock driver in the clock subsystem and the
+> power-domain driver in pmdomain subsystem, for example. You should
+> probably do that here as well, if it makes sense of course.
+
+To be clear, this series already uses auxiliary devices for its genpd
+provider, clock, irqchip, and reset drivers.
+
+> > Is this structure what you're looking for?
+> >
+> > If so:
+> >
+> > This adds a little complication to clock handling. CPM clocks have a
+> > dependency on power domains. This is easily expressed today, where
+> > clocks come from the same 'cpm' node and can simply look up their known
+> > firmware-ID -> PD-ID mapping directly on the same node. Now, they need
+> > to find the 'cpm_pd' subnode for this. Doable, but would require
+> > teaching multiple drivers to memorize the 'power-controller' subnode
+> > name or some similar scheme. Is this what you'd like to see?
+
+I don't think you addressed this point. Specifically, see
+cpm_clk_attach_pd() in patch 4. This is much more difficult to do with
+your suggested DT structure.
+
+Brian
+
+> > (Or alternatives that seem worse: expose each clock as its own node,
+> > solely to attach 'power-domains' properties to them.)
+> >
+> > For of_genpd_add_child_ids(): because these will be self-referential /
+> > intra-provider children, it requires that we expose PDs
+> > (of_genpd_add_provider_onecell()) before linking the parents properly
+> > (of_genpd_add_child_ids()). That seems dangerous, and a regression from
+> > the current driver proposal. (We could possibly special-case
+> > 'parent_args.np == np', but this gets messy if you start assuming
+> > genpd_xlate_onecell()... If I'm going this route, I'll see if I can fix
+> > this.)
+> >
+> > Let me know your thoughts, and I can try to prep v3.
+> 
+> See above.
+> 
+> Kind regards
+> Uffe
