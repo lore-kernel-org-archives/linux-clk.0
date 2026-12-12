@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108910;
-	b=VphIp1byKQ3ZwUT+cSxjhKJ/duIvTJIdnFxDt0Esr3MvCKJVCn4uikW4P98NgNS2y2Cb
-	 ktqbZcKthK0V6Pp6cEwhoDHs72XiWalBGvRr6WXCoqs1BArHRMlzv0g+y6ugxkFVunEZU
-	 zNCVWzNoeKe1+f5U6sfm5z0GhBCV8Y99j3FjgzN6E7XhnksqgF6tsfWDI0Lq+kjoXWkoV
-	 UKLCI8qfweNHOKA/sLrPk41Eoe6/2LeN4+5ONbWUFq0mD7/9QyUI2ZyGOA39kPXn/yKQM
-	 8mKyuYmPuwRUrLQnwyNtgKWTKpCg0AAiyZ1FLZQbB4Eri5Yv1fGmlDDrnPyql2/U/iw==
+	t=1797109012;
+	b=yhuDHvBjIHrUiDvEl9Yi0m/+Rp9kV6aeY2ajc654stG+x1876p3NaXsdj71Zj3fYFdxt
+	 f7Pqu7d16IuMXCAE3WSyjgMmdhzG3w/YKZfgVcMMU+DakP8/xXWWanOUNIrMz096ZLuZi
+	 Q5hDcntJ1ZlfrwjnfAaPyPAWNDmKZpCXA1mK9vlGGdHaIE6yWbUmwvwzt/zCRF5Pc2LDC
+	 0ZGVTBeAdtIcd8JP2/Pz9PfrZFjcf25mgmvbhYVf5A2gzbgFymO35Y0jeEBO/REhzQJUW
+	 BdKkTP4S/iitQL3tuAgf5h9n8fmQfdP/o0lvt70e75WLF/ezVrsIDyO7UqOZTMt/iCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797109012;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oVSBOKVzyKZde/LZjscplw1mijFmzXP5SSm52VetRJU=;
-	b=GpdU4pYC4lV+GhJ9oh2OjiG5TCN+IdcLv15jOgqJynv3oRKpBBQWCTafvkuy4VdrLiyR
-	 RwcWxuw6+dGyDopP84tjcSkoqOaiokNXZnLmnN+5xjxblwTX0VjTolWrW8tMDZBuADonF
-	 1x3FuvLI8e/7F10hnUmSh5cZFeaFvibjvyE8F3p/sywZpILq4u3sVLua+NyayUiUpubGL
-	 fODig4Yu0+6OTB2eBmp3sodNLHA1GloAt2i+fR6yDNQPNF5VMAKbw2inkNsyQ/5AInNXo
-	 lb93tY1Z2Xyrap7av34nbUUcjfdBhQZmQ//QzoSLxEvPVZOmcN5LCrfMqMh+o/aUsww==
+	bh=6+aqLyHW2X3T28/O6s/ukL49rc3hxPbJiP0MzLvQEPg=;
+	b=fG6UL+7rg5JXHxTHynB7gOljOaIx3JW7n6ZGf+6kyN0zJWW3rrpu1qieGVghKoA+701w
+	 /S1jXB/L+kjdfrbSGugZuNfXKafatxXgwlAbECx/qGfhFwZ46FFejjkOLPQx2VCxjJ7SF
+	 otMMEeZeLNOrDXZDlXiI1f44VWxzRYD29EXWSHyFkPwofcMOMuzkRQKQtN3VVjTcsJiOd
+	 w11q8UfXQRZUC/LjeUlvfZnkSDUqPKCEBnTaPwLvSginZZTMbP8ahcToUTPrg16JCvB6N
+	 gRVvPAjSbrYtwgDSMKXIKHFWCBNT9Yogev9OjCuGkvCX2YNbEpskZDGYIK8Znqvn27g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC8ZSqEq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CD/fScNQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2336606A31D;
-	Sat, 12 Dec 2026 20:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD6E606A31A;
+	Sat, 12 Dec 2026 20:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC8ZSqEq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DD41F01562;
-	Sat, 12 Dec 2026 20:55:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD/fScNQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6961F00936;
+	Sat, 12 Dec 2026 20:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797108909;
-	bh=oVSBOKVzyKZde/LZjscplw1mijFmzXP5SSm52VetRJU=;
+	s=k20260515; t=1797109012;
+	bh=6+aqLyHW2X3T28/O6s/ukL49rc3hxPbJiP0MzLvQEPg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DC8ZSqEqZN1+HMG5dELHj8l5+VDv8iAt+hDJ2Dla4AAi027FwnpGFcycKlYxy9JFd
-	 itWGkBj/Zl5rMKI85apJP9OXpVObtokCYQ9NYCXWhGH8KRede28NKmD5NXfXCiY5md
-	 5kpg60ilsFtb3q68gYT8ips0MgGBfxxBPiNIfzR+Tmwo5u0vdst3OxBKEPlAkwxeuU
-	 Tgb7hE4u1Ku0xprTTC49LVBjTaETGzYQxJrQXNnVBexqu8KbbfLHWYRNXaEOde4E/1
-	 kkR0ygOQT4v7My1RJF2CP5B5ySrz4Oelo1rDPmeDo3uvczCKUhCZaX5XX9AmmzAPyl
-	 M145e/Ob8syYw==
-Message-ID: <sashiko-outbox-266003@kernel.org>
+	b=CD/fScNQl8xGBZjuUCHdG4XPV/7ZF5qPnfkDjcpdb2s2IuvzbcfN5viwwCeUkAWAD
+	 uGZCUutY3U1MCEjZd9dnk2pfN3PQooVrY7P0lEuqix8SsBLs2Hetu0kh27rn/RDNfO
+	 HA1JzMb5QydZUgwdw+hYwpEknpVriUeF/sFBDxrwiVVKXCzKNaKcn9em2rEkgMXGi0
+	 60vAPdgDmHCEIscM0pYIRetrlNS5CmZST7sSbYMzJnjcGcsfu6hKmur+AdxFsiAwhq
+	 g31GaT/Ukm2UDWKwCseDXzVS5fKY+TqivHd7dmdpe6dJDEQoU5HTRncOvw2ooVy9PU
+	 mhXwVWpN+yS5w==
+Message-ID: <sashiko-outbox-266004@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC/RFT v2 09/18] clk: meson: pll: add optional
- prepare_lock callback
+Subject: Re: [PATCH RFC/RFT v2 07/18] clk: meson: pll: avoid infinite
+ recursion when rolling back rate
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
 Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261212-aml_pll_clock-v2-9-e23b60e8a3d8@aliel.fr>
+In-Reply-To: <20261212-aml_pll_clock-v2-7-e23b60e8a3d8@aliel.fr>
 References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-9-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-7-e23b60e8a3d8@aliel.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,68 +61,83 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 20:55:08 +0000
+Date: Sat, 12 Dec 2026 20:56:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] clk: meson: pll: prepare_lock() omitted from
-  meson_clk_pll_enable()
-- [Low] clk: meson: pll: commit message contradicts
-  __meson_clk_pll_set_rate()
+- [Low] clk: meson: pll: missing Fixes trailer on recursion bug fix
+- [Low] clk: meson: pll: inconsistent pr_warn/pr_err and silent rollback
+  error
 --
 
-commit 8d893a0dc7c95a00e1f6303918698f633c11718b
+commit bcc54027d63f41d7bc80870f080794d461461c69
 Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-clk: meson: pll: add optional prepare_lock callback
-
-This commit adds an optional prepare_lock() callback to struct
-meson_clk_pll_data and invokes it from __meson_clk_pll_set_rate() after
-programming the multiplier and fractional parameters.
-
-> Add an optional prepare_lock() callback to struct meson_clk_pll_data,
-> invoked in meson_clk_pll_set_rate() right after programming m, n and
-> frac, and before enabling/locking the PLL.
+> clk: meson: pll: avoid infinite recursion when rolling back rate
+>
+> When the PLL fails to lock after a rate change, meson_clk_pll_set_rate()
+> tries to restore the old rate by calling itself. If the PLL cannot lock
+> on the old rate either, this recurses indefinitely, as noted by the
+> existing FIXME.
+>
+> Remove the part of the FIXME about infinite recursion
+>
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
 [Severity: Low]
-Is this description accurate?  Neither struct meson_clk_pll_data nor
-__meson_clk_pll_set_rate() has an n parameter (only m, frac, and
-frac_mode are programmed), and prepare_lock() is called before the
-!enabled early return so it also runs when the PLL stays stopped.
+This fixes an infinite recursion bug in meson_clk_pll_set_rate().  Should
+this include:
+
+  Fixes: 7a29a869434e ("clk: meson: Add support for Meson clock controller")
 
 > diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-> index 27baf9d23fed4..425a63026b7b6 100644
+> index 2caca36f71052..27baf9d23fed4 100644
 > --- a/drivers/clk/meson/clk-pll.c
 > +++ b/drivers/clk/meson/clk-pll.c
-> @@ -496,6 +496,9 @@ static int __meson_clk_pll_set_rate(struct clk_hw *hw=
+
+[ ... ]
+
+> @@ -501,20 +502,31 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw=
 , unsigned long rate,
->  			meson_parm_write(clk->map, &pll->frac_mode, !!frac);
->  	}
 > =20
-> +	if (pll->prepare_lock)
-> +		pll->prepare_lock(clk, m, frac);
+>  	ret =3D meson_clk_pll_enable(hw);
+>  	if (ret) {
+> -		pr_warn("%s: pll %s didn't lock, trying to set old rate %lu\n",
+> -			__func__, clk_hw_get_name(hw), old_rate);
+> -		/*
+> -		 * FIXME: Do we really need/want this HACK ?
+> -		 * It looks unsafe. what happens if the clock gets into a
+> -		 * broken state and we can't lock back on the old_rate ? Looks
+> -		 * like an infinite recursion is possible
+> -		 */
+> -		meson_clk_pll_set_rate(hw, old_rate, parent_rate);
+> +		if (try_rollback)
+> +			pr_warn("%s: pll %s didn't lock with rate %lu\n",
+> +				__func__, clk_hw_get_name(hw), rate);
+> +		else
+> +			pr_err("%s: pll %s didn't lock with rate %lu\n",
+> +				__func__, clk_hw_get_name(hw), rate);
 > +
->  	/* If the pll is stopped, bail out now */
->  	if (!enabled)
->  		return 0;
+> +		/* FIXME: Do we really need/want this HACK ? */
+> +		if (try_rollback && old_rate) {
+> +			pr_warn("%s: trying to restore old rate %lu\n",
+> +				__func__, old_rate);
+> +			__meson_clk_pll_set_rate(hw, old_rate, parent_rate,
+> +						 false);
+> +		}
+>  	}
 
-[Severity: Medium]
-Can meson_clk_pll_enable() lock the PLL without prepare_lock() ever
-running?
+[Severity: Low]
+Should the pr_warn/pr_err check match the rollback condition
+(try_rollback && old_rate)?  When try_rollback is true and old_rate is 0,
+this logs pr_warn, skips the rollback, and returns -EIO without logging
+pr_err.
 
-If meson_clk_pll_init() writes static init_regs defaults while leaving
-existing hardware m and frac intact, a later clk_set_rate() for that
-same rate returns early in clk_core_set_rate_nolock() without calling
-.set_rate().
-
-meson_clk_pll_enable() then tries to lock the PLL with mismatched analog
-loop parameters, which can make meson_clk_pll_wait_lock() time out with
--EIO or leave the clock unstable.
-
-Calling prepare_lock() inside meson_clk_pll_enable() while the PLL is
-held in reset, reading m and frac via meson_parm_read(), would ensure
-every lock attempt has matching analog settings.
+The recursive __meson_clk_pll_set_rate() return value is also ignored.
+If meson_clk_get_pll_mult() returns -EINVAL during rollback (for example,
+when a table-based round-down PLL had old_rate below its lowest entry),
+the failed multiplier stays programmed with no pr_err logged.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-aml_pll_cl=
-ock-v2-0-e23b60e8a3d8@aliel.fr?part=3D9
+ock-v2-0-e23b60e8a3d8@aliel.fr?part=3D7
