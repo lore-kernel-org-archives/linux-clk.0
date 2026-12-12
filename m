@@ -1,56 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797109603;
-	b=E6oEyxJWuAiBILMY2cGoXrjnPUaOyIN9VNMgmJMhn9LKlAtHod5ScldERuVxKfTz4m0o
-	 hShOPiDL9QjQAJjlalZHXBAIefXy7MLbWOS5wC23Pkl+oMG/664shJF1e4vEbBQ48KL2f
-	 fo87tVQ/R8iJMi8jzvmRahiNRYOBA8sXhNMS0rZO71JAp0Oav2V1KC8M+VoNxTGP2C72y
-	 MFQPVvNC/4ZjDjT0jwTdUFR+eEo5umzJ2ncUoNKosaD1Ua+hWFGWfMj/Ud/BBdYU77vq7
-	 /UMtaWeK4Poif1eADhvVfPgEEQQicHf4xkgC3KF6qVPS7OFKXV6Dw4RCGs0Xi2m6dRA==
+	t=1797117500;
+	b=IJZGgJKYzbwlbOLR2FL6IgmeyrSwMkJoUyg4CV5q5tv3yNol3u72hu/W3dyhID9vGkjy
+	 8IMUE4AEOu3pA4axfuSS9Is9fFLmVfNrTGEeWye6wjGBLYhAijjgCgjc4bDRY2GFKhbsf
+	 ac2u9Tq3Jq6cKEk1BP5n5fucectex2ctVTY+GANpIJ1r/Ble9dRvKB8Uy/c2+BB2f6KOr
+	 0cVybLAceS3txM2yMEur1zB9n+2ffA+f0m+77XqIVo+r6Hxn7jhWfGVpNIDFl3nto6A57
+	 odGMCUXKghzWTG+onqZQ5qewSrb5kHhjxcL4tKuLddg5Eujx1vvdDD+9KcHyowFwFRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109603;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=capcyZaBYwwtevSMANvh+t/eS9BBWeeDT06wI6bml24=;
-	b=5ivDplvPQqr1QOgA67DPYl0hhpWuuH8d8lQ0A6WrUxQIiONEWHxNI18ROJ+OJKgz1P6b
-	 0ZrOAyZItrPIv8AkKnd9OT9cWGeQ3RDhnPJUJWjEy145IqUnOKviSW3rbZ1y8uKlxawML
-	 uylUthY7yXCDeer1Pqx7U80pAiJpe3NcqfQ+yqOkfnNOswJ/NrYVIpIEoRxNWhuCdC4v+
-	 zXBxXaexhKlh1N1I6RmY7wJA0EXBII1aWgc9XEqEMX1ofivizAJq0gMukIxSqU4ov+B74
-	 rRIP5yAbaREf5OAp1Rj23UBf0BnQZIwjm0z8LVTxaOKRhlRL2bJpPvgY0Wz71X7/lGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117500;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Qqk0b1WA0wsY4CvxUayIp5m3D7m09Y+/JSBMjOJ7UEk=;
+	b=r1j4ZH3aIsR2p7sMBi6d9Fv4jPmrpWByWEZdzPKWX2sU8hRUbqznGF628/3ffklz2R8m
+	 0YkN1v/yVBxvTY6y7QZqLgR87m3Fc+tJAWIxjO0EIgW4/zZFBnHFoabKFDn05ipsy0nP2
+	 m6i9cic8j6HLE7m4v4bXVjbaHRrodZYYFRN+qsVkY6TUYZZaV07bFLkwYkgIaEO4jt5kh
+	 KOn3q5qhqeQ4AGqrsBaDeVq/rygxEWJoVMzJHszpKCI1ukiGfWIYoa3/1GjMglVksJjC5
+	 SwRjYpRecqW/pE4oS9PQJUryDHGu0u8jSbfGfzwEHWfl1FNKpXCskmBpj0tV9BnSIRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUAMbvG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZlXxUlni;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eeKfvOIS;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B72606A31D;
-	Sat, 12 Dec 2026 21:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FC4606A334
+	for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 23:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3FC4606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUAMbvG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E8B1F01562;
-	Sat, 12 Dec 2026 21:06:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797109603;
-	bh=capcyZaBYwwtevSMANvh+t/eS9BBWeeDT06wI6bml24=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fGUAMbvGbRVDKoUjRHn73ZxgPRlQSqFezR/inPjXsPPy0Y+4pCL697o6mPWu7PEdJ
-	 s0OLwIzMynqT2z5ODEr8ufQniLiFVwN9gp5Jeb/0J1dl8QtiwgGLwtPJiQ+kD/GvD7
-	 ZPfuydg1mm1sm4TPf6eda/XPaLPAYRjgL3wyOYWtQqs1B3cOxaBJN+5L4xz2gSXRtQ
-	 TY9Hyv9DRQh5p7CAMm+1JxsuQXcX8UeM1eQBZxV0E8On3erHRhOIuRPMFhc9WQ6TNb
-	 1IfTFlX8I0BnKXj43c2kEuFMvXOkv7AUK/isFxmenYQPpVBR3wS5o4iFipBMBlkyeS
-	 E9BTajsMo64XQ==
-Message-ID: <sashiko-outbox-266019@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC/RFT v2 13/18] drm/meson: vclk: convert to CCF
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261212-aml_pll_clock-v2-13-e23b60e8a3d8@aliel.fr>
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-13-e23b60e8a3d8@aliel.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZlXxUlni;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eeKfvOIS
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIasxQ2225321
+	for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 23:18:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Qqk0b1WA0wsY4CvxUayIp5m3D7m09Y+/JSBMjOJ7UEk=; b=ZlXxUlnipGE+6lK/
+	PMG+aj1O0Gffh6SIsQMvjMpcsx1jRro4D+qCTd75otKYLF5/gaC/fJtge+f2Mkvl
+	zGQPTPWdqEpPKI/GGOtbKn0sVtORdq+Erp3W93nA5bRvmnCZ8XIqO+ddomdFBytp
+	gsgwuGKJ/oSAlXoAcpSNVvGeTPeYE8qgO5fE8r5ldRpHE5+8KSczO0JZDxo3i1/2
+	ACSmrzWm8AuCOA0T64/1Fhn6wYSJBdSkNSVdO2yfhYUv8APEXR2ORpxzHSTBO1N+
+	mDhFywVg9Rp/X7uYwBBTOhBdNlmy73qcFYPzWiEnQ66ZxmPEBS0XxXq0+1uiSw0M
+	L79rFQ==
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrhn0a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 23:18:18 +0000 (GMT)
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9213659143bso39890006d6.0
+        for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 15:18:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797117498; x=1797722298; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Qqk0b1WA0wsY4CvxUayIp5m3D7m09Y+/JSBMjOJ7UEk=;
+        b=eeKfvOIS4o91K3bPoGrXq7lvsHh8lwHTVaXH8GRte4HTRZvY1/RH8kJkfE0zUUSqLY
+         4dIvKwsegK/LdJEMRNUKNLqFrBh4HGBSqXoN7yplb2il7YCtigJN1sfQvpFiE3Z0D7jC
+         Cqr6zQqkBRTE2p6uQRA9lTnnuIT5CysibgVayGXcyo446gbUaKMSLLtUJ/R6KuY429y8
+         S1bK/JVkF09kzIw4WtPSOsJwn2ddzvcDHmaPz52bqHAEezG1SKVW8P6gWWeCHEipH9hC
+         mAi3txSBlALSXXmDsrY6770SfVBWwA2HDXXbJJ9KiTTaxgl27gZiG2lXEGnrU6wQtLvO
+         tjbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797117498; x=1797722298;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qqk0b1WA0wsY4CvxUayIp5m3D7m09Y+/JSBMjOJ7UEk=;
+        b=cSP6rMzbz6a2zXUl+SdiZ8woraOeInefquiyBirA+lxZkHyA8fQbU9edkvLq8+CYva
+         m7UDQ8MgFRjmFgQpKtR8jR5j4fhNoCgejLH2tjLmVEbv7pjRbmECy6H14onoFzDCc8/u
+         AQ4MARoQk78UrS2WhWEezFiptpkg0xjCy6KtkYVljHZ3VKh5M7dUAEyoBwnu+GW0lcJf
+         NoO+rsaSocjsQ9GSuSFLClzE+XdSuGDDuZbUdfj6LuV6HblqMwABzA8r8VC8zv2BE/qa
+         ABh884MN+DgHvdDWdtUr2cUzHOz60KiId6YCv+cu54daMytvzDcmNVfDPAK3nDCjdr9m
+         usjA==
+X-Forwarded-Encrypted: i=1; AL+hErHKdRdDmOZzLZzFg8a6va6/E+58tYPmEkFnLoUaY1VSo1do5cEGz2k1PpMSaXGNwv54Lym/0PFckD4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8KcnGs6fCI4zUjt2IosOqvlZA4UhlgD1rYvLyPmq/5bMGw59GA
+	y5wheFxdmcwqK9SDryjunPDlSdmz+t4g2ZYzVBfs0R/JGnY1iHLoP2Wrvo8ZGggk6YCa3qoKyNz
+	s1Aii5eSOM7XynrHk9FDcA7FCdNVvN8M0L5q/QvZPbi96eTMQkYF6I5ZPkpWRGjs=
+X-Gm-Gg: AZFdTZct2HtiS+yJOc79wv4VOn/oEZnruI1dlgQiv8rAG5bwt7OcjDscxifQBRKAoWm
+	4p/4MYHC+0futqVT6oDQOy2/NQX29L0JcOeBxHYXuyGs7SiKzdgvn5hjOZahiB91vRIyH6SwZKS
+	nsZdlacOHosCZzjEqdJjN3nCoYNW1jwnBR7dBBJ0QgqJvCcecyBeqyA+a/wg8uAYKZWFpITUmCg
+	3wiCafpr/JzXYL2Gjsy39clYxmc3XIELSR09Zyw+wi9R/9oI+iHM6lpLkuXQxBGqOEKI/CB8ed+
+	IiKCqi7AuFugqnfg16LVQzxJtsSrhotdRoRnQxkSnF0vAZu0RwlVFUemKt1Mpp4eFoCJMvOwPHr
+	rYmMhhIsEqpeiaCFGd2YoWCxdCU5mY1rwJdUAyn7du3RXFjOhZ38mcvdj9uo/h1eOhAZpf82Jo5
+	EBG4hClsryrtDlatQWEdbypsA3hVjoAFTWBavywp5OzuIl0ECVLwm//2p5asb/2Q==
+X-Received: by 2002:a05:622a:1b8d:b0:534:8eb0:3158 with SMTP id d75a77b69052e-55eab4d1ecemr39004651cf.5.1797117498355;
+        Sat, 12 Dec 2026 15:18:18 -0800 (PST)
+X-Received: by 2002:a05:622a:1b8d:b0:534:8eb0:3158 with SMTP id d75a77b69052e-55eab4d1ecemr39004001cf.5.1797117497879;
+        Sat, 12 Dec 2026 15:18:17 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afaaa36sm369124e87.43.2026.12.12.15.18.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 15:18:14 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Jassi Brar <jassisinghbrar@gmail.com>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        Krishna Manikandan <quic_mkrishn@quicinc.com>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Kees Cook <kees@kernel.org>,
+        Tony Luck <tony.luck@intel.com>,
+        "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+        Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-remoteproc@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v9 0/8] Add Initial Support For MSM8952, Add General Mobile Shamrock
+Date: Sun, 13 Dec 2026 01:17:40 +0200
+Message-ID: <179711279315.3092400.272934749394255256.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,387 +150,55 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 21:06:42 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX9aHIOibsC0Az
+ XQLPVgVa34zQO5Revd4l9ydaA6Z4jdyxp3wDjVe48aCJQiYyOlnyjbAJpGcIzT4QVZobdz/AfH8
+ dJRHrgInKFGlIKPWwfS0gB9vA0Il6PEUbJvx2gp5corpniuOLRSwPr0NbG3hRe6YxnGW2cvny61
+ kQFwal+2fomXQubQU/GvTtPzVjnCPZrxqndNze6uP4VTbksQWUH99C8ooaOq7YEBqhnwIxUHsdT
+ P2Tlmm0lln4iHPle6AUpdNCjuK9fZM8RYcL4KEH57u4e88gzKShcO+04r7T6vseWqk1xdIHfFNj
+ NyAONnAn70CcV1gIA7OQtF6kBP+3iS7T9u5d+XL7WCCARuMOD+9OlNMZZP5AVGosViKEhT/bImi
+ K6l8yVLTGezFiXMmaXm7UyWoSEDnqNxV87rAesbME4LueFdCj4xGRApqBjGXzCUFDbwM5rUbSpZ
+ jS0AQueyi6MAYCo6PLg==
+X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1dd63a cx=c_pps
+ a=oc9J++0uMp73DTRD5QyR2A==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=e5mUnYsNAAAA:8
+ a=wl9-AYqYUya4xyHZhrgA:9 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-GUID: ltkrEHtH07SXoJ3fz8j00srXyoR98pk_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX4CCsv5J8Xkbo
+ Hm3bEyiyUc81XXPYWwkfxDX5pD3jiXtzTl+J0wBOVIJb8qB4rtUpzRuTJx9cIxM9R1LaceUny/3
+ xgoLiloHfeqp2aEKbheAX9RrvikpbTU=
+X-Proofpoint-ORIG-GUID: ltkrEHtH07SXoJ3fz8j00srXyoR98pk_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120092
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] drm/meson: vclk CCF switch breaks display when VPU DT lacks
-  clock-names
-- [High] drm/meson: read-only g12a_vid_pll_div causes HDMI PLL
-  corruption on G12A
-- [High] drm/meson: GXBB/GXL/GXM CVBS setup drops VCLK2_DIV_RESET and
-  VCLK2_SOFT_RESET
-- [High] drm/meson: CCF HDMI PLL path omits cold-start CNTL and CNTL2
-  initialization
-- [Medium] drm/meson: uninitialized pll_params od fields read in
-  meson_vclk_set()
-- [Medium] drm/meson: unbalanced clk_disable_unprepare() in
-  meson_vclk_disable()
-- [Medium] drm/meson: DSI px_clk rate protection breaks
-  meson_venci_cvbs_clock_config()
-- [Medium] drm/meson: clk_prepare_enable() busy-waits up to 100ms under
-  CCF enable_lock
-- [Medium] drm/meson: unsynchronized HHI_HDMI_CLK_CNTL RMW across CCF
-  and priv->hhi
-- [Medium] drm/meson: meson_vid_pll_set() reprograms VID_PLL_DIV without
-  gating VID_PLL_EN
-- [Low] drm/meson: wrong multiplier for VID_PLL_DIV_3p75 in
-  meson_vid_pll_set()
---
+On Tue, 01 Dec 2026 22:43:42 +0300, Muzaffer Kadir wrote:
+> MSM8952 is a SoC with 8 core cpu and Adreno 405 gpu.
+> 
+> Ported without uart connection. ramoops and usb
+> mainly used to debug.
+> USB is not enabled in this series because it
+> depends on the not yet upstreamed (and not developed by me)
+> pmi8950_smbcharger.
+> 
+> [...]
 
-commit e6193c4c2a674db0f3b9e26b4343cd0ceceaf028
-Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Applied to msm-next, thanks!
 
-drm/meson: vclk: convert to CCF
+[5/8] dt-bindings: display: msm: dsi-controller-main: Add MSM8952 compatible
+      https://gitlab.freedesktop.org/lumag/msm/-/commit/203c14dbcfc1
 
-This commit replaces raw HHI register programming of the Meson video clock
-tree with common clock framework calls for both HDMI and CVBS paths, and
-adds meson_vclk_disable() to disable the leaf clock gates when an encoder
-is turned off.
+Best regards,
+-- 
+With best wishes
+Dmitry
 
-> diff --git a/drivers/gpu/drm/meson/meson_vclk.c b/drivers/gpu/drm/meson/m=
-eson_vclk.c
-> index c0be0b7655bf0..9eebe06dbf3dc 100644
-> --- a/drivers/gpu/drm/meson/meson_vclk.c
-> +++ b/drivers/gpu/drm/meson/meson_vclk.c
 
-[ ... ]
-
-> @@ -133,103 +79,74 @@ enum {
-> =20
->  static void meson_vid_pll_set(struct meson_drm *priv, unsigned int div)
->  {
-
-[ ... ]
-
->  	case VID_PLL_DIV_3p75:
-> -		shift_val =3D 0x6666;
-> -		shift_sel =3D 2;
-> +		divider =3D 15;
-> +		mult =3D 2;
->  		break;
-
-[Severity: Low]
-Should mult be 4 rather than 2 for VID_PLL_DIV_3p75?  With mult =3D 2 and
-divider =3D 15, this computes parent / 7.5 (the same as VID_PLL_DIV_7p5)
-instead of parent / 3.75 (15 / 4 in vid_pll_div_table), which would halve
-the clock rate whenever a caller uses VID_PLL_DIV_3p75.
-
-[ ... ]
-
-> +	parent =3D clk_get_rate(MESON_CLK(priv, HDMI_PLL));
-> +	ret =3D clk_set_parent(MESON_CLK(priv, VID_PLL_SEL),
-> +			     MESON_CLK(priv, VID_PLL_DIV));
-> +	if (ret)
-> +		dev_err(priv->dev, "Set rate vid_pll_sel error: %d\n", ret);
-> +	ret =3D clk_set_rate(MESON_CLK(priv, VID_PLL_DIV),
-> +			   DIV_ROUND_CLOSEST_ULL((u64)parent * mult, divider));
-> +	if (ret)
-> +		dev_err(priv->dev, "Set rate vid_pll_div error: %d\n", ret);
->  }
-
-[Severity: High]
-Does clk_set_rate() on VID_PLL_DIV clobber g12a_hdmi_pll on G12A, G12B,
-and SM1?
-
-Unlike gxbb_vid_pll_div, g12a_vid_pll_div in drivers/clk/meson/g12a.c
-still uses read-only meson_vid_pll_div_ro_ops without a preset field and
-keeps CLK_SET_RATE_PARENT.  In clk_calc_new_rates(), CCF treats a clock
-with no rate-rounding ops and CLK_SET_RATE_PARENT as a pass-through and
-forwards the parent / 5 rate request up to g12a_hdmi_pll, leaving
-HHI_VID_PLL_CLK_DIV unprogrammed and overwriting the od3 divider just set
-in meson_vclk_set().  This breaks every HDMI and DMT mode on G12A/G12B/SM1
-without logging an error.
-
-[Severity: Medium]
-Can reprogramming VID_PLL_SEL and VID_PLL_DIV here propagate glitches into
-the VCLK tree when the bootloader hands off an active display?
-
-Both gxbb_vid_pll and g12a_vid_pll carry CLK_IGNORE_UNUSED, so VID_PLL_EN
-remains set in hardware on the initial modeset (atomic_disable() does not
-run first).  Switching VID_PLL_SEL to VID_PLL_DIV and calling
-meson_vid_pll_div_set_rate() then writes zeroed sel/preset/val fields and
-toggles preset while the output gate is still enabled, whereas the
-previous code cleared VID_PLL_EN first.
-
-[ ... ]
-
-> @@ -239,104 +156,40 @@ static void meson_vid_pll_set(struct meson_drm *pr=
-iv, unsigned int div)
->   */
->  static void meson_venci_cvbs_clock_config(struct meson_drm *priv)
->  {
-
-[ ... ]
-
->  	/* select vid_pll for vclk2 */
-> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
-> -		regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
-> -					VCLK2_SEL_MASK, (0 << VCLK2_SEL_SHIFT));
-> -	else
-> -		regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
-> -					VCLK2_SEL_MASK, (4 << VCLK2_SEL_SHIFT));
-> +	clk_set_parent(MESON_CLK(priv, VCLK2_SEL), MESON_CLK(priv, VID_PLL));
-> =20
-> -	/* enable vclk2 gate */
-> -	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL, VCLK2_EN, VCLK2_EN);
-> +	/* Setup the VCLK2 divider value to achieve 27MHz */
-> +	clk_set_rate(MESON_CLK(priv, VCLK2_DIV), 27000000);
-
-[Severity: Medium]
-Will both clk_set_parent(VCLK2_SEL, ...) and clk_set_rate(VCLK2_DIV, ...)
-fail silently with -EBUSY on G12A/G12B/SM1 when meson_dw_mipi_dsi is
-bound?
-
-meson_dw_mipi_dsi_probe() calls devm_clk_get_enabled(dev, "px"), keeping
-CLKID_CTS_ENCL and its ancestor g12a_vclk2_div prepared from probe time.
-Because g12a_vclk2_div sets CLK_SET_RATE_GATE, clk_core_prepare() rate-
-protects g12a_vclk2_div and its ancestors including g12a_vclk2_sel, so
-both unchecked CCF calls fail with -EBUSY and leave VCLK2 on GP0_PLL at
-the DSI divider instead of 27 MHz from VID_PLL, breaking CVBS output.
-
->  	/* select vclk_div1 for enci */
-> -	regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
-> -				CTS_ENCI_SEL_MASK, (8 << CTS_ENCI_SEL_SHIFT));
-> +	clk_set_parent(MESON_CLK(priv, CTS_ENCI_SEL), MESON_CLK(priv, VCLK2_DIV=
-1));
->  	/* select vclk_div1 for vdac */
-> -	regmap_update_bits(priv->hhi, HHI_VIID_CLK_DIV,
-> -				CTS_VDAC_SEL_MASK, (8 << CTS_VDAC_SEL_SHIFT));
-> -
-> -	/* release vclk2_div_reset and enable vclk2_div */
-> -	regmap_update_bits(priv->hhi, HHI_VIID_CLK_DIV,
-> -				VCLK2_DIV_EN | VCLK2_DIV_RESET, VCLK2_DIV_EN);
-> -
-> -	/* enable vclk2_div1 gate */
-> -	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
-> -				VCLK2_DIV1_EN, VCLK2_DIV1_EN);
-> -
-> -	/* reset vclk2 */
-> -	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
-> -				VCLK2_SOFT_RESET, VCLK2_SOFT_RESET);
-> -	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
-> -				VCLK2_SOFT_RESET, 0);
-> +	clk_set_parent(MESON_CLK(priv, CTS_VDAC_SEL), MESON_CLK(priv, VCLK2_DIV=
-1));
-> =20
->  	/* enable enci_clk */
-> -	regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL2,
-> -				CTS_ENCI_EN, CTS_ENCI_EN);
-> +	clk_prepare_enable(MESON_CLK(priv, CTS_ENCI));
->  	/* enable vdac_clk */
-> -	regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL2,
-> -				CTS_VDAC_EN, CTS_VDAC_EN);
-> +	clk_prepare_enable(MESON_CLK(priv, CTS_VDAC));
->  }
-
-[Severity: High]
-Does removing the VCLK2_DIV_RESET and VCLK2_SOFT_RESET writes break CVBS
-bring-up on GXBB, GXL, and GXM?
-
-On G12A, g12a_vclk2_div and g12a_vclk2 use meson_vclk_div_ops and
-meson_vclk_gate_ops to clear HHI_VIID_CLK_DIV bit 17 and pulse
-HHI_VIID_CLK_CNTL bit 15 on enable.  In drivers/clk/meson/gxbb.c, however,
-gxbb_vclk2_div and gxbb_vclk2 still use generic clk_regmap_divider_ops and
-clk_regmap_gate_ops, so neither reset bit is ever touched on GXBB/GXL/GXM,
-leaving VCLK2 held in reset or unsynchronized.
-
-[ ... ]
-
-> @@ -832,217 +550,67 @@ static void meson_vclk_set(struct meson_drm *priv,
->  			   unsigned int hdmi_tx_div, unsigned int venc_div,
->  			   bool hdmi_use_enci, bool vic_alternate_clock)
->  {
-> -	unsigned int m =3D 0, frac =3D 0;
-> -
-> -	/* Set HDMI-TX sys clock */
-> -	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
-> -			   CTS_HDMI_SYS_SEL_MASK, 0);
-> -	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
-> -			   CTS_HDMI_SYS_DIV_MASK, 0);
-> -	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
-> -			   CTS_HDMI_SYS_EN, CTS_HDMI_SYS_EN);
-> +	struct clk *cts_enc, *cts_enc_sel, *hdmi_tx_src, *venc_src;
-> +	struct meson_hdmi_pll_params pll_params;
-> +	unsigned long long rate;
-> +	int ret;
-> =20
->  	/* Set HDMI PLL rate */
->  	if (!od1 && !od2 && !od3) {
-> -		meson_hdmi_pll_generic_set(priv, pll_base_freq);
-> -	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB)) {
-> -		switch (pll_base_freq) {
-> -		case 2970000000:
-> -			m =3D 0x3d;
-> -			frac =3D vic_alternate_clock ? 0xd02 : 0xe00;
-> -			break;
-> -		case 4320000000:
-> -			m =3D vic_alternate_clock ? 0x59 : 0x5a;
-> -			frac =3D vic_alternate_clock ? 0xe8f : 0;
-> -			break;
-> -		case 5940000000:
-> -			m =3D 0x7b;
-> -			frac =3D vic_alternate_clock ? 0xa05 : 0xc00;
-> -			break;
-> -		}
-> +		pll_params.freq =3D pll_base_freq;
-> +		meson_hdmi_pll_generic_set(priv, &pll_params);
-> +		pll_base_freq =3D pll_params.freq;
-> +		od1 =3D pll_params.od1 ? pll_params.od1 : 1;
-> +		od2 =3D pll_params.od2 ? pll_params.od2 : 1;
-> +		od3 =3D pll_params.od3 ? pll_params.od3 : 1;
-> +	}
-
-[Severity: Medium]
-Can this read uninitialized stack fields from pll_params when
-meson_hdmi_pll_find_params() fails?
-
-pll_params is not zero-initialized, and meson_hdmi_pll_generic_set()
-returns void without populating od1, od2, or od3 on failure.  For example,
-a concurrent DRM_MODE_ATOMIC_TEST_ONLY commit for a YUV420 mode can
-overwrite encoder_hdmi->output_bus_fmt before a non-blocking DMT modeset
-runs meson_encoder_hdmi_set_vclk(), halving a low-clock DMT mode below the
-PLL minimum so meson_hdmi_pll_find_params() fails and meson_vclk_set()
-passes bogus divisors and an un-multiplied frequency to clk_set_rate().
-Having meson_hdmi_pll_generic_set() return an error and aborting would
-avoid this.
-
-> +	if (vic_alternate_clock)
-> +		pll_base_freq =3D DIV_ROUND_CLOSEST_ULL(pll_base_freq * 1000, 1001);
-> =20
-> -		meson_hdmi_pll_set_params(priv, m, frac, od1, od2, od3);
-> -	}
-> +	clk_set_rate(MESON_CLK(priv, HDMI_PLL_DCO), pll_base_freq);
-> +	rate =3D clk_get_rate(MESON_CLK(priv, HDMI_PLL_DCO));
-
-[Severity: High]
-Does removing raw HHI programming here break HDMI and CVBS display output
-on every supported Meson board at this commit?
-
-In meson_drv.c, meson_drm_get_clks() returns 0 leaving all
-priv->clks[].clk pointers NULL when the VPU DT node lacks clock-names, and
-none of the in-tree Amlogic DTSIs define VPU clocks at this commit.
-Because CCF treats a NULL struct clk * as a silent no-op, every PLL,
-divider, mux, and gate call is skipped, breaking git bisect across the
-series.  Follow-up commit "drm/meson: add legacy clkc provider lookup for
-old DTs" adds a fallback later in the series, but its hardcoded
-"amlogic,g12a-clkc" lookup still fails with -ENODEV on old G12B
-("amlogic,g12b-clkc") and SM1 ("amlogic,sm1-clkc") DTBs.
-
-[Severity: High]
-Does the CCF HDMI PLL path omit cold-start register initialization needed
-to lock the PLL when the bootloader has not configured display?
-
-The deleted register code initialized pre-divider N=3D1 and the upper
-analog/DCO control bits in HHI_HDMI_PLL_CNTL/HHI_HDMI_PLL_CNTL0 across
-GXBB, GXL/GXM, and G12A, plus HHI_HDMI_PLL_CNTL2 on GXL/GXM.  In
-drivers/clk/meson/gxbb.c and g12a.c, gxbb_hdmi_prediv, gxl_hdmi_prediv,
-and g12a_hdmi_prediv are all read-only (clk_regmap_divider_ro_ops with
-CLK_DIVIDER_ALLOW_ZERO), hdmi_pll_dco lacks CLK_SET_RATE_PARENT, and the
-hdmi_pll_init_regs tables omit those CNTL/CNTL0 and GXL CNTL2 control
-bits, so on a cold boot without bootloader display setup the PLL fails to
-lock and breaks HDMI and CVBS output.
-
-[ ... ]
-
->  	/* Set HDMI-TX source */
-> -	switch (hdmi_tx_div) {
-> -	case 1:
-> -		/* enable vclk_div1 gate */
-> -		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
-> -				   VCLK_DIV1_EN, VCLK_DIV1_EN);
-> -
-> -		/* select vclk_div1 for HDMI-TX */
-> -		regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
-> -				   HDMI_TX_PIXEL_SEL_MASK, 0);
-> -		break;
-
-[ ... ]
-
-> +	hdmi_tx_src =3D meson_vclk_src(priv, hdmi_tx_div);
-> +	clk_set_parent(MESON_CLK(priv, HDMI_TX_SEL), hdmi_tx_src);
-
-[Severity: Medium]
-Can clk_set_parent(HDMI_TX_SEL, ...) race with meson_dw_hdmi_init() on
-HHI_HDMI_CLK_CNTL?
-
-meson_drv_bind_master() creates a private MMIO regmap priv->hhi with its
-own lock, while CCF updates HHI_HDMI_CLK_CNTL bits 19:16 through the
-clock controller's separate syscon regmap.  Because component binding does
-not add a PM device link between meson_drv and meson_dw_hdmi, both resume
-callbacks can run concurrently (for example with async PM enabled):
-
-CPU0                                  CPU1
-meson_drv_pm_resume()                 meson_dw_hdmi_pm_resume()
-  drm_mode_config_helper_resume()       meson_dw_hdmi_init()
-    ...                                   regmap_update_bits(priv->hhi,
-      meson_vclk_set()                      HHI_HDMI_CLK_CNTL, 0xffff, 0x10=
-0)
-        clk_set_parent(HDMI_TX_SEL)           <-- unsynchronized RMW
-
-An overlapping read-modify-write can clobber either HDMI_TX_SEL (bits
-19:16) or the CTS_HDMI_SYS enable/divider (bits 15:0), breaking HDMI
-output after resume.
-
-> +	clk_prepare_enable(MESON_CLK(priv, HDMI_TX));
-
-[Severity: Medium]
-Does enabling HDMI_TX (and CTS_ENCI in meson_venci_cvbs_clock_config())
-now busy-wait up to 100 ms with IRQs disabled under CCF's global
-enable_lock?
-
-Previously, HDMI PLL lock polling slept in process context via
-regmap_read_poll_timeout().  Now clk_prepare_enable() enters
-clk_core_enable_lock(), which takes the system-wide enable_lock spinlock
-with local IRQs off and walks up to hdmi_pll_dco; meson_clk_pll_ops wires
-meson_clk_pll_enable() to .enable instead of .prepare, where
-meson_clk_pll_wait_lock() loops with udelay(20) for up to 100 ms.  A lock
-timeout (made more likely on G12A by dropping the 100 us reset-retry loop)
-stalls local interrupts and all other CPUs calling clk_enable() or
-clk_disable() for 100 ms, and clk_set_rate(HDMI_PLL_DCO, ...) when already
-enabled can similarly busy-wait up to 200 ms under the global
-prepare_lock mutex.
-
-[ ... ]
-
-> @@ -1129,3 +697,20 @@ void meson_vclk_setup(struct meson_drm *priv, unsig=
-ned int target,
->  		       hdmi_use_enci, vic_alternate_clock);
->  }
->  EXPORT_SYMBOL_GPL(meson_vclk_setup);
-> +
-> +void meson_vclk_disable(struct meson_drm *priv, unsigned int target, boo=
-l hdmi_use_enci)
-> +{
-> +	if (target =3D=3D MESON_VCLK_TARGET_CVBS) {
-> +		clk_disable_unprepare(MESON_CLK(priv, CTS_VDAC));
-> +		clk_disable_unprepare(MESON_CLK(priv, CTS_ENCI));
-> +		return;
-> +	}
-> +
-> +	if (hdmi_use_enci)
-> +		clk_disable_unprepare(MESON_CLK(priv, CTS_ENCI));
-> +	else
-> +		clk_disable_unprepare(MESON_CLK(priv, CTS_ENCP));
-> +
-> +	clk_disable_unprepare(MESON_CLK(priv, HDMI_TX));
-> +}
-> +EXPORT_SYMBOL_GPL(meson_vclk_disable);
-
-[Severity: Medium]
-Can meson_vclk_disable() trigger unbalanced clk_disable_unprepare() WARN
-splats when enabling clocks failed or was skipped?
-
-meson_vclk_set() and meson_venci_cvbs_clock_config() ignore the return
-values of clk_prepare_enable() (which can fail with -EIO in
-meson_clk_pll_enable() on PLL lock timeout without rolling back the first
-clock), and meson_vclk_setup() has early error returns that exit without
-enabling any clocks.  Because neither encoder tracks whether clocks were
-successfully enabled, meson_encoder_hdmi_atomic_disable() and
-meson_encoder_cvbs_atomic_disable() unconditionally call
-meson_vclk_disable(), hitting the enable_count =3D=3D 0 WARN in
-clk_core_disable() and clk_core_unprepare().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-aml_pll_cl=
-ock-v2-0-e23b60e8a3d8@aliel.fr?part=3D13
