@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189321;
-	b=yfSwLlXVcGXL671BnxevhzGmpWJUdmUq4Y0vpCUGu1mpZJABbms4WW1UeSO8/BIRoh9c
-	 7ZITuz+N4PoMEpCFoObQPL92JFxDexaLgF/K3t+CTt8fx9PUdULckriQ6TGAeTfrPlSSx
-	 GmgZibTyYGlnUApKD4y+QVTwAqStVk+YT/rOd/mHi+q0x8Efg2lL9OSkNAgz5pOB9o0bD
-	 gFNgWGake9jI/rs8mOzaPE/MCGdTtnlfVoXtsoscaS0Yfz4JXRsYn5MfGviAAq9Kd3sDk
-	 0GPSCmkvUFOS+sCe/13BFC1vPdq0SUdz7yZqemgM+oli0Ek9AJ+Ro06LhveGeQjiilg==
+	t=1797189322;
+	b=X2lnvhGYRocPqfYvh35BLY3PDKgNlD5H/L+vPe22KLL6OQOeMF0Mz++dlhId+RVGhEIN
+	 3zJXF4J0APEcpDvIFI4c+bFMPUHqCDoXP3/3Iv2X3UtLI6IY1bgwt9dHPSGeQE7np0bFI
+	 FR0sOVnuYsiU+aqxLvH+5d79E9GVE4L+EPShwtOpuDbMQzxN0ivxJuSfX2SjKL/+nK7KV
+	 iwDdseP9y4I1XKcHDdStwBSMDV+s+2pAKEvGZaPvl82YOBnFC266A+NSoL4INCBcqVfTE
+	 GXklsYc3eYA0gXPM3E1l3ikjGFxpbfcivXBFzjo+uxjUrWAK7px8bQHkxws9aBnOfJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189322;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=6OGwqkvk/Ku1LEv4gFJcDY6w37DGFRZgVLcwSRMZgdQ=;
-	b=Z6Sz5VzfvLqQA15np30L6VQyNL95BfzW8ari/k1HDx58SkUtP2EMjqR7zoTTAl19A3PW
-	 eAn5XQBLrhB6xPxb0SRsZfvE7UGPb3W38JCwQQAht8Q0KEvWKqlDPOQq4UGDcBD3IFf0y
-	 LwKzstj/4+4hVBBOwrYTMm2oHi8+SeOLZ/IIqIn5w13DIqSdaEAQcwuYFiBuxozavf2M7
-	 TK/Ij7B/R/56K/q4CxvpscPbO/3IPIunGD2luMlMc+WBQR/KYe+y+f0gzR3LbBLWoYbeR
-	 TiiMn7vDx1m3ilKwnDOcY5Grur6BwO4cbnzVfHC9Vp/tnAgYhhArfRWDWHN7VXjVZjQ==
+	bh=f1fPpmXFjYakMN/6fTQCYytHsyWKv9BQ2pxHRXC/v5Q=;
+	b=qOfYPSanOTCHyTY9EBLTNGCXRTjrUK87j/WwNf1n5CJLxUvHfwvBMlbh7qkVmgJWUWJb
+	 +qGRqx5Gk13tx96FJ34oN+rrqqAM0MN0lfXyh5COboS1YhFj4ZNQq+wAsOctoE4q/QpjP
+	 V4SdC887+8o/xTKdHSh9rC8zD+r6V24K6jMBgfoUYTy4bR37XiIvzs/e061oZ31SM/Qp6
+	 h/z7r2NFI8e9Ori157UCLEkuhOgI/uBA+AVtJWaHYSphvJRVNwLgA981QLgqhKoPI8/xD
+	 CgGOxQDoKlZ5XNeLPplIMO9iEuxOOQwMOW2jcD79xUp9ZwnJw5rvWd9ifNC4vRsUMew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=deKyLn7I;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WTRJAnV7;
 	arc=none smtp.remote-ip=117.135.210.4
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8D8606A6A3;
-	Sun, 13 Dec 2026 19:15:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A8D8606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E8E606A6B0;
+	Sun, 13 Dec 2026 19:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E8E606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=deKyLn7I
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WTRJAnV7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=6O
-	Gwqkvk/Ku1LEv4gFJcDY6w37DGFRZgVLcwSRMZgdQ=; b=deKyLn7IML6xCyO2/5
-	J79bHtGCW1hwOe5wUFRoHnabb7ik/vZEXI8LT8fLGh6O86PWwOheGnSCN/c3lYZY
-	++OpI6meB38FWRtuEklUv+wGw3gFnCFXxGe5C/HejsieyXla7KGASDU554oezr0Q
-	B5CCYgU/69EHLy8luhfxaduMU=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=f1
+	fPpmXFjYakMN/6fTQCYytHsyWKv9BQ2pxHRXC/v5Q=; b=WTRJAnV7oe3rs5u7bA
+	guYhtBlME3eQcPkQciznE28EQKxTlwK4APIgq2+16qJNUjSgQku5NKO+u0N2nx7q
+	en1hF1zE4LXbQv2pgFOV9+jzmfVQuG1+8du0GnAsqj28eSJnU1+ffGKZ/hH1QsUV
+	OwG/JSLj6FSOTK7C3kPCmPxW4=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDHtjiy7h5rTLPQOg--.36165S2;
-	Mon, 14 Dec 2026 03:14:58 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3v3ez7h5rqKfSNw--.34260S2;
+	Mon, 14 Dec 2026 03:15:00 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: sboyd@kernel.org,
+To: andersson@kernel.org,
+	sboyd@kernel.org
+Cc: abelvesa@kernel.org,
 	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Cc: linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] clk: don't power up the parents of unused, disabled clocks
-Date: Mon, 14 Dec 2026 03:14:57 +0800
-Message-ID: <20261213191457.29051-1-zy349931@163.com>
+Subject: [PATCH v2] clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
+Date: Mon, 14 Dec 2026 03:14:58 +0800
+Message-ID: <20261213191458.29097-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -63,113 +65,74 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHtjiy7h5rTLPQOg--.36165S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF13Jr4xGw1xXFWfAFWrXwb_yoW5ur15pr
-	s7J3yrtF4UWayI9FnIqry7tr1rXw40gFW8XFn3Ca4xXw15Ar97Jr1kAa4jqFyDWrs7Aa4a
-	vF1jyFnrCrW8ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi5rc3UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6RNKT2se7rPpuQAA3H
+X-CM-TRANSID:_____wD3v3ez7h5rqKfSNw--.34260S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCryrGrykWr4fXw1UuFyUWrg_yoW5Gr1fpr
+	WxGF15JFWvq3WY9FnrJF1DGF4rKrZ8JFWUKF1DJ3yxA3ZxGry7Krn2ka18CFW5KF4kJrWS
+	grW29rZ3Jw1DuFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRknY5UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hRLUGse7rT1JgAA3Z
 
-clk_disable_unused_subtree() enables the parent of every clock with
-CLK_OPS_PARENT_ENABLE before it looks at the clock itself and disables
-the parent again afterwards.  If the parent is a PHY PLL that has not
-been initialised yet, the prepare fails and the matching disable warns
-about an unbalanced refcount:
+The byte and pixel RCGs use clk_byte2_ops and clk_pixel_ops, whose
+set_rate always waits for the hardware update bit.  That update cannot
+complete while the DSI PHY clock, the RCG parent, is off:
 
-  dsi0_phy_pll_out_dsiclk already disabled
+  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
 
-The parents are only needed for the gate operation, so check whether the
-clock is still enabled first and only bring the parents up when the
-clock is actually going to be disabled.  Clocks that the bootloader left
-enabled are still turned off; clocks that are already off no longer
-force an uninitialised parent on.
+Mark the four RCGs with CLK_OPS_PARENT_ENABLE so the parent is enabled
+around rate changes, following the sm8750 fix (commit 0acf9e65a47d).
+The DSI driver reparents these clocks after the PHY has been enabled, so
+the parents can be enabled when the rate is changed.
 
-If the parent cannot be enabled, the clock's registers are not
-reachable; leave the clock alone instead of touching it without a
-running parent.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the messages are gone, no PLL
+lock failure occurs, and the display keeps working.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): no PLL prepare failure and no
-"already disabled" warning at boot.
-
-Fixes: a4b3518d146f ("clk: core: support clocks which requires parents enable (part 1)")
+Fixes: 90114ca11476 ("clk: qcom: add SM8550 DISPCC driver")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/clk/clk.c | 44 ++++++++++++++++++++++++++++++--------------
- 1 file changed, 30 insertions(+), 14 deletions(-)
+ drivers/clk/qcom/dispcc-sm8550.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 59e18db96..a884c06bd 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -1542,29 +1542,45 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
- {
- 	struct clk_core *child;
- 	unsigned long flags;
-+	bool enabled;
- 
- 	lockdep_assert_held(&prepare_lock);
- 
- 	hlist_for_each_entry(child, &core->children, child_node)
- 		clk_disable_unused_subtree(child);
- 
--	if (core->flags & CLK_OPS_PARENT_ENABLE)
--		clk_core_prepare_enable(core->parent);
--
- 	flags = clk_enable_lock();
- 
--	if (core->enable_count)
--		goto unlock_out;
--
--	if (core->flags & CLK_IGNORE_UNUSED)
--		goto unlock_out;
--
- 	/*
--	 * some gate clocks have special needs during the disable-unused
--	 * sequence.  call .disable_unused if available, otherwise fall
--	 * back to .disable
-+	 * The parents are only needed for the gate operation below, so a
-+	 * clock that is unused and already disabled must not wake them up.
- 	 */
--	if (clk_core_is_enabled(core)) {
-+	enabled = !core->enable_count &&
-+		  !(core->flags & CLK_IGNORE_UNUSED) &&
-+		  clk_core_is_enabled(core);
-+
-+	clk_enable_unlock(flags);
-+
-+	if (!enabled)
-+		return;
-+
-+	if ((core->flags & CLK_OPS_PARENT_ENABLE) &&
-+	    clk_core_prepare_enable(core->parent)) {
-+		/*
-+		 * Without a running parent the clock's registers cannot be
-+		 * reached, so leave the clock as it is.
-+		 */
-+		return;
-+	}
-+
-+	flags = clk_enable_lock();
-+
-+	if (!core->enable_count && clk_core_is_enabled(core)) {
-+		/*
-+		 * some gate clocks have special needs during the
-+		 * disable-unused sequence.  call .disable_unused if
-+		 * available, otherwise fall back to .disable
-+		 */
- 		trace_clk_disable(core);
- 		if (core->ops->disable_unused)
- 			core->ops->disable_unused(core->hw);
-@@ -1573,8 +1589,8 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
- 		trace_clk_disable_complete(core);
- 	}
- 
--unlock_out:
- 	clk_enable_unlock(flags);
-+
- 	if (core->flags & CLK_OPS_PARENT_ENABLE)
- 		clk_core_disable_unprepare(core->parent);
- }
+diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
+index 030fc7ef1..7c7711217 100644
+--- a/drivers/clk/qcom/dispcc-sm8550.c
++++ b/drivers/clk/qcom/dispcc-sm8550.c
+@@ -308,7 +308,7 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src = {
+ 		.name = "disp_cc_mdss_byte0_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_byte2_ops,
+ 	},
+ };
+@@ -323,7 +323,7 @@ static struct clk_rcg2 disp_cc_mdss_byte1_clk_src = {
+ 		.name = "disp_cc_mdss_byte1_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_byte2_ops,
+ 	},
+ };
+@@ -636,7 +636,7 @@ static struct clk_rcg2 disp_cc_mdss_pclk0_clk_src = {
+ 		.name = "disp_cc_mdss_pclk0_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_pixel_ops,
+ 	},
+ };
+@@ -651,7 +651,7 @@ static struct clk_rcg2 disp_cc_mdss_pclk1_clk_src = {
+ 		.name = "disp_cc_mdss_pclk1_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_pixel_ops,
+ 	},
+ };
 -- 
 2.56.1
 
