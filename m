@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797150822;
-	b=zd8YkAar6isuuKB7vexhm1pKHSGZv5Fk7L4lIgFBLSYfga9zwI1XgUkb92EtYMbokWlc
-	 J0oGXyQw/JK85ATQ1u+o5RkoRAXuE1NKRDUXtAlo3p3N6n5cv9NestShIOsAvMidPDSCt
-	 AoEEGtoXF0ECLMhPbBIhWVNzk1L/4bZP91pQctHmqOow90IWUNx7clbQC6+nprvZGMB8Z
-	 LzngvHglS36PkTrgJbFSUndQye1gYiiQv6//A1MvuU4R/YzjSe+1nRzvxUQFisGs7j1jw
-	 WWRKOpu4enuPne3XGL0+ph4mF5MxnnITtDd3R5Kbw0TZ723UJiygVEBOGLKFHfSFxGw==
+	b=egEl0ZyHsc0lPYBtoLB0hj+GMqUqbVWwpdDAteja/KtKMEs3i7OfMsTunefzDO1rqQip
+	 fLtZRTbhLYE0uTZzUSwz856wlS8ft+QHjDE74sdRDXkts+vKyR+nIi83ZPFxXGO2E1p9b
+	 yFSU5gVqZT2kdbJLL+NZdxiJejVlErhCCKtrUG5L1HaptBt3ZH6vxMSlqIpiEiX9623Gh
+	 gSJPwRj90vG6v8enw0c8/A5lXqKswXohX6JJxhxIOoPytUekrvdGBqDh/6aDUZjw3J0eE
+	 wm7by+VsR7ldNJyNWDqCWYpqi3iS54kzMNyu17jYdjANG7tpqX65h2dLMxKIlPAVbzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797150822;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/ajUt6yY43C4e4B6/cZuvmDKExTxeKZoauKLX8sJR8o=;
-	b=Bf/r86PghnIC1vBJgindQ5xpXZDZro6kZqQtyIjG/SkHvBnZlw3IZiJlWD6LTwFeOPGx
-	 W6+fpmVvncAxxUhincXdFXSbDcRdZ2Q3wReNAXaNRVwS0Cy3gi7QQXoRmUUT5Ao1BHYnD
-	 yMfzfqTzmsWarTGwA4NMOyhN4Cdz5rPMdfH2ebSi4RR3aev9eGWlzXf7GmVjcZ/p4EreV
-	 WjwbNc/HpVuisVeOb5f5kcMWNV6kQapYUQau0M91hbcKB6vL+VfDR2BgDADtV4RHWkvWp
-	 rIkVFrJVIRUgVZx5v3zEXnvGMi65a7joEzMl+yE2QXTu/WjQIB7XY3Ht01CxLQUhA6Q==
+	bh=gqmABz1TxaNQoL6tQKmqWEkQTxw/XL2dMSfo40bT0ro=;
+	b=JYfeV75I3ImX6lhYCIpLNUapGv9sD8e1k8kbFJFaiW1ZuBKgKEqMnbl9wZWWSQpJ9eBv
+	 UNKKkuKNeuwuojcBD+WAmGw0wUHW5u7dgFGQNMgDShSgF1rOGh6piCQf23oo2x3Haafz+
+	 7TOsqI81tjdWU6v3ohi+FsF6DUSqnYGDce8x29t1lW+MpwFZgQNbIDZdSkBr5DydEMciH
+	 6pDULGD8aX34BK70xxv4qN4P+eHaI4Gb8ivAipaSstxiN/ffD2iBi/hA1kCoy6giaIG1a
+	 jxtrbQT3DEUMMjIzcmV05PgrV8I4OfJOGSL6p8p83r6G0CybM6BDb4Z9auI3YL06NLQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtAOxqYu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMdFwcIf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B12560A380C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FDD60A3819;
 	Sun, 13 Dec 2026 08:33:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtAOxqYu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMdFwcIf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150821;
-	b=DtZG4MsR1ag85JcPgnsg/GZnTIvIHpOgfR8MnflaaxMZ8N5MlcyF51oriOg9fW5vQbW5
-	 K+mTlZgNia2WQJaqIr73BnRtBkvJMwrrB3vpskIzlnB0IK/qe7Ece1l5+T1SE+ZZOHSbr
-	 Ws6PAeOsbKaGtpQOOwyJOtpEpPbjbVXWL2B5pWwe9iN6VrohX+xFS5MSlugJn1KkAqeuC
-	 FitF6dLKYpTDmed4IhBAXenAXg7AYDDDFuZjV0/DvJ6suuMFggS/AdU7V+pmPbbrcK8DU
-	 59WRnc/gwhOptsJ8l3UIhCRT4DV/8IoSZSwNYNZiJOcTLIeIhT6zJiDZd6sa07ztd7A==
+	t=1797150822;
+	b=Vu6GrKZmx0d46jv0ZSPExbC6bu/plmQKf5T7xAlWHDfe2wIlg2M6wr2NEfrVjAwtGG9m
+	 Q7MCZ4VYRhfMuWs8wbggPfEbr6z0m+ukHisKX/DM2bWb8JF+f3Uf3jI1eJZ041D4Me7mh
+	 e+EIZ7x4/p+zTdXOlKROAEcNPXPse5eye+JS9+lvhjv1ko9ttShKOFRC6Nx804ltEsqFT
+	 pADVS8TlA9cXZcICrqYS6cINsH3vUU5zJOD8W5llTDN0zPzldyYCJ08Qg9YkPiLNX+Dn/
+	 wffynRM12a0VGW64CP7wFUEt3Ir1WVDwj0iFrwUWTlJFRv2X9c1KquQuejS5FMoZe8w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150821;
+	c=relaxed/relaxed; t=1797150822;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/ajUt6yY43C4e4B6/cZuvmDKExTxeKZoauKLX8sJR8o=;
-	b=qHQpIwTl6t9JeCsRRJUi6sHmH2GNUmbnLj/NvzXlC+A+Qjo22rG0uYTK45mfv2VL3Nb+
-	 YzXfukq1XgXhN38VPHmr6+2ROZ7H6Bl78HzkJo9EELWy/lxoVLYyE3LQSux3j7SrFZ55V
-	 ww+RZYg7PM1pg+UGchE1ctpdBJG28gAM/p+bQP18w5NgPtmbi+Fi9hsaNH6mzYcRGZ0xT
-	 g7iVZEnEDJYCrOLpg7VCcieeK/iQVrRaFBZDERcGUziB06JVRQoaVSgqd3QY51PjcSwV6
-	 4i2+4T8DBQ2pXaSAXJiFnNRhQ4z5rKZOQVjieZIpiqIztZq/5MB4R05TzKR3nG9OV6Q==
+	bh=gqmABz1TxaNQoL6tQKmqWEkQTxw/XL2dMSfo40bT0ro=;
+	b=Hkat7DKqgKEEtjae6fR/32xj1ZbLl5rFwN8wguJcC/gMa5oKOWMYibf/va39ncV54GN/
+	 fG0VN5RelNrbm8MdoOwSvxU1a8uKiAKc3dk02/ElcZ2w2S8cqL9iF4S4/UQp1mi9nMYZB
+	 l5c+1qWvgL8in+kAEeNb2Xg2S6gcjMukk5elZL7EJAOsLy7xRVKQs0zSkzmNExJnaSuR+
+	 1AI9x7L+nYmiVuHLKpdFDUF2CoDQui/2tnniidj+7NsKPolp50vpgiV8K/A3tphD9NNX1
+	 /PV7kiAhXn2jJsFe2lj8HpBLOiODCqi0nz+6ECLGAF4Ycm/cFcqVDqQONDnigqvsbYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DCC871F01569;
-	Sun, 13 Dec 2026 08:33:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5057B1F01565;
+	Sun, 13 Dec 2026 08:33:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150821;
-	bh=/ajUt6yY43C4e4B6/cZuvmDKExTxeKZoauKLX8sJR8o=;
+	s=k20260515; t=1797150822;
+	bh=gqmABz1TxaNQoL6tQKmqWEkQTxw/XL2dMSfo40bT0ro=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jtAOxqYuLIlbGwswUyHlh4VP3ndMaCV95AUzQi+K8QYs8c8IU++LWHJbx0Q8mba0t
-	 KRXAHodUMvgEPRXDk36o+7L0jM8Ndh6I0TIIfZAOgPY28tkLwZr2f7LrcKmGgFQON+
-	 oJ01HN7fIhysh4RMRS/Nz8YQQ57dz31E7NU2EWBlETIO6mn//HoEig9GgtAmpPM1cK
-	 RFby6VFIutBEAeADwGd0AWVx6PYQjwc+Pz+fyjb7IY4GBNWEBkbTpMI+ReD5edtCSm
-	 MzXhJxMLxbpm2fBP4dP7VwzXtNfgf96nSHGDYasdAeDI4i7q0ojsM8MQqbem3tws0L
-	 LuxyHl9WIV/PA==
+	b=hMdFwcIf0kKHX72mct28SMgak3apsxYYRuP9szwrsM7oVVHu46Fk+g8bqxwfxT/XM
+	 SC8EmJHG5dddaEPx+T43qAGNC75q+EitS3b9PLhAWOq+w7Ir/IAZMTA21uflp6mDcG
+	 bbGjjny1hCtDY7dt42AFaxHm77E7BAHgxlfrWWzEOB/OkNOjNaL1lI1j7BwG7vbmgm
+	 OVhexW4tLiyhZcjtpDYWvwjRtFtETOgJstGdy41vnUvdM9b2tsWeRRxkYTI3ZF8S/d
+	 WAIKvPZ4CJL/KoOB/OZjDOfLP5qYk1t9gRfX/RCxzzOvWeASG+Pqvi+sR0WhvNNqo7
+	 BMsH4qtsB157g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68473532D2;
+	by lkml.kernel.org (Postfix) with ESMTP id CF78C532D6;
 	Sun, 13 Dec 2026 08:33:39 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:38 +0530
-Subject: [PATCH 1/4] dt-bindings: clock: mediatek: Add MT6983 clock
+Date: Sun, 13 Dec 2026 14:03:40 +0530
+Subject: [PATCH 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
  controllers
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-clk-v1-1-040b3aa93f07@yahoo.com>
+Message-Id: <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
 References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
 In-Reply-To: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -100,11 +100,11 @@ Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150817; l=26832;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150817; l=13816;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=hAaALna4d2Hr3Eo3v4n85ZXIzN9OlsYw/unAOpYX08A=;
- b=yQarS54WqnAKTcfOKICkxqOW7BlKGnn2QPIO6tdrJODLvNYBbJGlgm0VXu3SLFjzqHGz97QCv
- j//bWBwVzgYC2xAVVJBL53p0Ytc+7UOxSZL8L91TD9fuM5ux5DPWfVa
+ bh=Oy1wNqudiIRWws0a/XxQvjPs/gPHAYsXpfhD7VR4SeQ=;
+ b=nZMbpjMB6CLAxbNenILKArTKAAslKTsq1mPgnf2fnpT3KXB6bciC0LUv+M4oRac7PqN1iELYl
+ EJN14dv5jWoCAaiVlEmi0uHID7rIkC1xPkh2AbxHQJNw79/R5EDTZrX
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -115,753 +115,380 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Document the clock controllers of the MediaTek MT6983 (Dimensity 9000):
-
- - apmixedsys, topckgen, vlpckgen, infracfg_ao and pericfg_ao provide
-   the PLLs, the muxes and the infrastructure and peripheral gates, like
-   on MT8186;
- - the three imp_iic_wrap blocks gate the I2C controllers, and the two
-   ufscfg blocks the UFS host controller;
- - audsys gates the audio front end;
- - camsys, the two vdecsys and the two vencsys blocks gate the camera,
-   video decoder and video encoder subsystems. They are only accessible
-   while their power domain is on, so they get their own bindings which
-   require one.
-
-Add the clock and reset indices shared by all of them.
+Add the clock drivers for the MT6983 imp_iic_wrap I2C controller gates,
+the ufscfg_ao and ufscfg_pdn UFS host controller gates and resets, and the
+audsys audio front end gates.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/arm/mediatek/mediatek,audsys.yaml     |   1 +
- .../bindings/clock/mediatek,mt6983-camsys.yaml     |  33 ++
- .../bindings/clock/mediatek,mt6983-vdecsys.yaml    |  37 ++
- .../bindings/clock/mediatek,mt6983-vencsys.yaml    |  46 ++
- .../bindings/clock/mediatek,mt8186-clock.yaml      |   7 +
- .../bindings/clock/mediatek,mt8186-sys-clock.yaml  |   5 +
- include/dt-bindings/clock/mediatek,mt6983-clk.h    | 501 +++++++++++++++++++++
- include/dt-bindings/reset/mediatek,mt6983-resets.h |  20 +
- 8 files changed, 650 insertions(+)
+ drivers/clk/mediatek/Kconfig                   |  30 ++++++
+ drivers/clk/mediatek/Makefile                  |   3 +
+ drivers/clk/mediatek/clk-mt6983-aud.c          | 131 +++++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c |  84 ++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-ufs.c          |  73 ++++++++++++++
+ 5 files changed, 321 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/mediatek/mediatek,audsys.yaml b/Documentation/devicetree/bindings/arm/mediatek/mediatek,audsys.yaml
-index 5ede7d277488..25f4237ddf94 100644
---- a/Documentation/devicetree/bindings/arm/mediatek/mediatek,audsys.yaml
-+++ b/Documentation/devicetree/bindings/arm/mediatek/mediatek,audsys.yaml
-@@ -20,6 +20,7 @@ properties:
-               - mediatek,mt2701-audsys
-               - mediatek,mt6765-audsys
-               - mediatek,mt6779-audio
-+              - mediatek,mt6983-audsys
-               - mediatek,mt7622-audsys
-               - mediatek,mt8167-audsys
-               - mediatek,mt8173-audsys
-diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6983-camsys.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6983-camsys.yaml
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index eddc44ea2765..504672e6c51b 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -384,6 +384,36 @@ config COMMON_CLK_MT6983
+ 	  They are needed by nearly every peripheral of the SoC, so say Y
+ 	  here when building a kernel for an MT6983 based device.
+ 
++config COMMON_CLK_MT6983_AUDSYS
++	tristate "Clock driver for MediaTek MT6983 audsys"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  audio subsystem, which feed the audio front end, its interfaces
++	  and the audio codec connection.
++	  Say Y or M here if you want audio on an MT6983 based device.
++
++config COMMON_CLK_MT6983_IMP_IIC_WRAP
++	tristate "Clock driver for MediaTek MT6983 imp_iic_wrap"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  IMP IIC wrappers, which feed the I2C controllers of the SoC.
++	  Most boards have their PMIC companions, sensors and touch
++	  controllers on I2C, so say Y or M here.
++
++config COMMON_CLK_MT6983_UFS
++	tristate "Clock driver for MediaTek MT6983 ufscfg"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983 && SCSI_UFS_MEDIATEK
++	help
++	  This driver supports the clock gates and resets of the
++	  MediaTek MT6983 UFS host controller and its M-PHY, in the
++	  UFSCFG_AO and UFSCFG_PDN blocks.
++	  Say Y or M here if the device boots from UFS storage.
++
+ 
+ config COMMON_CLK_MT7622
+ 	tristate "Clock driver for MediaTek MT7622"
+diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
+index 502f644d737a..47b5cb2ddb97 100644
+--- a/drivers/clk/mediatek/Makefile
++++ b/drivers/clk/mediatek/Makefile
+@@ -54,6 +54,9 @@ obj-$(CONFIG_COMMON_CLK_MT2712_VENCSYS) += clk-mt2712-venc.o
+ obj-$(CONFIG_COMMON_CLK_MT6983) += clk-mt6983-apmixedsys.o clk-mt6983-topckgen.o \
+ 				   clk-mt6983-vlpckgen.o clk-mt6983-infra_ao.o \
+ 				   clk-mt6983-peri_ao.o
++obj-$(CONFIG_COMMON_CLK_MT6983_AUDSYS) += clk-mt6983-aud.o
++obj-$(CONFIG_COMMON_CLK_MT6983_IMP_IIC_WRAP) += clk-mt6983-imp_iic_wrap.o
++obj-$(CONFIG_COMMON_CLK_MT6983_UFS) += clk-mt6983-ufs.o
+ obj-$(CONFIG_COMMON_CLK_MT7622) += clk-mt7622-apmixedsys.o clk-mt7622.o \
+ 				   clk-mt7622-infracfg.o
+ obj-$(CONFIG_COMMON_CLK_MT7622_ETHSYS) += clk-mt7622-eth.o
+diff --git a/drivers/clk/mediatek/clk-mt6983-aud.c b/drivers/clk/mediatek/clk-mt6983-aud.c
 new file mode 100644
-index 000000000000..98bc5622192d
+index 000000000000..ea2b83adbcac
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/mediatek,mt6983-camsys.yaml
-@@ -0,0 +1,33 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/mediatek,mt6983-camsys.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek MT6983 camera subsystem clocks
-+
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+
-+properties:
-+  compatible:
-+    items:
-+      - const: mediatek,mt6983-camsys
-+      - const: syscon
-+
-+  reg:
-+    maxItems: 1
-+
-+  '#clock-cells':
-+    const: 1
-+
-+  power-domains:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - '#clock-cells'
-+  - power-domains
-+
-+additionalProperties: false
-diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdecsys.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdecsys.yaml
-new file mode 100644
-index 000000000000..c22d823c31df
---- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdecsys.yaml
-@@ -0,0 +1,37 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/mediatek,mt6983-vdecsys.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek MT6983 video decoder clock controllers
-+
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+
-+description:
-+  The clock controllers gate the decoder core and latency engines and their
-+  local SMI arbiters.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - mediatek,mt6983-vdecsys
-+      - mediatek,mt6983-vdecsys-soc
-+
-+  reg:
-+    maxItems: 1
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  '#clock-cells':
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - power-domains
-+  - '#clock-cells'
-+
-+additionalProperties: false
-diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6983-vencsys.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vencsys.yaml
-new file mode 100644
-index 000000000000..08fed4dd281e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vencsys.yaml
-@@ -0,0 +1,46 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/mediatek,mt6983-vencsys.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek MT6983 video encoder clock controllers
-+
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+
-+description:
-+  Each video encoder subsystem provides clock gates for its encoder, JPEG
-+  engines, local SMI arbiter and asynchronous bridges.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - mediatek,mt6983-vencsys
-+      - mediatek,mt6983-vencsys-c1
-+
-+  reg:
-+    maxItems: 1
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  '#clock-cells':
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - power-domains
-+  - '#clock-cells'
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    clock-controller@17000000 {
-+        compatible = "mediatek,mt6983-vencsys";
-+        reg = <0x17000000 0x1000>;
-+        power-domains = <&spm 16>;
-+        #clock-cells = <1>;
-+    };
-diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-index f5d97aa9ec16..cf5ecaf1e544 100644
---- a/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-+++ b/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-@@ -23,6 +23,11 @@ properties:
-   compatible:
-     items:
-       - enum:
-+          - mediatek,mt6983-imp-iic-wrap-c
-+          - mediatek,mt6983-imp-iic-wrap-s
-+          - mediatek,mt6983-imp-iic-wrap-w
-+          - mediatek,mt6983-ufscfg-ao
-+          - mediatek,mt6983-ufscfg-pdn
-           - mediatek,mt8186-camsys
-           - mediatek,mt8186-camsys_rawa
-           - mediatek,mt8186-camsys_rawb
-@@ -137,6 +142,8 @@ allOf:
-         compatible:
-           contains:
-             enum:
-+              - mediatek,mt6983-ufscfg-ao
-+              - mediatek,mt6983-ufscfg-pdn
-               - mediatek,mt8188-camsys-rawa
-               - mediatek,mt8188-camsys-rawb
-               - mediatek,mt8188-camsys-yuva
-diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt8186-sys-clock.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt8186-sys-clock.yaml
-index 2575f84ef917..f9679b1b81a5 100644
---- a/Documentation/devicetree/bindings/clock/mediatek,mt8186-sys-clock.yaml
-+++ b/Documentation/devicetree/bindings/clock/mediatek,mt8186-sys-clock.yaml
-@@ -27,6 +27,11 @@ properties:
-   compatible:
-     items:
-       - enum:
-+          - mediatek,mt6983-apmixedsys
-+          - mediatek,mt6983-infracfg-ao
-+          - mediatek,mt6983-pericfg-ao
-+          - mediatek,mt6983-topckgen
-+          - mediatek,mt6983-vlpckgen
-           - mediatek,mt8186-apmixedsys
-           - mediatek,mt8186-infracfg_ao
-           - mediatek,mt8186-mcusys
-diff --git a/include/dt-bindings/clock/mediatek,mt6983-clk.h b/include/dt-bindings/clock/mediatek,mt6983-clk.h
-new file mode 100644
-index 000000000000..f317957fe5a7
---- /dev/null
-+++ b/include/dt-bindings/clock/mediatek,mt6983-clk.h
-@@ -0,0 +1,501 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++++ b/drivers/clk/mediatek/clk-mt6983-aud.c
+@@ -0,0 +1,131 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ * MediaTek MT6983 audio subsystem clocks
++ *
++ * Based on clk-mt8192-aud.c
 + */
 +
-+#ifndef _DT_BINDINGS_CLOCK_MEDIATEK_MT6983_CLK_H
-+#define _DT_BINDINGS_CLOCK_MEDIATEK_MT6983_CLK_H
++#include <linux/clk-provider.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/of_platform.h>
++#include <linux/platform_device.h>
 +
-+/* APMIXEDSYS */
-+#define CLK_APMIXED_MAINPLL				0
-+#define CLK_APMIXED_UNIVPLL				1
-+#define CLK_APMIXED_MSDCPLL				2
-+#define CLK_APMIXED_MMPLL				3
-+#define CLK_APMIXED_ADSPPLL				4
-+#define CLK_APMIXED_TVDPLL				5
-+#define CLK_APMIXED_APLL1				6
-+#define CLK_APMIXED_APLL2				7
-+#define CLK_APMIXED_MPLL				8
-+#define CLK_APMIXED_IMGPLL				9
++#include "clk-mtk.h"
++#include "clk-gate.h"
 +
-+/* TOPCKGEN */
-+#define CLK_TOP_APLL1_D2				0
-+#define CLK_TOP_APLL1_D4				1
-+#define CLK_TOP_APLL1_D8				2
-+#define CLK_TOP_APLL2_D2				3
-+#define CLK_TOP_APLL2_D4				4
-+#define CLK_TOP_APLL2_D8				5
-+#define CLK_TOP_IMGPLL_D2				6
-+#define CLK_TOP_IMGPLL_D5				7
-+#define CLK_TOP_MAINPLL_D3				8
-+#define CLK_TOP_MAINPLL_D4				9
-+#define CLK_TOP_MAINPLL_D4_D16				10
-+#define CLK_TOP_MAINPLL_D4_D2				11
-+#define CLK_TOP_MAINPLL_D4_D4				12
-+#define CLK_TOP_MAINPLL_D4_D8				13
-+#define CLK_TOP_MAINPLL_D5				14
-+#define CLK_TOP_MAINPLL_D5_D2				15
-+#define CLK_TOP_MAINPLL_D5_D4				16
-+#define CLK_TOP_MAINPLL_D5_D8				17
-+#define CLK_TOP_MAINPLL_D6				18
-+#define CLK_TOP_MAINPLL_D6_D2				19
-+#define CLK_TOP_MAINPLL_D6_D4				20
-+#define CLK_TOP_MAINPLL_D6_D8				21
-+#define CLK_TOP_MAINPLL_D7				22
-+#define CLK_TOP_MAINPLL_D7_D2				23
-+#define CLK_TOP_MAINPLL_D7_D4				24
-+#define CLK_TOP_MAINPLL_D7_D8				25
-+#define CLK_TOP_MAINPLL_D9				26
-+#define CLK_TOP_MMPLL_D4				27
-+#define CLK_TOP_MMPLL_D4_D2				28
-+#define CLK_TOP_MMPLL_D5				29
-+#define CLK_TOP_MMPLL_D5_D2				30
-+#define CLK_TOP_MMPLL_D6				31
-+#define CLK_TOP_MMPLL_D6_D2				32
-+#define CLK_TOP_MMPLL_D7				33
-+#define CLK_TOP_MMPLL_D9				34
-+#define CLK_TOP_MSDCPLL_D2				35
-+#define CLK_TOP_TVDPLL_D16				36
-+#define CLK_TOP_TVDPLL_D2				37
-+#define CLK_TOP_TVDPLL_D4				38
-+#define CLK_TOP_TVDPLL_D8				39
-+#define CLK_TOP_UNIVPLL_192M_D10			40
-+#define CLK_TOP_UNIVPLL_192M_D16			41
-+#define CLK_TOP_UNIVPLL_192M_D2				42
-+#define CLK_TOP_UNIVPLL_192M_D32			43
-+#define CLK_TOP_UNIVPLL_192M_D8				44
-+#define CLK_TOP_UNIVPLL_D3				45
-+#define CLK_TOP_UNIVPLL_D4				46
-+#define CLK_TOP_UNIVPLL_D4_D2				47
-+#define CLK_TOP_UNIVPLL_D4_D4				48
-+#define CLK_TOP_UNIVPLL_D4_D8				49
-+#define CLK_TOP_UNIVPLL_D5				50
-+#define CLK_TOP_UNIVPLL_D5_D2				51
-+#define CLK_TOP_UNIVPLL_D5_D4				52
-+#define CLK_TOP_UNIVPLL_D6				53
-+#define CLK_TOP_UNIVPLL_D6_D16				54
-+#define CLK_TOP_UNIVPLL_D6_D2				55
-+#define CLK_TOP_UNIVPLL_D6_D4				56
-+#define CLK_TOP_UNIVPLL_D6_D8				57
-+#define CLK_TOP_UNIVPLL_D7				58
-+#define CLK_TOP_OSC_D10					59
-+#define CLK_TOP_OSC_D16					60
-+#define CLK_TOP_OSC_D2					61
-+#define CLK_TOP_OSC_D4					62
-+#define CLK_TOP_OSC_D7					63
-+#define CLK_TOP_OSC_D8					64
-+#define CLK_TOP_PERI_HD_FAXI				65
-+#define CLK_TOP_UFS_HD_HAXI				66
-+#define CLK_TOP_BUS_AXIMEM				67
-+#define CLK_TOP_AXI					68
-+#define CLK_TOP_DISP0					69
-+#define CLK_TOP_DISP1					70
-+#define CLK_TOP_MDP0					71
-+#define CLK_TOP_MDP1					72
-+#define CLK_TOP_MMINFRA					73
-+#define CLK_TOP_MMUP					74
-+#define CLK_TOP_DSP					75
-+#define CLK_TOP_DSP1					76
-+#define CLK_TOP_DSP2					77
-+#define CLK_TOP_DSP3					78
-+#define CLK_TOP_DSP4					79
-+#define CLK_TOP_DSP5					80
-+#define CLK_TOP_DSP6					81
-+#define CLK_TOP_DSP7					82
-+#define CLK_TOP_IPU_IF					83
-+#define CLK_TOP_MFG_REF					84
-+#define CLK_TOP_MFGSC_REF				85
-+#define CLK_TOP_CAMTG					86
-+#define CLK_TOP_CAMTG2					87
-+#define CLK_TOP_CAMTG3					88
-+#define CLK_TOP_CAMTG4					89
-+#define CLK_TOP_CAMTG5					90
-+#define CLK_TOP_CAMTG6					91
-+#define CLK_TOP_CAMTG7					92
-+#define CLK_TOP_CAMTG8					93
-+#define CLK_TOP_UART					94
-+#define CLK_TOP_SPI					95
-+#define CLK_TOP_MSDC50_0_HCLK				96
-+#define CLK_TOP_MSDC_MACRO				97
-+#define CLK_TOP_MSDC30_1				98
-+#define CLK_TOP_MSDC30_2				99
-+#define CLK_TOP_AUDIO					100
-+#define CLK_TOP_AUD_INTBUS				101
-+#define CLK_TOP_PWRAP_ULPOSC				102
-+#define CLK_TOP_ATB					103
-+#define CLK_TOP_DP					104
-+#define CLK_TOP_DISP_PWM				105
-+#define CLK_TOP_USB_TOP					106
-+#define CLK_TOP_SSUSB_XHCI				107
-+#define CLK_TOP_USB_TOP_1P				108
-+#define CLK_TOP_SSUSB_XHCI_1P				109
-+#define CLK_TOP_I2C					110
-+#define CLK_TOP_SENINF					111
-+#define CLK_TOP_SENINF1					112
-+#define CLK_TOP_SENINF2					113
-+#define CLK_TOP_SENINF3					114
-+#define CLK_TOP_SENINF4					115
-+#define CLK_TOP_SENINF5					116
-+#define CLK_TOP_DXCC					117
-+#define CLK_TOP_AUD_ENGEN1				118
-+#define CLK_TOP_AUD_ENGEN2				119
-+#define CLK_TOP_AES_UFSFDE				120
-+#define CLK_TOP_UFS					121
-+#define CLK_TOP_UFS_MBIST				122
-+#define CLK_TOP_PEXTP_MBIST				123
-+#define CLK_TOP_AUD_1					124
-+#define CLK_TOP_VENC					125
-+#define CLK_TOP_AUD_2					126
-+#define CLK_TOP_ADSP					127
-+#define CLK_TOP_DPMAIF_MAIN				128
-+#define CLK_TOP_VDEC					129
-+#define CLK_TOP_PWM					130
-+#define CLK_TOP_AUDIO_H					131
-+#define CLK_TOP_MCUPM					132
-+#define CLK_TOP_SPMI_P_MST				133
-+#define CLK_TOP_SPMI_M_MST				134
-+#define CLK_TOP_TL					135
-+#define CLK_TOP_MEM_SUB					136
-+#define CLK_TOP_PERI_HF_FMEM				137
-+#define CLK_TOP_UFS_HF_FMEM				138
-+#define CLK_TOP_AES_MSDCFDE				139
-+#define CLK_TOP_DSI_OCC					140
-+#define CLK_TOP_DPTX					141
-+#define CLK_TOP_CCU_AHB					142
-+#define CLK_TOP_AP2CONN_HOST				143
-+#define CLK_TOP_IMG1					144
-+#define CLK_TOP_IPE					145
-+#define CLK_TOP_CAM					146
-+#define CLK_TOP_CCUSYS					147
-+#define CLK_TOP_CAMTM					148
-+#define CLK_TOP_SFLASH					149
-+#define CLK_TOP_MCU_ACP					150
-+#define CLK_TOP_TL_CK					151
-+#define CLK_TOP_MFG_SEL_0				152
-+#define CLK_TOP_MFG_SEL_1				153
-+#define CLK_TOP_APLL_I2S0_MCK				154
-+#define CLK_TOP_APLL_I2S1_MCK				155
-+#define CLK_TOP_APLL_I2S2_MCK				156
-+#define CLK_TOP_APLL_I2S3_MCK				157
-+#define CLK_TOP_APLL_I2S4_MCK				158
-+#define CLK_TOP_APLL_I2S5_MCK				159
-+#define CLK_TOP_APLL_I2S6_MCK				160
-+#define CLK_TOP_APLL_I2S7_MCK				161
-+#define CLK_TOP_APLL_I2S8_MCK				162
-+#define CLK_TOP_APLL_I2S9_MCK				163
-+#define CLK_TOP_APLL12_CK_DIV0				164
-+#define CLK_TOP_APLL12_CK_DIV1				165
-+#define CLK_TOP_APLL12_CK_DIV2				166
-+#define CLK_TOP_APLL12_CK_DIV3				167
-+#define CLK_TOP_APLL12_CK_DIV4				168
-+#define CLK_TOP_APLL12_CK_DIV5				169
-+#define CLK_TOP_APLL12_CK_DIV6				170
-+#define CLK_TOP_APLL12_CK_DIV7				171
-+#define CLK_TOP_APLL12_CK_DIV8				172
-+#define CLK_TOP_APLL12_CK_DIV9				173
-+#define CLK_TOP_APLL12_CK_DIVB				174
++#include <dt-bindings/clock/mediatek,mt6983-clk.h>
 +
-+/* VLP_CKSYS */
-+#define CLK_VLP_APXGPT66M_BCLK				0
-+#define CLK_VLP_DXCC_VLP				1
-+#define CLK_VLP_SCP					2
-+#define CLK_VLP_PWRAP_ULPOSC				3
-+#define CLK_VLP_SPMI_P_MST				4
-+#define CLK_VLP_SPMI_M_MST				5
-+#define CLK_VLP_DVFSRC					6
-+#define CLK_VLP_PWM_VLP					7
-+#define CLK_VLP_AXI_VLP					8
-+#define CLK_VLP_DBGAO_26M				9
-+#define CLK_VLP_SYSTIMER_26M				10
-+#define CLK_VLP_SSPM					11
-+#define CLK_VLP_SSPM_F26M				12
-+#define CLK_VLP_APEINT_66M				13
-+#define CLK_VLP_SRCK					14
-+#define CLK_VLP_SRAMRC					15
++static const struct mtk_gate_regs aud0_cg_regs = {
++	.set_ofs = 0x0,
++	.clr_ofs = 0x0,
++	.sta_ofs = 0x0,
++};
 +
-+/* INFRACFG_AO */
-+#define CLK_IFRAO_THERM					0
-+#define CLK_IFRAO_DMA					1
-+#define CLK_IFRAO_TRNG					2
-+#define CLK_IFRAO_CPUM					3
-+#define CLK_IFRAO_CCIF1_AP				4
-+#define CLK_IFRAO_CCIF1_MD				5
-+#define CLK_IFRAO_CCIF_AP				6
-+#define CLK_IFRAO_DEBUGSYS				7
-+#define CLK_IFRAO_CCIF_MD				8
-+#define CLK_IFRAO_SECORE				9
-+#define CLK_IFRAO_DXCC_AO				10
-+#define CLK_IFRAO_DBG_TRACE				11
-+#define CLK_IFRAO_CLDMABCLK				12
-+#define CLK_IFRAO_CQ_DMA				13
-+#define CLK_IFRAO_CCIF5_AP				14
-+#define CLK_IFRAO_CCIF5_MD				15
-+#define CLK_IFRAO_CCIF2_AP				16
-+#define CLK_IFRAO_CCIF2_MD				17
-+#define CLK_IFRAO_CCIF3_AP				18
-+#define CLK_IFRAO_CCIF3_MD				19
-+#define CLK_IFRAO_FBIST2FPC				20
-+#define CLK_IFRAO_DAPC_SYNC				21
-+#define CLK_IFRAO_DPMAIF_MAIN				22
-+#define CLK_IFRAO_CCIF4_AP				23
-+#define CLK_IFRAO_CCIF4_MD				24
-+#define CLK_IFRAO_DPMAIF_26M				25
-+#define CLK_IFRAO_RG_HF_FMEM_SUB_CK			26
++static const struct mtk_gate_regs aud1_cg_regs = {
++	.set_ofs = 0x4,
++	.clr_ofs = 0x4,
++	.sta_ofs = 0x4,
++};
 +
-+/* PERICFG_AO */
-+#define CLK_PERAO_UART0					0
-+#define CLK_PERAO_UART1					1
-+#define CLK_PERAO_UART2					2
-+#define CLK_PERAO_UART3					3
-+#define CLK_PERAO_PWM_HCLK				4
-+#define CLK_PERAO_PWM_BCLK				5
-+#define CLK_PERAO_PWM_FBCLK1				6
-+#define CLK_PERAO_PWM_FBCLK2				7
-+#define CLK_PERAO_PWM_FBCLK3				8
-+#define CLK_PERAO_PWM_FBCLK4				9
-+#define CLK_PERAO_BTIF_BCLK				10
-+#define CLK_PERAO_DISP_PWM0				11
-+#define CLK_PERAO_DISP_PWM1				12
-+#define CLK_PERAO_SPI0_BCLK				13
-+#define CLK_PERAO_SPI1_BCLK				14
-+#define CLK_PERAO_SPI2_BCLK				15
-+#define CLK_PERAO_SPI3_BCLK				16
-+#define CLK_PERAO_SPI4_BCLK				17
-+#define CLK_PERAO_SPI5_BCLK				18
-+#define CLK_PERAO_SPI6_BCLK				19
-+#define CLK_PERAO_SPI7_BCLK				20
-+#define CLK_PERAO_SPI0_HCLK				21
-+#define CLK_PERAO_SPI1_HCLK				22
-+#define CLK_PERAO_SPI2_HCLK				23
-+#define CLK_PERAO_SPI3_HCLK				24
-+#define CLK_PERAO_SPI4_HCLK				25
-+#define CLK_PERAO_SPI5_HCLK				26
-+#define CLK_PERAO_SPI6_HCLK				27
-+#define CLK_PERAO_SPI7_HCLK				28
-+#define CLK_PERAO_FSFLASH				29
-+#define CLK_PERAO_FSFLASH_FCLK				30
-+#define CLK_PERAO_FSFLASH_HCLK				31
-+#define CLK_PERAO_IIC					32
-+#define CLK_PERAO_APDMA					33
-+#define CLK_PERAO_SSUSB_PCLK				34
-+#define CLK_PERAO_SSUSB_REF				35
-+#define CLK_PERAO_SSUSB_FRMCNT				36
-+#define CLK_PERAO_SSUSB_PHY				37
-+#define CLK_PERAO_SSUSB_SYS				38
-+#define CLK_PERAO_SSUSB_XHCI				39
-+#define CLK_PERAO_SSUSB_DMA_BUS				40
-+#define CLK_PERAO_SSUSB_MCU_BUS				41
-+#define CLK_PERAO_SSUSB1_REF				42
-+#define CLK_PERAO_SSUSB1_FRMCNT				43
-+#define CLK_PERAO_SSUSB1_PHY				44
-+#define CLK_PERAO_SSUSB1_SYS				45
-+#define CLK_PERAO_SSUSB1_XHCI				46
-+#define CLK_PERAO_SSUSB1_DMA_BUS			47
-+#define CLK_PERAO_SSUSB1_MCU_BUS			48
-+#define CLK_PERAO_MSDC1_S				49
-+#define CLK_PERAO_MSDC1_H				50
-+#define CLK_PERAO_MSDC2_S				51
-+#define CLK_PERAO_MSDC2_H				52
-+#define CLK_PERAO_PCIE0_26M				53
-+#define CLK_PERAO_PCIE0_250M				54
-+#define CLK_PERAO_PCIE0_GFMUX				55
-+#define CLK_PERAO_PCIE1_26M				56
-+#define CLK_PERAO_PCIE1_250M				57
-+#define CLK_PERAO_PCIE1_GFMUX				58
-+#define CLK_PERAO_PCIE0_MEM				59
-+#define CLK_PERAO_PCIE1_MEM				60
-+#define CLK_PERAO_PCIE0_PCIE1_HCLK			61
++static const struct mtk_gate_regs aud2_cg_regs = {
++	.set_ofs = 0x8,
++	.clr_ofs = 0x8,
++	.sta_ofs = 0x8,
++};
 +
-+/* IMP_IIC_WRAP_C (0x11284000) */
-+#define CLK_IMPC_I2C10					0
-+#define CLK_IMPC_I2C11					1
-+#define CLK_IMPC_I2C12					2
-+#define CLK_IMPC_I2C13					3
++#define GATE_AUD0(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud0_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
 +
-+/* IMP_IIC_WRAP_S (0x11d07000) */
-+#define CLK_IMPS_I2C1					0
-+#define CLK_IMPS_I2C2					1
-+#define CLK_IMPS_I2C3					2
-+#define CLK_IMPS_I2C4					3
-+#define CLK_IMPS_I2C7					4
-+#define CLK_IMPS_I2C8					5
-+#define CLK_IMPS_I2C9					6
++#define GATE_AUD1(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud1_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
 +
-+/* IMP_IIC_WRAP_W (0x11e03000) */
-+#define CLK_IMPW_I2C0					0
-+#define CLK_IMPW_I2C5					1
-+#define CLK_IMPW_I2C6					2
++#define GATE_AUD2(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud2_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
 +
-+/* AUDSYS (0x1e100000) */
-+#define CLK_AUD_AFE					0
-+#define CLK_AUD_22M					1
-+#define CLK_AUD_24M					2
-+#define CLK_AUD_APLL2_TUNER				3
-+#define CLK_AUD_APLL_TUNER				4
-+#define CLK_AUD_TDM					5
-+#define CLK_AUD_ADC					6
-+#define CLK_AUD_DAC					7
-+#define CLK_AUD_DAC_PREDIS				8
-+#define CLK_AUD_TML					9
-+#define CLK_AUD_NLE					10
-+#define CLK_AUD_GENERAL3_ASRC				11
-+#define CLK_AUD_CONNSYS_I2S_ASRC			12
-+#define CLK_AUD_GENERAL1_ASRC				13
-+#define CLK_AUD_GENERAL2_ASRC				14
-+#define CLK_AUD_DAC_HIRES				15
-+#define CLK_AUD_ADC_HIRES				16
-+#define CLK_AUD_ADC_HIRES_TML				17
-+#define CLK_AUD_ADDA6_ADC				18
-+#define CLK_AUD_ADDA6_ADC_HIRES				19
-+#define CLK_AUD_ADDA7_ADC				20
-+#define CLK_AUD_ADDA7_ADC_HIRES				21
-+#define CLK_AUD_3RD_DAC					22
-+#define CLK_AUD_3RD_DAC_PREDIS				23
-+#define CLK_AUD_3RD_DAC_TML				24
-+#define CLK_AUD_3RD_DAC_HIRES				25
-+#define CLK_AUD_I2S5_B					26
-+#define CLK_AUD_I2S6_B					27
-+#define CLK_AUD_I2S7_B					28
-+#define CLK_AUD_I2S8_B					29
-+#define CLK_AUD_I2S9_B					30
-+#define CLK_AUD_ETDM_IN0_B				31
-+#define CLK_AUD_ETDM_OUT0_B				32
-+#define CLK_AUD_I2S1_B					33
-+#define CLK_AUD_I2S2_B					34
-+#define CLK_AUD_I2S3_B					35
-+#define CLK_AUD_I2S4_B					36
-+#define CLK_AUD_ETDM_IN1_B				37
-+#define CLK_AUD_ETDM_OUT1_B				38
-+/* DISPSYS0_CONFIG (0x14000000) */
-+#define CLK_DISP0_DISP_MUTEX                    0
-+#define CLK_DISP0_DISP_OVL0                     1
-+#define CLK_DISP0_DISP_MERGE0                   2
-+#define CLK_DISP0_DISP_FAKE_ENG0                3
-+#define CLK_DISP0_INLINEROT                     4
-+#define CLK_DISP0_DISP_WDMA0                    5
-+#define CLK_DISP0_DISP_FAKE_ENG1                6
-+#define CLK_DISP0_DISP_DPI0                     7
-+#define CLK_DISP0_DISP_OVL0_2L_NWCG             8
-+#define CLK_DISP0_DISP_RDMA0                    9
-+#define CLK_DISP0_DISP_RDMA1                    10
-+#define CLK_DISP0_DISP_DLI_ASYNC0               11
-+#define CLK_DISP0_DISP_DLI_ASYNC1               12
-+#define CLK_DISP0_DISP_DLI_ASYNC2               13
-+#define CLK_DISP0_DISP_DLO_ASYNC0               14
-+#define CLK_DISP0_DISP_DLO_ASYNC1               15
-+#define CLK_DISP0_DISP_DLO_ASYNC2               16
-+#define CLK_DISP0_DISP_RSZ0                     17
-+#define CLK_DISP0_DISP_COLOR0                   18
-+#define CLK_DISP0_DISP_CCORR0                   19
-+#define CLK_DISP0_DISP_CCORR1                   20
-+#define CLK_DISP0_DISP_AAL0                     21
-+#define CLK_DISP0_DISP_GAMMA0                   22
-+#define CLK_DISP0_DISP_POSTMASK0                23
-+#define CLK_DISP0_DISP_DITHER0                  24
-+#define CLK_DISP0_DISP_CM0                      25
-+#define CLK_DISP0_DISP_SPR0                     26
-+#define CLK_DISP0_DISP_DSC_WRAP0                27
-+#define CLK_DISP0_DISP_DSI0                     28
-+#define CLK_DISP0_DISP_UFBC_WDMA0               29
-+#define CLK_DISP0_DISP_WDMA1                    30
-+#define CLK_DISP0_DISP_DP_INTF0                 31
-+#define CLK_DISP0_APB_BUS                       32
-+#define CLK_DISP0_DISP_TDSHP0                   33
-+#define CLK_DISP0_DISP_C3D0                     34
-+#define CLK_DISP0_DISP_Y2R0                     35
-+#define CLK_DISP0_DISP_MDP_AAL0                 36
-+#define CLK_DISP0_DISP_CHIST0                   37
-+#define CLK_DISP0_DISP_CHIST1                   38
-+#define CLK_DISP0_DISP_OVL0_2L                  39
-+#define CLK_DISP0_DISP_DLI_ASYNC3               40
-+#define CLK_DISP0_DISP_DLO_ASYNC3               41
-+#define CLK_DISP0_DISP_OVL1_2L                  42
-+#define CLK_DISP0_DISP_OVL1_2L_NWCG             43
-+#define CLK_DISP0_SMI_SUB_COMM                  44
-+#define CLK_DISP0_DSI_CLK                       45
-+#define CLK_DISP0_DP_CLK                        46
-+#define CLK_DISP0_26M_CLK                       47
++static const struct mtk_gate aud_clks[] = {
++	GATE_AUD0(CLK_AUD_AFE, "aud_afe", "audio_sel", 2),
++	GATE_AUD0(CLK_AUD_22M, "aud_22m", "aud_engen1_sel", 8),
++	GATE_AUD0(CLK_AUD_24M, "aud_24m", "aud_engen2_sel", 9),
++	GATE_AUD0(CLK_AUD_APLL2_TUNER, "aud_apll2_tuner", "aud_engen2_sel", 18),
++	GATE_AUD0(CLK_AUD_APLL_TUNER, "aud_apll_tuner", "aud_engen1_sel", 19),
++	GATE_AUD0(CLK_AUD_TDM, "aud_tdm", "aud_1_sel", 20),
++	GATE_AUD0(CLK_AUD_ADC, "aud_adc", "audio_sel", 24),
++	GATE_AUD0(CLK_AUD_DAC, "aud_dac", "audio_sel", 25),
++	GATE_AUD0(CLK_AUD_DAC_PREDIS, "aud_dac_predis", "audio_sel", 26),
++	GATE_AUD0(CLK_AUD_TML, "aud_tml", "audio_sel", 27),
++	GATE_AUD0(CLK_AUD_NLE, "aud_nle", "audio_sel", 28),
++	GATE_AUD1(CLK_AUD_GENERAL3_ASRC, "aud_general3_asrc", "audio_sel", 11),
++	GATE_AUD1(CLK_AUD_CONNSYS_I2S_ASRC, "aud_connsys_i2s_asrc", "audio_sel", 12),
++	GATE_AUD1(CLK_AUD_GENERAL1_ASRC, "aud_general1_asrc", "audio_sel", 13),
++	GATE_AUD1(CLK_AUD_GENERAL2_ASRC, "aud_general2_asrc", "audio_sel", 14),
++	GATE_AUD1(CLK_AUD_DAC_HIRES, "aud_dac_hires", "audio_h_sel", 15),
++	GATE_AUD1(CLK_AUD_ADC_HIRES, "aud_adc_hires", "audio_h_sel", 16),
++	GATE_AUD1(CLK_AUD_ADC_HIRES_TML, "aud_adc_hires_tml", "audio_h_sel", 17),
++	GATE_AUD1(CLK_AUD_ADDA6_ADC, "aud_adda6_adc", "audio_sel", 20),
++	GATE_AUD1(CLK_AUD_ADDA6_ADC_HIRES, "aud_adda6_adc_hires", "audio_h_sel", 21),
++	GATE_AUD1(CLK_AUD_ADDA7_ADC, "aud_adda7_adc", "audio_sel", 22),
++	GATE_AUD1(CLK_AUD_ADDA7_ADC_HIRES, "aud_adda7_adc_hires", "audio_h_sel", 23),
++	GATE_AUD1(CLK_AUD_3RD_DAC, "aud_3rd_dac", "audio_sel", 28),
++	GATE_AUD1(CLK_AUD_3RD_DAC_PREDIS, "aud_3rd_dac_predis", "audio_sel", 29),
++	GATE_AUD1(CLK_AUD_3RD_DAC_TML, "aud_3rd_dac_tml", "audio_sel", 30),
++	GATE_AUD1(CLK_AUD_3RD_DAC_HIRES, "aud_3rd_dac_hires", "audio_h_sel", 31),
++	GATE_AUD2(CLK_AUD_I2S5_B, "aud_i2s5_b", "audio_sel", 0),
++	GATE_AUD2(CLK_AUD_I2S6_B, "aud_i2s6_b", "audio_sel", 1),
++	GATE_AUD2(CLK_AUD_I2S7_B, "aud_i2s7_b", "audio_sel", 2),
++	GATE_AUD2(CLK_AUD_I2S8_B, "aud_i2s8_b", "audio_sel", 3),
++	GATE_AUD2(CLK_AUD_I2S9_B, "aud_i2s9_b", "audio_sel", 4),
++	GATE_AUD2(CLK_AUD_ETDM_IN0_B, "aud_etdm_in0_b", "audio_sel", 5),
++	GATE_AUD2(CLK_AUD_ETDM_OUT0_B, "aud_etdm_out0_b", "audio_sel", 6),
++	GATE_AUD2(CLK_AUD_I2S1_B, "aud_i2s1_b", "audio_sel", 7),
++	GATE_AUD2(CLK_AUD_I2S2_B, "aud_i2s2_b", "audio_sel", 8),
++	GATE_AUD2(CLK_AUD_I2S3_B, "aud_i2s3_b", "audio_sel", 9),
++	GATE_AUD2(CLK_AUD_I2S4_B, "aud_i2s4_b", "audio_sel", 10),
++	GATE_AUD2(CLK_AUD_ETDM_IN1_B, "aud_etdm_in1_b", "audio_sel", 23),
++	GATE_AUD2(CLK_AUD_ETDM_OUT1_B, "aud_etdm_out1_b", "audio_sel", 24),
++};
 +
-+/* DISPSYS1_CONFIG (0x14400000) */
-+#define CLK_DISP1_DISP_MUTEX                    0
-+#define CLK_DISP1_DISP_OVL0                     1
-+#define CLK_DISP1_DISP_MERGE0                   2
-+#define CLK_DISP1_DISP_FAKE_ENG0                3
-+#define CLK_DISP1_INLINEROT                     4
-+#define CLK_DISP1_DISP_WDMA0                    5
-+#define CLK_DISP1_DISP_FAKE_ENG1                6
-+#define CLK_DISP1_DISP_DPI0                     7
-+#define CLK_DISP1_DISP_OVL0_2L_NWCG             8
-+#define CLK_DISP1_DISP_RDMA0                    9
-+#define CLK_DISP1_DISP_RDMA1                    10
-+#define CLK_DISP1_DISP_DLI_ASYNC0               11
-+#define CLK_DISP1_DISP_DLI_ASYNC1               12
-+#define CLK_DISP1_DISP_DLI_ASYNC2               13
-+#define CLK_DISP1_DISP_DLO_ASYNC0               14
-+#define CLK_DISP1_DISP_DLO_ASYNC1               15
-+#define CLK_DISP1_DISP_DLO_ASYNC2               16
-+#define CLK_DISP1_DISP_RSZ0                     17
-+#define CLK_DISP1_DISP_COLOR0                   18
-+#define CLK_DISP1_DISP_CCORR0                   19
-+#define CLK_DISP1_DISP_CCORR1                   20
-+#define CLK_DISP1_DISP_AAL0                     21
-+#define CLK_DISP1_DISP_GAMMA0                   22
-+#define CLK_DISP1_DISP_POSTMASK0                23
-+#define CLK_DISP1_DISP_DITHER0                  24
-+#define CLK_DISP1_DISP_CM0                      25
-+#define CLK_DISP1_DISP_SPR0                     26
-+#define CLK_DISP1_DISP_DSC_WRAP0                27
-+#define CLK_DISP1_DISP_DSI0                     28
-+#define CLK_DISP1_DISP_UFBC_WDMA0               29
-+#define CLK_DISP1_DISP_WDMA1                    30
-+#define CLK_DISP1_DISP_DP_INTF0                 31
-+#define CLK_DISP1_APB_BUS                       32
-+#define CLK_DISP1_DISP_TDSHP0                   33
-+#define CLK_DISP1_DISP_C3D0                     34
-+#define CLK_DISP1_DISP_Y2R0                     35
-+#define CLK_DISP1_DISP_MDP_AAL0                 36
-+#define CLK_DISP1_DISP_CHIST0                   37
-+#define CLK_DISP1_DISP_CHIST1                   38
-+#define CLK_DISP1_DISP_OVL0_2L                  39
-+#define CLK_DISP1_DISP_DLI_ASYNC3               40
-+#define CLK_DISP1_DISP_DLO_ASYNC3               41
-+#define CLK_DISP1_DISP_OVL1_2L                  42
-+#define CLK_DISP1_DISP_OVL1_2L_NWCG             43
-+#define CLK_DISP1_SMI_SUB_COMM                  44
-+#define CLK_DISP1_DSI_CLK                       45
-+#define CLK_DISP1_DP_CLK                        46
-+#define CLK_DISP1_26M_CLK                       47
++static const struct mtk_clk_desc aud_desc = {
++	.clks = aud_clks,
++	.num_clks = ARRAY_SIZE(aud_clks),
++};
 +
-+/* VENCSYS and VENCSYS_C1 */
-+#define CLK_VENC_LARB				0
-+#define CLK_VENC_VENC				1
-+#define CLK_VENC_JPGENC				2
-+#define CLK_VENC_JPGDEC				3
-+#define CLK_VENC_JPGDEC_C1			4
-+#define CLK_VENC_GALS				5
-+#define CLK_VENC_GALS_SRAM			6
++static int clk_mt6983_aud_probe(struct platform_device *pdev)
++{
++	int ret;
 +
-+/* VDECSYS and VDECSYS_SOC */
-+#define CLK_VDEC_MAIN				0
-+#define CLK_VDEC_ACTIVE				1
-+#define CLK_VDEC_ENGINE				2
-+#define CLK_VDEC_LAT				3
-+#define CLK_VDEC_LAT_ACTIVE			4
-+#define CLK_VDEC_LAT_ENGINE			5
-+#define CLK_VDEC_LARB				6
++	ret = mtk_clk_simple_probe(pdev);
++	if (ret)
++		return ret;
 +
-+/* CAMSYS */
-+#define CLK_CAM_LARB13					0
-+#define CLK_CAM_MAIN					1
-+#define CLK_CAM_TG					2
-+#define CLK_CAM_SENINF					3
-+#define CLK_CAM_CAMSVA					4
-+#define CLK_CAM_CAMSV_TOP				5
-+#define CLK_CAM_CAMSV_CQ_A				6
-+#define CLK_CAM_CAMSV_CQ_C				7
-+#define CLK_CAM_ADL					8
-+#define CLK_CAM_CAM2MM0_GALS				9
-+#define CLK_CAM_CAM2MM1_GALS				10
-+#define CLK_CAM_CAM2SYS_GALS				11
++	ret = devm_of_platform_populate(&pdev->dev);
++	if (ret)
++		mtk_clk_simple_remove(pdev);
 +
-+#endif /* _DT_BINDINGS_CLOCK_MEDIATEK_MT6983_CLK_H */
-diff --git a/include/dt-bindings/reset/mediatek,mt6983-resets.h b/include/dt-bindings/reset/mediatek,mt6983-resets.h
++	return ret;
++}
++
++static void clk_mt6983_aud_remove(struct platform_device *pdev)
++{
++	of_platform_depopulate(&pdev->dev);
++	mtk_clk_simple_remove(pdev);
++}
++
++static const struct of_device_id of_match_clk_mt6983_aud[] = {
++	{ .compatible = "mediatek,mt6983-audsys", .data = &aud_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_aud);
++
++static struct platform_driver clk_mt6983_aud_drv = {
++	.probe = clk_mt6983_aud_probe,
++	.remove = clk_mt6983_aud_remove,
++	.driver = {
++		.name = "clk-mt6983-aud",
++		.of_match_table = of_match_clk_mt6983_aud,
++	},
++};
++module_platform_driver(clk_mt6983_aud_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 audio clocks driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c b/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c
 new file mode 100644
-index 000000000000..51b1d085f8ba
+index 000000000000..4222a97b1fe6
 --- /dev/null
-+++ b/include/dt-bindings/reset/mediatek,mt6983-resets.h
-@@ -0,0 +1,20 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++++ b/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ *
++ * Register layout from the MediaTek MT6983 vendor clock driver.
 + */
 +
-+#ifndef _DT_BINDINGS_RESET_MEDIATEK_MT6983_H
-+#define _DT_BINDINGS_RESET_MEDIATEK_MT6983_H
++#include <dt-bindings/clock/mediatek,mt6983-clk.h>
++#include <linux/clk-provider.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
 +
-+/* UFSCFG_AO */
-+/* INFRACFG_AO */
-+#define MT6983_INFRA_RST0_THERM_CTRL_SWRST	0
-+#define MT6983_INFRA_RST4_THERM_CTRL_MCU_SWRST	1
++#include "clk-gate.h"
++#include "clk-mtk.h"
 +
-+#define MT6983_UFSAO_RST_UNIPRO		0
++static const struct mtk_gate_regs imp_cg_regs = {
++	.set_ofs = 0xe08,
++	.clr_ofs = 0xe04,
++	.sta_ofs = 0xe00,
++};
 +
-+/* UFSCFG_PDN */
-+#define MT6983_UFSPDN_RST_CRYPTO	0
-+#define MT6983_UFSPDN_RST_UFSHCI	1
++#define GATE_IMP(_id, _name, _parent, _shift)			\
++	GATE_MTK_FLAGS(_id, _name, _parent, &imp_cg_regs, _shift,	\
++		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 +
-+#endif /* _DT_BINDINGS_RESET_MEDIATEK_MT6983_H */
++static const struct mtk_gate imp0_clks[] = {
++	GATE_IMP(CLK_IMPC_I2C10, "imp_i2c10", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPC_I2C11, "imp_i2c11", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPC_I2C12, "imp_i2c12", "i2c_sel", 2),
++	GATE_IMP(CLK_IMPC_I2C13, "imp_i2c13", "i2c_sel", 3),
++};
++
++static const struct mtk_clk_desc imp0_desc = {
++	.clks = imp0_clks,
++	.num_clks = ARRAY_SIZE(imp0_clks),
++};
++
++static const struct mtk_gate imp1_clks[] = {
++	GATE_IMP(CLK_IMPS_I2C1, "imp_i2c1", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPS_I2C2, "imp_i2c2", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPS_I2C3, "imp_i2c3", "i2c_sel", 2),
++	GATE_IMP(CLK_IMPS_I2C4, "imp_i2c4", "i2c_sel", 3),
++	GATE_IMP(CLK_IMPS_I2C7, "imp_i2c7", "i2c_sel", 4),
++	GATE_IMP(CLK_IMPS_I2C8, "imp_i2c8", "i2c_sel", 5),
++	GATE_IMP(CLK_IMPS_I2C9, "imp_i2c9", "i2c_sel", 6),
++};
++
++static const struct mtk_clk_desc imp1_desc = {
++	.clks = imp1_clks,
++	.num_clks = ARRAY_SIZE(imp1_clks),
++};
++
++static const struct mtk_gate imp2_clks[] = {
++	GATE_IMP(CLK_IMPW_I2C0, "imp_i2c0", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPW_I2C5, "imp_i2c5", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPW_I2C6, "imp_i2c6", "i2c_sel", 2),
++};
++
++static const struct mtk_clk_desc imp2_desc = {
++	.clks = imp2_clks,
++	.num_clks = ARRAY_SIZE(imp2_clks),
++};
++
++static const struct of_device_id of_match_clk_mt6983_imp_iic_wrap[] = {
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-c", .data = &imp0_desc },
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-s", .data = &imp1_desc },
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-w", .data = &imp2_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_imp_iic_wrap);
++
++static struct platform_driver clk_mt6983_imp_iic_wrap_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-imp-iic-wrap",
++		.of_match_table = of_match_clk_mt6983_imp_iic_wrap,
++	},
++};
++module_platform_driver(clk_mt6983_imp_iic_wrap_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 imp_iic_wrap clocks driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-ufs.c b/drivers/clk/mediatek/clk-mt6983-ufs.c
+new file mode 100644
+index 000000000000..7307cf1d1579
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-ufs.c
+@@ -0,0 +1,73 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ *
++ * The UFS configuration blocks of the MT6983 hold the resets of the UFS
++ * host controller. Their clock gates are left alone: the MediaTek
++ * kernel does not describe them on this SoC.
++ */
++
++#include <dt-bindings/reset/mediatek,mt6983-resets.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++#include "clk-mtk.h"
++
++/* Writing a 1 asserts a reset at UFSCFG_RST_SET, deasserts it at +0x4 */
++#define UFSCFG_RST_SET		0x44
++
++static u16 ufscfg_rst_ofs[] = { UFSCFG_RST_SET };
++
++static u16 ufsao_rst_idx_map[] = {
++	[MT6983_UFSAO_RST_UNIPRO] = 1,
++};
++
++static u16 ufspdn_rst_idx_map[] = {
++	[MT6983_UFSPDN_RST_CRYPTO] = 0,
++	[MT6983_UFSPDN_RST_UFSHCI] = 1,
++};
++
++static const struct mtk_clk_rst_desc ufsao_rst_desc = {
++	.version = MTK_RST_SET_CLR,
++	.rst_bank_ofs = ufscfg_rst_ofs,
++	.rst_bank_nr = ARRAY_SIZE(ufscfg_rst_ofs),
++	.rst_idx_map = ufsao_rst_idx_map,
++	.rst_idx_map_nr = ARRAY_SIZE(ufsao_rst_idx_map),
++};
++
++static const struct mtk_clk_rst_desc ufspdn_rst_desc = {
++	.version = MTK_RST_SET_CLR,
++	.rst_bank_ofs = ufscfg_rst_ofs,
++	.rst_bank_nr = ARRAY_SIZE(ufscfg_rst_ofs),
++	.rst_idx_map = ufspdn_rst_idx_map,
++	.rst_idx_map_nr = ARRAY_SIZE(ufspdn_rst_idx_map),
++};
++
++static const struct mtk_clk_desc ufsao_desc = {
++	.rst_desc = &ufsao_rst_desc,
++};
++
++static const struct mtk_clk_desc ufspdn_desc = {
++	.rst_desc = &ufspdn_rst_desc,
++};
++
++static const struct of_device_id of_match_clk_mt6983_ufs[] = {
++	{ .compatible = "mediatek,mt6983-ufscfg-ao", .data = &ufsao_desc },
++	{ .compatible = "mediatek,mt6983-ufscfg-pdn", .data = &ufspdn_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_ufs);
++
++static struct platform_driver clk_mt6983_ufs_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-ufs",
++		.of_match_table = of_match_clk_mt6983_ufs,
++	},
++};
++module_platform_driver(clk_mt6983_ufs_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 UFS configuration resets driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
