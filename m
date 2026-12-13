@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797182266;
-	b=jqKwZBgGwyjHU8mrVp7kh1aLPHinyEEQEKDBor9GVOBW+CA7B4rBgB0fsvuIuyBtclOn
-	 B1Bq01Efy/6PvK97+WXJaRInnZ502vhY60sMyWxoXmXZL9WiD8GGr1dda6Fd44OckTyyN
-	 bFgdV/+qJHzqbD5Q5bU8xIe/6NEc1gF5C8nZGXxjc0jbguO6j4JD0i7nqxNS6HK0YqxZ9
-	 5WJpdl/2M4nmpyrdULE1OHF4PpYZIqc0ug7nChbw/0wWomPzkzhgP4FsEnvA+UpJaqe3x
-	 n6p08vW4V2UtNAqXqg9DpF69qKJBeB2M+NAbJnLOHQNxIRthM66PIQyRW1PtkBFRG/g==
+	b=gKLM+JSVLYe6j0UshJYwS/HbLtrpin0D3SPhzG/0jLFS9v354kXL8EmwKa6dGwFcLB9e
+	 TXD0R7IqFOZPHKhANFEI9H0shImaFa0R2ycxIcoYsGCfWquFjHCruup00q/IiBptNaxmP
+	 PyhchwPRr9k5vqZRzmqUTj6Fvel7eHeOkCQbz6jG6Q64tLV3J5+Miqnlxr9gXPCKJIzpo
+	 Gg7Q0wO2BIe3taIGyolwqy1inyeopQA6ja/diy0jcUnbVFjjwTw+0f6i9qdBirVMsHukg
+	 4r3nsrncP5cAc10LFGz4DA3OUIc1BoqUXonALbSsYbzWEbFCr1iGLCvRMRLdH7zG3xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797182266;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=aAXNPzlVXjG0l11TI9uAy5AHSSt/4H/mFL3Wg8o8Ggc=;
-	b=Vfpgh5b16XtylhsceooPL4RJOWngWX44m+Sp0/giDT7Ggejt7B6bDovzrcC1EBdTLte4
-	 lfahnAKOoebfvjQvDVd/sRJBFi7+xOVef89BfMREDFUAew3+YxqtvfyCfl0chStg+fz1f
-	 agsBRY+UcyyKrKAxX3kn61V3hzR71zt/9qywZhDU11hhVkfUKH9SYPzABqCyEQ5xyH0xs
-	 LA7bwdG9NQaqYnH15iAK1k4Fa02xY0CX+WtyUZTga/OteyHw9N9rzRVq5CFyQs3MQ1Rjh
-	 KqoCTzhvwy1qmfUGS3oSmpwoCJkBe4rtSy0qLv7/iOsFKsfooYnceZvawkAgrao3vGQ==
+	bh=+Kl3IDGRUTpucVOrUKFiuzJEXvK06MyzJbIByCR6lV0=;
+	b=D/ALkK74l13p2xcMmxn69nQpLENoeowi1iylrTPzs5XrDHJqQBlKWdd775kQtOZ72oMY
+	 P6bNx/wr+wN4Sjj8edkam0hvfNUz3YqlktnKEsNv6A01NoEW+HO02hVAPdKY2lY4CGVFh
+	 dtbamQWGiMIjgvHIcSJTrc9BnqIvK1UIXDW9n4/mUdFXIzUNLd7SSomhcsdaqNG2lMri+
+	 KKhnsEu4l166nEtZO12ktZxblGhR6T+DbXEMbe5/ZLPG+lP2xFanG9vpmu/6KhmBDiZQ+
+	 ba9ft7rBCOk737gnbzQicYIv05ZQqsqwWP/e7riVzo4xlNwD8LHyMaF8W3F3diJBSZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hZRl6wwT;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oWQax3II;
 	arc=none smtp.remote-ip=220.197.31.2
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E2A606A6A3;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D73606A698;
 	Sun, 13 Dec 2026 17:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70E2A606A6A3
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D73606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hZRl6wwT
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oWQax3II
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=aA
-	XNPzlVXjG0l11TI9uAy5AHSSt/4H/mFL3Wg8o8Ggc=; b=hZRl6wwTq10hEqloMi
-	s2L7iVmu16R2DRS44LLjjbqbDeBEh0Ec+XVXsZLjG6Bki8CEznRykVkcmoThKCiu
-	G/aBiSrIc11l54gECmkl+fjKfyFuhGTSAY6uxie7GJdXVi0+Ot5yaGH7dQKomGEO
-	el5D++pwSv2UugBzUqsAdAX9I=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+K
+	l3IDGRUTpucVOrUKFiuzJEXvK06MyzJbIByCR6lV0=; b=oWQax3IIvdpivYkPwU
+	r/GTQ+C3wB7yFq/p9Zrgc1M5wLu2xLgyJ3mamzqebVf5aTUrzdpAR8Aauyo79qpm
+	/NisQYgnkKZfUwKBQSsaTFMGpM3GYQtCc0TaAek7t7PW5rT4PVI16huLjbkb3fHN
+	dyP8lOLqRz8lx0ORLxa5/WsA8=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3NzIX0x5rSeezOA--.41796S2;
-	Mon, 14 Dec 2026 01:17:12 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3v2Ah0x5rNM_BNw--.5242S2;
+	Mon, 14 Dec 2026 01:17:22 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
 To: andersson@kernel.org,
 	sboyd@kernel.org
@@ -51,9 +51,9 @@ Cc: abelvesa@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
-Date: Mon, 14 Dec 2026 01:17:10 +0800
-Message-ID: <20261213171710.26080-1-zy349931@163.com>
+Subject: [PATCH] clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
+Date: Mon, 14 Dec 2026 01:17:20 +0800
+Message-ID: <20261213171720.26318-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -65,32 +65,25 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3NzIX0x5rSeezOA--.41796S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WF4xJr43uFW7Wr1UWFy5XFb_yoW8AFyxpF
-	W7t3Z8CFWj93WYgasrZF1rW3yrKrWkCayUGFnxu34qqanxCFy3Gr47Ka1IkFWYvF95J3yS
-	vryqgrWkJFZ5u3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zE_HUDUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hhdYmse0xgbAAAA3o
+X-CM-TRANSID:_____wD3v2Ah0x5rNM_BNw--.5242S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCryrGrykWr4fXw1UZw1DZFb_yoW5GrWUpr
+	WxGF15JFW0q3WY9FnrJF1DJF4rKrZ8JFWDKF1DJ3yxAasxGFy2grn2ka10kFWYyFykJrWS
+	qrW29393Jw1DuFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi4CJPUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gJfZGse0yIb0AAA3c
 
-disp_cc_sm8550_probe() configures PLL0 with
-clk_lucid_ole_pll_configure(), which leaves it in standby when the PLL
-was not already enabled.  disp_cc_mdss_mdp_clk_src still selects that
-PLL, so the force-enable in clk_rcg2_shared_init() cannot see the RCG
-turn on and logs:
+The byte and pixel RCGs use clk_byte2_ops and clk_pixel_ops, whose
+set_rate always waits for the hardware update bit.  That update cannot
+complete while the DSI PHY clock, the RCG parent, is off:
 
-  disp_cc_mdss_mdp_clk_src: RCG did not turn on
+  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
 
-The RCG is enabled later by the display controller and works fine.  Use
-clk_rcg2_shared_no_init_park_ops so registration only caches the current
-configuration instead of parking the clock.
+Mark the four RCGs with CLK_OPS_PARENT_ENABLE so the parent is enabled
+around rate changes, following the sm8750 fix (commit 0acf9e65a47d).
 
-This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
-sm8450 driver already uses the same ops for its MDP RCG (commit
-8464e2284fec), where parking at probe caused a display glitch.
-
-Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
-Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
-display works.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the messages are gone, no PLL
+lock failure occurs, and the display keeps working.
 
 This change was developed with AI assistance: the analysis, initial patch
 text and the device testing were done with an AI coding assistant, and the
@@ -98,22 +91,49 @@ submitter reviewed the result and takes responsibility for it.
 
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/clk/qcom/dispcc-sm8550.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/qcom/dispcc-sm8550.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
-index 030fc7ef1..cae4643ad 100644
+index cae4643ad..882728ca7 100644
 --- a/drivers/clk/qcom/dispcc-sm8550.c
 +++ b/drivers/clk/qcom/dispcc-sm8550.c
-@@ -622,7 +622,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
- 		.parent_data = disp_cc_parent_data_8,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_8),
- 		.flags = CLK_SET_RATE_PARENT,
--		.ops = &clk_rcg2_shared_ops,
-+		.ops = &clk_rcg2_shared_no_init_park_ops,
+@@ -308,7 +308,7 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src = {
+ 		.name = "disp_cc_mdss_byte0_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_byte2_ops,
  	},
  };
- 
+@@ -323,7 +323,7 @@ static struct clk_rcg2 disp_cc_mdss_byte1_clk_src = {
+ 		.name = "disp_cc_mdss_byte1_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_byte2_ops,
+ 	},
+ };
+@@ -636,7 +636,7 @@ static struct clk_rcg2 disp_cc_mdss_pclk0_clk_src = {
+ 		.name = "disp_cc_mdss_pclk0_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_pixel_ops,
+ 	},
+ };
+@@ -651,7 +651,7 @@ static struct clk_rcg2 disp_cc_mdss_pclk1_clk_src = {
+ 		.name = "disp_cc_mdss_pclk1_clk_src",
+ 		.parent_data = disp_cc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
+-		.flags = CLK_SET_RATE_PARENT,
++		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
+ 		.ops = &clk_pixel_ops,
+ 	},
+ };
 -- 
 2.56.1
 
