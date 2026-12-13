@@ -1,77 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173255;
-	b=DD73DexpWu1sP1F+BcoGeGG65LIGGkxsMgXAVixDnhyHFIfEw/cM9a5fwoAaQChtOgCG
-	 07z7fjYP7OVvAtR27HeIHHngNjLoH6QVjfEuTLZZ6cCCiLIYEhAKUt+Hf2Z7OnrCJERte
-	 5HyzGbLoxmNAeG+EOgOtihy+XOAePEU+R2JHgTiGT88D5EzFU9MKRmARjTd3poRXgrWyZ
-	 Y3wLlowgh6qe0nIGAGpeADhPc1aYUZfnrUFGYL1WojIOJR9zpmaw3X/asbRBP/RlTLODf
-	 arGGtO+4a75A3a8LQu4mn57G+O6b3VEMrLmWkMnhTzaHb8jvuyqYHw0wxqeRIuN9b/A==
+	t=1797176658;
+	b=vpaZK6rbEBwfNq2tDAWud62jvEybCkM+gbWe1mzdqGqctkL51VeDPT6iY28ipb2dezfA
+	 pWRwZ+H/jSrd7ck08gtkzvZa9JOn9VTS1yZknEsQUOTMx0uJ62YgRuTl3p6tzzgqUQCxT
+	 0Uscr5xfEtCAmUDGxD3agPEDAwAsMQa2NHWVpSOSzmcXS6Efd1Xr6lS5R9Yw77TYKW87Y
+	 G/evb9HurZcfyiuVzpWN8r5mCZn9P+pPaxPTHz8J6MqYlHNNN/hxFrFJErRXLQx4GVxo1
+	 L5LdzKW6oC5M3icsoOIMs0fqQYkSKy+sKfTRrosZzN5qDJtf7Uy/TYiK7g18/ttccOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173255;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=l+1QRk5+Y7WjtYtJOGOqr+ow/gcan0qbVhCVIuFTyUynKvc9jabUwDj/tZtphY1efJeS
-	 WaSlmadbiTzX7cl3fYn1z7lwHRD2PGrMUH0mlxU2BPd42iNKL5gG/fNgMyNj+5jiTNtqG
-	 S6w30tsnVV1wf/izHeBAVdbTBDUy8XT822XGubEgw16JPKykIA8WHmFhlr7b0Ermwq9N5
-	 JvoPALpKpyRkbwes5M0mix+qnTmOO4aBCaEs2Xc0CCEQr11e6bNdYCzCHXWFsL2/aihKt
-	 zU+cEIGD4te5aHrgS2xPEhjaDW68C1DCigiamE/4nwZmfyGp80EPcgVTCUjo1LhH+Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SneuVcp+s9MOJ6RATfH7LN9e5jHlwjubCQe3c9VDTtY=;
+	b=3AyFiD4YyQVrLMVIxCSGlNbq3Srr7Nkb3Wup1HzxPLyT1kVZO5gAKFj8EZaZMT11Zrkx
+	 TfWFYdozGok+TXyYMB58lUEYYOaVfcjVJkv3tBJ2TAHro9KwokU2QltOJhook1D1hlem9
+	 ncbh4lbuvpikHdbJxpeyRszTVPTB9JfnWzfrktwgICfEIM2Z+wseF8F+WBqcs0N1NDyW0
+	 q/e5Lm8PXEudyw+Eh/fsTJPob6u0kIiNSGas1Y3O/q+X1P71DAFLcXN0KP2ZaDr6vHLxr
+	 P5Ju7zTFjQIuAQcw3ygsjisCKwvaqVC/ubsjR0RnJH+tes3Cmk6gyp9kWOawp2V7V5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtl0Tzju;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45221606A32C;
-	Sun, 13 Dec 2026 14:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45221606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57506606A31D
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 15:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57506606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 21ED3C0A2A5;
-	Sun, 13 Dec 2026 14:47:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45C9660887;
-	Sun, 13 Dec 2026 14:47:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0507511ED0448;
-	Sun, 13 Dec 2026 15:47:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797173252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=fO3NBofZTMKXzdcPx9jRdHJOVkeRrb6lgBaF3ToKKlBTxhY5lk8EpVSCgIXJNlQmTBnmhf
-	eQ9Fq7Eg9MnFZ7+CuT2gVjJKtl4TZCY5uGzgBsutIddOmA4xthrCv9ciHHMtmtNk5fNYqs
-	CkvRaHHoc7LkL4W8x67+8q6s7dqjKoevP+fIRVKRAssai9C/TY6uUvDYIfmq+PfE3oSGRN
-	s9rhhnJ9/vaO77jZlw58SnQFuDw5JP1xrkghqzXbd/uMxPFsSnAHOit0MZVQkx+w9b5dUQ
-	EmDtc//h3IkYNTNhVnEVZ/E296dD7Xp7YSlrPTUdGIxCUVdcxn03b+O/02JEZw==
-Date: Sun, 13 Dec 2026 15:47:25 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtl0Tzju
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e9316550d7so570650b3a.2
+        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 07:44:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797176658; x=1797781458; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SneuVcp+s9MOJ6RATfH7LN9e5jHlwjubCQe3c9VDTtY=;
+        b=jtl0Tzjuskcz1NPP54dbOt9nmZakxRNEy5bH3IMTkJwv6hWHa7TbBxLu439iNiVVNr
+         a5ABASgIeICBzbMUGSryxbaVbbtLzN32iHoZKy2vKM/ByCIaHEwhhAynGukjlGB/q7WU
+         xTlqU3gYTJfOv3EGvozPb89g699Og+askQ7uCGNeuDGiBQ9LreTg1rwruwT+ITtN5bjh
+         PODa7ctFu+wcXcV1IkGV8KePILuYKT51rfKcLJJi4274xg+AsloQcYbHx+fyuRx0qNse
+         OwkUz9WDZ44a/ykYeyJuHLcDCro8RNeJBiA9H0ANU/leyjKYMnRzDL3WVYv747bQSUrR
+         7b/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797176658; x=1797781458;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SneuVcp+s9MOJ6RATfH7LN9e5jHlwjubCQe3c9VDTtY=;
+        b=PHpeyh9NVk1IffImoqTqUj0hhc1ZzCJiVO49pmqk/+eqBcI0/vzgoWk+iSgcEalFOu
+         ntBDpXTOccHyg9LhlPrKX+R77dnofYUtTVfDmV0MLkYlRNsClZVN9MKvGWwx07MEbhOg
+         fvdc6PrdE1qsf0Z4y4CzJ4aKk95kF8XQd2R4SZqXlw6OYEkS9SCKN9RC+iuJ47ld2coi
+         nW5lXFI0A7amIltbAMY6eaIUw1I+15h1DK4gxNJLeSF5BJ/4xAQvAswXdScC+trb6kyf
+         u4mYofVWFS4Ha6lm90Y8dwVy9sZ99wDMaidjs7Bo+t3oOeKFrmJvGxwfghHvpJnKumc7
+         HmGw==
+X-Gm-Message-State: AB4q+uGrJtrFiFnbGJE3OQ8rIJ+nnTN96DYwdJd7lpcQ9E1BqXlGW44G
+	53XMHnBUf8s0tsuqpvAYqIjWAVasior4f/BDz+/64h/VSdVCoiQ+HgaA
+X-Gm-Gg: AZFdTZfbJlFTl2pe4BbQpMAnNy1ftQiiDrW9cUYcQsCtF0aJjBcug/msNNqEk4NBjrC
+	9s8lcxQOWDeaqCnbvBJJ0iiH+58SG2UotFVGAQS+My8msM8oraMOgO13XL+OosYMkBNbfd+CCxw
+	t91wJ5hM0FwhBJZFn5OERTBbLCJV0zR3jorag4uEdku+34fVgmh8FX9Cri90t1ICpaEtQBHHLBm
+	XoddEVR3a4T499982JBU8gF7k2f/BIfqx12nxCH3kLIn8MIdDFqkRTOgY29M5NBAgE3OTPm5OHQ
+	8QeKR00ryoN0m7boc+bEqYgktcNeelC1h+6492C6hIJRyqG6mGmDUYaIqX8kHpz4TCLzho1oyzo
+	8Hu44KxKU886/hfuICs4EUmMDR0dMzVwcEfuI3BZgSL/O6w6xL3AwzimCwnwYdJlWlgt4ASxOHw
+	ki8+C2I/v2fgG/vWdXlk7b7D33KJZ0r4q13rfio/xclpY6y6Dsc6z4brn3rrhw/Ig4hCjJztuDa
+	6EacBxbwev2uM3PP2VbaFvGC3RLfVefb+lh77yl1rTGSL5jAFYDjed0VL9uNBMQPO0Z2MzcmxdP
+	YCH7o/T2DdCYBbOrbML9sAxTcHM90RwxXVz2Jb/fb2Xc6b34WFu2JYObXjsjoX40gk2TzrUfX6v
+	UXFkL0i2xO7SZIyo9ew0h+648hZAfkoyr8GTJxnV5bVXMW6SXQJWzb++B9N7FxiNxAFR7bz0y3d
+	LCe2i7xUastWbItbXEcV8eeJINmTO0WtrJK/KYq/gJoziteZvV9LPiA7RJbqZi2FEQQEs=
+X-Received: by 2002:a05:6a00:278d:b0:8c0:7517:b9de with SMTP id d2e1a72fcca58-8e9ea7c256fmr2265943b3a.32.1797176657628;
+        Sun, 13 Dec 2026 07:44:17 -0800 (PST)
+Received: from localhost.localdomain ([2601:600:9200:2059:95c2:7243:fa9d:4cfd])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff604sm1603126b3a.6.2026.12.13.07.44.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 07:44:16 -0800 (PST)
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+To: Prashant Gaikwad <pgaikwad@nvidia.com>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 0/6] i3c: renesas: Add RZ/G3L support
-Message-ID: <179717319993.226480.13456053664651974909.b4-ty@b4>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: linux-clk@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Subject: [PATCH 0/2] clk: tegra114: fix PLL_A initialization for audio
+Date: Sun, 13 Dec 2026 07:44:12 -0800
+Message-ID: <20261213154414.98684-1-sidchintamaneni@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -81,36 +101,31 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 11:36:58 +0000, Diogo Ivo wrote:
-> this series adds I3C support for the Renesas RZ/G3L (R9A08G046) SoC and
-> enables the controller on the RZ/G3L SMARC EVK.
-> 
-> It starts with a driver fix, which is independently applicable and
-> marked for stable: on a pure I3C bus, the I3C core leaves the I2C SCL
-> rate at zero, and the driver used to derive a zero-width open-drain SCL
-> from it. It now falls back to min(1 MHz FM+, scl_rate.i3c) limit instead.
-> There is also a small cosmetic patch removing a comma after the sentinel
-> in the compatible table, for consistency.
-> 
-> [...]
+This series fixes two issues preventing PLL_A from locking during
+Tegra114 clock initialization on systems where firmware does not
+pre-configure the audio clock tree (such as the Microsoft Surface 2).
 
-Applied, thanks!
+Patch 1 adds the missing 564.48 MHz and 552.96 MHz entries (with 9.6 MHz
+reference input) to Tegra114's pll_a_freq_table so clk_set_rate() can
+satisfy the 564480000 Hz target already requested by init_table.
 
-[1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
-      https://git.kernel.org/i3c/c/545e1e531bab
-[2/6] i3c: renesas: Drop comma after OF match table sentinel
-      https://git.kernel.org/i3c/c/a4e742e0dfd1
-[3/6] dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
-      https://git.kernel.org/i3c/c/4fdd9e7d0050
+Patch 2 programs and enables pll_p_out1 at 9.6 MHz in init_table before
+configuring PLL_A so PLL_A does not depend on bootloader state for its
+reference clock.
 
-Best regards,
+Both patches were tested together on a Microsoft Surface 2 (Tegra114),
+where PLL_A now locks at 564.48 MHz and the WM8962 sound card probes.
 
+Siddharth Chintamaneni (2):
+  clk: tegra114: add 564.48 MHz and 552.96 MHz PLL_A table entries
+  clk: tegra114: set pll_p_out1 to 9.6 MHz before PLL_A
+
+ drivers/clk/tegra/clk-tegra114.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.50.1 (Apple Git-155)
