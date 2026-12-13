@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176659;
-	b=UNgikzBSOzXpnXXS8D0DPWWc+J8IupSTIkw6ygKNCSKFbPdHEbMaxbkvv7ni/JCRoMB1
-	 Yq4hl8ESsBz8xVTVeZrwb7wKPhFt5gxBdYpy7Q5CGVjMdo03wIHCbau96XFLtwTsUDQba
-	 WMJOskcwAlt5ybzKosWYG1k6Xs/rx/DE3Q8niw8m2sOLQ/v2xbUhq5KejaJ8P1uI+xYGk
-	 qACbbUXU3cvoAusg1BaWL5WaQu1I2nFBpd7z2cblG6ZlIiGnmt2hC7G2JYFQHF86SBrHC
-	 T+A6jj5jodLJ70zhzS+0lBnoChKPy87s9zEJlVb/L4r//BVgtZMGQjWmBdz50TlOFXw==
+	t=1797176660;
+	b=KWJKfAujHIWUny7bdlYj4tJjgtcWsvCNKw9hTgSKffLXYm0rWTTm62HIgsrkhpk/MeXK
+	 SPlrRXu4cyxhdGiYVEqqpsDyezSQKaNa9XNXDXKAYVIpkQRrI4PqOcUJzpdrz0TyTSn2y
+	 +iRuIFq+TFx2A0Tk4M5JuIAIPlUbd0dmyphDB5aYQXI6iuB0P9GXhxsRZyli7Uf0I130u
+	 fw0bahXMtTXKiptfGqvFbw1xjohkM3zfIZ92aWVopPsOI23uu8Er1XvznN5SBszBQdKWH
+	 A2SYzqqY8hpFAuPQjFGJ7s812mcxxA6K/YgrFJPgGlaWKGUxxT0l0bqJqn2ZgZqRbYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176660;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/JbryfxYfXY7arAwe4u1oR8ZRCZz7g94+1BLgTHTWXQ=;
-	b=H/n0137SxQjMwlEG2fwKqNHo+BkSo64yQW76nBFNNMF7WLpPY6Qxjacel2m6Xe1wbSoH
-	 jV9C3gAaJVom56t9TU+6Oy47elahO1ZSOpu2Msyh96kr4qMBhL8/iC71EnlrUTqlOihgw
-	 NETCxarJCuCscb1E8hO6Sca/Z8/MArONUq3PfI43zVu3EIw8k2dJP8E47WfgqkWRBL8KD
-	 pP0LL59CB6NvZ/M54EqMtMjbrhNavaj7E94nU2ynfQizliy1sY37X9/X0Wm+edHWl2S3C
-	 UxfGRF8KKm47s7le+WiblfCDgjTqWHryRQJA7FkBmJcWSL5agvf6KViiTOr3CQfBhjA==
+	bh=NyJfRr4CcsmU9qALV/l7oqYCRZWA9nLPtm6uZnJOSIk=;
+	b=Z5eyf7PRUnqahdW3pNc0phB97v0Jw6KC1Syq3DPto7jblYxkZv+YfPObFmdS0cfoQALD
+	 XwAnqK6uqyihXk7Mx+qB1cMwsbT36LSyTkJhKzo5NWs4XP1yOFDG88FWjqnskYxMJ2eTF
+	 N4OydmXSQoH4Z0ETGZbAjLCVlqxnB3RydDFeRc+Ff91bxgW8zYNqt+CMxgK+Z6Uug5kNo
+	 t7ZJZ96E+VOzuxUfZr5eQpS1UbYHDcK3td34ubcFFJiR6LX/zDZODLcx/BWQw9zTp5XPZ
+	 b2nNQ39GzZCI52taKSQOCABU1j6AznBbCcAC6Czc4DaIA0uKGt5+E4//q0OgltEeQhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IUqDWolj;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZonloqkB;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C51606A330
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 15:44:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C51606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAB3606A680
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 15:44:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DAB3606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IUqDWolj
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so1686202b3a.2
-        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 07:44:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZonloqkB
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so1540035b3a.0
+        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 07:44:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797176659; x=1797781459; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797176660; x=1797781460; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/JbryfxYfXY7arAwe4u1oR8ZRCZz7g94+1BLgTHTWXQ=;
-        b=IUqDWoljJv7IiNcZoJlTmSJ5UQXY8ASxVqJQf/pgbvRc7ecBRwUs/JEzQ0xs5N7EqX
-         IScvviI3F7Vsc3kU+l1QpfAc2vzGiXDBZy+xC+AG0jzVcWEz/r8jExEWe1K0A9SxdzAl
-         nUEK5eSfLKc/nkP/J4mPrT4FE/RcLJrgtmuaerZ6tiQLWipuUkY7Ea10aEsFIB7qvK4k
-         V37lmpBKXQZ0lXoLitoZ3Cv0Ls377Lbzb49k36fsPeaufBrwDGUMDuIsV3PvU4Q224FI
-         bXZc+QL3SftQ+wuBXEQzCBXVrSRvrEtTN4/sDdwam1PE/h/gOybIWtggZnWR+nGmfrXV
-         +R4Q==
+        bh=NyJfRr4CcsmU9qALV/l7oqYCRZWA9nLPtm6uZnJOSIk=;
+        b=ZonloqkBu4sBa2QS9HqWNOAkKJgnK0npDR99QtFzsUT8nDGu+xTsiYsJbDeiePOoyC
+         4tchf97o+VHa7mOntAfEXqGg0pDBgOyrIgfcUi4bSBPuVn3cXu6Fzpyt2W3UlnyEvg5g
+         9PTiuBcYT8oLCqKNoWj/JdmdHett9NIUYdYT+WE1bKKLKblr7HDZkKALKzAYbtDbpgHZ
+         E7NANOJfppfEMpEoWp1ewBtctfO7unvRXqW5J3496veKZYui3nsvjSeQWMR6hTZC3f8Q
+         76XUKtbCVbllj6EIFrgzJUEgDulTWT2LzVWuhm3n5aIgHZ+HbKIPiALkT6A9UYL93c8K
+         409A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797176659; x=1797781459;
+        d=1e100.net; s=20260707; t=1797176660; x=1797781460;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/JbryfxYfXY7arAwe4u1oR8ZRCZz7g94+1BLgTHTWXQ=;
-        b=SxwVT/FdrHw1VrGOHa6gHSKbT5MaholXf4GpBW4agvGIcw04BtrNYNVKwW+S+tKZI7
-         97qhdTCQ3eO2slmRn0Wx16XxWliuw5WQrBuPIi/N4eRAwu3r7XDiJcc531U9l+NEWdSL
-         tgQXCrodRwGWyvLwfET+8/EIS86UZLIMH4MI9LqIjEEVeJb3KTMLakx8aHTeTflrhgsD
-         CsyAOzT9SFnbDpNMZ2JFr/nP5uznGqpHr8P5cwlP451Om0TyUf0ceNI2AmcHUmlsIp/h
-         8ocSFmVMFsQrA3oWsBrfgroUgOQkxRqErBCB03A7zYsA4bpttsLSRIa3yCYMs4mYlXlH
-         rI5g==
-X-Gm-Message-State: APuU4Z/dbq4jSxrsCgbgzUzJndCbzAeqy8ODzdAxvCg8WLEkF+rP0m3v
-	zt2elO2NWL5OQOOxra+e8aOdbFqg+4hzolf3j+Uk1O43LRERpxQ1iJhz
-X-Gm-Gg: AZFdTZef4OQpLd9TAgLQypKFl5pRyqpOSYxiyBHeMc2VDDXzwPYI3VO1aCsHT/GD4rz
-	LB+NHNLr/xl/x6Jn7e2CJLJdldebR6BiOJFVXBilfFNRtdR50zOVsCXvX28+YEruAaBm880jYvF
-	km2YgVvUsPitUZsb/O2qyHMlktaYFDh2NUqRaRQbxPPZjpW17iJnPMfJpXA4UnlAlwyGwXK1xLv
-	CFKp24wHvvU5MucLyZJJUR8dUE7Zrp6ABS+W6ZmFAJr0NUZV9vi7eeMl2QkYF0MvlgtyphVq1io
-	cF/v4UoQw3O7lkNaawS+d2pt87kkLLadnCAJtambGjyxexazNny2vnV0a9Z1T2YHfr7JwcQvJjJ
-	Epuh7k96hi2ijay8GzQARVYoIrRrixXG1wiNf8vMDpA/dJlxelos+puZ9BTAn4/Rz8anmRapn+4
-	l7484oUr1DcFNMeQHJdtjYkWBMzftHnvNWwfUxR4+neG4emQniS9akkP74f6VDGW5r3MztTbg0z
-	iitcyoxbm9U2K+0txZtmKmi+u45cqmmpKo+ZtmqyDSJgjthGeib0aTD0oIJhIylKcwbg44z5KNa
-	GMeAYzH4SslkctJ+SEizF5vJMUqsDJhCKk8FI5kD6PRtbEOorzW4Ss5d9/tRBuYYOoNPu2FeqMW
-	zFtJRu5GELLToBs3H6+xTdDLs5Of0t7ydFIIFxt0ztTFKCmGLuDvaRRDzRMvA8vZ4F3hCc0QOdm
-	tnP5VeRbRMCcux2kZ+YXu9nNtloU7keHrNAh0NLt2c8Q8Z9bYsTMypkm4rbNXKaR9a6oA=
-X-Received: by 2002:a05:6a00:4613:b0:8e3:a9c5:4877 with SMTP id d2e1a72fcca58-8e9ea5d7673mr2613256b3a.51.1797176658703;
-        Sun, 13 Dec 2026 07:44:18 -0800 (PST)
+        bh=NyJfRr4CcsmU9qALV/l7oqYCRZWA9nLPtm6uZnJOSIk=;
+        b=p7wNlSBHfOJlviuMnT/OEh0jOPFR8lC801IO9C4CZ0/xOcuVW8n7FhOK42nw/LC3YY
+         pMSwJ6E3e0fyzMOsddwLiZ8B52TbJGvH7Yz8TIYk1yF32i9GamjdHqtdqFlyCOKJVsE7
+         athTyJmdYfspcr/xx8JKF2XNeSwpD6IO0Gj6VveXoSlH10UaW0lBlx07JCE9Kj8eTGF4
+         OsYEyBs/sCUCai/sjrDBCV9/Mxfx2x2DvRoDabtDTYjImY/LWkCdDXGFlyVVUntvdXcF
+         +WLdiXFKhrTwHykq53J6ZIsBgpRtzDxDfMsJyUi2eVIcQ+2MTIc3qe+Xzk0sLg9Of3bd
+         Zrhg==
+X-Gm-Message-State: AB4q+uHzp1PvgW733m+A+b+2wzAzXNNLTtbVbcz4+w1dHovKvCVjNuRh
+	9yWw3zzgqx6usm10uFptjQmMjZDo2bwaGPk86EVzcw5ttHfQNcvgyCZw11tLJRQA
+X-Gm-Gg: AZFdTZej9os2Fa3n6IogBCUlqCamsTTRpyNi99L5Y8DVafDPnczhjTBvf8uhGjMkYnp
+	JFOXZyvntRNO+45ioUEn4HFPs4XsokzwZiNqKwU82/cpXAMFOKYVQhj8mVqQYVTHum3RjcAIzjO
+	dmenvaarDuzlMdKf64H8v4LlAxGBF61Qz0G9OaaZ3OIQU2jK67oMFTJ+H/kTpD251egoJUQZ7OM
+	rR7/S4pHFIleBUQLY7Im7tWkw2x9+PwHxoBbpcZBYJGHwOlVwnYTboA0raqyFUrx/lbzB3WiZf0
+	zeCKVXto88UgFxG6HQKYI5wnnR5shuuZZMIf5HxbPX2sMg/yji5GkPZDNnjANjDp5GEtvMASBVQ
+	4SRIz0j7D9TgDwk7NE3Ii2xVdtZp1gFWHv1zPAjXqZwclF5M/+4y75hEXF7re2CrAXemPdYIC7a
+	H2zZ+muHRs4sgQnOGOsNj8EbF4Vavv/M9Y59s1DF4aaz2d8fViWd+mbm5VHz9VpPDeWJch3aUa+
+	cWaPewfiL3+5tW854WvpDgFyiLsHE0UhlvcYZDFGTTIb9UeaA5umlDBjV21IH3InUr+CNJsZhJK
+	4/TLfB3tKDO3sd6jngOQsOQeThDHziQXVX4QolPGQZO0oCI+lwC044loGajaRcOk4X0llcRgXho
+	vNtwnQA5HlNF/to/Ze/IfT0tLyd4MC6UgIlBz+tUo11J9NZ0jYtPKx65onRgUk2alSMOFGUvD0q
+	8O8xu0Fj+SmXZtszmUGydR1hHPyLDrm6GfXBE69ap0ds8Jeme8LQGEfF/lY/wg0XMfqSJPvobfE
+	AR7u7qiGigb7bia
+X-Received: by 2002:a05:6a00:23c5:b0:8e1:4716:9386 with SMTP id d2e1a72fcca58-8e9eaea3b0bmr2674530b3a.33.1797176659671;
+        Sun, 13 Dec 2026 07:44:19 -0800 (PST)
 Received: from localhost.localdomain ([2601:600:9200:2059:95c2:7243:fa9d:4cfd])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff604sm1603126b3a.6.2026.12.13.07.44.17
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff604sm1603126b3a.6.2026.12.13.07.44.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 07:44:18 -0800 (PST)
+        Sun, 13 Dec 2026 07:44:19 -0800 (PST)
 From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 To: Prashant Gaikwad <pgaikwad@nvidia.com>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -90,9 +91,9 @@ Cc: linux-clk@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Subject: [PATCH 1/2] clk: tegra114: add 564.48 MHz and 552.96 MHz PLL_A table entries
-Date: Sun, 13 Dec 2026 07:44:13 -0800
-Message-ID: <20261213154414.98684-2-sidchintamaneni@gmail.com>
+Subject: [PATCH 2/2] clk: tegra114: set pll_p_out1 to 9.6 MHz before PLL_A
+Date: Sun, 13 Dec 2026 07:44:14 -0800
+Message-ID: <20261213154414.98684-3-sidchintamaneni@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261213154414.98684-1-sidchintamaneni@gmail.com>
 References: <20261213154414.98684-1-sidchintamaneni@gmail.com>
@@ -107,45 +108,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Tegra114 clock init table programs PLL_A to 564480000 Hz, but
-pll_a_freq_table has no entry for that rate. clk_set_rate() fails,
-tegra_init_from_table() WARNs, PLL_A is never configured, and audio on
-Tegra114 boards fails to come up. On a Microsoft Surface 2 this shows up
-as:
+PLL_A takes its reference from pll_p_out1, and every pll_a_freq_table
+entry the init table can hit expects a 9.6 MHz input. The Tegra114 clock
+driver never programs pll_p_out1, relying on the bootloader to leave it
+enabled at 9.6 MHz.
 
-  clk_pll_wait_for_lock: Timed out waiting for pll pll_a lock
+Non-NVIDIA firmware does not guarantee that. The UEFI firmware on the
+Microsoft Surface 2 leaves pll_p_out1 disabled or at another rate, so
+PLL_A has no usable reference, fails to lock, and the sound card never
+probes.
 
-PLL_A on Tegra114 is the same PLL as on Tegra30, whose table already has
-the 9.6 MHz-input entries for 564.48 MHz and 552.96 MHz (the 44.1 kHz
-and 48 kHz audio families). Add the same entries to Tegra114's
-pll_a_freq_table; both stay within the PLL's VCO and comparison
-frequency limits.
+Program and enable pll_p_out1 at 9.6 MHz in init_table ahead of PLL_A so
+audio does not depend on bootloader state, matching how Tegra20
+initializes pll_p_out1.
 
-Tested on a Microsoft Surface 2 (Tegra114): PLL_A locks at 564.48 MHz
-and the sound card probes (along with the pll_p_out1 init change that
-follows).
+Tested on a Microsoft Surface 2 (Tegra114): PLL_A locks and the WM8962
+sound card probes.
 
 Fixes: 2cb5efefd6f7 ("clk: tegra: Implement clocks for Tegra114")
 Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
 Fixes: 2cb5efefd6f7 ("clk: tegra: Implement clocks for Tegra114")
 ---
- drivers/clk/tegra/clk-tegra114.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/clk/tegra/clk-tegra114.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/clk/tegra/clk-tegra114.c b/drivers/clk/tegra/clk-tegra114.c
-index f1bca81b7776c..01c31f62bda16 100644
+index 01c31f62bda16..f89da295ed4b8 100644
 --- a/drivers/clk/tegra/clk-tegra114.c
 +++ b/drivers/clk/tegra/clk-tegra114.c
-@@ -357,6 +357,8 @@ static struct tegra_clk_pll_params pll_p_params = {
- };
- 
- static struct tegra_clk_pll_freq_table pll_a_freq_table[] = {
-+	{  9600000, 564480000, 294,  5, 1, 4 },
-+	{  9600000, 552960000, 288,  5, 1, 4 },
- 	{  9600000, 282240000, 147,  5, 1, 4 },
- 	{  9600000, 368640000, 192,  5, 1, 4 },
- 	{  9600000, 240000000, 200,  8, 1, 8 },
+@@ -1132,6 +1132,7 @@ static struct tegra_clk_init_table init_table[] __initdata = {
+ 	{ TEGRA114_CLK_UARTB, TEGRA114_CLK_PLL_P, 408000000, 0 },
+ 	{ TEGRA114_CLK_UARTC, TEGRA114_CLK_PLL_P, 408000000, 0 },
+ 	{ TEGRA114_CLK_UARTD, TEGRA114_CLK_PLL_P, 408000000, 0 },
++	{ TEGRA114_CLK_PLL_P_OUT1, TEGRA114_CLK_CLK_MAX, 9600000, 1 },
+ 	{ TEGRA114_CLK_PLL_A, TEGRA114_CLK_CLK_MAX, 564480000, 0 },
+ 	{ TEGRA114_CLK_PLL_A_OUT0, TEGRA114_CLK_CLK_MAX, 11289600, 0 },
+ 	{ TEGRA114_CLK_I2S0, TEGRA114_CLK_PLL_A_OUT0, 11289600, 0 },
 -- 
 2.50.1 (Apple Git-155)
 
