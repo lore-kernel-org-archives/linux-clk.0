@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797200483;
-	b=rlrs1MVd2Ndci7VME5b26yTWIFoLgK+6kNtowzTETJMm1Zn8opxquVAAsMt+E9KHIKV+
-	 Ybz2O/WrY2Ppgi+KOc+3V8vtUSKOrgxretBquXe30KIat687kuvxpaUxbx81Qy0a35rtg
-	 LPIN8rn+M7ogchoiyTau0flNPntApmOsJ88B6iFTUOrFrO9EqPk2IZ/zQbBU+djOUGodG
-	 lsOmdntvusWzhhUhuDeGd8ld61IgKhz2uPQ87cdEy0QxF5U5o/nw1MgJ2wyuqHOwf8Xdo
-	 Nt85kihekdZa5If5Wu8E/V96NN4bugyXeE37eimia8VN5aonjVsDARZttjNVC+Bq1Ng==
+	t=1797200485;
+	b=WupBnW+bxiiDNrVMYm2muBytfbej4imGk85eLjDKu9XzmyZDnVFTGFHv+8YnFNGqZjF+
+	 2O5QS2bYgBqcFjamL26nuPu6DpKx/PIA2JhT/rlmtnoeu4r8C7pNdab+zPpQw8DZLntPl
+	 F9JN8obfT4I1sU7iyiPLrY9eHqFzCd00yFbaZ2Zp2IH0E8vwT/EWwlWHaYi/NvPmBwiVw
+	 J/8WXTwyjjWvghbsRDfBYNhBFbcyns25wZEX+2wAvU5y+1ZW9a613Wwf6yY2GQcZka045
+	 qEA9OT4ZNr01g+MU/TrEurQtaIrT3T2nZf6yKPGFUHezGABeta/I+9g64DHHqzv4N5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200485;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
-	b=XXm36mYdd6m9b+aSW8gm0+aAU6CjLAFqJ+fUdUuwW6j9b/T43TC9VpVAIffqCPRSOjSt
-	 d4sxooKcKeS7PzsLZyiIa6i4iumz/HnstwwUnLzYDs6aUt1If4LPX5U0QAEdkoTMw7rhA
-	 5lS3IwghQFjY8BqbMNuLbw8Fg0KekupO6H3BvcYfXRD3Pp8hsMuWLUH5gbkZcHW1nh7Xv
-	 yOY3HhfiGeIA6jzGKaNDSXTML8gkm1wzjmsU2nB5vD3c3aS6zlWsZEKqdqgDarscAUl0n
-	 J59FzE7LE1r2k2tcSQNUzUD9dOmOheiKVdh0l69ecINQnAqiWekDWaMU61nWo5/QIvQ==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o5SHDQUBO9P2fHxFcSrDR0TBJRIYJ0n2+UHbzA9Vzrw=;
+	b=lIDCGHSpEE7EqKsm9BQdTNLqNkoMRYFca80D39SKoq9wwfmyl+raug7R4NQfSWBTsAUt
+	 8eNStnLedvHdMvSVMoLGKEPMrgKQ/63+P0uddLfOLRQxK922YWK9MxkwhPnxdQHgnHhcz
+	 IkhDJOVbZy/ClyZ/93k98CZjHDxtfx/mLSyjB1wMUTWAxveUreBXfDwPJpoLMnee9eT0z
+	 Dnp8IjEWN+RJCs+m46Bsf1jLYPTKNXPPje9egkNjKfiALuu3kk2vZjKn7zq9y7CP0bIxd
+	 XBQXQk0nJR/vBImcPZcBFTaDmFpjSqXaiyYj9wBLtUyZ8+aE5bt/V9bLe+3h9nyKEqw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk8RCy9w;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C72606A31D;
-	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB87606A688;
+	Sun, 13 Dec 2026 22:21:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk8RCy9w
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797200483;
-	b=yR55wAqM0vALDkG0mA2Euvc/w97Q3rcDTzfiXPym8LTl6bNWCOLUjXCd9spFyg3piqHo
-	 rFnLw/hmyFVj02BhU93buXJclHONTd4c2hcNyohY7SXf21bDMIw6AX+7iveMPP/LmVxvz
-	 WF/jHqZVuu2PDwTaa89JECYetqBd1Sakp8SZWID/btMvnFvI2QgHlgwU6BqiAChxAJYdh
-	 9JnBU1/0v5O8686v4C/ElVJDDl93Lh4mfi+xbXVmAaiD8C4iqbyGyjPAQkQ+e3w3EvGq+
-	 0b1IPSbbu0vPfi+3QDBbEjYHs88rL7I5aVK8ObMTRfzcxFv7Knof7ryOcRf/Jf3miyg==
+	t=1797200485;
+	b=jkhFtwiMvMBH7zj1uocMMSaIqaEniY/Y8dTKYHU2IYoDlzQibfn9qUSrH9uzUoDTwb5P
+	 igxFIpKa6awyWqxVwI8ZIQaP+HdY1Dll4ltquw4aAx3rga5nJPL3670tc19Cz0D/j3zGC
+	 7UmXlGQnHFxHynbzWV+oSUz5XZWC3DUNzD2fSiUnYzC4xHDi/37ldQskC/Rq50agzIoEY
+	 yRu8iTDUgTPVubHR8O/bnRDQEYNnHCgyhsQmpeR2tubxawkH2KLHS0J9GWvQRbvkYZdSh
+	 hVfNjNeZUV92sLIS8QSw2axlqfsyYpCxemU9MVNIZ8PNtYu2FiVaMGhGS8ZVkCXxSRQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797200483;
+	c=relaxed/relaxed; t=1797200485;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
-	b=PQRBG/LoPZHk0YaqhaqUOVYv3ZmI+qw5P8+1tg25OpqtZOHOiy13WnbW9sExEavBXoJY
-	 b8SztCvHReX9dsQVqSPaUMq+2CcA2VLnCEf/ZoWClrwkFLIrlRT/k8D3oq2SO3P1eiyC8
-	 Mn54ieRxVnaMNvmSx5xEmuuUedrBoN9QMKOSecSqlzAfuMW9qnW1psY+rubAhUGHDwnP5
-	 8nPJGWF34gsLarmNhPE7pNNoDCUjROKnO8OHCr+8ZC29LjEzIdZ0PAIvU+oNUM83Wtxqp
-	 ZfUGms6c5gvCOwUGPTBh/mpwAzGfZoGk2n7Y+AV+X/f5QxyKb06XO61hsplqABGKEbg==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o5SHDQUBO9P2fHxFcSrDR0TBJRIYJ0n2+UHbzA9Vzrw=;
+	b=Z/342tvDsQahHKmMSzjPWd9Rj6vlBqiNQdLb7YUOjCsRZGpbAIZi46JVmI8RsF9Q142L
+	 x9BHMcLlvSp1EpV2g02kvP/YFv33WpiPUqDjaGDOOgQoDXRad5D8F7rfnmX3nYG3FcjY/
+	 9/Ybzox+tfdtuE+o1BSiGIorIgnvUP//9n2kTxqc1zbgiePq3iK9A+tWwDdjaAsjLWpSv
+	 YHeItHdkJaUu4DOfOwYg3bXS2aJ58v6eq32Zjj2PS42SxotWFwbwy30PixB/YJR1b1ZEW
+	 lCF6FgeBKNcMv0Gbf2yK+2NkAE9sxZ7Be2lRBQU9xSqTQBnDpG5J7QEOtlskOkujuBA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D13A11F01562;
-	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0DE811F01563;
+	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797200483;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	s=k20260515; t=1797200484;
+	bh=o5SHDQUBO9P2fHxFcSrDR0TBJRIYJ0n2+UHbzA9Vzrw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DFetzM9gDu3iDgWTjz3sxCvZ4JTgycS2ANKQoDmTMWo4nmhKu9EOme26cXTKAjEIv
-	 IoUIj1JDMHH0VQA6/3G8kiaFjbxnjdbM07ZLh4fHnYOmzXRD2Hhyf6fAUktYvWMaHy
-	 FMQbRW9FgmY2t1IINhjcU2cgMv49mW3NyO0Nq8mqpvysteifPyu/fOZC1LFE0ovW3N
-	 l5LLnGLjbH3hl51qGxMV6dclrW0B7BojWDbYjVNZsfNTl05SsuhACZbfwFkinDbzdY
-	 yEvv15D8aiOfihODICjB47ZGiALFo62Ttqt+xXBS04N+siRJvfwjnORiPxgrOXI04d
-	 4rcCU3VISFYzA==
+	b=bk8RCy9w3+jDrwSKbd+xokwfZdLAdImJAp9+6roBY/NK22ULC7RADJ5xcbLfhSGwV
+	 rJtIfuyir9rsSA2OKskPSmLcbhvRH+NVWtinMT8RjlfZ6ETOmKj77uuK0ynak6gcEB
+	 W20Ng48JVDGV489Q81T/rrAkMk2IjKfVrf7+uZzq7ympT0pNjdWv6R1Yqhb9b4UBy8
+	 siZV641alIbYW7yURQbNuEjYf0qR2p5Mo7LiqCt7wORftys/U64w1JczBzK8/pYmo5
+	 Eq1D2obcedP4VmpwMJ8iif07EuZaxw3IMAnXirNeqhS65c43Otwdhv1OLI4kpHBmFq
+	 WLCDndKzceo7A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 608B553716;
+	by lkml.kernel.org (Postfix) with ESMTP id 91F8A53720;
 	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
 From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Sun, 13 Dec 2026 17:21:18 -0500
-Subject: [PATCH v8 1/7] clk: Allow handing out a clk_hw before registration
- is complete
+Date: Sun, 13 Dec 2026 17:21:19 -0500
+Subject: [PATCH v8 2/7] clk: Forget the clk_core of an unregistered clk_hw
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,8 +83,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-sf19a2890-sysm-v8-1-7a111a28557f@telaak.dev>
+Message-Id: <20261213-sf19a2890-sysm-v8-2-7a111a28557f@telaak.dev>
 References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -97,134 +95,59 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
  linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>
+ Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=4022;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=1461;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=p60D3AUsJqegaiz+kRV/fdeRLpfyQMvhjy3+OpiN3xA=;
- b=A+Aezi45HDpj8VKNjg0Qe82wsK4EqjsZCPZn7s2Bg7kheVlMvJcKOSf56gHe8DTtEBQlYTiYd
- BwOjGWbPeN1C78f4q6B/np5XkKR/CeeLBG4XmyonlQgDo6cTbSJ1kN7
+ bh=usrK2JM4tWcZ29lI21tSP10Xn+vvi/lFUhambEFfzkQ=;
+ b=Ri/AB7C8h/O2JFDZAdZJUvnAVBttRvuaqdRkwCubo1BqSZDoHtv+z5Co9tRyhQzYxr6zzQKqR
+ 65WB73ibkvqCJeziey6WK+pDLy+t763mvzaXJ2GfpsBWMRJlgHEWiMd
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
 X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
  auth_id=1404
 X-Original-From: Joseph Telaak <joseph@telaak.dev>
 Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-From: Brian Masney <masneyb@kernel.org>
+From: Joseph Telaak <joseph@telaak.dev>
 
-A clk provider can register one or more clocks early using
-CLK_OF_DECLARE_DRIVER() for clocks needed before the driver model is up,
-add its OF provider there, and register the remaining clocks later from a
-regular platform driver. Assigning those clk_hws into the already
-registered provider's table (e.g. clk_hw_onecell_data) before or after
-registering the clocks causes separate issues:
+clk_unregister() frees the clk_core once its last reference goes, but
+leaves the clk_hw pointing at it. A lookup that got the clk_hw from a
+provider before the clock went away then reaches clk_hw_create_clk(),
+which takes a reference on the freed clk_core.
 
-  - If the clk_hw is assigned before the clock is registered, a consumer
-    can look it up before __clk_core_init() has set hw->core.
-    clk_hw_create_clk() reads hw->core without a lock and dereferences
-    core->owner, so the consumer oopses on a NULL pointer. If
-    __clk_core_init() then fails, the core can be freed while a consumer
-    is using it.
+Now that clk_hw_create_clk() reads hw->core under clk_prepare_lock(),
+clear it under the same lock when the clock is unregistered. Such a
+lookup then gets -EPROBE_DEFER, as for a clk_hw not registered yet.
 
-  - If the clk_hw is assigned after the clock is registered, the orphans
-    waiting on it are not reparented until the next time that a new clk
-    is registered.
+The window has always been there for a consumer racing the removal of
+a provider. A provider that hands out its clk_hws before registering
+them and unregisters them when its probe fails opens it wider.
 
-Address the first issue by having clk_hw_create_clk() read hw->core
-under the clk prepare lock, where it is either NULL or fully
-initialized. If it's NULL, return -EPROBE_DEFER. Also move the
-kref_get() inside the prepare lock so that the clk_core is not freed
-prematurely.
-
-Since such a provider writes to its table without holding of_clk_mutex,
-add a READ_ONCE() to of_clk_hw_onecell_get() that providers can pair
-with a WRITE_ONCE().
-
-Providers that fill their table before adding their provider are not
-affected.
-
-Signed-off-by: Brian Masney <masneyb@kernel.org>
-[joseph: no longer set clk->dev, removed by commit fddc7c78e93f ("clk: Remove
- unused clk.dev")]
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- drivers/clk/clk.c | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
+ drivers/clk/clk.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4f6396725057..76fdfb82175e 100644
+index 76fdfb82175e..b65dcfd2e653 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -4245,6 +4245,8 @@ static void free_clk(struct clk *clk)
- 	kfree(clk);
- }
+@@ -4710,6 +4710,13 @@ void clk_unregister(struct clk *clk)
+ 	hash_del(&clk->core->hashtable_node);
+ 	hlist_del_init(&clk->core->child_node);
  
-+static void __clk_release(struct kref *ref);
++	/*
++	 * A lookup may still hold the clk_hw. Let clk_hw_create_clk() see that
++	 * it has no clk_core any more, instead of taking a reference on one
++	 * that is about to be freed.
++	 */
++	clk->core->hw->core = NULL;
 +
- /**
-  * clk_hw_create_clk: Allocate and link a clk consumer to a clk_core given
-  * a clk_hw
-@@ -4256,6 +4258,10 @@ static void free_clk(struct clk *clk)
-  * This is the main function used to create a clk pointer for use by clk
-  * consumers. It connects a consumer to the clk_core and clk_hw structures
-  * used by the framework and clk provider respectively.
-+ *
-+ * A provider may hand out a clk_hw before it has finished registering it, so
-+ * that clocks registering at the same time can find it as their parent. Such
-+ * a clk_hw has no clk_core yet, and the consumer gets -EPROBE_DEFER.
-  */
- struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 			      const char *con_id, struct module *owner)
-@@ -4267,10 +4273,18 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 	if (IS_ERR_OR_NULL(hw))
- 		return ERR_CAST(hw);
- 
-+	clk_prepare_lock();
- 	core = hw->core;
-+	if (!core) {
-+		clk_prepare_unlock();
-+		return ERR_PTR(-EPROBE_DEFER);
-+	}
-+	kref_get(&core->ref);
-+	clk_prepare_unlock();
-+
- 	clk = alloc_clk(core, dev_id, con_id);
- 	if (IS_ERR(clk))
--		return clk;
-+		goto err_put_core;
- 
- 	/*
- 	 * Pin the provider module only when the consumer lives in a different
-@@ -4280,12 +4294,17 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 	clk->pinning = owner != core->owner;
- 	if (clk->pinning && !try_module_get(core->owner)) {
- 		free_clk(clk);
--		return ERR_PTR(-ENOENT);
-+		clk = ERR_PTR(-ENOENT);
-+		goto err_put_core;
- 	}
- 
--	kref_get(&core->ref);
- 	clk_core_link_consumer(core, clk);
- 
-+	return clk;
-+
-+err_put_core:
-+	kref_put(&core->ref, __clk_release);
-+
- 	return clk;
- }
- 
-@@ -5080,7 +5099,7 @@ of_clk_hw_onecell_get(struct of_phandle_args *clkspec, void *data)
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	return hw_data->hws[idx];
-+	return READ_ONCE(hw_data->hws[idx]);
- }
- EXPORT_SYMBOL_GPL(of_clk_hw_onecell_get);
- 
+ 	if (clk->core->prepare_count)
+ 		pr_warn("%s: unregistering prepared clock: %s\n",
+ 					__func__, clk->core->name);
 
 -- 
 Git-155)
