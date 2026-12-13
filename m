@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170811;
-	b=UaARa+sLYXxzzhMuaT4l+C6W+oOfzF4U8gIL2ByJ30ENVt008HH2ZeapTPwy36qoWOee
-	 lg2QGT+1NtBPmuZ5Q6rL51xu/0kW9+ODN17RU1JaFkNB8+RZ37e+klMWQ/ly18Q6/ZRtD
-	 Ydt9FlnFbLlSowvlLdS7LzR9u1WGj+M5rrFdvR/hG2yavHgOs78us9DekpZ5YzPyMiugR
-	 qN4/YkUy6uxLXy6rA59FRR8lVC689gXqGtqLDIMjvKnx4kf85pIMRcS1Atccgxx6bA4pT
-	 UuMkW9zTkhcX+U7fQSSf+qWUyg+qiilW0u+FJ+6nQlgjrohXfgH6FECaC/H1I75tuxg==
+	t=1797171420;
+	b=Cxmm5S9qKFRwIuIOauC1reh6Rw5tdaCp7KaQQjY+dv9s7BhyyItI8x0GUNeLmjdsG+rk
+	 AOujyke9d5BG3bTTMlp39iNiEqLFmthNNO7ffH89TjOV7Uazu5ilcpVvjdn76+OiFuNct
+	 eb1RUfRLBPO5pGozAP5tHfo3DlvIAU5SISt1U9J+5SvLofWLQ7OhAzTNXchLX4+QvfIxL
+	 5pC3Lx9XDGwuUpp4ACXb3dbhX84FFUYXYhOoepaRCFjwhqldYO2e+qa3Q2fbUcubCBZqo
+	 3tlvNEdQD90RwK8Db6rYu1r+JXJW1NhsAx2/RDfxS5W/1EQAHC35MQvVoEw9FmYFypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170811;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gTuFevaMfSHMuKf1MnFMmRnN6Lkfm5eBLEVejkOaAck=;
-	b=g6I1VmWLyjBUFkGqUaIQ2toBVORfJJuPt/0zt4O3EjXM9g49jbD8zGCOtWMiuq7x5HOm
-	 Q9ade0aFUoZ4OGhbwfeBAqtZyv4ihCi0MwWWx90OLdmU+pPcUXSEWHVJ5ejj5dm+7bkeP
-	 0+kggXloTngLKgi51n5cCdOHA8/gCfMeetnh6fZkdspMnK/SL1E4Ra2/52PbwcEsdVsYs
-	 bIfnV/3p8kb+De+IOMp38mxDp2c55aB3CyAdKEpjmi4S/sqrtCvOMM7SIwhr0EkbkESdm
-	 xDDkVKR1CiOhV+MYS+cduYKE69N25m6Du+SFrxMi7NXbgty9G4unG5aEOdmjyfb3GBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171420;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HZFc3bg2v5e9fQvV+qkxtqwYi2ymjKKXHsSGLY9xgIk=;
+	b=F+5rYIXTapIcmngjO4oxjilNYcmLDHaujk5p/WAB8h0X3fZkwxDKHr/hpFB/Yg1fbq1Q
+	 nOkFrwMOuUtM3dcpvek0Im0n+nzXGH7IFm+gE3YRstMr+bgzBqw/AxeT/13jUuFpQuIz8
+	 oMN2/B+idhPAFNwKEO882NCV4O5WhExFhXZVKq5bpQWzYcMN/fc4DM+grG+54oJJw1EDg
+	 i0zmw+x0oQetOkhTDVvazSYQVnLXF67COrUIuxx3acYiMdiLG09NIefAiN+NABhyVf60G
+	 9qcC+9vqUmFOOPfwyaUYYOrrjmH9wXkhP07a8NTX1oaOPUK5YkTUPPsmVoaEzfLYolw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UjHYA8km;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd+0ajvp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468A8606A329;
-	Sun, 13 Dec 2026 14:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 468A8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51340606A31D
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 14:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UjHYA8km
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gT
-	uFevaMfSHMuKf1MnFMmRnN6Lkfm5eBLEVejkOaAck=; b=UjHYA8kmsNbMaK4Tqr
-	U0tERiRqEFYLskdchwvw0iKrdxGmeA4+jMbIUikCRYDEHPw0nsqb/+ywNI/8cawr
-	5eMozax/gtpgq13ePmCtdKy5MaemQzXbr9wvFpw7YV9/GwKxx2Ojn4id+SXMVtbm
-	1rfVrxcROjxMua3OF1+txM2LM=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wAH5yNjph5r_lHvOQ--.31596S2;
-	Sun, 13 Dec 2026 22:06:28 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	sboyd@kernel.org
-Cc: abelvesa@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
-Date: Sun, 13 Dec 2026 22:06:26 +0800
-Message-ID: <20261213140626.10553-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd+0ajvp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C813E1F00936;
+	Sun, 13 Dec 2026 14:16:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797171419;
+	bh=HZFc3bg2v5e9fQvV+qkxtqwYi2ymjKKXHsSGLY9xgIk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nd+0ajvpoy7Imj7BlaadC1tNbWSTFf8VWF+ss4Q/xaHNWMIaabAsjgVEDQN078lb4
+	 Fno4bICMPPjrGCBfR5F+egHVE5V16RuX+RI6G2wdJeq4H5X9heAjPE59IrOAtQHsCX
+	 0SecaX+BfHsRfAy2hannbH+aWojkoBK6YEDU+tD1o/qAHXKiQTHmdwII+ksE9SEWQb
+	 69JF89gU0qogBK3Zk9kevxHl9t1AHCMXTXoqaV8ZrWe2IEoCis69zLQjX7wHH9jAML
+	 FS1CDbuLEeFRX1AqRHpp+sppm4aknSoQRlUaMtG2kuuU1oRyYVk839S0tsSnwkZlts
+	 MBKrCpNDjJPEQ==
+Message-ID: <sashiko-outbox-266855@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at
+ probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yong Zhang" <zy349931@163.com>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261213140626.10553-1-zy349931@163.com>
+References: <20261213140626.10553-1-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,54 +60,63 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH5yNjph5r_lHvOQ--.31596S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CFy3WFy8urWktryDWFyfWFg_yoW8Ww17pF
-	W7t3Z8JFWj93WYgasrZF1rJ3yS9rWkAa4UGF9xA34jqanxGFy3Wr47KayIyFWYyF95J3yS
-	vr9Fg3ykJFWkuFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pKg4TiUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gQlKmsepmSCQAAA3U
+Date: Sun, 13 Dec 2026 14:16:59 +0000
 
-disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
-reconfiguring DISP_CC PLL0, so the force-enable in
-clk_rcg2_shared_init() cannot see the RCG turn on and logs:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] clk: qcom: dispcc-sm8550: commit message misstates PLL0 probe
+  ordering
+- [Low] clk: qcom: dispcc-sm8550: missing Fixes trailer for commit
+  01a0a6cc8cfd
+--
 
-  disp_cc_mdss_mdp_clk_src: RCG did not turn on
+commit a743e18918aded8230909565df4783247379ff8b
+Author: Yong Zhang <zy349931@163.com>
 
-The RCG is enabled later by the display controller and works fine.  Use
-clk_rcg2_shared_no_init_park_ops so registration only caches the current
-configuration instead of parking the clock.
+> clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
+>
+> disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
+> reconfiguring DISP_CC PLL0, so the force-enable in
+> clk_rcg2_shared_init() cannot see the RCG turn on and logs:
+>
+>   disp_cc_mdss_mdp_clk_src: RCG did not turn on
 
-This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
-sm8450 driver already uses the same ops for its MDP RCG, where parking
-at probe caused a display glitch (commit 8464e2284fec
-("clk: qcom: dispcc-sm8450: Fix disp_cc_mdss_mdp_clk_src ops")).
+[Severity: Low]
+Is this explanation of the PLL0 ordering accurate?
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
-display works.
+disp_cc_sm8550_probe() finishes clk_lucid_ole_pll_configure() before
+qcom_cc_really_probe() registers disp_cc_mdss_mdp_clk_src.
+clk_lucid_ole_pll_configure() either returns early if PLL0 is already
+enabled, or leaves it disabled in standby.
 
-This change was developed with AI assistance: the analysis, initial patch
-text and the device testing were done with an AI coding assistant, and the
-submitter reviewed the result and takes responsibility for it.
+So PLL0 is not mid-reconfiguration when clk_rcg2_shared_init() runs; the
+timeout happens because disp_cc_pll0 is disabled in standby while
+disp_cc_mdss_mdp_clk_src still selects it.
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/clk/qcom/dispcc-sm8550.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The RCG is enabled later by the display controller and works fine.  Use
+> clk_rcg2_shared_no_init_park_ops so registration only caches the current
+> configuration instead of parking the clock.
+>
+> This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
+> sm8450 driver already uses the same ops for its MDP RCG, where parking
+> at probe caused a display glitch (commit 8464e2284fec
+> ("clk: qcom: dispcc-sm8450: Fix disp_cc_mdss_mdp_clk_src ops")).
+>
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
+> display works.
+>
+> This change was developed with AI assistance: the analysis, initial patch
+> text and the device testing were done with an AI coding assistant, and the
+> submitter reviewed the result and takes responsibility for it.
+>
+> Signed-off-by: Yong Zhang <zy349931@163.com>
 
-diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
-index 030fc7ef1..cae4643ad 100644
---- a/drivers/clk/qcom/dispcc-sm8550.c
-+++ b/drivers/clk/qcom/dispcc-sm8550.c
-@@ -622,7 +622,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
- 		.parent_data = disp_cc_parent_data_8,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_8),
- 		.flags = CLK_SET_RATE_PARENT,
--		.ops = &clk_rcg2_shared_ops,
-+		.ops = &clk_rcg2_shared_no_init_park_ops,
- 	},
- };
- 
--- 
-2.56.1
+[Severity: Low]
+Since this fixes the probe-time parking regression introduced when shared
+RCGs started parking at registration, should this include:
 
+  Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213140626.1055=
+3-1-zy349931@163.com?part=3D1
