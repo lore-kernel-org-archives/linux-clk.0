@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189865;
-	b=CzFJflewrqSPQzdxUhSPn9L4hA3FzxxCLEoaj6R1dwCRjrWAm9yOhsNDSCvX3hRAWEXQ
-	 8Flv06FhtbG2fZj1NeLrVKTZIuJGtw+mOJcUTXcbNmT56oIw8v99xDh68BqEBh9xuGSbR
-	 C0aPe+Kwah5cZkw+BWRPEFGBb+yPus+T0d5h9ruOJf5vxM6p8wGhgik8pMH72IMyEHq7m
-	 iZeszCB1F2Nc0+mRc5sF9ImK6kefFJB+kjFrCER5Fi9nVYK7rJWw6lxxybaXbvEJxMH1Q
-	 Jm1KNWEQutPD3sXm9YeBemgYVoZB9eCF46kN+7m8Y1h0ripeBxC75yaeL+ViZb1Aocw==
+	t=1797190020;
+	b=uN89OHX6szspkIQCBKMAzBUKqx1ufGGjpBbLIr/OM3H/lJLpUYodXhJ16VH9xG2foLji
+	 1UFV4ljss+q2Zx4LYb6YG2NDL2zsTrIiKG9xYS9pGxNTGUZ75sdhvaN80UqhX8hQ6W2OQ
+	 kXluxjRIcbemio88gYK8A9ifaMl166ZaLFrapbz6uwmG7EVymMt99pdWttI5dGE0mvVn3
+	 xi/16WtCAkywJJKMew0AMlB1iKDOgHJZrl1PoxWbbNtjus4mQT9iibNpMu5d0yJ4d6ncq
+	 yKTvXs+9IshNggnOBNM/vlt+zubaPk88cDLnJah2tRPIhxEnjj1iwUYtKjBRpilcdYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797190020;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zG86lOBr+UsN/+2Zf/C4sAJ6j+uQQCudpOf8JzK8x38=;
-	b=4hxWvq2Hd9Fdm+e6qhGdVjR+OI3oAvz8ULn7hAGql3KP2TZ9wHksqoHOacc2MOcazBNM
-	 9BI846dpTWZaGQ7U9OpPsabzODDdGnCd9p+NdG42i+6M12Q/gG+82g45kBHwRICabbxYi
-	 HZW8tdIIoHd5b1PFzQ3Q8B6FCUlIJ1A1u5Rencz6QT7km1DgX+BDpG+FIyVcyDuKg2BqK
-	 4mlY7z/CfMmHvgN5ey9ng23RR3K0kPB8ji92TRySIK9WIKBFk5p+rsnb0l4r+UNIS12ET
-	 ZzU4rs/62krJFydswsiGFqeKSjuFgAGJCueoDvLXw/FKPKNmOH6V2/hh7nqcah5ZmKA==
+	bh=IroACM0dPxQ503GcdORTneLl0Pv1qRdhRrhvR0P0rTA=;
+	b=ohmUPTmJqfJ4BwXQT2I0Kuzu0CX2eA44SxlDn1dTNPstHPquCEuH0qKpLGClh4AVXkNr
+	 nziZxEAV16F1nyEUyZnb1zNbRvNAgBbW2IvHupWXOPze5BtQHzlEYRsudpcXqhDEEmP1u
+	 D+jdDKDg0xwv07aEswJTGFPbSTuc+C3u0G5gDODEzuWLbQtaHNLOcQ4yzV7uRgVQnWvVN
+	 6Y+QjcVM+YJsO+llGx1ibXtGdUg9MjF8DiMDKqsADEYCWQoh7amkaYvvCtaeGRYu79vSC
+	 IxHV/MhlusJJZrwL3RmIqkHSwxsUko3cDnPRVz9jjIkw6NGvMDSUqnEQMF06jE2JapQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMOC9oN7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIPwwHrq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE5D606A31D
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 19:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0E7606A331
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 19:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMOC9oN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433A81F00936;
-	Sun, 13 Dec 2026 19:24:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIPwwHrq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D441F00936;
+	Sun, 13 Dec 2026 19:26:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797189865;
-	bh=zG86lOBr+UsN/+2Zf/C4sAJ6j+uQQCudpOf8JzK8x38=;
+	s=k20260515; t=1797190019;
+	bh=IroACM0dPxQ503GcdORTneLl0Pv1qRdhRrhvR0P0rTA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KMOC9oN7eIEfHotFagBoDVsuGvsed83g1Thks/oM1CD27pxZd7LxgEizDu4CbCVbg
-	 k0WBRcVV166ANaNMwFkh257hC4frYPoHHTBmjhEJX65ShpsICWgKWONHCjFpT0H0hX
-	 2gIm/Jwh+oKfjthW5cbgu9ytCzOD+x6kDn4RpXZddUa9lovjuRYirQuHRBQ0qcBdW5
-	 DBWjs+2CGfqZCQore0zj28QVmtB1fPcTJBWXv8TTAjvT3W1dY9l8kRugyea5VLJ5g8
-	 Q9NHMLSZ3AIbYFaYnEMq32XRQiIUwB69HwWTkMk6jNrRbfdgAgWjXBoOvJ0r+h+0av
-	 O8fNN8nX73mlg==
-Message-ID: <sashiko-outbox-267184@kernel.org>
+	b=NIPwwHrqJcTKNJK3Ml2aqz44JGiRTV7NiMWErxhlwq1vLFjneuYUog+soVNeRh8Mu
+	 /6AJUIBe8ImMCSj5CxJA2ahHGaY0PDVnaLQOD4WVjZUyp5rCOfiAg67A+mX8N93qps
+	 MnSe3XI4CeJT36KQdRrHkv/aitag6ABWCP7Yd1TY4WQvYlMLHCLTVztRyuQCTe0z4R
+	 GjmyDoExL3IbdwWLtBhGjtbLMt8tu15pmvJx8QOuDt+lJkBe3ICDBj1L0M2PAeHie1
+	 ax8EZ04WbXu5YMV5AVU2kOlv1bFZQdeiutpj4+AuLKOxHa0s91ccRuulHB9I1FOzwo
+	 /8cT6WhidRTZQ==
+Message-ID: <sashiko-outbox-267191@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] clk: don't enable parents when reparenting an orphan
- clock
+Subject: Re: [PATCH] clk: qcom: clk-rcg2: clear the force enable bit when
+ not parking
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yong Zhang" <zy349931@163.com>
 Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261213191456.29032-1-zy349931@163.com>
-References: <20261213191456.29032-1-zy349931@163.com>
+In-Reply-To: <20261213191459.29134-1-zy349931@163.com>
+References: <20261213191459.29134-1-zy349931@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -60,51 +60,106 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 19:24:24 +0000
+Date: Sun, 13 Dec 2026 19:26:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] clk: Fixes trailer cites fc8726a2c021 instead of 99652a469df1
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: qcom: clearing CMD_ROOT_EN without parking CFG_REG can
+  still wedge GDSC
+- [Low] clk: qcom: Fixes tag cites 01a0a6cc8cfd instead of 7b6dfa1bbe7f
+- [Low] clk: qcom: commit message misidentifies sm8550 no_init_park
+  clocks
 --
 
-commit 49bbca5f6394e1a4301533f3d4599506807b564a
+commit 04dc4ac3c0b665c1620bdd409317ac5110f32920
 Author: Yong Zhang <zy349931@163.com>
 
-> clk: don't enable parents when reparenting an orphan clock
+> clk: qcom: clk-rcg2: clear the force enable bit when not parking
 >
-> clk_core_reparent_orphans_nolock() uses __clk_set_parent_before() and
-> __clk_set_parent_after() to migrate the prepare and enable counts of an
-> orphan clock to its newly found parent.  No clock op runs there, the
-> hardware mux is not touched, yet the helpers enable and disable the old
-> and the new parent when CLK_OPS_PARENT_ENABLE is set.
+> clk_rcg2_shared_no_init_park() only caches the configuration register, so
+> an RCG that the bootloader left force enabled stays force enabled.  The
+> force enable bit is only meant to be set while the RCG is parked or while
+> its parent is being switched; while it is set, the RCG keeps running with
+> all its branches off, and the clock framework can then turn off the
+> parent PLL, which wedges the GDSC that owns the RCG.
 >
-> That is unnecessary and can fail: the parent may be a PHY PLL that has
-> not been initialised yet, so clk_core_prepare_enable() returns an error
-> and the matching disable then warns about an unbalanced refcount.
+> Clear the bit while caching the configuration, without parking the clock,
+> so the rate is still left unchanged at registration time.
 >
-> Only enable the parents when the mux is really changed and leave the
-> orphan path to the prepare and enable count migration.
->
-> Tested on the Xiaomi Pad 6S Pro (sm8550): the DSI PHY PLL is no longer
-> prepared during the orphan reparent.
->
-> Fixes: fc8726a2c021 ("clk: core: support clocks which requires parents en=
-able (part 2)")
+> Tested on the Xiaomi Pad 6S Pro (sm8550) with the msm driver built in:
+> both clocks that use these ops (gcc_usb30_prim_master_clk_src and
+> disp_cc_mdss_mdp_clk_src) are registered successfully and the display
+> works.  The bootloader does not leave the force enable bit set on this
+> board, so the change is defensive there.
+
+[Severity: Low]
+Does disp_cc_mdss_mdp_clk_src on sm8550 actually exercise this change?
+
+In drivers/clk/qcom/dispcc-sm8550.c, disp_cc_mdss_mdp_clk_src uses
+clk_rcg2_shared_ops rather than clk_rcg2_shared_no_init_park_ops or
+clk_rcg2_shared_floor_ops.  On sm8550, the clocks using
+clk_rcg2_shared_no_init_park() are gcc_usb30_prim_master_clk_src,
+gcc_sdcc2_apps_clk_src, and gcc_sdcc4_apps_clk_src in gcc-sm8550.c.
+
+> Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
 > Signed-off-by: Yong Zhang <zy349931@163.com>
 
 [Severity: Low]
-Should the Fixes tag point to 99652a469df1 ("clk: migrate the count of
-orphaned clocks at init") instead?
+Should the Fixes tag cite 7b6dfa1bbe7f ("clk: qcom: gcc-sm8550: Don't park
+the USB RCG at registration time") instead?
 
-At fc8726a2c021 ("clk: core: support clocks which requires parents enable
-(part 2)"), orphan reparenting did not call __clk_set_parent_before() or
-__clk_set_parent_after().
+Commit 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration") only
+added clk_rcg2_shared_init(), which calls clk_rcg2_shared_disable() and
+already clears CMD_ROOT_EN.  That later commit introduced
+clk_rcg2_shared_no_init_park() without clearing the force enable bit.
 
-Those calls were added by 904e6ead02dc ("clk: migrate ref counts when
-orphans are reunited"), removed by f8f8f1d04494 ("clk: Don't touch hardware
-when reparenting during registration"), and reintroduced by 99652a469df1
-("clk: migrate the count of orphaned clocks at init").
+> diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
+> index 9e3d7e5c81e50..88efd7629113b 100644
+> --- a/drivers/clk/qcom/clk-rcg2.c
+> +++ b/drivers/clk/qcom/clk-rcg2.c
+> @@ -1556,13 +1556,25 @@ EXPORT_SYMBOL_GPL(clk_rcg2_shared_ops);
+>  static int clk_rcg2_shared_no_init_park(struct clk_hw *hw)
+>  {
+>  	struct clk_rcg2 *rcg =3D to_clk_rcg2(hw);
+> +	int ret;
+> =20
+>  	/*
+>  	 * Read the config register so that the parent is properly mapped at
+>  	 * registration time.
+>  	 */
+> -	return regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
+> -			   &rcg->parked_cfg);
+> +	ret =3D regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
+> +			  &rcg->parked_cfg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * The force enable bit is only meant to be set while the RCG is
+> +	 * parked or its parent is being switched, so drop whatever the
+> +	 * bootloader left behind.  A force enabled RCG keeps running with
+> +	 * all its branches off, and the clock framework can then turn off
+> +	 * the parent PLL and wedge the GDSC that owns the RCG.
+> +	 */
+> +	return clk_rcg2_clear_force_enable(hw);
+>  }
+> =20
+>  const struct clk_ops clk_rcg2_shared_floor_ops =3D {
+
+[Severity: Medium]
+Can clearing CMD_ROOT_EN without parking CFG_REG still leave the owning
+GDSC exposed to wedging?
+
+Neither clk_rcg2_shared_floor_ops nor clk_rcg2_shared_no_init_park_ops
+sets .is_enabled, so clk_core_is_enabled() returns 0 for an unused clock.
+clk_disable_unused_subtree() then skips clk_rcg2_shared_disable() and
+leaves CFG_REG pointing at the bootloader's parent PLL instead of parking.
+
+When the clock framework disables that parent PLL during
+clk_disable_unused(), CFG_REG still selects the disabled PLL.  If the
+owning GDSC later powers on and requests the RCG for housekeeping, the RCG
+cannot toggle and the GDSC can still wedge.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213191456.2903=
-2-1-zy349931@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213191459.2913=
+4-1-zy349931@163.com?part=3D1
