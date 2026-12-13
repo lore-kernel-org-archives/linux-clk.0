@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202153;
-	b=O1ObLK7T79/FvnKc7qA7zfFIJtK3mj7VGd/ZcN2znEVp3GAU7NDezd9z3oxKnAKvRxB9
-	 SiJ7EOukxFWT769gjHxv1DS1dsyxSuKJzwze6VLB7Qf3zI+5LgDXWUimHiyEdHw/Z1CYB
-	 gh9EDQ9sp2O4oCeCtDnLwnjuqJei5dwlFyxeumIG/kKfwaJL6aYIxqv0ORj4VYpGnfxpY
-	 O45l58eVeF+Vb8BFln9Amv/88ibXpyf5V89x3WRxxssu9hsB7ILlU6mVWJZZq9RvDqt1y
-	 axoEvVLpsdmAqj6D/TKK6LQSAja9buB0NOjNzgtaFd8HNXiKSfvhKmOpHmv41vZk1cA==
+	t=1797202308;
+	b=uRwPLQdBrbrAeGIMKCNSXF3A1xZytpUEIfFoZA/wLc67fcHDYRiPG30edWcQoiayYUaS
+	 dZCEoVSYOhdOLtemA0ITkymM9Uoo+6lMXmc4gO9hkoS0P/QOGcct21uZbJf+omTbzXaDR
+	 a1oQ8S0f664zf3e7rk5G3vLstkjKdqc0D3I+60I3RxCq1siknp2aEGC8UC4dIs/xCV271
+	 kueEWJH/u0XiapoPyms1y3iAa53jpnWjl+uZDCA5hkBwvnLxkWm4+mocVy2bUuzkQy1C8
+	 VWqrd2Ha5U/cgYFQQITER5KcUxIoWeKr8FiX2D6oDWQuS22RgpHj5VRum4KZzSB8I0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202153;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gRk2TnxKVLnQO1mZd5opIJY6G5T74xVR/xxV5DkCMKE=;
-	b=LrrWCbNbdaDZemKzUun5R0CoLGnN9OfC2uZenlwwmUuJEC3ELvh3d4B9uFHeQ0mjNYAX
-	 derr6I2BxS1HY2imCI3yRapQG+5AJlC2A3JtHBx8UpTy4UoFXOvG11VydMDZCmtqs/F0e
-	 bYOxLDX2ZS5M52JOoivyMsrMXSqGw1ZiJGheHkkB2c9b8ydpqclhMeq19b/oCztnA8pmK
-	 NYHK9ViHx6xbv0ZDGoEnmMS/sNOifHxjEF0c94gGq/YSkbFlR1ZsSxHUuN/LOKw4L/G0q
-	 Cya5tdRSbpL7kAjT7szCl5bPqxpgS17Jbz2nRF6SdvuDwFq3fkU+yjSF7cih93pFBqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202308;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=uk4SuiZpe28OYDhq899y/FNYuTc1/dhKGQvmy1eAmBk=;
+	b=nz+pqNSvyB0fv3p0mL5FgcNhImy/GoVi+jHPhbkfoAAmuGxVZDX6jeHvpKcFKOPZVwO2
+	 BQ8lV6rNL8CXJUis2mO2mT/EoEQg+9LnglOuIk4yjsJWGdrvOLdHiQ6IexQlPQrwz0YhP
+	 MoIgPCcNyo/sPY2JEqki5L3+kDxFQzlTdf9PDB5rXI+vwgAo1vWRe/s9EgUYx2j6lBdo9
+	 +/IVuCWOk0lHY3K1UAGT2LhVf8Lvj7Do9XLVjvQVD8zWgwj9jy9XFzRNQOwKKsFNuCXHO
+	 3j+hGZ/1Wz61kjZSE3cKICC/iSNhbMIzcnI8V3R+77PWJjjLSseljkXh3onSYH1jXbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtoqVIxx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Wi+Wnbxy;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0445606A31D;
-	Sun, 13 Dec 2026 22:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B65606A31D;
+	Sun, 13 Dec 2026 22:51:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B65606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtoqVIxx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953EF1F00936;
-	Sun, 13 Dec 2026 22:49:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202152;
-	bh=gRk2TnxKVLnQO1mZd5opIJY6G5T74xVR/xxV5DkCMKE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HtoqVIxxj1Pfn/tBcwsf28x4Wx99dhpOJu/z5i30jz4T8fh+f0ZhZerScflmP1VbH
-	 UiWurvdfDvhAgQlo1HrA5n4R5LdNOcFhBuaQGyZd8E/vInRx9wUMlOwutNvCS5FKx/
-	 g2GAoIzwBD47fBHaf/tSJ+JfztBGM092Rzk8pS9xUzkBI5vpUyhk3pUMO/WWxSNQjw
-	 ZcYLY/8i3yeO3IH/vRto+Xdj4F2+TQ7Iaa/LQqsSLEn3kb6qKIft+psPU2neCavwwv
-	 NYpcpJj/HOLWS74iJtsu6eaKWzZ/a861iPQduQZ555PiyKBoFLM3NDCoENwL6MMBTD
-	 iE0dP4MowvjjA==
-Message-ID: <sashiko-outbox-267377@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/3] arm64: dts: qcom: reparent the DSI link clocks
- at runtime
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yong Zhang" <zy349931@163.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213223643.15250-3-zy349931@163.com>
-References: <20261213223643.15250-1-zy349931@163.com>
- <20261213223643.15250-3-zy349931@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Wi+Wnbxy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uk
+	4SuiZpe28OYDhq899y/FNYuTc1/dhKGQvmy1eAmBk=; b=Wi+WnbxyjYeuvEx+TD
+	IkXAb6+7FaL2YKri4xQakaQhCwC3eSuChRXzg0K1S12BzcOQH0O7I14Vi75VkkV5
+	8tof2NRO3SwXmxb/9apUcIhWVZ/Nxd/E/YKyDb7M4jFvcSZ9yXxNvIqy30diY5ir
+	vaLfQkdHlAV9NuYwk7fLgnLDg=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDXP5tsIR9rekGINg--.56611S2;
+	Mon, 14 Dec 2026 06:51:24 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com
+Cc: linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v3] clk: don't enable parents when reparenting an orphan clock
+Date: Mon, 14 Dec 2026 06:51:23 +0800
+Message-ID: <20261213225123.31059-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,146 +62,139 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:49:09 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXP5tsIR9rekGINg--.56611S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGw17ZF13Kw18Wr1kWF1ftFb_yoWrKrWrp3
+	s7Jry5tayUKFZ09r17JFs8Ar1fZr4rtFy5XFn5Ca4rC3W3JrW7Jw48C3W2vF4UGFW8trWa
+	qrs8Kw17CFy3AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piID77UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gwGC2sfIWxSrwAA3v
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: runtime DSI reparenting ordered before
-  dispcc-sm8550 clk fix
-- [Medium] arm64: dts: qcom: DSI clock updates violate
-  dsi-controller-main.yaml schema
-- [Medium] arm64: dts: qcom: dropping assigned-clock-parents breaks DT
-  ABI compatibility
---
+clk_core_reparent_orphans_nolock() uses __clk_set_parent_before() and
+__clk_set_parent_after() to migrate the prepare and enable counts of an
+orphan clock to its newly found parent.  No clock op runs there, the
+hardware mux is not touched, yet the helpers enable and disable the old
+and the new parent when CLK_OPS_PARENT_ENABLE is set.
 
-commit d466eb7313c834629dd6a427705e5947ba939088
-Author: Yong Zhang <zy349931@163.com>
+That is unnecessary and can fail: the parent may be a PHY PLL that has
+not been initialised yet, so clk_core_prepare_enable() returns an error
+and the matching disable then warns about an unbalanced refcount.
 
-arm64: dts: qcom: reparent the DSI link clocks at runtime
+Only enable the parents when the mux is really changed and leave the
+orphan path to the prepare and enable count migration.
 
-This commit drops assigned-clocks and assigned-clock-parents from the DSI
-nodes of sar2130p, sm8550, sm8650, and sm8650-ayaneo-pocket-s2, and passes
-the DSI PHY PLL and DISPCC RCG source clocks to the DSI host for runtime
-reparenting.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the DSI PHY PLL is no longer
+prepared during the orphan reparent.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts=
-/qcom/sar2130p.dtsi
-> index cc4077005e666..60f99ae21b82c 100644
-> --- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-> @@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
->  					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
->  					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
->  					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
-> -					 <&gcc GCC_DISP_HF_AXI_CLK>;
-> +					 <&gcc GCC_DISP_HF_AXI_CLK>,
-> +					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-> +					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-> +					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-> +					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
->  				clock-names =3D "byte",
->  					      "byte_intf",
->  					      "pixel",
->  					      "core",
->  					      "iface",
-> -					      "bus";
-> +					      "bus",
-> +					      "dsi_pll_pixel",
-> +					      "dsi_pll_byte",
-> +					      "byte_src",
-> +					      "pixel_src";
-> =20
->  				power-domains =3D <&rpmhpd RPMHPD_MMCX>;
-> =20
-> -				assigned-clocks =3D <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-> -						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
-> -				assigned-clock-parents =3D <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-> -							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+Fixes: 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+ drivers/clk/clk.c | 32 ++++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-[Severity: Medium]
-Does this violate the dsi-controller-main.yaml binding?
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4d2cc86bf..59e18db96 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -2164,7 +2164,8 @@ static void clk_reparent(struct clk_core *core, struct clk_core *new_parent)
+ }
+ 
+ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+-					   struct clk_core *parent)
++					   struct clk_core *parent,
++					   bool enable_parents)
+ {
+ 	unsigned long flags;
+ 	struct clk_core *old_parent = core->parent;
+@@ -2189,8 +2190,12 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+ 	 * See also: Comment for clk_set_parent() below.
+ 	 */
+ 
+-	/* enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set */
+-	if (core->flags & CLK_OPS_PARENT_ENABLE) {
++	/*
++	 * Enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set, unless
++	 * only the software topology is updated: no clock op runs in that
++	 * case, and the parents may not be initialised yet.
++	 */
++	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
+ 		clk_core_prepare_enable(old_parent);
+ 		clk_core_prepare_enable(parent);
+ 	}
+@@ -2211,7 +2216,8 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+ 
+ static void __clk_set_parent_after(struct clk_core *core,
+ 				   struct clk_core *parent,
+-				   struct clk_core *old_parent)
++				   struct clk_core *old_parent,
++				   bool enable_parents)
+ {
+ 	/*
+ 	 * Finish the migration of prepare state and undo the changes done
+@@ -2223,7 +2229,7 @@ static void __clk_set_parent_after(struct clk_core *core,
+ 	}
+ 
+ 	/* re-balance ref counting if CLK_OPS_PARENT_ENABLE is set */
+-	if (core->flags & CLK_OPS_PARENT_ENABLE) {
++	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
+ 		clk_core_disable_unprepare(parent);
+ 		clk_core_disable_unprepare(old_parent);
+ 	}
+@@ -2236,7 +2242,7 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+ 	int ret = 0;
+ 	struct clk_core *old_parent;
+ 
+-	old_parent = __clk_set_parent_before(core, parent);
++	old_parent = __clk_set_parent_before(core, parent, true);
+ 
+ 	trace_clk_set_parent(core, parent);
+ 
+@@ -2251,12 +2257,12 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+ 		clk_reparent(core, old_parent);
+ 		clk_enable_unlock(flags);
+ 
+-		__clk_set_parent_after(core, old_parent, parent);
++		__clk_set_parent_after(core, old_parent, parent, true);
+ 
+ 		return ret;
+ 	}
+ 
+-	__clk_set_parent_after(core, parent, old_parent);
++	__clk_set_parent_after(core, parent, old_parent, true);
+ 
+ 	return 0;
+ }
+@@ -2483,7 +2489,8 @@ static void clk_change_rate(struct clk_core *core)
+ 	}
+ 
+ 	if (core->new_parent && core->new_parent != core->parent) {
+-		old_parent = __clk_set_parent_before(core, core->new_parent);
++		old_parent = __clk_set_parent_before(core, core->new_parent,
++						     true);
+ 		trace_clk_set_parent(core, core->new_parent);
+ 
+ 		if (core->ops->set_rate_and_parent) {
+@@ -2496,7 +2503,8 @@ static void clk_change_rate(struct clk_core *core)
+ 		}
+ 
+ 		trace_clk_set_parent_complete(core, core->new_parent);
+-		__clk_set_parent_after(core, core->new_parent, old_parent);
++		__clk_set_parent_after(core, core->new_parent, old_parent,
++				       true);
+ 	}
+ 
+ 	if (core->flags & CLK_OPS_PARENT_ENABLE)
+@@ -3958,8 +3966,8 @@ static void clk_core_reparent_orphans_nolock(void)
+ 		 */
+ 		if (parent) {
+ 			/* update the clk tree topology */
+-			__clk_set_parent_before(orphan, parent);
+-			__clk_set_parent_after(orphan, parent, NULL);
++			__clk_set_parent_before(orphan, parent, false);
++			__clk_set_parent_after(orphan, parent, NULL, false);
+ 			__clk_recalc_accuracies(orphan);
+ 			__clk_recalc_rates(orphan, true, 0);
+ 
+-- 
+2.56.1
 
-Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml limi=
-ts
-qcom,sar2130p-dsi-ctrl, qcom,sm8550-dsi-ctrl, and qcom,sm8650-dsi-ctrl to s=
-ix
-clocks and requires assigned-clocks and assigned-clock-parents.
-
-Because neither this patch nor the rest of the series updates the binding or
-the SoC MDSS examples, make dtbs_check will fail for every board built from
-sar2130p.dtsi, sm8550.dtsi, or sm8650.dtsi.
-
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/q=
-com/sm8550.dtsi
-> index 03f6d40edea71..0b4d3abd67b59 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-> @@ -4294,20 +4294,24 @@ mdss_dsi0: dsi@ae94000 {
->  					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
->  					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
->  					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
-> -					 <&gcc GCC_DISP_HF_AXI_CLK>;
-> +					 <&gcc GCC_DISP_HF_AXI_CLK>,
-> +					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-> +					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-> +					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-> +					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
->  				clock-names =3D "byte",
->  					      "byte_intf",
->  					      "pixel",
->  					      "core",
->  					      "iface",
-> -					      "bus";
-> +					      "bus",
-> +					      "dsi_pll_pixel",
-> +					      "dsi_pll_byte",
-> +					      "byte_src",
-> +					      "pixel_src";
-
-[Severity: Medium]
-Can switching to runtime reparenting here break display bring-up before the
-dispcc-sm8550 clock driver change is applied?
-
-During bring-up, dsi_7nm_phy_enable() leaves the PLL in reset and
-msm_dsi_host_power_on() runs dsi_link_clk_set_rate_6g() while prepare_count
-is zero.  At this commit, the byte and pixel RCGs in dispcc-sm8550.c lack
-CLK_OPS_PARENT_ENABLE, so __clk_set_parent_before() never enables the PLL.
-
-As a result, clk_rcg2_set_parent() -> update_config() times out with a
-warning and returns -EBUSY, aborting msm_dsi_host_power_on() on sar2130p,
-sm8550, and sm8650.  The commit message also states that reparenting happens
-after the PLLs are enabled, which is not yet true at this commit.
-
-The missing flags are added later in this series by commit "clk: qcom:
-dispcc-sm8550: enable byte/pixel RCG parents".  Ordering that clock patch
-before this DTS change would preserve bisectability and avoid breakage if t=
-he
-clk and DTS trees are merged separately.
-
-> =20
->  				power-domains =3D <&rpmhpd RPMHPD_MMCX>;
-> =20
-> -				assigned-clocks =3D <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-> -						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
-> -				assigned-clock-parents =3D <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-> -							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
-
-[Severity: Medium]
-Won't dropping assigned-clocks and assigned-clock-parents break DT ABI
-compatibility with older kernels?
-
-Kernels before commit "drm/msm/dsi: reparent the DISPCC link clocks at
-runtime" do not parse the four new clocks or call clk_set_parent() for these
-hosts.  With these updated DTBs, the DISPCC RCGs stay stuck on BI_TCXO and
-display bring-up fails whenever the bootloader has not already parented the=
-m.
-
-This also affects the bonded dual-DSI slave setup in
-sm8650-ayaneo-pocket-s2.dts, and the ABI break is not mentioned or justified
-in the commit message.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213223643.1525=
-0-1-zy349931@163.com?part=3D2
