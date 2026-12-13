@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151671;
-	b=TZyhuuVOr1ZOeeoZ8IiM31CTl3i3ZpMue2vLrK+G9NrgFk9sknf7Jo+6STqJU9ZXbnfy
-	 Sxi0JcHxRfbYtisOJ33MkXV+76hw8jcoNODK/B13P03NB9CrNk+YTef/6I4vUPb6B3Dwc
-	 FaqUZhNrRK/NoohOyujtV9enJ2MVA4+ReMQbLt8AboEd9S3trZiUYwZNpID+jqfEqnja7
-	 55oKqB8EkN91+74AzPtOh8CGQaRSjP4UhCxRUQHIzUDFJ0PB3cLWeI2MrntMejxp5qe2E
-	 YoUPEb1UOJQo2DroOGQrlTOWllESKPmr3UpZGOtsvC5YW4r0mo2kGdhAQkI739KAKUA==
+	t=1797151815;
+	b=cygwmh00+nMyJ2Z7JTTaugce8GlDS/NfCdPNa+Den+br0kxKRi777dqm4TclKJEkSHN4
+	 LV9M1OMjsvY8JuL1qWyEQdzgJ3YGr3+NZCCmvNbfWw5lFeLKSUeNJ2oEdqBtxK+h/lBMH
+	 H0wAQbtw8gCoFLYquff+dRWQ98qeebzdEpph+8aYXzwCq4FXyIFMHnMc3GZfTPywecukg
+	 +nsTMh30QInpVaT78qdSiS4AY1IaHND+SlvisLDiU9LcJnmkAzrzBwhSELCQOfUTYG3Xd
+	 9c13GQC6P/5wJAWh4xchZzABkAHAZXpDniFJFARJbve5z56DWQLStO2ciuLnqkj/Vtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151815;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p5mQVIAoCGDNDDTGcgpwNPGT89VX6+6cxRMxcF8vReY=;
-	b=VDnQ+Guwps8Au5T36czyIebPbLjJSAsQ1wo98x3cKmoFJaoGiEkQ/QNWyvzXM3sF4hGW
-	 12ZmvsD6Uv4PW1y/kgWQE61TAjrl8KjYTA66soQWik9lYlATkZbJOnV8xDI7xQwA2TWYi
-	 zdkJqas/EJ/Qs5I5GIbLwq9K7jxYxCqgs+JWU0VdRG30MnWGd/qA+50P6A7B4Yc5mgQpT
-	 mX3ixriV3hAnGwgzoFEP0HwtOFGZZt8tV5oE9juBb45Il9B5+lsyh9ixmdZKmCoNqgFGt
-	 i0aNAoGApqV1zFhq06lcRXrXSBWnfJC8fFGvANDUzexmwTLV1ZQYZ8m9U8Zy3cF9I3Q==
+	bh=jMMCv8FKfhVbUhCUps637tuTfWEIaezuxQ5kjoz0NY8=;
+	b=gLDxuEOIRExQBbKX88AaY61TXyE1LLT9THIYfTl1y+l9B4cuqGBighqc3TUkSE/4tRVI
+	 PYEexxdzrLHOv3KUPxuq394bpyIorxss8lvYTyUNXfzVNtG8SOWV/IR79spUIoI2cqSu5
+	 lXUUMCeCJvpOWhgmHzUbSkSSd9vkiCA3zECHFZeKPzNHNgXiLHHVcQMHve9/oFTO0PXUU
+	 R/vua4JRY5UI4x+BOs1UfhPb9z7Au79bI6vrcb+259OEkAPomDlaGGqw0i9sFKFzgiM0I
+	 xksjjUMAH8aPeaaNNA6a4h7pstf/fYx+q/cSnYLBgwta5C8cV6CVL2ID14hSOtJxKiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P60ju3FR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvrKmej1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9214D606A31D;
-	Sun, 13 Dec 2026 08:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523BC606A31D;
+	Sun, 13 Dec 2026 08:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P60ju3FR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEA551F01563;
-	Sun, 13 Dec 2026 08:47:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvrKmej1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C100C1F01562;
+	Sun, 13 Dec 2026 08:50:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151671;
-	bh=p5mQVIAoCGDNDDTGcgpwNPGT89VX6+6cxRMxcF8vReY=;
+	s=k20260515; t=1797151815;
+	bh=jMMCv8FKfhVbUhCUps637tuTfWEIaezuxQ5kjoz0NY8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P60ju3FRz0ijFL1mJyr0lQayyK5pLgd9HEhrRBBXItMzr+zMo7ASLAABLoA7YkyMg
-	 duCfclwNthXZHuTJmm7ZyYhSL1YigCT3tyydzsXQl6uNRJZa8Vpo17zTAsgexfcOII
-	 qu13pVufZ8nxWd2wzRzrtlpDRPsnPFs8+mpXi4w8zXAQu3Boc2pxj+d4b7J1x9XmaW
-	 nNXrCrXYm+PLiCIZnghMuf43VlOhPd/SDqFzWC+lAree6sabN8b2E5XxpUAroCNz4S
-	 LZi1rt1dTKWj+OLRGftrAfTqvTny5ZHwNwxcnFwgF47l9asP58zcnovy6wpn5WQhr1
-	 CjRZjq2HGiW7w==
-Message-ID: <sashiko-outbox-266474@kernel.org>
+	b=WvrKmej1c2jTZEm8JDCDP5EzDcQu+37frHg7M82C9I4IlGxMV9Wh5aRNcIXqxWFL4
+	 Upsz70abUkMignzxzROTqE7K6x3OotYW5RyJmqBhiOiT6PqkhTOA0B1DsrO6iSfWuo
+	 eJIGjTh7ZywmkziJTutd7qPwW0Kj91y1YSHl9UzhAR4eDMNNQ+PAOubVcAOz0lQYV7
+	 6WiaphNV3QxddaPpciry761hlKDQyezhkzIZMcZ4HkGbb/ikHXPivXsYI26k7QXuYF
+	 +TT/48hGUWxN+0olxZjAiWnAN72Bu0R8jQBFxsTkz1tvp0v9FaGoyM/xfkHFdhaI3/
+	 StB2oKAmM+ylg==
+Message-ID: <sashiko-outbox-266483@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] clk: mediatek: Add MT6983 multimedia clock
- controllers
+Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-clk-v1-4-040b3aa93f07@yahoo.com>
+In-Reply-To: <20261213-aries-clk-v1-2-040b3aa93f07@yahoo.com>
 References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
- <20261213-aries-clk-v1-4-040b3aa93f07@yahoo.com>
+ <20261213-aries-clk-v1-2-040b3aa93f07@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,111 +60,108 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:47:50 +0000
+Date: Sun, 13 Dec 2026 08:50:14 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] clk: mediatek: mt6983-disp CLK_IS_CRITICAL causes unpowered
-  MMIO writes
-- [High] clk: mediatek: mt6983-disp bank-2 gates use wrong
-  disp0_sel/disp1_sel parents
-- [Medium] clk: mediatek: mt6983-vdec probe fails without
-  PM_GENERIC_DOMAINS or genpd
+- [High] clk: mediatek: mt6983 shared PLL fixed factors propagate rate
+  changes
+- [High] clk: mediatek: mt6983 MSDC muxes propagate rate changes to
+  shared msdcpll
+- [Medium] clk: mediatek: mt6983 GPU bypass muxes propagate rates to
+  shared PLLs
 --
 
-commit 212c79fa804c30e3c8da76a3ed8b0121d4304443
+commit a542f7cc23defe5aa9c0db2321c8c6704e964d32
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-clk: mediatek: Add MT6983 multimedia clock controllers
+clk: mediatek: Add MT6983 basic clock support
 
-This patch adds clock gate drivers for the MediaTek MT6983 camera,
-display, video decoder, and video encoder subsystems, including a genpd
-notifier in the video decoder clock driver to keep its LARB clock
-enabled during bus isolation.
+This commit adds basic clock support for MediaTek MT6983, including the
+apmixedsys PLLs, topckgen and vlpckgen muxes and dividers, and infracfg_ao
+and pericfg_ao clock gates.
 
-> diff --git a/drivers/clk/mediatek/clk-mt6983-disp.c b/drivers/clk/mediate=
-k/clk-mt6983-disp.c
+> diff --git a/drivers/clk/mediatek/clk-mt6983-topckgen.c b/drivers/clk/med=
+iatek/clk-mt6983-topckgen.c
 > new file mode 100644
-> index 0000000000000..aaba12744deff
+> index 0000000000000..8b3a7c10db892
 > --- /dev/null
-> +++ b/drivers/clk/mediatek/clk-mt6983-disp.c
+> +++ b/drivers/clk/mediatek/clk-mt6983-topckgen.c
 
 [ ... ]
 
-> +	GATE_DISP_FLAGS(1, CLK_DISP0_APB_BUS, "disp0_apb_bus", "disp0_sel", 1, =
-CLK_IS_CRITICAL),
+> +static const struct mtk_fixed_factor top_divs[] =3D {
 
 [ ... ]
 
-> +	GATE_DISP_FLAGS(1, CLK_DISP0_SMI_SUB_COMM, "disp0_smi_sub_comm", "disp0=
-_sel", 20,
-> +			CLK_IS_CRITICAL),
+> +	FACTOR(CLK_TOP_IMGPLL_D2, "imgpll_d2", "imgpll", 1, 2),
+> +	FACTOR(CLK_TOP_IMGPLL_D5, "imgpll_d5", "imgpll", 1, 5),
+> +	FACTOR(CLK_TOP_MAINPLL_D3, "mainpll_d3", "mainpll", 1, 3),
+> +	FACTOR(CLK_TOP_MAINPLL_D4, "mainpll_d4", "mainpll", 1, 4),
 
 [Severity: High]
-Can marking these APB bus and SMI gates (and the matching disp1_clks
-entries) with CLK_IS_CRITICAL cause unpowered MMIO writes during probe?
+Can peripheral clk_set_rate() calls reprogram the shared always-on PLLs
+(mainpll, univpll, mmpll, and imgpll) through these fixed factors?
 
-Neither disp0_desc nor disp1_desc sets need_runtime_pm, and
-mtk_mmsys_probe() registers the child clock device without resuming the
-display power domain.  During clk_hw_register() -> __clk_core_init(),
-the clock framework immediately prepares and enables every
-CLK_IS_CRITICAL clock, writing to disp_1_cg_regs.clr_ofs while the
-domain (such as DISPSYS1 on single-panel devices) may still be powered
-off, risking an AXI bus hang or SError.
+FACTOR() sets CLK_SET_RATE_PARENT, and the topckgen muxes and peripheral
+gates also propagate rate requests.  When a peripheral driver calls
+clk_set_rate() on a mux such as spi_sel, clk_factor_determine_rate()
+scales and forwards the request to the parent PLL, shifting the
+frequencies of active system buses like axi_sel and mem_sub_sel and
+risking instability or lockups.
 
-This also keeps disp0_sel, disp1_sel, and their parent PLLs enabled
-permanently and leaves CCF enable counts out of sync with hardware state
-after a display power-domain cycle.
-
-> +	GATE_DISP(2, CLK_DISP0_DSI_CLK, "disp0_dsi_clk", "disp0_sel", 0),
-> +	GATE_DISP(2, CLK_DISP0_DP_CLK, "disp0_dp_clk", "disp0_sel", 1),
-> +	GATE_DISP(2, CLK_DISP0_26M_CLK, "disp0_26m_clk", "disp0_sel", 11),
-> +};
-
-[Severity: High]
-Should these bank-2 gates (and their disp1_clks counterparts) be
-parented to dsi_occ_sel, dp_sel, and clk26m instead of disp0_sel and
-disp1_sel?
-
-mtk_clk_register_gate() unconditionally sets CLK_SET_RATE_PARENT on
-every MediaTek gate.  When mtk_dpi_set_pixel_clk() calls clk_set_rate()
-on the DP pixel clock during modesetting, the request propagates to
-disp0_sel or disp1_sel instead of the TVDPLL-backed dp_sel mux,
-corrupting the display pipeline bus clock while leaving dp_sel
-unconfigured.
-
-Enabling these gates also leaves dsi_occ_sel and dp_sel disabled, and
-CLK_DISP0_26M_CLK and CLK_DISP1_26M_CLK report the dynamic
-disp0_sel/disp1_sel rate instead of 26 MHz.
-
-> diff --git a/drivers/clk/mediatek/clk-mt6983-vdec.c b/drivers/clk/mediate=
-k/clk-mt6983-vdec.c
-> new file mode 100644
-> index 0000000000000..f6c52df57e2c0
-> --- /dev/null
-> +++ b/drivers/clk/mediatek/clk-mt6983-vdec.c
+Using FACTOR_FLAGS(..., 0) on the shared system PLL dividers prevents
+this, as in 327eeb6c240a ("clk: mediatek: mt8195-topckgen: Drop flags
+for main/univpll fixed factors").
 
 [ ... ]
 
-> +	vdec->notifier.notifier_call =3D mt6983_vdec_clk_power;
-> +	ret =3D dev_pm_genpd_add_notifier(dev, &vdec->notifier);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "registering power-domain notifier\n");
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MFG_REF, "mfg_ref_sel", mfg_ref_parents,
+> +			     CLK_CFG_4, CLK_CFG_4_SET, CLK_CFG_4_CLR, 24, 2, 31,
+> +			     CLK_CFG_UPDATE_0, 19),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MFGSC_REF, "mfgsc_ref_sel",
+> +			     mfgsc_ref_parents, CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 0,
+> +			     2, 7, CLK_CFG_UPDATE_0, 20),
 
 [Severity: Medium]
-Can mt6983_vdec_clk_probe() fail when CONFIG_PM_GENERIC_DOMAINS is
-disabled or no genpd is attached to the device?
+Should CLK_TOP_MFG_REF and CLK_TOP_MFGSC_REF drop CLK_SET_RATE_PARENT?
 
-COMMON_CLK_MT6983_VDECSYS does not depend on or select
-PM_GENERIC_DOMAINS, and ARCH_MEDIATEK does not select it either.  When
-CONFIG_PM_GENERIC_DOMAINS is disabled, dev_pm_genpd_add_notifier()
-returns -EOPNOTSUPP (and -ENODEV when no power domain is attached, such
-as with CONFIG_MTK_SCPSYS_PM_DOMAINS disabled), leaving all video
-decoder clocks unregistered.
+CLK_TOP_MFG_SEL_0 and CLK_TOP_MFG_SEL_1 use MUX_CLR_SET_UPD() with
+mfg_ref_sel and mfgsc_ref_sel as their bypass parents, so GPU DVFS rate
+requests propagate through these muxes into univpll_d6 and
+mainpll_d5_d2 and can retune shared system PLLs.  Using
+MUX_GATE_CLR_SET_UPD_FLAGS(..., 0) here matches clk-mt8189-topckgen.c.
 
-Either COMMON_CLK_MT6983_VDECSYS should depend on PM_GENERIC_DOMAINS, or
-the notifier registration should be skipped when dev->pm_domain is NULL.
+[ ... ]
+
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC50_0_HCLK, "msdc50_0_hclk_sel",
+> +			     msdc50_0_hclk_parents, CLK_CFG_7, CLK_CFG_7_SET, CLK_CFG_7_CLR,
+> +			     24, 2, 31, CLK_CFG_UPDATE_1, 0),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC_MACRO, "msdc_macro_sel",
+> +			     msdc_macro_parents, CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 0,
+> +			     2, 7, CLK_CFG_UPDATE_1, 1),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC30_1, "msdc30_1_sel", msdc30_1_parents,
+> +			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 8, 3, 15,
+> +			     CLK_CFG_UPDATE_1, 2),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC30_2, "msdc30_2_sel", msdc30_2_parents,
+> +			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 16, 3, 23,
+> +			     CLK_CFG_UPDATE_1, 3),
+
+[Severity: High]
+Will clk_set_rate() on one MSDC controller retune the shared msdcpll for
+sibling MSDC and UFS controllers?
+
+MUX_GATE_CLR_SET_UPD() sets CLK_SET_RATE_PARENT on these muxes, and
+msdcpll_d2 in top_divs[] also sets CLK_SET_RATE_PARENT via FACTOR().
+When mtk-sd switches clock rates on one controller, the request
+propagates to msdcpll (directly via msdc_macro_sel or through
+msdcpll_d2), overclocking or underclocking other MSDC controllers and
+ufs_sel and risking storage I/O failures.
+
+Using MUX_GATE_CLR_SET_UPD_FLAGS(..., 0) on all four MSDC muxes avoids
+this, as in f235f6ae59e5 ("clk: mediatek: Remove CLK_SET_PARENT from
+all MSDC core clocks").
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-clk-=
-v1-0-040b3aa93f07@yahoo.com?part=3D4
+v1-0-040b3aa93f07@yahoo.com?part=3D2
