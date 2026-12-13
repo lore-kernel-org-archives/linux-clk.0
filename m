@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797161116;
-	b=qYYBPB/zEkrfF20jO1bvzwx/B/JIaHsT9fvOWcoPquY8QvesQC359PyIomRqEzhXJo/c
-	 07sysjk5O27bjmYcGsZwxieW+YDq7xv+8mETb85XMXK9otpPbjzCbJGXmMSW5O7+rJI46
-	 lsyCpLekFWx0bxsgFEeygkzT3KNHBkXoYnTQVkeDZeQQAQwHdKpoyyOmTD0aMOA4SUD0C
-	 LJUelHhXmhB6+ilsNTMaDIvv4nCBkZ/XsVrdMuClqXpCADDU4QO8QonQjJ8UPhoy7dtNL
-	 IeX5e0z1PK1oar9K/aSyJem3g3BLuyoev2FvoHz/t8R+5MD8OAayniMaGqObsXCs+pA==
+	b=tn7MypMTKeIuyzVIpkP5pPEXucWioAKyAuluhNVBdyO2iQMuethBWa3cXWpzjpEbkSzI
+	 xM4jX7mi5F0hSZVd0jNhAnflpGFIfMgImUzdU8q4szLUIEL9yB0ms63fqRZY9YwkwGLVi
+	 8egQ2RfYRCMr2aBL9kfLE3umVp54oXtGJx4oGZ0r+Vb59nwQfbO7XNtUiPteQuEQ2skZv
+	 ttCg+NkZrlqMJEEmfS4iP0gm42LVIxnK3jshfYzXKVLqealhFaFtdN6Z+WMM4VSU7yjju
+	 QIzzcN9jVVG4LLhoTEJFArnTvxD/E4GHDf0UXC9AQ+uj/Hdwz+Z6aeFE051cTXgWlYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797161116;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZZnnnLHHD02LznzKIvdUVs1ZvZL/F720OBXjWysMqRA=;
-	b=3tjQDeKzoLUVxyY1POG9CgfhawuQ+uAUno79de+sarb9xw4ryuMiGrdveyVugSpiF1EH
-	 uDk0NEILtriAOeyVf9qUldJPvatkfQ+/PRlTBBvZrSJgy7Y1K+WQSi3P5KgcBeXHsr/Dm
-	 tTr9sVItD2b7+WX5Pu2kuoLrSsv+TJNBFSBrxQL9yqFIBdnkOKMcr+W9qpbDfj/dTlqiE
-	 wdYpOoPQnjswLgbNwyV6OucJQMUwM89Yscd9vlakcCsJNdq/XhM6bgLcigwSmovqbVlQN
-	 uk1+O4BVizBWuqpWfxV0dfq+UJ1MNp+AGI3fm19WzSTfld8w+47dLzmIa3s7Mhm4OrA==
+	bh=ALcQfPiaXPawRznZ9vx2KsLahZBCqxeLAD9BzjGVXok=;
+	b=dvH6MiaG2baNc8A17NKS16A2oApFqcHzjj4WnEM1WazG9SWYob1PFgJGeykgRLj/z36t
+	 BBgJl/ePObVwnddlF5IRaAYrHTqfGixNw+z1j79uRJnj0FeGJYHIFLHMNGJn8KSdlYvqR
+	 tNar7y+ULY7XFAqRZPAy+1xf0AkGY0N0JuJtl+s2Khcwa3SSCy2oa0u9R7WwMw8julmVA
+	 uZMH/7/g7/0X10KbV2r/KddkhEsu28ripJ+hUBLiXVNoVWykVNaSI2w5J5pcGR2+EJBNK
+	 GHVY2Tbi9aTCsH3siaQtzhoZKpFdXHDWo2f+IWRoCX3dPFHeP5x+I/W9XKtjoIhK0Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732F3606A6AC
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 11:25:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 732F3606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E991606A6B9
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 11:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E991606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so12385105e9.3
-        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 03:25:15 -0800 (PST)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dee593f18so1763047f8f.3
+        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 03:25:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161114; x=1797765914;
+        d=1e100.net; s=20260707; t=1797161115; x=1797765915;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZZnnnLHHD02LznzKIvdUVs1ZvZL/F720OBXjWysMqRA=;
-        b=11Iktiopf6ej4u4nS7zOY9whV7mjALassOxn7mzdZ621v50JE+HZ9sWK5w3fbS0nf6
-         MmbKIk7YWpjAI6qfB+tlGSQNX8cv+mircYg/fOXHDTv/rTqz8c82l1asKVTJQo340UG2
-         YLD9S3Jj+L9Y1tL0X664GrxQtdvwf15QWbnHeQ7kyOw4E0aqSVEl1FHv40xYY6PDNGCU
-         lM2MQCMdq61tLXbV+nfavUaoi5HY/WaMjFIfSzDvZOd92VnxEjPLailYE5hgh/KHQUD/
-         +o7e5UH25JkPhz/wj+ujSLnTBrIB0ppxxWPGRr55r4YgPK8ziSVsatoAfyjmu7eEAEsS
-         DBww==
-X-Forwarded-Encrypted: i=1; AL+hErHl+D10gNaoc83h+7LRwtS894W9YwriynXLl/kCGUt8iFhty8dgMcTs1isWSub0aaj58v0Cl51XcCE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bIBL0pF9HoBpCjwL7RGBi+OoE54ghZaUp389gS55C22o/IaKW
-	4iOhSOGhshCP0dFVnWL13oUggS/1z6d7qCn5dpiXAwH+S3f7bxN57Jov
-X-Gm-Gg: AZFdTZdUOhXQd4SVefDI51nd7RvrBesYJG6krqsGZh2ZCRn+x79E9CezkJ4EwGRvah5
-	Jsn9zQx37siVfIPZSelty9wgwuD8SV/ELROr1Cmj8GptBmM94oiRcGkq0b8PDzA3Vt7z8V5Zxnr
-	axLBQQ4xiQxMTDw6uTPIjWzdWY2SUKA4qeibDZjuPW8rxCqPY/EgGhyd5IsBgAHAeWsfPvjchvl
-	TNuNLJmzIfif/cjUUtIgoRAa+G5SjQc5hIwcwuefnDqS+ttONGwOLVPwqDBxgqQAFC9LzXNtL/e
-	xuKk4cielGZE3OYlMtYiyGZWJSnzhVFBYBFJphZoYaze0WZ8HhNnq0fE0tgChJnZRvifUw4qzE+
-	zAwAQ43wZECPG9WlkT2cLU8hCQc4isf7DeIvWg+Yv1Uf968kuDuz1YVjLmoSX6tCsMCERs/TyXZ
-	7c8kbIzoUj2Um/WPE5lW3G0s3EgQ0ar8yOEeBAKGWp6BFS3e778ZD+VwrL7cTgWZO3PgUCCS5Hx
-	SW3dQEh8jOiNW2OHskCDCxqAg+jYZHpnma8y0czR5JYx4zIS7ZQ/QyNxdwUQYWTbpsVTZvdCOww
-	EmSW/iTEx3bBHB6kvEGVsesTOpk/GIHP4aWTwekZRqqocUrVtBfiOnCTq9Mjoo2VWvP50/YVLsy
-	eJZW9Km+xxuxY4Y5QojVVHJoyGg==
-X-Received: by 2002:a05:600c:b90:b0:4bc:23ab:9b84 with SMTP id 5b1f17b1804b1-4bc368a5b6emr54526445e9.16.1797161113804;
-        Sun, 13 Dec 2026 03:25:13 -0800 (PST)
+        bh=ALcQfPiaXPawRznZ9vx2KsLahZBCqxeLAD9BzjGVXok=;
+        b=ym5Sfx6gHygIKpLdl1byiN5KifleKdsgzq+aO0/W17eWCCyUxrXujI1T/2+14CY/5K
+         W/71gFFcRc5p1hsh2Q0R1jVzTBOIgCs5Joic2Zp7vU3eKVnV4d1SUly6ohk7bhOekMlQ
+         f84LC32kjsV/kW7ffmGY5TJRTzTqMkGWNy3cyJzLKcpoFNZjaeP0SHU6t0S4X76RG1bv
+         3ODcjuy0lvWNcIf3nQ2wMUBpBrTHbBRDy3mVbpeUsgGczXe7F2Jn4Dj6Ja/C4r8QeLR+
+         9CXDqYgUGYkbfCaPj9bi6f9PsjifVJ0szJ64UZcqHUGozD3rmqXNl/XyRG3gmVDGNQjy
+         bnzg==
+X-Forwarded-Encrypted: i=1; AL+hErHcK50ixgbFsf9y7z402s3T/ehLKt30Yjw6C8csBE/yUWVSoueE3dLoO9CKJ145xFLrRcY0nB8HZ7w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFv734salTTEycTCpgF/vUrLuwYxvhAuuwPXup50JA1nEKEgRBU
+	oLQ06LBPvEpiKgabuaLR3LATINtnm93CGdqT9N0Cw39Ai0F/ZSPpkcfO
+X-Gm-Gg: AZFdTZf28fZ/99d4Vc34YonX3zHUuUa8tj8hVbFemVu1NPi6+wvdi5obuDRJflo+g1o
+	t28IJH0sUaiyK8QVvqoib1nhbaVSBLINFd7n9kHZoyL8tTXJKFtGFDLiO5/dogKKYUz1384Wegh
+	8StvIA6+zFX7HDC3ZOV2v9PSQfejpbqtLBSjVehg30bXnGfomb1qvTJzp4DQZJwQqgLfofYkjuS
+	n5R5YNKMSN3t4L80ElycA1+e8dG4EXpuWHdNStJUFS/vEz7mE9FUOJ+nVlPe3/uX18bx/0fkoni
+	ogZNZ8+XwROsSdc+LAg9iQcDKVP9unQFjIMTwlNP/QyiAzEmJ3ImB14YrLnJ4jtS3eZ2yPcyA8M
+	p0xzcA2zlXwbGIJeaypRs0VO+kjbRIJ4aLWnCOhWquqe5n1j5etICXC/4XtmDwjnRh5DXR9/eeo
+	cTdnicIViFXxHU24O5yn6+I/I/vAUfQyWpTxWZtU/ISgxEmnFRFDZmeLYwY/j0OG1SAV2qKLyeu
+	17pluuZFPlu4PgX6wm9xcXgX2ts5V2KCw3oFEA46B31TiSXQt82F0Y81cKiBradSz7LD6WxM3o5
+	m4KeY9H3JTvm1H2bsR2bq9x+kV1kjKSrFxg3uq79hRXewiRnIs15d06SOwGBeRBZJZ1m1V/TU3P
+	cm26TGuLKRVafzbbS/xqSZMrI
+X-Received: by 2002:a05:6000:240a:b0:48b:9d2:1a6a with SMTP id ffacd0b85a97d-4e55532f2a1mr5186740f8f.1.1797161114622;
+        Sun, 13 Dec 2026 03:25:14 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:25:13 -0800 (PST)
+        Sun, 13 Dec 2026 03:25:14 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -85,9 +85,9 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 03/10] dt-bindings: usb: add the Amlogic T7 USB controller
-Date: Sun, 13 Dec 2026 11:25:02 +0000
-Message-ID: <20261213112510.961141-4-tanure@linux.com>
+Subject: [PATCH v3 04/10] usb: host: xhci-plat: add Amlogic T7 support
+Date: Sun, 13 Dec 2026 11:25:03 +0000
+Message-ID: <20261213112510.961141-5-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213112510.961141-1-tanure@linux.com>
 References: <20261213112510.961141-1-tanure@linux.com>
@@ -102,105 +102,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Amlogic T7 has two USB controllers that are not described. Each one
-can be a USB host or a USB device. In the host role it is an xHCI that
-cannot use addresses above 4GB, although it reports that it can. The
-driver must know this, so the controller needs its own compatible.
+The USB controller of the Amlogic T7 reports 64-bit addressing but uses
+only the lower 32 bits of each address. On a board with more than 4GB
+of RAM the command and event rings can be placed above 4GB. The
+controller then reads from the wrong place and never answers. A plugged
+device is not detected, and the only message is "Error while assigning
+device slot ID: Command Aborted".
 
-The binding allows both roles, so that device mode can be added later
-without changing existing device trees.
+Only the host role of the controller is supported.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+The power domain of the controller can be switched off in system
+suspend, so the controller state is lost. Reset the controller on
+resume instead of trying to restore that state.
+
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../bindings/usb/amlogic,t7-usb.yaml          | 78 +++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml
+ drivers/usb/host/xhci-plat.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml b/Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml
-new file mode 100644
-index 000000000000..7fa0e5e784f0
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml
-@@ -0,0 +1,78 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/amlogic,t7-usb.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
+index 94ab45c10c16..15725e5e8322 100644
+--- a/drivers/usb/host/xhci-plat.c
++++ b/drivers/usb/host/xhci-plat.c
+@@ -121,6 +121,10 @@ static const struct xhci_plat_priv xhci_plat_marvell_armada3700 = {
+ 	.quirks = XHCI_RESET_ON_RESUME,
+ };
+ 
++static const struct xhci_plat_priv xhci_plat_amlogic_t7 = {
++	.quirks = XHCI_NO_64BIT_SUPPORT | XHCI_RESET_ON_RESUME,
++};
 +
-+title: Amlogic T7 USB controller
-+
-+maintainers:
-+  - Neil Armstrong <neil.armstrong@linaro.org>
-+
-+description:
-+  Dual-role USB controller. In the host role it is an xHCI.
-+
-+allOf:
-+  - $ref: usb-drd.yaml#
-+  - $ref: usb-xhci.yaml#
-+
-+properties:
-+  compatible:
-+    const: amlogic,t7-usb
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  resets:
-+    items:
-+      - description: USB block reset, shared by both controllers
-+      - description: controller reset
-+
-+  phys:
-+    minItems: 1
-+    maxItems: 2
-+
-+  phy-names:
-+    minItems: 1
-+    items:
-+      - const: usb2-phy
-+      - const: usb3-phy
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - interrupts
-+  - power-domains
-+  - resets
-+  - phys
-+  - phy-names
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/amlogic,t7-peripherals-clkc.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/power/amlogic,t7-pwrc.h>
-+
-+    usb@fde00000 {
-+        compatible = "amlogic,t7-usb";
-+        reg = <0xfde00000 0x8000>;
-+        clocks = <&clkc_periphs CLKID_SYS_USB>;
-+        interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
-+        power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
-+        resets = <&reset 4>, <&reset 6>;
-+        phys = <&usb2_phy0>;
-+        phy-names = "usb2-phy";
-+        dr_mode = "host";
-+    };
+ static const struct xhci_plat_priv xhci_plat_brcm = {
+ 	.quirks = XHCI_RESET_ON_RESUME | XHCI_SUSPEND_RESUME_CLKS,
+ };
+@@ -148,6 +152,9 @@ static const struct of_device_id usb_xhci_of_match[] = {
+ 	}, {
+ 		.compatible = "brcm,bcm7445-xhci",
+ 		.data = &xhci_plat_brcm,
++	}, {
++		.compatible = "amlogic,t7-usb",
++		.data = &xhci_plat_amlogic_t7,
+ 	},
+ 	{},
+ };
 -- 
 2.56.1
 
