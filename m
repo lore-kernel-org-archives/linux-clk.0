@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797194050;
-	b=xRYFRYiolpFV8/ZMha5VM0MPiHC29WhbYyZoVVSBhlmFr1lv6RzlSfkEUUIXLOp2vRKG
-	 F/lCum4B6SgqxdaNop/HjO/2HPjIZTS6OrsJoefN4+sThXzV+yqW+9dip3EXMyMAGhdZY
-	 /OQbNhI30Inh6gvJAaeHARIXr8wndTap6Erf4D3gMUm2SZxZCPDsoTpShMvtzd/lVmcH8
-	 RwPCuj3Jsae2wUszD5onuSxdfJL5/NUQinimE/HXjIOcu7laDjRcNsG750TUVqr+SvG2y
-	 cUljrFdj08rOMM0BfDm1RcBv7JcAUqeb2hPozHA6Gff1t+8gJdK6fpgMp/WQ1f9h5Mw==
+	b=IUQLW2snRe8WSshPrG3emneGXmRw6rnNb6xwK2IjEynzqesxEtWiNN+lmGjH2N/pHJqw
+	 sAFzYUaxQDPSFvHQ0sucHbDNbDrSCpySkCYci8nN71TGacbBUTuLcyhVjp5M7ItMLie1M
+	 nborpUGHyIV5/1IemrxA7IjuMGkeiE+5Eii9QEvHuhXFDUF0eDO7a+1o/ghsRVopE1XS4
+	 fa++FnOXVMPXBIxvym/5Q9LLuAQo67k2UbfKMOGHcdXrSwDG63dRCvvBO87Q6AZsVPcMJ
+	 wjxApChcGSdiybbTHpS9jvvalyQ/VPb9ShpwlpeDtXU4zXxS/EA5LPkONJ+gAvxLj/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797194050;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pMKXsYaMujNpbe3uZAsVahF7EEp1mONFj8PCSaFB+kI=;
-	b=kGH0wNhE1RpbZQu5u3BnMO+Hoz7ExywVDegvL8miTDw20q9C1TL/kW1Um+4OXhiYi/o6
-	 eFgqcSqjchBwOfmmprXLJzwekV91a6+JP11it2SkWWaCez0HP9XeQUhxeVbYEi2ONIPJp
-	 W6BIr0ShGlxYhHX90fAnrL+6pfB8NTlmb+/cS15OPZ0L9SZDvSk56SM3+RsrWb5AY8w1n
-	 kLZ4aGJ4xvunFrUEKwtY0VBYdR/h0GjgvO36OegDwzaq+wlcndFlRZuHQASwBQNmXna7c
-	 R4boIKFQb3Ai0E2h92ehgVZ9BtXDbioYAvjXRAhmTNR6S005WSuKioX3GgaFFvGpb9w==
+	bh=mxWZDpKykrbDylFj9ZioehwYqycl/Kg3AmQZwbqWzzg=;
+	b=XObUhnh/4H2vP8iONeovR2miFkh/g8PSq8O4N/FPoTu17NgEzkYlxpH3AF+2s1N0xwgv
+	 HJjszBjWHk3g8RjCrX/pecUQa2bAzQfnZisx4GQDdMM0/8qV8eYNCV7xmZk77sD8/A7Iw
+	 83QyJ+tuMLC5zM49jOp7POG46neBKwIa1fVwYro4YFW5w5AKWUnAgnjqMlaDA26R/vm1A
+	 MY6NZMSXgp8Az5nviB2m1+Y8yLoWq+2+9t2qyf934S8SYAQwN+nhFwwQl60jGiPuOA/Bn
+	 FgoGRDNaWO379eiDZpSrTjzagrso8q8ZhxloYAYXbooJF3agvprPO1dhSwzfsuXAqfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o8bBKhkE;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HW510MFD;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B797D606A31D;
-	Sun, 13 Dec 2026 20:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B797D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB23606A32C;
+	Sun, 13 Dec 2026 20:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB23606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o8bBKhkE
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HW510MFD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pM
-	KXsYaMujNpbe3uZAsVahF7EEp1mONFj8PCSaFB+kI=; b=o8bBKhkEga/wo5KL+N
-	nZ1iQiOksN8UPHJZtNsgcIVeWrpupvJZGWq+1H1QJZ1/S0jaRaj/+SnN2qHodRRm
-	lVFkexw7GCGXkx/aTE9l3sFfqpNQqPrh8c3camscxSWDDt2/KxdLXTWy03rT3YWx
-	uQvB0kexwHju/le8saTTo6QJM=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mx
+	WZDpKykrbDylFj9ZioehwYqycl/Kg3AmQZwbqWzzg=; b=HW510MFDK7GFSLkAE8
+	FRj+TKUoI6dJtKfdBR4oMxNdHGRh4vsXdx/nNxFWayAm9wQ99NQLz0RMwoReJ4ci
+	PBlXhEQD6usr9nDbG3W+YepFb4ztv0EfyrEO46BJEC+RlM/LTD91xKrEAhymvu9x
+	gK63KGNpTzTHLVPzxC2EVXqjc=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3nwYtAR9rZTrCPQ--.45733S2;
-	Mon, 14 Dec 2026 04:33:49 +0800 (CST)
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgC3vygrAR9rl5DWKw--.15451S2;
+	Mon, 14 Dec 2026 04:33:48 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
 To: andersson@kernel.org,
 	sboyd@kernel.org
@@ -51,9 +51,9 @@ Cc: abelvesa@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] clk: qcom: clk-rcg2: park the no-init-park RCGs when they are unused
-Date: Mon, 14 Dec 2026 04:33:48 +0800
-Message-ID: <20261213203348.26562-1-zy349931@163.com>
+Subject: [PATCH v2] clk: qcom: clk-rcg2: clear the force enable bit when not parking
+Date: Mon, 14 Dec 2026 04:33:47 +0800
+Message-ID: <20261213203347.26546-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -65,47 +65,68 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nwYtAR9rZTrCPQ--.45733S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur17Aw4ruryDuryDJF1DZFb_yoW8WrWUp3
-	y3Jr15KFWDWFZ093Wxuw1UKrySg3ykAayDGF9xG34UJws8GFy0yF1rKa4rZFn8u3ykJaya
-	qasYqFyxGF45urDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:PSgvCgC3vygrAR9rl5DWKw--.15451S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFWxur17uw1fXF1fKFWkCrg_yoW8Kr1xpF
+	Wava45KF1v9r4a9F17KFyUKFyYgw4ktFWDJFZ7Wa40vwn8CF17tFy8Ka4FkF98Wwn7ZFWY
+	q3y5XFW8Grs8CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi1xR3UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6g7t8msfAS7ntgAA3x
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gzt8msfASzneQAA3+
 
-clk_rcg2_shared_no_init_park() only caches the configuration and leaves
-the RCG where the bootloader put it, which avoids changing the rate at
-registration time and the flicker that comes with it.  The drawback is
-that an RCG which is still running when the clock framework disables
-unused clocks can keep its configuration pointing at a parent PLL that
-is turned off afterwards, and the GDSC that owns the RCG can wedge when
-it tries to toggle it.
+clk_rcg2_shared_no_init_park() only caches the configuration register, so
+an RCG that the bootloader left force enabled stays force enabled.  The
+force enable bit is only meant to be set while the RCG is parked or while
+its parent is being switched; while it is set, the RCG keeps running with
+all of its branches off, and the clock framework can then turn off the
+parent PLL, which wedges the GDSC that owns the RCG.
 
-Report the hardware state through .is_enabled and park the RCG from
-.disable_unused, so unused clocks are parked on the safe source at
-late_init while registration still leaves the rate untouched.
+Clear the bit while caching the configuration, without parking the clock,
+so the rate is still left unchanged at registration time.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the display comes up at the
-same rates as before, no RCG update failure is logged, and a clock that
-is still in use (the USB3 master RCG) is not parked.
+Tested on the Xiaomi Pad 6S Pro (sm8550) with the msm driver built in:
+the clocks that use these ops, including gcc_usb30_prim_master_clk_src
+and disp_cc_mdss_mdp_clk_src (which uses them after the dispcc MDP RCG
+change), are registered successfully and the display works.  The
+bootloader does not leave the force enable bit set on this board, so the
+change is defensive there.
 
+Fixes: 7b6dfa1bbe7f ("clk: qcom: gcc-sm8550: Don't park the USB RCG at registration time")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/clk/qcom/clk-rcg2.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/clk/qcom/clk-rcg2.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
-index bdeeea09e..8ea80a7ae 100644
+index c44c51d86..bdeeea09e 100644
 --- a/drivers/clk/qcom/clk-rcg2.c
 +++ b/drivers/clk/qcom/clk-rcg2.c
-@@ -1605,6 +1605,8 @@ const struct clk_ops clk_rcg2_shared_no_init_park_ops = {
- 	.init = clk_rcg2_shared_no_init_park,
- 	.enable = clk_rcg2_shared_enable,
- 	.disable = clk_rcg2_shared_disable,
-+	.disable_unused = clk_rcg2_shared_disable,
-+	.is_enabled = clk_rcg2_is_enabled,
- 	.get_parent = clk_rcg2_shared_get_parent,
- 	.set_parent = clk_rcg2_shared_set_parent,
- 	.recalc_rate = clk_rcg2_shared_recalc_rate,
+@@ -1563,13 +1563,25 @@ EXPORT_SYMBOL_GPL(clk_rcg2_shared_ops);
+ static int clk_rcg2_shared_no_init_park(struct clk_hw *hw)
+ {
+ 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
++	int ret;
+ 
+ 	/*
+ 	 * Read the config register so that the parent is properly mapped at
+ 	 * registration time.
+ 	 */
+-	return regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
+-			   &rcg->parked_cfg);
++	ret = regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
++			  &rcg->parked_cfg);
++	if (ret)
++		return ret;
++
++	/*
++	 * The force enable bit is only meant to be set while the RCG is
++	 * parked or its parent is being switched, so drop whatever the
++	 * bootloader left behind.  A force enabled RCG keeps running with
++	 * all its branches off, and the clock framework can then turn off
++	 * the parent PLL and wedge the GDSC that owns the RCG.
++	 */
++	return clk_rcg2_clear_force_enable(hw);
+ }
+ 
+ const struct clk_ops clk_rcg2_shared_floor_ops = {
 -- 
 2.56.1
 
