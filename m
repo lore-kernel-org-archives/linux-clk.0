@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797119235;
-	b=BWeJZ4uU4ce5PO6HYUDycIVFSI6Cvo07S/WIyFedRs+BzceE5lvt59QyFsKND+dumrUp
-	 ud6yyaqRP9ihtK4I7ilsljbc9bqi/MAJeMkQFsacyhn/8GJRA+nfJFgSpIKrvnS2+GnCL
-	 pITF9L/jBLgxbLjcQVphl7KYfmOhOxykXLaeJH57VNuDdg8Vj+iefCX9tuoJGzb8nL4Uv
-	 HhcLDV6bn6qwWU8zHYQHHlL7OG0n4XFXCNGqy1ie7H2bOZvQ9LLsyA/XKNZ9fHaNh7d7y
-	 HLn6F7h7UybNdCUGeh9y5JhH9azJQ/OuKRtLMn71kms4daYMcrmoOO7Y6hOgedOOdNg==
+	t=1797124428;
+	b=FnnYc4Xalgi5/1WQFrv2NY+rx8GXv3BB4VERn0Zs4XiW2KjETs2KdaMBatWHSUAtTLPb
+	 PajY84z2BwpBUQbV/KvVWJu7fXrfIROPeS6Yr/MpVxPmuwzNsTfFuFwqF1McJFNIUDXD6
+	 4vc2gG59tWHWoOsPhXQab+Rni+F8RUgxLUfdktLYBJqVbsrctWatsVj/9mJSJ4ojTHt6p
+	 eIne690V9l49fY3EejcFRZ+BAI6duUQSllLS/suQhgbIO8BmDwBKNzGHL+ugRIIJ6bA2e
+	 gs9x/mpuyKNT+xwYfi1OdBG2iCIw3TG8ouSMwuEoiro59b3nx0g6TwPjSQa+jxOWQBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797119235;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-	b=a9ievlr+wZX6mt74vdn+Ef76v2dgKdc8MpyVdwdTWQ6b0zS5CuFFdpXwO2OXJi/aF348
-	 9FALvrSg2NHKPlPmXBZhYKeV1r//3PNolvGs++w8/5mgwS/gj1r6ANA6AFNGaReGz9tBi
-	 aIDTDESZlr8QgK9F97imAD84MNZGkoZHFAR0b34mg2xdIKe0eOPuKn9Xzpx8eB3+po21v
-	 jlufQ+aQ6D1bE1FrX3o33ZOVGKE3brTW16CbcRuQbBMyvmCvNVrPV+Q3i0LN/KC7bcZbZ
-	 hT0EKQKuCyNp9EvL5Ul3YONqmTv+Wk0i40lj4sGrtzVHzWdIaH+Trk+HwP4EEWYXy4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124428;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=4vUn0YDvWJ+BlIKAt5YHC5FshlKxKi6zUwzTqFzJbhU=;
+	b=rOUL04tZuOzMrjfhz6f/2D2ECIJDERqp15J2W4ZxdXrDdzk+dzt8x73jVuGynN6k4U1+
+	 de+Hjfjl66WjsYN0mKkVcah0eu/FN8Nwkk7y7sATkaE1aIY79iuLz6n1CIhlkYnW/PI4k
+	 QHK6jHkR2lz2loLBbAOAl58LS/IUVURoC3AdY0SWnE8DyTJvtGUD0EFWObvmmDN9ZxBdu
+	 bn/fCAMtVnfbB7ZwmbUaqWWNynZgu9oqOQmj+O2EJAfl92Je4OGcf+0e3DZX9X3NyrBcQ
+	 9Bc/5k1vrUa7ctEQF71/lSXv4tjYV+4d6tjfFMiDw4MiBMfEQvvDkiiSjaLjyRUGB5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=SSS5Rwy6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PamlVHAg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99FB606A325
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 01:13:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PamlVHAg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797124427;
+	b=K4x6HxvX9gh5Ben1qfLy+sGLjO0s0AlrZt78x70aSQXx65KULDDu6dWrbRqL37iaG7+6
+	 qxSEeWBX+YlV3eO5aPMK7SQktREAf6+M8/wkxk0MLrw5HJGs7AJxQTpXrCYNZU61r0zRs
+	 DT1PB/UcGjNQIyPYLbNg2VuOikAkVmFpI8p/eK/L679Yp217BA7bL7Bfp7oUP4jgVcL6M
+	 VC36adEY2327KuyomP5xDW5vDDHPjyBzc33GKTvYjMgp9PQdaCRi6jQGnomIZqN3NoVBF
+	 WXK4FrHx/zF6fOLf7+nNRd1p2hxGCczGqjvpD6fyw6wzV7rwc2Xk4zzU4L1CjVxDsag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797124427;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4vUn0YDvWJ+BlIKAt5YHC5FshlKxKi6zUwzTqFzJbhU=;
+	b=PBzAKMidq2ATkvJjJNCLn/1JvkS/pJfDzFcSj4wWYGjRT14dqacNJij69T9KDdLtT12V
+	 nt0xrGmJjx88xv9bx/NaNiaOCjPZDlJGnMQfAd1vSgL2kF937mSypqwYA+7zqmzUQUCj3
+	 OOKfhLHvnVUIw0dEJT/hwJC+oqcaY82i8oJSTm5jyLm3C25nMaGuE8Vz+t1Nnvc1TyeqI
+	 8RKF1pu4t+UDkFl+NKINjw2LSzauKkcN1mL5u81NOh5cQ//YYN85IQAVOCznZaDjzZfCE
+	 5p5eoT+myh8+34MJvwcoK6AmVxLD9bEkFRe7bK1BHJAFij0gBytWDlem6OEhb0YiKfQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3C5606A31D
-	for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 23:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=SSS5Rwy6
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b595601695so19210767b3.3
-        for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 15:47:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797119234; cv=none;
-        d=google.com; s=arc-20260327;
-        b=skfaVKnb5jQvtWpyDU7plWFOLIF1YpyC0u+IsakBhjJsaF7FHGJx6n4dwrHdJxORB8
-         6ZSw/Z1pNL1Vy8SjwMIol+MC5aM5Ml35dNm+qDgDuUsreTO9AWFuj3RvHvc9dLitSTVY
-         s2/k6ixmscme/ehXG1bHBFU0hSUz7885WjsEIC+Ca342Xj8w/gLsqXR90I9HTlhpHB4p
-         O5W+a/xSOyIkWf+IkK+rUCnpwo27lJ9/+bRpmblzq9i8RxwTY0zfl3qsv/F1Qr2bCHC5
-         og37WP5OVLyts7z+yqkMZrBilIg1MCZ8L79NFpfAeDw6tEtaJi9I/3i4DfYK4DwE7tg/
-         RPEg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-        fh=D+T6ISAgGF82JrrN8zDFgodC8lNs4kHZZ7dibUPkfAg=;
-        b=jD67ebFGDMpBXMZh5/HKjN+dmaFmMajU/1GVcFVP8XS/reUWaaOeT0mAHrAGDl1dFB
-         /W/6nQkmtU43UatySq5WDy/V7AwqyBuQ0jW8SXNlaEtfQMJsyDSd+ukwW6jk2EWTCWMc
-         EgrUcigPh0QnzpgZjjgm0uEjfRfQqEoHAXM4UvrJWfXEAaz2pC4c3dDJ+CWVe0XVDGah
-         tTvjUl9XQ0EsCcrUnMFU/TMVECDorYylAPGm2nEjJQZ5mz5LUztzJ6h/DicDpbEBJMW+
-         vEmeDdd+qbI0v+TQf5+r8HPoOOxi/Up85WG5Uvid4XdYZ7rNhkoiyN2V7jm+6lsDc1Uo
-         /z8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797119234; x=1797724034; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-        b=SSS5Rwy6q+0p111VUakvGpNcceiNecdabs1I4oPgb4h9aXAbUqhK151bXGXcrIDQd/
-         d4ipq83eTtfa9yWfiS4TCQdE+PG0pTIiud9WjKF98ZRexGbbkR2cfPzxdfWPKsWJm7Js
-         YUadWp9dEQ4dNWMdF1GXIeQmL9wsRH36aLznl9EuCoeGqB8plaiXZpn3OoRODLeI9D5+
-         uWJ0MgWkjjlBDQ/Mh56cup94YjfAGA/jnHdp8db45aFr1MGMyicvxx0NqGf26/ARw6XP
-         onVM9azT5W3Zc6WYVWQ1YAaP4s/HxpEAiFgJ98VvHRuNJ9Onqmw7rU4hOU48u4UxFE9G
-         E2Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797119234; x=1797724034;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-        b=1lE0y7hjJ3yJOwQR+Gvgaw3BVd4k5jYsMIAzUuVC/KBgdGbRjVpn37/7vNOm2os72B
-         GcXSZix3+OO6nRUEgwZXBl4jNNgO6q/8fjQRFI6pAEhCeEYc0FeshOyUOJRKSprjdAEQ
-         3xMvD7SyYP8w6ewEXkpEmw8Bvj0QifSK0I7A9kfQL109xh7CytV3kGgVATgeZab/Dz3n
-         Fu6BzvQS32YQzvwxG5fdgwEWQUZsDAN0IVCd+Ces3ZyNrx9TV1Dmx9AY+umpFyOFonIg
-         3niBxwIpGZpkWm7gA29b7rBU4hojdU9lSeyQSsdBfLKT+f4bprFXiXtpmja3MbPqBTCP
-         VZ/A==
-X-Forwarded-Encrypted: i=1; AL+hErEqE7b9oeZyVr+VcQ+dxh9MbQe3dAbMuhIAMmsDU6wMg3HInh2YYNQcHSRte36+9uO/lL+OOzYmkn8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoI4xDC7kaIm50yRTM2FnDC6e1nRAf9K/adGMrPXgH6Egbci5r
-	XOUZNW6ervYG3xpjbYfrB2gWX3TkRxEwzR7kAey3iW6DNQK90rqfOmGPoB+vJ4rTtBaVSyMAlWD
-	WU2Hf90wW6wMO9e/2DPJJuMJEnmaWVMYPyHIn
-X-Gm-Gg: AZFdTZfwm96UHyJqVRkU2cfdXGx23mTKrpl/qXruUTl9rMuZWMnQUn5LxocE3GPrXoX
-	NQWMduHvCPmid9MHHykYt/SXoCExa40X6f0A8J51kE/VMKIHqAWch81f2k9yOkhgwti5qM0CglQ
-	B/zKC6QYlrgdYUVTgyAtQ3OcV0Bi9/ClAFo/zdLl6g6g0DQjbrIrL56D9IAmrWINXS7FGGT+XXn
-	dPsS5WKsUp/4ojsUzFSluUjhvScQMAopm04tZjYYdIgpLc2QFOfWTTRl2/XrJamgpsFRKs2UTcO
-	VA8dT9/AtqqW0uxl9Xd40aBJgjRmFvWp253dp9gqkPK56gBG3lDr5RlbZxEJtAWH0pSI3aUwcoq
-	KRlMsjL6HRzOaF0Ssh9d4mdkQxvj84+RsV2uYnLglpqHF0T4dTL1dH6D2OMOHB5f/HG013A==
-X-Received: by 2002:a05:690c:6893:b0:8b7:6073:2114 with SMTP id
- 00721157ae682-8b7775757acmr6327797b3.28.1797119234508; Sat, 12 Dec 2026
- 15:47:14 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id EA08C1F00936;
+	Sun, 13 Dec 2026 01:13:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797124427;
+	bh=4vUn0YDvWJ+BlIKAt5YHC5FshlKxKi6zUwzTqFzJbhU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=PamlVHAgMBFXqgDbz3D2F+cT1C6pzTEYNyx2fpBFRiIovSNVvYQUvWGyyT1ntocXN
+	 babyADyyW1M25cv4gAawOkJnm9qPfHO86BiAbA+ikkuez4ddi/HWo/fXo6hMfIlhq9
+	 PZGNpnErBBK7QZZ5GlR5MlyGF019603Y/KJicc504gfPEuzpQd3ZjY3fiXmUVjfO0O
+	 DUUcoPDMo3mZQiIzlvAT7TpMwTT84mNVZkLl811lNUdlnSyCzRMhfXcggMwLBow/Y2
+	 mdbLLKscQQ79AmL91MNocx/kxbmkKcfYxvcQVPuG+w7ehap1vpqexxICE896VqWzj6
+	 FOYBLpRKbrVAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4BAFD5317D;
+	Sun, 13 Dec 2026 01:13:46 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Subject: [PATCH v4 0/2] clk: Migrate orphan counts directly when
+ reparenting
+Date: Sun, 13 Dec 2026 02:13:45 +0100
+Message-Id: <20261213-clk-orphan-reparent-unprepared-v4-0-da71f7f604e7@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -104,97 +84,90 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr> <20261212-aml_pll_clock-v2-11-e23b60e8a3d8@aliel.fr>
-In-Reply-To: <20261212-aml_pll_clock-v2-11-e23b60e8a3d8@aliel.fr>
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Date: Sun, 13 Dec 2026 00:47:03 +0100
-X-Gm-Features: Aa3M54r1LOfe753yBKdWQiUmQQdxNv9da-5e1E7E56udmu9KyNji_Usywq7hn-c
-Message-ID: <CAFBinCCFR5PFMz2jGqFQ9y_Ca_i2twbDfHaq1sPbGyysPjQ8aw@mail.gmail.com>
-Subject: Re: [PATCH RFC/RFT v2 11/18] dt-bindings: display: amlogic,meson-vpu:
- add clocks and clock-names
-To: linux-kernel-dev@aliel.fr
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Kevin Hilman <khilman@baylibre.com>, Jian Hu <jian.hu@amlogic.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEnxHWsC/43Ou27DMAwF0F8JNIeFSLnKY+p/FBkkik6Uh21Ij
+ pEi8L9XjhejS7rxgsS5fKosKUpW+9VTJRlijm1TQrVeKT655igQQ8mKNFkkbYGvF2hTV3aQpHN
+ Jmh7uTTfPAYxHCsbYauONKkhZ1PHxKvg+zDnf/Vm4n9Tp4hRz36af1wcDTnf/LhsQEGr/WYmgO
+ GL9dby5eP3g9qamsoGW3PYtR6Ah7Cwy7tgyu7+cWXCo33KmcBR4I16TIcIlN47jL270+Id8AQA
+ A
+X-Change-ID: 20261206-clk-orphan-reparent-unprepared-3b12d33647b3
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Brian Masney <masneyb@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, 
+ linux-clk@vger.kernel.org, Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797124425; l=2859;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=8iP5XdunraJRwbgf+P8tTSiYKe7e4QMmLNSi78TstCM=;
+ b=c/13ngld2WLR7Hfzf+OkgeVZKYNnQ40x8gRcM9m1WGUvXqpF2RqMexAnmzzoW0HC1R6ryf8f2
+ nDR7/JbmBNiBYlLCVjNEJcMK4ULB6K4dC0keiQRRT5P7V7RXu7FjOAv
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
 
-Hi Ronald,
+clk_core_reparent_orphans_nolock() currently uses __clk_set_parent_before()
+and __clk_set_parent_after(), which are built for hardware parent switches
+(keeping an old parent running, holding the clock across ops->set_parent(),
+and handling CLK_OPS_PARENT_ENABLE). None of that applies when reparenting
+an orphan whose old_parent is NULL and where no clk_ops run on the orphan;
+calling those helpers needlessly prepares and enables the newly registered
+parent for unprepared CLK_OPS_PARENT_ENABLE orphans and transiently enables
+it for prepared-only orphans.
 
-I'm happy to see this!
+Patch 1/2 replaces the __clk_set_parent_before()/_after() calls with direct
+prepare/enable count migration and clk_reparent() under clk_enable_lock().
+Patch 2/2 adds KUnit tests in drivers/clk/clk_test.c covering unprepared,
+prepared-only, and prepared+enabled CLK_OPS_PARENT_ENABLE orphans.
 
-On Sat, Dec 12, 2026 at 9:45=E2=80=AFPM Ronald Claveau via B4 Relay
-<devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
->
-> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
->
-> The VPU driver currently programs the video clock tree (HDMI PLL,
-> vid_pll, VCLK/VCLK2 dividers, ENCI/ENCP/VDAC/HDMI-TX muxes and gates)
-> through raw HHI register accesses. Converting it to the common clock
-> framework requires the VPU node to reference the clocks it configures.
->
-> Add the "clocks" and "clock-names" properties describing the 25 clocks
-> the driver selects, reparents and gates depending on the output (CVBS
-> or HDMI) and the video mode, and make them required since the hardware
-> always has them.
->
-> The driver keeps looking the clocks up directly in the clock controller
-> node when the properties are absent, so older DTs keep working.
->
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-> ---
->  .../bindings/display/amlogic,meson-vpu.yaml        | 49 ++++++++++++++++=
-++++++
->  1 file changed, 49 insertions(+)
->
-> diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.=
-yaml b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-> index 3ae45db85ea7..98f955b2a9dc 100644
-> --- a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-> +++ b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-> @@ -74,6 +74,37 @@ properties:
->        - const: vpu
->        - const: hhi
->
-> +  clocks:
-> +    maxItems: 25
-> +
-> +  clock-names:
-> +    items:
-> +      - const: vclk_sel
-> +      - const: vclk_div
-> +      - const: vclk_div1
-> +      - const: vclk_div2
-> +      - const: vclk_div4
-> +      - const: vclk_div6
-> +      - const: vclk_div12
-> +      - const: vclk2_sel
-> +      - const: vclk2_div
-> +      - const: vclk2_div1
-> +      - const: cts_enci_sel
-> +      - const: cts_encp_sel
-> +      - const: cts_vdac_sel
-> +      - const: hdmi_tx_sel
-> +      - const: cts_enci
-> +      - const: cts_encp
-> +      - const: cts_vdac
-> +      - const: hdmi_tx
-> +      - const: hdmi_pll_dco
-> +      - const: hdmi_pll_od
-> +      - const: hdmi_pll_od2
-> +      - const: hdmi_pll
-> +      - const: vid_pll
-> +      - const: vid_pll_sel
-> +      - const: vid_pll_div
-Can you please include CLKID_VPU_INTR in the next revision?
-This is HHI_GCLK_MPEG2 bit 25 which is still poked by
-drivers/gpu/drm/meson/meson_venc.c
-It seems to gate the vsync clock. IIRC with that clock disabled the
-vsync IRQ never arrives.
+Verified on Qualcomm SM8750 (OnePlus Pad 3) and with
+./tools/testing/kunit/kunit.py run --kunitconfig=drivers/clk/.kunitconfig
+(154 tests: 150 passed, 4 skipped, 0 failed).
+
+Tooling note: patch formatting, KUnit test drafting, and upstream linux-next
+verification were assisted by Antigravity (Gemini 4 Neon).
+
+---
+Changes in v4:
+- Drop __clk_set_parent_before()/_after() from
+  clk_core_reparent_orphans_nolock() and migrate prepare/enable counts
+  directly with clk_core_prepare(), clk_core_enable(), and clk_reparent().
+  (Jerome Brunet)
+- Drop Brian Masney's Reviewed-by on patch 1/2 due to the rework.
+- Update the prepared-only KUnit test to expect zero parent enable/disable
+  calls, and use a KUnit cleanup action for clk_disable_unprepare().
+- Link to v3: https://patch.msgid.link/20261210-clk-orphan-reparent-unprepared-v3-0-2dc7eb023221@gmail.com
+
+Changes in v3:
+- Rename the callback counters to *_calls, use a KUnit cleanup action
+  for clk_unprepare(), and expect one enable and one disable call.
+  (Brian Masney)
+- Link to v2: https://patch.msgid.link/20261208-clk-orphan-reparent-unprepared-v2-0-d961c19c6cca@gmail.com
+
+Changes in v2:
+- Add a comment on the if/else in clk_core_reparent_orphans_nolock().
+  (Brian Masney)
+- Add a separate KUnit test patch (clk-orphan-parent-enable-test).
+  (Brian Masney)
+- Link to v1: https://patch.msgid.link/20261206-clk-orphan-reparent-unprepared-v1-1-fb54ee1ea2c0@gmail.com
+
+---
+Lorenzo Golluscio (2):
+      clk: Migrate orphan counts directly when reparenting
+      clk: tests: Add orphan reparenting tests for CLK_OPS_PARENT_ENABLE
+
+ drivers/clk/clk.c      |  25 +++--
+ drivers/clk/clk_test.c | 242 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 258 insertions(+), 9 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-clk-orphan-reparent-unprepared-3b12d33647b3
+
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+
+
