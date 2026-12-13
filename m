@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797150824;
-	b=0QjGjz1Q7DWfztMDDd9sLSJccCrUomHT+rJP0iXs72CJZNvUhFZz4UxS6RTMIDhnit60
-	 gDdmK35FRurzOxyOFedqqL3AToMxUlHB73PUP5KQv1GwR1brosz2bBhB3wcJePiOjfCaM
-	 Cnk46VaFZj+NapgoTpUIecnZ/txXZneJofkjin2hlJoztEEjjfNy6AWS+7mGClZK8ffXb
-	 EaahD6D7TCpXTXV6FlOtdly/XO8LigiKmyl+CrDrIqxqq3KXo3pK/o23zBOoQVklW9a3T
-	 gsgv58lmu62Aog3/R0YGCZSjtcx+hVQEf3iiFUxvB/RXDBpRWmuY8zdzzP4o0Zq/2dA==
+	b=oT5W3g9KNrkrKzfRdjB1/F7+3CW+uXV8cliI0CgsHi0f18Dufm26/56XB6N0yV66xzoU
+	 h6/DQXx8QPPlcvZ/KKqrYRSQoym/YotDrh0CMD/oug7Yqr7uAo8L/ue+6CjQbGuHxKQCB
+	 5fYVIJ9OUcKrsg/mlnjx5GBSNs2GD0Nar/cmtPBLAabX5gEBxJrLJ20h4PxNXyNNQMnC5
+	 MtH8Xp1F1yvVhRuFFphVZ58WIu3BTVDqEJU13phR2F6swR7Sg6mIjU3xhA6Czuil4xqdN
+	 N5v4i/l4YXDXEZ1X7C5+7xyjF8XR5FUaXFcgi8M850hNdr9MIQ9aVEkn463bU9gJNHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797150824;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dQItVx6+tPFoJVQSZG3cBvbcW1KrYN8sGdYkTBsFOFQ=;
-	b=UaYyuAJhWeo0ypMfEBt47dEY7AdnWKDiH+uXD7a0UaZelQGkT46GBtK1L3d+3aYfzK02
-	 QaZ1I9O5DuyAUAVc+ptOb8q7EUnpcFVYHAZZF1Ua4HvhFwh18C6aItLrd+Ls6lHQgLops
-	 uOKccD/ilu5BmOMx1AMUmtlom7BTTRQsCmHgu1ClGEDTC7OK5/zGRXBUMgb5bqwVu6o8f
-	 kKt5zg0qK2C7DCaaARwUH27VkhdYR5yc4k29iroH5V1JT+4vEI+UB/5/b3y8uYoAcyFmy
-	 jP3P4X7VOJhk2zdiNMtxVNuoBBY+tptq2lxgj7ZnRTr3w6ltG9CC0sfl9SinaKEWOeg==
+	bh=4/KKCbUcQXUJlBzfu5tLV2Lvw2Er9Sdy2UTdF1CxTGY=;
+	b=zGVRjLbvxacVZnivdn5Y6WOsdAWPQKdf4xW/f+rxQEvXiP/x/qukuC8CyRofNlsAB1+n
+	 IyGZiAl8dkLlSiog/qmuhQqzGe/6oE8B5M8QWqlo2S49m1/wVWf1ou8DWLbYBdQoxUkbd
+	 Da8r8Oz20Xm+djSoQxdy5tfbdKErgin/PYoInVxY82Y8Y+OD3pd0vES8mlOG5Zp9nkXNm
+	 1rMZ4oZo1Wq0BMvuAdHNCSmrlFvOVZRL3DlXAPlfNLfDp7GAymbbTBzlBVT8Vc9HdsHBe
+	 s7UPySoObE25aItaS/sLEGhuFSS0G42NMrqmWPJojuvrnA0E8KUya5hgZJS1KHoCXNw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFwzUgKo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRaYtOA9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13CF606B54C;
-	Sun, 13 Dec 2026 08:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA1A606B550;
+	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFwzUgKo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRaYtOA9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797150823;
-	b=wZz6iXxYOANcFN4kIf7U1HuM4kHiYOYVnstt85EAHNia4v/lBT+3g3/zhHWlr8ffFQ2w
-	 Wke6/ucZh192DyOC+HdbFd2EOmPwVcHEHGseUl5RgrXxL0IOqiP20gsZBjxiKUgyn3l9v
-	 RQH9bQhrbazUXBtZOls2sx5iLtLEft5Ha1GUwIn6xLXZz8SeupwyE+IAykwx9B/nVqE2j
-	 +1oW9P1qAdof+SgVoj4FrSu6ejgPsKe5oQl59l5o9S/sSzIVCuLPn2Lvk5BPqLcNjwtbm
-	 tHd8IWV89MuZMG5PMbwsMqbSy2o+ApM5McC2DL2pYeQraLGckGuQKnOZxbZV1SPLyPg==
+	b=B0FccXWRz2dbY5JER9UV8Wn3hlRIBCuUG0YPo04oEcOh0m8RdR1QkKzQ7P629a/Dt9/8
+	 kb65jUPstELYX1EpBln7W50Cgl0e2QfeJ13rD753hI1C1iDgE6tP6fYdHyXHw+NyU76MH
+	 T3mwyiDC2xf1YxCgYx1uf2xlTgUb7w3jTXf/ZyNWrk+TPbdrdx3DFZvgSobqj1AMfp5uA
+	 XAAjBhZkTd8DP611Ae3WM06ICX8nVivlCjHKaMM9FGGFWWf2hDDW1snIjlm11qXNAYmau
+	 VFk56f4lR+xhrk1+yrhHxGuoRBteovj4mn0iQRokuJEs5LFeE6Y0zbbtJh5O2eA0ZQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797150823;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dQItVx6+tPFoJVQSZG3cBvbcW1KrYN8sGdYkTBsFOFQ=;
-	b=onAXNjCysylV90lPn4kB+qdr8r7dK0nTV/XPDNquTMelBUIZz6MUlYE8DhZyZF35BBb/
-	 uv1dRTixzVClFI0lFIjT1K4vfPXLfvvSVmqD8qyAoYGEkxO9j/OP3CXab0cNzDf173Y+X
-	 Y3oWXunBvE/ljQNFKP+2/eIBqsLgfyf5+dkOUpPCu6ohtoB1JW/ONAGjgrNav2V/xHzGV
-	 hWCsxL1Bv93Yd6XY9ntEFDWxMCMg64Faavsy167Tknpy4yHTMEJLScyXdG6w7DK5aatiA
-	 TFJnOG7SzubtN/dyL/xDz7SZb3IaSd0wg3XmOvC5uLF/NuCmw3BqyzzN+/FGH5YYL/Q==
+	bh=4/KKCbUcQXUJlBzfu5tLV2Lvw2Er9Sdy2UTdF1CxTGY=;
+	b=Peiy+LiXI1SErCvQGS62OIamx4iNH7p1kNNT0oK4m/yY4OYKxZ6mFEygtNIX7WXPafjZ
+	 PUc4/fQ7YOQZTKXVOOELVdX78WFnRTMeg5OLtXON9G5gUubfAMwe1dvQeQZb/QZ8ELvAk
+	 UXux9D6A/0IkT6cjwWWsg5CPGWRX18KTy4F7HZjdCiiNWPf05MpK70deGyGQqSAJVyXGm
+	 Flan3HdWpjNSFulun7V03f690jBKIiTknQlGE0B6F4DdAVGO1lPOktRz5/W5RSxRuUmJB
+	 9pp8JtTFo8kWCJV0SsrTyGhEO99vcz3RCEzTyWL4fozSb7oQup/bXc7Z0RMhrQ/KDDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1BEE41F0180B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8AF121F01566;
 	Sun, 13 Dec 2026 08:33:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150823;
-	bh=dQItVx6+tPFoJVQSZG3cBvbcW1KrYN8sGdYkTBsFOFQ=;
+	bh=4/KKCbUcQXUJlBzfu5tLV2Lvw2Er9Sdy2UTdF1CxTGY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LFwzUgKoNfqjV5jsRS5tYSqeugB1GRWuh5u/ftHVYcdHUkLPxJ0j1I9dfYcR6Jt8e
-	 UkJRW2/zu0MFdpN3Y6QSlknL1NJWT5LIY/3Pf5VNqCy6xGd8eIZZaZhXjJv8TYh/Bz
-	 U/LxxSubNFhbAuCFTa1X0ExkaxwuRJgceixzjeDNNRxSP495VF4TNZYD2MNbR1d4oY
-	 eHyTlVORQHdKSJ3aaxN6PWR8h3q34f7oG5KTOumDzvx2O7kjPyotgFBvzFMk6T17Jj
-	 u6CXgxShTaOMkI6nIPHeqSfGsrASqsqzewxl3VS1ULaa2Kavk9pNoi1ajnua6zX61i
-	 VUjiYH97IhWMw==
+	b=jRaYtOA9o+Ecu5S3CDTFy+cfdpfQEE99stFXlx0+lXk8q38as+vAMPw9/xNHigWRT
+	 h0vDwrIWl5mC86lIitOKedNqpO0nXfkIGWIDyScr/2NrYHI7aWyc5e3paqVUsTCT41
+	 XLrq2OVf8TEnslD5se6vO3+CsqV2wilBAajeyCCv3vVdVDuVJSaGTHxpDRpeoxo1Fp
+	 HwC6NyK4Oz8BWlmaJRGU8sBP0NmIRtukJ28AJ+nhTnkkfISotxtI4LkPIq+FNwE0CW
+	 aZRuxEqaI0XJKpzNhDAO4bKA74tVflB5YKsIMZuz+T3pyD+5ncAnrE6bQZg+FtoDe3
+	 kUWexehH8tbiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B158532CE;
-	Sun, 13 Dec 2026 08:33:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 15F48532DA;
+	Sun, 13 Dec 2026 08:33:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:39 +0530
-Subject: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
+Date: Sun, 13 Dec 2026 14:03:41 +0530
+Subject: [PATCH 4/4] clk: mediatek: Add MT6983 multimedia clock controllers
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-clk-v1-2-040b3aa93f07@yahoo.com>
+Message-Id: <20261213-aries-clk-v1-4-040b3aa93f07@yahoo.com>
 References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
 In-Reply-To: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150817; l=72003;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150817; l=24394;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=xgj6Sb//zxcAl9z4DyMAcDq/8LDR2zjP9Y5dJVwlWG0=;
- b=MD4n63GB7TDak8cr07KqW70girXU75RYSq/dQMsqDsGO6gitTk4cmcPYt9iqStdhMvmhne389
- VmSBuybv2HcAj6idoWbBL351Y+Cm02P4R5Z5WUXRIhVNsFe6wb5yEdj
+ bh=8FJr7TGoraniZnaQ+K/zAIYlMjEIWQrKypfOcaOOrt8=;
+ b=cPMTuKQycuhTc33iPOWNEfV+HPKESvkfG2Tai79gDFm2QqY7VqbzIgbHmDwNBBt6F521D6OT6
+ HgNxUT0oX1xALWzTv+Z+8fTJOyum5stA3XB58T6BA1Vzr9bPfYFhYyX
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,2214 +114,584 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the clock drivers for the MediaTek MT6983 (Dimensity 9000) PLLs
-(apmixedsys), the topckgen and VLP muxes and dividers, and the
-infracfg_ao and pericfg_ao gates.
+Add the clock drivers for the MT6983 camera (camsys), display (dispsys0
+and dispsys1, registered by mtk-mmsys), video decoder (vdecsys and
+vdecsys_soc) and video encoder (vencsys and vencsys_c1) gates.
 
-The PLL, mux and gate data are based on the MediaTek downstream driver.
+When the power controller isolates the bus of a video decoder domain,
+the local SMI arbiter (LARB) of the decoder needs its clock: without it,
+the bus protection handshake never completes. The last consumer of that
+clock has suspended by then, and a clock framework request would resume
+the domain, so the decoder clock driver turns the LARB gate on directly
+from a genpd PRE_OFF notifier, and gives it back once the domain is on
+again.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/clk/mediatek/Kconfig                 |   12 +
- drivers/clk/mediatek/Makefile                |    3 +
- drivers/clk/mediatek/clk-mt6983-apmixedsys.c |  130 +++
- drivers/clk/mediatek/clk-mt6983-infra_ao.c   |  162 +++
- drivers/clk/mediatek/clk-mt6983-peri_ao.c    |  170 ++++
- drivers/clk/mediatek/clk-mt6983-topckgen.c   | 1416 ++++++++++++++++++++++++++
- drivers/clk/mediatek/clk-mt6983-vlpckgen.c   |  247 +++++
- 7 files changed, 2140 insertions(+)
+ drivers/clk/mediatek/Kconfig           |  40 ++++++++
+ drivers/clk/mediatek/Makefile          |   4 +
+ drivers/clk/mediatek/clk-mt6983-cam.c  |  60 ++++++++++++
+ drivers/clk/mediatek/clk-mt6983-disp.c | 173 +++++++++++++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-vdec.c | 152 +++++++++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-venc.c |  73 ++++++++++++++
+ 6 files changed, 502 insertions(+)
 
 diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-index def289c1d8c1..eddc44ea2765 100644
+index 504672e6c51b..eda91a79a068 100644
 --- a/drivers/clk/mediatek/Kconfig
 +++ b/drivers/clk/mediatek/Kconfig
-@@ -373,6 +373,18 @@ config COMMON_CLK_MT6797_VENCSYS
- 	help
- 	  This driver supports MediaTek MT6797 vencsys clocks.
+@@ -394,6 +394,26 @@ config COMMON_CLK_MT6983_AUDSYS
+ 	  and the audio codec connection.
+ 	  Say Y or M here if you want audio on an MT6983 based device.
  
-+config COMMON_CLK_MT6983
-+	tristate "Clock driver for MediaTek MT6983"
-+	depends on ARM64 || COMPILE_TEST
-+	select COMMON_CLK_MEDIATEK
-+	default ARCH_MEDIATEK
++config COMMON_CLK_MT6983_CAMSYS
++	tristate "Clock driver for MediaTek MT6983 camera subsystem"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
 +	help
-+	  This driver supports MediaTek MT6983 basic clocks: the PLLs, the
-+	  topckgen and VLP muxes and the infracfg_ao and pericfg_ao gates.
-+	  They are needed by nearly every peripheral of the SoC, so say Y
-+	  here when building a kernel for an MT6983 based device.
++	  This driver supports the clock gates of the MediaTek MT6983
++	  camera subsystem, which feed the sensor interface, the camera
++	  DMA engines and the image signal processor.
++	  Say Y or M here if you want camera capture on an MT6983 device.
 +
++config COMMON_CLK_MT6983_DISPSYS
++	tristate "Clock driver for MediaTek MT6983 display subsystems"
++	depends on COMMON_CLK_MT6983 && MTK_MMSYS
++	default COMMON_CLK_MT6983 && MTK_MMSYS
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  DISPSYS0 and DISPSYS1 display subsystems, which are provided by
++	  the multimedia system controller driver.
++	  Say Y or M here if you want the display of an MT6983 device.
 +
+ config COMMON_CLK_MT6983_IMP_IIC_WRAP
+ 	tristate "Clock driver for MediaTek MT6983 imp_iic_wrap"
+ 	depends on COMMON_CLK_MT6983
+@@ -414,6 +434,26 @@ config COMMON_CLK_MT6983_UFS
+ 	  UFSCFG_AO and UFSCFG_PDN blocks.
+ 	  Say Y or M here if the device boots from UFS storage.
+ 
++config COMMON_CLK_MT6983_VDECSYS
++	tristate "Clock driver for MediaTek MT6983 video decoders"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  video decoder core and latency engine, and of their local
++	  SMI arbiters.
++	  Say Y or M here if you want hardware video decoding.
++
++config COMMON_CLK_MT6983_VENCSYS
++	tristate "Clock driver for MediaTek MT6983 video encoders"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of both MediaTek MT6983
++	  video encoder subsystems. The gates feed the video encoder, the
++	  JPEG engines, the local SMI arbiter, and the multimedia bus
++	  bridges.
++	  Say Y or M here if you want hardware video encoding.
+ 
  config COMMON_CLK_MT7622
  	tristate "Clock driver for MediaTek MT7622"
- 	depends on ARCH_MEDIATEK || COMPILE_TEST
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index a0bba466bb93..502f644d737a 100644
+index 47b5cb2ddb97..5d06d57f74a2 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
-@@ -51,6 +51,9 @@ obj-$(CONFIG_COMMON_CLK_MT2712_MFGCFG) += clk-mt2712-mfg.o
- obj-$(CONFIG_COMMON_CLK_MT2712_MMSYS) += clk-mt2712-mm.o
- obj-$(CONFIG_COMMON_CLK_MT2712_VDECSYS) += clk-mt2712-vdec.o
- obj-$(CONFIG_COMMON_CLK_MT2712_VENCSYS) += clk-mt2712-venc.o
-+obj-$(CONFIG_COMMON_CLK_MT6983) += clk-mt6983-apmixedsys.o clk-mt6983-topckgen.o \
-+				   clk-mt6983-vlpckgen.o clk-mt6983-infra_ao.o \
-+				   clk-mt6983-peri_ao.o
+@@ -55,8 +55,12 @@ obj-$(CONFIG_COMMON_CLK_MT6983) += clk-mt6983-apmixedsys.o clk-mt6983-topckgen.o
+ 				   clk-mt6983-vlpckgen.o clk-mt6983-infra_ao.o \
+ 				   clk-mt6983-peri_ao.o
+ obj-$(CONFIG_COMMON_CLK_MT6983_AUDSYS) += clk-mt6983-aud.o
++obj-$(CONFIG_COMMON_CLK_MT6983_CAMSYS) += clk-mt6983-cam.o
++obj-$(CONFIG_COMMON_CLK_MT6983_DISPSYS) += clk-mt6983-disp.o
+ obj-$(CONFIG_COMMON_CLK_MT6983_IMP_IIC_WRAP) += clk-mt6983-imp_iic_wrap.o
+ obj-$(CONFIG_COMMON_CLK_MT6983_UFS) += clk-mt6983-ufs.o
++obj-$(CONFIG_COMMON_CLK_MT6983_VDECSYS) += clk-mt6983-vdec.o
++obj-$(CONFIG_COMMON_CLK_MT6983_VENCSYS) += clk-mt6983-venc.o
  obj-$(CONFIG_COMMON_CLK_MT7622) += clk-mt7622-apmixedsys.o clk-mt7622.o \
  				   clk-mt7622-infracfg.o
  obj-$(CONFIG_COMMON_CLK_MT7622_ETHSYS) += clk-mt7622-eth.o
-diff --git a/drivers/clk/mediatek/clk-mt6983-apmixedsys.c b/drivers/clk/mediatek/clk-mt6983-apmixedsys.c
+diff --git a/drivers/clk/mediatek/clk-mt6983-cam.c b/drivers/clk/mediatek/clk-mt6983-cam.c
 new file mode 100644
-index 000000000000..c967a72aa164
+index 000000000000..2af71252de88
 --- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-apmixedsys.c
-@@ -0,0 +1,130 @@
++++ b/drivers/clk/mediatek/clk-mt6983-cam.c
+@@ -0,0 +1,60 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ *
-+ * Register layout from the MediaTek MT6983 vendor clock driver.
-+ */
++/* MT6983 camera clock gates, based on the MediaTek MT6983 vendor driver. */
++
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
 +
 +#include <dt-bindings/clock/mediatek,mt6983-clk.h>
++
++#include "clk-gate.h"
++#include "clk-mtk.h"
++
++static const struct mtk_gate_regs cam_cg_regs = {
++	.sta_ofs = 0x0,
++	.set_ofs = 0x4,
++	.clr_ofs = 0x8,
++};
++
++#define GATE_CAM(_id, _name, _parent, _bit) \
++	GATE_MTK(_id, _name, _parent, &cam_cg_regs, _bit, &mtk_clk_gate_ops_setclr)
++
++static const struct mtk_gate cam_clks[] = {
++	GATE_CAM(CLK_CAM_LARB13, "cam_larb13", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_MAIN, "cam_main", "cam_sel", 2),
++	GATE_CAM(CLK_CAM_TG, "cam_tg", "camtm_sel", 7),
++	GATE_CAM(CLK_CAM_SENINF, "cam_seninf", "cam_sel", 8),
++	GATE_CAM(CLK_CAM_CAMSVA, "cam_camsva", "cam_sel", 9),
++	GATE_CAM(CLK_CAM_CAMSV_TOP, "cam_camsv_top", "cam_sel", 19),
++	GATE_CAM(CLK_CAM_CAMSV_CQ_A, "cam_camsv_cq_a", "cam_sel", 20),
++	GATE_CAM(CLK_CAM_CAMSV_CQ_C, "cam_camsv_cq_c", "cam_sel", 22),
++	GATE_CAM(CLK_CAM_ADL, "cam_adl", "cam_sel", 23),
++	GATE_CAM(CLK_CAM_CAM2MM0_GALS, "cam_cam2mm0_gals", "cam_sel", 29),
++	GATE_CAM(CLK_CAM_CAM2MM1_GALS, "cam_cam2mm1_gals", "cam_sel", 30),
++	GATE_CAM(CLK_CAM_CAM2SYS_GALS, "cam_cam2sys_gals", "cam_sel", 31),
++};
++
++static const struct mtk_clk_desc cam_desc = {
++	.clks = cam_clks,
++	.num_clks = ARRAY_SIZE(cam_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct of_device_id mt6983_cam_of_match[] = {
++	{ .compatible = "mediatek,mt6983-camsys", .data = &cam_desc },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mt6983_cam_of_match);
++
++static struct platform_driver mt6983_cam_clk_driver = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-cam",
++		.of_match_table = mt6983_cam_of_match,
++	},
++};
++module_platform_driver(mt6983_cam_clk_driver);
++
++MODULE_DESCRIPTION("MediaTek MT6983 camera subsystem clocks");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-disp.c b/drivers/clk/mediatek/clk-mt6983-disp.c
+new file mode 100644
+index 000000000000..aaba12744def
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-disp.c
+@@ -0,0 +1,173 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT6983 display subsystem (DISPSYS0/DISPSYS1) clocks
++ */
++
 +#include <linux/clk-provider.h>
-+#include <linux/mod_devicetable.h>
 +#include <linux/module.h>
 +#include <linux/platform_device.h>
 +
++#include <dt-bindings/clock/mediatek,mt6983-clk.h>
++
++#include "clk-gate.h"
 +#include "clk-mtk.h"
-+#include "clk-pll.h"
 +
-+#define AP_PLL_CON3			0x000c
-+#define APLL1_TUNER_CON0		0x0040
-+#define APLL2_TUNER_CON0		0x0044
-+#define TVDPLL_CON0			0x0248
-+#define TVDPLL_CON1			0x024c
-+#define TVDPLL_CON3			0x0254
-+#define UNIVPLL_CON0			0x0308
-+#define UNIVPLL_CON1			0x030c
-+#define UNIVPLL_CON3			0x0314
-+#define APLL1_CON0			0x0328
-+#define APLL1_CON1			0x032c
-+#define APLL1_CON2			0x0330
-+#define APLL1_CON4			0x0338
-+#define APLL2_CON0			0x033c
-+#define APLL2_CON1			0x0340
-+#define APLL2_CON2			0x0344
-+#define APLL2_CON4			0x034c
-+#define MAINPLL_CON0			0x0350
-+#define MAINPLL_CON1			0x0354
-+#define MAINPLL_CON3			0x035c
-+#define MSDCPLL_CON0			0x0360
-+#define MSDCPLL_CON1			0x0364
-+#define MSDCPLL_CON3			0x036c
-+#define IMGPLL_CON0			0x0370
-+#define IMGPLL_CON1			0x0374
-+#define IMGPLL_CON3			0x037c
-+#define ADSPPLL_CON0			0x0380
-+#define ADSPPLL_CON1			0x0384
-+#define ADSPPLL_CON3			0x038c
-+#define MPLL_CON0			0x0390
-+#define MPLL_CON1			0x0394
-+#define MPLL_CON3			0x039c
-+#define MMPLL_CON0			0x03a0
-+#define MMPLL_CON1			0x03a4
-+#define MMPLL_CON3			0x03ac
++static const struct mtk_gate_regs disp_0_cg_regs = {
++	.set_ofs = 0x104,
++	.clr_ofs = 0x108,
++	.sta_ofs = 0x100,
++};
 +
-+#define MT6983_PLL_FMAX		(3800UL * MHZ)
-+#define MT6983_PLL_FMIN		(1500UL * MHZ)
-+#define MT6983_INTEGER_BITS	8
++static const struct mtk_gate_regs disp_1_cg_regs = {
++	.set_ofs = 0x114,
++	.clr_ofs = 0x118,
++	.sta_ofs = 0x110,
++};
 +
-+#define PLL(_id, _name, _reg, _pwr_reg, _en_mask, _flags,		\
-+	    _rst_bar_mask, _pcwbits, _pd_reg, _pd_shift,		\
-+	    _tuner_reg, _tuner_en_reg, _tuner_en_bit,			\
-+	    _pcw_reg, _pcw_shift) {					\
-+		.id = _id,						\
-+		.name = _name,						\
-+		.reg = _reg,						\
-+		.pwr_reg = _pwr_reg,					\
-+		.en_mask = _en_mask,					\
-+		.flags = _flags,					\
-+		.rst_bar_mask = _rst_bar_mask,				\
-+		.fmax = MT6983_PLL_FMAX,				\
-+		.fmin = MT6983_PLL_FMIN,				\
-+		.pcwbits = _pcwbits,					\
-+		.pcwibits = MT6983_INTEGER_BITS,			\
-+		.pd_reg = _pd_reg,					\
-+		.pd_shift = _pd_shift,					\
-+		.tuner_reg = _tuner_reg,				\
-+		.tuner_en_reg = _tuner_en_reg,				\
-+		.tuner_en_bit = _tuner_en_bit,				\
-+		.pcw_reg = _pcw_reg,					\
-+		.pcw_shift = _pcw_shift,				\
-+		.en_reg = _reg,						\
++static const struct mtk_gate_regs disp_2_cg_regs = {
++	.set_ofs = 0x1a4,
++	.clr_ofs = 0x1a8,
++	.sta_ofs = 0x1a0,
++};
++
++#define GATE_DISP(_bank, _id, _name, _parent, _shift)			\
++	GATE_MTK(_id, _name, _parent, &disp_##_bank##_cg_regs, _shift,	\
++		 &mtk_clk_gate_ops_setclr)
++
++#define GATE_DISP_FLAGS(_bank, _id, _name, _parent, _shift, _flags)	\
++	GATE_MTK_FLAGS(_id, _name, _parent, &disp_##_bank##_cg_regs,	\
++		       _shift, &mtk_clk_gate_ops_setclr, _flags)
++
++static const struct mtk_gate disp0_clks[] = {
++	GATE_DISP(0, CLK_DISP0_DISP_MUTEX, "disp0_disp_mutex", "disp0_sel", 0),
++	GATE_DISP(0, CLK_DISP0_DISP_OVL0, "disp0_disp_ovl0", "disp0_sel", 1),
++	GATE_DISP(0, CLK_DISP0_DISP_MERGE0, "disp0_disp_merge0", "disp0_sel", 2),
++	GATE_DISP(0, CLK_DISP0_DISP_FAKE_ENG0, "disp0_disp_fake_eng0", "disp0_sel", 3),
++	GATE_DISP(0, CLK_DISP0_INLINEROT, "disp0_inlinerot", "disp0_sel", 4),
++	GATE_DISP(0, CLK_DISP0_DISP_WDMA0, "disp0_disp_wdma0", "disp0_sel", 5),
++	GATE_DISP(0, CLK_DISP0_DISP_FAKE_ENG1, "disp0_disp_fake_eng1", "disp0_sel", 6),
++	GATE_DISP(0, CLK_DISP0_DISP_DPI0, "disp0_disp_dpi0", "disp0_sel", 7),
++	GATE_DISP(0, CLK_DISP0_DISP_OVL0_2L_NWCG, "disp0_disp_ovl0_2l_nwcg", "disp0_sel", 8),
++	GATE_DISP(0, CLK_DISP0_DISP_RDMA0, "disp0_disp_rdma0", "disp0_sel", 9),
++	GATE_DISP(0, CLK_DISP0_DISP_RDMA1, "disp0_disp_rdma1", "disp0_sel", 10),
++	GATE_DISP(0, CLK_DISP0_DISP_DLI_ASYNC0, "disp0_disp_dli_async0", "disp0_sel", 11),
++	GATE_DISP(0, CLK_DISP0_DISP_DLI_ASYNC1, "disp0_disp_dli_async1", "disp0_sel", 12),
++	GATE_DISP(0, CLK_DISP0_DISP_DLI_ASYNC2, "disp0_disp_dli_async2", "disp0_sel", 13),
++	GATE_DISP(0, CLK_DISP0_DISP_DLO_ASYNC0, "disp0_disp_dlo_async0", "disp0_sel", 14),
++	GATE_DISP(0, CLK_DISP0_DISP_DLO_ASYNC1, "disp0_disp_dlo_async1", "disp0_sel", 15),
++	GATE_DISP(0, CLK_DISP0_DISP_DLO_ASYNC2, "disp0_disp_dlo_async2", "disp0_sel", 16),
++	GATE_DISP(0, CLK_DISP0_DISP_RSZ0, "disp0_disp_rsz0", "disp0_sel", 17),
++	GATE_DISP(0, CLK_DISP0_DISP_COLOR0, "disp0_disp_color0", "disp0_sel", 18),
++	GATE_DISP(0, CLK_DISP0_DISP_CCORR0, "disp0_disp_ccorr0", "disp0_sel", 19),
++	GATE_DISP(0, CLK_DISP0_DISP_CCORR1, "disp0_disp_ccorr1", "disp0_sel", 20),
++	GATE_DISP(0, CLK_DISP0_DISP_AAL0, "disp0_disp_aal0", "disp0_sel", 21),
++	GATE_DISP(0, CLK_DISP0_DISP_GAMMA0, "disp0_disp_gamma0", "disp0_sel", 22),
++	GATE_DISP(0, CLK_DISP0_DISP_POSTMASK0, "disp0_disp_postmask0", "disp0_sel", 23),
++	GATE_DISP(0, CLK_DISP0_DISP_DITHER0, "disp0_disp_dither0", "disp0_sel", 24),
++	GATE_DISP(0, CLK_DISP0_DISP_CM0, "disp0_disp_cm0", "disp0_sel", 25),
++	GATE_DISP(0, CLK_DISP0_DISP_SPR0, "disp0_disp_spr0", "disp0_sel", 26),
++	GATE_DISP(0, CLK_DISP0_DISP_DSC_WRAP0, "disp0_disp_dsc_wrap0", "disp0_sel", 27),
++	GATE_DISP(0, CLK_DISP0_DISP_DSI0, "disp0_disp_dsi0", "disp0_sel", 29),
++	GATE_DISP(0, CLK_DISP0_DISP_UFBC_WDMA0, "disp0_disp_ufbc_wdma0", "disp0_sel", 30),
++	GATE_DISP(0, CLK_DISP0_DISP_WDMA1, "disp0_disp_wdma1", "disp0_sel", 31),
++	GATE_DISP(1, CLK_DISP0_DISP_DP_INTF0, "disp0_disp_dp_intf0", "disp0_sel", 0),
++	GATE_DISP_FLAGS(1, CLK_DISP0_APB_BUS, "disp0_apb_bus", "disp0_sel", 1, CLK_IS_CRITICAL),
++	GATE_DISP(1, CLK_DISP0_DISP_TDSHP0, "disp0_disp_tdshp0", "disp0_sel", 2),
++	GATE_DISP(1, CLK_DISP0_DISP_C3D0, "disp0_disp_c3d0", "disp0_sel", 3),
++	GATE_DISP(1, CLK_DISP0_DISP_Y2R0, "disp0_disp_y2r0", "disp0_sel", 4),
++	GATE_DISP(1, CLK_DISP0_DISP_MDP_AAL0, "disp0_disp_mdp_aal0", "disp0_sel", 5),
++	GATE_DISP(1, CLK_DISP0_DISP_CHIST0, "disp0_disp_chist0", "disp0_sel", 6),
++	GATE_DISP(1, CLK_DISP0_DISP_CHIST1, "disp0_disp_chist1", "disp0_sel", 7),
++	GATE_DISP(1, CLK_DISP0_DISP_OVL0_2L, "disp0_disp_ovl0_2l", "disp0_sel", 8),
++	GATE_DISP(1, CLK_DISP0_DISP_DLI_ASYNC3, "disp0_disp_dli_async3", "disp0_sel", 9),
++	GATE_DISP(1, CLK_DISP0_DISP_DLO_ASYNC3, "disp0_disp_dlo_async3", "disp0_sel", 10),
++	GATE_DISP(1, CLK_DISP0_DISP_OVL1_2L, "disp0_disp_ovl1_2l", "disp0_sel", 12),
++	GATE_DISP(1, CLK_DISP0_DISP_OVL1_2L_NWCG, "disp0_disp_ovl1_2l_nwcg", "disp0_sel", 16),
++	GATE_DISP_FLAGS(1, CLK_DISP0_SMI_SUB_COMM, "disp0_smi_sub_comm", "disp0_sel", 20,
++			CLK_IS_CRITICAL),
++	GATE_DISP(2, CLK_DISP0_DSI_CLK, "disp0_dsi_clk", "disp0_sel", 0),
++	GATE_DISP(2, CLK_DISP0_DP_CLK, "disp0_dp_clk", "disp0_sel", 1),
++	GATE_DISP(2, CLK_DISP0_26M_CLK, "disp0_26m_clk", "disp0_sel", 11),
++};
++
++static const struct mtk_gate disp1_clks[] = {
++	GATE_DISP(0, CLK_DISP1_DISP_MUTEX, "disp1_disp_mutex", "disp1_sel", 0),
++	GATE_DISP(0, CLK_DISP1_DISP_OVL0, "disp1_disp_ovl0", "disp1_sel", 1),
++	GATE_DISP(0, CLK_DISP1_DISP_MERGE0, "disp1_disp_merge0", "disp1_sel", 2),
++	GATE_DISP(0, CLK_DISP1_DISP_FAKE_ENG0, "disp1_disp_fake_eng0", "disp1_sel", 3),
++	GATE_DISP(0, CLK_DISP1_INLINEROT, "disp1_inlinerot", "disp1_sel", 4),
++	GATE_DISP(0, CLK_DISP1_DISP_WDMA0, "disp1_disp_wdma0", "disp1_sel", 5),
++	GATE_DISP(0, CLK_DISP1_DISP_FAKE_ENG1, "disp1_disp_fake_eng1", "disp1_sel", 6),
++	GATE_DISP(0, CLK_DISP1_DISP_DPI0, "disp1_disp_dpi0", "disp1_sel", 7),
++	GATE_DISP(0, CLK_DISP1_DISP_OVL0_2L_NWCG, "disp1_disp_ovl0_2l_nwcg", "disp1_sel", 8),
++	GATE_DISP(0, CLK_DISP1_DISP_RDMA0, "disp1_disp_rdma0", "disp1_sel", 9),
++	GATE_DISP(0, CLK_DISP1_DISP_RDMA1, "disp1_disp_rdma1", "disp1_sel", 10),
++	GATE_DISP(0, CLK_DISP1_DISP_DLI_ASYNC0, "disp1_disp_dli_async0", "disp1_sel", 11),
++	GATE_DISP(0, CLK_DISP1_DISP_DLI_ASYNC1, "disp1_disp_dli_async1", "disp1_sel", 12),
++	GATE_DISP(0, CLK_DISP1_DISP_DLI_ASYNC2, "disp1_disp_dli_async2", "disp1_sel", 13),
++	GATE_DISP(0, CLK_DISP1_DISP_DLO_ASYNC0, "disp1_disp_dlo_async0", "disp1_sel", 14),
++	GATE_DISP(0, CLK_DISP1_DISP_DLO_ASYNC1, "disp1_disp_dlo_async1", "disp1_sel", 15),
++	GATE_DISP(0, CLK_DISP1_DISP_DLO_ASYNC2, "disp1_disp_dlo_async2", "disp1_sel", 16),
++	GATE_DISP(0, CLK_DISP1_DISP_RSZ0, "disp1_disp_rsz0", "disp1_sel", 17),
++	GATE_DISP(0, CLK_DISP1_DISP_COLOR0, "disp1_disp_color0", "disp1_sel", 18),
++	GATE_DISP(0, CLK_DISP1_DISP_CCORR0, "disp1_disp_ccorr0", "disp1_sel", 19),
++	GATE_DISP(0, CLK_DISP1_DISP_CCORR1, "disp1_disp_ccorr1", "disp1_sel", 20),
++	GATE_DISP(0, CLK_DISP1_DISP_AAL0, "disp1_disp_aal0", "disp1_sel", 21),
++	GATE_DISP(0, CLK_DISP1_DISP_GAMMA0, "disp1_disp_gamma0", "disp1_sel", 22),
++	GATE_DISP(0, CLK_DISP1_DISP_POSTMASK0, "disp1_disp_postmask0", "disp1_sel", 23),
++	GATE_DISP(0, CLK_DISP1_DISP_DITHER0, "disp1_disp_dither0", "disp1_sel", 24),
++	GATE_DISP(0, CLK_DISP1_DISP_CM0, "disp1_disp_cm0", "disp1_sel", 25),
++	GATE_DISP(0, CLK_DISP1_DISP_SPR0, "disp1_disp_spr0", "disp1_sel", 26),
++	GATE_DISP(0, CLK_DISP1_DISP_DSC_WRAP0, "disp1_disp_dsc_wrap0", "disp1_sel", 27),
++	GATE_DISP(0, CLK_DISP1_DISP_DSI0, "disp1_disp_dsi0", "disp1_sel", 29),
++	GATE_DISP(0, CLK_DISP1_DISP_UFBC_WDMA0, "disp1_disp_ufbc_wdma0", "disp1_sel", 30),
++	GATE_DISP(0, CLK_DISP1_DISP_WDMA1, "disp1_disp_wdma1", "disp1_sel", 31),
++	GATE_DISP(1, CLK_DISP1_DISP_DP_INTF0, "disp1_disp_dp_intf0", "disp1_sel", 0),
++	GATE_DISP_FLAGS(1, CLK_DISP1_APB_BUS, "disp1_apb_bus", "disp1_sel", 1, CLK_IS_CRITICAL),
++	GATE_DISP(1, CLK_DISP1_DISP_TDSHP0, "disp1_disp_tdshp0", "disp1_sel", 2),
++	GATE_DISP(1, CLK_DISP1_DISP_C3D0, "disp1_disp_c3d0", "disp1_sel", 3),
++	GATE_DISP(1, CLK_DISP1_DISP_Y2R0, "disp1_disp_y2r0", "disp1_sel", 4),
++	GATE_DISP(1, CLK_DISP1_DISP_MDP_AAL0, "disp1_disp_mdp_aal0", "disp1_sel", 5),
++	GATE_DISP(1, CLK_DISP1_DISP_CHIST0, "disp1_disp_chist0", "disp1_sel", 6),
++	GATE_DISP(1, CLK_DISP1_DISP_CHIST1, "disp1_disp_chist1", "disp1_sel", 7),
++	GATE_DISP(1, CLK_DISP1_DISP_OVL0_2L, "disp1_disp_ovl0_2l", "disp1_sel", 8),
++	GATE_DISP(1, CLK_DISP1_DISP_DLI_ASYNC3, "disp1_disp_dli_async3", "disp1_sel", 9),
++	GATE_DISP(1, CLK_DISP1_DISP_DLO_ASYNC3, "disp1_disp_dlo_async3", "disp1_sel", 10),
++	GATE_DISP(1, CLK_DISP1_DISP_OVL1_2L, "disp1_disp_ovl1_2l", "disp1_sel", 12),
++	GATE_DISP(1, CLK_DISP1_DISP_OVL1_2L_NWCG, "disp1_disp_ovl1_2l_nwcg", "disp1_sel", 16),
++	GATE_DISP_FLAGS(1, CLK_DISP1_SMI_SUB_COMM, "disp1_smi_sub_comm", "disp1_sel", 20,
++			CLK_IS_CRITICAL),
++	GATE_DISP(2, CLK_DISP1_DSI_CLK, "disp1_dsi_clk", "disp1_sel", 0),
++	GATE_DISP(2, CLK_DISP1_DP_CLK, "disp1_dp_clk", "disp1_sel", 1),
++	GATE_DISP(2, CLK_DISP1_26M_CLK, "disp1_26m_clk", "disp1_sel", 11),
++};
++
++static const struct mtk_clk_desc disp0_desc = {
++	.clks = disp0_clks,
++	.num_clks = ARRAY_SIZE(disp0_clks),
++};
++
++static const struct mtk_clk_desc disp1_desc = {
++	.clks = disp1_clks,
++	.num_clks = ARRAY_SIZE(disp1_clks),
++};
++
++static const struct platform_device_id clk_mt6983_disp_id_table[] = {
++	{ .name = "clk-mt6983-disp0", .driver_data = (kernel_ulong_t)&disp0_desc },
++	{ .name = "clk-mt6983-disp1", .driver_data = (kernel_ulong_t)&disp1_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(platform, clk_mt6983_disp_id_table);
++
++static struct platform_driver clk_mt6983_disp_drv = {
++	.probe = mtk_clk_pdev_probe,
++	.remove = mtk_clk_pdev_remove,
++	.driver = {
++		.name = "clk-mt6983-disp",
++	},
++	.id_table = clk_mt6983_disp_id_table,
++};
++module_platform_driver(clk_mt6983_disp_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 display subsystem clocks driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-vdec.c b/drivers/clk/mediatek/clk-mt6983-vdec.c
+new file mode 100644
+index 000000000000..f6c52df57e2c
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-vdec.c
+@@ -0,0 +1,152 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2020 MediaTek Inc.
++ */
++
++#include <dt-bindings/clock/mediatek,mt6983-clk.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_domain.h>
++#include <linux/regmap.h>
++
++#include "clk-gate.h"
++#include "clk-mtk.h"
++
++#define VDEC_LARB_CLK	BIT(0)
++
++struct mt6983_vdec_clk {
++	struct notifier_block notifier;
++	struct regmap *regmap;
++	bool larb_forced;
++};
++
++static const struct mtk_gate_regs vdec_main_regs = {
++	.set_ofs = 0x0,
++	.clr_ofs = 0x4,
++	.sta_ofs = 0x0,
++};
++
++static const struct mtk_gate_regs vdec_larb_regs = {
++	.set_ofs = 0x8,
++	.clr_ofs = 0xc,
++	.sta_ofs = 0x8,
++};
++
++static const struct mtk_gate_regs vdec_lat_regs = {
++	.set_ofs = 0x200,
++	.clr_ofs = 0x204,
++	.sta_ofs = 0x200,
++};
++
++#define GATE_VDEC(_id, _name, _regs, _shift)				\
++	GATE_MTK(_id, _name, "vdec_sel", _regs, _shift, &mtk_clk_gate_ops_setclr_inv)
++
++static const struct mtk_gate vdec_soc_clks[] = {
++	GATE_VDEC(CLK_VDEC_MAIN, "vdec_soc_main", &vdec_main_regs, 0),
++	GATE_VDEC(CLK_VDEC_ACTIVE, "vdec_soc_active", &vdec_main_regs, 4),
++	GATE_VDEC(CLK_VDEC_ENGINE, "vdec_soc_engine", &vdec_main_regs, 8),
++	GATE_VDEC(CLK_VDEC_LAT, "vdec_soc_lat", &vdec_lat_regs, 0),
++	GATE_VDEC(CLK_VDEC_LAT_ACTIVE, "vdec_soc_lat_active", &vdec_lat_regs, 4),
++	GATE_VDEC(CLK_VDEC_LAT_ENGINE, "vdec_soc_lat_engine", &vdec_lat_regs, 8),
++	GATE_VDEC(CLK_VDEC_LARB, "vdec_soc_larb", &vdec_larb_regs, 0),
++};
++
++static const struct mtk_gate vdec_core_clks[] = {
++	GATE_VDEC(CLK_VDEC_MAIN, "vdec_core_main", &vdec_main_regs, 0),
++	GATE_VDEC(CLK_VDEC_ACTIVE, "vdec_core_active", &vdec_main_regs, 4),
++	GATE_VDEC(CLK_VDEC_ENGINE, "vdec_core_engine", &vdec_main_regs, 8),
++	GATE_VDEC(CLK_VDEC_LAT, "vdec_core_lat", &vdec_lat_regs, 0),
++	GATE_VDEC(CLK_VDEC_LAT_ACTIVE, "vdec_core_lat_active", &vdec_lat_regs, 4),
++	GATE_VDEC(CLK_VDEC_LAT_ENGINE, "vdec_core_lat_engine", &vdec_lat_regs, 8),
++	GATE_VDEC(CLK_VDEC_LARB, "vdec_core_larb", &vdec_larb_regs, 0),
++};
++
++static const struct mtk_clk_desc vdec_soc_desc = {
++	.clks = vdec_soc_clks,
++	.num_clks = ARRAY_SIZE(vdec_soc_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc vdec_core_desc = {
++	.clks = vdec_core_clks,
++	.num_clks = ARRAY_SIZE(vdec_core_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct of_device_id clk_mt6983_vdec_of_match[] = {
++	{ .compatible = "mediatek,mt6983-vdecsys", .data = &vdec_core_desc },
++	{ .compatible = "mediatek,mt6983-vdecsys-soc", .data = &vdec_soc_desc },
++	{}
++};
++MODULE_DEVICE_TABLE(of, clk_mt6983_vdec_of_match);
++
++static int mt6983_vdec_clk_power(struct notifier_block *notifier, unsigned long event,
++				 void *data)
++{
++	struct mt6983_vdec_clk *vdec = container_of(notifier, struct mt6983_vdec_clk, notifier);
++	u32 status;
++	int ret = 0;
++
++	/*
++	 * Bus isolation needs the LARB clock after the last consumer has
++	 * suspended. A clock framework request here would resume this domain.
++	 */
++	if (event == GENPD_NOTIFY_PRE_OFF) {
++		ret = regmap_read(vdec->regmap, vdec_larb_regs.sta_ofs, &status);
++		if (ret || (status & VDEC_LARB_CLK))
++			return notifier_from_errno(ret);
++
++		ret = regmap_write(vdec->regmap, vdec_larb_regs.set_ofs, VDEC_LARB_CLK);
++		if (!ret)
++			vdec->larb_forced = true;
++	} else if (event == GENPD_NOTIFY_ON && vdec->larb_forced) {
++		ret = regmap_write(vdec->regmap, vdec_larb_regs.clr_ofs, VDEC_LARB_CLK);
++		if (!ret)
++			vdec->larb_forced = false;
 +	}
 +
-+static const struct mtk_pll_data apmixed_plls[] = {
-+	PLL(CLK_APMIXED_MAINPLL, "mainpll", MAINPLL_CON0, MAINPLL_CON3,
-+	    0xff000000, HAVE_RST_BAR | PLL_AO, BIT(23), 22, MAINPLL_CON1, 24, 0,
-+	    0, 0, MAINPLL_CON1, 0),
-+	PLL(CLK_APMIXED_UNIVPLL, "univpll", UNIVPLL_CON0, UNIVPLL_CON3,
-+	    0xff000000, HAVE_RST_BAR | PLL_AO, BIT(23), 22, UNIVPLL_CON1, 24, 0,
-+	    0, 0, UNIVPLL_CON1, 0),
-+	PLL(CLK_APMIXED_MSDCPLL, "msdcpll", MSDCPLL_CON0, MSDCPLL_CON3, 0, 0, 0,
-+	    22, MSDCPLL_CON1, 24, 0, 0, 0, MSDCPLL_CON1, 0),
-+	PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000,
-+	    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
-+	    MMPLL_CON1, 0),
-+	PLL(CLK_APMIXED_ADSPPLL, "adsppll", ADSPPLL_CON0, ADSPPLL_CON3, 0, 0, 0,
-+	    22, ADSPPLL_CON1, 24, 0, 0, 0, ADSPPLL_CON1, 0),
-+	PLL(CLK_APMIXED_TVDPLL, "tvdpll", TVDPLL_CON0, TVDPLL_CON3, 0, 0, 0, 22,
-+	    TVDPLL_CON1, 24, 0, 0, 0, TVDPLL_CON1, 0),
-+	PLL(CLK_APMIXED_APLL1, "apll1", APLL1_CON0, APLL1_CON4, 0, 0, 0, 32,
-+	    APLL1_CON1, 24, APLL1_TUNER_CON0, AP_PLL_CON3, 0, APLL1_CON2, 0),
-+	PLL(CLK_APMIXED_APLL2, "apll2", APLL2_CON0, APLL2_CON4, 0, 0, 0, 32,
-+	    APLL2_CON1, 24, APLL2_TUNER_CON0, AP_PLL_CON3, 5, APLL2_CON2, 0),
-+	PLL(CLK_APMIXED_MPLL, "mpll", MPLL_CON0, MPLL_CON3, 0, PLL_AO, 0, 22,
-+	    MPLL_CON1, 24, 0, 0, 0, MPLL_CON1, 0),
-+	PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, PLL_AO,
-+	    0, 22, IMGPLL_CON1, 24, 0, 0, 0, IMGPLL_CON1, 0),
-+};
++	return notifier_from_errno(ret);
++}
 +
-+static const struct mtk_clk_desc apmixed_desc = {
-+	.plls = apmixed_plls,
-+	.num_plls = ARRAY_SIZE(apmixed_plls),
-+};
++static void mt6983_vdec_clk_remove_notifier(void *data)
++{
++	dev_pm_genpd_remove_notifier(data);
++}
 +
-+static const struct of_device_id of_match_clk_mt6983_apmixed[] = {
-+	{ .compatible = "mediatek,mt6983-apmixedsys", .data = &apmixed_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_apmixed);
++static int mt6983_vdec_clk_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct mt6983_vdec_clk *vdec;
++	int ret;
 +
-+static struct platform_driver clk_mt6983_apmixed_drv = {
-+	.probe = mtk_clk_simple_probe,
++	vdec = devm_kzalloc_obj(dev, *vdec);
++	if (!vdec)
++		return -ENOMEM;
++	vdec->regmap = device_node_to_regmap(dev->of_node);
++	if (IS_ERR(vdec->regmap))
++		return PTR_ERR(vdec->regmap);
++
++	vdec->notifier.notifier_call = mt6983_vdec_clk_power;
++	ret = dev_pm_genpd_add_notifier(dev, &vdec->notifier);
++	if (ret)
++		return dev_err_probe(dev, ret, "registering power-domain notifier\n");
++	ret = devm_add_action_or_reset(dev, mt6983_vdec_clk_remove_notifier, dev);
++	if (ret)
++		return ret;
++
++	return mtk_clk_simple_probe(pdev);
++}
++
++static struct platform_driver clk_mt6983_vdec_driver = {
++	.probe = mt6983_vdec_clk_probe,
 +	.remove = mtk_clk_simple_remove,
 +	.driver = {
-+		.name = "clk-mt6983-apmixed",
-+		.of_match_table = of_match_clk_mt6983_apmixed,
++		.name = "clk-mt6983-vdec",
++		.of_match_table = clk_mt6983_vdec_of_match,
 +	},
 +};
-+module_platform_driver(clk_mt6983_apmixed_drv);
++module_platform_driver(clk_mt6983_vdec_driver);
 +
-+MODULE_DESCRIPTION("MediaTek MT6983 apmixedsys clocks driver");
++MODULE_DESCRIPTION("MediaTek MT6983 video decoder clocks");
 +MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-infra_ao.c b/drivers/clk/mediatek/clk-mt6983-infra_ao.c
+diff --git a/drivers/clk/mediatek/clk-mt6983-venc.c b/drivers/clk/mediatek/clk-mt6983-venc.c
 new file mode 100644
-index 000000000000..880eb3e6781c
+index 000000000000..941d12a09ade
 --- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-infra_ao.c
-@@ -0,0 +1,162 @@
++++ b/drivers/clk/mediatek/clk-mt6983-venc.c
+@@ -0,0 +1,73 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ *
-+ * Register layout from the MediaTek MT6983 vendor clock driver.
++ * Copyright (c) 2020 MediaTek Inc.
 + */
 +
 +#include <dt-bindings/clock/mediatek,mt6983-clk.h>
-+#include <dt-bindings/reset/mediatek,mt6983-resets.h>
-+#include <linux/clk-provider.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-gate.h"
-+#include "clk-mtk.h"
-+#include "reset.h"
-+
-+static const struct mtk_gate_regs ifrao2_cg_regs = {
-+	.set_ofs = 0x80,
-+	.clr_ofs = 0x84,
-+	.sta_ofs = 0x90,
-+};
-+
-+#define GATE_IFRAO2(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao2_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate_regs ifrao3_cg_regs = {
-+	.set_ofs = 0x88,
-+	.clr_ofs = 0x8c,
-+	.sta_ofs = 0x94,
-+};
-+
-+#define GATE_IFRAO3(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao3_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+#define GATE_IFRAO3_FLAGS(_id, _name, _parent, _shift, _flags)	\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &ifrao3_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr, _flags)
-+
-+static const struct mtk_gate_regs ifrao4_cg_regs = {
-+	.set_ofs = 0xa4,
-+	.clr_ofs = 0xa8,
-+	.sta_ofs = 0xac,
-+};
-+
-+#define GATE_IFRAO4(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao4_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate_regs ifrao5_cg_regs = {
-+	.set_ofs = 0xc0,
-+	.clr_ofs = 0xc4,
-+	.sta_ofs = 0xc8,
-+};
-+
-+#define GATE_IFRAO5(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao5_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+#define GATE_IFRAO5_FLAGS(_id, _name, _parent, _shift, _flags)	\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &ifrao5_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr, _flags)
-+
-+static const struct mtk_gate_regs ifrao6_cg_regs = {
-+	.set_ofs = 0xe0,
-+	.clr_ofs = 0xe4,
-+	.sta_ofs = 0xe8,
-+};
-+
-+#define GATE_IFRAO6(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao6_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+#define GATE_IFRAO6_FLAGS(_id, _name, _parent, _shift, _flags)	\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &ifrao6_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr, _flags)
-+
-+static const struct mtk_gate ifrao_clks[] = {
-+	GATE_IFRAO2(CLK_IFRAO_THERM, "ifrao_therm", "axi_sel", 10),
-+	GATE_IFRAO2(CLK_IFRAO_DMA, "ifrao_dma", "axi_sel", 28),
-+	GATE_IFRAO3(CLK_IFRAO_TRNG, "ifrao_trng", "axi_sel", 9),
-+	GATE_IFRAO3(CLK_IFRAO_CPUM, "ifrao_cpum", "axi_sel", 11),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF1_AP, "ifrao_ccif1_ap", "axi_sel", 12),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF1_MD, "ifrao_ccif1_md", "axi_sel", 13),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF_AP, "ifrao_ccif_ap", "axi_sel", 23),
-+	GATE_IFRAO3(CLK_IFRAO_DEBUGSYS, "ifrao_debugsys", "axi_sel", 24),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF_MD, "ifrao_ccif_md", "axi_sel", 26),
-+	/* crypto engine, used by the secure world */
-+	GATE_IFRAO3_FLAGS(CLK_IFRAO_SECORE, "ifrao_secore", "dxcc_sel", 27,
-+			  CLK_IS_CRITICAL),
-+	/* crypto engine, used by the secure world */
-+	GATE_IFRAO3_FLAGS(CLK_IFRAO_DXCC_AO, "ifrao_dxcc_ao", "dxcc_sel", 28,
-+			  CLK_IS_CRITICAL),
-+	GATE_IFRAO3(CLK_IFRAO_DBG_TRACE, "ifrao_dbg_trace", "axi_sel", 29),
-+	GATE_IFRAO4(CLK_IFRAO_CLDMABCLK, "ifrao_cldmabclk", "axi_sel", 3),
-+	GATE_IFRAO4(CLK_IFRAO_CQ_DMA, "ifrao_cq_dma", "axi_sel", 27),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF5_AP, "ifrao_ccif5_ap", "axi_sel", 9),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF5_MD, "ifrao_ccif5_md", "axi_sel", 10),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF2_AP, "ifrao_ccif2_ap", "axi_sel", 16),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF2_MD, "ifrao_ccif2_md", "axi_sel", 17),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF3_AP, "ifrao_ccif3_ap", "axi_sel", 18),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF3_MD, "ifrao_ccif3_md", "axi_sel", 19),
-+	GATE_IFRAO5(CLK_IFRAO_FBIST2FPC, "ifrao_fbist2fpc", "msdc_macro_sel",
-+		    24),
-+	/* device APC, used by the secure world */
-+	GATE_IFRAO5_FLAGS(CLK_IFRAO_DAPC_SYNC, "ifrao_dapc_sync", "axi_sel", 25,
-+			  CLK_IS_CRITICAL),
-+	GATE_IFRAO5(CLK_IFRAO_DPMAIF_MAIN, "ifrao_dpmaif_main",
-+		    "dpmaif_main_sel", 26),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF4_AP, "ifrao_ccif4_ap", "axi_sel", 28),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF4_MD, "ifrao_ccif4_md", "axi_sel", 29),
-+	GATE_IFRAO6(CLK_IFRAO_DPMAIF_26M, "ifrao_dpmaif_26m", "clk26m", 17),
-+	/* memory subsystem */
-+	GATE_IFRAO6_FLAGS(CLK_IFRAO_RG_HF_FMEM_SUB_CK,
-+			  "ifrao_rg_hf_fmem_sub_ck", "mem_sub_sel", 29, CLK_IS_CRITICAL),
-+};
-+
-+static u16 infra_ao_rst_ofs[] = {
-+	INFRA_RST0_SET_OFFSET,
-+	INFRA_RST4_SET_OFFSET,
-+};
-+
-+static u16 infra_ao_idx_map[] = {
-+	[MT6983_INFRA_RST0_THERM_CTRL_SWRST] = 0 * RST_NR_PER_BANK + 0,
-+	[MT6983_INFRA_RST4_THERM_CTRL_MCU_SWRST] = 1 * RST_NR_PER_BANK + 12,
-+};
-+
-+static const struct mtk_clk_rst_desc infra_ao_rst_desc = {
-+	.version = MTK_RST_SET_CLR,
-+	.rst_bank_ofs = infra_ao_rst_ofs,
-+	.rst_bank_nr = ARRAY_SIZE(infra_ao_rst_ofs),
-+	.rst_idx_map = infra_ao_idx_map,
-+	.rst_idx_map_nr = ARRAY_SIZE(infra_ao_idx_map),
-+};
-+
-+static const struct mtk_clk_desc ifrao_desc = {
-+	.clks = ifrao_clks,
-+	.num_clks = ARRAY_SIZE(ifrao_clks),
-+	.rst_desc = &infra_ao_rst_desc,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6983_infra_ao[] = {
-+	{ .compatible = "mediatek,mt6983-infracfg-ao", .data = &ifrao_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_infra_ao);
-+
-+static struct platform_driver clk_mt6983_infra_ao_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-infra-ao",
-+		.of_match_table = of_match_clk_mt6983_infra_ao,
-+	},
-+};
-+module_platform_driver(clk_mt6983_infra_ao_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 infracfg_ao clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-peri_ao.c b/drivers/clk/mediatek/clk-mt6983-peri_ao.c
-new file mode 100644
-index 000000000000..dae43cd32cb0
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-peri_ao.c
-@@ -0,0 +1,170 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ *
-+ * Register layout from the MediaTek MT6983 vendor clock driver.
-+ */
-+
-+#include <dt-bindings/clock/mediatek,mt6983-clk.h>
-+#include <linux/clk-provider.h>
-+#include <linux/mod_devicetable.h>
 +#include <linux/module.h>
 +#include <linux/platform_device.h>
 +
 +#include "clk-gate.h"
 +#include "clk-mtk.h"
 +
-+static const struct mtk_gate_regs perao0_cg_regs = {
-+	.set_ofs = 0x3c,
-+	.clr_ofs = 0x3c,
-+	.sta_ofs = 0x3c,
++static const struct mtk_gate_regs venc_cg_regs = {
++	.set_ofs = 0x4,
++	.clr_ofs = 0x8,
++	.sta_ofs = 0x0,
 +};
 +
-+#define GATE_PERAO0(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &perao0_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_no_setclr)
++#define GATE_VENC(_id, _name, _shift)					\
++	GATE_MTK(_id, _name, "venc_sel", &venc_cg_regs, _shift,		\
++		 &mtk_clk_gate_ops_setclr_inv)
 +
-+static const struct mtk_gate_regs perao1_cg_regs = {
-+	.set_ofs = 0x40,
-+	.clr_ofs = 0x40,
-+	.sta_ofs = 0x40,
++static const struct mtk_gate venc0_clks[] = {
++	GATE_VENC(CLK_VENC_LARB, "venc0_larb", 0),
++	GATE_VENC(CLK_VENC_VENC, "venc0_venc", 4),
++	GATE_VENC(CLK_VENC_JPGENC, "venc0_jpgenc", 8),
++	GATE_VENC(CLK_VENC_JPGDEC, "venc0_jpgdec", 12),
++	GATE_VENC(CLK_VENC_JPGDEC_C1, "venc0_jpgdec_c1", 16),
++	GATE_VENC(CLK_VENC_GALS, "venc0_gals", 28),
++	GATE_VENC(CLK_VENC_GALS_SRAM, "venc0_gals_sram", 31),
 +};
 +
-+#define GATE_PERAO1(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &perao1_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_no_setclr)
-+
-+#define GATE_PERAO1_FLAGS(_id, _name, _parent, _shift, _flags)	\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &perao1_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_no_setclr, _flags)
-+
-+static const struct mtk_gate_regs perao2_cg_regs = {
-+	.set_ofs = 0x44,
-+	.clr_ofs = 0x44,
-+	.sta_ofs = 0x44,
++static const struct mtk_gate venc1_clks[] = {
++	GATE_VENC(CLK_VENC_LARB, "venc1_larb", 0),
++	GATE_VENC(CLK_VENC_VENC, "venc1_venc", 4),
++	GATE_VENC(CLK_VENC_JPGENC, "venc1_jpgenc", 8),
++	GATE_VENC(CLK_VENC_JPGDEC, "venc1_jpgdec", 12),
++	GATE_VENC(CLK_VENC_JPGDEC_C1, "venc1_jpgdec_c1", 16),
++	GATE_VENC(CLK_VENC_GALS, "venc1_gals", 28),
++	GATE_VENC(CLK_VENC_GALS_SRAM, "venc1_gals_sram", 31),
 +};
 +
-+#define GATE_PERAO2(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &perao2_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_no_setclr)
-+
-+static const struct mtk_gate perao_clks[] = {
-+	GATE_PERAO0(CLK_PERAO_UART0, "perao_uart0", "uart_sel", 0),
-+	GATE_PERAO0(CLK_PERAO_UART1, "perao_uart1", "uart_sel", 1),
-+	GATE_PERAO0(CLK_PERAO_UART2, "perao_uart2", "uart_sel", 2),
-+	GATE_PERAO0(CLK_PERAO_UART3, "perao_uart3", "uart_sel", 3),
-+	GATE_PERAO0(CLK_PERAO_PWM_HCLK, "perao_pwm_hclk", "peri_hd_faxi_sel",
-+		    8),
-+	GATE_PERAO0(CLK_PERAO_PWM_BCLK, "perao_pwm_bclk", "pwm_sel", 9),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK1, "perao_pwm_fbclk1", "pwm_sel", 10),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK2, "perao_pwm_fbclk2", "pwm_sel", 11),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK3, "perao_pwm_fbclk3", "pwm_sel", 12),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK4, "perao_pwm_fbclk4", "pwm_sel", 13),
-+	GATE_PERAO0(CLK_PERAO_BTIF_BCLK, "perao_btif_bclk", "peri_hd_faxi_sel",
-+		    14),
-+	GATE_PERAO0(CLK_PERAO_DISP_PWM0, "perao_disp_pwm0", "disp_pwm_sel", 15),
-+	GATE_PERAO0(CLK_PERAO_DISP_PWM1, "perao_disp_pwm1", "disp_pwm_sel", 16),
-+	GATE_PERAO0(CLK_PERAO_SPI0_BCLK, "perao_spi0_bclk", "spi_sel", 17),
-+	GATE_PERAO0(CLK_PERAO_SPI1_BCLK, "perao_spi1_bclk", "spi_sel", 18),
-+	GATE_PERAO0(CLK_PERAO_SPI2_BCLK, "perao_spi2_bclk", "spi_sel", 19),
-+	GATE_PERAO0(CLK_PERAO_SPI3_BCLK, "perao_spi3_bclk", "spi_sel", 20),
-+	GATE_PERAO0(CLK_PERAO_SPI4_BCLK, "perao_spi4_bclk", "spi_sel", 21),
-+	GATE_PERAO0(CLK_PERAO_SPI5_BCLK, "perao_spi5_bclk", "spi_sel", 22),
-+	GATE_PERAO0(CLK_PERAO_SPI6_BCLK, "perao_spi6_bclk", "spi_sel", 23),
-+	GATE_PERAO0(CLK_PERAO_SPI7_BCLK, "perao_spi7_bclk", "spi_sel", 24),
-+	GATE_PERAO0(CLK_PERAO_SPI0_HCLK, "perao_spi0_hclk", "peri_hd_faxi_sel",
-+		    25),
-+	GATE_PERAO0(CLK_PERAO_SPI1_HCLK, "perao_spi1_hclk", "peri_hd_faxi_sel",
-+		    26),
-+	GATE_PERAO0(CLK_PERAO_SPI2_HCLK, "perao_spi2_hclk", "peri_hd_faxi_sel",
-+		    27),
-+	GATE_PERAO0(CLK_PERAO_SPI3_HCLK, "perao_spi3_hclk", "peri_hd_faxi_sel",
-+		    28),
-+	GATE_PERAO0(CLK_PERAO_SPI4_HCLK, "perao_spi4_hclk", "peri_hd_faxi_sel",
-+		    29),
-+	GATE_PERAO0(CLK_PERAO_SPI5_HCLK, "perao_spi5_hclk", "peri_hd_faxi_sel",
-+		    30),
-+	GATE_PERAO0(CLK_PERAO_SPI6_HCLK, "perao_spi6_hclk", "peri_hd_faxi_sel",
-+		    31),
-+	GATE_PERAO1(CLK_PERAO_SPI7_HCLK, "perao_spi7_hclk", "peri_hd_faxi_sel",
-+		    0),
-+	GATE_PERAO1(CLK_PERAO_FSFLASH, "perao_fsflash", "sflash_sel", 1),
-+	GATE_PERAO1(CLK_PERAO_FSFLASH_FCLK, "perao_fsflash_fclk",
-+		    "peri_hd_faxi_sel", 2),
-+	GATE_PERAO1(CLK_PERAO_FSFLASH_HCLK, "perao_fsflash_hclk",
-+		    "peri_hd_faxi_sel", 3),
-+	/* I2C bus clock, not part of the I2C binding */
-+	GATE_PERAO1_FLAGS(CLK_PERAO_IIC, "perao_iic", "peri_hd_faxi_sel", 4,
-+			  CLK_IS_CRITICAL),
-+	GATE_PERAO1(CLK_PERAO_APDMA, "perao_apdma", "peri_hd_faxi_sel", 5),
-+	/* SSUSB APB clock, not part of the MTU3/xHCI bindings */
-+	GATE_PERAO1_FLAGS(CLK_PERAO_SSUSB_PCLK, "perao_ssusb_pclk",
-+			  "ssusb_xhci_sel", 6, CLK_IS_CRITICAL),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_REF, "perao_ssusb_ref", "ssusb_xhci_sel",
-+		    7),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_FRMCNT, "perao_ssusb_frmcnt",
-+		    "ssusb_xhci_sel", 8),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_PHY, "perao_ssusb_phy", "ssusb_xhci_sel",
-+		    9),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_SYS, "perao_ssusb_sys", "usb_top_sel", 10),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_XHCI, "perao_ssusb_xhci", "ssusb_xhci_sel",
-+		    11),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_DMA_BUS, "perao_ssusb_dma_bus",
-+		    "peri_hd_faxi_sel", 12),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_MCU_BUS, "perao_ssusb_mcu_bus",
-+		    "peri_hd_faxi_sel", 13),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_REF, "perao_ssusb1_ref", "usb_top_1p_sel",
-+		    14),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_FRMCNT, "perao_ssusb1_frmcnt",
-+		    "ssusb_xhci_1p_sel", 15),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_PHY, "perao_ssusb1_phy", "usb_top_sel",
-+		    16),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_SYS, "perao_ssusb1_sys", "usb_top_1p_sel",
-+		    17),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_XHCI, "perao_ssusb1_xhci",
-+		    "ssusb_xhci_1p_sel", 18),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_DMA_BUS, "perao_ssusb1_dma_bus",
-+		    "peri_hd_faxi_sel", 19),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_MCU_BUS, "perao_ssusb1_mcu_bus",
-+		    "peri_hd_faxi_sel", 20),
-+	GATE_PERAO1(CLK_PERAO_MSDC1_S, "perao_msdc1_s", "msdc30_1_sel", 21),
-+	GATE_PERAO1(CLK_PERAO_MSDC1_H, "perao_msdc1_h", "peri_hd_faxi_sel", 22),
-+	GATE_PERAO1(CLK_PERAO_MSDC2_S, "perao_msdc2_s", "msdc30_2_sel", 23),
-+	GATE_PERAO1(CLK_PERAO_MSDC2_H, "perao_msdc2_h", "peri_hd_faxi_sel", 24),
-+	GATE_PERAO1(CLK_PERAO_PCIE0_26M, "perao_pcie0_26m", "clk26m", 25),
-+	GATE_PERAO1(CLK_PERAO_PCIE0_250M, "perao_pcie0_250m", "clk26m", 26),
-+	GATE_PERAO1(CLK_PERAO_PCIE0_GFMUX, "perao_pcie0_gfmux", "tl_sel", 27),
-+	GATE_PERAO1(CLK_PERAO_PCIE1_26M, "perao_pcie1_26m", "clk26m", 28),
-+	GATE_PERAO1(CLK_PERAO_PCIE1_250M, "perao_pcie1_250m", "clk26m", 29),
-+	GATE_PERAO1(CLK_PERAO_PCIE1_GFMUX, "perao_pcie1_gfmux", "tl_sel", 30),
-+	GATE_PERAO1(CLK_PERAO_PCIE0_MEM, "perao_pcie0_mem", "peri_hf_fmem_sel",
-+		    31),
-+	GATE_PERAO2(CLK_PERAO_PCIE1_MEM, "perao_pcie1_mem", "peri_hf_fmem_sel",
-+		    0),
-+	GATE_PERAO2(CLK_PERAO_PCIE0_PCIE1_HCLK, "perao_pcie0_pcie1_hclk",
-+		    "peri_hd_faxi_sel", 1),
++static const struct mtk_clk_desc venc0_desc = {
++	.clks = venc0_clks,
++	.num_clks = ARRAY_SIZE(venc0_clks),
++	.need_runtime_pm = true,
 +};
 +
-+static const struct mtk_clk_desc perao_desc = {
-+	.clks = perao_clks,
-+	.num_clks = ARRAY_SIZE(perao_clks),
++static const struct mtk_clk_desc venc1_desc = {
++	.clks = venc1_clks,
++	.num_clks = ARRAY_SIZE(venc1_clks),
++	.need_runtime_pm = true,
 +};
 +
-+static const struct of_device_id of_match_clk_mt6983_peri_ao[] = {
-+	{ .compatible = "mediatek,mt6983-pericfg-ao", .data = &perao_desc },
-+	{ /* sentinel */ }
++static const struct of_device_id clk_mt6983_venc_of_match[] = {
++	{ .compatible = "mediatek,mt6983-vencsys", .data = &venc0_desc },
++	{ .compatible = "mediatek,mt6983-vencsys-c1", .data = &venc1_desc },
++	{}
 +};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_peri_ao);
++MODULE_DEVICE_TABLE(of, clk_mt6983_venc_of_match);
 +
-+static struct platform_driver clk_mt6983_peri_ao_drv = {
++static struct platform_driver clk_mt6983_venc_driver = {
 +	.probe = mtk_clk_simple_probe,
 +	.remove = mtk_clk_simple_remove,
 +	.driver = {
-+		.name = "clk-mt6983-peri-ao",
-+		.of_match_table = of_match_clk_mt6983_peri_ao,
++		.name = "clk-mt6983-venc",
++		.of_match_table = clk_mt6983_venc_of_match,
 +	},
 +};
-+module_platform_driver(clk_mt6983_peri_ao_drv);
++module_platform_driver(clk_mt6983_venc_driver);
 +
-+MODULE_DESCRIPTION("MediaTek MT6983 pericfg_ao clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-topckgen.c b/drivers/clk/mediatek/clk-mt6983-topckgen.c
-new file mode 100644
-index 000000000000..8b3a7c10db89
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-topckgen.c
-@@ -0,0 +1,1416 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ *
-+ * Register layout from the MediaTek MT6983 vendor clock driver.
-+ */
-+
-+#include <dt-bindings/clock/mediatek,mt6983-clk.h>
-+#include <linux/clk-provider.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-mtk.h"
-+#include "clk-mux.h"
-+
-+#define CLK_CFG_UPDATE_0		0x0004
-+#define CLK_CFG_UPDATE_1		0x0008
-+#define CLK_CFG_UPDATE_2		0x000c
-+#define CLK_CFG_0			0x0010
-+#define CLK_CFG_0_SET			0x0014
-+#define CLK_CFG_0_CLR			0x0018
-+#define CLK_CFG_1			0x0020
-+#define CLK_CFG_1_SET			0x0024
-+#define CLK_CFG_1_CLR			0x0028
-+#define CLK_CFG_2			0x0030
-+#define CLK_CFG_2_SET			0x0034
-+#define CLK_CFG_2_CLR			0x0038
-+#define CLK_CFG_3			0x0040
-+#define CLK_CFG_3_SET			0x0044
-+#define CLK_CFG_3_CLR			0x0048
-+#define CLK_CFG_4			0x0050
-+#define CLK_CFG_4_SET			0x0054
-+#define CLK_CFG_4_CLR			0x0058
-+#define CLK_CFG_5			0x0060
-+#define CLK_CFG_5_SET			0x0064
-+#define CLK_CFG_5_CLR			0x0068
-+#define CLK_CFG_6			0x0070
-+#define CLK_CFG_6_SET			0x0074
-+#define CLK_CFG_6_CLR			0x0078
-+#define CLK_CFG_7			0x0080
-+#define CLK_CFG_7_SET			0x0084
-+#define CLK_CFG_7_CLR			0x0088
-+#define CLK_CFG_8			0x0090
-+#define CLK_CFG_8_SET			0x0094
-+#define CLK_CFG_8_CLR			0x0098
-+#define CLK_CFG_9			0x00a0
-+#define CLK_CFG_9_SET			0x00a4
-+#define CLK_CFG_9_CLR			0x00a8
-+#define CLK_CFG_10			0x00b0
-+#define CLK_CFG_10_SET			0x00b4
-+#define CLK_CFG_10_CLR			0x00b8
-+#define CLK_CFG_11			0x00c0
-+#define CLK_CFG_11_SET			0x00c4
-+#define CLK_CFG_11_CLR			0x00c8
-+#define CLK_CFG_12			0x00d0
-+#define CLK_CFG_12_SET			0x00d4
-+#define CLK_CFG_12_CLR			0x00d8
-+#define CLK_CFG_13			0x00e0
-+#define CLK_CFG_13_SET			0x00e4
-+#define CLK_CFG_13_CLR			0x00e8
-+#define CLK_CFG_14			0x00f0
-+#define CLK_CFG_14_SET			0x00f4
-+#define CLK_CFG_14_CLR			0x00f8
-+#define CLK_CFG_15			0x0100
-+#define CLK_CFG_15_SET			0x0104
-+#define CLK_CFG_15_CLR			0x0108
-+#define CLK_CFG_16			0x0110
-+#define CLK_CFG_16_SET			0x0114
-+#define CLK_CFG_16_CLR			0x0118
-+#define CLK_CFG_17			0x0120
-+#define CLK_CFG_17_SET			0x0124
-+#define CLK_CFG_17_CLR			0x0128
-+#define CLK_CFG_18			0x0130
-+#define CLK_CFG_18_SET			0x0134
-+#define CLK_CFG_18_CLR			0x0138
-+#define CLK_CFG_19			0x0140
-+#define CLK_CFG_19_SET			0x0144
-+#define CLK_CFG_19_CLR			0x0148
-+#define CLK_CFG_20			0x0150
-+#define CLK_CFG_20_SET			0x0154
-+#define CLK_CFG_20_CLR			0x0158
-+#define CLK_CFG_21			0x0160
-+#define CLK_CFG_21_SET			0x0164
-+#define CLK_CFG_21_CLR			0x0168
-+#define CLK_CFG_22			0x0170
-+#define CLK_CFG_22_SET			0x0174
-+#define CLK_CFG_22_CLR			0x0178
-+#define CLK_CFG_30			0x01f0
-+#define CLK_CFG_30_SET			0x01f4
-+#define CLK_CFG_30_CLR			0x01f8
-+#define CLK_AUDDIV_0			0x0320
-+#define CLK_AUDDIV_2			0x0328
-+#define CLK_AUDDIV_3			0x0334
-+#define CLK_AUDDIV_4			0x0338
-+
-+static DEFINE_SPINLOCK(mt6983_top_lock);
-+
-+static const struct mtk_fixed_factor top_divs[] = {
-+	FACTOR(CLK_TOP_APLL1_D2, "apll1_d2", "apll1", 1, 2),
-+	FACTOR(CLK_TOP_APLL1_D4, "apll1_d4", "apll1", 1, 4),
-+	FACTOR(CLK_TOP_APLL1_D8, "apll1_d8", "apll1", 1, 8),
-+	FACTOR(CLK_TOP_APLL2_D2, "apll2_d2", "apll2", 1, 2),
-+	FACTOR(CLK_TOP_APLL2_D4, "apll2_d4", "apll2", 1, 4),
-+	FACTOR(CLK_TOP_APLL2_D8, "apll2_d8", "apll2", 1, 8),
-+	FACTOR(CLK_TOP_IMGPLL_D2, "imgpll_d2", "imgpll", 1, 2),
-+	FACTOR(CLK_TOP_IMGPLL_D5, "imgpll_d5", "imgpll", 1, 5),
-+	FACTOR(CLK_TOP_MAINPLL_D3, "mainpll_d3", "mainpll", 1, 3),
-+	FACTOR(CLK_TOP_MAINPLL_D4, "mainpll_d4", "mainpll", 1, 4),
-+	FACTOR(CLK_TOP_MAINPLL_D4_D16, "mainpll_d4_d16", "mainpll", 1, 64),
-+	FACTOR(CLK_TOP_MAINPLL_D4_D2, "mainpll_d4_d2", "mainpll", 1, 8),
-+	FACTOR(CLK_TOP_MAINPLL_D4_D4, "mainpll_d4_d4", "mainpll", 1, 16),
-+	FACTOR(CLK_TOP_MAINPLL_D4_D8, "mainpll_d4_d8", "mainpll", 1, 32),
-+	FACTOR(CLK_TOP_MAINPLL_D5, "mainpll_d5", "mainpll", 1, 5),
-+	FACTOR(CLK_TOP_MAINPLL_D5_D2, "mainpll_d5_d2", "mainpll", 1, 10),
-+	FACTOR(CLK_TOP_MAINPLL_D5_D4, "mainpll_d5_d4", "mainpll", 1, 20),
-+	FACTOR(CLK_TOP_MAINPLL_D5_D8, "mainpll_d5_d8", "mainpll", 1, 40),
-+	FACTOR(CLK_TOP_MAINPLL_D6, "mainpll_d6", "mainpll", 1, 6),
-+	FACTOR(CLK_TOP_MAINPLL_D6_D2, "mainpll_d6_d2", "mainpll", 1, 12),
-+	FACTOR(CLK_TOP_MAINPLL_D6_D4, "mainpll_d6_d4", "mainpll", 1, 24),
-+	FACTOR(CLK_TOP_MAINPLL_D6_D8, "mainpll_d6_d8", "mainpll", 1, 48),
-+	FACTOR(CLK_TOP_MAINPLL_D7, "mainpll_d7", "mainpll", 1, 7),
-+	FACTOR(CLK_TOP_MAINPLL_D7_D2, "mainpll_d7_d2", "mainpll", 1, 14),
-+	FACTOR(CLK_TOP_MAINPLL_D7_D4, "mainpll_d7_d4", "mainpll", 1, 28),
-+	FACTOR(CLK_TOP_MAINPLL_D7_D8, "mainpll_d7_d8", "mainpll", 1, 56),
-+	FACTOR(CLK_TOP_MAINPLL_D9, "mainpll_d9", "mainpll", 1, 9),
-+	FACTOR(CLK_TOP_MMPLL_D4, "mmpll_d4", "mmpll", 1, 4),
-+	FACTOR(CLK_TOP_MMPLL_D4_D2, "mmpll_d4_d2", "mmpll", 1, 8),
-+	FACTOR(CLK_TOP_MMPLL_D5, "mmpll_d5", "mmpll", 1, 5),
-+	FACTOR(CLK_TOP_MMPLL_D5_D2, "mmpll_d5_d2", "mmpll", 1, 10),
-+	FACTOR(CLK_TOP_MMPLL_D6, "mmpll_d6", "mmpll", 1, 6),
-+	FACTOR(CLK_TOP_MMPLL_D6_D2, "mmpll_d6_d2", "mmpll", 1, 12),
-+	FACTOR(CLK_TOP_MMPLL_D7, "mmpll_d7", "mmpll", 1, 7),
-+	FACTOR(CLK_TOP_MMPLL_D9, "mmpll_d9", "mmpll", 1, 9),
-+	FACTOR(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2),
-+	FACTOR(CLK_TOP_TVDPLL_D16, "tvdpll_d16", "tvdpll", 1, 16),
-+	FACTOR(CLK_TOP_TVDPLL_D2, "tvdpll_d2", "tvdpll", 1, 2),
-+	FACTOR(CLK_TOP_TVDPLL_D4, "tvdpll_d4", "tvdpll", 1, 4),
-+	FACTOR(CLK_TOP_TVDPLL_D8, "tvdpll_d8", "tvdpll", 1, 8),
-+	FACTOR(CLK_TOP_UNIVPLL_192M_D10, "univpll_192m_d10", "univpll", 1, 130),
-+	FACTOR(CLK_TOP_UNIVPLL_192M_D16, "univpll_192m_d16", "univpll", 1, 208),
-+	FACTOR(CLK_TOP_UNIVPLL_192M_D2, "univpll_192m_d2", "univpll", 1, 26),
-+	FACTOR(CLK_TOP_UNIVPLL_192M_D32, "univpll_192m_d32", "univpll", 1, 416),
-+	FACTOR(CLK_TOP_UNIVPLL_192M_D8, "univpll_192m_d8", "univpll", 1, 104),
-+	FACTOR(CLK_TOP_UNIVPLL_D3, "univpll_d3", "univpll", 1, 3),
-+	FACTOR(CLK_TOP_UNIVPLL_D4, "univpll_d4", "univpll", 1, 4),
-+	FACTOR(CLK_TOP_UNIVPLL_D4_D2, "univpll_d4_d2", "univpll", 1, 8),
-+	FACTOR(CLK_TOP_UNIVPLL_D4_D4, "univpll_d4_d4", "univpll", 1, 16),
-+	FACTOR(CLK_TOP_UNIVPLL_D4_D8, "univpll_d4_d8", "univpll", 1, 32),
-+	FACTOR(CLK_TOP_UNIVPLL_D5, "univpll_d5", "univpll", 1, 5),
-+	FACTOR(CLK_TOP_UNIVPLL_D5_D2, "univpll_d5_d2", "univpll", 1, 10),
-+	FACTOR(CLK_TOP_UNIVPLL_D5_D4, "univpll_d5_d4", "univpll", 1, 20),
-+	FACTOR(CLK_TOP_UNIVPLL_D6, "univpll_d6", "univpll", 1, 6),
-+	FACTOR(CLK_TOP_UNIVPLL_D6_D16, "univpll_d6_d16", "univpll", 1, 96),
-+	FACTOR(CLK_TOP_UNIVPLL_D6_D2, "univpll_d6_d2", "univpll", 1, 12),
-+	FACTOR(CLK_TOP_UNIVPLL_D6_D4, "univpll_d6_d4", "univpll", 1, 24),
-+	FACTOR(CLK_TOP_UNIVPLL_D6_D8, "univpll_d6_d8", "univpll", 1, 48),
-+	FACTOR(CLK_TOP_UNIVPLL_D7, "univpll_d7", "univpll", 1, 7),
-+	FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
-+	FACTOR(CLK_TOP_OSC_D16, "osc_d16", "ulposc", 1, 16),
-+	FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
-+	FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
-+	FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
-+	FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
-+};
-+
-+static const char * const peri_hd_faxi_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d4",
-+	"mainpll_d7_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d5_d2",
-+	"mainpll_d6_d2",
-+	"osc_d4",
-+};
-+
-+static const char * const ufs_hd_haxi_parents[] = {
-+	"clk13m",
-+	"mainpll_d4_d8",
-+	"mainpll_d7_d4",
-+	"mainpll_d4_d4",
-+	"mainpll_d5_d4",
-+	"mainpll_d6_d4",
-+	"osc_d8",
-+};
-+
-+static const char * const bus_aximem_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d2",
-+	"mainpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+};
-+
-+static const char * const axi_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d4",
-+	"mainpll_d7_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d5_d2",
-+	"mainpll_d6_d2",
-+	"osc_d4",
-+};
-+
-+static const char * const disp0_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"univpll_d5_d2",
-+	"univpll_d4_d2",
-+	"mmpll_d7",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"mainpll_d4",
-+	"tvdpll",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const disp1_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"univpll_d5_d2",
-+	"univpll_d4_d2",
-+	"mmpll_d7",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"mainpll_d4",
-+	"tvdpll",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const mdp0_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"mmpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"mainpll_d4",
-+	"tvdpll",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const mdp1_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"mmpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"mainpll_d4",
-+	"tvdpll",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const mminfra_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"mmpll_d4_d2",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"univpll_d5",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const mmup_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d2",
-+	"mmpll_d4_d2",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+};
-+
-+static const char * const dsp_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d4_d2",
-+	"univpll_d5",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp1_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d5",
-+	"mmpll_d5",
-+	"univpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp2_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d5",
-+	"mmpll_d5",
-+	"univpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp3_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d5",
-+	"mmpll_d5",
-+	"univpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp4_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp5_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp6_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp7_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d4_d2",
-+	"univpll_d5",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const ipu_if_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d5",
-+	"univpll_d4",
-+	"mmpll_d4",
-+};
-+
-+static const char * const mfg_ref_parents[] = {
-+	"clk26m",
-+	"univpll_d6",
-+	"mainpll_d5_d2",
-+};
-+
-+static const char * const mfgsc_ref_parents[] = {
-+	"clk26m",
-+	"univpll_d6",
-+	"mainpll_d5_d2",
-+};
-+
-+static const char * const camtg_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const camtg2_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const camtg3_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const camtg4_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const camtg5_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const camtg6_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const camtg7_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const camtg8_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const uart_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d8",
-+};
-+
-+static const char * const spi_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d6_d2",
-+	"univpll_d4_d4",
-+	"mainpll_d4_d4",
-+	"univpll_d5_d4",
-+	"univpll_d6_d4",
-+	"mainpll_d7_d4",
-+};
-+
-+static const char * const msdc50_0_hclk_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d6_d2",
-+};
-+
-+static const char * const msdc_macro_parents[] = {
-+	"clk26m",
-+	"msdcpll",
-+	"univpll_d4_d2",
-+};
-+
-+static const char * const msdc30_1_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d6_d2",
-+	"mainpll_d7_d2",
-+	"msdcpll_d2",
-+};
-+
-+static const char * const msdc30_2_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d6_d2",
-+	"mainpll_d7_d2",
-+	"msdcpll_d2",
-+};
-+
-+static const char * const audio_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d8",
-+	"mainpll_d7_d8",
-+	"mainpll_d4_d16",
-+};
-+
-+static const char * const aud_intbus_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d4",
-+	"mainpll_d7_d4",
-+};
-+
-+static const char * const pwrap_ulposc_parents[] = {
-+	"osc_d10",
-+	"clk26m",
-+	"osc_d4",
-+	"osc_d7",
-+	"osc_d8",
-+	"osc_d16",
-+};
-+
-+static const char * const atb_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d5_d2",
-+};
-+
-+static const char * const dp_parents[] = {
-+	"clk26m",
-+	"tvdpll_d2",
-+	"tvdpll_d4",
-+	"tvdpll_d8",
-+	"tvdpll_d16",
-+};
-+
-+static const char * const disp_pwm_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d4",
-+	"osc_d2",
-+	"osc_d4",
-+	"osc_d16",
-+	"univpll_d5_d4",
-+	"mainpll_d4_d4",
-+};
-+
-+static const char * const usb_top_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"univpll_d6_d4",
-+	"univpll_d5_d2",
-+};
-+
-+static const char * const ssusb_xhci_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"univpll_d6_d4",
-+	"univpll_d5_d2",
-+};
-+
-+static const char * const usb_top_1p_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"univpll_d6_d4",
-+	"univpll_d5_d2",
-+};
-+
-+static const char * const ssusb_xhci_1p_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"univpll_d6_d4",
-+	"univpll_d5_d2",
-+};
-+
-+static const char * const i2c_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d8",
-+	"univpll_d5_d4",
-+	"mainpll_d4_d4",
-+};
-+
-+static const char * const seninf_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"univpll_d7",
-+	"mmpll_d6",
-+	"univpll_d5",
-+};
-+
-+static const char * const seninf1_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"univpll_d7",
-+	"mmpll_d6",
-+	"univpll_d5",
-+};
-+
-+static const char * const seninf2_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"univpll_d7",
-+	"mmpll_d6",
-+	"univpll_d5",
-+};
-+
-+static const char * const seninf3_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"univpll_d7",
-+	"mmpll_d6",
-+	"univpll_d5",
-+};
-+
-+static const char * const seninf4_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"univpll_d7",
-+	"mmpll_d6",
-+	"univpll_d5",
-+};
-+
-+static const char * const seninf5_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"univpll_d7",
-+	"mmpll_d6",
-+	"univpll_d5",
-+};
-+
-+static const char * const dxcc_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d4_d4",
-+	"mainpll_d4_d8",
-+};
-+
-+static const char * const aud_engen1_parents[] = {
-+	"clk26m",
-+	"apll1_d2",
-+	"apll1_d4",
-+	"apll1_d8",
-+};
-+
-+static const char * const aud_engen2_parents[] = {
-+	"clk26m",
-+	"apll2_d2",
-+	"apll2_d4",
-+	"apll2_d8",
-+};
-+
-+static const char * const aes_ufsfde_parents[] = {
-+	"clk26m",
-+	"mainpll_d4",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"mainpll_d4_d4",
-+	"univpll_d4_d2",
-+	"univpll_d6",
-+};
-+
-+static const char * const ufs_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d4",
-+	"mainpll_d4_d8",
-+	"univpll_d4_d4",
-+	"mainpll_d6_d2",
-+	"mainpll_d5_d2",
-+	"msdcpll_d2",
-+	"univpll_d6_d2",
-+};
-+
-+static const char * const ufs_mbist_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"tvdpll_d2",
-+};
-+
-+static const char * const pextp_mbist_parents[] = {
-+	"clk26m",
-+	"mmpll_d6_d2",
-+	"mainpll_d9",
-+	"univpll_d5_d2",
-+};
-+
-+static const char * const aud_1_parents[] = {
-+	"clk26m",
-+	"apll1",
-+};
-+
-+static const char * const venc_parents[] = {
-+	"clk26m",
-+	"mmpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d6",
-+	"mmpll_d6",
-+	"mainpll_d5_d2",
-+	"mainpll_d6_d2",
-+	"mmpll_d9",
-+	"mmpll_d4",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"univpll_d5",
-+	"univpll_d5_d2",
-+	"mainpll_d5",
-+};
-+
-+static const char * const aud_2_parents[] = {
-+	"clk26m",
-+	"apll2",
-+};
-+
-+static const char * const adsp_parents[] = {
-+	"clk26m",
-+	"mainpll_d6",
-+	"mainpll_d5_d2",
-+	"univpll_d4_d4",
-+	"univpll_d4",
-+	"univpll_d6",
-+	"ulposc",
-+	"adsppll",
-+};
-+
-+static const char * const dpmaif_main_parents[] = {
-+	"clk26m",
-+	"mainpll_d5",
-+	"univpll_d6",
-+	"univpll_d4_d4",
-+	"mainpll_d6",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+};
-+
-+static const char * const vdec_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d2",
-+	"univpll_d5_d4",
-+	"mainpll_d5",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d5_d2",
-+	"univpll_d7",
-+	"mmpll_d7",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"tvdpll",
-+	"imgpll_d2",
-+	"mmpll_d4_d2",
-+};
-+
-+static const char * const pwm_parents[] = {
-+	"clk26m",
-+	"univpll_d4_d8",
-+};
-+
-+static const char * const audio_h_parents[] = {
-+	"clk26m",
-+	"univpll_d7",
-+	"apll1",
-+	"apll2",
-+};
-+
-+static const char * const mcupm_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d2",
-+	"mainpll_d6_d2",
-+};
-+
-+static const char * const spmi_p_mst_parents[] = {
-+	"clk26m",
-+	"clk13m",
-+	"osc_d8",
-+	"osc_d10",
-+	"osc_d16",
-+	"osc_d7",
-+	"clk32k",
-+	"mainpll_d7_d8",
-+	"mainpll_d6_d8",
-+	"mainpll_d5_d8",
-+};
-+
-+static const char * const spmi_m_mst_parents[] = {
-+	"clk26m",
-+	"clk13m",
-+	"osc_d8",
-+	"osc_d10",
-+	"osc_d16",
-+	"osc_d7",
-+	"clk32k",
-+	"mainpll_d7_d8",
-+	"mainpll_d6_d8",
-+	"mainpll_d5_d8",
-+};
-+
-+static const char * const tl_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"mainpll_d4_d4",
-+};
-+
-+static const char * const mem_sub_parents[] = {
-+	"clk26m",
-+	"univpll_d4_d4",
-+	"osc_d2",
-+	"mainpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"mmpll_d7",
-+	"mainpll_d5",
-+	"univpll_d5",
-+	"mainpll_d4",
-+	"univpll_d4",
-+};
-+
-+static const char * const peri_hf_fmem_parents[] = {
-+	"clk26m",
-+	"univpll_d4_d4",
-+	"mainpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d6",
-+	"univpll_d5",
-+	"mainpll_d4",
-+};
-+
-+static const char * const ufs_hf_fmem_parents[] = {
-+	"clk26m",
-+	"univpll_d4_d4",
-+	"mainpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d6",
-+	"univpll_d5",
-+	"mainpll_d4",
-+};
-+
-+static const char * const aes_msdcfde_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"mainpll_d4_d4",
-+	"univpll_d4_d2",
-+	"univpll_d6",
-+};
-+
-+static const char * const dsi_occ_parents[] = {
-+	"clk26m",
-+	"mainpll_d6_d2",
-+	"univpll_d5_d2",
-+	"univpll_d4_d2",
-+};
-+
-+static const char * const dptx_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d4",
-+	"mainpll_d7_d2",
-+};
-+
-+static const char * const ccu_ahb_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"tvdpll",
-+	"mainpll_d4",
-+	"univpll_d5",
-+	"univpll_d6",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+};
-+
-+static const char * const ap2conn_host_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d4",
-+};
-+
-+static const char * const img1_parents[] = {
-+	"clk26m",
-+	"imgpll_d2",
-+	"univpll_d4",
-+	"mainpll_d4",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"mmpll_d7",
-+	"mmpll_d4_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"imgpll_d5",
-+	"mmpll_d6_d2",
-+};
-+
-+static const char * const ipe_parents[] = {
-+	"clk26m",
-+	"imgpll_d2",
-+	"mainpll_d4",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"mainpll_d6",
-+	"mmpll_d4_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"mmpll_d6_d2",
-+};
-+
-+static const char * const cam_parents[] = {
-+	"clk26m",
-+	"mainpll_d4",
-+	"mmpll_d4",
-+	"univpll_d4",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"mmpll_d7",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"osc_d2",
-+};
-+
-+static const char * const ccusys_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"mmpll_d6",
-+	"mainpll_d4",
-+	"univpll_d5",
-+	"univpll_d6",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+};
-+
-+static const char * const camtm_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"univpll_d6_d4",
-+};
-+
-+static const char * const sflash_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d8",
-+	"univpll_d6_d8",
-+};
-+
-+static const char * const mcu_acp_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d2",
-+	"mmpll_d5_d2",
-+	"mmpll_d7",
-+	"mainpll_d4",
-+	"univpll_d4",
-+};
-+
-+static const char * const tl_ck_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"mainpll_d4_d4",
-+};
-+
-+static const char * const mfg_0_parents[] = {
-+	"mfg_ref_sel",
-+	"mfgpll",
-+};
-+
-+static const char * const mfg_1_parents[] = {
-+	"mfgsc_ref_sel",
-+	"mfgscpll",
-+};
-+
-+static const char * const apll_i2s0_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s1_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s2_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s3_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s4_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s5_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s6_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s7_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s8_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const char * const apll_i2s9_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+static const struct mtk_mux top_muxes[] = {
-+	/* peripheral bus */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_PERI_HD_FAXI, "peri_hd_faxi_sel",
-+				   peri_hd_faxi_parents, CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_CLR,
-+				   8, 3, 15, CLK_CFG_UPDATE_0, 1,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS_HD_HAXI, "ufs_hd_haxi_sel",
-+			     ufs_hd_haxi_parents, CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_CLR,
-+			     16, 3, 23, CLK_CFG_UPDATE_0, 2),
-+	/* main bus */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_BUS_AXIMEM, "bus_aximem_sel",
-+				   bus_aximem_parents, CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_CLR, 24,
-+				   3, 31, CLK_CFG_UPDATE_0, 3,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* main bus */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_AXI, "axi_sel", axi_parents,
-+				   CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_CLR, 0, 3, 7,
-+				   CLK_CFG_UPDATE_0, 0, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DISP0, "disp0_sel", disp0_parents,
-+			     CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR, 0, 4, 7,
-+			     CLK_CFG_UPDATE_0, 4),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DISP1, "disp1_sel", disp1_parents,
-+			     CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR, 8, 4, 15,
-+			     CLK_CFG_UPDATE_0, 5),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MDP0, "mdp0_sel", mdp0_parents, CLK_CFG_1,
-+			     CLK_CFG_1_SET, CLK_CFG_1_CLR, 16, 4, 23, CLK_CFG_UPDATE_0, 6),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MDP1, "mdp1_sel", mdp1_parents, CLK_CFG_1,
-+			     CLK_CFG_1_SET, CLK_CFG_1_CLR, 24, 4, 31, CLK_CFG_UPDATE_0, 7),
-+	/*
-+	 * Multimedia infrastructure bus: every display, camera and video
-+	 * register goes through it. Not modelled as a power domain yet.
-+	 */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MMINFRA, "mminfra_sel", mminfra_parents,
-+				   CLK_CFG_2, CLK_CFG_2_SET, CLK_CFG_2_CLR, 0, 4, 7,
-+				   CLK_CFG_UPDATE_0, 8, CLK_IS_CRITICAL),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MMUP, "mmup_sel", mmup_parents, CLK_CFG_2,
-+			     CLK_CFG_2_SET, CLK_CFG_2_CLR, 8, 3, 15, CLK_CFG_UPDATE_0, 9),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP, "dsp_sel", dsp_parents, CLK_CFG_2,
-+			     CLK_CFG_2_SET, CLK_CFG_2_CLR, 16, 3, 23, CLK_CFG_UPDATE_0, 10),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP1, "dsp1_sel", dsp1_parents, CLK_CFG_2,
-+			     CLK_CFG_2_SET, CLK_CFG_2_CLR, 24, 3, 31, CLK_CFG_UPDATE_0, 11),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP2, "dsp2_sel", dsp2_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 0, 3, 7, CLK_CFG_UPDATE_0, 12),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP3, "dsp3_sel", dsp3_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 8, 3, 15, CLK_CFG_UPDATE_0, 13),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP4, "dsp4_sel", dsp4_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 16, 3, 23, CLK_CFG_UPDATE_0, 14),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP5, "dsp5_sel", dsp5_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 24, 3, 31, CLK_CFG_UPDATE_0, 15),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP6, "dsp6_sel", dsp6_parents, CLK_CFG_4,
-+			     CLK_CFG_4_SET, CLK_CFG_4_CLR, 0, 3, 7, CLK_CFG_UPDATE_0, 16),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP7, "dsp7_sel", dsp7_parents, CLK_CFG_4,
-+			     CLK_CFG_4_SET, CLK_CFG_4_CLR, 8, 3, 15, CLK_CFG_UPDATE_0, 17),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_IPU_IF, "ipu_if_sel", ipu_if_parents,
-+			     CLK_CFG_4, CLK_CFG_4_SET, CLK_CFG_4_CLR, 16, 3, 23,
-+			     CLK_CFG_UPDATE_0, 18),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MFG_REF, "mfg_ref_sel", mfg_ref_parents,
-+			     CLK_CFG_4, CLK_CFG_4_SET, CLK_CFG_4_CLR, 24, 2, 31,
-+			     CLK_CFG_UPDATE_0, 19),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MFGSC_REF, "mfgsc_ref_sel",
-+			     mfgsc_ref_parents, CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 0,
-+			     2, 7, CLK_CFG_UPDATE_0, 20),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG, "camtg_sel", camtg_parents,
-+			     CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 8, 4, 15,
-+			     CLK_CFG_UPDATE_0, 21),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG2, "camtg2_sel", camtg2_parents,
-+			     CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 16, 4, 23,
-+			     CLK_CFG_UPDATE_0, 22),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG3, "camtg3_sel", camtg3_parents,
-+			     CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 24, 4, 31,
-+			     CLK_CFG_UPDATE_0, 23),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG4, "camtg4_sel", camtg4_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 0, 4, 7,
-+			     CLK_CFG_UPDATE_0, 24),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG5, "camtg5_sel", camtg5_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 8, 4, 15,
-+			     CLK_CFG_UPDATE_0, 25),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG6, "camtg6_sel", camtg6_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 16, 4, 23,
-+			     CLK_CFG_UPDATE_0, 26),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG7, "camtg7_sel", camtg7_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 24, 4, 31,
-+			     CLK_CFG_UPDATE_0, 27),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG8, "camtg8_sel", camtg8_parents,
-+			     CLK_CFG_7, CLK_CFG_7_SET, CLK_CFG_7_CLR, 0, 4, 7,
-+			     CLK_CFG_UPDATE_0, 28),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UART, "uart_sel", uart_parents, CLK_CFG_7,
-+			     CLK_CFG_7_SET, CLK_CFG_7_CLR, 8, 1, 15, CLK_CFG_UPDATE_0, 29),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SPI, "spi_sel", spi_parents, CLK_CFG_7,
-+			     CLK_CFG_7_SET, CLK_CFG_7_CLR, 16, 3, 23, CLK_CFG_UPDATE_0, 30),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC50_0_HCLK, "msdc50_0_hclk_sel",
-+			     msdc50_0_hclk_parents, CLK_CFG_7, CLK_CFG_7_SET, CLK_CFG_7_CLR,
-+			     24, 2, 31, CLK_CFG_UPDATE_1, 0),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC_MACRO, "msdc_macro_sel",
-+			     msdc_macro_parents, CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 0,
-+			     2, 7, CLK_CFG_UPDATE_1, 1),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC30_1, "msdc30_1_sel", msdc30_1_parents,
-+			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 8, 3, 15,
-+			     CLK_CFG_UPDATE_1, 2),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC30_2, "msdc30_2_sel", msdc30_2_parents,
-+			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 16, 3, 23,
-+			     CLK_CFG_UPDATE_1, 3),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUDIO, "audio_sel", audio_parents,
-+			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 24, 2, 31,
-+			     CLK_CFG_UPDATE_1, 4),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_INTBUS, "aud_intbus_sel",
-+			     aud_intbus_parents, CLK_CFG_9, CLK_CFG_9_SET, CLK_CFG_9_CLR, 0,
-+			     2, 7, CLK_CFG_UPDATE_1, 5),
-+	/* PMIF, also used by the co-processors */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_PWRAP_ULPOSC, "pwrap_ulposc_sel",
-+				   pwrap_ulposc_parents, CLK_CFG_9, CLK_CFG_9_SET, CLK_CFG_9_CLR,
-+				   8, 3, 15, CLK_CFG_UPDATE_1, 6,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_ATB, "atb_sel", atb_parents, CLK_CFG_9,
-+			     CLK_CFG_9_SET, CLK_CFG_9_CLR, 16, 2, 23, CLK_CFG_UPDATE_1, 7),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DP, "dp_sel", dp_parents, CLK_CFG_9,
-+			     CLK_CFG_9_SET, CLK_CFG_9_CLR, 24, 3, 31, CLK_CFG_UPDATE_1, 8),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DISP_PWM, "disp_pwm_sel", disp_pwm_parents,
-+			     CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR, 0, 3, 7,
-+			     CLK_CFG_UPDATE_1, 9),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_USB_TOP, "usb_top_sel", usb_top_parents,
-+			     CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR, 8, 2, 15,
-+			     CLK_CFG_UPDATE_1, 10),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SSUSB_XHCI, "ssusb_xhci_sel",
-+			     ssusb_xhci_parents, CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR,
-+			     16, 2, 23, CLK_CFG_UPDATE_1, 11),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_USB_TOP_1P, "usb_top_1p_sel",
-+			     usb_top_1p_parents, CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR,
-+			     24, 2, 31, CLK_CFG_UPDATE_1, 12),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SSUSB_XHCI_1P, "ssusb_xhci_1p_sel",
-+			     ssusb_xhci_1p_parents, CLK_CFG_11, CLK_CFG_11_SET,
-+			     CLK_CFG_11_CLR, 0, 2, 7, CLK_CFG_UPDATE_1, 13),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_I2C, "i2c_sel", i2c_parents, CLK_CFG_11,
-+			     CLK_CFG_11_SET, CLK_CFG_11_CLR, 8, 2, 15, CLK_CFG_UPDATE_1, 14),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF, "seninf_sel", seninf_parents,
-+			     CLK_CFG_11, CLK_CFG_11_SET, CLK_CFG_11_CLR, 16, 3, 23,
-+			     CLK_CFG_UPDATE_1, 15),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF1, "seninf1_sel", seninf1_parents,
-+			     CLK_CFG_11, CLK_CFG_11_SET, CLK_CFG_11_CLR, 24, 3, 31,
-+			     CLK_CFG_UPDATE_1, 16),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF2, "seninf2_sel", seninf2_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 0, 3, 7,
-+			     CLK_CFG_UPDATE_1, 17),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF3, "seninf3_sel", seninf3_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 8, 3, 15,
-+			     CLK_CFG_UPDATE_1, 18),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF4, "seninf4_sel", seninf4_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 16, 3, 23,
-+			     CLK_CFG_UPDATE_1, 19),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF5, "seninf5_sel", seninf5_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 24, 3, 31,
-+			     CLK_CFG_UPDATE_1, 20),
-+	/* crypto engine, used by the secure world */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_DXCC, "dxcc_sel", dxcc_parents,
-+				   CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR, 0, 2, 7,
-+				   CLK_CFG_UPDATE_1, 21, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_ENGEN1, "aud_engen1_sel",
-+			     aud_engen1_parents, CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR,
-+			     8, 2, 15, CLK_CFG_UPDATE_1, 22),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_ENGEN2, "aud_engen2_sel",
-+			     aud_engen2_parents, CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR,
-+			     16, 2, 23, CLK_CFG_UPDATE_1, 23),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AES_UFSFDE, "aes_ufsfde_sel",
-+			     aes_ufsfde_parents, CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR,
-+			     24, 3, 31, CLK_CFG_UPDATE_1, 24),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS, "ufs_sel", ufs_parents, CLK_CFG_14,
-+			     CLK_CFG_14_SET, CLK_CFG_14_CLR, 0, 3, 7, CLK_CFG_UPDATE_1, 25),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS_MBIST, "ufs_mbist_sel",
-+			     ufs_mbist_parents, CLK_CFG_14, CLK_CFG_14_SET, CLK_CFG_14_CLR,
-+			     8, 2, 15, CLK_CFG_UPDATE_1, 26),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_PEXTP_MBIST, "pextp_mbist_sel",
-+			     pextp_mbist_parents, CLK_CFG_14, CLK_CFG_14_SET, CLK_CFG_14_CLR,
-+			     16, 2, 23, CLK_CFG_UPDATE_1, 27),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_1, "aud_1_sel", aud_1_parents,
-+			     CLK_CFG_14, CLK_CFG_14_SET, CLK_CFG_14_CLR, 24, 1, 31,
-+			     CLK_CFG_UPDATE_1, 28),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_VENC, "venc_sel", venc_parents, CLK_CFG_15,
-+			     CLK_CFG_15_SET, CLK_CFG_15_CLR, 24, 4, 31, CLK_CFG_UPDATE_2, 1),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_2, "aud_2_sel", aud_2_parents,
-+			     CLK_CFG_15, CLK_CFG_15_SET, CLK_CFG_15_CLR, 0, 1, 7,
-+			     CLK_CFG_UPDATE_1, 29),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_ADSP, "adsp_sel", adsp_parents, CLK_CFG_15,
-+			     CLK_CFG_15_SET, CLK_CFG_15_CLR, 8, 3, 15, CLK_CFG_UPDATE_1, 30),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DPMAIF_MAIN, "dpmaif_main_sel",
-+			     dpmaif_main_parents, CLK_CFG_15, CLK_CFG_15_SET, CLK_CFG_15_CLR,
-+			     16, 3, 23, CLK_CFG_UPDATE_2, 0),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_VDEC, "vdec_sel", vdec_parents, CLK_CFG_16,
-+			     CLK_CFG_16_SET, CLK_CFG_16_CLR, 0, 4, 7, CLK_CFG_UPDATE_2, 2),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_PWM, "pwm_sel", pwm_parents, CLK_CFG_16,
-+			     CLK_CFG_16_SET, CLK_CFG_16_CLR, 8, 1, 15, CLK_CFG_UPDATE_2, 3),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUDIO_H, "audio_h_sel", audio_h_parents,
-+			     CLK_CFG_16, CLK_CFG_16_SET, CLK_CFG_16_CLR, 16, 2, 23,
-+			     CLK_CFG_UPDATE_2, 4),
-+	/* MCUPM, CPU power management co-processor */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MCUPM, "mcupm_sel", mcupm_parents,
-+				   CLK_CFG_16, CLK_CFG_16_SET, CLK_CFG_16_CLR, 24, 2, 31,
-+				   CLK_CFG_UPDATE_2, 5, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* SPMI, also used by the co-processors */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_SPMI_P_MST, "spmi_p_mst_sel",
-+				   spmi_p_mst_parents, CLK_CFG_17, CLK_CFG_17_SET, CLK_CFG_17_CLR,
-+				   0, 4, 7, CLK_CFG_UPDATE_2, 6,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* SPMI, also used by the co-processors */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_SPMI_M_MST, "spmi_m_mst_sel",
-+				   spmi_m_mst_parents, CLK_CFG_17, CLK_CFG_17_SET, CLK_CFG_17_CLR,
-+				   8, 4, 15, CLK_CFG_UPDATE_2, 7,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_TL, "tl_sel", tl_parents, CLK_CFG_17,
-+			     CLK_CFG_17_SET, CLK_CFG_17_CLR, 16, 2, 23, CLK_CFG_UPDATE_2, 8),
-+	/* memory subsystem */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MEM_SUB, "mem_sub_sel",
-+				   mem_sub_parents, CLK_CFG_17, CLK_CFG_17_SET, CLK_CFG_17_CLR, 24,
-+				   4, 31, CLK_CFG_UPDATE_2, 9,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_PERI_HF_FMEM, "peri_hf_fmem_sel",
-+			     peri_hf_fmem_parents, CLK_CFG_18, CLK_CFG_18_SET,
-+			     CLK_CFG_18_CLR, 0, 3, 7, CLK_CFG_UPDATE_2, 10),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS_HF_FMEM, "ufs_hf_fmem_sel",
-+			     ufs_hf_fmem_parents, CLK_CFG_18, CLK_CFG_18_SET, CLK_CFG_18_CLR,
-+			     8, 3, 15, CLK_CFG_UPDATE_2, 11),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AES_MSDCFDE, "aes_msdcfde_sel",
-+			     aes_msdcfde_parents, CLK_CFG_18, CLK_CFG_18_SET, CLK_CFG_18_CLR,
-+			     16, 3, 23, CLK_CFG_UPDATE_2, 12),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSI_OCC, "dsi_occ_sel", dsi_occ_parents,
-+			     CLK_CFG_19, CLK_CFG_19_SET, CLK_CFG_19_CLR, 8, 2, 15,
-+			     CLK_CFG_UPDATE_2, 15),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DPTX, "dptx_sel", dptx_parents, CLK_CFG_19,
-+			     CLK_CFG_19_SET, CLK_CFG_19_CLR, 16, 2, 23, CLK_CFG_UPDATE_2,
-+			     16),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CCU_AHB, "ccu_ahb_sel", ccu_ahb_parents,
-+			     CLK_CFG_19, CLK_CFG_19_SET, CLK_CFG_19_CLR, 24, 3, 31,
-+			     CLK_CFG_UPDATE_2, 17),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AP2CONN_HOST, "ap2conn_host_sel",
-+			     ap2conn_host_parents, CLK_CFG_20, CLK_CFG_20_SET,
-+			     CLK_CFG_20_CLR, 0, 1, 7, CLK_CFG_UPDATE_2, 18),
-+	MUX_CLR_SET_UPD(CLK_TOP_IMG1, "img1_sel", img1_parents, CLK_CFG_20,
-+			CLK_CFG_20_SET, CLK_CFG_20_CLR, 8, 4, CLK_CFG_UPDATE_2, 19),
-+	MUX_CLR_SET_UPD(CLK_TOP_IPE, "ipe_sel", ipe_parents, CLK_CFG_20,
-+			CLK_CFG_20_SET, CLK_CFG_20_CLR, 16, 4, CLK_CFG_UPDATE_2, 20),
-+	MUX_CLR_SET_UPD(CLK_TOP_CAM, "cam_sel", cam_parents, CLK_CFG_20,
-+			CLK_CFG_20_SET, CLK_CFG_20_CLR, 24, 4, CLK_CFG_UPDATE_2, 21),
-+	MUX_CLR_SET_UPD(CLK_TOP_CCUSYS, "ccusys_sel", ccusys_parents,
-+			CLK_CFG_21, CLK_CFG_21_SET, CLK_CFG_21_CLR, 0, 3,
-+			CLK_CFG_UPDATE_2, 22),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTM, "camtm_sel", camtm_parents,
-+			     CLK_CFG_21, CLK_CFG_21_SET, CLK_CFG_21_CLR, 8, 2, 15,
-+			     CLK_CFG_UPDATE_2, 23),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SFLASH, "sflash_sel", sflash_parents,
-+			     CLK_CFG_21, CLK_CFG_21_SET, CLK_CFG_21_CLR, 16, 2, 23,
-+			     CLK_CFG_UPDATE_2, 24),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MCU_ACP, "mcu_acp_sel", mcu_acp_parents,
-+			     CLK_CFG_21, CLK_CFG_21_SET, CLK_CFG_21_CLR, 24, 3, 31,
-+			     CLK_CFG_UPDATE_2, 25),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_TL_CK, "tl_ck_sel", tl_ck_parents,
-+			     CLK_CFG_22, CLK_CFG_22_SET, CLK_CFG_22_CLR, 0, 2, 7,
-+			     CLK_CFG_UPDATE_2, 26),
-+	MUX_CLR_SET_UPD(CLK_TOP_MFG_SEL_0, "mfg_sel_0", mfg_0_parents,
-+			CLK_CFG_30, CLK_CFG_30_SET, CLK_CFG_30_CLR, 16, 1, 0, -1),
-+	MUX_CLR_SET_UPD(CLK_TOP_MFG_SEL_1, "mfg_sel_1", mfg_1_parents,
-+			CLK_CFG_30, CLK_CFG_30_SET, CLK_CFG_30_CLR, 17, 1, 0, -1),
-+};
-+
-+static const struct mtk_composite top_composites[] = {
-+	MUX(CLK_TOP_APLL_I2S0_MCK, "apll_i2s0_mck_sel", apll_i2s0_mck_parents,
-+	    CLK_AUDDIV_0, 16, 1),
-+	MUX(CLK_TOP_APLL_I2S1_MCK, "apll_i2s1_mck_sel", apll_i2s1_mck_parents,
-+	    CLK_AUDDIV_0, 17, 1),
-+	MUX(CLK_TOP_APLL_I2S2_MCK, "apll_i2s2_mck_sel", apll_i2s2_mck_parents,
-+	    CLK_AUDDIV_0, 18, 1),
-+	MUX(CLK_TOP_APLL_I2S3_MCK, "apll_i2s3_mck_sel", apll_i2s3_mck_parents,
-+	    CLK_AUDDIV_0, 19, 1),
-+	MUX(CLK_TOP_APLL_I2S4_MCK, "apll_i2s4_mck_sel", apll_i2s4_mck_parents,
-+	    CLK_AUDDIV_0, 20, 1),
-+	MUX(CLK_TOP_APLL_I2S5_MCK, "apll_i2s5_mck_sel", apll_i2s5_mck_parents,
-+	    CLK_AUDDIV_0, 21, 1),
-+	MUX(CLK_TOP_APLL_I2S6_MCK, "apll_i2s6_mck_sel", apll_i2s6_mck_parents,
-+	    CLK_AUDDIV_0, 22, 1),
-+	MUX(CLK_TOP_APLL_I2S7_MCK, "apll_i2s7_mck_sel", apll_i2s7_mck_parents,
-+	    CLK_AUDDIV_0, 23, 1),
-+	MUX(CLK_TOP_APLL_I2S8_MCK, "apll_i2s8_mck_sel", apll_i2s8_mck_parents,
-+	    CLK_AUDDIV_0, 24, 1),
-+	MUX(CLK_TOP_APLL_I2S9_MCK, "apll_i2s9_mck_sel", apll_i2s9_mck_parents,
-+	    CLK_AUDDIV_0, 25, 1),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV0, "apll12_ck_div0", "apll_i2s0_mck_sel",
-+		 CLK_AUDDIV_0, 0, CLK_AUDDIV_2, 8, 0),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV1, "apll12_ck_div1", "apll_i2s1_mck_sel",
-+		 CLK_AUDDIV_0, 1, CLK_AUDDIV_2, 8, 8),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV2, "apll12_ck_div2", "apll_i2s2_mck_sel",
-+		 CLK_AUDDIV_0, 2, CLK_AUDDIV_2, 8, 16),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV3, "apll12_ck_div3", "apll_i2s3_mck_sel",
-+		 CLK_AUDDIV_0, 3, CLK_AUDDIV_2, 8, 24),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV4, "apll12_ck_div4", "apll_i2s4_mck_sel",
-+		 CLK_AUDDIV_0, 4, CLK_AUDDIV_3, 8, 0),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV5, "apll12_ck_div5", "apll_i2s5_mck_sel",
-+		 CLK_AUDDIV_0, 6, CLK_AUDDIV_3, 8, 16),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV6, "apll12_ck_div6", "apll_i2s6_mck_sel",
-+		 CLK_AUDDIV_0, 7, CLK_AUDDIV_3, 8, 24),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV7, "apll12_ck_div7", "apll_i2s7_mck_sel",
-+		 CLK_AUDDIV_0, 8, CLK_AUDDIV_4, 8, 0),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV8, "apll12_ck_div8", "apll_i2s8_mck_sel",
-+		 CLK_AUDDIV_0, 9, CLK_AUDDIV_4, 8, 8),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIV9, "apll12_ck_div9", "apll_i2s9_mck_sel",
-+		 CLK_AUDDIV_0, 10, CLK_AUDDIV_4, 8, 16),
-+	DIV_GATE(CLK_TOP_APLL12_CK_DIVB, "apll12_ck_divb", "apll12_ck_div4",
-+		 CLK_AUDDIV_0, 5, CLK_AUDDIV_3, 8, 8),
-+};
-+
-+static const struct mtk_clk_desc top_desc = {
-+	.factor_clks = top_divs,
-+	.num_factor_clks = ARRAY_SIZE(top_divs),
-+	.mux_clks = top_muxes,
-+	.num_mux_clks = ARRAY_SIZE(top_muxes),
-+	.composite_clks = top_composites,
-+	.num_composite_clks = ARRAY_SIZE(top_composites),
-+	.clk_lock = &mt6983_top_lock,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6983_top[] = {
-+	{ .compatible = "mediatek,mt6983-topckgen", .data = &top_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_top);
-+
-+static struct platform_driver clk_mt6983_top_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-top",
-+		.of_match_table = of_match_clk_mt6983_top,
-+	},
-+};
-+module_platform_driver(clk_mt6983_top_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 topckgen clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-vlpckgen.c b/drivers/clk/mediatek/clk-mt6983-vlpckgen.c
-new file mode 100644
-index 000000000000..042ea0f5c022
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-vlpckgen.c
-@@ -0,0 +1,247 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ *
-+ * Register layout from the MediaTek MT6983 vendor clock driver.
-+ */
-+
-+#include <dt-bindings/clock/mediatek,mt6983-clk.h>
-+#include <linux/clk-provider.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-mtk.h"
-+#include "clk-mux.h"
-+
-+#define VLP_CLK_CFG_UPDATE		0x0004
-+#define VLP_CLK_CFG_0			0x0008
-+#define VLP_CLK_CFG_0_SET		0x000c
-+#define VLP_CLK_CFG_0_CLR		0x0010
-+#define VLP_CLK_CFG_1			0x0014
-+#define VLP_CLK_CFG_1_SET		0x0018
-+#define VLP_CLK_CFG_1_CLR		0x001c
-+#define VLP_CLK_CFG_2			0x0020
-+#define VLP_CLK_CFG_2_SET		0x0024
-+#define VLP_CLK_CFG_2_CLR		0x0028
-+#define VLP_CLK_CFG_3			0x002c
-+#define VLP_CLK_CFG_3_SET		0x0030
-+#define VLP_CLK_CFG_3_CLR		0x0034
-+
-+static const char * const apxgpt66m_bclk_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+};
-+
-+static const char * const dxcc_vlp_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d4_d4",
-+	"mainpll_d4_d8",
-+	"osc_d10",
-+};
-+
-+static const char * const scp_parents[] = {
-+	"clk26m",
-+	"univpll_d4",
-+	"univpll_d3",
-+	"mainpll_d3",
-+	"univpll_d6",
-+	"apll1",
-+	"mainpll_d4",
-+	"mainpll_d7",
-+	"osc_d10",
-+};
-+
-+static const char * const vlp_pwrap_ulposc_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"osc_d7",
-+	"osc_d8",
-+	"osc_d16",
-+	"mainpll_d7_d8",
-+};
-+
-+static const char * const vlp_spmi_p_mst_parents[] = {
-+	"clk26m",
-+	"clk13m",
-+	"osc_d8",
-+	"osc_d10",
-+	"osc_d16",
-+	"osc_d7",
-+	"clk32k",
-+	"mainpll_d7_d8",
-+	"mainpll_d6_d8",
-+	"mainpll_d5_d8",
-+};
-+
-+static const char * const vlp_spmi_m_mst_parents[] = {
-+	"clk26m",
-+	"clk13m",
-+	"osc_d8",
-+	"osc_d10",
-+	"osc_d16",
-+	"osc_d7",
-+	"clk32k",
-+	"mainpll_d7_d8",
-+	"mainpll_d6_d8",
-+	"mainpll_d5_d8",
-+};
-+
-+static const char * const dvfsrc_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+};
-+
-+static const char * const pwm_vlp_parents[] = {
-+	"clk26m",
-+	"osc_d4",
-+	"clk32k",
-+	"osc_d10",
-+	"mainpll_d4_d8",
-+};
-+
-+static const char * const axi_vlp_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"osc_d2",
-+	"mainpll_d7_d4",
-+	"mainpll_d7_d2",
-+};
-+
-+static const char * const dbgao_26m_parents[] = {
-+	"osc_d10",
-+	"clk26m",
-+};
-+
-+static const char * const systimer_26m_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+};
-+
-+static const char * const sspm_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"mainpll_d5_d2",
-+	"mainpll_d9",
-+	"ulposc",
-+	"mainpll_d4_d2",
-+	"mainpll_d7",
-+};
-+
-+static const char * const sspm_f26m_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+};
-+
-+static const char * const apeint_66m_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"osc_d4",
-+};
-+
-+static const char * const srck_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+};
-+
-+static const char * const sramrc_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+};
-+
-+static const struct mtk_mux vlp_muxes[] = {
-+	MUX_GATE_CLR_SET_UPD(CLK_VLP_APXGPT66M_BCLK, "apxgpt66m_bclk_sel",
-+			     apxgpt66m_bclk_parents, VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET,
-+			     VLP_CLK_CFG_0_CLR, 16, 1, 23, VLP_CLK_CFG_UPDATE, 2),
-+	/* crypto engine, used by the secure world */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_DXCC_VLP, "dxcc_vlp_sel",
-+				   dxcc_vlp_parents, VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET,
-+				   VLP_CLK_CFG_0_CLR, 24, 3, 31, VLP_CLK_CFG_UPDATE, 3,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* SCP co-processor */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SCP, "scp_sel", scp_parents,
-+				   VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET, VLP_CLK_CFG_0_CLR, 0, 4, 7,
-+				   VLP_CLK_CFG_UPDATE, 0, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* PMIF, also used by the co-processors */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_PWRAP_ULPOSC, "vlp_pwrap_ulposc_sel",
-+				   vlp_pwrap_ulposc_parents, VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET,
-+				   VLP_CLK_CFG_0_CLR, 8, 3, 15, VLP_CLK_CFG_UPDATE, 1,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* SPMI, also used by the co-processors */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SPMI_P_MST, "vlp_spmi_p_mst_sel",
-+				   vlp_spmi_p_mst_parents, VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET,
-+				   VLP_CLK_CFG_1_CLR, 0, 4, 7, VLP_CLK_CFG_UPDATE, 4,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* SPMI, also used by the co-processors */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SPMI_M_MST, "vlp_spmi_m_mst_sel",
-+				   vlp_spmi_m_mst_parents, VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET,
-+				   VLP_CLK_CFG_1_CLR, 8, 4, 15, VLP_CLK_CFG_UPDATE, 5,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* DVFS resource controller, not handled by Linux */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_DVFSRC, "dvfsrc_sel", dvfsrc_parents,
-+				   VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 16, 1, 23,
-+				   VLP_CLK_CFG_UPDATE, 6, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_VLP_PWM_VLP, "pwm_vlp_sel", pwm_vlp_parents,
-+			     VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 24, 3, 31,
-+			     VLP_CLK_CFG_UPDATE, 7),
-+	/* always-on bus */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_AXI_VLP, "axi_vlp_sel",
-+				   axi_vlp_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
-+				   VLP_CLK_CFG_2_CLR, 0, 3, 7, VLP_CLK_CFG_UPDATE, 8,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	MUX_GATE_CLR_SET_UPD(CLK_VLP_DBGAO_26M, "dbgao_26m_sel",
-+			     dbgao_26m_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
-+			     VLP_CLK_CFG_2_CLR, 8, 1, 15, VLP_CLK_CFG_UPDATE, 9),
-+	/* system timer (arch timer) */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SYSTIMER_26M, "systimer_26m_sel",
-+				   systimer_26m_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
-+				   VLP_CLK_CFG_2_CLR, 16, 1, 23, VLP_CLK_CFG_UPDATE, 10,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* SSPM co-processor */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SSPM, "sspm_sel", sspm_parents,
-+				   VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET, VLP_CLK_CFG_2_CLR, 24, 3, 31,
-+				   VLP_CLK_CFG_UPDATE, 11, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* SSPM co-processor */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SSPM_F26M, "sspm_f26m_sel",
-+				   sspm_f26m_parents, VLP_CLK_CFG_3, VLP_CLK_CFG_3_SET,
-+				   VLP_CLK_CFG_3_CLR, 0, 1, 7, VLP_CLK_CFG_UPDATE, 12,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* EINT controller, which takes no clock in its binding */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_APEINT_66M, "apeint_66m_sel",
-+				   apeint_66m_parents, VLP_CLK_CFG_3, VLP_CLK_CFG_3_SET,
-+				   VLP_CLK_CFG_3_CLR, 8, 2, 15, VLP_CLK_CFG_UPDATE, 13,
-+				   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* clock and SRAM resource control */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SRCK, "srck_sel", srck_parents,
-+				   VLP_CLK_CFG_3, VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR, 16, 1, 23,
-+				   VLP_CLK_CFG_UPDATE, 14, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+	/* clock and SRAM resource control */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SRAMRC, "sramrc_sel", sramrc_parents,
-+				   VLP_CLK_CFG_3, VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR, 24, 1, 31,
-+				   VLP_CLK_CFG_UPDATE, 15, CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
-+};
-+
-+static const struct mtk_clk_desc vlp_desc = {
-+	.mux_clks = vlp_muxes,
-+	.num_mux_clks = ARRAY_SIZE(vlp_muxes),
-+};
-+
-+static const struct of_device_id of_match_clk_mt6983_vlp[] = {
-+	{ .compatible = "mediatek,mt6983-vlpckgen", .data = &vlp_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_vlp);
-+
-+static struct platform_driver clk_mt6983_vlp_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-vlp",
-+		.of_match_table = of_match_clk_mt6983_vlp,
-+	},
-+};
-+module_platform_driver(clk_mt6983_vlp_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 vlpckgen clocks driver");
++MODULE_DESCRIPTION("MediaTek MT6983 video encoder clocks");
 +MODULE_LICENSE("GPL");
 
 -- 
