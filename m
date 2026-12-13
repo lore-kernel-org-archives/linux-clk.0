@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199724;
-	b=MAnl6KawFQpjfvW5sS7ywoqNX5312KgywHxf5vkSgBT0PGteCf8dkSDlYD8kmUdH1K9r
-	 2+b+ZuWB+B1j9wkTW319ZcYoVv0ohZfNuSEIkKOTv/g6ju2QpbujBm8eo/vPslb195Qfp
-	 9YrjREXN4yabLalMxTsIo4Mp+Ni3uwACOyFnAJDLTaDBSm8MVsLDMHkEfWEHMbd3ljkVM
-	 pXKuD/myok4x0ESJiB+GOZF1KSrLmtUcapr+5hGUQqF/YcdUbSiD/Kt5pAD+NW6yUNnUX
-	 oaJ2lrezN9M2MWinCCAeyi0gwEF+1tORDoBTtmsb+S9TKkt83Sc5QaL2vB3SoAWXa9g==
+	t=1797200341;
+	b=L9JekmIxRQCRgUlB0dvAhxfaHkKpvYI3jUfyjDGTl6vND7ol+27aABn6WHdH/78c2fje
+	 zdNwaEbtq747rIY9m7bGF5sx0u3kkHWjp3IH23DXqGbBdeYCxIto55dVF0seJtXvJVs/H
+	 nSmrKpDsrCocjOfY81Gm01UmRxqd5fCTjfhSbwxhStuC0UNC+6/ZpEDZm98d2lYvLB93H
+	 z5cAGJx8pFQXI3xwkTKDPG2o1qnghktFBYSMw01gAAN4Ws/ghbkxEssBWsDhCVEKbxl42
+	 FCmHobakVF355XFQ6+56mq9LGcY7hP+LsFDnsRwQmWNo1r1AE883VTIPRGAHgAxRfMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199724;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/BIFKuk0qf74wOKAhpxIIigpWLmmCmtvRpc9BRNoa/I=;
-	b=kVNdVtR1O6Ii1nKrTUYoGGsC7BL7X5fhIahKy40PHPSEazMElLECHKm7Apydp0bHs0i5
-	 vvlRoUqcnBAzeciW7+YGhnfViSMfwhnVyhljOA0O9djAYyq5j0/3ZauNXbKPKDwezdB3r
-	 DMEFifqjWR3ghfmutIERsZoH1AmxIv1Y2dBJdCIBAlTvtvV6NLXGUP9eMUim5ZG+KTgAN
-	 t8xxDsFWMjXXC+WjuaWxBV7a4diAYVMFpGWuo+y2Yj2L4GFodvAkRbunAVCNmDEKYqOWo
-	 SCP9lY+DOt/YL+V7YoPbC9g1sUUNn0vAp7FLaixOz9KdwjqClNLXDjKZLgT/EYbWDFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200341;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pFO3fdhUVwcDxsUKOFVC6UnFUYfVGukdnT0ngxolssY=;
+	b=cmAAbSA4ByJPSyoBx09LFFFkjFlOICYuDl5jm/e8wdSMfAPjBlaTQ7IKhcXOJOxVSfvc
+	 A42vp3Kd0DgrlPMxpWrVupe0uBFJkfd5ysxvOA/559iDy8e7HRPtraSaLGk97+R4LcObK
+	 +SUpRRefisX5waj6RX2DJIjZez0gRu/eIBIiDL55srcQVHkmIqZp1COK9pc+Lc8VDa2yH
+	 pYg19caDpxbNbIGxfiMv4GoHj9+ELWQZh2wl9+CAeztAhK7nPujat3uKyV1nnCZDZ0Umy
+	 TylTo82jj7wmr2R9VKxrjA6AW7SFaPLqazAT2ieAxbC0kYxGwjqQBIGvx9O4PRg8/mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=blek+y+b;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKCEuiGe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C27E606A33C;
-	Sun, 13 Dec 2026 22:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C27E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69EA606A32F
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 22:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=blek+y+b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/B
-	IFKuk0qf74wOKAhpxIIigpWLmmCmtvRpc9BRNoa/I=; b=blek+y+byCJuUY0ESn
-	N2cJnB7XngC5cRyGnOF8uCDHWyGyqRu0JePrkiOji2NtWkE/Q8pp637EXaUmqsl/
-	eAbXiLo1TX4x9sIsazOxUp3vNNMosetp3eKpotEqzXg445P676tfltRSd9h6ZwHe
-	cnL4jrlZQouvxcZkO0Y8lh1qA=
-Received: from localhost (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgAHhDpXFx9rd4gmLw--.48247S2;
-	Mon, 14 Dec 2026 06:08:23 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	sboyd@kernel.org
-Cc: abelvesa@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v3] clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
-Date: Mon, 14 Dec 2026 06:08:22 +0800
-Message-ID: <20261213220822.14035-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKCEuiGe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74BBB1F00936;
+	Sun, 13 Dec 2026 22:19:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200340;
+	bh=pFO3fdhUVwcDxsUKOFVC6UnFUYfVGukdnT0ngxolssY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mKCEuiGeOB8QkrDYujnDP1kGd9Lnb3+o5464plecFnCpZX7I54zcaNbtGP6WEEeEX
+	 667j1XkBbmQ8pp3WsEl7q7RMr58n5gZuR5D1AiYWS+Yyg8jrQBG6Wmy5jxiz7HLeb3
+	 RI1kmsYuO3XbCuEsjSCt9KexK7or34U5e+XYbFF5ZbKnof//R8+MrgQ/ZqOSiPQ5cN
+	 z2S5/cJpgsemecPwzqh8li+84apwzUp5/Lqxe6onIxXmB8WY0FafZmZ4509jAJ2j5a
+	 eIN9AR99yfLS4DpRFkVfl7fyr9ZFqoKGrQGvU9j5aTS9AkXCbL2y3nQ0hhFhXF9B/5
+	 bmUAw32ub75Ng==
+Message-ID: <sashiko-outbox-267348@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clk: skip used clocks before enabling their parents
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yong Zhang" <zy349931@163.com>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261213220818.13944-1-zy349931@163.com>
+References: <20261213220818.13944-1-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,79 +59,115 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgAHhDpXFx9rd4gmLw--.48247S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCryrGrykWr4fXw1UCFyUZFb_yoW5Xr18pr
-	WxGFn8JFW0q3Wa9FnrJF1DGFWrGrZ8JFWUKFnrGw4fAasrWFy2grn2ka18CFWUKF4kJrWI
-	grZFgFZ3Jw1DuFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRH5diUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hh+g2sfF1gvzQAA3W
+Date: Sun, 13 Dec 2026 22:19:00 +0000
 
-The byte and pixel RCGs use clk_byte2_ops and clk_pixel_ops, whose
-set_rate always waits for the hardware update bit.  That update cannot
-complete while the DSI PHY clock, the RCG parent, is off:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: clk_disable_unused_subtree() wakes parents of non-gating
+  unused clocks
+- [Low] clk: commit message contradicts diff and omits error-handling
+  change
+- [Low] clk: missing Fixes trailer for commit a4b3518d146f
+--
 
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
+commit 92b46247293b30ed41bcf914b54f7be52529718a
+Author: Yong Zhang <zy349931@163.com>
 
-Mark the four RCGs with CLK_OPS_PARENT_ENABLE so the parent is enabled
-around rate changes, following the sm8750 fix (commit 0acf9e65a47d),
-and with CLK_IGNORE_UNUSED so that clk_disable_unused() leaves them and
-their PLLs alone when the display driver has not taken over yet.
+> clk: skip used clocks before enabling their parents
+>
+> clk_disable_unused_subtree() enables the parent of every clock with
+> CLK_OPS_PARENT_ENABLE before it looks at the clock itself.  That wakes up
+> parents of clocks that are still in use or that are explicitly ignored,
+> which is not needed: those clocks are not touched at all.
+>
+> Move the software checks before the parent handling, so that only clocks
+> that will really be looked at bring their parents up.  Clocks that are
+> off in hardware are still handled as before.
+>
+> This matters for platforms whose unused clocks have parents that cannot
+> be prepared at late_init, such as a DSI PHY PLL that has not been
+> powered yet.
+>
+> Signed-off-by: Yong Zhang <zy349931@163.com>
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the messages are gone, no PLL
-lock failure occurs, and the display keeps working.
+[Severity: Low]
+Does the commit message accurately describe what this patch changes?
 
-Fixes: 90114ca11476 ("clk: qcom: add SM8550 DISPCC driver")
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/clk/qcom/dispcc-sm8550.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+When core->enable_count is nonzero, clk_core_prepare() and clk_core_enable()
+have already prepared and enabled core->parent, so the old code only
+incremented refcounts rather than waking disabled parents of in-use clocks.
 
-diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
-index 030fc7ef1..cc668097a 100644
---- a/drivers/clk/qcom/dispcc-sm8550.c
-+++ b/drivers/clk/qcom/dispcc-sm8550.c
-@@ -308,7 +308,8 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src = {
- 		.name = "disp_cc_mdss_byte0_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_byte2_ops,
- 	},
- };
-@@ -323,7 +324,8 @@ static struct clk_rcg2 disp_cc_mdss_byte1_clk_src = {
- 		.name = "disp_cc_mdss_byte1_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_byte2_ops,
- 	},
- };
-@@ -636,7 +638,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk0_clk_src = {
- 		.name = "disp_cc_mdss_pclk0_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_pixel_ops,
- 	},
- };
-@@ -651,7 +654,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk1_clk_src = {
- 		.name = "disp_cc_mdss_pclk1_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
-+			 CLK_IGNORE_UNUSED,
- 		.ops = &clk_pixel_ops,
- 	},
- };
--- 
-2.56.1
+Also, the patch only skips clocks with core->enable_count or
+CLK_IGNORE_UNUSED, so unused clocks without CLK_IGNORE_UNUSED still call
+clk_core_prepare_enable(core->parent) on an unpowered parent.
 
+Finally, the diff starts returning early when
+clk_core_prepare_enable(core->parent) fails, avoiding an unbalanced
+clk_core_disable_unprepare(core->parent), which is not mentioned here.
+
+[Severity: Low]
+This fixes the unconditional parent prepare/enable and unbalanced
+disable/unprepare on failure in clk_disable_unused_subtree().  Should this
+include:
+
+  Fixes: a4b3518d146f ("clk: core: support clocks which requires parents en=
+able (part 1)")
+
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 4f63967250573..3af01ab4981dd 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -1541,29 +1541,42 @@ static void __init clk_disable_unused_subtree(str=
+uct clk_core *core)
+[ ... ]
+> +	if (core->enable_count || (core->flags & CLK_IGNORE_UNUSED)) {
+> +		clk_enable_unlock(flags);
+> +		return;
+> +	}
+> +
+> +	clk_enable_unlock(flags);
+> +
+> +	if (core->flags & CLK_OPS_PARENT_ENABLE) {
+> +		if (clk_core_prepare_enable(core->parent))
+> +			return;
+> +
+> +		parent_on =3D true;
+> +	}
+> +
+> +	flags =3D clk_enable_lock();
+> +
+> +	if (!core->enable_count && clk_core_is_enabled(core)) {
+> +		/*
+> +		 * some gate clocks have special needs during the
+> +		 * disable-unused sequence.  call .disable_unused if
+> +		 * available, otherwise fall back to .disable
+> +		 */
+>  		trace_clk_disable(core);
+>  		if (core->ops->disable_unused)
+>  			core->ops->disable_unused(core->hw);
+>  		else if (core->ops->disable)
+>  			core->ops->disable(core->hw);
+
+[Severity: Medium]
+Should this early return also skip clocks without .is_enabled or without
+.disable_unused and .disable?
+
+When core->ops->is_enabled is NULL, clk_core_is_enabled() returns
+core->enable_count, which is already zero here, so the disable block never
+runs after waking core->parent.  When both .disable_unused and .disable are
+NULL, the block performs no hardware gate disable at all.
+
+For example, Qualcomm DSI clock sources like disp_cc_mdss_pclk0_clk_src
+(using clk_pixel_ops) set CLK_OPS_PARENT_ENABLE without CLK_IGNORE_UNUSED
+and have no disable callbacks, so clk_disable_unused_subtree() still calls
+clk_core_prepare_enable(core->parent) on an unpowered DSI PHY PLL.
+
+That invokes dsi_pll_7nm_vco_prepare() at late_initcall_sync, writing
+unpowered PHY registers and polling PLL lock, or resetting a PLL left on by
+the bootloader.  Checking !core->ops->is_enabled ||
+(!core->ops->disable_unused && !core->ops->disable) before enabling
+core->parent avoids these unnecessary parent wakeups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213220818.1394=
+4-1-zy349931@163.com?part=3D1
