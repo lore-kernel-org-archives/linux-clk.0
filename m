@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797195762;
-	b=QaDm6YrObgKpLOP3JRosDvhXxAvUPj/awkUp48adhxdyDxfHBW9w6MUHIGGKRoMzQxgi
-	 PIhFQUw+uTjw4j2H0BYbmcKx0RFCTmd8/sTzfgkq2r7BnzaiVowrk84i7+1LKIfJFhOZQ
-	 7kRA01yaeIlLDM+h5eSV8Nw4tp1YX6Ss98pwL2BAgxlE4Hm22tVL4MpTlmjX699c4djXP
-	 fVnuYQONRq1m6ngyWRFLpJl1JDnpI2OOlfP+Qz1J6QMR9w8jyVqKF+qhbPuIcfGPkrvD0
-	 AlyJwPOa9cyuKasfZcHdOZ1+LjahNSzEd5HmEAOG9DwLHeMNmjhM5NbQjxn4CUZ/qDQ==
+	t=1797195764;
+	b=cWc8tWrcuj/8whJeHVzuc/10ttgRHdwBr/NpCXKNLk0YoWj4m80s59pqAHLr/HV2cDAu
+	 pIKfAIMcFq4qOwamubT9sNSEc9b+AZuWtBM5YL1ndXslFSXVAPLRa25fOOTfZze1dk+Xe
+	 x0kBxt5NQZhz/pP5+5p1emWdWsBHkBWl+1m2ITnw21YfRytlwkeKUUuWZaRXyY1u+xXOm
+	 NtEiEYgs9l1tEGtC24yxBXcLLgCEzcEXv86LEHTQTWdPPOSUVI+TWq0eHz2pUD/URebf+
+	 BXrSEv4tRTx2FDZCqi5qlsPRoHo17zIDsrY3tRBZ77H+aJzgyLkRof8DZlcznDFWgqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797195762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797195764;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=nrk0TYG19fk6D+VY4Orh3jKsypDBtEkh/nBjCKiB0Ns=;
-	b=vzlH3O1LOncTghEDMJdDi6OZPemFNU6kYhO614Q/9m7ko/UyYyhYZvxy346QXbAHUG4k
-	 QrJrgONMcEJWBGcB5NEBJ+BcfbndxdHibts7pVJv3MgYXNEav6kwq7HJH0UOt0HT2L80Q
-	 8PVodobPgVKwbYkcPymZWBuQJb58l3TptH8ClsbhPM4K+WBYLj7YVDJ/smWge5VWMdGn4
-	 WZIInQJHlY/di2rCOYGv05aRKJGeg+2+8aJc1+S0ImyOQ38cWAWSUhLetEN3iAL3+e/qF
-	 34f/PL90+tsWTV79lSdumbKINK37ipOGn5Omp4osibu7UuFBVDIubiSeMmDVVeTu+VQ==
+	bh=2wmpsg8/fjlRIS3DYOWUpZ1eszHpQCMiAhcArWqzyHo=;
+	b=p5mNqkfqeaNcVf8riHKcYYudo7W5mBQibyWyofxfh6U45l/RZ9pNgv/NnEMcE6bYjL/r
+	 ODopdWDL4BDQc9awf21yfs8vDjra6bMBNrc+/YIWe0yvGFSchK276bDWDZYu/j+mU/X/Z
+	 hfUTWEE/RvHieXQD3Aqt2z1wi+J8uCsT/3gmc+FwZvqK5+TCEXkio+JVpucSlJ+U/puJJ
+	 U05SjlOwc/x7gq3yA+FsXEjp77O3QWQCQp8SwXesj1vhLr8oAwJUOCnZUOhZjDdIlZdNB
+	 Ysj/G0NbH2dvtWzGVS2gIIpTAS2I0ZJPlARloW/dlLIOdO09vA0M1tUyyuZJWRUfQ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=b+Zr1Tvr;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LLDjC4QF;
 	arc=none smtp.remote-ip=117.135.210.4
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB51606A68C;
-	Sun, 13 Dec 2026 21:02:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB51606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AC4606A69A;
+	Sun, 13 Dec 2026 21:02:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AC4606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=b+Zr1Tvr
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LLDjC4QF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=nr
-	k0TYG19fk6D+VY4Orh3jKsypDBtEkh/nBjCKiB0Ns=; b=b+Zr1Tvr16FGtt7vKm
-	GuGBqF1zWVri4BQXFUGpgQLRMWrsUYyvacp4ktPc+NN/xeM0hr/IrgFxUh6+ZjoH
-	PxFDqjHJD3f+kZEL2CbedGvrwedOUNqSHDdeaoMzZBBISeUgKezdaPOSp+wTcvoN
-	Bn4LJ7NKX4MM1rtcijlBm5LsE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2w
+	mpsg8/fjlRIS3DYOWUpZ1eszHpQCMiAhcArWqzyHo=; b=LLDjC4QFhxg1P7IrfL
+	NMuiBZMjeut0cfzKAhW/+5Uqrg6B2d+7Idjh3fvqyKqGu1bwuj5xrw3z0JrgssGX
+	hOyOT3c3UQdcJotjBr0I0fmAgyP1McgqI3wryNDfO2Bpb6N3IlnEy19CbGGjfrf4
+	XgHQv/+mKr+MBwV3JXzK4Zcn8=
 Received: from localhost (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgB3VqXdBx9r14VsLg--.21057S2;
-	Mon, 14 Dec 2026 05:02:22 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgC3_HjhBx9rx0a2KQ--.54449S2;
+	Mon, 14 Dec 2026 05:02:26 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: sboyd@kernel.org,
+To: andersson@kernel.org,
+	sboyd@kernel.org
+Cc: abelvesa@kernel.org,
 	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Cc: linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: Re: [PATCH v2] clk: don't power up the parents of unused, disabled clocks
-Date: Mon, 14 Dec 2026 05:02:20 +0800
-Message-ID: <20261213210220.26543-1-zy349931@163.com>
+Subject: Re: [PATCH] clk: qcom: clk-rcg2: park the no-init-park RCGs when they are unused
+Date: Mon, 14 Dec 2026 05:02:24 +0800
+Message-ID: <20261213210224.26608-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-267181@kernel.org>
-References: <sashiko-outbox-267181@kernel.org>
+In-Reply-To: <sashiko-outbox-267240@kernel.org>
+References: 
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -66,22 +68,23 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgB3VqXdBx9r14VsLg--.21057S2
+X-CM-TRANSID:PCgvCgC3_HjhBx9rx0a2KQ--.54449S2
 X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUjrcTUUUUU
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6h6boGsfB96ZrwAA3U
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUUT5dDUUUU
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QKcoWsfB+KRsAAA3m
 
 Hi,
 
-You are right: clk_core_is_enabled() already short-circuits on the parent
-state for CLK_OPS_PARENT_ENABLE clocks, so checking it before enabling the
-parent can hide clocks that are still enabled in hardware.
+You are right on all three points: wiring .is_enabled to
+clk_rcg2_is_enabled() breaks the invariant between clk_hw_is_enabled(),
+parked_cfg and the live CFG_REG, and parking again from .disable_unused
+can clobber the configuration a consumer asked for.  The late_init
+ordering with branch feedback makes it worse, not better.
 
-I withdraw this patch.  The problem it was working around no longer exists
-in the series: the DISPCC byte and pixel RCGs are not marked
-CLK_OPS_PARENT_ENABLE anymore, and the DSI driver prepares the PHY PLLs
-itself around the mux update, so clk_disable_unused() no longer has to
-touch the PLLs.
+I withdraw this patch.  Parking cannot be added to this ops without
+reworking the shared RCG state machine, and parking at registration is
+what these clocks must not do.  The preceding patch keeps the part that
+can be fixed safely: the force enable bit is cleared.
 
 Yong
 
