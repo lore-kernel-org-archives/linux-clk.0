@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189319;
-	b=zGwBFubCC+G0/MUZiCCyCrHyiwE2D0HgAZg3kuD5MH0AEcTXaPesUtcwhSvTE7Yb/bQn
-	 ZaaZwoN0pzD1AYXnJXXW/y5E5II3yL0hwu7Birkz1GzpeVHORS3qIyNcjaE4/ymUJeiPn
-	 wKPPvwj1D/GMCJxXk2qSuP9IXqUE7gIgCgrEiALIn3H5LGZ3cjZ9RNN6uD7rcq67C/+Hw
-	 d1X/jpZj4wBP1E74cTOoaCcx2hDlMPW0ujt2z3hUeuODnZZKSWI1tGrjpw87xtmdOZtom
-	 HbE+deiiPEPbz6B4lPtCLZbcFHAVX82YJe4pp+6raPiKfFQXtuLOMHjXORRcwRUu2Ew==
+	t=1797189809;
+	b=qItIv98sUfbQCoAqi/RwE1HiWptHtFLcdEdWnINNWpBuqtu05rO7yyCv8J5sr0i+1w4H
+	 hsJPaRGm+OWswuyDyvAMLc5drNiHvwWr6hETElmMK1OUSEW/mjHlH6ydzndxPKvDbC1LS
+	 I609mkKSKbsxJxaAlYbEnbqdQrgoHYyx0JdQ1UOxbn3Qs4ZULH1ZVKUrQGPNB3JWBEC1m
+	 kTeqPezYM30iEDeG6JcMI1UlaEQs6An6HR9K2ATBkQeD53CbFXwbXDiftDso9P9uaMLpR
+	 wL39be/UVKyn4tps3ho8Nb0WbjfqLgNvdNkdUwHjYCTeU2tvBl6yXIwX+9r6r4EnFoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189319;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=eR/Q2CxTFBk+xdT1d91Z9MCIumk9Tiq7NyFityIsPEk=;
-	b=2aAiCBh+ilCTsr201NLyWF03AuHySlLvSLL7v41MEuRFURsCm4iPQD8QoYOVJ5reZKBX
-	 gQsR8xC1Ne0P0elLQm8nK2KiwCMzs9rc3qKhAhFpTWOcmLMErvhF7GdGogHfSuy7oL0rb
-	 pIbhWKvZvFZ95gV0vJDJs5OeK/95l2fUgt1zXdq9CSQqN5HHMRZMFY91tRArI7YSqULFL
-	 IURr38RkJZb17KQEPktxtc96Kzi9yntS+s4Z6mfe3+W+eCfg41fanAUP03A3qbFb/l0se
-	 lr5Qd+muQxcNxydhbADvwHTKGwv02vAbQu8LjSqb41D1MkLLMbDPDLrOStsWUIkjJMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189809;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=38JvpJl+eijE+U6ABUTSgYqB0RmodiSht8AWITdy5uA=;
+	b=1G6TE55CF5AcvtvJkmMRRfoOidm9Mnern8JcNsR3ZtxstnKe1a4hkzrpK7H/mWlvGJnZ
+	 zgpKoxZ71ErcJ4VaqPud/GW8nR1T9uFSF+d5bTMbUaCrfH36LasJHvM/fy6Z4LqHBupjS
+	 mILPRi7j5UdwEVmg/yVtfoWAQgEfUN9JEZBmrpYWhD4rLip7BVaVzCNHtLN8cC84YmNeV
+	 yxn8MqNyN/FrclFEkXdeI+yMNnW3ILGHC8W7P0nEZAc7bF87nOAGavHI0O3eGNpaf+Sgd
+	 Dg88Slxq4KQoH2kXo6YDZDevSqya8+kLcixUPjfMI7oZFVr1IW6Dsl/tAcx1R3tj7cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cKcGkORM;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwZsz9Pr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4DC606A685;
-	Sun, 13 Dec 2026 19:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4DC606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027BE606A31D
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 19:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cKcGkORM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eR
-	/Q2CxTFBk+xdT1d91Z9MCIumk9Tiq7NyFityIsPEk=; b=cKcGkORMn9dimiBj2q
-	ilwrtluXFx3LWWbmTTBDJTm/Ez9ayvRRFH0L0r6BZn+ldnbrisMfBdt9d3IP3nQK
-	KHacVqzYyrwEv/wotMZJMzXVs/4UZAZrvTTHWlBysRLu8EsSD1fEaa5gEco8dLRn
-	2HZKV+k8jbF9FQlLfWXAlaDy4=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3dwK07h5rtD_6Og--.56906S2;
-	Mon, 14 Dec 2026 03:15:01 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	sboyd@kernel.org
-Cc: abelvesa@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] clk: qcom: clk-rcg2: clear the force enable bit when not parking
-Date: Mon, 14 Dec 2026 03:14:59 +0800
-Message-ID: <20261213191459.29134-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwZsz9Pr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7469C1F00936;
+	Sun, 13 Dec 2026 19:23:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797189808;
+	bh=38JvpJl+eijE+U6ABUTSgYqB0RmodiSht8AWITdy5uA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TwZsz9PrH92sPdoPcD0bZsM8JIWyTZe27CihVQxpzbyCZ7hZbwJ0YL8mF3Y5MfcGv
+	 mTUnhJRrr5DzXteZIrce3lJFL9CUoUJeFAEFypR1nv+YBbLJhqaOW5gdM/KMODjBCy
+	 194xxjDLYcgK/SWp3DSsU2Kea/W06BAIzrqIkg8BveovyLNE3rZgep8iPptYVKqovY
+	 z+zrsJY9y9oktT5OtF4P+Hcx1qvQkFYVuZDJMYPkCuOQG2MOn7rGs3RCHn4yEcRzj7
+	 6fw0PqRE4cTsM/2Bu5zeo5xv66quIv+zhi8mWpJkTdvxYh0Wcm1XV2lQJSTcFKOIBc
+	 BKcaMB0KccxGQ==
+Message-ID: <sashiko-outbox-267181@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] clk: don't power up the parents of unused, disabled
+ clocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yong Zhang" <zy349931@163.com>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261213191457.29051-1-zy349931@163.com>
+References: <20261213191457.29051-1-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,68 +60,103 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3dwK07h5rtD_6Og--.56906S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFWxur17uw1fXF1fKFWkCrg_yoW8trWkpF
-	W2va45GF4vgr4a9F17KFyUKFyYgw4ktFZxGFZ7Wa4jvwn8CF17tF18KasYkas8Ww1kZFWY
-	q3y5XFW8GFn8CFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pELvtLUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hVLUGse7rX1SQAA32
+Date: Sun, 13 Dec 2026 19:23:28 +0000
 
-clk_rcg2_shared_no_init_park() only caches the configuration register, so
-an RCG that the bootloader left force enabled stays force enabled.  The
-force enable bit is only meant to be set while the RCG is parked or while
-its parent is being switched; while it is set, the RCG keeps running with
-all of its branches off, and the clock framework can then turn off the
-parent PLL, which wedges the GDSC that owns the RCG.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] clk: clk_disable_unused_subtree() skips unused
+  CLK_OPS_PARENT_ENABLE clocks
+--
 
-Clear the bit while caching the configuration, without parking the clock,
-so the rate is still left unchanged at registration time.
+commit 4a361f6f9340a36c44ae77aa2a6fdc9fda29111f
+Author: Yong Zhang <zy349931@163.com>
 
-Tested on the Xiaomi Pad 6S Pro (sm8550) with the msm driver built in:
-both clocks that use these ops (gcc_usb30_prim_master_clk_src and
-disp_cc_mdss_mdp_clk_src) are registered successfully and the display
-works.  The bootloader does not leave the force enable bit set on this
-board, so the change is defensive there.
+clk: don't power up the parents of unused, disabled clocks
 
-Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/clk/qcom/clk-rcg2.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+This commit moves the clk_core_is_enabled() check in
+clk_disable_unused_subtree() ahead of clk_core_prepare_enable(core->parent)
+so that already-disabled unused clocks do not enable their parents, and
+skips disabling the clock if preparing or enabling the parent fails.
 
-diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
-index c44c51d86..bdeeea09e 100644
---- a/drivers/clk/qcom/clk-rcg2.c
-+++ b/drivers/clk/qcom/clk-rcg2.c
-@@ -1563,13 +1563,25 @@ EXPORT_SYMBOL_GPL(clk_rcg2_shared_ops);
- static int clk_rcg2_shared_no_init_park(struct clk_hw *hw)
- {
- 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
-+	int ret;
- 
- 	/*
- 	 * Read the config register so that the parent is properly mapped at
- 	 * registration time.
- 	 */
--	return regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
--			   &rcg->parked_cfg);
-+	ret = regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
-+			  &rcg->parked_cfg);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The force enable bit is only meant to be set while the RCG is
-+	 * parked or its parent is being switched, so drop whatever the
-+	 * bootloader left behind.  A force enabled RCG keeps running with
-+	 * all its branches off, and the clock framework can then turn off
-+	 * the parent PLL and wedge the GDSC that owns the RCG.
-+	 */
-+	return clk_rcg2_clear_force_enable(hw);
- }
- 
- const struct clk_ops clk_rcg2_shared_floor_ops = {
--- 
-2.56.1
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 4f63967250573..de2ff02cc8035 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -1541,29 +1541,45 @@ static void __init clk_disable_unused_subtree(str=
+uct clk_core *core)
+>  {
+>  	struct clk_core *child;
+>  	unsigned long flags;
+> +	bool enabled;
+> =20
+>  	lockdep_assert_held(&prepare_lock);
+> =20
+>  	hlist_for_each_entry(child, &core->children, child_node)
+>  		clk_disable_unused_subtree(child);
+> =20
+> -	if (core->flags & CLK_OPS_PARENT_ENABLE)
+> -		clk_core_prepare_enable(core->parent);
+> -
+>  	flags =3D clk_enable_lock();
+> =20
+> -	if (core->enable_count)
+> -		goto unlock_out;
+> -
+> -	if (core->flags & CLK_IGNORE_UNUSED)
+> -		goto unlock_out;
+> -
+>  	/*
+> -	 * some gate clocks have special needs during the disable-unused
+> -	 * sequence.  call .disable_unused if available, otherwise fall
+> -	 * back to .disable
+> +	 * The parents are only needed for the gate operation below, so a
+> +	 * clock that is unused and already disabled must not wake them up.
+>  	 */
+> -	if (clk_core_is_enabled(core)) {
+> +	enabled =3D !core->enable_count &&
+> +		  !(core->flags & CLK_IGNORE_UNUSED) &&
+> +		  clk_core_is_enabled(core);
+> +
+> +	clk_enable_unlock(flags);
+> +
+> +	if (!enabled)
+> +		return;
 
+[Severity: High]
+Does calling clk_core_is_enabled() before
+clk_core_prepare_enable(core->parent) cause clk_disable_unused_subtree() to
+skip unused CLK_OPS_PARENT_ENABLE clocks that are still enabled in hardware?
+
+drivers/clk/clk.c:clk_core_is_enabled() {
+    ...
+	if (!core->ops->is_enabled)
+		return core->enable_count;
+    ...
+	if ((core->flags & CLK_OPS_PARENT_ENABLE) && core->parent)
+		if (!clk_core_is_enabled(core->parent)) {
+			ret =3D false;
+			goto done;
+		}
+    ...
+}
+
+When a CLK_OPS_PARENT_ENABLE clock has an unused parent without an
+.is_enabled callback (such as a divider or mux, e.g., i.MX7D
+imx_clk_hw_gate4() gates under imx_clk_hw_divider2() parents),
+clk_core_is_enabled(core->parent) returns enable_count (0).
+
+clk_core_is_enabled(core) then returns false without querying hardware.
+The same check skips hardware-enabled children whose parent is already off,
+regressing a4b3518d146f ("clk: core: support clocks which requires parents
+enable (part 1)").
+
+It also skips subsequent siblings under a shared unused gateable parent,
+because disabling the first sibling turns that parent off in hardware.
+
+As a result, those unused clocks stay enabled in hardware, wasting power,
+and clk_unprepare_unused_subtree() can subsequently unprepare clocks whose
+hardware gate was never turned off.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213191457.2905=
+1-1-zy349931@163.com?part=3D1
