@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178523;
-	b=fgqol5aXnTEcyH/vz3JQEEaFBS1DHhA+zB4CDYIUluvOAZ2mmjpMxP9Dp/90QgMSd1dH
-	 IhXxJB1RNmWgt/wNWneKxztBzHI3xeOddbt2sEv96TdpH0cJjdX83piCj9saqrWhv/MCu
-	 MBtHvNk94mLVdF/J/CmpT4ph2ES8XbJ7LanmdABzIh1/+9n6wsbORnL9HPfCq3vny7G7B
-	 ZfKbXdqZl9kYYIU4pJpDtrFm1N9iIXgbuRhzs8p0XtWgdLM7bb2NFbHoQJbYXvWzO420u
-	 QxhdWo2SN5pTk0AXfesX8fG7jW3SYoKyDsV564WbpG4FrA+44Fj5WwxYwEb9vGd2Xwg==
+	t=1797178524;
+	b=qGOgDR58niAyzPZCj+deAJlMHPU3ttqm3/XFiqEzuTc6yU+pvIZBY9q1lJ3BpUbtkvtY
+	 55iX7+SJJXCPx1i1H8Nm8jv4vDm9K7uWlWaM3b2E5fPxlg9n0nhW7YI5PnYU7g5lh6Lcy
+	 To/AcpmfhVi/ynsV5lcuTlWg2HLnulYluJHqNSOg541WuIw+z/VKxEZ+jc256uJ3Uc/7v
+	 J3HN04j8JyJ3VJLzUcuYPYd7NK362jVw/hblqVLwJZ5OQBUSf55hDBU6ue4Wwt9Pry0zc
+	 zLEHDPkSSTlfIYygPAXT7mSxwfMMbHWXb5gVHRnubz5cFDWNjBLjsA5zIR2bS8mLZOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qZU4slambaF+rTknJ4gMM0gOhUGbjkc2EjPnRs5ef84=;
-	b=FjH5COhBhrUeANx5BgCcBz15+ySG06VYYjfk9gB9TlYT5bwNb6vKhnS/U2hVFX+A+T8T
-	 z+wvEZDb+PM5PBDsEstr9qaI70Go7/354nJgzBm1dBhIAbGO4OC9mtc6v+GVcIdBhS+YL
-	 QJFTwlRWjLxcKeaE+aNDCn6GhzTXIXG/j7k3zhrwXAou+KXewaAu8SkGjdLVi1W4VsvtY
-	 ym3ndiks3zUx96ZqnJGnfZuowg0Mxurv+pSXRRsuwY4jSc5K9a3cE9u7+upwt3yNBJiDU
-	 Zbh9gbqT6wghyCGssVRWmS3ZX+/BTYX0F7IiEFEkVslX9BgcCu/SF/xs7YEl5pLE/WQ==
+	bh=8fn60kXr1TLelbD3e8OC17cPM/a6EOhvon2Zl5vNXZk=;
+	b=N6D1L6OprmflDoKOa+fB0+nWdER/EZP6H/8f3hCvphdWOreNawMX3zuXFCju0K+f30sz
+	 +m7s0Ieq8i/aHxdy1SvE8lJG4+LGDXokwVQJgcxO8Nek1Gt7mUUlVbWi3H1hZtRPnxnq8
+	 oaFt35US0ZWokbpdJVGsClC97o/YmXSkU3gTfgpJPgIw3Tlbmc/e5EQ/M934RaG2Y+VB1
+	 r5HJNQarB91Fd8MxiNCGOyi6n8C8MsKP/j/vxnI6kagBloFUAfI00CkkOg+10x/GCl5mG
+	 b0ZK/H0ZviX3/G8KOsLBbtSqJBfTRr14xWt8OTtGK8aR5xB5sI3UK3DtElkAKxy9+jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkWLyPuH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcmEeTZP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCEA60A3820;
-	Sun, 13 Dec 2026 16:15:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B347B60A3836;
+	Sun, 13 Dec 2026 16:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkWLyPuH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B681F0156B;
-	Sun, 13 Dec 2026 16:15:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcmEeTZP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75781F0156B;
+	Sun, 13 Dec 2026 16:15:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178522;
-	bh=qZU4slambaF+rTknJ4gMM0gOhUGbjkc2EjPnRs5ef84=;
+	s=k20260515; t=1797178524;
+	bh=8fn60kXr1TLelbD3e8OC17cPM/a6EOhvon2Zl5vNXZk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CkWLyPuHDnpwy4LRECwNm49x1slfSXWS0ZFHOgJZunZpG1ugoJXeI7RDwI2Ch8/gu
-	 CHbdW5sKiN5qy+NXE8FwgehCY32h0OiB8Hu3yN+G1YfUVBzyhgS2NsrngSnKYa4niW
-	 5uCHoJqlsqbVpCpJBZa8qijCE68vjxVpQPQ4S4y2vVZRfbaU+9K0kjPamIyWwcIoEC
-	 UjSyHIX03Ll+lEHL7zKG5N5OCab6jh+TwzjdPuFhGdz0MHKGt8OkfmQ3npZcLbZJgo
-	 ouJM2TX27N7NPoLGJ4Jgqp6csBxI4SrKgcE6qbUJUguXuh3kSCDiNqNuz8W/dPT8+t
-	 eaDXAq9WI6ytw==
+	b=XcmEeTZPu7WFj2ml248u4WPMLd32v6WJLOFouQ0ChJGLrf75AvXMAa5lpmuSALnox
+	 JBlyAKAjt3ObDfG/R4JNYrSz06dEglEiwDglX15087w7Tmmt9uHiFlVUvdtbVg0M3R
+	 wuy6FwuINNVwuV2DnJRuQdExonng6u2KLo/tVMdiicQzECL2O1nlCbQ3Ozgbrz9zPp
+	 b+D/yUrNn/hC2nQ/G9A5zx1dRYMn38+BOvHGHpbJsZQU0gLknR6+Ie5c5t6tVRFrth
+	 e2OU5ClWo5M0vpu1ylch/vFFMn9Di59M05u/h6GQEJxqYXpRvgbNkaKNb1MoCKQN+C
+	 hClh/vWko9Ckg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v2 0/4] camcc-sm8750/eliza: Declare interconnect dependency for TITAN_TOP_GDSC
-Date: Sun, 13 Dec 2026 10:14:53 -0600
-Message-ID: <179717849266.1234987.3453862136081908954.b4-ty@b4>
+To: sboyd@kernel.org,
+	Yong Zhang <zy349931@163.com>
+Cc: abelvesa@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
+Date: Sun, 13 Dec 2026 10:14:55 -0600
+Message-ID: <179717849306.1234987.9933141799303741221.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
-References: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
+In-Reply-To: <20261213140626.10553-1-zy349931@163.com>
+References: <20261213140626.10553-1-zy349931@163.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -73,23 +67,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Dec 2026 17:03:34 +0800, Wenmeng Liu wrote:
-> The TITAN_TOP GDSC hosts the camera NoC (camnoc). If MMNOC is left without
-> any client vote while TITAN_TOP is still on, MMNOC attempts a power
-> collapse while camnoc may still be active. The collapse then gets stuck,
-> and so does the MMNOC BCM, so any later bandwidth request through it times
-> out in RPMh:
+On Sun, 13 Dec 2026 22:06:26 +0800, Yong Zhang wrote:
+> disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
+> reconfiguring DISP_CC PLL0, so the force-enable in
+> clk_rcg2_shared_init() cannot see the RCG turn on and logs:
 > 
->   Error sending AMC RPMH requests (-110)
+>   disp_cc_mdss_mdp_clk_src: RCG did not turn on
+> 
+> The RCG is enabled later by the display controller and works fine.  Use
+> clk_rcg2_shared_no_init_park_ops so registration only caches the current
+> configuration instead of parking the clock.
 > 
 > [...]
 
 Applied, thanks!
 
-[3/4] arm64: dts: qcom: sm8750: Add interconnects to camcc
-      commit: 8e5290b928cf8ac9d40cb398d57c388d7f815934
-[4/4] arm64: dts: qcom: eliza: Add interconnects to camcc
-      commit: 959c1c3804dcea7f4807fb99dea795d7130ed816
+[1/1] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
+      commit: db2fdc637d820c3fcd161c1b899aecdf2d8cf218
 
 Best regards,
 -- 
