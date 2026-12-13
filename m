@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.45.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182266;
-	b=gKLM+JSVLYe6j0UshJYwS/HbLtrpin0D3SPhzG/0jLFS9v354kXL8EmwKa6dGwFcLB9e
-	 TXD0R7IqFOZPHKhANFEI9H0shImaFa0R2ycxIcoYsGCfWquFjHCruup00q/IiBptNaxmP
-	 PyhchwPRr9k5vqZRzmqUTj6Fvel7eHeOkCQbz6jG6Q64tLV3J5+Miqnlxr9gXPCKJIzpo
-	 Gg7Q0wO2BIe3taIGyolwqy1inyeopQA6ja/diy0jcUnbVFjjwTw+0f6i9qdBirVMsHukg
-	 4r3nsrncP5cAc10LFGz4DA3OUIc1BoqUXonALbSsYbzWEbFCr1iGLCvRMRLdH7zG3xA==
+	t=1797182339;
+	b=gYStoNcBFPcKo8EFDa+ybkg/Jxw7w6sIa9DUQqVCM++hfFJ3+udpnwglAr+G1jTtV0lc
+	 k/mkphmAgpzxFGUDZJq566FJXkg+cqtuv8yNSZY9/h/epxvbm7K3OEqD+wa9DW84QM9w7
+	 AFmYTZObd+kQQFDuhQThmVlUocnSsvHGMbTk0ACQ0r2w1bugVF9foeffbIEjLoNeYrJyc
+	 iqvIFR7xoATLkIK5giRqnJMAfa8Sf3xciSF3v9x/933r99V/j+jUrZMH2ZnqA7fs4qVYy
+	 0e3h49wL2VLWlfbCsO+rFTjQlyU0IzoHn4dzdQcXvaYhIh4mSxUu4/vDDBG5EYyuLSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182266;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+Kl3IDGRUTpucVOrUKFiuzJEXvK06MyzJbIByCR6lV0=;
-	b=D/ALkK74l13p2xcMmxn69nQpLENoeowi1iylrTPzs5XrDHJqQBlKWdd775kQtOZ72oMY
-	 P6bNx/wr+wN4Sjj8edkam0hvfNUz3YqlktnKEsNv6A01NoEW+HO02hVAPdKY2lY4CGVFh
-	 dtbamQWGiMIjgvHIcSJTrc9BnqIvK1UIXDW9n4/mUdFXIzUNLd7SSomhcsdaqNG2lMri+
-	 KKhnsEu4l166nEtZO12ktZxblGhR6T+DbXEMbe5/ZLPG+lP2xFanG9vpmu/6KhmBDiZQ+
-	 ba9ft7rBCOk737gnbzQicYIv05ZQqsqwWP/e7riVzo4xlNwD8LHyMaF8W3F3diJBSZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182339;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE;
+	bh=B3DVe4ufZ4kAcOMVGNQqjf0CtnuenZmperDURwPhG0Y=;
+	b=szSb2l27kKoh0kqa+VgfrbvXO4IEAF8eMZGiWUjdrGw8dylmvPFFrWKv5RdqEncjqWNu
+	 Y5YF3fnlh8VpUYFnwCILvrW/TM7h/naFsFNW1iaqj35xOtTwRVeb7DIr0qpsutDw/aa7S
+	 /eMLtubCec9c7TV2bCbjlO/ehxj8UXGQB+2/JbDciVzpRh71hVA8NdyP1QubOcUVSC0yZ
+	 Iuz9S6yshz7kqZCz0f1LQE+abvrNHuJdHp9F0l8019dpFJHaCzGrm3sNzAy94W0aewIjS
+	 04WycuFqgqo+czE4gzxyJm6ZJcDByAZpKh6XjNWZhl5cWMfw0eDCAXGKrdtZCRayM4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oWQax3II;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=aliel.fr;
+	spf=pass smtp.mailfrom=aliel.fr;
+	dkim=pass header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=Q17rabpj;
+	arc=none smtp.remote-ip=46.105.45.191
+Received: from 4.mo545.mail-out.ovh.net (4.mo545.mail-out.ovh.net [46.105.45.191])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D73606A698;
-	Sun, 13 Dec 2026 17:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D73606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1664606A329
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 17:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1664606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oWQax3II
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+K
-	l3IDGRUTpucVOrUKFiuzJEXvK06MyzJbIByCR6lV0=; b=oWQax3IIvdpivYkPwU
-	r/GTQ+C3wB7yFq/p9Zrgc1M5wLu2xLgyJ3mamzqebVf5aTUrzdpAR8Aauyo79qpm
-	/NisQYgnkKZfUwKBQSsaTFMGpM3GYQtCc0TaAek7t7PW5rT4PVI16huLjbkb3fHN
-	dyP8lOLqRz8lx0ORLxa5/WsA8=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3v2Ah0x5rNM_BNw--.5242S2;
-	Mon, 14 Dec 2026 01:17:22 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	sboyd@kernel.org
-Cc: abelvesa@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
-Date: Mon, 14 Dec 2026 01:17:20 +0800
-Message-ID: <20261213171720.26318-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=Q17rabpj
+Received: from ex.mail.ovh.net (unknown [10.111.174.249])
+	by mo545.mail-out.ovh.net (Postfix) with SMTP id 4jnVQd1VxNz9sP3;
+	Sun, 13 Dec 2026 17:18:49 +0000 (UTC)
+Message-ID: <8aa64fd8-a045-40ec-9666-045cfab49107@aliel.fr>
+Date: Sun, 13 Dec 2026 18:18:47 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,76 +49,108 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v2Ah0x5rNM_BNw--.5242S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCryrGrykWr4fXw1UZw1DZFb_yoW5GrWUpr
-	WxGF15JFW0q3WY9FnrJF1DJF4rKrZ8JFWDKF1DJ3yxAasxGFy2grn2ka10kFWYyFykJrWS
-	qrW29393Jw1DuFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi4CJPUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gJfZGse0yIb0AAA3c
+User-Agent: Mozilla Thunderbird
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Subject: Re: [PATCH RFC/RFT v2 03/18] clk: meson: vid-pll-div: add set_rate
+ and determine_rate support
+To: <sashiko-reviews@lists.linux.dev>
+CC: <linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>,
+	<robh@kernel.org>, <conor+dt@kernel.org>, <neil.armstrong@linaro.org>
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
+ <sashiko-outbox-266016@kernel.org>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-266016@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CAS1.indiv.local (172.16.1.1) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797182328; h=from:to:subject:date;
+ bh=B3DVe4ufZ4kAcOMVGNQqjf0CtnuenZmperDURwPhG0Y=;
+ b=Q17rabpjCLQQ3AYPndAzpZC7TyhKt48ZeEfi0nG6DWhPDzsS1bsjc9jhUbwQ+92a3qtATXMu2ZWRn68LlpkJhCxtcsC3VsAblgQ5CMEIzP4Tk5XYeqkDGGnkSLNgeUUp1EQNADsCdJovHsMx1kKSxXy3aMaNi+a7I56LLImBXyh8G8VxKcu9Wx0ScPPuiw8y0RCeq9mANsjSwqEdLQ87NhQvP4AKfoNbClhcyRx56/1SJwWc9XorsYW0kuUWj6JJAGcvHaKeM4/4cULsOwFSYTxZGRK7nrfPrUYSk4xgGGWO0OENz5LMBWjngN6GHYhYCU0TGGJAcsTXlNlHxma92Q==
+x-ovh-tracer-id: 15238210815680253347
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTGb4UtpDKFOUERE0fiKXaojZi6l925u2Etn/YSdbQOeIeRB8uERGjFPN7NMDwVeZDSyjr6RjnzQ0/FdUWdojxjFwsh0YPNNaTovX/wcu4ntxU+VWZzFmSpJtMSNovIKVKMw0XR/aih9yrIQ1NlcFUpJf6wz1syKhQyFiI8OOQy2BHfYzytjMyUJZ9KdlKKBrklMukg6WrMonyyzXqD/P34FoQimgXZjjg0Vj7pvlRh8wwYfgX6XomVm25I3vHlojzM1asZGZCgb7kVCYYML37GtyhJnM6fS5t1gTm/fch6q8f9NUUJAlMMdyhFl7tfPJJJrF5k9d/rl+lywbcEtu77YWXZRG5rQB7juulOpcKEJK+2G9Osxo0Vnemuf3BkXZsj62PTnaqCzEZ7gegEDxctubtimMUWBz8TZ09uqJElwoenNjMItRxGsPoyWkMcJBhXB7c0Gp5xDoD9A9GSZgj6pa44owRe49E3b/rJkw1hGFHtB+XrolFkS3zuy1CEsycjkiaGHAs+JtR0OKV7QsQfreY70tv/xbu8r5l++zYXuU1e3U7zPs94mESGuFMkqJqxYTY4CfWs8sT75cVWM2OakI6IqzEJKnlP6fjQtDKWkVd1oRiHUwWTc+8IwWsI0CPYjTPIbstNKxt1gCKIIi8OMOECuwHTcOHEK9vGzt5vC7w
 
-The byte and pixel RCGs use clk_byte2_ops and clk_pixel_ops, whose
-set_rate always waits for the hardware update bit.  That update cannot
-complete while the DSI PHY clock, the RCG parent, is off:
+On 12/12/26 22:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] clk: meson: vid_pll_div recalc_rate() and determine/set
+>   rounding mismatch
+> - [Medium] clk: meson: vid-pll-div: ignore min_rate and max_rate in
+>   determine_rate()
+> - [Medium] clk: meson: vid-pll-div: ungated shift-register reset in
+>   set_rate()
+> - [Low] clk: meson: vid-pll-div: reject diff == ULONG_MAX in
+>   determine_rate()
+> --
+> 
+> commit e8cf5291654bc3a78164b1b213f140c213f121c3
+> Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> 
+> clk: meson: vid-pll-div: add set_rate and determine_rate support
+> 
+> This commit adds a preset parameter to struct meson_vid_pll_div_data and
+> implements determine_rate() and set_rate() callbacks for the Amlogic video
+> PLL divider, exporting them as meson_vid_pll_div_ops.
+> 
+>> diff --git a/drivers/clk/meson/vid-pll-div.c b/drivers/clk/meson/vid-pll-div.c
+>> index 2a3cdbe6d86a8..0cf1657dd0935 100644
+>> --- a/drivers/clk/meson/vid-pll-div.c
+>> +++ b/drivers/clk/meson/vid-pll-div.c
+> 
+> [ ... ]
+> 
+>> +static int meson_vid_pll_div_set_rate(struct clk_hw *hw, unsigned long rate,
+>> +				      unsigned long parent_rate)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	/* Clear sel, preset, val */
+>> +	meson_parm_write(clk->map, &pll_div->sel, 0);
+>> +	if (MESON_PARM_APPLICABLE(&pll_div->preset))
+>> +		meson_parm_write(clk->map, &pll_div->preset, 0);
+>> +	meson_parm_write(clk->map, &pll_div->val, 0);
+>> +
+>> +	/* Setup sel, then val under preset */
+>> +	meson_parm_write(clk->map, &pll_div->sel, div->shift_sel);
+>> +	if (MESON_PARM_APPLICABLE(&pll_div->preset))
+>> +		meson_parm_write(clk->map, &pll_div->preset, 1);
+>> +	meson_parm_write(clk->map, &pll_div->val, div->shift_val);
+>> +	if (MESON_PARM_APPLICABLE(&pll_div->preset))
+>> +		meson_parm_write(clk->map, &pll_div->preset, 0);
+> 
+> [Severity: Medium]
+> Could reprogramming sel, preset, and val here glitch or stall an active
+> video clock?
+> 
+> Clearing val to 0 and asserting preset=1 holds the shift register in
+> load state while VID_PLL_EN (bit 19) is owned by the separate downstream
+> vid_pll gate clock.  On a live rate change or initial modeset after
+> bootloader setup, this can disturb downstream VCLK/HDMI logic.
+> 
+> For comparison, drivers/gpu/drm/meson/meson_vclk.c:meson_vid_pll_set()
+> disables VID_PLL_EN before clearing these fields and re-enables it only
+> after preset returns to 0.
+> 
 
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
+The divider does not own VID_PLL_EN, which is controlled by the
+downstream vid_pll gate. The sel/preset/val sequence is the same as the
+one used by meson_vid_pll_set() in meson_vclk.c, minus the VID_PLL_EN
+toggling, which is left to the vid_pll gate clock.
 
-Mark the four RCGs with CLK_OPS_PARENT_ENABLE so the parent is enabled
-around rate changes, following the sm8750 fix (commit 0acf9e65a47d).
+In the DRM driver, meson_vclk_disable() releases the clocks on
+atomic_disable, so the vid_pll gate is off when set_rate() is called on
+a mode change or DPMS cycle. Only the first modeset after the
+bootloader can reach set_rate() with VID_PLL_EN still set (vid_pll
+keep CLK_IGNORE_UNUSED during the migration). This was tested on
+Khadas VIM1 (GXL) with the bootloader display enabled, with no visible
+glitch.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the messages are gone, no PLL
-lock failure occurs, and the display keeps working.
-
-This change was developed with AI assistance: the analysis, initial patch
-text and the device testing were done with an AI coding assistant, and the
-submitter reviewed the result and takes responsibility for it.
-
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/clk/qcom/dispcc-sm8550.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
-index cae4643ad..882728ca7 100644
---- a/drivers/clk/qcom/dispcc-sm8550.c
-+++ b/drivers/clk/qcom/dispcc-sm8550.c
-@@ -308,7 +308,7 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src = {
- 		.name = "disp_cc_mdss_byte0_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
- 		.ops = &clk_byte2_ops,
- 	},
- };
-@@ -323,7 +323,7 @@ static struct clk_rcg2 disp_cc_mdss_byte1_clk_src = {
- 		.name = "disp_cc_mdss_byte1_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
- 		.ops = &clk_byte2_ops,
- 	},
- };
-@@ -636,7 +636,7 @@ static struct clk_rcg2 disp_cc_mdss_pclk0_clk_src = {
- 		.name = "disp_cc_mdss_pclk0_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
- 		.ops = &clk_pixel_ops,
- 	},
- };
-@@ -651,7 +651,7 @@ static struct clk_rcg2 disp_cc_mdss_pclk1_clk_src = {
- 		.name = "disp_cc_mdss_pclk1_clk_src",
- 		.parent_data = disp_cc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_2),
--		.flags = CLK_SET_RATE_PARENT,
-+		.flags = CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE,
- 		.ops = &clk_pixel_ops,
- 	},
- };
 -- 
-2.56.1
-
+Best regards,
+Ronald
