@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797156290;
-	b=sP9kxE9SWH9tZOly0K3eysxHVarYMWXOV7h+NSIUmCuoEfSE+H1jUCNUmVgnXiqBC2/H
-	 9ELCGmemyGp6czjeZKXX1k4lZuQt4tl1uCV1t+lIC9ooh3qFybAulnhv7hJUI5RE8uGCf
-	 aalYrfsLavOFt1F4L80g4/Mdhq0N47GT3bmGTUHU0BPMhcvSkXo1d38KCNIATNQFEGlnY
-	 j5aW00e7fQftpeGZ4oW/I2XJhYH/um7c6zJa34FNZZgFx5FmSdysfH3HS1UKUj38iXUql
-	 dhf7azoBPq/06NUmG20M0JVxoehyj1M/ofZDvR1RHQEKj2o69XbYpaPwn5AV0yYc9oA==
+	b=o7rHs1Dch++a958+2TmPcrKrO8D4S7xW+jM801l9IDo7finryXrkJPZQ1eWvZ586q27/
+	 fpQibGO6Q7ZUdxAu8RnhLwGLUVWni/KupSGRysN9KSc0dOEhszOgIvtUlKFGaXY8Y6F/p
+	 xMOccz6FZSZx7uP3cIIfQz5Km5Uf7HMJ8F06WzWMmCrsRniu5dgnHk6Uzn3zoluMozri8
+	 XUKhdAJ89cixAAAiNAz0yN4IBFAVVu2H05m61MYbmhgjhXIbM4jPvAvjeT5vKi2GkgP5m
+	 4LEqDVHTzdMECfWhArEc6evA2kiJiq33ter3389+9EHFh7TIiVesgQ4s0XvBU/qw61A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797156290;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=beXxR+TeVVpqhj0mFjzs1hzEovZ+wbnD4xpD7KIAeoE=;
-	b=CdqF38KAr47MlpZKQPkuN4CubFZQo0PUqI3W8mIuKUAua7sFDbK4w9DmIw1RDMbt7sna
-	 i65Yw6C12WTw3kDMOaGuDeu4pBfA9kBv+Xj2yD3eQuZzr6X/726T6RXyHs9J3/i0YhS5R
-	 WTjWA/oFHwWlRkdL6jGt0VeMmLeQ/+EwhqEnO2J4VH87DaQ7v4T6X2DA9/Dvf01FWBpdd
-	 3g3ex/cf1GRzT5u8gUsx474/4zIvGnc8j8rD4ac/cwfnywjV6w9pPM5Ja5L7d69zX41pm
-	 L7TZVIDWlPGDT5oLX9gg3qlrSPyJEQVqa/4mrBH/A9VbZieZYnPq+QWA/Ut0gIwx0tA==
+	bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
+	b=x3Gq9DUlRcuw2dJnGoCf8Ess4Yep0l0+sfhrw6JOdrScUtnfJUzIjFMFlDeclhPZeZ0U
+	 EN/vzc8vCzGnXKZiEe59NPa5vhm4I3PK9Sk/lM805KLauT28O0jDGj+qmJk+F6lNrg/Ca
+	 L5CA0RJrZ/x6I5Tu7Nt7KAD7B5piQiqWyfnObjW4XBcU2V+xkHjBUQjKO42OioY/wl4Lb
+	 vUxfHKIZyDZWO+LX4GEktdSKClJqJKwM5mMCQSDvftlGm+bDgXG/CFWju6Ba0Tw4Hs1WY
+	 l1CAJ95qYpIg/y0NfmQ5wjZ1xoE2dmzDSlKnNFChsMJ5IsHAora0TKNVGBwJjGzjS4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88233606AD39
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 10:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88233606AD39
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7F160A3827
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 10:04:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E7F160A3827
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so23298675e9.2
-        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 02:04:49 -0800 (PST)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so18006595e9.3
+        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 02:04:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156288; x=1797761088;
+        d=1e100.net; s=20260707; t=1797156289; x=1797761089;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=beXxR+TeVVpqhj0mFjzs1hzEovZ+wbnD4xpD7KIAeoE=;
-        b=KOseexTo+uBRMILosJWkLxTSQPiwsrc+jTYx9IoDd+TpwQo0pJu5A0iQQnRjmDJDnd
-         RXM43ZH9eeWYnGE521UC7vOgVP4B3rM3H1cnof15E4btL0JA0tV3asl4XpFrgumtEyjZ
-         Oa7NyZP3lqRZ62Xxqjw3aZIys0DwDGOiWlh5e0iZaozwpgG42hpzOhK7n/jZoqPMYwjs
-         3247YJqH/jRJBFwAlnfuwoDiZTeCgzP0bqjLWy6WhDyLD4WQALvpHzN8/S1aApG3nAOM
-         bynYl+8WRJC/EG1c3LfJGSWlR/JweIyNz5SjKd86jHxELApq8PBf9RxhuDgWDzIrC9oU
-         qIEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgBEgYrWQogtmTcrm0ZYGOi/sLztCcJ1IFmwn1S2y4Mt01V1YE4HDefZ6TTDqomC2dORP5nNnsUzY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eyeuUu3NJF2XXB3FWumX+CLkSzGInO46FvbptrRMla8aEw31D
-	SpBTnNj4VIzkcVJnvlPGi9TuMDy50NMKnoxspoOLpPDtfh2MFN442Wa2
-X-Gm-Gg: AZFdTZdKKG5giA9G6GE/hb+r4QlvwHemSFNK8YVtsfwQ9AmCA7nazYXrSwU9BWSWqI4
-	YyVCQB9QJ4r7UUVcFJCYm0y1zjyHB+itBSMXCWs13E26dcwVWueX3WQAh3wNHg+B8h5lo8x6Y9N
-	3SLr4wcoAerz9p/TjeplaLcNLa3qRORBzIuoK1LuRlJzuGPml+X8EuMG2ve8Oxp31D8yYTvhtWI
-	CyARD/lEjyzJfC0TeanNnHy7ycbqiuPXOwSn1DRDc5whVkiLSr/OTID+Oi+1gNz/qhSado3+DLs
-	FdPJTQu+8Pu5rjSuGmfGm9w+od16vgIEGMEKzeaQP8jAA1SDqRjc7+wWpcn7feHEiWc1cElBCud
-	MTtb1Io+xEuQpzqeAf/cBJm4oLdk1nSGVU3/Y9t7nfdctUQi7t2US6tMtsPTVB9J0GFKmPlBT9G
-	CresJyRnFXP9De+mIIeCxopMd8viI/uGIoq7MJGfSiByAG6SEd43NF/RJyQE9e2DCHZoKvI7rVD
-	1bNfN43BkCpqYqsrE5kYBnsenwL1IP4Whet4FLVyg21dmXBcJQXaLYfqAzE0P5J7vFwxdPjVgjA
-	atajH8H3lLfiluAXYPEl9DK9FYxuWR1QMY2ZD/yiNlogu6KWUt4pij+CIt4PPLVF654jfvQFbOW
-	JvNTK1dhWrOIGUm/UpeT5uiu9SGpIAhRfUhv2dWb3JqwP0g==
-X-Received: by 2002:a05:600c:a07:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bc368bb958mr58561895e9.28.1797156287958;
-        Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+        bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
+        b=cACNMGzbH4eFVwuQrYz1LklpgdhcFvveagN7lt4VxhmvLaxu/7e+FQO3V/YTr2SVrI
+         PwxiNKhjA94vdP5TFgpqWUp0+Ls0PeQdDFNWxVTMpjsnrl2t/j9BTGDvuV0FBI0PcuuK
+         CRv1d7Ir9uUyoixtf9ZzhzvABd13/sI/HMvlO4GUjlUCXgJtyID4fe7Cf8SPGBot+ieu
+         FxkAzcdJu3ZUFLl2BtIz+uq7Wok1qvdbjIVi3S+JlaOkkeg5aZofq7mppac72CaR467r
+         ByGEtzFas7eGF6bAmi2OZvpQaPRrxKW30AaDde4tJ6sH8RY6MGFTOWZpYMy4r7gYli3B
+         h/ng==
+X-Forwarded-Encrypted: i=1; AL+hErGDRxNjQVRoa3eFnfc+JQz3el9Rf23Chf2SQbpuRttB1p6jpoZ7J6xVAEvDpo41X+qMqkCdOzDN4Mo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IYuW0PUSJv+Nk7nxHolkZVpRdgw7lpl4XSz/nyahUe0z4MamO
+	Gt3C4uk6VTctkBVzg/KTm4B6WNH4QbMdTnX2X8qKO91bcxfEjObT4zf+
+X-Gm-Gg: AZFdTZcDhKZNc1ZFCD4Mlqh3u2JVDHYvS1p5usr8SYmzPmYxc5atvJpfPAGIAK/+BXF
+	w1uXSmvL4kzIZjjWHHtLOjUAP6Wn1JEsk01mfk83vr5jJOCOihRozFN/vt8fjG570rqqMkI2s/Y
+	V5rMtqwLy9VoRSszPhAwIEJprAiFiChhG8HjQ2vOoWcjd5vJVLDzHheucL0maPsF4YsqiJO+0tO
+	kJo6YJmE8P9eBu4pvHWNhf66IBENolR6SF+IHFui+2fjD73TopDVi1GOfTeJ7YJiCqBNihxegCe
+	0QMqTu0SP0gxrQigFAvKLWv6GUpYCDhlMJEltoPffC8xOjSJgTIPkrvFBZPXCQprDuvXoG1NokR
+	qvp2bAqOtaubn9Q+RVamca4mhggnXI3ltLYSEQ8JmBCLLTTMM4XOukQkPC7xam1wv0huK4Q+mEa
+	nKoNSRHdEQFUUIZoHpIeYNGBl15W+sTR2Xnp2AURF/3b4qXlyikHN3Ek1sARoM9anhBshXxqwHJ
+	kbL1NcZ+jt8LWOpQRp5h2ggme5HLPMBicuykLdEkg7MblVnwbK5f/H36GsVU969mEOSXJu5Gtp7
+	9s+/h8Kwh93aIircbPnu8iZNum/5ktjAqoVHg3isRWbSA1E8IZd6G/Q+1Akqkx7Rt+JjurxBFCU
+	t0SNlHpVGErr5qGXiAnuhqty2PWHJ+Vu/qTptYyttXoaZRA==
+X-Received: by 2002:a05:600c:470d:b0:4bc:2b82:cf2c with SMTP id 5b1f17b1804b1-4bc368c8ddcmr55293805e9.28.1797156289052;
+        Sun, 13 Dec 2026 02:04:49 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:48 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 21/22] arm64: dts: amlogic: t7: add the Mali GPU
-Date: Sun, 13 Dec 2026 10:04:20 +0000
-Message-ID: <20261213100421.907799-22-tanure@linux.com>
+Subject: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
+Date: Sun, 13 Dec 2026 10:04:21 +0000
+Message-ID: <20261213100421.907799-23-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,109 +112,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the Mali-G52 GPU, its OPP table and a GPU cooling map.
-
-As on the G12B, the GPU is cache coherent. Without dma-coherent, it
-reads stale data and its jobs fault.
-
-All OPPs keep the 860 mV set by the bootloader, as the vendor kernel
-never changes this supply. 285 MHz is left out, because switching to
-its fclk_div7 parent caused an SError.
+Enable the Mali GPU and give it its supply.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 64 +++++++++++++++++++++
- 1 file changed, 64 insertions(+)
+ .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index 43c4a2f5ab94..89561a07616f 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -242,6 +242,35 @@ scmi_clk: protocol@14 {
- 		};
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+index 7409f3b51d89..f69a3158c4d6 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+@@ -299,6 +299,11 @@ map {
  	};
+ };
  
-+	gpu_opp_table: opp-table-gpu {
-+		compatible = "operating-points-v2";
++&mali {
++	mali-supply = <&vdd_gpu>;
++	status = "okay";
++};
 +
-+		opp-249999996 {
-+			opp-hz = /bits/ 64 <249999996>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-399999994 {
-+			opp-hz = /bits/ 64 <399999994>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-499999992 {
-+			opp-hz = /bits/ 64 <499999992>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-666666656 {
-+			opp-hz = /bits/ 64 <666666656>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-799999987 {
-+			opp-hz = /bits/ 64 <799999987>;
-+			opp-microvolt = <860000>;
-+		};
-+	};
-+
- 	soc {
- 		compatible = "simple-bus";
- 		#address-cells = <2>;
-@@ -921,6 +950,33 @@ hevc_tsensor: temperature-sensor@9a000 {
- 				#thermal-sensor-cells = <0>;
- 				amlogic,secure-monitor = <&sm 5>;
- 			};
-+
-+			mali: gpu@400000 {
-+				compatible = "amlogic,t7-mali",
-+					     "amlogic,meson-g12a-mali",
-+					     "arm,mali-bifrost";
-+				reg = <0x0 0x400000 0x0 0x40000>;
-+				interrupts = <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>,
-+					     <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>,
-+					     <GIC_SPI 144 IRQ_TYPE_LEVEL_HIGH>;
-+				interrupt-names = "job", "mmu", "gpu";
-+				clocks = <&clkc_periphs CLKID_MALI>,
-+					 <&clkc_periphs CLKID_SYS_MALI>;
-+				clock-names = "gpu", "bus";
-+				assigned-clocks = <&clkc_periphs CLKID_MALI_0_SEL>,
-+						  <&clkc_periphs CLKID_MALI_0>,
-+						  <&clkc_periphs CLKID_MALI>;
-+				assigned-clock-parents = <&scmi_clk CLKID_FCLK_DIV2P5>,
-+							 <0>,
-+							 <&clkc_periphs CLKID_MALI_0>;
-+				assigned-clock-rates = <0>, <800000000>, <0>;
-+				resets = <&reset RESET_MALI_CAPB3>, <&reset RESET_MALI>;
-+				power-domains = <&pwrc PWRC_T7_MALI_TOP_ID>;
-+				operating-points-v2 = <&gpu_opp_table>;
-+				#cooling-cells = <2>;
-+				dma-coherent;
-+				status = "disabled";
-+			};
- 		};
- 
- 		vpu_hdmi: display@ff000000 {
-@@ -1135,6 +1191,14 @@ gpu_critical: gpu-critical {
- 					type = "critical";
- 				};
- 			};
-+
-+			cooling-maps {
-+				map-gpu {
-+					trip = <&gpu_passive>;
-+					cooling-device =
-+						<&mali THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
- 		};
- 
- 		hevc_thermal: hevc-thermal {
+ &gpu_thermal {
+ 	trips {
+ 		gpu_active: gpu-active {
 -- 
 2.56.1
 
