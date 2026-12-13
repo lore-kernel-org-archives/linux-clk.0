@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189809;
-	b=qItIv98sUfbQCoAqi/RwE1HiWptHtFLcdEdWnINNWpBuqtu05rO7yyCv8J5sr0i+1w4H
-	 hsJPaRGm+OWswuyDyvAMLc5drNiHvwWr6hETElmMK1OUSEW/mjHlH6ydzndxPKvDbC1LS
-	 I609mkKSKbsxJxaAlYbEnbqdQrgoHYyx0JdQ1UOxbn3Qs4ZULH1ZVKUrQGPNB3JWBEC1m
-	 kTeqPezYM30iEDeG6JcMI1UlaEQs6An6HR9K2ATBkQeD53CbFXwbXDiftDso9P9uaMLpR
-	 wL39be/UVKyn4tps3ho8Nb0WbjfqLgNvdNkdUwHjYCTeU2tvBl6yXIwX+9r6r4EnFoQ==
+	t=1797189865;
+	b=CzFJflewrqSPQzdxUhSPn9L4hA3FzxxCLEoaj6R1dwCRjrWAm9yOhsNDSCvX3hRAWEXQ
+	 8Flv06FhtbG2fZj1NeLrVKTZIuJGtw+mOJcUTXcbNmT56oIw8v99xDh68BqEBh9xuGSbR
+	 C0aPe+Kwah5cZkw+BWRPEFGBb+yPus+T0d5h9ruOJf5vxM6p8wGhgik8pMH72IMyEHq7m
+	 iZeszCB1F2Nc0+mRc5sF9ImK6kefFJB+kjFrCER5Fi9nVYK7rJWw6lxxybaXbvEJxMH1Q
+	 Jm1KNWEQutPD3sXm9YeBemgYVoZB9eCF46kN+7m8Y1h0ripeBxC75yaeL+ViZb1Aocw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189865;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=38JvpJl+eijE+U6ABUTSgYqB0RmodiSht8AWITdy5uA=;
-	b=1G6TE55CF5AcvtvJkmMRRfoOidm9Mnern8JcNsR3ZtxstnKe1a4hkzrpK7H/mWlvGJnZ
-	 zgpKoxZ71ErcJ4VaqPud/GW8nR1T9uFSF+d5bTMbUaCrfH36LasJHvM/fy6Z4LqHBupjS
-	 mILPRi7j5UdwEVmg/yVtfoWAQgEfUN9JEZBmrpYWhD4rLip7BVaVzCNHtLN8cC84YmNeV
-	 yxn8MqNyN/FrclFEkXdeI+yMNnW3ILGHC8W7P0nEZAc7bF87nOAGavHI0O3eGNpaf+Sgd
-	 Dg88Slxq4KQoH2kXo6YDZDevSqya8+kLcixUPjfMI7oZFVr1IW6Dsl/tAcx1R3tj7cA==
+	bh=zG86lOBr+UsN/+2Zf/C4sAJ6j+uQQCudpOf8JzK8x38=;
+	b=4hxWvq2Hd9Fdm+e6qhGdVjR+OI3oAvz8ULn7hAGql3KP2TZ9wHksqoHOacc2MOcazBNM
+	 9BI846dpTWZaGQ7U9OpPsabzODDdGnCd9p+NdG42i+6M12Q/gG+82g45kBHwRICabbxYi
+	 HZW8tdIIoHd5b1PFzQ3Q8B6FCUlIJ1A1u5Rencz6QT7km1DgX+BDpG+FIyVcyDuKg2BqK
+	 4mlY7z/CfMmHvgN5ey9ng23RR3K0kPB8ji92TRySIK9WIKBFk5p+rsnb0l4r+UNIS12ET
+	 ZzU4rs/62krJFydswsiGFqeKSjuFgAGJCueoDvLXw/FKPKNmOH6V2/hh7nqcah5ZmKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwZsz9Pr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMOC9oN7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027BE606A31D
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 19:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE5D606A31D
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 19:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwZsz9Pr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7469C1F00936;
-	Sun, 13 Dec 2026 19:23:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMOC9oN7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433A81F00936;
+	Sun, 13 Dec 2026 19:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797189808;
-	bh=38JvpJl+eijE+U6ABUTSgYqB0RmodiSht8AWITdy5uA=;
+	s=k20260515; t=1797189865;
+	bh=zG86lOBr+UsN/+2Zf/C4sAJ6j+uQQCudpOf8JzK8x38=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TwZsz9PrH92sPdoPcD0bZsM8JIWyTZe27CihVQxpzbyCZ7hZbwJ0YL8mF3Y5MfcGv
-	 mTUnhJRrr5DzXteZIrce3lJFL9CUoUJeFAEFypR1nv+YBbLJhqaOW5gdM/KMODjBCy
-	 194xxjDLYcgK/SWp3DSsU2Kea/W06BAIzrqIkg8BveovyLNE3rZgep8iPptYVKqovY
-	 z+zrsJY9y9oktT5OtF4P+Hcx1qvQkFYVuZDJMYPkCuOQG2MOn7rGs3RCHn4yEcRzj7
-	 6fw0PqRE4cTsM/2Bu5zeo5xv66quIv+zhi8mWpJkTdvxYh0Wcm1XV2lQJSTcFKOIBc
-	 BKcaMB0KccxGQ==
-Message-ID: <sashiko-outbox-267181@kernel.org>
+	b=KMOC9oN7eIEfHotFagBoDVsuGvsed83g1Thks/oM1CD27pxZd7LxgEizDu4CbCVbg
+	 k0WBRcVV166ANaNMwFkh257hC4frYPoHHTBmjhEJX65ShpsICWgKWONHCjFpT0H0hX
+	 2gIm/Jwh+oKfjthW5cbgu9ytCzOD+x6kDn4RpXZddUa9lovjuRYirQuHRBQ0qcBdW5
+	 DBWjs+2CGfqZCQore0zj28QVmtB1fPcTJBWXv8TTAjvT3W1dY9l8kRugyea5VLJ5g8
+	 Q9NHMLSZ3AIbYFaYnEMq32XRQiIUwB69HwWTkMk6jNrRbfdgAgWjXBoOvJ0r+h+0av
+	 O8fNN8nX73mlg==
+Message-ID: <sashiko-outbox-267184@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] clk: don't power up the parents of unused, disabled
- clocks
+Subject: Re: [PATCH v2] clk: don't enable parents when reparenting an orphan
+ clock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yong Zhang" <zy349931@163.com>
 Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261213191457.29051-1-zy349931@163.com>
-References: <20261213191457.29051-1-zy349931@163.com>
+In-Reply-To: <20261213191456.29032-1-zy349931@163.com>
+References: <20261213191456.29032-1-zy349931@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -60,103 +60,51 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 19:23:28 +0000
+Date: Sun, 13 Dec 2026 19:24:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] clk: clk_disable_unused_subtree() skips unused
-  CLK_OPS_PARENT_ENABLE clocks
+- [Low] clk: Fixes trailer cites fc8726a2c021 instead of 99652a469df1
 --
 
-commit 4a361f6f9340a36c44ae77aa2a6fdc9fda29111f
+commit 49bbca5f6394e1a4301533f3d4599506807b564a
 Author: Yong Zhang <zy349931@163.com>
 
-clk: don't power up the parents of unused, disabled clocks
+> clk: don't enable parents when reparenting an orphan clock
+>
+> clk_core_reparent_orphans_nolock() uses __clk_set_parent_before() and
+> __clk_set_parent_after() to migrate the prepare and enable counts of an
+> orphan clock to its newly found parent.  No clock op runs there, the
+> hardware mux is not touched, yet the helpers enable and disable the old
+> and the new parent when CLK_OPS_PARENT_ENABLE is set.
+>
+> That is unnecessary and can fail: the parent may be a PHY PLL that has
+> not been initialised yet, so clk_core_prepare_enable() returns an error
+> and the matching disable then warns about an unbalanced refcount.
+>
+> Only enable the parents when the mux is really changed and leave the
+> orphan path to the prepare and enable count migration.
+>
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the DSI PHY PLL is no longer
+> prepared during the orphan reparent.
+>
+> Fixes: fc8726a2c021 ("clk: core: support clocks which requires parents en=
+able (part 2)")
+> Signed-off-by: Yong Zhang <zy349931@163.com>
 
-This commit moves the clk_core_is_enabled() check in
-clk_disable_unused_subtree() ahead of clk_core_prepare_enable(core->parent)
-so that already-disabled unused clocks do not enable their parents, and
-skips disabling the clock if preparing or enabling the parent fails.
+[Severity: Low]
+Should the Fixes tag point to 99652a469df1 ("clk: migrate the count of
+orphaned clocks at init") instead?
 
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 4f63967250573..de2ff02cc8035 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -1541,29 +1541,45 @@ static void __init clk_disable_unused_subtree(str=
-uct clk_core *core)
->  {
->  	struct clk_core *child;
->  	unsigned long flags;
-> +	bool enabled;
-> =20
->  	lockdep_assert_held(&prepare_lock);
-> =20
->  	hlist_for_each_entry(child, &core->children, child_node)
->  		clk_disable_unused_subtree(child);
-> =20
-> -	if (core->flags & CLK_OPS_PARENT_ENABLE)
-> -		clk_core_prepare_enable(core->parent);
-> -
->  	flags =3D clk_enable_lock();
-> =20
-> -	if (core->enable_count)
-> -		goto unlock_out;
-> -
-> -	if (core->flags & CLK_IGNORE_UNUSED)
-> -		goto unlock_out;
-> -
->  	/*
-> -	 * some gate clocks have special needs during the disable-unused
-> -	 * sequence.  call .disable_unused if available, otherwise fall
-> -	 * back to .disable
-> +	 * The parents are only needed for the gate operation below, so a
-> +	 * clock that is unused and already disabled must not wake them up.
->  	 */
-> -	if (clk_core_is_enabled(core)) {
-> +	enabled =3D !core->enable_count &&
-> +		  !(core->flags & CLK_IGNORE_UNUSED) &&
-> +		  clk_core_is_enabled(core);
-> +
-> +	clk_enable_unlock(flags);
-> +
-> +	if (!enabled)
-> +		return;
+At fc8726a2c021 ("clk: core: support clocks which requires parents enable
+(part 2)"), orphan reparenting did not call __clk_set_parent_before() or
+__clk_set_parent_after().
 
-[Severity: High]
-Does calling clk_core_is_enabled() before
-clk_core_prepare_enable(core->parent) cause clk_disable_unused_subtree() to
-skip unused CLK_OPS_PARENT_ENABLE clocks that are still enabled in hardware?
-
-drivers/clk/clk.c:clk_core_is_enabled() {
-    ...
-	if (!core->ops->is_enabled)
-		return core->enable_count;
-    ...
-	if ((core->flags & CLK_OPS_PARENT_ENABLE) && core->parent)
-		if (!clk_core_is_enabled(core->parent)) {
-			ret =3D false;
-			goto done;
-		}
-    ...
-}
-
-When a CLK_OPS_PARENT_ENABLE clock has an unused parent without an
-.is_enabled callback (such as a divider or mux, e.g., i.MX7D
-imx_clk_hw_gate4() gates under imx_clk_hw_divider2() parents),
-clk_core_is_enabled(core->parent) returns enable_count (0).
-
-clk_core_is_enabled(core) then returns false without querying hardware.
-The same check skips hardware-enabled children whose parent is already off,
-regressing a4b3518d146f ("clk: core: support clocks which requires parents
-enable (part 1)").
-
-It also skips subsequent siblings under a shared unused gateable parent,
-because disabling the first sibling turns that parent off in hardware.
-
-As a result, those unused clocks stay enabled in hardware, wasting power,
-and clk_unprepare_unused_subtree() can subsequently unprepare clocks whose
-hardware gate was never turned off.
+Those calls were added by 904e6ead02dc ("clk: migrate ref counts when
+orphans are reunited"), removed by f8f8f1d04494 ("clk: Don't touch hardware
+when reparenting during registration"), and reintroduced by 99652a469df1
+("clk: migrate the count of orphaned clocks at init").
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213191457.2905=
-1-1-zy349931@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213191456.2903=
+2-1-zy349931@163.com?part=3D1
