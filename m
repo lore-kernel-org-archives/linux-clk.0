@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171420;
-	b=Cxmm5S9qKFRwIuIOauC1reh6Rw5tdaCp7KaQQjY+dv9s7BhyyItI8x0GUNeLmjdsG+rk
-	 AOujyke9d5BG3bTTMlp39iNiEqLFmthNNO7ffH89TjOV7Uazu5ilcpVvjdn76+OiFuNct
-	 eb1RUfRLBPO5pGozAP5tHfo3DlvIAU5SISt1U9J+5SvLofWLQ7OhAzTNXchLX4+QvfIxL
-	 5pC3Lx9XDGwuUpp4ACXb3dbhX84FFUYXYhOoepaRCFjwhqldYO2e+qa3Q2fbUcubCBZqo
-	 3tlvNEdQD90RwK8Db6rYu1r+JXJW1NhsAx2/RDfxS5W/1EQAHC35MQvVoEw9FmYFypQ==
+	t=1797173255;
+	b=DD73DexpWu1sP1F+BcoGeGG65LIGGkxsMgXAVixDnhyHFIfEw/cM9a5fwoAaQChtOgCG
+	 07z7fjYP7OVvAtR27HeIHHngNjLoH6QVjfEuTLZZ6cCCiLIYEhAKUt+Hf2Z7OnrCJERte
+	 5HyzGbLoxmNAeG+EOgOtihy+XOAePEU+R2JHgTiGT88D5EzFU9MKRmARjTd3poRXgrWyZ
+	 Y3wLlowgh6qe0nIGAGpeADhPc1aYUZfnrUFGYL1WojIOJR9zpmaw3X/asbRBP/RlTLODf
+	 arGGtO+4a75A3a8LQu4mn57G+O6b3VEMrLmWkMnhTzaHb8jvuyqYHw0wxqeRIuN9b/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171420;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HZFc3bg2v5e9fQvV+qkxtqwYi2ymjKKXHsSGLY9xgIk=;
-	b=F+5rYIXTapIcmngjO4oxjilNYcmLDHaujk5p/WAB8h0X3fZkwxDKHr/hpFB/Yg1fbq1Q
-	 nOkFrwMOuUtM3dcpvek0Im0n+nzXGH7IFm+gE3YRstMr+bgzBqw/AxeT/13jUuFpQuIz8
-	 oMN2/B+idhPAFNwKEO882NCV4O5WhExFhXZVKq5bpQWzYcMN/fc4DM+grG+54oJJw1EDg
-	 i0zmw+x0oQetOkhTDVvazSYQVnLXF67COrUIuxx3acYiMdiLG09NIefAiN+NABhyVf60G
-	 9qcC+9vqUmFOOPfwyaUYYOrrjmH9wXkhP07a8NTX1oaOPUK5YkTUPPsmVoaEzfLYolw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173255;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
+	b=l+1QRk5+Y7WjtYtJOGOqr+ow/gcan0qbVhCVIuFTyUynKvc9jabUwDj/tZtphY1efJeS
+	 WaSlmadbiTzX7cl3fYn1z7lwHRD2PGrMUH0mlxU2BPd42iNKL5gG/fNgMyNj+5jiTNtqG
+	 S6w30tsnVV1wf/izHeBAVdbTBDUy8XT822XGubEgw16JPKykIA8WHmFhlr7b0Ermwq9N5
+	 JvoPALpKpyRkbwes5M0mix+qnTmOO4aBCaEs2Xc0CCEQr11e6bNdYCzCHXWFsL2/aihKt
+	 zU+cEIGD4te5aHrgS2xPEhjaDW68C1DCigiamE/4nwZmfyGp80EPcgVTCUjo1LhH+Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd+0ajvp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51340606A31D
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 14:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45221606A32C;
+	Sun, 13 Dec 2026 14:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45221606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd+0ajvp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C813E1F00936;
-	Sun, 13 Dec 2026 14:16:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171419;
-	bh=HZFc3bg2v5e9fQvV+qkxtqwYi2ymjKKXHsSGLY9xgIk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nd+0ajvpoy7Imj7BlaadC1tNbWSTFf8VWF+ss4Q/xaHNWMIaabAsjgVEDQN078lb4
-	 Fno4bICMPPjrGCBfR5F+egHVE5V16RuX+RI6G2wdJeq4H5X9heAjPE59IrOAtQHsCX
-	 0SecaX+BfHsRfAy2hannbH+aWojkoBK6YEDU+tD1o/qAHXKiQTHmdwII+ksE9SEWQb
-	 69JF89gU0qogBK3Zk9kevxHl9t1AHCMXTXoqaV8ZrWe2IEoCis69zLQjX7wHH9jAML
-	 FS1CDbuLEeFRX1AqRHpp+sppm4aknSoQRlUaMtG2kuuU1oRyYVk839S0tsSnwkZlts
-	 MBKrCpNDjJPEQ==
-Message-ID: <sashiko-outbox-266855@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at
- probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yong Zhang" <zy349931@163.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261213140626.10553-1-zy349931@163.com>
-References: <20261213140626.10553-1-zy349931@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 21ED3C0A2A5;
+	Sun, 13 Dec 2026 14:47:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 45C9660887;
+	Sun, 13 Dec 2026 14:47:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0507511ED0448;
+	Sun, 13 Dec 2026 15:47:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797173252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
+	b=fO3NBofZTMKXzdcPx9jRdHJOVkeRrb6lgBaF3ToKKlBTxhY5lk8EpVSCgIXJNlQmTBnmhf
+	eQ9Fq7Eg9MnFZ7+CuT2gVjJKtl4TZCY5uGzgBsutIddOmA4xthrCv9ciHHMtmtNk5fNYqs
+	CkvRaHHoc7LkL4W8x67+8q6s7dqjKoevP+fIRVKRAssai9C/TY6uUvDYIfmq+PfE3oSGRN
+	s9rhhnJ9/vaO77jZlw58SnQFuDw5JP1xrkghqzXbd/uMxPFsSnAHOit0MZVQkx+w9b5dUQ
+	EmDtc//h3IkYNTNhVnEVZ/E296dD7Xp7YSlrPTUdGIxCUVdcxn03b+O/02JEZw==
+Date: Sun, 13 Dec 2026 15:47:25 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+	stable@vger.kernel.org,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v4 0/6] i3c: renesas: Add RZ/G3L support
+Message-ID: <179717319993.226480.13456053664651974909.b4-ty@b4>
+References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,63 +81,36 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 14:16:59 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] clk: qcom: dispcc-sm8550: commit message misstates PLL0 probe
-  ordering
-- [Low] clk: qcom: dispcc-sm8550: missing Fixes trailer for commit
-  01a0a6cc8cfd
---
+On Wed, 09 Dec 2026 11:36:58 +0000, Diogo Ivo wrote:
+> this series adds I3C support for the Renesas RZ/G3L (R9A08G046) SoC and
+> enables the controller on the RZ/G3L SMARC EVK.
+> 
+> It starts with a driver fix, which is independently applicable and
+> marked for stable: on a pure I3C bus, the I3C core leaves the I2C SCL
+> rate at zero, and the driver used to derive a zero-width open-drain SCL
+> from it. It now falls back to min(1 MHz FM+, scl_rate.i3c) limit instead.
+> There is also a small cosmetic patch removing a comma after the sentinel
+> in the compatible table, for consistency.
+> 
+> [...]
 
-commit a743e18918aded8230909565df4783247379ff8b
-Author: Yong Zhang <zy349931@163.com>
+Applied, thanks!
 
-> clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
->
-> disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
-> reconfiguring DISP_CC PLL0, so the force-enable in
-> clk_rcg2_shared_init() cannot see the RCG turn on and logs:
->
->   disp_cc_mdss_mdp_clk_src: RCG did not turn on
+[1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
+      https://git.kernel.org/i3c/c/545e1e531bab
+[2/6] i3c: renesas: Drop comma after OF match table sentinel
+      https://git.kernel.org/i3c/c/a4e742e0dfd1
+[3/6] dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
+      https://git.kernel.org/i3c/c/4fdd9e7d0050
 
-[Severity: Low]
-Is this explanation of the PLL0 ordering accurate?
+Best regards,
 
-disp_cc_sm8550_probe() finishes clk_lucid_ole_pll_configure() before
-qcom_cc_really_probe() registers disp_cc_mdss_mdp_clk_src.
-clk_lucid_ole_pll_configure() either returns early if PLL0 is already
-enabled, or leaves it disabled in standby.
-
-So PLL0 is not mid-reconfiguration when clk_rcg2_shared_init() runs; the
-timeout happens because disp_cc_pll0 is disabled in standby while
-disp_cc_mdss_mdp_clk_src still selects it.
-
-> The RCG is enabled later by the display controller and works fine.  Use
-> clk_rcg2_shared_no_init_park_ops so registration only caches the current
-> configuration instead of parking the clock.
->
-> This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
-> sm8450 driver already uses the same ops for its MDP RCG, where parking
-> at probe caused a display glitch (commit 8464e2284fec
-> ("clk: qcom: dispcc-sm8450: Fix disp_cc_mdss_mdp_clk_src ops")).
->
-> Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
-> display works.
->
-> This change was developed with AI assistance: the analysis, initial patch
-> text and the device testing were done with an AI coding assistant, and the
-> submitter reviewed the result and takes responsibility for it.
->
-> Signed-off-by: Yong Zhang <zy349931@163.com>
-
-[Severity: Low]
-Since this fixes the probe-time parking regression introduced when shared
-RCGs started parking at registration, should this include:
-
-  Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213140626.1055=
-3-1-zy349931@163.com?part=3D1
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
