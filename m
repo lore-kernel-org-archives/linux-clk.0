@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797200485;
-	b=HPeVEs1E25b15PGsAImAa5Ed5iQNhO5hEfzVeczFXhWREoMNYPVejdAsRzQRyTIp3W8u
-	 MQW1RdIyLCxHD6Z2y/J1rQ+G0Fy/74/Vyq8z4oTfKQDmttudjiSDgeWPM01Nozr8Yhynj
-	 MLb2TLaZUMmE2aFyJ5RYS2ibFt38n3dAaCj3y2FDlibLop7qIPbblvNs9x5LSzeBK7q85
-	 2YNPWxKg+kwFnPC40AGUfh0N+k4b8vXY67Wgjb/4FUbpG7/fuQ5scxTOHC4T1bYqw5Mzb
-	 2ePdiKMT7IX4LAlweJtzhnFNTgIi+iGfyxi/ftAuttPYp5I9Uj8UEPQXLD/6xh2SMLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200485;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aueaH1AKFkDJdtdeOHDC21WViuowYizxurnPQxGwN60=;
-	b=v3ZvqBYl8ovQwvMOZOp9aQnnmZWeMKHYHrydKm5654Y6acKwkB0w/ZdHHzLH+q394Klk
-	 HJNV4fD3bKK6A6Ivu96YgkrmkDZUGC1/uub5xmbevpwz8uYsbqU9h7TYL3py/NwntWjB/
-	 CyooC7L+eJQ7sitAn/QdYYBr8n/IKlE8q3U/UnRiCo/RMj38K74QQSYPqAuy8MBmNF3jF
-	 CPIY4LoOVtyezUmVeSa2cZQ65Sm/RNKWuDvbBi5MnX73D6B9Dh6nEy1Jyn/aDfloG62Vo
-	 1SrKBiQao2h5/C7OVk1fCJsp6ms1knIZxUfR3/HHyao2YMdEiy2r+9io/HO4sQhRrzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEKrlbcU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797200617;
+	b=MG6HmJw1/YRiM38C8JVaZ43ymrFrUtTNy7wKtJ/EuLUx+9HinhNXPP12m6tGf0LTYqWl
+	 aZA14Y0qL6wEZY6wiQv/ZksT5EBOvaFcRtX6uaGQ0+jmhKcwk8IAg8m2qnw/C5CpiDr5i
+	 F+fS89xf0PZm41sKTQFwHpHLymwSDMNXBjGnOhpRbzIxpNvtMB2Ue4qn0ysg9gwgyaIEI
+	 GuS+XC5DPfKOaXLYrqLiXBY+vD6/GusasTd8DPEwjEUHso3Pb5k+K684DhSrZJuZEdvpv
+	 2sH7pumqybxWEsvMt19ck2ocsSzbQERlxoY2fW1/pjkKo33/02Y5K2W+17xh1Fh/Kag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200617;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0cYgosuGE0OlTe1lrZ3GRi92CqFfXv0xe1UIDosSqVk=;
+	b=Xpdm0bysReX/txuYCc8HtDQKDjA+he6z9EGBQFyH+lIWhbsdFIXhrR1YH7FgDCaPluSZ
+	 2U3XaLpl9CyePYExStNSi2iAOpAXqX06OUXaDtqbRri13tBAEMpHjDwroeo12SFJjcV2i
+	 241n5dijFMgE8lLs9KUYZ+qXXcGyfI7tdfbMQex//tz3KyvWmw0yvWSUwFpcDoOFswQvo
+	 kc4sUfLp66zRClV0eDNW6fAmZUXEKmmA5tPlg5KkLC2LM6sSo050468u0PHNeoPMuYsjp
+	 3kGWm9v+sSD2NDFBY0J0naSa6LxfnYNyev2TraHm5rZYPw7o8rSTXjWQUFtFTUhnmCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1mVkjk2;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9B9606A690;
-	Sun, 13 Dec 2026 22:21:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9974F606A331
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 22:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEKrlbcU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797200485;
-	b=KyQgybq3TqtFkg+fcGRH4zbEWz+Y9ldpQbBqIaVGYYZoBFfbI7tBJmf2zXojQ22nePaE
-	 82ocxjPnTrQC5+t2nvqe471O5ml2cwvBjR8Bb14DLW8VLu77NUdq+LN3r7JcMAlelCzwn
-	 ESG3xcF0okM1ydqGjMiZMvn4Fdl9n2BzlIXrIGjZxJSQTYtBTlpDUVyDCZM8uV6oV/8Gy
-	 E9sEJckxjLLCEyDar+9q3/W0Z+/m/zu6Y8NG0Ayw1XQAXtXbk7Bt13ucVK6Ago1enz1z7
-	 xnj30/uJhoPIynacVnKyUkACCJCospW8Y9ju4CIjGQJ5S2ljvefjqXVswdk01BwBs5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797200485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aueaH1AKFkDJdtdeOHDC21WViuowYizxurnPQxGwN60=;
-	b=r0+pu+5RR7osYZe+2cv0CCz0mhSLBYtw7WxaC++s/pBTKUO/F0OWpQfziSAMsdee2XNe
-	 /rdJ7vQp8sSjta5CKsjL8VeXEfbpyDvZVYFveCWzbBAd36xuGQaYaXVYVYH619SRhuxya
-	 xQdgHSh4AGC8L8rDf3ABo24mnX3cQQp9tI+zqk0mPeENb0qPcaOLV4z/0ygLPRWsaOvtK
-	 hpqb8ILckSjRnsWEw5BJgr2vND3R6pQ9WiC2UIDMWCkaRkJhsH78Vmz8DjqRqBw/MuU6s
-	 TuyeARzEhxgIC1UO+72zfOZKaSHynZ2WVB2WHyXhcj8gNZX+sl1U5o85T8Oo8ilNRWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4138E1F01565;
-	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1mVkjk2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F68C1F01568;
+	Sun, 13 Dec 2026 22:23:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797200485;
-	bh=aueaH1AKFkDJdtdeOHDC21WViuowYizxurnPQxGwN60=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YEKrlbcUkkjU+rJj5NqP6p5xYQH0gjNONyJMpE4Y4LVEvsVeSvxvnPhpVDoBVgzzI
-	 4WOcaD2Os0KkNFTjrymWZi1T9l34+GZUkdsH7vh7aOZZiev+OaeReez476mY/FgeXm
-	 R2pdPtJYJph/3lfnqEj3LfzLt/edwMA74OOd1Xfr72A2KUUvGl3XxIkckfxQ4CSkAO
-	 L4T1GyTEcvymlA4J6uBtZjgJwTUZXiPLYPUd+3urBX8nCocxY3D+to95Sb8/xEZ+/s
-	 iWTtKCMk17f1mxv/66pACRfJxxNQnorp8IW0U1+nxwfI91Q/o5mfYUS80jka4pEsWh
-	 E9TQbxqkj+ffg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C465C53723;
-	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
-From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Sun, 13 Dec 2026 17:21:20 -0500
-Subject: [PATCH v8 3/7] dt-bindings: clock: Add Siflower SF19A2890 clock
- manager
+	s=k20260515; t=1797200617;
+	bh=0cYgosuGE0OlTe1lrZ3GRi92CqFfXv0xe1UIDosSqVk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=N1mVkjk2+GdJeLWqBPAryNHCyAm3ZGqWTJBd3g0VvTwX5eVdM46InrPeM87yt2sOk
+	 ECwfR8/Ep1vLcbfCk2EO1jyQ5RelCuCArw93PvPt/BxLSBSaQ0RlnVjj8fxLBY9C7A
+	 UOhpBhfAcV4Fb19CpgDt0iOk8sEyT2dt0xe5xFnKXIJPuHydO2B6Xqq0QYvISx/73T
+	 Y8MRSGUemNmfpz7rFtaIm6ujM6sX5kWD8lAjVpM8B/HUdReG2ZEOKsA0Vvs2fu4kSY
+	 ZqCGVJUYN5J1GCf2GqScdrzfzSd1ovi+LW0G8bcX3PMcCqVbED9IJ5uV9C6aXuM4K8
+	 I/E2ydPXM4vMQ==
+Message-ID: <sashiko-outbox-267350@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] clk: qcom: dispcc-sm8550: enable byte/pixel RCG
+ parents
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yong Zhang" <zy349931@163.com>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261213220822.14035-1-zy349931@163.com>
+References: <20261213220822.14035-1-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,170 +60,186 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-sf19a2890-sysm-v8-3-7a111a28557f@telaak.dev>
-References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
-In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Chuanhong Guo <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=4233;
- i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=P+UbGiHgz0HCQ03MSo+o+CZrCwU6pMT+s7pwDfeyed8=;
- b=T3ZVMou2B7jk6vpZ7VRno+OB68svB9HsOPr4458P8zCIH7ONfZ1rm9JE0d3juBgMXAyZqV+c1
- /1ArPdm6zUYDfSDb5zY+V46QNJWwMZ/jDWoAsCEgLBBfKttbHNuo0ym
-X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
- pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
- auth_id=1404
-X-Original-From: Joseph Telaak <joseph@telaak.dev>
-Reply-To: joseph@telaak.dev
-Content-Transfer-Encoding: 7bit
+Date: Sun, 13 Dec 2026 22:23:36 +0000
 
-From: Joseph Telaak <joseph@telaak.dev>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] clk: qcom: dispcc-sm8550: CLK_OPS_PARENT_ENABLE breaks DSI
+  probe reparenting
+- [High] clk: qcom: dispcc-sm8550: AB-BA deadlock on prepare_lock and
+  mdss RPM
+- [Medium] clk: qcom: dispcc-sm8550: CLK_IGNORE_UNUSED fails to protect
+  DSI PLLs
+- [Medium] clk: qcom: dispcc-sm8550: clk_unregister() triggers CCF WARNs
+  on PHY unbind
+- [Medium] clk: qcom: dispcc-sm8550: race on DSI PLL state in
+  clk_disable_unused()
+- [Medium] clk: qcom: dispcc-sm8550: 5 ms atomic busy-waits under
+  prepare_lock
+--
 
-The clock manager of the Siflower SF19A2890 holds the SoC's PLLs and
-the muxes and dividers that derive the bus, CPU and peripheral clocks
-from them. The peripherals' own gates and resets are in separate
-blocks.
+commit 81e373a615dfa5826040b585c010f167678d3f7f
+Author: Yong Zhang <zy349931@163.com>
 
-The header is Chuanhong Guo's, from his SF19A2890 branch, and keeps his
-license. It drops the count at its end, and names the NPU clock
-CLK_MUXDIV_NPU_PE, without the _CLK suffix that no other clock has.
+clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
- .../bindings/clock/siflower,sf19a2890-clk.yaml     | 57 ++++++++++++++++++++++
- MAINTAINERS                                        |  7 +++
- include/dt-bindings/clock/siflower,sf19a2890-clk.h | 27 ++++++++++
- 3 files changed, 91 insertions(+)
+This commit adds CLK_OPS_PARENT_ENABLE and CLK_IGNORE_UNUSED to the four
+DSI byte and pixel RCGs in dispcc-sm8550 so their parent clocks are
+enabled around rate updates and skipped by clk_disable_unused().
 
-diff --git a/Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml b/Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
-new file mode 100644
-index 000000000000..9b72f14c2bd9
---- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
-@@ -0,0 +1,57 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/siflower,sf19a2890-clk.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Siflower SF19A2890 clock manager
-+
-+maintainers:
-+  - Joseph Telaak <joseph@telaak.dev>
-+
-+description: |
-+  The clock manager of the Siflower SF19A2890 holds the SoC's three PLLs
-+  (CPU, DDR and common) and the clock muxes with dividers that derive the
-+  bus, CPU and peripheral clocks from them. The peripherals' own clock
-+  gates and resets are in separate peripheral clock and reset managers.
-+
-+  The clocks are defined in include/dt-bindings/clock/siflower,sf19a2890-clk.h.
-+
-+properties:
-+  compatible:
-+    const: siflower,sf19a2890-clk
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: 12 MHz oscillator
-+      - description: 40 MHz oscillator
-+
-+  clock-names:
-+    items:
-+      - const: osc12m
-+      - const: osc40m
-+
-+  "#clock-cells":
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - "#clock-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    clock-controller@19e01000 {
-+        compatible = "siflower,sf19a2890-clk";
-+        reg = <0x19e01000 0x800>;
-+        clocks = <&osc12m>, <&osc40m>;
-+        clock-names = "osc12m", "osc40m";
-+        #clock-cells = <1>;
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bd762641de1d..45e28b15355e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25818,6 +25818,13 @@ N:	sifive
- K:	fu[57]40
- K:	[^@]sifive
- 
-+SIFLOWER SF19A2890 CLOCK DRIVERS
-+M:	Joseph Telaak <joseph@telaak.dev>
-+L:	linux-clk@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
-+F:	include/dt-bindings/clock/siflower,sf19a2890-clk.h
-+
- SILEAD TOUCHSCREEN DRIVER
- M:	Hans de Goede <hansg@kernel.org>
- L:	linux-input@vger.kernel.org
-diff --git a/include/dt-bindings/clock/siflower,sf19a2890-clk.h b/include/dt-bindings/clock/siflower,sf19a2890-clk.h
-new file mode 100644
-index 000000000000..94bbebd0c1cc
---- /dev/null
-+++ b/include/dt-bindings/clock/siflower,sf19a2890-clk.h
-@@ -0,0 +1,27 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-+#ifndef __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_CLK_H
-+#define __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_CLK_H
-+
-+#define CLK_PLL_CPU		0
-+#define CLK_PLL_DDR		1
-+#define CLK_PLL_CMN		2
-+#define CLK_MUXDIV_BUS1		3
-+#define CLK_MUXDIV_BUS2		4
-+#define CLK_MUXDIV_BUS3		5
-+#define CLK_MUXDIV_CPU		6
-+#define CLK_MUXDIV_PBUS		7
-+#define CLK_MUXDIV_MEM_PHY	8
-+#define CLK_MUXDIV_UART		9
-+#define CLK_MUXDIV_ETH_REF	10
-+#define CLK_MUXDIV_ETH_BYP_REF	11
-+#define CLK_MUXDIV_ETH_TSU	12
-+#define CLK_MUXDIV_GMAC_BYP_REF	13
-+#define CLK_MUXDIV_M6250_0	14
-+#define CLK_MUXDIV_M6250_1	15
-+#define CLK_MUXDIV_WLAN24_PLF	16
-+#define CLK_MUXDIV_WLAN5_PLF	17
-+#define CLK_MUXDIV_USBPHY_REF	18
-+#define CLK_MUXDIV_TCLK		19
-+#define CLK_MUXDIV_NPU_PE	20
-+
-+#endif /* __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_CLK_H */
+> diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-s=
+m8550.c
+> index 030fc7ef1fbff..cc668097aa3a3 100644
+> --- a/drivers/clk/qcom/dispcc-sm8550.c
+> +++ b/drivers/clk/qcom/dispcc-sm8550.c
+> @@ -308,7 +308,8 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src =3D=
+ {
+>  		.name =3D "disp_cc_mdss_byte0_clk_src",
+>  		.parent_data =3D disp_cc_parent_data_2,
+>  		.num_parents =3D ARRAY_SIZE(disp_cc_parent_data_2),
+> -		.flags =3D CLK_SET_RATE_PARENT,
+> +		.flags =3D CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
+> +			 CLK_IGNORE_UNUSED,
+>  		.ops =3D &clk_byte2_ops,
+>  	},
+>  };
 
--- 
-Git-155)
+[Severity: High]
+Does adding CLK_OPS_PARENT_ENABLE break probe-time DSI clock reparenting
+when an RCG is not already pre-parented by the bootloader?
 
+Unlike SM8750 (0acf9e65a47d ("clk: qcom: dispcc-sm8750: Fix setting rate
+byte and pixel clocks")), where dsi_link_clk_set_rate_6g_v2_9() reparents
+the RCGs after msm_dsi_phy_enable(), SM8550, SM8650, and SAR2130P rely on
+assigned-clock-parents in DT because dsi_link_clk_set_rate_6g() never
+calls clk_set_parent().  During platform_probe(), of_clk_set_defaults()
+reparents all four RCGs before msm_dsi_phy_enable() powers or configures
+the DSI PHY.
 
+If an RCG starts on bi_tcxo (such as a cold boot without splash),
+__clk_set_parent_before() calls clk_core_prepare_enable() on the unpowered
+DSI PHY PLL and discards the error.  dsi_pll_7nm_vco_prepare() then times
+out with -ETIMEDOUT while leaking pll_enable_cnt and leaving
+REG_DSI_7nm_PHY_CMN_PLL_CNTRL set, __clk_set_parent_after() triggers
+already-disabled and already-unprepared WARNs, and clk_rcg2_set_parent()
+fails with -EBUSY, leaving the DSI link clocks permanently on bi_tcxo.
+
+[Severity: Medium]
+Is CLK_IGNORE_UNUSED effective at stopping clk_disable_unused() from
+touching the DSI PHY PLLs?
+
+Neither clk_byte2_ops nor clk_pixel_ops implements disable or unprepare
+callbacks, and clk_disable_unused_subtree() prepares and unprepares
+core->parent around the CLK_IGNORE_UNUSED check:
+
+drivers/clk/clk.c:clk_disable_unused_subtree() {
+    ...
+	if (core->flags & CLK_OPS_PARENT_ENABLE)
+		clk_core_prepare_enable(core->parent);
+
+	flags =3D clk_enable_lock();
+
+	if (core->enable_count)
+		goto unlock_out;
+
+	if (core->flags & CLK_IGNORE_UNUSED)
+		goto unlock_out;
+    ...
+unlock_out:
+	clk_enable_unlock(flags);
+	if (core->flags & CLK_OPS_PARENT_ENABLE)
+		clk_core_disable_unprepare(core->parent);
+}
+
+When the display driver has not yet enabled the DSI link clock, a
+bootloader-enabled DSI PHY PLL has prepare_count =3D=3D 0 despite its own
+CLK_IGNORE_UNUSED flag.  clk_disable_unused_subtree() then runs
+dsi_pll_7nm_vco_prepare() and dsi_pll_7nm_vco_unprepare(), pulsing PHY
+digital reset and shutting down the live display PLL (or hitting a lock
+timeout and refcount WARNs if the PHY is off).
+
+[Severity: Medium]
+Can unbinding msm_dsi_phy or unloading the msm module trigger CCF refcount
+WARNs during clk_unregister()?
+
+devres unregisters dsi{0,1}_phy_pll_out_{dsiclk,byteclk} before
+dsi{0,1}vco_clk.  clk_unregister() swaps their ops to clk_nodrv_ops (whose
+prepare returns -ENXIO) before reparenting child RCGs to NULL via
+clk_core_set_parent_nolock().
+
+With CLK_OPS_PARENT_ENABLE, __clk_set_parent_before() calls
+clk_core_prepare_enable(old_parent) and discards the -ENXIO error after
+recursing into dsi_pll_7nm_vco_prepare() on the powered-off PHY.
+__clk_set_parent_after() then calls clk_core_disable_unprepare(old_parent)
+with zero refcounts, firing already-disabled and already-unprepared WARNs.
+
+[Severity: High]
+Could CLK_OPS_PARENT_ENABLE cause an ABBA deadlock between CCF
+prepare_lock and mdss runtime PM during mdss_dsi probe?
+
+dsi_phy->dev is a runtime-PM child of mdss->dev, and all DSI PHY clocks
+are registered with runtime PM enabled.  When of_clk_set_defaults()
+reparents BYTE0 and then PCLK0 back-to-back, suspending dsi_phy->dev at
+the end of BYTE0 queues an async suspend of mdss->dev on pm_wq that can
+overlap the PCLK0 reparenting:
+
+CPU0                              CPU1 (pm_wq)
+----                              ----
+lock(prepare_lock)
+                                  mdss->dev =3D RPM_SUSPENDING
+wait(mdss->dev.power.wait_queue)
+                                  lock(prepare_lock)
+
+ *** DEADLOCK ***
+
+CPU0: of_clk_set_defaults() -> clk_set_parent() ->
+      __clk_set_parent_before() -> clk_pm_runtime_get() ->
+      pm_runtime_resume_and_get(dsi_phy->dev) -> rpm_resume(mdss->dev)
+CPU1: rpm_suspend(mdss->dev) -> mdss_runtime_suspend() ->
+      msm_mdss_disable() -> clk_bulk_disable_unprepare()
+
+CPU0 holds global prepare_lock while waiting uninterruptibly for
+mdss->dev to finish suspending, while CPU1 blocks on prepare_lock inside
+mdss_runtime_suspend(), permanently hanging boot.
+
+[Severity: Medium]
+Can clk_disable_unused() race with deferred DSI PHY bring-up on
+pll->pll_enable_cnt and PHY control registers?
+
+With CLK_OPS_PARENT_ENABLE, clk_disable_unused_subtree() invokes
+dsi_pll_7nm_vco_prepare() and dsi_pll_7nm_vco_unprepare() without
+serializing against msm_dsi_phy_enable():
+
+CPU0                              CPU1
+clk_disable_unused_subtree()
+  dsi_pll_7nm_vco_prepare()
+    dsi_pll_enable_pll_bias()
+    /* pll_enable_cnt: 0 -> 1 */
+                                  msm_dsi_phy_enable()
+                                    dsi_7nm_phy_enable()
+                                      pll_enable_cnt =3D 1  <-- clobbers
+                                      writel(0, CMN_PLL_CNTRL)
+  dsi_pll_7nm_vco_unprepare()
+    dsi_pll_disable_pll_bias()
+    /* pll_enable_cnt: 1 -> 0 */  <-- powers down active PLL bias
+
+Because dsi_7nm_phy_enable() resets pll_enable_cnt to 1 (and writes
+REG_DSI_7nm_PHY_CMN_CTRL_0 without pll_enable_lock), the subsequent
+dsi_pll_7nm_vco_unprepare() drops pll_enable_cnt to 0 and clears
+DSI_7nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB mid-bring-up, breaking DSI enable
+and causing later bias-disable underflows.
+
+[Severity: Medium]
+Will this introduce 5 ms atomic busy-waits per RCG while holding the
+global CCF prepare_lock during boot?
+
+Whenever a DSI PHY PLL is unpowered or unconfigured during
+of_clk_set_defaults() or clk_disable_unused(), dsi_pll_7nm_vco_prepare()
+calls dsi_pll_7nm_lock_status(), which runs readl_poll_timeout_atomic()
+with a 5 ms timeout.  Across the byte and pixel RCGs (up to 40 ms on
+dual-DSI), these non-sleeping busy-waits hold prepare_lock and stall
+concurrent driver probes and clock operations during boot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213220822.1403=
+5-1-zy349931@163.com?part=3D1
