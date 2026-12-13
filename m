@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178524;
-	b=qGOgDR58niAyzPZCj+deAJlMHPU3ttqm3/XFiqEzuTc6yU+pvIZBY9q1lJ3BpUbtkvtY
-	 55iX7+SJJXCPx1i1H8Nm8jv4vDm9K7uWlWaM3b2E5fPxlg9n0nhW7YI5PnYU7g5lh6Lcy
-	 To/AcpmfhVi/ynsV5lcuTlWg2HLnulYluJHqNSOg541WuIw+z/VKxEZ+jc256uJ3Uc/7v
-	 J3HN04j8JyJ3VJLzUcuYPYd7NK362jVw/hblqVLwJZ5OQBUSf55hDBU6ue4Wwt9Pry0zc
-	 zLEHDPkSSTlfIYygPAXT7mSxwfMMbHWXb5gVHRnubz5cFDWNjBLjsA5zIR2bS8mLZOA==
+	t=1797182241;
+	b=2oxpje7WeKSYw3wlnagAR0OlQXLhOVndsCsm8eqsUn2PqqoAwIOxUAlL5TA4hwqRzauD
+	 Pcp5dH2WIgY/VtvjrqBtLxPOwQxqBo9ZN8gl9BtgsIfg0EqpaLCiZI40Ho4ImQwHrSe15
+	 DbGYj403ebNY1PTPIP8U9aBLD4q8nQrA7KN6pn05j/CNGx+LtvTtISzR1sip+J2X10Zfh
+	 Qc/8QaDrMKl3wwiQO4tMudzQtgLDIWNgRq+Pp5AfN+PYlu2f8zDQo0GeIwpbTrNeM88YJ
+	 nsqs0uGe4eqWAIUzf0UeAxLcts4tyIfTAO8jFl/FeouRGbm3lKpEh3M2kvtipq+5JKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178524;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8fn60kXr1TLelbD3e8OC17cPM/a6EOhvon2Zl5vNXZk=;
-	b=N6D1L6OprmflDoKOa+fB0+nWdER/EZP6H/8f3hCvphdWOreNawMX3zuXFCju0K+f30sz
-	 +m7s0Ieq8i/aHxdy1SvE8lJG4+LGDXokwVQJgcxO8Nek1Gt7mUUlVbWi3H1hZtRPnxnq8
-	 oaFt35US0ZWokbpdJVGsClC97o/YmXSkU3gTfgpJPgIw3Tlbmc/e5EQ/M934RaG2Y+VB1
-	 r5HJNQarB91Fd8MxiNCGOyi6n8C8MsKP/j/vxnI6kagBloFUAfI00CkkOg+10x/GCl5mG
-	 b0ZK/H0ZviX3/G8KOsLBbtSqJBfTRr14xWt8OTtGK8aR5xB5sI3UK3DtElkAKxy9+jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182241;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MCjg9SWuupOz32GMPTIyvM4efzKSElyVYvZ3/oROmGs=;
+	b=hIyVoZoSh6yaXy9BVhru6aoLlOZjYYC45O4yM5mpvdc7V5niLwckizYnWNdN+asz4g4X
+	 iWSg/5d7YIvgh9Mq9b9DYc7YQnK8WmoFLD8RvkONjA4LsCoD0c/a32dGuVdajzMhfnbmF
+	 NvlP6mA/m1MwIKo7P/EVww5bYfNrPakK1O/mmoIQuBurtXxZLbJ3ZHpR+915SrYwVdR6O
+	 rKV86Syii8p8Rvhv9gNf5ft27a0SjduQpE2Gg5P+NGbC9Rj/s17iPgY9364iz9x9peCHo
+	 FLwGSqOV22KwBWCij2oreZiMRY5KYRLjKMUkl0N0A7mAzk8t/L4o6r/zxyPYD/zUTDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcmEeTZP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="kitG/Db8";
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B347B60A3836;
-	Sun, 13 Dec 2026 16:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E22E606A6A4;
+	Sun, 13 Dec 2026 17:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E22E606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcmEeTZP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75781F0156B;
-	Sun, 13 Dec 2026 16:15:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178524;
-	bh=8fn60kXr1TLelbD3e8OC17cPM/a6EOhvon2Zl5vNXZk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XcmEeTZPu7WFj2ml248u4WPMLd32v6WJLOFouQ0ChJGLrf75AvXMAa5lpmuSALnox
-	 JBlyAKAjt3ObDfG/R4JNYrSz06dEglEiwDglX15087w7Tmmt9uHiFlVUvdtbVg0M3R
-	 wuy6FwuINNVwuV2DnJRuQdExonng6u2KLo/tVMdiicQzECL2O1nlCbQ3Ozgbrz9zPp
-	 b+D/yUrNn/hC2nQ/G9A5zx1dRYMn38+BOvHGHpbJsZQU0gLknR6+Ie5c5t6tVRFrth
-	 e2OU5ClWo5M0vpu1ylch/vFFMn9Di59M05u/h6GQEJxqYXpRvgbNkaKNb1MoCKQN+C
-	 hClh/vWko9Ckg==
-From: Bjorn Andersson <andersson@kernel.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kitG/Db8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MC
+	jg9SWuupOz32GMPTIyvM4efzKSElyVYvZ3/oROmGs=; b=kitG/Db8NtpUxy+mq5
+	6Hz2HFjFQD3k6FI6szgs9ygxyL/1fnYjN+dw8YXWc90Q9lpvo74mL3xD9o3hbBaT
+	LRwTeSFbHAxz6afOiZcqWfZQdQDjKsCaVPZ2g4lGT+vsCzD1QxwbYtBh/isXeopa
+	4ff7L7B/jPp96WBDOGJX2I52o=
+Received: from localhost (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3f40L0x5rdgadKQ--.55366S2;
+	Mon, 14 Dec 2026 01:17:00 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
 To: sboyd@kernel.org,
-	Yong Zhang <zy349931@163.com>
-Cc: abelvesa@kernel.org,
 	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
-Date: Sun, 13 Dec 2026 10:14:55 -0600
-Message-ID: <179717849306.1234987.9933141799303741221.b4-ty@b4>
+	jbrunet+clk@baylibre.com
+Cc: linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH] clk: don't power up unprepared parents in clk_disable_unused
+Date: Mon, 14 Dec 2026 01:16:58 +0800
+Message-ID: <20261213171658.25754-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213140626.10553-1-zy349931@163.com>
-References: <20261213140626.10553-1-zy349931@163.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -63,28 +62,57 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgD3f40L0x5rdgadKQ--.55366S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CryfGFy3WFyfGFyrXr15CFg_yoW8Wr4kpF
+	Z3JrWFyr4kWaySv3ZIqa97JryYqw18XFyrJFyfWay8Z3W5JF97AF48tay0qFyDXr4xJaya
+	vr17tw1DCr1UJrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zExhL7UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QxaX2se0wwMeQAA3-
 
+clk_disable_unused_subtree() enables the parent of every clock with
+CLK_OPS_PARENT_ENABLE before checking whether the clock is unused.  If the
+parent is a PHY PLL that has not been initialised yet, the prepare fails
+and the matching disable then warns:
 
-On Sun, 13 Dec 2026 22:06:26 +0800, Yong Zhang wrote:
-> disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
-> reconfiguring DISP_CC PLL0, so the force-enable in
-> clk_rcg2_shared_init() cannot see the RCG turn on and logs:
-> 
->   disp_cc_mdss_mdp_clk_src: RCG did not turn on
-> 
-> The RCG is enabled later by the display controller and works fine.  Use
-> clk_rcg2_shared_no_init_park_ops so registration only caches the current
-> configuration instead of parking the clock.
-> 
-> [...]
+  dsi0_phy_pll_out_dsiclk already disabled
 
-Applied, thanks!
+Skip the clock when its parent has not been prepared by anything: an
+unused clock cannot rely on that parent, and forcing it up during boot
+cleanup can fail.
 
-[1/1] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
-      commit: db2fdc637d820c3fcd161c1b899aecdf2d8cf218
+This change was developed with AI assistance: the analysis, initial patch
+text and the device testing were done with an AI coding assistant, and the
+submitter reviewed the result and takes responsibility for it.
 
-Best regards,
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+ drivers/clk/clk.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index ab6ef4c43..bdcb97c88 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -1548,8 +1548,17 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+ 	hlist_for_each_entry(child, &core->children, child_node)
+ 		clk_disable_unused_subtree(child);
+ 
+-	if (core->flags & CLK_OPS_PARENT_ENABLE)
++	if (core->flags & CLK_OPS_PARENT_ENABLE) {
++		/*
++		 * Do not power up a parent that nothing has prepared yet just
++		 * to look at an unused clock.  This can hit a PHY PLL that is
++		 * not initialised yet, and the clock is off anyway.
++		 */
++		if (!core->parent || !core->parent->prepare_count)
++			return;
++
+ 		clk_core_prepare_enable(core->parent);
++	}
+ 
+ 	flags = clk_enable_lock();
+ 
 -- 
-Bjorn Andersson <andersson@kernel.org>
+2.56.1
+
