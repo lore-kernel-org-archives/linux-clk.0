@@ -1,75 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162728;
-	b=xb1vxjpypq8pcN0ULxgThXZGtUTW6tCZ6I9nkG6YlxeL6kUc7shyb8kJ/0zpLpbQ5Iey
-	 BlRMTAtZfLB87YSj/iZVUbdRZPCCkZRSwwFU0epcW391V55Pu83ozvQyDt1POCHVnTgoY
-	 pwC8il9gyJePEJaCbYqPB0Y06VpfjTyXqNWXN7bIvGbq8D/MElVV1pE5uOFeSYlZnuVEB
-	 X17YGXkD6EPetYbolGs3GMaMXcyQBEv06icnN5kodbUzzL1gzl19VIc+FL/s/+yqlHG9S
-	 vJd2ipQ6ZO7Sy1ly5ykUHDwPXnwF3mRuRLbhn5UhTTrQJ0lDFiXeJcHlZ1oNxN+kLaw==
+	t=1797164732;
+	b=Jb6JdLsdab3gieUHvz/Bur5lYZkf70WFPTY9pL5gCEaESeyK+hPoDFeNl9HmfF8yXvDj
+	 4X13irAQKUwSBjelJNMMSzJqFMdMxUWC71hYcCHNFtl+SLOL5TWiOZDia01qX4SX1bMes
+	 /R5yqyrg/zK9azqLpg4jpMTkE6GYX1WkbU8fxoWais7kTUMV+JgzHjU2YXvA3L6a7xTLa
+	 8yPFq3LIhd3S686liOcTNJN0bOA/R0y1ZUxaN32LfjV1u5lfwtu/I2QJVND70BnV/JDkZ
+	 H49vnm43Bt9+InkaM8JQOyjlFVRzhaTI4AqTf3lSQecWnnhRRzBmN8lmE6KbJEmtTsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162728;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=lFr39gTrkMjN7kf9VqEr0dy7YdFXmMoOBOs1+r7Hrrg=;
-	b=PWv+3cnYVDFJa22ARTXOSYhesDlL55Yb4fM20g4QyGEerolS5e3jD5w9x8VTNeE1hTMj
-	 TCzejffX6zgXnlDKaXMhv51v1Hxuf3BwkbuoViVsFhRJUupw5UlDY8vYLPk4djUO7jdR4
-	 NkfkubbUpbu32p41Y+gPfBKy9nwyMi4QHwzHXbURUyAr4jOi84PvlUENvcdjwlBp/AUbc
-	 426YuT1KclJLzJReEVsaBKb84pObe9EN3TC1rZCABOBBoUVHrxAw6W7L/SdAtS2pptoqd
-	 aZW3MKTD1HK0+J3fx1FtXI2MtVgMk8kl+8Dl8wKQlgJRIPZsOn+8aHloyiWHUF5oaRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Pqx/FsNG0zZF8o1pIVc47tQQygBdbL4+2rfIooo9Y8o=;
+	b=g2PKkqQU1wB3CiKbhQa6OBN+JLEd2WxLI4VA3+AkiQIH2Wp3PfIUHSN5ZexV6GrN8RET
+	 Icj5q3IPWdYFO7wPsfgqrB17bYKWgLQEpi7YidMbcWW6a9QvibXmuqA032n1ZzeYeP5ex
+	 xAhg2W9HhZV4i6c8REM4Hu16w/maAjJd1IjvJNYz6utn/pwL5YC2fmLNXgCp3o2OSZNDr
+	 CNhory84UUXjPg74QBKm+3gizx5Mn5kaTx9wxRZ458/0hv5Yd2QDW05WZb2rixkQtMK+j
+	 g5TlD098s7t4KN/eKjrYZn85KwDPYYNHbsMxmB8hcKZIgPWV4wrkoVEx+HP85KdQ3Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=BTYDU4b5;
-	arc=none smtp.remote-ip=212.227.15.4
-Received: from mout.web.de (mout.web.de [212.227.15.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i5bJ0ba9;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26F4606A31D
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 11:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CC1606A329
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 12:25:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CC1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=BTYDU4b5
-DKIM2-Signature:  i=1; m=1; t=1797162725;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:dsb0ZO9FRSerxY4bzzGQ+ULMg+hc
-   6A9n23to4NAgaJVDw4FY9FhrAHnu+GReHYD2bZd7ZDMMwVNUYltVY321j5znRR8zs90z9bRvKmu
-   JKlyhkvhpvFx/FYcNo8phTZYmnlSLGEVYmmprH60UYqEkHkGvbgG/f1CYHG6C04af4m8I/2jAzZ
-   14K49quFejpO22ZBt4ZLBSBvKrcxjJkw2YztWHZ0DYwm3E8X1Ras9PLaxVUtdbyAgp5Z3Y0LXeX
-   1De67AfLse7WlqniDxacFzxhkjqmfbOmQ0SmGHTdy3KyRwfgllBo395CwQWNHOBl+ENV66eLFPY
-   XCt9SnKJnUu0nA==;
-Message-Instance:  m=1;
- h=sha256:
-   8E/WxkIcjedX+HmVwVuvacmV7fhkXJ2BXck7X8+T01w=:
-   A9vmkL3NBwcPiRehScGsM114J8Fq37713rAh2es7Vsk=,
-  sha512:
-   MqwolIzMXQufkbv/9IJzGYmpv+Rlezjt4JxX/3WanX6Cw/7c3VD3FIOaVXM1oGQZsfOWKTUfv/0nWhUccSpVmw==:
-   Jrd5JQMr51lkWZ0ZVMZVsiY/9ZkgggmPO0KPxQU241+gebKABB/1y3WYshzsACmvHywwCd2sHV/TZD0Hi5Pn8A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797162656; x=1797767456; i=markus.elfring@web.de;
-	bh=lFr39gTrkMjN7kf9VqEr0dy7YdFXmMoOBOs1+r7Hrrg=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=BTYDU4b5Fy2/H2+X9xuUTm46FqIDhao3jAp/k6FzyBE0vdE7hX+kj73CAuvnM/dD
-	 Xi96JGc7oNWLvf+PB+CVpAnrAe/5I079pU0NGwRclkDxh4uCkUtE56gSEQUuxzMZN
-	 p4QSTvmrrsYZ3qd6yeddUzBUNGu7XBdkUzOPwGlXhmL7u5eKbaefhD3SuSXFN/ZE0
-	 XrR+YJ8SdAHg1iRQdqLxlAULnW5m23Ae+FfVyBEzD70xulqTQp7tth/NdDwtLbwG4
-	 ZM2qEQVoeSWYJrvfvzOKUC4lgAWAemse9gPFKeOls6vungN9bhc4bK5xbz7fj/+BP
-	 7iIhbEYr+cj8r8+CSA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb006
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MpCmZ-1yCeLf1vix-00b2c0; Sun, 13
- Dec 2026 12:50:56 +0100
-Message-ID: <75d0f3c9-5427-4e25-943b-7745de608511@web.de>
-Date: Sun, 13 Dec 2026 12:50:44 +0100
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i5bJ0ba9
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so1819125f8f.0
+        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 04:25:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797164729; x=1797769529; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Pqx/FsNG0zZF8o1pIVc47tQQygBdbL4+2rfIooo9Y8o=;
+        b=i5bJ0ba9mo05OX3Bc2A3Sa2D+WimefdCZi/OvG7d6cG48p90oHraJyNK8i5wUjVKqI
+         w08/85qy/vgud2iiVqO57zVdruzMQH3HhEbM/U4opzU99rB2cVR3TSIX2qGDnfrrCe9Y
+         BmPPZHdavobi2y6m7OVc76enWUaMvaoXFqVQ7X9avtJ4iqr12CKj8ovz/Mp/xAI8VvXJ
+         1Isqz/pFHjaTA7ngN7/QFlLpvR+1La56UFi+1PK7oEf68954xtYLc0ZCbOcPheJ+UTeD
+         J4zQN4jJcq8vPQpBTZh3of7M48kGmmYx2BA7A0PNTs7qF5veSBzZ5TJNoy3WUT2kOAHz
+         Bbbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797164729; x=1797769529;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pqx/FsNG0zZF8o1pIVc47tQQygBdbL4+2rfIooo9Y8o=;
+        b=qzwNQNsNCTDlmLJLjVwn7fW9Pf1noLkEBTK8/2IiOP/LsSaBtBx4yvRWNdjsrex9en
+         Ulz+p9UkNPlOx20nxfWqEkj3Kzx5dstZdnLhpjH1R4Hlm0sYvOjUovfHmFLJbz67eBDy
+         /ognPJcxGsZkb1qh3T1+oaSngfpZpsPK12/J8Rp1wa4d5qWnY+BAlwSqTfOkGeu22ksb
+         kkBNzX/buPIeX2qgf8ES2n3+GK7m9h8jhJcEZmOsyKYt8CVGsnqa0Lqs9XMaIKY/AVps
+         eQ7HwlyOl5l56g+YyFdJ06OWG77pcvcV6E9B3pLUZ8+DRzMQQFwtNsLRqnYKmAKV7Yw9
+         0SBA==
+X-Forwarded-Encrypted: i=1; AL+hErGWRoGGfNM/iU62/k/SUzudUJWP3ZJn/43fb6iNm+zFqVJZQtuifcM/t8er0CmhHusAUdjwl4dG7c0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAZzI66Gkf/luqco3ZweofEidVEawAggavXE260uMyhOqHqT0M
+	DcfuqLU0xqIcMD8sl7E7l6TSvXWmsy0vqww4y3hwGcookF3sRh8DZ7dmx9j32DH3ss8=
+X-Gm-Gg: AZFdTZdYV/nVXqjQbhI8JIz/l0fGw8MMaFK7kh7PZNpTdXAixnQJrZe5lExtPxLE4MI
+	Rv0Pp7wBY4uNlRADveWRCp+13PY+WAMvxyLiSn26Hun7TirzuVUgfAwb8tGsG0mHmGXjY4YbADy
+	XQJMJksgbo1MZnty28L6AKA7lHdg1NqZrKwaoiKIOimc8OZH5jIuEywZjAkyKxasftCVW2uvC+h
+	1tyANq8XhCnmchwfhWVIVPUgNrsubfeC7tyJCdhhE2mTH9w//8hLu89seCXs0xvUp/2qEPF5tTb
+	k+1UGNwYN2UxEsDbEO9QRVGLRnRDpK7vQPtMA0uDolgWlHK7AS3TRgxgvRa1dtZLv+SPTRIF7oN
+	XlqYE8MOnuuATQ4C6wnHrt/bz3CPKUrzOf/hZHAXt2/xOTlPLHlKttXButqBIrO9lgtBC0lrmLf
+	PfXt4upSOTouDffIYpCnpvgUHvaW+n4ksWAZQBlPAJeIjsOB8saDXv+1Oegp63B87pOCTiW+Jyu
+	LM4QSy8N6pGosjJ5hDBeRrVSVB6HMMFk9uCk7J/VthaRZz90MK75S9c+Te8PLPE5yax+pd4zaJR
+	qebHGB1AYWByeSs7NCi5lKl7kZyq59JKxSokCKQsiAyLEmwoxUJrBfGj
+X-Received: by 2002:a05:6000:1a8b:b0:48e:3697:708d with SMTP id ffacd0b85a97d-4e559c4f540mr5341044f8f.12.1797164728230;
+        Sun, 13 Dec 2026 04:25:28 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a1518d3sm3679425f8f.8.2026.12.13.04.25.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:25:27 -0800 (PST)
+Date: Sun, 13 Dec 2026 13:25:25 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Vinod Koul <vkoul@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>, 
+	Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, mfd@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org
+Subject: Re: [RFC PATCH 06/22] phy: amlogic: add the T7 HDMI TX PHY driver
+Message-ID: <ax6ONbmI5eRNSnGH@monoceros>
+References: <20261213100421.907799-1-tanure@linux.com>
+ <20261213100421.907799-7-tanure@linux.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -79,163 +109,106 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Lucas Tanure <tanure@linux.com>, dri-devel@lists.freedesktop.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-clk@vger.kernel.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-phy@lists.infradead.org,
- mfd@lists.linux.dev, Brian Masney <bmasney+clk@redhat.com>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Stephen Boyd <sboyd@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Ulf Hansson <ulfh@kernel.org>,
- Vinod Koul <vkoul@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>
-References: <20261213100421.907799-15-tanure@linux.com>
-Subject: Re: [RFC PATCH 14/22] drm/meson: add a driver for the T7 VPU and HDMI
- TX
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261213100421.907799-15-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lbg3m7lby6zrtovo"
+Content-Disposition: inline
+In-Reply-To: <20261213100421.907799-7-tanure@linux.com>
+
+
+--lbg3m7lby6zrtovo
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:jMSEenNN8d9M2nmNwJBaUN3XazKlrhKnoWZv4jzdsI4UQRq3sdk
- p+cfIoc54b+w9uVcJ90AOjajd1zzlxaupHQaEtnv2RJwHpzziH22krpz9g+TyVSLFoW428Q
- wijySj0zb7lzrw+o9pWttaY1DmmraPRvJdDK2DHzIoPPcoWvMvvtR/e3rx+aZgIySx3JZn6
- GPDhMKJ9QgQh7EMmbiTgw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:xGUNG+46Iq0=;HVu+5/idX32vyHEz40YXPbVytpu
- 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
- TMyIWOTSKqvN+FWWp0jHCOQOUcbXmRnmI
+Subject: Re: [RFC PATCH 06/22] phy: amlogic: add the T7 HDMI TX PHY driver
+MIME-Version: 1.0
 
-=E2=80=A6
-> +++ b/drivers/gpu/drm/meson/meson_t7_hdmi.c
-> @@ -0,0 +1,454 @@
-=E2=80=A6
-> +u32 meson_t7_hdmi_hpd_irq_status(struct meson_t7_drm *t7)
-> +{
-=E2=80=A6
-> +	mutex_lock(&t7->tx_lock);
-> +	st =3D top_rd(t7, HDMITX_TOP_INTR_STAT) &
-> +	     (HDMITX_TOP_INTR_HPD_RISE | HDMITX_TOP_INTR_HPD_FALL);
-=E2=80=A6
-> +	mutex_unlock(&t7->tx_lock);
+On Sun, Dec 13, 2026 at 10:04:05AM +0000, Lucas Tanure wrote:
+> The T7 HDMI transmitter needs its PHY switched on before it sends TMDS
+> data, and there is no driver for it. The PHY registers sit in the
+> analog control block, next to the HDMI PLL registers.
+>=20
+> Add a PHY driver that switches the transmitter on and off. The register
+> values are the ones the Amlogic vendor U-Boot uses for TMDS output up
+> to 165 MHz.
+>=20
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  drivers/phy/amlogic/Kconfig                |  14 +++
+>  drivers/phy/amlogic/Makefile               |   1 +
+>  drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c | 132 +++++++++++++++++++++
+>  3 files changed, 147 insertions(+)
+>  create mode 100644 drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+>=20
+> diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
+> index ce7ba3eb2a8e..a5bb4485d69c 100644
+> --- a/drivers/phy/amlogic/Kconfig
+> +++ b/drivers/phy/amlogic/Kconfig
+> @@ -12,6 +12,20 @@ config PHY_MESON8_HDMI_TX
+>  	  Meson8b and Meson8m2 SoCs.
+>  	  If unsure, say N.
+> =20
+> +config PHY_MESON_T7_HDMI_TX
+> +	tristate "Amlogic T7 HDMI TX PHY driver"
+> +	depends on ARCH_MESON || COMPILE_TEST
+> +	depends on OF
+> +	select GENERIC_PHY
+> +	select REGMAP_MMIO
+> +	help
+> +	  Enable this to support the HDMI TX PHY found in the Amlogic T7
+> +	  SoC. The PHY drives the TMDS lines of the HDMI output, and the
+> +	  T7 display driver needs it to send a picture.
+> +	  To compile this driver as a module, choose M here: the module
+> +	  will be called phy-meson-t7-hdmi-tx.
+> +	  If unsure, say N.
 > +
-> +	return st;
-> +}
-=E2=80=A6
+>  config PHY_MESON8B_USB2
+>  	tristate "Meson8, Meson8b, Meson8m2 and GXBB USB2 PHY driver"
+>  	default ARCH_MESON
+> diff --git a/drivers/phy/amlogic/Makefile b/drivers/phy/amlogic/Makefile
+> index 91e3b9790c03..cade5cb44005 100644
+> --- a/drivers/phy/amlogic/Makefile
+> +++ b/drivers/phy/amlogic/Makefile
+> @@ -1,5 +1,6 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  obj-$(CONFIG_PHY_MESON8_HDMI_TX)		+=3D phy-meson8-hdmi-tx.o
+> +obj-$(CONFIG_PHY_MESON_T7_HDMI_TX)		+=3D phy-meson-t7-hdmi-tx.o
+>  obj-$(CONFIG_PHY_MESON8B_USB2)			+=3D phy-meson8b-usb2.o
+>  obj-$(CONFIG_PHY_MESON_GXL_USB2)		+=3D phy-meson-gxl-usb2.o
+>  obj-$(CONFIG_PHY_MESON_G12A_USB2)		+=3D phy-meson-g12a-usb2.o
+> diff --git a/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c b/drivers/phy/aml=
+ogic/phy-meson-t7-hdmi-tx.c
+> new file mode 100644
+> index 000000000000..687823adb97e
+> --- /dev/null
+> +++ b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+> @@ -0,0 +1,132 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +#include <linux/bits.h>
+> +#include <linux/delay.h>
+> +#include <linux/mod_devicetable.h>
 
-Under which circumstances would you become interested to apply a statement
-like =E2=80=9Cguard(mutex)(&t7->tx_lock);=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/mutex.h#L25=
-3
+Please don't include <linux/mod_devicetable.h>. I'm working on removing
+it and <linux/platform_device.h> already gives you of_device_id without
+introducing the unneeded build dependencies that
+<linux/mod_devicetable.h> gives you.
 
-Regards,
-Markus
+Best regards
+Uwe
+
+--lbg3m7lby6zrtovo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsejrEACgkQj4D7WH0S
+/k7RGwf9HBM8jPCMEFpsgdejkdCEcaXMk/oo42rcKWg8XFLK/QYUen/QR5Zz8LYe
+ha74Cu7d2ThLR2ttN36ZCnUHjE3DfIXK3aIOcWNKA3rtkIAvGdvMkhUwTGg5ugv3
+tV8+CWEOZawELoKP3cZqN/AkeRXs4L3ESs19IpwqcFiMwfxaGwK+a5VaW99bMbDO
+WA2uG03VoQhPWVXhHWUr35APretZA/fMkriTkjxUpzjxhzR0WSCYwzcIAmAzrBOD
+eE4z3F8k49KkGbj3J5ilBRDP+LYNfCrz9J/CbRSDEwB4Z+8opaHmUhbcmLyLkQTn
+WRMqzGpdst0rWd5R9zyp16Dp1JT85w==
+=NW6g
+-----END PGP SIGNATURE-----
+
+--lbg3m7lby6zrtovo--
