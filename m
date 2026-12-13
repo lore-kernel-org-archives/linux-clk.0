@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797142736;
-	b=OrvstwSHy82UsNf4+cP39OD9dIf9jFTtrZgPGoLA9rbAQg3IhFzQQnho6RfH3R5ni0kH
-	 IXEicbwPDnXaQMd6ktaZiCkEpVf+0aKrzPzMFO9SxTYGUQnZDIl+U6kLCnLH7V78Ut3Oo
-	 TLacIhii/e04LKcULOztgYEie7DvfZP8GUsVGGcJDy9MKJwL3Ek74y4AHEGWQJrR2E+V/
-	 mPjCoPZy9SulJfqv0/f9yCe/cYXwqDpJRXQNFjEUlbDLdHqsIrh0AopKHODX4BXSQbH0K
-	 zD6pStJZLMhe/tE4OVLjXY3CO24f0cZs5cFqPF+sN2rqUeFkFuKJ4ak0ZzQnlSAl0lQ==
+	t=1797147898;
+	b=3JyPKz7qdkaKY7dXHbAalGtIQGwGMBm6w/UOJYR5a0qlljPlzbvBYxKG4JY5fIUPyyAr
+	 82Dpp4jMxUVrU6J+O7jaU1XtkoWDXIZa9HqgXpiXMP+qoZ5GC4CmcGnHXf9Xmkb8uKUIl
+	 JgPYn1+8GWgyhN7Yf+KCZlfkxfZtaK4XbLJtnd6M/IbmuGgq7ImVlE9KABDFhwwm9YSTb
+	 N1ro9xlxKl9orDNLbG8TkVCF9YDBck9kzcqnqCR26AE7Tgy2nuE8J1mxIZ+jMoPMsLGTS
+	 xK0Bqw4xQZCLXRtR/LcRGB+13f5K9+PzcVdmgu2+F/32/LIrAL5tzWQzkltkoL0RDfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797142736;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=g5Wz/YNeT7BfOwiAr4LpHunJKimSgV535l9FPsxxt24=;
-	b=Axn6NWEuDJT2NvgNFoUB+U++pDP0MKWzpFjfPESP/Nja0BceNXuI+hZ6pYpOh3y/Arou
-	 3mfupuPI8Z4/5ZRpT1kQpLP0IZnZWrX+U6IvpmyELxLoZKQVwJSaDzoZlaQMnrjv+8ic6
-	 z6BsdTDd1F2tvmeqjVaGTkKmbH7u4ALNvWKsHHKfOprGKD8cryAmXpXn5bW/vMqWnSw+2
-	 XbbwJXZD6woHD6WNfiyPNtNjRtpRT168imrZtexN1pmH+arag+c2pCxu3GUE3MiE9utuq
-	 j6tXgsY2b4ggSAB+HgZj6qz0bpA30sWx4fRWRWqWVuQJgLcJjkFFTrjBOlRwiyt4/kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797147898;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vKnZ28KF/3Wla6cNeekDvcG4Q819/X8gw8drzNQHJDw=;
+	b=1hENrRQsZghfsRZF8dYtD+nznsH37yDCiVgPowBLXqzNyK2IK9ZmVkfBSmKnozUnUGX6
+	 /j72qKhS+Aqm0hoZrfR0UxTc0W//UOh5vFla/Cm9VUKBMSTiusHnX1MqFnLGjRSJ0V24M
+	 g7V0w7DJKtfW5vK9CqQHPIbDslP3sR3ZejcUyCq0k64ve5v5LrSkmAeF+h12T/M9KdbOV
+	 roSfDdAHt7WD6Ys+GG6p3xHEKjetq9rWdIdOk070akz3BLI2AmbO7AqI659DmFIlOy0pS
+	 B+KgjpM80MLSd0yG0pWQrT3qwbo0GWnSBYucFz/j1xvVVkrYPB2u+EO4YiiFeC5f72g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPmkHnGW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=fEj2rbii;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FC9606A31D
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 06:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C16A606A327
+	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 07:44:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C16A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPmkHnGW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D6B1F00936;
-	Sun, 13 Dec 2026 06:18:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797142736;
-	bh=g5Wz/YNeT7BfOwiAr4LpHunJKimSgV535l9FPsxxt24=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JPmkHnGWHXOqsvJj2mkexyThMCpIBJif4dJNFpxuVbUO3TIlr1dK/XUHSVOcf/IJ0
-	 VOWR8RhQeOBa0G6JRmJkVBIqqMiB0BluJl+EVIdxE96TwkE4PPvjm08drT9FbjhSnd
-	 m9ijVz0jJ0XLTWUk8WtfJNYTmJ0iDsU/RdEN7xBJVwRJEmt6O6aebpBBaztFOaK/Ch
-	 uBiYyfAEdTeoGmRlzDiYzFdzHpJaQ/X7M/beOkXHpZxaUbj69DJJQvKVwYZN7fbg3+
-	 hizdY8/o4DkH88YdeWMQaT/KjrxKxD5BeFnZj9XePkYZ9j/P25gPaNu/PEx+x9o6gg
-	 BmBD9yG91PEZg==
-Message-ID: <sashiko-outbox-266343@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] clk: Add scope-based enable and prepare-enable
- guards
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peng Fan" <peng.fan@linux.dev>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261213-clk-guard-v1-2-acd60d1ce09f@nxp.com>
-References: <20261213-clk-guard-v1-0-acd60d1ce09f@nxp.com>
- <20261213-clk-guard-v1-2-acd60d1ce09f@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=fEj2rbii
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38699cf08dfso3398301eec.1
+        for <linux-clk@vger.kernel.org>; Sat, 12 Dec 2026 23:44:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797147897; x=1797752697; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vKnZ28KF/3Wla6cNeekDvcG4Q819/X8gw8drzNQHJDw=;
+        b=fEj2rbiiC1eGgK1m/3TA0SwJKqwt3g3nDVnsob0dBp/vLbNMGOQ6ZfzgIbYSOp7S0E
+         itNjnNnMZ+Rc/u4qgoBmxD7ktkIJlHQqHNCR1V5xBXJPlvh/mMudLZxk8xxFYXKRnxrs
+         Vn5jV/BnnPqFuj2o5SVZWbynd3MakghF6XlLD8JHdfnLGwudGp6dJsPgmbGd5KFhNJru
+         TNKnHPdPpnSjnvmhyQPlmjLZVJUyLRjLw6pGUoGQin3FcdVAeO9nd9Bwq8qsPOnGX7Yy
+         IwFZfgZkm0Rv4PSmOa3mrutTmyQ67D6ZUBGO3azm240BO3gRaOW5SzAMUMvIF928oGCy
+         n9Kw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797147897; x=1797752697;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vKnZ28KF/3Wla6cNeekDvcG4Q819/X8gw8drzNQHJDw=;
+        b=SuS0kq5ofeGySjlNRyFWxeCOt0XrXLfBZKW2UwHbKVX2ypd7dc1YbK7QqWcKRSrizU
+         hd7R4fcrywhrx/QvIyfJJmExyoNtd8nIfYxlUCPS9L5k+4s54dZYFS/SHWlhfF+pvOxD
+         BsVyt7JW6EA5NXPjg/cjFuSOucUBOah0Yd8CkbGrjYx1d3K8LyAYuaHQmQDpUglw6NKY
+         HGz11M4wMJ6jxuVjwDK6WKIVS+Epk5yfn/1JriSySlST4Y3CI7vLp68HRTdCbZujcSVb
+         C+GXF9p6ferDNMFSGPYDVQrutwHTdKmaXTGbIpLaO86gsIUHIF78030JGLBxW97T8/GQ
+         uukg==
+X-Forwarded-Encrypted: i=1; AL+hErFa5SK/Z0JnNyJ6EGfk2Z7ZjGjK5UhxxnKBb/fGzSdFJANqBjSQwMqJ1V/fI6a1UaLtMIzSKhvL1MA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkYk7RhjMQ783iTYl8l9tVdnpEYKOCbdhYkEaNN1n5ANLE6qvW
+	maIkfd3FCrMylw9f7CewRlQkidTOJPcESh2H75uT+I9Z0YiMbaG8KSX2ctPi/Fm+xrA=
+X-Gm-Gg: AZFdTZeo5NWTaISEEqEsBe5S1RIoT85wjyrGHMpwOw3HsOb/GxorzfNtMk2l1spAABH
+	SFC+JsGjtf+Sm65jr1SnAS5z7JMVQfAvbZawTuIgVvQjnMJ7WXaSHC/UuuRw3tY1pD4GyUKwY2j
+	axD9VXsKneuBIJPwS9h4a4sycTiGHmCSBdB/H94qDjgjE1APHumDpqbCYNUYgHMycfGFxbHqYQJ
+	NpUJcGFlj4YnXd55IBx1QjoIjf+a4My4Go+wBFA0nAd7yl9TSuDn9SSHtlPv8dAZjuTM0EEjtrs
+	Thxa4muq3vTaC16yxmyun98lFzpAU3hSFYhxoONBns0iwqI+mEPUkP8LBWgbKK3QuzhxGSSvaP+
+	wHPNOJY7KhNJLa0lKM8laL4aAbDGSzHXXb18qvIZgMxltRse25klG5J0SFOpuJ3WaHiqrA7JI9M
+	XzdfSG4hIfhFz9Tby1BIxrgOTDPQND0/W0GzONF5CmsHOGTs2udlyqKJS0zgTkx0yqpM/O8e8ER
+	T6JDl1O7mBnsmFf2PZAZ0WC5x6abG35RoUlw0jGrvd2b6jI9afViAbF/XBQAWAr9R3M6XZvgGDJ
+	n9Ya1ZY1kV4oXFV67W7Q9qXp1VFB+NhFOxze2SiHtzoErqle+DI0rDGSZG30+xvHix19cJzft0r
+	5Hc0Al/I=
+X-Received: by 2002:a05:7301:1f15:b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-389fc97a737mr3413435eec.34.1797147897252;
+        Sat, 12 Dec 2026 23:44:57 -0800 (PST)
+Received: from ?IPV6:2600:1700:5ae0:228d:e58:7bff:fe94:34ed? ([2600:1700:5ae0:228d:e58:7bff:fe94:34ed])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm23268682eec.15.2026.12.12.23.44.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 23:44:56 -0800 (PST)
+Message-ID: <007498b3-9da2-4b2f-86b1-ba164f15651b@wkennington.com>
+Date: Sat, 12 Dec 2026 23:44:55 -0800
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,135 +93,58 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 06:18:55 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] clk: npcm7xx: Mark the dividers read-only
+To: Jerome Brunet <jbrunet@baylibre.com>, Tomer Maimon <tmaimon77@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>,
+ Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
+ Benjamin Fair <benjaminfair@google.com>, linux-clk@vger.kernel.org,
+ openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
+References: <20261130090802.714600-1-william@wkennington.com>
+ <179603344431.3767986.8615044740354238245.b4-reply@b4>
+ <20261130214633.4152707-1-william@wkennington.com>
+ <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
+ <179631255656.3767986.10531041529023754732.b4-reply@b4>
+Content-Language: en-US
+From: "William A. Kennington III" <william@wkennington.com>
+In-Reply-To: <179631255656.3767986.10531041529023754732.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] clk: unconditional guards swallow clk_enable() and
-  clk_prepare_enable() errors
-- [Low] clk: clk_prepare guard name collides with clk_prepare() API
-- [Low] clk: DEFINE_CLK_GUARD directly uses private cleanup.h internals
-- [Low] clk: clock guard docs omit context requirements and
-  clk_prepare_enabled
---
+On 12/3/26 07:42, Jerome Brunet wrote:
 
-commit b53ffdd14ce4d8d93dfa4d01508d3dda1822a425
-Author: Peng Fan <peng.fan@nxp.com>
-
-clk: Add scope-based enable and prepare-enable guards
-
-This commit adds scope-based guard() and ACQUIRE() helpers for
-clk_enable()/clk_disable() and clk_prepare_enable()/clk_disable_unprepare()
-in include/linux/clk.h.
-
-> diff --git a/include/linux/clk.h b/include/linux/clk.h
-> index c4c55c91cb831..f5fdf24b6212e 100644
-> --- a/include/linux/clk.h
-> +++ b/include/linux/clk.h
-
-[ ... ]
-
-> @@ -1284,4 +1285,52 @@ static inline struct clk *of_clk_get_from_provider=
-(struct of_phandle_args *clksp
->  	return of_dev_clk_get_from_provider(NULL, clkspec);
->  }
-> =20
-> +/*
-> + * Scope-based clock enable/disable helpers.
-> + *
-> + *	guard(clk)(clk);
-> + *		=3D> clk_enable() on entry, clk_disable() on scope exit
-> + *
-> + *	guard(clk_prepare)(clk);
-> + *		=3D> clk_prepare_enable() on entry, clk_disable_unprepare() on exit
-> + *
-> + * NULL clocks are supported as successful no-ops. Cleanup only runs aft=
-er a
-> + * successful enable operation.
-> + *
-> + * The unconditional guards above do not report enable errors. Use the
-> + * conditional variants together with ACQUIRE()/ACQUIRE_ERR() when the e=
-nable
-> + * operation may fail:
-> + *
-> + *	int ret;
-> + *
-> + *	ACQUIRE(clk_enabled, c)(clk);
-> + *	ret =3D ACQUIRE_ERR(clk_enabled, &c);
-> + *	if (ret)
-> + *		return ret;
-> + */
-
-[Severity: Low]
-Should this comment document the execution context and prepare-state
-requirements for the new guards, as other consumer APIs in clk.h do?
-
-clk and clk_enabled are atomic-safe but require a prepared clock
-(otherwise clk_core_enable() warns and returns -ESHUTDOWN), while
-clk_prepare and clk_prepare_enabled may sleep.  The comment also omits
-the clk_prepare_enabled variant name.
-
-> +#define DEFINE_CLK_GUARD(_name, _enable, _disable, _conditional)		\
-> +	DEFINE_CLASS(_name, struct clk *,				\
-> +		if (!IS_ERR_OR_NULL(_T))					\
-> +			_disable(_T),					\
-> +		({							\
-> +			int ret =3D _enable(clk);				\
-> +									\
-> +			ret ? ERR_PTR(ret) : clk;				\
-> +		}), struct clk *clk)					\
-> +	__DEFINE_CLASS_IS_CONDITIONAL(_name, _conditional);		\
-> +	static __always_inline void *					\
-> +	class_##_name##_lock_ptr(struct clk **_T)				\
-> +	{ return IS_ERR(*_T) ? NULL : (*_T ?: (void *)1); }			\
-> +	static __always_inline int					\
-> +	class_##_name##_lock_err(struct clk **_T)				\
-> +	{ return PTR_ERR_OR_ZERO(*_T); }
-
-[Severity: Low]
-Does DEFINE_CLK_GUARD reach into private cleanup.h internals here?
-
-__DEFINE_CLASS_IS_CONDITIONAL(), class_*_lock_ptr(), and class_*_lock_err()
-are internal to include/linux/cleanup.h, so refactoring its guard protocol
-would break clk.h.  A public nullable-resource guard helper in cleanup.h
-would avoid open-coding these hooks here.
-
-> +
-> +DEFINE_CLK_GUARD(clk, clk_enable, clk_disable, false)
-> +DEFINE_CLK_GUARD(clk_enabled, clk_enable, clk_disable, true)
-> +DEFINE_CLK_GUARD(clk_prepare, clk_prepare_enable, clk_disable_unprepare,=
- false)
-> +DEFINE_CLK_GUARD(clk_prepare_enabled, clk_prepare_enable, clk_disable_un=
-prepare,
-> +		 true)
-
-[Severity: Medium]
-Can the unconditional clk and clk_prepare guards silently discard
-clk_enable() and clk_prepare_enable() failures?
-
-Both can fail (for example on runtime PM resume or a provider callback).
-guard() hides the stored ERR_PTR(ret) in an anonymous variable, and
-setting _conditional to false makes scoped_guard() enter the body even
-when class_*_lock_ptr() returns NULL.
-
-Callers would then continue with the clock disabled, causing bus hangs or
-external aborts on unclocked register accesses.  The conditional classes
-can also still be passed to guard() unless wrapped behind
-ACQUIRE()/ACQUIRE_ERR() macros.
-
-[Severity: Low]
-Will the clk_prepare guard name clash with the prepare-only clk_prepare()
-API in this header?
-
-clk_prepare() only prepares a clock, whereas guard(clk_prepare) calls
-clk_prepare_enable() and clk_disable_unprepare().  Callers expecting
-prepare-only semantics would unexpectedly ungate the clock, and the name
-is occupied if a true prepare-only guard is added later.
-
-Conversely, clk_enabled calls clk_enable() without preparing (opposite to
-devm_clk_get_enabled() here), and using _enabled for conditional variants
-diverges from cleanup.h's DEFINE_GUARD_COND() convention of using _try.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-clk-guard-=
-v1-0-acd60d1ce09f@nxp.com?part=3D2
+> On 2026-12-03 11:54:37+02:00, Tomer Maimon wrote:
+>> Hi Jerome and William.
+>>
+>>
+>> On Mon, 30 Nov 2026 at 23:46, William A. Kennington III
+>> <william@wkennington.com> wrote:
+>>
+>>> On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
+>>>
+>>> My bad, we have been carrying this a while and when I first glanced at it
+>>> I thought it would be a good idea to just send as-is. You are right, I
+>>> don't see a good reason to keep it.
+>>>
+>>> Unless Tomer knows of a hardware constraint I missed, let's drop this
+>>> patch. Thanks for the review.
+>>>
+>>> William
+>> This is a platform design decision, not a hardware limitation.
+>> On NPCM7xx, BootBlock is intended to own clock configuration,
+>> including the SPI clocks that feed the FIU.
+>> BootBlock selects rates that meet the board and flash requirements,
+>> and Linux reads and uses those rates without reprogramming the
+>> dividers.
+> Are you sure it applies to *ALL* the clocks in this series ?
+>
+> I mean AHB I understand but SD, EMMC, SPI or even GFX are all stuff
+> that tend to change rate at runtime. That is not ever needed on your platform ?
+Agree, it's actually annoying on our current systems that the upstream 
+drivers do not respect the clock divisors and silently discard the 
+frequency settings that we set in the device tree. Technically we are 
+able to set them in u-boot or the bootblock, but it's surprising for new 
+developers that linux does not set them.
