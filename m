@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157378;
-	b=p7/qCHjz4C4kbLogS91YzdAoxLvUNP7gu/zVED+e6d56/YfhFo1f0gCH2vwil+K8fEU9
-	 IMUxUF2zcKn7CUnMM5dKGKioc9F8kieFl5HsBoTRw5MTT3dRhmjwmBxJy/DjuNjaxfaEn
-	 Hx3HZEG79DKW9yj6bzCNJWlxbixebOYNd/+3qK52HTRUut1k1KgLqOjH8+NBoaQxzTRyv
-	 chiImWbLSUdC0+RLgoRmDLe1ZvhdSJUFBpr0wb3R2Ss0JkPnq8BwpbYYHD7sXjlBXoKBD
-	 hJAdqCHqAIi/uxLHxWxhl9Oa9xNzS4WpMqKeVeYiIWpa/nE6Il5LDupWdBm0FVVx2ag==
+	t=1797157404;
+	b=hoOlm0kZ4oQ6/4rpbUCi9rftU/J0Ugd4mhgVbh1fzIFYe88JHvO/0KzD75WuNkweDT8Q
+	 lz0hQtJWsC9+gAC5samSNX4rOjJ/9GhQEMEOWhiFM+a8PCL3n4wemHwjeWryFA7IYT12B
+	 4Ja611xWskIrSVaT3maf1p0YonsHA+lRCIMe8Q7t1A1DcJRmuVObJIQECY+kaSHmh4pz5
+	 edMoq6ItZyMuY0UmiNQUb6pcTGU2HaxTr+yXZpjmgAF2IUVWXMLrQiXsmcWq4By5s3FgR
+	 jyalLVMgzO3n1+GX02hUfVMi5O6/s6nDF3xG0yk1IYS2DBl7PUTEYq59wYH2dDkZr6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157404;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LvM9p+ZpjIHnlNiiwAAi8h+BkBV2IR7fg19AR8aSf74=;
-	b=Miq/sOmql8ZInvE0dCBK444q1CW9Xw7Oxak7SLt5sUbCVlA494vM6MA+qiT3QOQBBJmr
-	 20JQqzj90QQ8U3OEoP6+2OGm0njxunGyZvThnk5TQc5U7amWAtDoF93nN99NYqWRa8JeD
-	 8UW1Bbfvl7a7Ei4f5gr91S4f07edEfk2YVIPghHphkscmezgpy1DuMM4cAbyAE9GMJSix
-	 cxMj4f5zg+xFQWmcrZeFHCEmfecvs4We1580UaHwJH0eZOVWHeB8+5tL+1839qC7RhsPr
-	 9h+GPxAnsvbsFlXBmsWxEmRyTmbUaZwF3kooGSF7jcFaAzj6Uavzt3ujTEqfzpXFvPw==
+	bh=fHgne4mpWhMIAmWwxnDiQNPN0w+7dK1/fV57qvnoTy4=;
+	b=k8BkavEGL+jA1GudPHmyKI/WNDjiGPnudxk5OrvFQtQDGqgsQ1ZQc44uyW7HKFYQYazs
+	 UwOCbSTe68sY96XmDKOoWZ5ev/SropiMOD7N7yQSc4ZMyi1mlrzs+o157l08ip6Js7oFZ
+	 SeBFs5mzE06vK8BW9GNFixhZZ11yCwpOdLrzuBEiaj0whiZX3Ri4OnpjjLShxMyxFoG6l
+	 QvsoqlW8vscGs8CoD7gEhDuP/KWArJDdm6m9FVCZ5GNLRmtINfwEHhP6rOAsQMkaoyRHG
+	 +y60l556hXqNj8QnBrbb2wryoxQZa1H1M5uXl2NEEgupYzQhWw57ajNT61VeNFWIOnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCPyhKsJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLrkJ1f1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B645606A682;
-	Sun, 13 Dec 2026 10:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC48606A33B;
+	Sun, 13 Dec 2026 10:23:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCPyhKsJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4A871F01562;
-	Sun, 13 Dec 2026 10:22:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLrkJ1f1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E32861F01562;
+	Sun, 13 Dec 2026 10:23:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797157378;
-	bh=LvM9p+ZpjIHnlNiiwAAi8h+BkBV2IR7fg19AR8aSf74=;
+	s=k20260515; t=1797157404;
+	bh=fHgne4mpWhMIAmWwxnDiQNPN0w+7dK1/fV57qvnoTy4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oCPyhKsJP+wt5zoQToLCCIR9vUCDOxHEE8JgkBTUCOCVr9XuRaM+WzMyZKqHoB29M
-	 LIJJMlqtEBKCWh6cKwXe/B4mg6bg/i1SJB5axGErMVxVglKLnKDCCijt07hNbmjiQB
-	 SopShyv/1ZVbItV9ds8JjSHkeXy2GnmylxLSMk6+IdGE7uC7WAfDp9LzFee4lefA4D
-	 oKGYJaxsRLY1eu5BhluhWuwrhs1PU/iybjKN+eys+3RjUQUAGOIWFKHDWkDUhG70Lb
-	 dnqusEobFe5f7CtPHfmwc3ZAvjoWnWtUoky0kTR49uM/n6wOjmMo8NH9nBHesE0lh8
-	 V2g+XSWG4Y5WA==
-Message-ID: <sashiko-outbox-266629@kernel.org>
+	b=cLrkJ1f18XmzQzQgo6Wij9yzem1CnRNYEhyX7UhJSvYfOCVJ1mNYc8J1CBakPtGNg
+	 XwHLRixpMYOB+ZkY4I4AfBVePwx2ZZFBjSAXHaMzGvcGPnxmzh3OkPSwD6y42YPtCx
+	 lnzV6O9GrLFVx37S3Ex6ON/yFcGv/dg5zD3Lxl+vvyeaDRR3laSGTxWIha7e/lujwU
+	 XE9YCjVpbabuNq6d+iNa/tUmX56Hgsk83hwJLlIMq4zVs/xTuC+8mDHc5XtCTpXYH9
+	 JTSJlXNy3rY5syuIxkycV/jEZ0Ow3Y2lajKK1At57JrHil0ES6QyqtF5lOstOZ0KZ0
+	 naDN/z0hmdysw==
+Message-ID: <sashiko-outbox-266630@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 18/22] arm64: dts: amlogic: t7: khadas-vim4: enable
- HDMI
+Subject: Re: [RFC PATCH 17/22] arm64: dts: amlogic: t7: add the VPU and HDMI
+ TX
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lucas Tanure" <tanure@linux.com>
 Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, mfd@lists.linux.dev, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com, lee@kernel.org
-In-Reply-To: <20261213100421.907799-19-tanure@linux.com>
+In-Reply-To: <20261213100421.907799-18-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-19-tanure@linux.com>
+ <20261213100421.907799-18-tanure@linux.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,57 +61,143 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:22:57 +0000
+Date: Sun, 13 Dec 2026 10:23:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: linux,cma 256 MiB size fails alignment check on 64K
-  page kernels
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] arm64: dts: amlogic: t7: VPU_0 rate 666666667 Hz can reparent
+  VPU_0_SEL
+- [Medium] arm64: dts: amlogic: t7: HDMITX output assigned-clock-parents
+  are no-ops
+- [Medium] arm64: dts: amlogic: monolithic vpu_hdmi spans apb4 without
+  OF graph ports
+- [Low] arm64: dts: amlogic: t7: board pinctrl hardcoded in SoC dtsi
+  with HPD bundled
 --
 
-commit 7c1e660c3a642097b6a21f8902f82b8202fb50df
+commit e8ccdb3e38b2766d2991aa6421e510a4777aaf9c
 Author: Lucas Tanure <tanure@linux.com>
 
-arm64: dts: amlogic: t7: khadas-vim4: enable HDMI
+arm64: dts: amlogic: t7: add the VPU and HDMI TX
 
-This commit enables the HDMI output on the Khadas VIM4 board and adds a
-256 MiB default CMA reserved-memory region below 4 GiB.
+This commit adds the VPU and HDMI TX display node, HDMI TX PHY, DDC/HPD
+pinctrl group, and power and system controller syscon nodes to the Amlogic
+T7 device tree.
 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dt=
-s b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> index 91f81f7949bf8..7409f3b51d892 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> @@ -43,6 +43,15 @@ secmon_reserved_bl32: secmon@5300000 {
->  			reg =3D <0x0 0x05300000 0x0 0x2000000>;
->  			no-map;
->  		};
-> +
-> +		linux,cma {
-> +			compatible =3D "shared-dma-pool";
-> +			reusable;
-> +			size =3D <0x0 0x10000000>;
-> +			alignment =3D <0x0 0x400000>;
-> +			alloc-ranges =3D <0x0 0x0 0x0 0xe0000000>;
-> +			linux,cma-default;
-> +		};
->  	};
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boo=
+t/dts/amlogic/amlogic-t7.dtsi
+> index bdc519a49aa22..43c4a2f5ab94e 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+
+[ ... ]
+
+> @@ -337,6 +338,17 @@ gpio: bank@4000 {
+>  					gpio-ranges =3D <&periphs_pinctrl 0 0 157>;
+>  				};
+> =20
+> +				hdmitx_ddc_pins: hdmitx-ddc {
+> +					mux {
+> +						groups =3D "hdmitx_sda_w13",
+> +							 "hdmitx_sck_w14",
+> +							 "hdmitx_hpd_in";
+> +						function =3D "hdmitx";
+> +						bias-disable;
+> +						drive-strength-microamp =3D <4000>;
+> +					};
+> +				};
 
 [Severity: Low]
-Can this 256 MiB linux,cma region fail to initialize on kernels built with
-CONFIG_ARM64_64K_PAGES?
+Should hdmitx_hpd_in be split into its own pinmux node, and should
+pinctrl-0 on vpu_hdmi be moved to the board dts?
 
-With CONFIG_ARM64_64K_PAGES and the default CONFIG_PAGE_BLOCK_MAX_ORDER of
-13, CMA_MIN_ALIGNMENT_BYTES is 512 MiB.  rmem_cma_validate() promotes the
-alignment to 512 MiB without adjusting size, so rmem_cma_setup() rejects the
-0x10000000 size with -EINVAL on its IS_ALIGNED() check.
+In drivers/pinctrl/meson/pinctrl-amlogic-t7.c, hdmitx_groups exposes two
+DDC pin pairs (w13/w14 and w2/w3) plus the input-only hdmitx_hpd_in pin,
+so bundling them applies 4000 uA output drive strength to HPD (unlike
+meson-g12-common.dtsi, which separates hdmitx_ddc_pins and
+hdmitx_hpd_pins).  Hardcoding pinctrl-0 =3D <&hdmitx_ddc_pins> in
+amlogic-t7.dtsi also forces boards using the w2/w3 DDC pair or GPIO HPD
+to override it, unlike the other peripherals in this file.
 
-fdt_init_reserved_mem_node() then frees the reservation and leaves
-dma_contiguous_default_area NULL.  If CONFIG_CMA_SIZE_MBYTES is 0 and no
-cma=3D boot parameter is set, no default CMA pool is created for HDMI displ=
-ay
-allocations.
+[ ... ]
+
+> @@ -894,6 +922,119 @@ hevc_tsensor: temperature-sensor@9a000 {
+>  				amlogic,secure-monitor =3D <&sm 5>;
+>  			};
+>  		};
+> +
+> +		vpu_hdmi: display@ff000000 {
+> +			compatible =3D "amlogic,t7-vpu-hdmi";
+> +			reg =3D <0x0 0xff000000 0x0 0x40000>,
+> +			      <0x0 0xfe300000 0x0 0x100>,
+> +			      <0x0 0xfe380000 0x0 0x1000>;
+> +			reg-names =3D "vpu", "hdmitx_top", "hdmitx_cor";
+
+[Severity: Medium]
+Should the HDMI TX block be a separate child node under apb4 linked to
+the VPU via OF graph ports instead of merged into amlogic,t7-vpu-hdmi?
+
+The hdmitx_top (0xfe300000) and hdmitx_cor (0xfe380000) regions fall
+inside apb4's 0xfe000000..0xfe480000 window, so placing vpu_hdmi as a
+sibling of apb4 reaches into apb4's address space.  T7 also has MIPI
+DSI0/1 and eDP0/1 display outputs (see amlogic,t7-pwrc.h), so a
+monolithic amlogic,t7-vpu-hdmi node without OF graph ports locks in a
+DT ABI that cannot attach other encoders or board-level hdmi-connector
+and bridge nodes, unlike meson-g12-common.dtsi.
+
+[ ... ]
+
+> +					  <&clkc_periphs CLKID_HDMITX_PIXEL_SEL>,
+> +					  <&clkc_periphs CLKID_HDMITX_FE_SEL>,
+> +					  <&clkc_periphs CLKID_HDMITX_PNX_SEL>;
+
+[ ... ]
+
+> +						 <&clkc_periphs CLKID_HDMI_TX>,
+> +						 <&clkc_periphs CLKID_HDMI_TX_FE>,
+> +						 <&clkc_periphs CLKID_HDMI_TX_PNX>;
+
+[Severity: Medium]
+Do these three assigned-clock-parents entries ever program
+ENC_HDMI_CLK_CTRL in hardware?
+
+In drivers/clk/meson/t7-peripherals.c (commit "clk: meson: t7: add the
+video, VPU and HDMI TX clocks"), T7_HDMITX_OUT() registers each 2-bit
+mux with only one parent (num_parents =3D 1).  __clk_init_parent() skips
+get_parent() when num_parents =3D=3D 1 and assumes parent 0, so
+clk_core_set_parent_nolock() sees core->parent =3D=3D parent and returns 0
+without writing ENC_HDMI_CLK_CTRL.
+
+If firmware or reset state leaves those mux bits non-zero, the HDMI TX
+clocks stay routed to the wrong encoder while CCF reports them on
+encoder 0, breaking HDMI output.
+
+> +			assigned-clock-rates =3D <0>,
+> +					       <666666667>,
+> +					       <0>,
+> +					       <0>,
+> +					       <250000000>,
+
+[Severity: Medium]
+Can setting CLKID_VPU_0 to 666666667 Hz reparent CLKID_VPU_0_SEL away
+from CLKID_FCLK_DIV3 during probe?
+
+In drivers/clk/meson/t7-peripherals.c (commit "clk: meson: t7: add the
+video, VPU and HDMI TX clocks"), T7_COMP_SEL() defines t7_vpu_0_sel and
+t7_vapb_0_sel without CLK_SET_RATE_NO_REPARENT, while t7_vpu_0 and
+t7_vpu_0_div carry CLK_SET_RATE_PARENT.  Because 666666667 Hz exceeds
+CLKID_FCLK_DIV3, clk_divider_bestdiv() misses its exact-match path and
+clk_mux_determine_rate_flags() scans all 8 parents in t7_vpu_parents
+(the same applies to CLKID_VAPB_0 at 250000000 Hz against
+CLKID_FCLK_DIV4).
+
+If a dynamic PLL parent such as vid_pll_sel, gp0, hifi, or mpll1
+divides closer to the requested rate, CCF reparents CLKID_VPU_0_SEL
+onto it, so later HDMI modesets or audio rate changes on that PLL can
+alter or stop the VPU clock.  Adding CLK_SET_RATE_NO_REPARENT to the
+VPU/VAPB muxes (and using 666666666 Hz like meson-g12-common.dtsi)
+would prevent unexpected reparenting.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100421.9077=
-99-1-tanure@linux.com?part=3D18
+99-1-tanure@linux.com?part=3D17
