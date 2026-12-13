@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177367;
-	b=0V6ODgI8bpeoeEKTmEXU+OZP7qWLGH8to60Q7VEqoEfmbI0URDWnZ1JOoVm7yr8xTFe7
-	 lf0n/muxdfeFnmc1vSVJMZTxflTbnomVF5BlwXpJQT+tYWiiO+/VHaWx0Noy7ZNF5xckM
-	 pkLpGReG8QvNU2+j9KIijldu+GGECJD60g/qdxF7Zun8mrzlF2o9lQ3lZUQQbehmhJ/7R
-	 kKvYA2vzgLrxYAe8mVQFxyOD67vhfNSpyzSeTVirKRoHoAO2pQYiX/z1Xa6IUoG8uXIGN
-	 you0Cvzy4D1008LWfDQjeSZP+8iC6j8Avs3f2RD7eMdIT0CGW64FIO3yolCUyQJ54BA==
+	t=1797178419;
+	b=MNc4rUpDmPl72XqLpneqrcd4zEk04vimK/ovfYf6X0VTHIVg4Uc5AdoQ5IBkh38gvWvN
+	 /p+yRJanfaRvNLDlemv0upPl9O7fLxmnFVqqdub2q+qMcxy1W8xWLV1rUt6RjH+307R2j
+	 NwXF+xnkRE8mLVdFVKV/RU67gKVTh3QJk6096LMkEhsKICvtaMyfcTizdpll7kLgszPps
+	 0KQB5OzbcKIOq9uQnYkeoMCs4Q71XhZjS+j6Fko7kqZb2/vi8g7ywPASb72Klkz1XQX7z
+	 E+g6+mUHOGjkUzpDBqeH3OkAm18B42GVenGaGxCCwu/jYxY7TdDUPRFzZn+eldnDpbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177367;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4AVjBNoWWZ9r6H674F46HhLu3gFR+B/31po3VrXBgxM=;
-	b=Rk/aJCE+ed0MdPOfx2I/5yyUozzxagr1s/PHLubIxyMX60HSKSJec6JNgoHO/xCOp0T3
-	 j8MOAAQILUl+Eqgil2sOYxBPwM7NkJGirPzZIewERSWbjwUJBMq6HShwFg13r8gA2zwQV
-	 Qr7p/VVG/2o5rIoAUBaIAQY9GCWIdf8YmLCWlRKn8qceDObVJiDkFBpIR2KixS/9TiKBt
-	 db7o0giWj/StU3S1FUMUDRYrSBzV2VIpA23r5ASCHsl73NXe0yYHDoSuIlXKSSgl4jyep
-	 HtUe6WHoqjiIu3Q6bfKExOvqj+kDATUPbekXnM/JKg9SojiEa34DhsAkHq6tGKBR2GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178419;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Pi/ZAZkUA/bqgDwP9smiesNSr6ILjk/mzWJ+aeak3+4=;
+	b=X90CCnYvCTEPu5tgwUGM4+pLYg7ll50nBE86epBN5Eibe83zaBVeU3/wyy4e6PHUfA88
+	 jhQd6PM3uZjw4YspSYGDuD21NNS/ZI1jB8sCCuoD0sS93Wh0aEUthKDV/anzqKg0qhPqe
+	 DQyUJH4GE2FXIJ1fOjhOfrBeqEzNCtye0jr2KfxarXe1jG77VNyKBiUdY+g0LkmmcD2rZ
+	 6ND7c8qWAl7xfJyG5qHTyKeTCO62TAYtbDQVo8Hvr57qLRqVRZ6hLKC+rih/3f3NOCV8j
+	 xRgP4EHgRo1YrtRlSZn3iKOT5O0hjijPN7+GmnMrOeP1POLc+vgsjsGi+6BFNMceZ3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6rwmMJQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1V0bZnq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F936606A31D
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 15:56:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DBC606A31D;
+	Sun, 13 Dec 2026 16:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6rwmMJQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 355381F00936;
-	Sun, 13 Dec 2026 15:56:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1V0bZnq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006181F00936;
+	Sun, 13 Dec 2026 16:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177367;
-	bh=4AVjBNoWWZ9r6H674F46HhLu3gFR+B/31po3VrXBgxM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m6rwmMJQk6Z1DHS85Kc064qNgoQlMuH9SsfvShBU9gSAtfAXKxexThJvduYEaU5ls
-	 I/nc4o03YQzgHYw+7C77Ng4j+u9VxMNpy6QKheGKG2GK80Gb0lwAOp0NyzTCjY9Gbc
-	 SINa2yNaXIopxblLrwsTs14q6xDK/JR5I+qC4djr8ZAG9lOExg6msYrYe5vkjA53Bk
-	 jAQYJzyLHYCVY9ZUHC8Drf48DKSLQ8cuvAUYLH3sLaEq/VLjvZCLU1pB5rvqH36lJd
-	 rCouH7Hp4RUZsA5EEe1xEWvPxAOqATODySH3HfdlEwQOkCeky7MBuiWjvu7C/KKzcV
-	 F5I6HDu3TZI6Q==
-Message-ID: <sashiko-outbox-266916@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] clk: tegra114: add 564.48 MHz and 552.96 MHz PLL_A
- table entries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Siddharth Chintamaneni" <sidchintamaneni@gmail.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261213154414.98684-2-sidchintamaneni@gmail.com>
-References: <20261213154414.98684-1-sidchintamaneni@gmail.com>
- <20261213154414.98684-2-sidchintamaneni@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797178418;
+	bh=Pi/ZAZkUA/bqgDwP9smiesNSr6ILjk/mzWJ+aeak3+4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P1V0bZnqn/ht/7bziCeDWoa7uAkfggMcf4prBweIBGGeuZhpzM+irRa6HXX67BK21
+	 ///3+aZTNDLJhnz4u1shwLu9J3RYdgGzMngNLo1oSItAoq8gugOU2a+gofqJvM5ck0
+	 +4IkAmLwjjLvgHK4kFnnnv7pCKEB09VIOQ6LztQjcHzxULpN3yRiEmd7uAmWY10tuE
+	 IWN30LfNd1OZUvw/Qj4ZD2rk2pS6pEtVJLxP39beimvC8cp2lCPuOJbU9MLT2SxAdH
+	 GVo7M/bBQknD/EFUiHoPXRKDk+F+3XPoGRrAHkimU1K5lgDkaj+Fpjxx1EiNT8yrlz
+	 AjxRdxVC1vF/w==
+Date: Sun, 13 Dec 2026 10:13:35 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Yong Zhang <zy349931@163.com>
+Cc: sboyd@kernel.org, abelvesa@kernel.org, bmasney+clk@redhat.com, 
+	jbrunet+clk@baylibre.com, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at
+ probe
+Message-ID: <ax7DZpKs9Ty2_1LO@zenbook>
+References: <20261213140626.10553-1-zy349931@163.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,57 +57,65 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 15:56:06 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213140626.10553-1-zy349931@163.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] clk: tegra114: duplicate Fixes trailer after Signed-off-by in
-  commit message
-- [Low] clk: tegra114: commit message misstates clk_pll_set_rate()
-  fallback behavior
---
+On Sun, Dec 13, 2026 at 10:06:26PM +0800, Yong Zhang wrote:
+> disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
+> reconfiguring DISP_CC PLL0, so the force-enable in
+> clk_rcg2_shared_init() cannot see the RCG turn on and logs:
+> 
+>   disp_cc_mdss_mdp_clk_src: RCG did not turn on
+> 
+> The RCG is enabled later by the display controller and works fine.  Use
+> clk_rcg2_shared_no_init_park_ops so registration only caches the current
+> configuration instead of parking the clock.
+> 
+> This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
+> sm8450 driver already uses the same ops for its MDP RCG, where parking
+> at probe caused a display glitch (commit 8464e2284fec
+> ("clk: qcom: dispcc-sm8450: Fix disp_cc_mdss_mdp_clk_src ops")).
+> 
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
+> display works.
+> 
+> This change was developed with AI assistance: the analysis, initial patch
+> text and the device testing were done with an AI coding assistant, and the
+> submitter reviewed the result and takes responsibility for it.
 
-commit 84cc52277ebe89b0b97fb6786673b3e296400a51
-Author: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Thank you for your patch, Yong.
 
-> clk: tegra114: add 564.48 MHz and 552.96 MHz PLL_A table entries
->
-> The Tegra114 clock init table programs PLL_A to 564480000 Hz, but
-> pll_a_freq_table has no entry for that rate. clk_set_rate() fails,
-> tegra_init_from_table() WARNs, PLL_A is never configured, and audio on
-> Tegra114 boards fails to come up. On a Microsoft Surface 2 this shows up
-> as:
->
->   clk_pll_wait_for_lock: Timed out waiting for pll pll_a lock
+Please instruct your agent to omit this last paragraph - you might
+absolutely use AI, but you're still the responsible human. (Which also
+means that you should manually add your signed-off-by when you have
+determined that the patch meets the requirements of the certificate of
+origin)
 
-[Severity: Low]
-Is this description of the failure path accurate?
+I'm dropping the paragraph as I merge the change, this time.
 
-When _get_table_rate() finds no entry, clk_pll_set_rate() falls back to
-_calc_rate().  For a 9.6 MHz parent and 564480000 Hz target, _calc_rate()
-succeeds and programs pll_a with out-of-table dividers (m=3D9, n=3D529, p=
-=3D0,
-cpcon=3D8) instead of failing clk_set_rate() and leaving pll_a unconfigured.
+Thank you,
+Bjorn
 
-> PLL_A on Tegra114 is the same PLL as on Tegra30, whose table already has
-> the 9.6 MHz-input entries for 564.48 MHz and 552.96 MHz (the 44.1 kHz
-> and 48 kHz audio families). Add the same entries to Tegra114's
-> pll_a_freq_table; both stay within the PLL's VCO and comparison
-> frequency limits.
->
-> Tested on a Microsoft Surface 2 (Tegra114): PLL_A locks at 564.48 MHz
-> and the sound card probes (along with the pll_p_out1 init change that
-> follows).
->
-> Fixes: 2cb5efefd6f7 ("clk: tegra: Implement clocks for Tegra114")
-> Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
->
-> Fixes: 2cb5efefd6f7 ("clk: tegra: Implement clocks for Tegra114")
-
-[Severity: Low]
-There is a duplicate Fixes: tag after Signed-off-by separated by a blank
-line, which breaks the commit trailer block and can be removed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213154414.9868=
-4-1-sidchintamaneni@gmail.com?part=3D1
+> 
+> Signed-off-by: Yong Zhang <zy349931@163.com>
+> ---
+>  drivers/clk/qcom/dispcc-sm8550.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
+> index 030fc7ef1..cae4643ad 100644
+> --- a/drivers/clk/qcom/dispcc-sm8550.c
+> +++ b/drivers/clk/qcom/dispcc-sm8550.c
+> @@ -622,7 +622,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
+>  		.parent_data = disp_cc_parent_data_8,
+>  		.num_parents = ARRAY_SIZE(disp_cc_parent_data_8),
+>  		.flags = CLK_SET_RATE_PARENT,
+> -		.ops = &clk_rcg2_shared_ops,
+> +		.ops = &clk_rcg2_shared_no_init_park_ops,
+>  	},
+>  };
+>  
+> -- 
+> 2.56.1
+> 
