@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161904;
-	b=DXAou5m7W3hORPVl5cXeuSwdErVlCwvH4Msxqid30jbHLCaFiEkZ/MjnL/AkGokKPna8
-	 rbuCVNLvlOyRfHdviAgFZsh1hOnjnTK8CKZtvOiW2u44B7+aBOG42CzSfYT2zGGS0tAzV
-	 I0x9aA5pi+OM+NqfcTjnXyx717oetuNqn/LKw/iBTsjYAx3fShED9AnWkfoYfiPtKJMgU
-	 v4GDdIHC2RfVqHKskB3Xsp3aD+ZhFsSm8QbyopgOPlY3JfGJjZpcBT/WgKKxNlT7O7R88
-	 gZeBJ/YkFOqQa0nuYRYI1UqPXgFsiy7sW7XQnufxKGrG6W/ddmWrl4PIsgbYau1fUcA==
+	t=1797162207;
+	b=HGEeK3WBS2Ws5jFJhe9aFgS1xPiITtdxKI9vOJ9iDLEto3gLRpJuj9ivXb2azo9KGJTu
+	 YaRkju8xovpWLZnxBkkpnSr8rgA6bXp1LS9M9gbCDpm+uNgL+2XxAO2TmbRJl00Q94dNB
+	 ChNlGQIXCg7WMAVX3NjcnKDLHAFrm1wpiciYouRv7xBjkpv9r+3l3q3VlfxkJAHtckiv8
+	 Z8QdUGjDkn5mWu7ArnJ8dzAE5eGi7noCg0n3Ce1ofhuyfhdrnYnSfD242lX8bUpSKEAJm
+	 8oKGOiq5lIjjldxSk5LojQoL5xyxMKY75vHcN2q29RzVGYGHhvuOcxS7PmXsmx3wstQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162207;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cgMSw6Q6IWCw7G2unX3gDCDuHJx8ZVAziG8tfsLwtKU=;
-	b=t42UW+mOVGkxDxJbcBbQL89UH9QLhqO92ccc4dxYMvrq76B1OAMkECNzEZtw3X8ZFZFW
-	 Is5f3Ld+OcTkNO56j/rRc0xbvchwVABvNGmpYtsN0fJClOW3wMSFFVr0uNh2aXaimjMO7
-	 H2PgTJGv0GZVwjuwgAgRJe2EaVitLfILISWR6bH/gNxkUJxmNxAp9rt49XzUTes1oi4uV
-	 WX5XYrtQyaEjFximu6QYHl0tJjZTSxrbKPWZhWZgOxLAirlfx5Zv/JY/h3YlEFF4BGC7p
-	 LCzEzJLLV6dZPxyZLiAOBf59IywKuhk+dW4pFcW6jUXv/tOVHQSuOA7t1SCUFFydZIQ==
+	bh=43crA3tCfk/wQ6ln4tVZsPYSjpQbm9QC/A33DE2TDJo=;
+	b=5dmc4hsCqpo5CSAq5h73W1hnli9Dooq6OmvD2S6bjJCBFtwKrJ+441wO4+We0L9/uOgf
+	 b4738dVTu3ixMj7D5LoZB/T1ctZGhv0FJ3r/lvEgnSWmFQAiPuTnl3xlsd+gj/RASBH2G
+	 Kesn7Ar9KqvYUCTBmpCRvDhABnJWxyIZk3xYI4SFhSRajNbNmbW6JIme8yUgNk0meLjd5
+	 Ye7njQy6QGfEhckqmKHoFyGOEI5IXO/2NqxGIdGsz8EDs44C23tYfjLg24LD70ENCUZAM
+	 S5COobergpVSt4JSfK3IXjKYZKne3dhuR2q2+RVcWj8X0myzUz3fR4ZYyZzx/dpznmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUWyh2AJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGprOLYp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F58F606A31D;
-	Sun, 13 Dec 2026 11:38:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69417606A31D;
+	Sun, 13 Dec 2026 11:43:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUWyh2AJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11631F00936;
-	Sun, 13 Dec 2026 11:38:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGprOLYp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F0A1F01562;
+	Sun, 13 Dec 2026 11:43:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797161904;
-	bh=cgMSw6Q6IWCw7G2unX3gDCDuHJx8ZVAziG8tfsLwtKU=;
+	s=k20260515; t=1797162207;
+	bh=43crA3tCfk/wQ6ln4tVZsPYSjpQbm9QC/A33DE2TDJo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UUWyh2AJQZMUY0X/FtuGG6nxtyiCmzRQuNKGv0Mqpjk7n8GZSu+QSA0awQvBKogoh
-	 X5ClUIw2JwjbT585OqlPdq0nxdm7lvFRAf8XQ7ihcxegUYQ3cpJSSHWOsLxWQ0IpNC
-	 IJ4Jba9b+mGiIPNbL98lwjE5ROz2rFaD779Z4xyBmvMajcAiOGkpjVrNoGb1768C+f
-	 5f/05oOi/Yp2oJcJh+PFI7zLXgV+fyk57nKlKcIyBMbYKJUTybRsDl9XU8GnN1Soow
-	 /8tD79530CVukvn/VqyK1QA+zomWhZSpPjRMkUIY1sNsZJGyygS7sI6BqBEOLGbgU2
-	 XLs+uobpPZFhw==
-Message-ID: <sashiko-outbox-266720@kernel.org>
+	b=LGprOLYpciCmsAPZe8g/3ntUxSUK57XjRYAy4B+8mSdyeN4mMObnoE+RU6acSFmtt
+	 u7Pt+dTpHLuiEZuyK4pTDttCvRQOlt13ni8v7Z3vdf5Lmr2KdzEh9nYzeqH7tTvTmi
+	 qLYOYxwnSXSfW61Us1nQ7Ef3M7CDt6+2CMAQSHg2PkdmectCPnozzlY8Ce60O/lLYi
+	 kSN7qsV5c9k0qp8c4icM9FDf+maXO2eZ16Zea0eKY7EsQblYNdxjrTePjg4d+cwVvx
+	 0HWOMZVvq8w9w6mDMKS/BtBZ55wVkpxZqxDiCoaGdrHsAqSxrmAUYiz9OWpDlrvq7m
+	 ySL8Hppy3D3nA==
+Message-ID: <sashiko-outbox-266736@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 05/10] arm64: dts: amlogic: t7: add the USB
- controllers
+Subject: Re: [PATCH v3 10/10] arm64: dts: amlogic: t7: add the USB3 PHY
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lucas Tanure" <tanure@linux.com>
 Cc: linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261213112510.961141-6-tanure@linux.com>
+In-Reply-To: <20261213112510.961141-11-tanure@linux.com>
 References: <20261213112510.961141-1-tanure@linux.com>
- <20261213112510.961141-6-tanure@linux.com>
+ <20261213112510.961141-11-tanure@linux.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,83 +60,61 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:38:23 +0000
+Date: Sun, 13 Dec 2026 11:43:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: amlogic: t7: USB2 PHY reinit broken on
-  xhci_plat_resume()
+- [Medium] arm64: dts: amlogic: t7: unclaimed CLKID_SYS_PCIE_PHY for
+  usb3_pcie_phy
 --
 
-commit 3d5baf6a6756cdc18a04ab3872ad025e9204f64e
+commit b5f5236834ffb62cc526a371496f9279decc49bc
 Author: Lucas Tanure <tanure@linux.com>
 
-arm64: dts: amlogic: t7: add the USB controllers
+arm64: dts: amlogic: t7: add the USB3 PHY
 
-This commit adds the two USB controller nodes and their USB 2 PHY nodes to
-the Amlogic T7 devicetree.
+This commit adds the usb3_pcie_phy node to the Amlogic T7 devicetree and
+wires it into usb0 as its USB 3 PHY.
 
 > diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boo=
 t/dts/amlogic/amlogic-t7.dtsi
-> index aacdd0db1ca20..5e82e736db5c3 100644
+> index 5e82e736db5c3..32e41c14b3aee 100644
 > --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
 > +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> @@ -247,6 +247,32 @@ soc {
->  		#size-cells =3D <2>;
->  		ranges;
+
+[ ... ]
+
+> @@ -672,6 +673,20 @@ usb2_phy1: phy@3e000 {
+>  				#phy-cells =3D <0>;
+>  			};
 > =20
-> +		usb1: usb@fdd00000 {
-> +			compatible =3D "amlogic,t7-usb";
-> +			reg =3D <0x0 0xfdd00000 0x0 0x8000>;
-> +			clocks =3D <&clkc_periphs CLKID_SYS_USB>;
-> +			interrupts =3D <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
-> +			power-domains =3D <&pwrc PWRC_T7_USB_COMB_ID>;
-> +			resets =3D <&reset RESET_USB>, <&reset RESET_U2DRD>;
-> +			phys =3D <&usb2_phy1>;
-> +			phy-names =3D "usb2-phy";
-> +			usb2-lpm-disable;
-> +			status =3D "disabled";
-> +		};
-> +
-> +		usb0: usb@fde00000 {
-> +			compatible =3D "amlogic,t7-usb";
-> +			reg =3D <0x0 0xfde00000 0x0 0x8000>;
-> +			clocks =3D <&clkc_periphs CLKID_SYS_USB>;
-> +			interrupts =3D <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
-> +			power-domains =3D <&pwrc PWRC_T7_USB_COMB_ID>;
-> +			resets =3D <&reset RESET_USB>, <&reset RESET_U3DRD>;
-> +			phys =3D <&usb2_phy0>;
-> +			phy-names =3D "usb2-phy";
-> +			usb2-lpm-disable;
-> +			status =3D "disabled";
-> +		};
+> +			usb3_pcie_phy: phy@62000 {
+> +				compatible =3D "amlogic,t7-usb3-pcie-phy";
+> +				reg =3D <0x0 0x62000 0x0 0x2000>,
+> +				      <0x0 0x3a080 0x0 0x20>;
+> +				clocks =3D <&pcie CLKID_PCIE_PLL>;
+> +				clock-names =3D "ref_clk";
+> +				resets =3D <&reset RESET_PCIE1_PHY>,
+> +					 <&reset RESET_PCIE1_APB>;
+> +				reset-names =3D "phy", "apb";
+> +				assigned-clocks =3D <&pcie CLKID_PCIE_PLL>;
+> +				assigned-clock-rates =3D <100000000>;
+> +				#phy-cells =3D <1>;
+> +			};
 
 [Severity: Medium]
-Does system suspend and resume leave usb2_phy0 and usb2_phy1 uninitialized
-when xhci_plat_resume() restarts the controllers?
+Does usb3_pcie_phy also need to claim CLKID_SYS_PCIE_PHY?
 
-On system suspend, the child root hub suspends first via hcd_bus_suspend() =
-->
-usb_phy_roothub_exit() -> phy_meson_g12a_usb2_exit(), pulsing reset and
-disabling the xtal clock before genpd powers off PWRC_T7_USB_COMB_ID.
+In drivers/clk/meson/t7-peripherals.c, t7_sys_pcie_phy has no
+CLK_IGNORE_UNUSED flag (unlike g12a_pcie_phy on G12A), and no node in
+amlogic-t7.dtsi references CLKID_SYS_PCIE_PHY.  clk_disable_unused()
+will therefore disable this gate at late_initcall_sync.
 
-On resume, the parent platform device runs before its child root hub.  Since
-xhci_plat_amlogic_t7 sets XHCI_RESET_ON_RESUME without a resume_quirk,
-xhci_plat_resume() -> xhci_resume() resets and starts xHCI while the USB2 P=
-HY
-is still exited and clock-disabled.
-
-As noted in commit "phy: amlogic: phy-meson-g12a-usb2: add T7 support",
-starting xHCI without reinitializing the T7 PHY can make xhci_start() time
-out.  Even if it does not, hcd_bus_resume() -> phy_meson_g12a_usb2_init()
-then resets the PHY while xHCI is already running.
-
-In addition, T7_USB_COMB in drivers/pmdomain/amlogic/meson-secure-pwrc.c
-omits GENPD_FLAG_ACTIVE_WAKEUP, so enabling wakeup or runtime PM still powe=
-rs
-off the domain while usb_phy_roothub_resume() or hcd_bus_resume() skips
-usb_phy_roothub_init(), leaving the PHY uninitialized after power loss.
+If CLKID_SYS_PCIE_PHY gates the APB register bus of phy@62000 on T7,
+MMIO accesses in phy_g12a_usb3_init() will fail with CR bus timeouts or
+bus aborts when phy-meson-g12a-usb3-pcie probes as a module after
+late_initcall_sync, breaking USB 3.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213112510.9611=
-41-1-tanure@linux.com?part=3D5
+41-1-tanure@linux.com?part=3D10
