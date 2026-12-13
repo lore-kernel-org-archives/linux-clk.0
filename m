@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797194050;
-	b=ZgyVuGIIn0+BDKS9a3lzMY9eohYKfp3nLp1eo9GaWUuHzXXXLz4jDaRp674rScKeuw5F
-	 fCVmpXY3z4M6j+xfSQ9ICAboSQI6DF3uh4Axc4Mf+z1vV5OUvcsIjZ4cACifxFfn660aW
-	 NmcTQoyPxrSKyAuxRX89B7m/merJ3gJ6vcy18N+FWTiei6GjWbEhjmRKZeMaWK77flKDS
-	 LAeU6F0bVRaqNozPTTO3T6jx7BpUkZCEh6uWYppqjOwCszB0rdzpFIe8f393eIQ8FiS33
-	 R6rGL1XdU0yv5h3YptVogsUeYJfS/FFhMEBrgyl/RcZTq8F85Lg+COJGiEkMKbV9NzQ==
+	b=xRYFRYiolpFV8/ZMha5VM0MPiHC29WhbYyZoVVSBhlmFr1lv6RzlSfkEUUIXLOp2vRKG
+	 F/lCum4B6SgqxdaNop/HjO/2HPjIZTS6OrsJoefN4+sThXzV+yqW+9dip3EXMyMAGhdZY
+	 /OQbNhI30Inh6gvJAaeHARIXr8wndTap6Erf4D3gMUm2SZxZCPDsoTpShMvtzd/lVmcH8
+	 RwPCuj3Jsae2wUszD5onuSxdfJL5/NUQinimE/HXjIOcu7laDjRcNsG750TUVqr+SvG2y
+	 cUljrFdj08rOMM0BfDm1RcBv7JcAUqeb2hPozHA6Gff1t+8gJdK6fpgMp/WQ1f9h5Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797194050;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uk4SuiZpe28OYDhq899y/FNYuTc1/dhKGQvmy1eAmBk=;
-	b=3fsendSbIlpy164dVX6KsJPOAfNY6AS6f0K6jwHWGYueCDpd7E1nkJ+XfzOZAW8F5y0Y
-	 UHq/eGfqECydIXbAVJSQtdQ2uFQ3QZZaOA0DO82UI7t8SCPt8SMrhupmUtouMbDJYBxuu
-	 B8+0Sghj+vmyNe3GFUxT/leVWslfuFRjt/iz/6wkBv3qOl87yLdA2srCRWo59fe1VrIBQ
-	 ugjqKjz4niRvvTTSuQ8oJ2eSWc0wsoXoDmgxvtXQJGixQFj3MSN2S/PclRm/Xq4QxLF6a
-	 YZQpWa6F4TYSIXiMrS5vDs1QRpWHMYXOAM92VGTVcOC2U8B13tyjB1q8Sh7XGPAXDzw==
+	bh=pMKXsYaMujNpbe3uZAsVahF7EEp1mONFj8PCSaFB+kI=;
+	b=kGH0wNhE1RpbZQu5u3BnMO+Hoz7ExywVDegvL8miTDw20q9C1TL/kW1Um+4OXhiYi/o6
+	 eFgqcSqjchBwOfmmprXLJzwekV91a6+JP11it2SkWWaCez0HP9XeQUhxeVbYEi2ONIPJp
+	 W6BIr0ShGlxYhHX90fAnrL+6pfB8NTlmb+/cS15OPZ0L9SZDvSk56SM3+RsrWb5AY8w1n
+	 kLZ4aGJ4xvunFrUEKwtY0VBYdR/h0GjgvO36OegDwzaq+wlcndFlRZuHQASwBQNmXna7c
+	 R4boIKFQb3Ai0E2h92ehgVZ9BtXDbioYAvjXRAhmTNR6S005WSuKioX3GgaFFvGpb9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BMvrNQsc;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o8bBKhkE;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CEE606A327;
-	Sun, 13 Dec 2026 20:34:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36CEE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B797D606A31D;
+	Sun, 13 Dec 2026 20:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B797D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BMvrNQsc
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o8bBKhkE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uk
-	4SuiZpe28OYDhq899y/FNYuTc1/dhKGQvmy1eAmBk=; b=BMvrNQscOFxg+fONBX
-	8xofc6TQhwB/r19q4jV7LgTs80C2U0h1kTJPRzqXh9quQU3xlH/b/CASgufRu11v
-	qj2GAjhj14qdlLdjLm8eLHqujzrS+LrlOSac38rH+KXi6e8shhdd4F6grKPHWp36
-	+9lro0Nr3Xyjq1XhFzA9LK42I=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pM
+	KXsYaMujNpbe3uZAsVahF7EEp1mONFj8PCSaFB+kI=; b=o8bBKhkEga/wo5KL+N
+	nZ1iQiOksN8UPHJZtNsgcIVeWrpupvJZGWq+1H1QJZ1/S0jaRaj/+SnN2qHodRRm
+	lVFkexw7GCGXkx/aTE9l3sFfqpNQqPrh8c3camscxSWDDt2/KxdLXTWy03rT3YWx
+	uQvB0kexwHju/le8saTTo6QJM=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnJzUpAR9ruDfCPQ--.36475S2;
-	Mon, 14 Dec 2026 04:33:45 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3nwYtAR9rZTrCPQ--.45733S2;
+	Mon, 14 Dec 2026 04:33:49 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: sboyd@kernel.org,
+To: andersson@kernel.org,
+	sboyd@kernel.org
+Cc: abelvesa@kernel.org,
 	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Cc: linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] clk: don't enable parents when reparenting an orphan clock
-Date: Mon, 14 Dec 2026 04:33:44 +0800
-Message-ID: <20261213203344.26496-1-zy349931@163.com>
+Subject: [PATCH] clk: qcom: clk-rcg2: park the no-init-park RCGs when they are unused
+Date: Mon, 14 Dec 2026 04:33:48 +0800
+Message-ID: <20261213203348.26562-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -63,138 +65,47 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnJzUpAR9ruDfCPQ--.36475S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGw17ZF13Kw18Wr1kWF1ftFb_yoWrKrWrp3
-	s7Jry5tayUKFZ09r17JFs8Ar1fZr4rtFy5XFn5Ca4rC3W3JrW7Jw48C3W2vF4UGFW8trWa
-	qrs8Kw17CFy3AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi1v3UUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6grs8WsfASrnFAAA3R
+X-CM-TRANSID:_____wD3nwYtAR9rZTrCPQ--.45733S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur17Aw4ruryDuryDJF1DZFb_yoW8WrWUp3
+	y3Jr15KFWDWFZ093Wxuw1UKrySg3ykAayDGF9xG34UJws8GFy0yF1rKa4rZFn8u3ykJaya
+	qasYqFyxGF45urDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi1xR3UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6g7t8msfAS7ntgAA3x
 
-clk_core_reparent_orphans_nolock() uses __clk_set_parent_before() and
-__clk_set_parent_after() to migrate the prepare and enable counts of an
-orphan clock to its newly found parent.  No clock op runs there, the
-hardware mux is not touched, yet the helpers enable and disable the old
-and the new parent when CLK_OPS_PARENT_ENABLE is set.
+clk_rcg2_shared_no_init_park() only caches the configuration and leaves
+the RCG where the bootloader put it, which avoids changing the rate at
+registration time and the flicker that comes with it.  The drawback is
+that an RCG which is still running when the clock framework disables
+unused clocks can keep its configuration pointing at a parent PLL that
+is turned off afterwards, and the GDSC that owns the RCG can wedge when
+it tries to toggle it.
 
-That is unnecessary and can fail: the parent may be a PHY PLL that has
-not been initialised yet, so clk_core_prepare_enable() returns an error
-and the matching disable then warns about an unbalanced refcount.
+Report the hardware state through .is_enabled and park the RCG from
+.disable_unused, so unused clocks are parked on the safe source at
+late_init while registration still leaves the rate untouched.
 
-Only enable the parents when the mux is really changed and leave the
-orphan path to the prepare and enable count migration.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the display comes up at the
+same rates as before, no RCG update failure is logged, and a clock that
+is still in use (the USB3 master RCG) is not parked.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the DSI PHY PLL is no longer
-prepared during the orphan reparent.
-
-Fixes: 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/clk/clk.c | 32 ++++++++++++++++++++------------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ drivers/clk/qcom/clk-rcg2.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4d2cc86bf..59e18db96 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -2164,7 +2164,8 @@ static void clk_reparent(struct clk_core *core, struct clk_core *new_parent)
- }
- 
- static struct clk_core *__clk_set_parent_before(struct clk_core *core,
--					   struct clk_core *parent)
-+					   struct clk_core *parent,
-+					   bool enable_parents)
- {
- 	unsigned long flags;
- 	struct clk_core *old_parent = core->parent;
-@@ -2189,8 +2190,12 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
- 	 * See also: Comment for clk_set_parent() below.
- 	 */
- 
--	/* enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set */
--	if (core->flags & CLK_OPS_PARENT_ENABLE) {
-+	/*
-+	 * Enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set, unless
-+	 * only the software topology is updated: no clock op runs in that
-+	 * case, and the parents may not be initialised yet.
-+	 */
-+	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
- 		clk_core_prepare_enable(old_parent);
- 		clk_core_prepare_enable(parent);
- 	}
-@@ -2211,7 +2216,8 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
- 
- static void __clk_set_parent_after(struct clk_core *core,
- 				   struct clk_core *parent,
--				   struct clk_core *old_parent)
-+				   struct clk_core *old_parent,
-+				   bool enable_parents)
- {
- 	/*
- 	 * Finish the migration of prepare state and undo the changes done
-@@ -2223,7 +2229,7 @@ static void __clk_set_parent_after(struct clk_core *core,
- 	}
- 
- 	/* re-balance ref counting if CLK_OPS_PARENT_ENABLE is set */
--	if (core->flags & CLK_OPS_PARENT_ENABLE) {
-+	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
- 		clk_core_disable_unprepare(parent);
- 		clk_core_disable_unprepare(old_parent);
- 	}
-@@ -2236,7 +2242,7 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
- 	int ret = 0;
- 	struct clk_core *old_parent;
- 
--	old_parent = __clk_set_parent_before(core, parent);
-+	old_parent = __clk_set_parent_before(core, parent, true);
- 
- 	trace_clk_set_parent(core, parent);
- 
-@@ -2251,12 +2257,12 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
- 		clk_reparent(core, old_parent);
- 		clk_enable_unlock(flags);
- 
--		__clk_set_parent_after(core, old_parent, parent);
-+		__clk_set_parent_after(core, old_parent, parent, true);
- 
- 		return ret;
- 	}
- 
--	__clk_set_parent_after(core, parent, old_parent);
-+	__clk_set_parent_after(core, parent, old_parent, true);
- 
- 	return 0;
- }
-@@ -2483,7 +2489,8 @@ static void clk_change_rate(struct clk_core *core)
- 	}
- 
- 	if (core->new_parent && core->new_parent != core->parent) {
--		old_parent = __clk_set_parent_before(core, core->new_parent);
-+		old_parent = __clk_set_parent_before(core, core->new_parent,
-+						     true);
- 		trace_clk_set_parent(core, core->new_parent);
- 
- 		if (core->ops->set_rate_and_parent) {
-@@ -2496,7 +2503,8 @@ static void clk_change_rate(struct clk_core *core)
- 		}
- 
- 		trace_clk_set_parent_complete(core, core->new_parent);
--		__clk_set_parent_after(core, core->new_parent, old_parent);
-+		__clk_set_parent_after(core, core->new_parent, old_parent,
-+				       true);
- 	}
- 
- 	if (core->flags & CLK_OPS_PARENT_ENABLE)
-@@ -3958,8 +3966,8 @@ static void clk_core_reparent_orphans_nolock(void)
- 		 */
- 		if (parent) {
- 			/* update the clk tree topology */
--			__clk_set_parent_before(orphan, parent);
--			__clk_set_parent_after(orphan, parent, NULL);
-+			__clk_set_parent_before(orphan, parent, false);
-+			__clk_set_parent_after(orphan, parent, NULL, false);
- 			__clk_recalc_accuracies(orphan);
- 			__clk_recalc_rates(orphan, true, 0);
- 
+diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
+index bdeeea09e..8ea80a7ae 100644
+--- a/drivers/clk/qcom/clk-rcg2.c
++++ b/drivers/clk/qcom/clk-rcg2.c
+@@ -1605,6 +1605,8 @@ const struct clk_ops clk_rcg2_shared_no_init_park_ops = {
+ 	.init = clk_rcg2_shared_no_init_park,
+ 	.enable = clk_rcg2_shared_enable,
+ 	.disable = clk_rcg2_shared_disable,
++	.disable_unused = clk_rcg2_shared_disable,
++	.is_enabled = clk_rcg2_is_enabled,
+ 	.get_parent = clk_rcg2_shared_get_parent,
+ 	.set_parent = clk_rcg2_shared_set_parent,
+ 	.recalc_rate = clk_rcg2_shared_recalc_rate,
 -- 
 2.56.1
 
