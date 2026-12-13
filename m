@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124985;
-	b=0Q5EkMJgPScYtjRHQgn8B/H/tSHGQqoQB1ZFtc0mbe12aQYdQpSBRzPic4j+pj0soLOe
-	 nOLW8WDKvRekLrRecus8r1PW+OT3+3wrD/QiiW58Z8CuHEoE7O/lunpK4elhD+MJUHGxZ
-	 uTK9FnvSZwgWinx2E5ownmQ4mkePQGABw7P26Md3Tu1aFPF4DNiRr2XN/wKR/5iMr65nU
-	 ZI0ClrANuOzmmfqHesiuawUUIlx3XQoYAXQdfNuXeXKD4wJQue2bR3Y1RZ52oLkYw96xL
-	 p3RQ1OWb8kpilAavTefjVvGYkhxC1Iouu+RT6DMPVE8iYKAe7xCFUQBcqgLWA+RNRQA==
+	t=1797135079;
+	b=UajGPx9FbD1QnBBA3him3X7zknZdM+mQh+BPnMHgRQ7zTqdLusexddlX9jAGVqgN4/E1
+	 LEqP7wJ+zIKXEjcgpu/QWEK3AJRATKhNXWAB1YPjssQexlScgRV0xZWcJxyLEGsoKpFco
+	 Gcnxedmkq0YnHy5ktfIRr7w7uP0U5UNqBLU97KjGX5z/eHjlytEIYrcnSS31tcQK3kfjp
+	 9f6nTKVtr59aEkokmVnLko3FIXt3xY7wPvpsnvAgMZRKnNTXPHQRFuU3sydRfOB3KORnT
+	 mC9p/rGi+ktvsieiskakGPHrHfEvKL4/QDHnKkX1rJdRaldI0kSHVZb++Wi2Jxku5gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124985;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=I7iCzMPuO5FravPWTz33OGykLg3TWKllq68o8yAkFuk=;
-	b=Arh/OTfVJ+Ykww+DIQ54iyFjQ1Kv8Rt4Vf84z0xZMLckuWE0eyxw6t1jGRCVGZCA5QN8
-	 DXkeKK7su8lT7CueGd4cr8w9XHlXGKJr3l6IixZVILEFQgYPN8so4pN0PFquJh+ZoQaGU
-	 U2NM/eUEvPJkMAsUMQU4D7zwHOad+QO4gSnGwPf+rZSaAUwdwpMWV+TpSD8cxOIaUq3JA
-	 ZDdQAxwMNxKLVksCY4LXJcqhBFlUlolewVdFDPeU8rV/G8JLvLbHW0/Adcyl/S2i/La03
-	 9eTLA8zOFaxyn3asN2lREzmE6mGBiYp0uYHRw7tqhfOend9Zk496DPc+6yvg3UQ6gAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135079;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PEtoaL/TFNO+S2ijoP8TODGjNyI/+Su1sJ7WO5uJeso=;
+	b=3FiDPha+yhy/uC8YoxFvZU7QOg1+t9InqYc25c4ILe6SKAOoRDgVogtmnxaFkiS/C198
+	 zvYL/WtAL1Kw6PUWPAUjq+sPAQVucZcsGTc0KZGP3wHp89xqB5jaeKWIOzlt/+KEWgn3E
+	 I1WHWuAUBaxsw5IGY0lQJvX+Pb19S9I9YB9apabWNgJ2cX9UYuvwjpXbxD83YQyECw6sI
+	 rdtkpi42QFNMGvJ2Veli+ek5SBjefAyHX5awfAJUZqoUEH9KKBGoOcVSnGGGnZJr4R1zt
+	 VqsAAMp5bmnoMjzoD3hGHA4S7wiFm7ZJP6sLRQ9TQX6un33B+4xt8fyXoq/iXOfxsjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7ceK8Es;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Uu7jc+aF;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75EFD606A31A
-	for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 01:23:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D079606A31D;
+	Sun, 13 Dec 2026 04:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D079606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7ceK8Es
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3801F00936;
-	Sun, 13 Dec 2026 01:23:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124985;
-	bh=I7iCzMPuO5FravPWTz33OGykLg3TWKllq68o8yAkFuk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E7ceK8Es3UAqq+sQy2SH1nqY4LEX6UVGHIyQOGqR8zwAmFKzSdC31cwvNvM8RzTHd
-	 Fsv1dYR0QXHTjmY+pOavYFcV42rmOlPkTWrUWyzkbQhbS+KO6lHT7irIhgX2QCyuLo
-	 LAjwWE/YaHFIn+dYRoDHsjuYXgOZ9U2rdd3ulU7ceADXr3m/QbABQ7luNJNgyglT7K
-	 dT0KBLrF7ifmwXQ6Z8NNpn0vJ1lrU4P0URwFWgBN1liuJUsV19shEuG5DQFiOn/nTk
-	 0iiLqm0wgchxydkvnYGPcCp3PXprqZ/IUuUlawu96cjIeSxBSbSQ/hwd8nqSxPcies
-	 9sVOI3gaHNOgQ==
-Message-ID: <sashiko-outbox-266172@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] clk: Migrate orphan counts directly when
- reparenting
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenzo Golluscio" <gollusciolorenzo@gmail.com>
-Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261213-clk-orphan-reparent-unprepared-v4-1-da71f7f604e7@gmail.com>
-References: <20261213-clk-orphan-reparent-unprepared-v4-0-da71f7f604e7@gmail.com>
- <20261213-clk-orphan-reparent-unprepared-v4-1-da71f7f604e7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Uu7jc+aF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797135076; bh=PEtoaL/TFNO+S2ijoP8TODGjNyI/+Su1sJ7WO5uJeso=;
+	h=From:To:Cc:Subject:Date;
+	b=Uu7jc+aF5icfW2++E4kSJo7vjJtNm4KrT7S9/jvC37hBJISB33CFG8CiHKpaH099C
+	 BVOBJ/Bb61Hxz4LzgBXXM99rFMr8Dfwfd50Ol7j4h2dt99HxmQpnndj4oHz6LTEwHB
+	 f6EDhUwTXStZE6rrHmFv7H2SK5JcZH1q8G/bm/3Q=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 2C830E01; Sun, 13 Dec 2026 12:11:08 +0800
+X-QQ-mid: xmsmtpt1797135068t77rwyvvr
+Message-ID: <tencent_19927BAEEE7A459290017C005A770BF9A906@qq.com>
+X-QQ-XMAILINFO: Mfa2ogpi8We77J7aPkfoz3P2Rr46AosPYo4sbXKjg6iS3Bc83xbjQ+MUwD4Rji
+	 mapG5ZYZHEj+8dFO92jKwvb+BAhOz3Hbp07+lZ6YTVzWgLTCjr219aI6fpkhPZXwRXJFkVO3pZ0C
+	 U6oc8fbnOh+hlY0iXUmwcOkqmA8Cw3vIl3kkUZNrvZP2iX2zQYhmqVaYZIqwQ9fbHKlXS+GdQOJG
+	 FQooHvXM+7NZ5Ttoi5VMkZyi4zDa4AJ4ud782Tmo7QVyhBSY0qLJOKhtJrmz9jGyV+IzgRWEzYDZ
+	 qP3WP1NEm4PknGBATr3Z2fpB1YHtHpGXAvW7sSG0NiQ4pTEN/HYUGj32rCoNDtt6AO6tffyNYlUQ
+	 V2xbMTbMCD71XdCtFnu8j7Qi8yxzfTtrW49EJFdB7mJzHVgQpeBFQa9LBNkfpNRTIoP5kSEAinJc
+	 yEt3HOUjluht64z423AD7ImngMHQhtnMK0xYOrzmqsLwhp8UN5xUQpIftt37D6993z+lmlGtXzns
+	 QsEIuJjTs7b+IVqpUCDAVVx4TenSpKk1Jl+gdToWon7GvnrdHQDz0ZvHwnUXSEkSXce2L/j6XgRE
+	 LAeoj5kt1eh7o5DKp9A7OkCJPq9ErjtD+IE9XNDqY+I67Anj6UEfwOgEQc1hS+3bORoAreeNpbqE
+	 ctv/8vkNBMzrrrAKghk4uUr3F6ICCgPn6ZrCFitXCISMTNeP4EDtBUnkgPHPYK5wlLc3POubLKPu
+	 JdGcypGhMXV/8dYDOxEYYrA7IGQzQYwkC3+DrJCxmB2bXfq5Q7L65IKbfJLnrp3pZG1YYyMzUuXZ
+	 sGUpXFAGAh5xnQcjY6n/R+F85iGNAZnSYbku1aG3Nly6EE1Vdtm7Ffexd7i5lu6kimrPBCi1qtND
+	 gbBp8W+v0YBwfYN19B8+zZES5IuOjft++974otkwQW3BiWwydc0VCVbLQ5zYirvsa5iXxQU/w9uF
+	 TJhxZW92h0OzVpk3cNjPbSmWVHkLgeIPJB7SwWflqx+nApxRx0VdZl6OnhV9NehAfHXxpszMyImA
+	 trO4K4lvTKZW+HcA8Y8TFV238w05FXBeStVJsWPrnkgej5dBhaH/w7BaktVSqUoSx2v7VLZqedKp
+	 1H8qYi
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] clk: rockchip: avoid 32-bit overflow in fractional PLL rate calculation
+Date: Sun, 13 Dec 2026 12:11:05 +0800
+X-OQ-MSGID: <20261213041105.29764-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,78 +84,55 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 01:23:04 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: unchecked prepare/enable in
-  clk_core_reparent_orphans_nolock()
---
+In both rockchip_rk3036_pll_recalc_rate() and
+rockchip_rk3399_pll_recalc_rate(), prate is an unsigned long (typically
+24 MHz) and cur.frac is a 24-bit unsigned integer (up to 16,777,215).
+On 32-bit ARM platforms (such as RK3036, RK3228, and RV1108), computing
+"prate * cur.frac" without a 64-bit cast performs 32-bit multiplication
+before assigning to u64 frac_rate64.
 
-commit 4e7d268384fa3f276227ed3e6aa4da8eea8f751c
-Author: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Whenever cur.frac >= 179 (at prate = 24 MHz), the product exceeds
+UINT_MAX and silently truncates before the subsequent do_div() and
+">> 24" shift.  For example, cur.frac = 2^23 (0.5 fractional step) gives
+24,000,000 * 8,388,608 = 0 mod 2^32, dropping the entire 12 MHz
+fractional component.
 
-clk: Migrate orphan counts directly when reparenting
+Cast prate to u64 before multiplying by cur.frac, matching the 64-bit
+cast already used in rockchip_rk3588_pll_recalc_rate().
 
-This commit replaces the __clk_set_parent_before() and
-__clk_set_parent_after() calls in clk_core_reparent_orphans_nolock() with
-direct clk_core_prepare(), clk_core_enable(), and clk_reparent() calls to
-avoid toggling parent clocks during orphan reparenting.
+Fixes: 9c4d6e55377b ("clk: rockchip: add new pll-type for rk3036 and similar socs")
+Fixes: b40baccd236a ("clk: rockchip: add new pll-type for rk3399 and similar socs")
+Cc: stable@vger.kernel.org
 
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 4f63967250573..da3f7258840ad 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -3949,16 +3949,23 @@ static void clk_core_reparent_orphans_nolock(void)
->  	hlist_for_each_entry_safe(orphan, tmp2, &clk_orphan_list, child_node) {
->  		struct clk_core *parent =3D __clk_init_parent(orphan);
-> =20
-> -		/*
-> -		 * We need to use __clk_set_parent_before() and _after() to
-> -		 * properly migrate any prepare/enable count of the orphan
-> -		 * clock. This is important for CLK_IS_CRITICAL clocks, which
-> -		 * are enabled during init but might not have a parent yet.
-> -		 */
->  		if (parent) {
-> -			/* update the clk tree topology */
-> -			__clk_set_parent_before(orphan, parent);
-> -			__clk_set_parent_after(orphan, parent, NULL);
-> +			unsigned long flags;
-> +
-> +			/*
-> +			 * No hardware parent switch happens here (old_parent
-> +			 * is NULL and ops->set_parent() is not called), so
-> +			 * migrate prepare/enable counts directly instead of
-> +			 * using __clk_set_parent_before()/_after().
-> +			 */
-> +			if (orphan->prepare_count)
-> +				clk_core_prepare(parent);
-> +
-> +			flags =3D clk_enable_lock();
-> +			if (orphan->enable_count)
-> +				clk_core_enable(parent);
-> +			clk_reparent(orphan, parent);
-> +			clk_enable_unlock(flags);
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+ drivers/clk/rockchip/clk-pll.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[Severity: Medium]
-Should the return values of clk_core_prepare(parent) and
-clk_core_enable(parent) be checked before reparenting orphan?
+diff --git a/drivers/clk/rockchip/clk-pll.c b/drivers/clk/rockchip/clk-pll.c
+index 7204b09243d4..fe75e469bc1c 100644
+--- a/drivers/clk/rockchip/clk-pll.c
++++ b/drivers/clk/rockchip/clk-pll.c
+@@ -180,7 +180,7 @@ static unsigned long rockchip_rk3036_pll_recalc_rate(struct clk_hw *hw,
+ 
+ 	if (cur.dsmpd == 0) {
+ 		/* fractional mode */
+-		u64 frac_rate64 = prate * cur.frac;
++		u64 frac_rate64 = (u64)prate * cur.frac;
+ 
+ 		do_div(frac_rate64, cur.refdiv);
+ 		rate64 += frac_rate64 >> 24;
+@@ -664,7 +664,7 @@ static unsigned long rockchip_rk3399_pll_recalc_rate(struct clk_hw *hw,
+ 
+ 	if (cur.dsmpd == 0) {
+ 		/* fractional mode */
+-		u64 frac_rate64 = prate * cur.frac;
++		u64 frac_rate64 = (u64)prate * cur.frac;
+ 
+ 		do_div(frac_rate64, cur.refdiv);
+ 		rate64 += frac_rate64 >> 24;
+-- 
+2.43.0
 
-Previously, __clk_set_parent_before() called clk_core_prepare_enable(), whi=
-ch
-bailed out on prepare failure and rolled back prepare on enable failure.  N=
-ow,
-a failed clk_core_prepare(parent) on an enabled orphan falls straight into
-clk_core_enable(parent) and hits WARN("Enabling unprepared %s").
-
-On either failure, clk_reparent(orphan, parent) still links the active orph=
-an
-under parent with unbalanced counts, and an enable failure also leaves pare=
-nt
-prepared.  A later clk_disable(orphan) or clk_unprepare(orphan) then
-propagates to parent and underflows its count or drops a sibling's referenc=
-e.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-clk-orphan=
--reparent-unprepared-v4-0-da71f7f604e7@gmail.com?part=3D1
