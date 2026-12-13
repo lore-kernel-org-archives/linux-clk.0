@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156981;
-	b=NxAEKVE7R3+dAZKUGjuLOiKWSB06pYOV92lvNhpO0HenHWFqXPgZfBvZQqnKi2znvWzK
-	 vttexwgqI6/N5A9wQiAL86qPwr5fkirXxl3sPO/wvHMMt/s0qlRL3vm5y7H6sY/72V379
-	 qBeQXWcrMrQB0zK9Qg3UbYvVT9t+0ebjboA/1dBHbHoouRmoiSSamQbOMZCKO+u2kwM43
-	 oVyokSxWDL9AuWoOPL9QknQmAbeKLlxpZaumm59fpETFSRY6BxN+VldNclXz8qyYPuuFN
-	 BmcvnSb2uX6H68z8pzao7bxU+JDNJJ8SAPxckWIQ6JRlSE9Zo2sfkt9CRH0dfcC0pTA==
+	t=1797157104;
+	b=MaBHhb/9kCfoSpcLGnDDp3jIuIqi8ewXxpxHbPJz9Any/zmRy/46ZOCvkks9Tw1Vvlqo
+	 8ncogpp5sJAsVko/NLu9x6vdDDtT3YpEC1Drxm5r/mLF8rbTeBWZhpskhJ9uA2Ko0NdiE
+	 9JScsfVSDG3dSOFbXC6jzVrbuBm3ogwkZaLDqtjUrawglPAKldvE3e+rvTcj5ZnBAomxB
+	 trSitOXlh1swoPvFQ0Fh+0vK8XIJHymHBqJFuYcOz6ROngk0JNSjmMvCo4yDhv/rCNcR1
+	 yNTPXAmlaByhkOnBPc4SscZr26KZRnPVZYKofhtbJyfPD0kfCMyGY4PWtnGWm4N5uyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157104;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/N/SmnP5DlMYRu9G4TRx6d+04swT/ifLg1M+nmBjUHk=;
-	b=XEqt9lDyJ05XqraTc9XRwo0JLNvz7ynIunuV0Qe2gRBhbpx2sn+bfs5/X7Km4rw2yT1E
-	 Xq3QaaN7aL3LELMJRlqkTFmD32v30bX90wAPY53lu6IHBwkZer0MWJ6h295AVSpyt11sx
-	 kXjEDWF5uTsxaWfZC3L8pXMVL8FQd+l71ZAY7PDP8+FvgqZxxHRBozAWMO97qoQJJkTWs
-	 6+WnUoEOcqOA88EfZMCsTQ20vGqWrGEK3hKRUs7tYbMLD/RYx/VHjS52ZuDp/l8pYN1CO
-	 TNBGu6H1yybLt7PdpOLhmsalw92bEmJ+TievMuhJszGeXOVVLvyePzsRuK+ShAXVlrw==
+	bh=NGLy8OEjf5eSwOnrOhA+XUDPb+w91sEw163D0+KFhNM=;
+	b=S8/CcwYOTluq8DbeTcXw6XLZ6U0I1cxgoIvzboIgrkg6bU2m7eiGaC1XT+/P+zBUWuBA
+	 lAJPfh20Vh1fT7/2TlcYgAk0tMmBA19VISRbrMcn54YoV4Aj08bxgxm32lahaOkKg6a9X
+	 InRNvRxf2hZzWozy0aoB33rBbsTdLTJLFy/9LWVJzZXhXnF2AGE+nvHK594omXevt2fwN
+	 IxqYKKQvJbizLtkMIqvY0J99FVK43fVhQratD9bJw1LQb24JyVVRyHX48tFMRe/kUMJFu
+	 aueFdYGsbo4PEj22EaEHxRZdMt/ORYkzxihbvCIqMWt+TagZE+qZWR53wtPvhTBXeQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPOs62yU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL9fkzvL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E9B606A698;
-	Sun, 13 Dec 2026 10:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81129606A33E;
+	Sun, 13 Dec 2026 10:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPOs62yU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C06321F01562;
-	Sun, 13 Dec 2026 10:16:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL9fkzvL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7762D1F00936;
+	Sun, 13 Dec 2026 10:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797156981;
-	bh=/N/SmnP5DlMYRu9G4TRx6d+04swT/ifLg1M+nmBjUHk=;
+	s=k20260515; t=1797157104;
+	bh=NGLy8OEjf5eSwOnrOhA+XUDPb+w91sEw163D0+KFhNM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WPOs62yUglRuwLT4QEzERlk4oXsGFnMjSnEgP3Gh165DGv31z9DU47uquBhP6ds03
-	 KiF4dusZtq9ZSRJAYkT10hA02i4sh3FY53SefuI4/+yKcw8HuGIfinR0LqmzNfKN34
-	 y0NuqPYPIciPjzwzuexAyGvhU/CtXxM19Dst6Q2JOuTvTyDkhkTyWHomc7e7+gMfvR
-	 nyHkD7eRMDCZ1lN+bA1CNbVshfePb7yWuZkk2KNqDEERylHNi5XIP6F6WCT93YnWhS
-	 jNoSS4kNV5v3dOx5B6Pvhll2gJhfrZ4u5MOh3gqEAaJgip+f/TIIGwk8F6ntewF+fc
-	 ddlO+lbapU4xQ==
-Message-ID: <sashiko-outbox-266621@kernel.org>
+	b=kL9fkzvLTF/pHKFvUiurWBk75H4jCV5ZXqrNIfF2p9Rbj0stGOEmR7ptrIIEsxe4b
+	 Q3ZXDNd37UIek011TSDq1JXdN3o6VdxaCM8xhONaLCXLMkyeuVGgZO6F5jHLLk67xX
+	 qt/bvafRpR7EG/vmCd3iHA7o7TfGqRK+YS3jUm8VMylv32iEWGUt66oqxJayiOKezT
+	 rqgJXuP+ojaMSgrfKtxGUDjpY7M6hCE9To3FqsQ+iXCGSH5+582cc+vKCL0tRwNouS
+	 XFaGxVV8DC0voZbuMVZRHKkqZxZz7Dvy7VDl2coWdNcNCetRlLlmxRNaJ4yAeDFlHQ
+	 vdeVjqV81L/AA==
+Message-ID: <sashiko-outbox-266623@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 04/22] pmdomain: amlogic: t7: power the HDMI
- transmitter memories with their domain
+Subject: Re: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable
+ the GPU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lucas Tanure" <tanure@linux.com>
 Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, mfd@lists.linux.dev, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com, lee@kernel.org
-In-Reply-To: <20261213100421.907799-5-tanure@linux.com>
+In-Reply-To: <20261213100421.907799-23-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-5-tanure@linux.com>
+ <20261213100421.907799-23-tanure@linux.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,146 +61,49 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:16:20 +0000
+Date: Sun, 13 Dec 2026 10:18:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pmdomain: amlogic: missing write flush and settling delay for
-  T7 MEM_PD11
-- [Medium] pmdomain: amlogic: unsynchronized EL1/EL3 RMW race on
-  T7_PWRCTRL_MEM_PD11
-- [Low] pmdomain: amlogic: missing power-off rollback in
-  meson_secure_pwrc_on()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: amlogic: t7: khadas-vim4: &mali node out of
+  alphabetical order
 --
 
-commit d45d80b0fc29ed0d636d93dfde838d4648a04756
+commit 552fede48bb15bc880ec73051545700274eb0c79
 Author: Lucas Tanure <tanure@linux.com>
 
-pmdomain: amlogic: t7: power the HDMI transmitter memories with their domain
+arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
 
-This commit adds optional regmap-based memory power control to the Amlogic
-secure power domain driver and wires up the HDMI transmitter memory
-power-down bits for the T7 VPU_HDMI domain.
+This commit enables the Mali GPU node on the Khadas VIM4 board and assigns
+its vdd_gpu power supply.
 
-> diff --git a/drivers/pmdomain/amlogic/meson-secure-pwrc.c b/drivers/pmdom=
-ain/amlogic/meson-secure-pwrc.c
-> index 53e3fa10328ef..e26c6e64235b6 100644
-> --- a/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-> +++ b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-
-[ ... ]
-
-> @@ -65,15 +76,32 @@ static bool pwrc_secure_is_off(struct meson_secure_pw=
-rc_domain *pwrc_domain)
->  	return is_off;
->  }
-> =20
-> +/* Power the memories of a domain up or down, if it has any. */
-> +static int meson_secure_pwrc_mem_power(struct meson_secure_pwrc_domain *=
-pwrc_domain,
-> +				       bool on)
-> +{
-> +	const struct meson_secure_pwrc_mem_pd *mem_pd =3D pwrc_domain->mem_pd;
-> +	struct regmap *pwrctrl =3D pwrc_domain->pwrc->pwrctrl;
-> +
-> +	if (!mem_pd || !pwrctrl)
-> +		return 0;
-> +
-> +	return regmap_update_bits(pwrctrl, mem_pd->reg, mem_pd->mask, on ? 0 : =
-mem_pd->mask);
-> +}
-
-[Severity: Medium]
-Does meson_secure_pwrc_mem_power() need a readback and settling delay after
-updating T7_PWRCTRL_MEM_PD11?
-
-On arm64, writel() is a posted MMIO write without a completion barrier.
-After regmap_update_bits(), meson_secure_pwrc_on() returns immediately to
-consumers and meson_secure_pwrc_off() enters EL3 via SM_A1_PWRC_SET before
-the write lands or SRAM power switches settle, risking corruption or a hang.
-
-The sibling driver in drivers/pmdomain/amlogic/meson-ee-pwrc.c waits
-udelay(20) after updating memory power-down registers in both
-meson_ee_pwrc_on() and meson_ee_pwrc_off().  Flushing the write with a
-readback and adding a settling delay here would avoid the window.
-
-[ ... ]
-
-> @@ -82,17 +110,16 @@ static int meson_secure_pwrc_on(struct generic_pm_do=
-main *domain)
->  {
-> -	int ret =3D 0;
->  	struct meson_secure_pwrc_domain *pwrc_domain =3D
->  		container_of(domain, struct meson_secure_pwrc_domain, base);
-> =20
->  	if (meson_sm_call(pwrc_domain->pwrc->fw, SM_A1_PWRC_SET, NULL,
->  			  pwrc_domain->index, PWRC_ON, 0, 0, 0) < 0) {
->  		pr_err("failed to set power domain on\n");
-> -		ret =3D -EINVAL;
-> +		return -EINVAL;
->  	}
-> =20
-> -	return ret;
-> +	return meson_secure_pwrc_mem_power(pwrc_domain, true);
->  }
-
-[Severity: Low]
-Should meson_secure_pwrc_on() roll back SM_A1_PWRC_SET with PWRC_OFF if
-meson_secure_pwrc_mem_power() fails?
-
-If regmap_update_bits() fails (for example -EIO on an undersized syscon
-range), genpd_power_on() leaves genpd->status as GENPD_STATE_OFF and skips
-power_off on the failed domain.  The hardware domain then stays on in
-firmware while genpd tracks it as off, unlike meson_secure_pwrc_off().
-
-[ ... ]
-
-> @@ -329,6 +356,24 @@ static const struct meson_secure_pwrc_domain_desc s7=
-d_pwrc_domains[] =3D {
->  	SEC_PD(S7D_DDR,		GENPD_FLAG_ALWAYS_ON),
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dt=
+s b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> index 7409f3b51d892..f69a3158c4d6f 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> @@ -299,6 +299,11 @@ map {
+>  	};
 >  };
 > =20
-> +#define SEC_PD_MEM(__name, __flag, __mem_pd)	\
-> +[PWRC_##__name##_ID] =3D				\
-> +{						\
-> +	.name =3D #__name,			\
-> +	.index =3D PWRC_##__name##_ID,		\
-> +	.is_off =3D pwrc_secure_is_off,		\
-> +	.flags =3D __flag,			\
-> +	.parent =3D PWRC_NO_PARENT,		\
-> +	.mem_pd =3D __mem_pd,			\
-> +}
-> +
-> +#define T7_PWRCTRL_MEM_PD11		0x6c
-> +
-> +static const struct meson_secure_pwrc_mem_pd t7_vpu_hdmi_mem_pd =3D {
-> +	.reg =3D T7_PWRCTRL_MEM_PD11,
-> +	.mask =3D GENMASK(15, 8),
+> +&mali {
+> +	mali-supply =3D <&vdd_gpu>;
+> +	status =3D "okay";
 > +};
+> +
+>  &gpu_thermal {
+>  	trips {
+>  		gpu_active: gpu-active {
 
-[Severity: Medium]
-Can regmap_update_bits() on T7_PWRCTRL_MEM_PD11 race with concurrent
-SM_A1_PWRC_SET calls in EL3 for other T7 power domains?
+[Severity: Low]
+Should &mali be placed between &i2c_m_ao_a and &nna_thermal to preserve
+alphabetical order?
 
-t7_vpu_hdmi_mem_pd only updates bits 15:8 of the 32-bit register, and
-regmap_update_bits() only holds the EL1 regmap lock.  Each T7 domain has
-its own genpd lock and meson_sm_call() has no internal lock, so another
-domain can enter EL3 concurrently:
-
-CPU0 (T7_VPU_HDMI)                  CPU1 (other T7 domain)
-meson_secure_pwrc_on()              meson_secure_pwrc_on()
-  meson_secure_pwrc_mem_power()
-    regmap_update_bits()
-      read T7_PWRCTRL_MEM_PD11
-                                      meson_sm_call(SM_A1_PWRC_SET)
-                                        [EL3] RMW T7_PWRCTRL_MEM_PD11
-      write T7_PWRCTRL_MEM_PD11         <-- clobbers EL3 update
-
-If EL3 modifies any of the other 24 bits of T7_PWRCTRL_MEM_PD11 during
-SM_A1_PWRC_SET, the interleaved read-modify-write can silently drop updates
-for HDMI or the other domain.  A shared lock in struct meson_secure_pwrc
-around meson_secure_pwrc_mem_power() and SM_A1_PWRC_SET would prevent this.
+All existing &label overrides in this board DTS are sorted alphabetically
+(per Documentation/devicetree/bindings/dts-coding-style.rst), and placing
+&mali between &a73_thermal and &gpu_thermal also does not match the SoC
+DTSI order.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100421.9077=
-99-1-tanure@linux.com?part=3D4
+99-1-tanure@linux.com?part=3D22
