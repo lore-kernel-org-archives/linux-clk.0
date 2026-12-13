@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151508;
-	b=nTjKsghs12Vk4JgOF5SbqjLX6/JwSsIa/ckY5yYZsBJg0Xr5gcyv+Z3tCMndoRKTgx+1
-	 RDp/ItGebOLWJPkDljkSB2a2RmlT8UdG1k9eOmXkV7ByyLw/YTi8rRZg4nD09jRHqxWN4
-	 5kbWRgnpvi0QGlRD3e3+Q5918IEPi+yGLkwkV9AfvBQ1M55GOG/KamyzcWSM24ymQWUQu
-	 nasfGFpwgU2WZBfWKd/vkjVsu6+2UY8Qkn5iRKP9A8sritCgtsCgMNnNPt94nI8049gU2
-	 0UPPFm/A5qKQuN4uuO3cQkOFqwG4nCp/0Zp5AbFbDk7WI2d8I4yIvV7THloh38/Aayw==
+	t=1797151611;
+	b=5XRM0ooiIJvRqqGtx4Hla7n9oFtDoAnhOPvLWP5/Tf9tFsfryfcf8xApNyoZ2UhyaToJ
+	 4R68M88J6IOLkRoSLD/IdcSHaawbQfpTvAKtcFUVZRjUaD0Q0ry7e1XzQoSlPTvn+29Hl
+	 +92P+xodm5imQkPRhajnhScAzqAVWwH2yz01Ng2ROzzQS1gcw69R+nN1U6szU2rWx8lcu
+	 T+HmwEGcagtBdqiZHOHj44DvElhRjfHR+V8lwficZDJRu9f15r6CEdFyJRe+8L3bBtv0s
+	 ak17EHedLwg/RLVYvKE/7Pi4r1tJFpJPL9ewUJNuOOZLzuEdc1UrY7yoHPE4cxdu1/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151611;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1YYShojcQPvniOIdpDat2jblpw/hzWig0YnMnEWsuLo=;
-	b=BW3svgaBG/Bpn6597L46q6A4VvYoEV5Z2biJHE7fmABk19E17QEZiGTVBlXSD0SXUG6y
-	 h1Cu6RCUqmPy6Zy62O3ro5s+cS5KmgSKN6pVOeuJuhsJv8lXEUhwiZelqmcTTfjZXoT0j
-	 6d8On+4rj0kQ6ED0++JP7vUGAssPdUvFmr9ELkSCoilkmOJoJ0elWkcM/yJRc4BvYwXBP
-	 8Ncc9D2A5Qhgap9gcLTOulWejnsvCKvNsRCST7Eo4+ApfP12TBS5g4oElXRI9coIcDLlK
-	 y17ORyrtZTLj5yqWBc0nDXtVCLJNPcP5oyO2S5SKxzv5xqrbJtz3qw1juzYP7OWq41w==
+	bh=Ar1uAZHfdKiB2JNoQKCbFVU6KHWQj9iGVinXOAQOLd8=;
+	b=M89dywvLYPg+br9+5V+ZNMSi6jIwxZveDuc0XHmPwx3UIra5roshI35jJRFP1PzmTC4W
+	 S+CniD9pJKyWr8RJIVb+yD1H1DXfgzTxqYiUR6tn+lfasV3gbp2o+mlKR9meyPcwC/hxj
+	 kK8nLYqV4PxouoDLqDJ4tVl1uCqjdiG+TiPZTJVXdU9FGCV78P3OAKPO5ZzgAAxYnPBVR
+	 OH4YtoQ7gbdxSnJKpBLakKxa7yvmRrwlMaCFJgzN/MVEMqWkP22w4KXgFq1J8o6n7CyHJ
+	 dqiWXjLm5ndHyavl2iWXpSnkvExVhCze788l4Izyxb94SVG9WKFFUqAql8C/dn0RthQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c8T/uJ7f";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnkXAEbf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0516D606A32C;
-	Sun, 13 Dec 2026 08:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491F1606A31D;
+	Sun, 13 Dec 2026 08:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8T/uJ7f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5804F1F00936;
-	Sun, 13 Dec 2026 08:45:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnkXAEbf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A232D1F00936;
+	Sun, 13 Dec 2026 08:46:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151507;
-	bh=1YYShojcQPvniOIdpDat2jblpw/hzWig0YnMnEWsuLo=;
+	s=k20260515; t=1797151610;
+	bh=Ar1uAZHfdKiB2JNoQKCbFVU6KHWQj9iGVinXOAQOLd8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c8T/uJ7fxzmF+21PcUZz/OwaoHSuGMBZ4Hl2hbldx2IgWD8ahkMYoQxnd826O7bYx
-	 w0lHozjzDfy+5GpldssDvOKBV0+QacctOOAKnfQZ5h9N0EIwQA2Ks0a6ZWPTNZYRVE
-	 C39L5Vs9tevDhARyq++Q7Hv1VFPfD+Nis1Oma4xD/Jevo8Z43w+0wkYtXThN+YHn5X
-	 qaSNt1LQ/+/jUEP9nrw64gSo1109kJYQLg0S2ee2B1/mlJ8Jd1mX8hiZg6R8iBBE/Q
-	 IashMJa/R2a5Bvc9Nnahre4pDpI4MWUvIhS4Sbz++WIzE7sicGltlEB5mqo3XyAvJd
-	 AdtavAkHW33gA==
-Message-ID: <sashiko-outbox-266458@kernel.org>
+	b=gnkXAEbf9o6McaMBZtnJtBcVihYIMQZnL+CcuEnd6Z8y8c1hyw7xgnpR5Zd/LIoA+
+	 Hi+/OdaBUn4fipa1WLDDIh67zq/sHSq2ERhsfuDU2SkSycSo2A3Fssr/R+XqqZ/gU5
+	 +m2FTHZqiZz55/yykzL9JzKJyLGOKaZcBhvDhMi9gDg+GZgci3Ityy8ysej+GgrWD1
+	 8LIGqsFX0NEsOTrRV3L/pzs8C1TJpa17FFvlJz6EsU8EZc34bGwMWHVRQGf50+tnFW
+	 m7xL+0MAIzMfhBRwKsokBFEvIfCTfljS0O5OWiX1DDBzYLUypwTFiOkF8u9zWspFYM
+	 FvUqmnhLzm5zg==
+Message-ID: <sashiko-outbox-266471@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: clock: mediatek: Add MT6983 clock
+Subject: Re: [PATCH 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
  controllers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-clk-v1-1-040b3aa93f07@yahoo.com>
+In-Reply-To: <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
 References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
- <20261213-aries-clk-v1-1-040b3aa93f07@yahoo.com>
+ <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,207 +61,96 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:45:06 +0000
+Date: Sun, 13 Dec 2026 08:46:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: clock: mediatek: MT6983 ufscfg clock IDs missing
-  despite schema
-- [Low] dt-bindings: clock: mediatek: undocumented MT6983
-  dispsys0/dispsys1 clock IDs
-- [Low] dt-bindings: clock: mediatek: missing examples and schema issues
-  in MT6983 YAML
-- [Low] dt-bindings: reset: mediatek: misplaced UFSCFG_AO comment in
-  MT6983 resets
+- [Low] clk: mediatek: MT6983 UFS Kconfig and commit message claim
+  nonexistent gates
+- [Low] clk: mediatek: clk-mt6983-aud duplicates
+  mtk_clk_desc.populate_children
 --
 
-commit 1ad2e324c939e1819e99f23a48e40dcaa8086fd5
+commit 096d14a5eca20c584e2c30ffd7f849324f16948b
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: clock: mediatek: Add MT6983 clock controllers
+clk: mediatek: Add MT6983 I2C, UFS and audio clock controllers
 
-This patch adds Device Tree bindings for the MediaTek MT6983 clock
-controllers, including new schemas for camsys, vdecsys, and vencsys,
-compatible additions to existing MediaTek clock bindings, and the MT6983
-clock and reset ID headers.
+This commit adds clock and reset drivers for the MediaTek MT6983
+imp_iic_wrap, ufscfg, and audsys blocks, along with their Kconfig and
+Makefile entries.
 
+> diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+> index eddc44ea2765d..504672e6c51b7 100644
+> --- a/drivers/clk/mediatek/Kconfig
+> +++ b/drivers/clk/mediatek/Kconfig
+> @@ -384,6 +384,36 @@ config COMMON_CLK_MT6983
 [ ... ]
-
-> diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6983-cams=
-ys.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6983-camsys.ya=
-ml
-> new file mode 100644
-> index 0000000000000..98bc5622192d0
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/mediatek,mt6983-camsys.yaml
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: mediatek,mt6983-camsys
-> +      - const: syscon
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - '#clock-cells'
-> +  - power-domains
-> +
-> +additionalProperties: false
-> diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdec=
-sys.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdecsys.=
-yaml
-> new file mode 100644
-> index 0000000000000..c22d823c31df7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdecsys.yaml
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - mediatek,mt6983-vdecsys
-> +      - mediatek,mt6983-vdecsys-soc
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - power-domains
-> +  - '#clock-cells'
-> +
-> +additionalProperties: false
+> +config COMMON_CLK_MT6983_UFS
+> +	tristate "Clock driver for MediaTek MT6983 ufscfg"
+> +	depends on COMMON_CLK_MT6983
+> +	default COMMON_CLK_MT6983 && SCSI_UFS_MEDIATEK
+> +	help
+> +	  This driver supports the clock gates and resets of the
+> +	  MediaTek MT6983 UFS host controller and its M-PHY, in the
+> +	  UFSCFG_AO and UFSCFG_PDN blocks.
+> +	  Say Y or M here if the device boots from UFS storage.
 
 [Severity: Low]
-Should mediatek,mt6983-camsys.yaml and mediatek,mt6983-vdecsys.yaml include
-examples sections?  Standalone device bindings are expected to provide
-examples so dt_binding_check can validate sample nodes against the schema.
+Are the Kconfig help text and commit message accurate about UFS clock
+gates and M-PHY support?
 
-Does mediatek,mt6983-camsys.yaml need the syscon fallback compatible?  The
-camsys driver in commit "clk: mediatek: Add MT6983 multimedia clock
-controllers" uses mtk_clk_simple_probe() and device_node_to_regmap(), which
-do not require syscon.  mediatek,mt6983-camsys.yaml also omits description
-and orders #clock-cells before power-domains, reversing the order used in
-vdecsys and vencsys.
-
-In addition, mediatek,mt6983-vdecsys.yaml and mediatek,mt6983-vencsys.yaml
-define identical properties and requirements differing only in their
-compatible enums, so they could share a single schema.
+clk-mt6983-ufs.c registers no clocks (ufsao_desc and ufspdn_desc only
+set .rst_desc, and the file header notes clock gates are left alone),
+and its reset maps only cover the UniPro, crypto, and UFSHCI resets
+with no M-PHY reset.
 
 [ ... ]
 
-> diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt8186-cloc=
-k.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-> index f5d97aa9ec16a..cf5ecaf1e5442 100644
-> --- a/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-> +++ b/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-> @@ -23,6 +23,11 @@ properties:
->    compatible:
->      items:
->        - enum:
-> +          - mediatek,mt6983-imp-iic-wrap-c
-> +          - mediatek,mt6983-imp-iic-wrap-s
-> +          - mediatek,mt6983-imp-iic-wrap-w
-> +          - mediatek,mt6983-ufscfg-ao
-> +          - mediatek,mt6983-ufscfg-pdn
->            - mediatek,mt8186-camsys
->            - mediatek,mt8186-camsys_rawa
->            - mediatek,mt8186-camsys_rawb
-> @@ -137,6 +142,8 @@ allOf:
->          compatible:
->            contains:
->              enum:
-> +              - mediatek,mt6983-ufscfg-ao
-> +              - mediatek,mt6983-ufscfg-pdn
->                - mediatek,mt8188-camsys-rawa
->                - mediatek,mt8188-camsys-rawb
->                - mediatek,mt8188-camsys-yuva
-
-[Severity: Medium]
-Are clock IDs missing for mediatek,mt6983-ufscfg-ao and
-mediatek,mt6983-ufscfg-pdn, or are these blocks reset-only?
-
-mediatek,mt8186-clock.yaml requires #clock-cells =3D <1>, and the commit
-message says they gate the UFS host controller.  Yet mediatek,mt6983-clk.h
-has no UFSCFG clock IDs, and clk-mt6983-ufs.c in commit "clk: mediatek: Add
-MT6983 I2C, UFS and audio clock controllers" registers only resets.
-
-If these blocks gate UFS clocks, their clock IDs need to be added to
-mediatek,mt6983-clk.h; otherwise the commit message and schema should not
-require #clock-cells on reset-only nodes.
-
-[ ... ]
-
-> diff --git a/include/dt-bindings/clock/mediatek,mt6983-clk.h b/include/dt=
--bindings/clock/mediatek,mt6983-clk.h
+> diff --git a/drivers/clk/mediatek/clk-mt6983-aud.c b/drivers/clk/mediatek=
+/clk-mt6983-aud.c
 > new file mode 100644
-> index 0000000000000..f317957fe5a75
+> index 0000000000000..ea2b83adbcac2
 > --- /dev/null
-> +++ b/include/dt-bindings/clock/mediatek,mt6983-clk.h
-
+> +++ b/drivers/clk/mediatek/clk-mt6983-aud.c
+> @@ -0,0 +1,131 @@
 [ ... ]
-
-> +/* DISPSYS0_CONFIG (0x14000000) */
-> +#define CLK_DISP0_DISP_MUTEX                    0
-
-[ ... ]
-
-> +/* DISPSYS1_CONFIG (0x14400000) */
-> +#define CLK_DISP1_DISP_MUTEX                    0
-
-[Severity: Low]
-Should these DISPSYS0_CONFIG and DISPSYS1_CONFIG clock IDs be accompanied by
-a DT binding update (for example in mediatek,mmsys.yaml) and mentioned in
-the commit message?
-
-This header adds 96 display clock IDs consumed by clk-mt6983-disp.c in
-commit "clk: mediatek: Add MT6983 multimedia clock controllers", but neither
-the commit message nor any binding schema in the series documents an MT6983
-mmsys or display clock controller.
-
-[ ... ]
-
-> diff --git a/include/dt-bindings/reset/mediatek,mt6983-resets.h b/include=
-/dt-bindings/reset/mediatek,mt6983-resets.h
-> new file mode 100644
-> index 0000000000000..51b1d085f8bae
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/mediatek,mt6983-resets.h
-
-[ ... ]
-
-> +/* UFSCFG_AO */
-> +/* INFRACFG_AO */
-> +#define MT6983_INFRA_RST0_THERM_CTRL_SWRST	0
-> +#define MT6983_INFRA_RST4_THERM_CTRL_MCU_SWRST	1
+> +static const struct mtk_clk_desc aud_desc =3D {
+> +	.clks =3D aud_clks,
+> +	.num_clks =3D ARRAY_SIZE(aud_clks),
+> +};
 > +
-> +#define MT6983_UFSAO_RST_UNIPRO		0
+> +static int clk_mt6983_aud_probe(struct platform_device *pdev)
+> +{
+> +	int ret;
+> +
+> +	ret =3D mtk_clk_simple_probe(pdev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_of_platform_populate(&pdev->dev);
+> +	if (ret)
+> +		mtk_clk_simple_remove(pdev);
+> +
+> +	return ret;
+> +}
+> +
+> +static void clk_mt6983_aud_remove(struct platform_device *pdev)
+> +{
+> +	of_platform_depopulate(&pdev->dev);
+> +	mtk_clk_simple_remove(pdev);
+> +}
 
 [Severity: Low]
-Should the /* UFSCFG_AO */ comment be moved above MT6983_UFSAO_RST_UNIPRO?
-As written, MT6983_UFSAO_RST_UNIPRO (index 0) sits under the INFRACFG_AO
-section alongside MT6983_INFRA_RST0_THERM_CTRL_SWRST (also index 0).
+Can aud_desc set .populate_children =3D true and use mtk_clk_simple_probe
+and mtk_clk_simple_remove directly instead of these wrappers?
+
+__mtk_clk_simple_probe() and __mtk_clk_simple_remove() already handle
+child platform device population and teardown when populate_children is
+set (as used by clk-mt2701-aud.c and clk-mt8183-audio.c).  Using that
+also avoids mixing devm_of_platform_populate() in probe with manual
+of_platform_depopulate() in remove.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-clk-=
-v1-0-040b3aa93f07@yahoo.com?part=3D1
+v1-0-040b3aa93f07@yahoo.com?part=3D3
