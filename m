@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242351;
-	b=vYRoo4ypSdfpJtRs1vgcDRwR0DwdzlMpgCC4A9V8TiOFK7QG4BaQOrUL1DlCskXlbFqr
-	 lTKtXB2hYXbG8/fvS6f7pdOioWv024j5qZKZiIdtvhbKmYWHGnqNZ06h56OcbQs0OT3wt
-	 RWjbiR/M2dze207AlV3JZfq6d3qzb+dS3ZPhndHXnZ3e5Bw4IStsjW9uxAXVNZxnGQ0uu
-	 PQLSAkVWSTgV644UdTpu7Hwpdmpt1mO4Z1qzEHpFyHBmKQVy9QyJJ+QVo2DpE5Q9EyA3p
-	 ZCtrG+pcc5ZbsUPbACF5SHTioCVlfCaccSjOKnQGE4sTF8JJRpDjNpkmIrMTELN2WTA==
+	t=1797242360;
+	b=Ihb/RcORiFl3DYLKAxEbehEuB5fI8hOxOY476gMj5wMLaZOxj5tRMiMIuNQSMQ5JGng6
+	 LzjN/zH+jl+3MaXgyneyjpNihvOWSX/h338ZQ04tqW6NBpUq6k4eVpZfzyDncKRqTtFLX
+	 AjBwCNMA3WDZdjwsbvzGcQ4Gt0OlogJzuqIdvz6acM2swM02cU0S85w4H6xyYNx9vdOBg
+	 nbNfv/pAKxAo6ijg5fL1iDdRSlCs8RcL9+WHJrDNri11AfnD3EL+VWH4y64D6R3YidjQo
+	 dFKmKXO+mB5lmIdltdF04/m1mzxitPfu4LXO5G03AWMotmJD3yXhjbA3sH1zchfpkDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242360;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
 	bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
-	b=AI5ZNgx+JYtHIg5lPhO9e04olzagvmton5py5z7kusLvE+StB+JUSuXpvAZQ2bspYcIS
-	 6oy847aTfR4UtLn2hOGCjBYwfhwFdHr7bjFKYNxORK/zemTvLXPGgwBwXFooWymtUAHhY
-	 cr5SWiq/o0EpRaMSaOQh92e+o7LmkzFlI5lRZoXnMes19ozl0+rJiCjvOE5h+H1ob2/fl
-	 n7f2tJjFp3wFNE79pgT/Fh7D4Gutb2B3pgl5dFF6CpZvqjjir3AQ4HBq8WEmQS8ek7ZNl
-	 ks5equ9wMRmD17So3bdZ/IvldZDAMF/caqFB0F41ScaWt0nXLHwqwVRINgycQC4XO1Q==
+	b=vezyeMo71hdEE64teSJzvCrjUKSV8AZpH98uxN8zvyohthwa725sejtmpPxH+u6blyTZ
+	 9AwM5pa9KkzJUNX3RxveSt+yO/v1J0iBpr9YxqAAkeA03rAvsNhfU2mnyyeLVWcE5rlj8
+	 sFDU0fl2bWdIFVzXLaypzeKr6XD/l7g/DF5CGMXIVN1SWyhGaoJlE2LGUrGgLuoQVnveN
+	 tzVE1b/guPWN3UYxaVQQeO65dEOEDtub7/ZIzL9qtAGXNnERXDyhd4c4OZuE/BjQ5lw3L
+	 dqMqjg5Ou34lXAJmfq4kDzVFayqhMhx+gQh3r36Fbu5FJEBTykUczUgk7TOZ7flhIvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=v-m.hu;
 	spf=pass smtp.mailfrom=v-m.hu;
-	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=URwrpiNn;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b="GNU1Ggj/";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692D260A2613
-	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 09:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 692D260A2613
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11374606A69E
+	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 09:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11374606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=URwrpiNn
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1237112f8f.2
-        for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 01:59:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=GNU1Ggj/
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so18627985e9.1
+        for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 01:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=v-m.hu; s=google; t=1797242350; x=1797847150; darn=vger.kernel.org;
+        d=v-m.hu; s=google; t=1797242358; x=1797847158; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
         bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
-        b=URwrpiNnXPnJalLY6+GNQIzeQAIYCt5rrsy/E1sq5/2iB9EleUqg8sNFzebrhhGXMa
-         cA3eU4yEm9A9jyHoOlq20grC7BSVAdh+RsvmqmvFkSP2iAThfKVQIZCyxVV1V6AA7JNg
-         GvNB54H4xdDoytUEYVNQ31sKifxAnzfcRJZ29CNUoIgo70oPbXzGNggj+WLLleWzms0b
-         bfT0CbAF8MM0SWC/4+NF9jN1RXDC5qEmn4tNKznpNNBUK6RAr7/e2aRIxQAIC3wExOeW
-         JYiFyxkBfpAgUPWZ8GGI76KWlEWR57OJ/njJJeGQV7wUyFWscHUISJVGowEI0n43jaX4
-         O2BQ==
+        b=GNU1Ggj/fvLpfYZxJX/72buu0SdJ2gSBnAAHpB94E25xKJNcGimNFyURv/hdHlOcTH
+         vFIIj+3SF8uc7oY8lIjKPQKCHOjWgqXrLoZSlu9aOGSXK13BjoYVnFURamMZygCekoAC
+         w9+VVaeQwuQvKDptiBNpTFV0YnDLmtWYgw8kJQVmKG1KN08J2RP8nc85UZ1mUJ0R/s3I
+         70+1vdzwDE9Nh6TaE1oCRw9hJmiXXzNDC4aILVuM1I2C11LQhdqbDrmcjpiSa9QOgV78
+         y+j4VHMM8sSl88hu1cyM5f4kxzri0uqH7k3J3QS0oRnfVMBviexafhxMXsmm9s5aEo41
+         kSUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797242350; x=1797847150;
+        d=1e100.net; s=20260707; t=1797242358; x=1797847158;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
         bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
-        b=Ch2XsuqZBE7GvSIy4cx++uuY75BUwo0/X/weWRDEKWOHRZX/m+tnMgNcqHFA7OxHOW
-         NRcvG/mGo/fbzUurikluqrXvYlDgM4/69jxMqdD6MTs6DSaNWXpj8oycIkEY1J246f/Q
-         QlUHhL6jWF3FNC5lomBF0hQ9l+E0hwkWOgzphTrLOMWjurqhsl72QomdyMb6bOyEZdwZ
-         suuCCwALzoqncw5rbWqxYlomPiROWPbmNZcUIiyk2EuspmM7FxM5Sn30YxEVFvM9Bip1
-         +1BEow/khGPMmTb87igK0wv8RcIoDbkl60AxhGwB6TyWJU4EIeSPi+N6AIZ/z+ptPj3h
-         SREg==
-X-Forwarded-Encrypted: i=1; AL+hErH3NGClvFt+0lWkBVZ4mu8Z2WoV+RsRBWghEx3uv/DEd3UTiGK9G3wzHoOOgVVfO3JD5vXWfbP85OM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExdEyzWHb+AjJoJvwZYp1R1cpBHJPhD2aTXAdJG1ezqtts/I6p
-	V9IS19J2q1pzLLH2sBw4Ag5XTDYLH9IXVDZY3lDnKYl50P92hs4buSWLp3QDmjvwAYA=
-X-Gm-Gg: AZFdTZe/fACKAoH4CJ4wYG6njjw7vgBN5LV88DyUd7TgE/cBcy+Kv7iJGw7BOcOeaOa
-	OIi9BiLG5qFybaYp/F0Ih//VmEBPRKfaj8+YEN2SKibFIQuot/kVnS3gQTwUlXYK9CtztV2kRoH
-	c9J9lc6wiYJyRS+fx3h/iVQlVjOaxokIUNQyDw5tuDKPS995EDs7g1w4Ozx9s/MBdKSHdj9JsCt
-	1o2cfoSwiqYKNElraaXQnFTcoHV8NBTTZw1BQ7EcQjp3KxUpmUsey0eCj9Ja03zQdN86SWJCJ+9
-	KZNon4fQ0IndtW/Y9G8VA6M3h+mreMLeYgTPwg/+GFfeM+dyNOBOz1VybUmQ8dv/k7UMrYrUmTm
-	9rE7EhR852WN8BZs9ToUGqvfjlxXJqNf5LFRy4ujZF2xjSADIHl1kOXF9ExvyaQtGe/XWGUF5mg
-	qExp+VwkhmnaaiUQ3RnOXHVDoJ+FPwy54KvOjG4xWuUVEFs89YNHv5MyQPp2iFbjPCkIHHO0a3V
-	6woB+ftZ7Gj1UyA6uWZw+Y1qhiioG9bRJ9RcoikRo8kHISuvnrkU8oZgm8TpeFx7+Y447txuHtZ
-	sFlLuDLw5/6GAlPcIFv0T+ZnLeWELP6cvHvoMsCTww9+th9k3cDq1nSeSAafzR1pk1FeWJ4Twqi
-	cSd+JmAjAhi64wLLFALTOdzvS3Uk=
-X-Received: by 2002:adf:e00e:0:10b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4e4e837f047mr7997621f8f.42.1797242349649;
-        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+        b=iBgbpV41c37FHpdcUXS8lXz/9uo1ekI02y24xGDZZ0WuPFeaRsrIFUwH4KAVIFgXWQ
+         Jrxib8UYdbqO20OvvQbMrad1VvTD/IEJ/UxqwMTPStj8RAEpE0bTPJauJcRZNmviwVJv
+         gy4JeLCMjd9ZxC29u/+F20FXn8NTGoQxoD9sW8Ad3ex0Eb3d2ygBG384euQIu4MpcYCL
+         iGkKN31yOYcAkIHu4qoJFoU7i35539XnwtkOSXJNyTTO5exJDzfbQkL5YMgH4UKjyC/K
+         wDRSjLz1jGZv1NAmfv+pWP4k5YDKQB6AuKDQHQ9G31LrVKXJOuICAYVrPyax0Ye5aWoz
+         HSgg==
+X-Forwarded-Encrypted: i=1; AL+hErFp6+ISdKDSwUqHg974vSFnowmnHEkdDxM0uVFPiSaVR8NQCglHnNhQRJykb8DMRZzFGaY3xAwBaNk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tW6VrvQaE53nmsRejwDCTOefg2MmgatfzyNrLUpeXTVeqk6Xl
+	okKbiU1z2TNC+j9ns++PgazJ84D08+EvB3uVIVbt/UNET/NrsHSmtvi71bT7ZJbG2tjrBEYtF9w
+	+LuhQs6g+ig==
+X-Gm-Gg: AZFdTZfNouJ4RVCZOkLBeY1XcxABxdfclIja47QsyrdFPs1IIBJLDoceHIYa8/cr58K
+	4uunoGgdd45SFsV7lfOwGeOweBQEBXITbDyGet4xiVIwhCiO962z6gNzXTsOvr77eWKLOJbBj6Q
+	G2e0ccjsPS+zuOAMQSYDQ8AHGL1teyAi03gfMrkPJMWNBMvfg5POl10dyfrmpLGK1qTVoEo2hMU
+	UQAA78pzyGi7/d7VOFS7bX5Rl3sdwVUwbUiFGTVUABiW9YrQJl26J6R2hTzgtU2isqN5QOFjEfn
+	1iqtr9sBnohjA8wVeeVf6m7Qvojv8rkc0/XBDr+FsQSxIT7phNa8IkKMV35sEygYSbE+j5p1b7y
+	4ur/k2HVy2DiM0gBxIqYPUa6RoMhjGEzstGaujf3a2GmULW2rmYW7Ich0nf/JkBr+UdgYpgOwHH
+	fRk9+VqXAyTFhzKdYjBFCcIVAASIpOU8qtsBW95phfg53ZZj5gQsxC2btWlhQlW3+ypRQfPPZ/d
+	ubi++QvxgKIZQG92tEZHvd9Sqfj7XnvDXLVRd+uFOh9W5R85aqQn7gCk4NXMWrU3xOoTkl/bpdg
+	m33Kv4ZcOAOSTZr40HAigXPqJjnx+OJG4j4lcoO1L9dvYpE5lPB2HLjKqC8nhnHF/uFo1qeMLZX
+	YNSOmq6KVJHvCbrDT7ol9NOBGBV4=
+X-Received: by 2002:a05:600c:c4a6:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bd831cf3f6mr36477135e9.26.1797242358269;
+        Mon, 14 Dec 2026 01:59:18 -0800 (PST)
 Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209425sm8999327f8f.10.2026.12.14.01.59.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm9988088f8f.21.2026.12.14.01.59.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+        Mon, 14 Dec 2026 01:59:18 -0800 (PST)
 From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
 To: Yixun Lan <dlan@kernel.org>
 Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
@@ -90,8 +91,8 @@ Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
 	linux-pm@vger.kernel.org,
 	linux-clk@vger.kernel.org
 Subject: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
-Date: Mon, 14 Dec 2026 10:59:08 +0100
-Message-ID: <20261214095908.40719-1-varadi@v-m.hu>
+Date: Mon, 14 Dec 2026 10:59:14 +0100
+Message-ID: <20261214095914.40797-1-varadi@v-m.hu>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
