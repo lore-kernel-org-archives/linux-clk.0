@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287213;
-	b=JAeSxA4WxH8tmEI8Mrw2HdW3t+8Ju6OZgGRVgIsrLNfEZISOUMgKKfURx4WVCOwnFo8D
-	 0zTyOMdKLV63Nehx4tWWbGc1yxnPXXyDqpMSOPtVlFCqhyw2dWY5LfhAPYFGZpVg18vL/
-	 D/+ZKpmTZspvNnGhxfCSFouFqIP7xqmXeX8yylsb9Z+JT1Fn+DYidbng/AeY/PuWSaI0E
-	 Ej6y+CATd6sgVLz7NteWkD9xZDEtM5myn1EIfSNjxDzSZ2UqXMP8dSWRNio5CZzmxZ9yH
-	 cPl5h+OmOIN4jF53cIEsLvX8BpjeUfe6qJ6cUv+6k2QtVaXEqQk02Kd7XyT6nHOTvlQ==
+	t=1797291362;
+	b=UOjrRpD+doHFh2blgwiq11ZdnisEcgEl6FqPqhycPNxcP0qhIpRq5DOZBdSmafE3wV3T
+	 Ht/Pct3Pd1Mrwg95CLEQsaKMagtlgXoUVhRHF8SrGIX55eDggCZ4GZE61hNuPqZHok/5q
+	 9aEvv7QMxdPunYtgW6y14QnYPSm+t130ExN3xmxtX4Un7eH30adPbEebPMl47ZRzS+P/z
+	 FjrUPCMRKN2L7KN9cRFvN9t7/GO6sgCsdY9q/hMxmN7/NYaBPPT62cuEDF6Ro+nEaEi+E
+	 7P108Ly4ZN/+RjQWg6OFF4AFQDRdId7RHbLIX7tkjNWmi6GEnTCKmJUNHW2gfXc9CbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287213;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZxYKvgKWQiM+Jrl6TONA17pkzwTiIOiWf4PZT5up5qs=;
-	b=hRFFJTraFxrPEaL128vPvMssYCnc8d0PDZ+2cVtgifb/se6iCutPIdui4WZ8gGXL3KrD
-	 6qH8thb9uhliuKMpvAOyEc0tJtrO5oUJhJ5rf9z9YViLZZZvbIfvJV8Rg1xCTAJc2k4SF
-	 GoaPY5nqiBoQprNURCiDBSz1ijjsCW9djzsb+5RlVL81Skbd+CZt6mqJIJAD6r58s9x3c
-	 DQ6h3pNZpoZRPdGntoUViMyrA1ve7AWdFp8U7sRHgcQIc4WfyIg1yn3mH1Ai1xEC00KYW
-	 HzPCjdxhQVQHE5DNADEI8tVCzUVO2ioSsOFzqTPhGsEz2HuM34SMzuXq9RVAhafWH+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291362;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iTSBnLCvplIO5s+Sv/G1Uhm1YuIW/ehoQCZmC8RYD2E=;
+	b=5dSKNuv/XGCA+wD1pryjLAig4sFAbPR6CkxM++n2Kjd+KXW+kLKkvyHbtPTytt3fInoi
+	 g8PzjnWSUm2M7VKhtKQzmVhqQwn9ll9tloA18nAavThoHV3ojL1LGzlbe3Zqswsfex/uW
+	 RCrftJHDE6wjgbAu2UDiBCaDl6/VPUHYI9GeNLNbWUX9vo7S0vG0N8jacVYjdXKWuVqUu
+	 D8LOHOakxcS/sCoSfp9wsVCCDuzBfEQ9b7Em7+py9tEUk/3E7ifHvVU6fw+OD99kMuaMZ
+	 6MCnYQBluRRlCiw9wUJmusb+pBws0tKcNfP3XN1MbtCpHpkEzWYK9vl9yQ/YPZG6xJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixeaBJoz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP7pOsJ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10507606A31F;
-	Mon, 14 Dec 2026 22:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01466606A327;
+	Mon, 14 Dec 2026 23:36:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixeaBJoz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A6B1F00936;
-	Mon, 14 Dec 2026 22:26:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP7pOsJ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3A51F01564;
+	Mon, 14 Dec 2026 23:35:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287212;
-	bh=ZxYKvgKWQiM+Jrl6TONA17pkzwTiIOiWf4PZT5up5qs=;
-	h=From:To:Cc:Subject:Date;
-	b=ixeaBJoznwqP5DqxATC2yZdyo/fuevY9p3xnE2hYqM97iiQR6T7G1Zl1bhD+fZ0Pv
-	 HZz0bVQ1YPacMIZnhIhf3SKhMEzp+sYs1+pZ80AO95rP4vgdq+QDJpQktfbQFwq4mF
-	 j/n4pVj1xP62qX24iiQLzdfe9d2YqFwi3SI4lsxsyMP3HtmERl1H2MGKSlkC8Q6t39
-	 PqVB7QsiaHE+uhV0rG4yTHHrpbkdT3h4XBHdwZdFb1bhXsPPZtcs/bCuYsCBj2d0I/
-	 lgL/mksvt77J/vhdP8zFvFmfKKVsKm9cp/BcmAZ02jzyy4g2E0740nYv0zjdNl7Jgk
-	 Gv1cB5FkkIsjA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
+	s=k20260515; t=1797291361;
+	bh=iTSBnLCvplIO5s+Sv/G1Uhm1YuIW/ehoQCZmC8RYD2E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DP7pOsJ0i+COXnSrrCJqRCn0TYZnJWFtBaoYV7jNMZ6NMEqDvIb/77dc647XCL4tb
+	 F20pzdECNB9rf3Bp5hFZ39axP1zrssLuJDsFXJthsEwxJmOyrwfLOFSLKtgMfCIgZw
+	 izKOIPME1/ecN3/DxwJAEC+9BKlBE/DKAe8zq5YtfV0JcPhpZSbL14hPjNlVcAeu0G
+	 CzxwNDh0vrSzDv4mYoEcxuH3MChi0ByFJFapTHZwGLTxxbApgSm1AJu7xZ3h8FEkAM
+	 aRQrKEDTEvgCwJqxfNxRHSCUhRZfpt+ly9DMx3d2FqDhn2WjDKTYxUvAFhX7ufItEV
+	 D+ivKwqQEVg1g==
+Date: Mon, 14 Dec 2026 23:35:56 +0000
+From: Conor Dooley <conor@kernel.org>
+To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-clk@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Sreeshankar K <sreeshankar0910@gmail.com>,
-	Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-	Yong Zhang <zy349931@163.com>
-Subject: [GIT PULL] More Qualcomm clock updates for v7.5
-Date: Mon, 14 Dec 2026 16:26:48 -0600
-Message-ID: <20261214222649.1458224-1-andersson@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jun Chang <jun.chang@metanoia-comm.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: clock: add Metanoia MT2824 PLL
+Message-ID: <20261214-jarring-federal-89dc5d105998@spud>
+References: <20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com>
+ <20261214-mt2824-clk-v2-1-ef58d51270ff@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,57 +65,27 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Gww2/I9SgbXUs9dA"
+Content-Disposition: inline
+In-Reply-To: <20261214-mt2824-clk-v2-1-ef58d51270ff@bootlin.com>
 
+--Gww2/I9SgbXUs9dA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The following changes since commit 75fb3114613c6f05b3662deccd4b34746b958e67:
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-  clk: qcom: apss-ipq5424: fix 'ipa' typos (2026-12-09 13:11:01 -0600)
+--Gww2/I9SgbXUs9dA
+Content-Type: application/pgp-signature; name=signature.asc
 
-are available in the Git repository at:
+-----BEGIN PGP SIGNATURE-----
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-clk-for-7.5-2
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayB9XAAKCRB4tDGHoIJi
+0lwvAQDsgCwwWWsugq1Q18+/BSHRorMURL0JSxZI3J/Y9dj3aQD9G0Njv0dtqt4J
+hg0ClVjboENozu3QD1pjkADNn0mX5w0=
+=4R/3
+-----END PGP SIGNATURE-----
 
-for you to fetch changes up to ed1e900a76e022c96be0cbd9254bec998db1fdd3:
-
-  clk: qcom: Add Global Clock Controller (GCC) driver for SM7250 (2026-12-13 21:41:42 -0600)
-
-----------------------------------------------------------------
-More Qualcomm clock updates for v7.5
-
-Add the SM7250 Global Clock Controller and fix camera interconnect
-power collapse and display clock probe issues.
-
-- Add the SM7250 Global Clock Controller driver and Device Tree
-  binding for clocks, resets, and power domains.
-- Keep the multimedia interconnect voted on while the TITAN_TOP
-  camera power domain is active on Eliza and SM8750. Prevent a stuck
-  power collapse from causing subsequent RPMh bandwidth requests to
-  time out.
-- Leave the MDP clock source unparked at probe on SM8550, SM8650,
-  and SAR2130P to avoid a spurious clock enable failure while the
-  display PLL is being reconfigured.
-
-----------------------------------------------------------------
-Sreeshankar K (2):
-      dt-bindings: clock: Add SM7250 global clock controller
-      clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-
-Wenmeng Liu (2):
-      clk: qcom: camcc-sm8750: Declare icc path dependency for TITAN_TOP_GDSC
-      clk: qcom: camcc-eliza: Declare icc path dependency for TITAN_TOP_GDSC
-
-Yong Zhang (1):
-      clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
-
- .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |   13 +-
- drivers/clk/qcom/Kconfig                           |   10 +
- drivers/clk/qcom/Makefile                          |    1 +
- drivers/clk/qcom/camcc-eliza.c                     |    6 +
- drivers/clk/qcom/camcc-sm8750.c                    |    6 +
- drivers/clk/qcom/dispcc-sm8550.c                   |    2 +-
- drivers/clk/qcom/gcc-sm7250.c                      | 2277 ++++++++++++++++++++
- include/dt-bindings/clock/qcom,sm7250-gcc.h        |  163 ++
- 8 files changed, 2473 insertions(+), 5 deletions(-)
- create mode 100644 drivers/clk/qcom/gcc-sm7250.c
- create mode 100644 include/dt-bindings/clock/qcom,sm7250-gcc.h
+--Gww2/I9SgbXUs9dA--
