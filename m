@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255748;
-	b=OK+ebUO/14hGW8NhyiJiF/m7hLKnHAR4AsdSqz7b3+NjVYKx2fRzWHNfxaa0umdBSge3
-	 dGK3yO3ziYifsEN4oWjQWsRaWIOaRyIrUpUVFMe03CEwuy6GJhtPGoz6m0Vm/43gL+fCV
-	 mt/8sh7fgbysCtHdrfu8lA3t9W+NdWZmTYkGcF02xxSHALQ3v6H31Rqd4k0V8AiPhTYcE
-	 VFztrUmnqskhHLPE+EE6+B6Lr2wSKQOy5cQcaePGnTJ+EepL0UKbZKs4j10g+fk8TXZQr
-	 7eDizlzgrlJb+z9Ew3Xed3WSCGqURsfK5uj2EkfBi8JhvnQ19TiH2zsvhStssw9BYbA==
+	t=1797255754;
+	b=axCYvo6EsyFct/AIMRuvj+OHH4nOZVc5Mh9cLzUy8fVale/xh2gTcIk06CcFUN7Vgf93
+	 xaaoLqlv4/6TAWnyUQfAfqzywHuW+H5DfrsaEZfKCn3zllqxg9IBrR3Cla9rQq1AVl5YC
+	 +5dpBVBeWihO3O6VhiACfHtXDx48I0Sv2rSw9yHPqlyWY3nnlcJWMkfzIdB/wgEFsgKRp
+	 npv+fcx2n93/7iABwRM2rWGZ10AdQ8TszT9ETgQq6IMH8LCoPyFr7BAHH7giXf4s/cveF
+	 53R1puImmshHzvP2NNCttd7U/1Cv8ynZ6sbvrRJB4Kk4HhLl8MBZKV0kAb+wFVTyFsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255754;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=wdHHnTYBHZ7VvA02CyGDqhusbJfrZ0+wVByJgSyMx4U=;
-	b=pVqi8MUmFg2IiUksg5Rw51RSG28fkL0DEYmhyhVXqlSn6gpZSY+0XGJtj8P6QNDe0SM/
-	 3PdYg4LDL+4WUYH8C8GUcCudHxzcrhtfSa0XkxvIgubAKkvQNFl3NAF3PF0mzY5a/ZK2Z
-	 Y2rFo5GoiuNNHaLiT9DtFWd2yP2L9JGQMZlpXdAFe/IB+1JCmmXZj7QYust0vQm4P8AIp
-	 g729age68GYRpnrxLpPhFHgq/uVFbzfEnLNQKJquDFw+/uTRDNhgCr8a2yuRyMwF7M/q6
-	 pZUSrJMnjPpuErqR7P++XPcEKVMQUCB8yLStCm+Y8BM+6oRSBpD1HXxT2PZ6lEzZr6g==
+	bh=086kuLG9zNjrO6l98lHFYEe2d7d44E1q2g7GjHCNLWo=;
+	b=VKJLr4l2s1AEnHzqDRaZy5MsMUo6+VIn1/kGNybaLFGr3OD37JtYwjgWQgK2i+QWH+VP
+	 yNUxgSq/6764/OZXWa1oTWJlFDnn58rEXDlj2722eD5yFq/FHghcg1ZrvdK+mjpZVJwGD
+	 rNqeLoaMEN+kQYIREf7cARfu8wAl69UudI8YfxRWKeWV12PYAAd20+177U8x3RuJtAEAj
+	 CO2AeIeBIZZHHm1x+ss8lsPcDx/tHo3dMnkO/qbH0e+34gE17KQTbUz/nIVPU4/JeIuQ9
+	 QGB/QAsOK/FPhfUX2FyeAqyElaa61eNaGsj0Beuf22F99tbjFJgHHfTR61gtotLEugQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H9N+XmuF;
-	arc=none smtp.remote-ip=91.218.175.69
-Received: from mta0.migadu.com (out-69.mta0.migadu.com [91.218.175.69])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iYz0a277;
+	arc=none smtp.remote-ip=95.215.58.143
+Received: from mta1.migadu.com (out-143.mta1.migadu.com [95.215.58.143])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DBC606A31D
-	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 13:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DBC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129AD606A327
+	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 13:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 129AD606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H9N+XmuF
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iYz0a277
 X-Envelope-To: linux-clk@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XE2cfZ39yza1s7Pl7PZ96vjNtXzb3PpG6CxOOAUtEnw=;
+DKIM-Signature: a=rsa-sha256; bh=MeyxNVL9nqqaXdv+3CmtBxVTbBKOUyJjs2FrgApQjhw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797255745; v=1; x=1797860545;
- b=H9N+XmuFgsAtmV3l5+jtWdnPY10027H/OfNpdjA70zcFBjMYEM55rmO96gbr3aWRr9ebwCpB
- PQ8LVtYk3HtT+XAxMHv+abKBgWeGXYyi+wd0+rS2aF9OclSSROjcAo9pomI0bjLS/2mzufPOfSH
- 3nITyDLdACnz2Mog2dHP94mM=
+ t=1797255751; v=1; x=1797860551;
+ b=iYz0a277T8NUjmyx9q3KV0oSlWS1i7rT4h7ZzNinowJstc3OTOXoqhgSw4BPjlGcm+gKZvbX
+ JijKm8Af/KsUhKmwhD8rOCTox7P2Fsk9/xFNS+3rx92S3ypzf67eDLSNQAvp4vItIL7p2xxbH/n
+ c6rFfTL9vtQW/MkgECxSXR4k=
 X-Envelope-To: linux-clk@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 762bc51ee0ef40f1;
-	Mon, 14 Dec 2026 13:42:25 +0000
-X-Mizu-Trace-ID: 762bc51ee0ef40f1
+Received: by smtp.migadu.com with ESMTPS id 06e78644e83dc8da;
+	Mon, 14 Dec 2026 13:42:31 +0000
+X-Mizu-Trace-ID: 06e78644e83dc8da
 X-Migadu-Flow: FLOW_OUT
 From: Peng Fan <peng.fan@linux.dev>
-Date: Mon, 14 Dec 2026 21:41:26 +0800
-Subject: [PATCH 08/10] clk: imx: imx6ul: Share identical clock parent
- tables
+Date: Mon, 14 Dec 2026 21:41:27 +0800
+Subject: [PATCH 09/10] clk: imx: imx7d: Share identical clock parent tables
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-imx-clk-improve-v1-8-847cca65b083@nxp.com>
+Message-Id: <20261214-imx-clk-improve-v1-9-847cca65b083@nxp.com>
 References: <20261214-imx-clk-improve-v1-0-847cca65b083@nxp.com>
 In-Reply-To: <20261214-imx-clk-improve-v1-0-847cca65b083@nxp.com>
 To: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
@@ -79,88 +78,340 @@ From: Peng Fan <peng.fan@nxp.com>
 
 Reuse a single const table for each identical ordered list of clock
 parents. Preserve mux indices and clock registration arguments while
-removing 4 redundant tables (56 bytes on 32-bit ARM).
+removing 20 redundant tables (640 bytes on 32-bit ARM).
 
 Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
- drivers/clk/imx/clk-imx6ul.c | 34 ++++++++++++++++++----------------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+ drivers/clk/imx/clk-imx7d.c | 259 ++++++++++++++++----------------------------
+ 1 file changed, 92 insertions(+), 167 deletions(-)
 
-diff --git a/drivers/clk/imx/clk-imx6ul.c b/drivers/clk/imx/clk-imx6ul.c
-index c14856e3040f..7d625700ccff 100644
---- a/drivers/clk/imx/clk-imx6ul.c
-+++ b/drivers/clk/imx/clk-imx6ul.c
-@@ -37,14 +37,18 @@ static const char *periph_clk2_sels[] = { "pll3_usb_otg", "osc", "pll2_bypass_sr
- static const char *periph2_clk2_sels[] = { "pll3_usb_otg", "osc", };
- static const char *periph_sels[] = { "periph_pre", "periph_clk2", };
- static const char *periph2_sels[] = { "periph2_pre", "periph2_clk2", };
--static const char *usdhc_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
--static const char *bch_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
--static const char *gpmi_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
-+static const char * const usdhc_nand_sels[] = { "pll2_pfd2_396m", "pll2_pfd0_352m", };
- static const char *eim_slow_sels[] =  { "axi", "pll3_usb_otg", "pll2_pfd2_396m", "pll3_pfd0_720m", };
--static const char *spdif_sels[] = { "pll4_audio_div", "pll3_pfd2_508m", "pll5_video_div", "pll3_usb_otg", };
-+static const char * const spdif_esai_sels[] = {
-+	"pll4_audio_div", "pll3_pfd2_508m", "pll5_video_div",
-+	"pll3_usb_otg",
+diff --git a/drivers/clk/imx/clk-imx7d.c b/drivers/clk/imx/clk-imx7d.c
+index ebf482bfca7a..7bccf13d76a1 100644
+--- a/drivers/clk/imx/clk-imx7d.c
++++ b/drivers/clk/imx/clk-imx7d.c
+@@ -124,13 +124,11 @@ static const char *mipi_dphy_sel[] = { "osc", "pll_sys_main_120m_clk",
+ 	"pll_dram_533m_clk", "pll_sys_pfd5_clk", "ref_1m_clk", "ext_clk_2",
+ 	"pll_video_post_div", "ext_clk_3", };
+ 
+-static const char *sai1_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+-	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+-	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_clk_2", };
+-
+-static const char *sai2_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+-	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+-	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_clk_2", };
++static const char * const sai1_2_sel[] = {
++	"osc", "pll_sys_pfd2_135m_clk", "pll_audio_post_div",
++	"pll_dram_533m_clk", "pll_video_post_div", "pll_sys_pfd4_clk",
++	"pll_enet_125m_clk", "ext_clk_2",
 +};
- static const char *sai_sels[] = { "pll3_pfd2_508m", "pll5_video_div", "pll4_audio_div", };
- static const char *lcdif_pre_sels[] = { "pll2_bus", "pll3_pfd3_454m", "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd1_594m", "pll3_pfd1_540m", };
--static const char *sim_pre_sels[] = { "pll2_bus", "pll3_usb_otg", "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll3_pfd2_508m", };
-+static const char * const sim_epdc_pre_sels[] = {
-+	"pll2_bus", "pll3_usb_otg", "pll5_video_div",
-+	"pll2_pfd0_352m", "pll2_pfd2_396m", "pll3_pfd2_508m",
+ 
+ static const char *sai3_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+ 	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+@@ -140,23 +138,17 @@ static const char *spdif_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+ 	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
+ 	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_3_clk", };
+ 
+-static const char *enet1_ref_sel[] = { "osc", "pll_enet_125m_clk",
+-	"pll_enet_50m_clk", "pll_enet_25m_clk",
+-	"pll_sys_main_120m_clk", "pll_audio_post_div", "pll_video_post_div",
+-	"ext_clk_4", };
+-
+-static const char *enet1_time_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_audio_post_div", "ext_clk_1", "ext_clk_2", "ext_clk_3",
+-	"ext_clk_4", "pll_video_post_div", };
+-
+-static const char *enet2_ref_sel[] = { "osc", "pll_enet_125m_clk",
+-	"pll_enet_50m_clk", "pll_enet_25m_clk",
+-	"pll_sys_main_120m_clk", "pll_audio_post_div", "pll_video_post_div",
+-	"ext_clk_4", };
++static const char * const enet_ref_sel[] = {
++	"osc", "pll_enet_125m_clk", "pll_enet_50m_clk",
++	"pll_enet_25m_clk", "pll_sys_main_120m_clk", "pll_audio_post_div",
++	"pll_video_post_div", "ext_clk_4",
 +};
- static const char *ldb_di0_sels[] = { "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll2_pfd3_594m", "pll2_pfd1_594m", "pll3_pfd3_454m", };
- static const char *ldb_di0_div_sels[] = { "ldb_di0_div_3_5", "ldb_di0_div_7", };
- static const char *ldb_di1_div_sels[] = { "ldb_di1_div_3_5", "ldb_di1_div_7", };
-@@ -57,9 +61,7 @@ static const char *perclk_sels[] = { "ipg", "osc", };
- static const char *lcdif_sels[] = { "lcdif_podf", "ipp_di0", "ipp_di1", "ldb_di0", "ldb_di1", };
- static const char *csi_sels[] = { "osc", "pll2_pfd2_396m", "pll3_120m", "pll3_pfd1_540m", };
- static const char *sim_sels[] = { "sim_podf", "ipp_di0", "ipp_di1", "ldb_di0", "ldb_di1", };
--/* epdc_pre_sels, epdc_sels, esai_sels only exists on i.MX6ULL */
--static const char *epdc_pre_sels[] = { "pll2_bus", "pll3_usb_otg", "pll5_video_div", "pll2_pfd0_352m", "pll2_pfd2_396m", "pll3_pfd2_508m", };
--static const char *esai_sels[] = { "pll4_audio_div", "pll3_pfd2_508m", "pll5_video_div", "pll3_usb_otg", };
-+/* epdc_sels is only used on i.MX6ULL. */
- static const char *epdc_sels[] = { "epdc_podf", "ipp_di0", "ipp_di1", "ldb_di0", "ldb_di1", };
- static const char *cko1_sels[] = { "dummy", "dummy", "dummy", "dummy", "dummy", "axi", "enfc", "dummy", "dummy",
- 				   "dummy", "lcdif_pix", "ahb", "ipg", "ipg_per", "ckil", "pll4_audio_div", };
-@@ -257,10 +259,10 @@ static void __init imx6ul_clocks_init(struct device_node *ccm_node)
- 	hws[IMX6UL_CLK_PERIPH_CLK2_SEL]  = imx_clk_hw_mux("periph_clk2_sel",  base + 0x18, 12, 2, periph_clk2_sels, ARRAY_SIZE(periph_clk2_sels));
- 	hws[IMX6UL_CLK_PERIPH2_CLK2_SEL] = imx_clk_hw_mux("periph2_clk2_sel", base + 0x18, 20, 1, periph2_clk2_sels, ARRAY_SIZE(periph2_clk2_sels));
- 	hws[IMX6UL_CLK_EIM_SLOW_SEL]	  = imx_clk_hw_mux("eim_slow_sel", base + 0x1c, 29, 2, eim_slow_sels, ARRAY_SIZE(eim_slow_sels));
--	hws[IMX6UL_CLK_GPMI_SEL]	  = imx_clk_hw_mux("gpmi_sel",     base + 0x1c, 19, 1, gpmi_sels, ARRAY_SIZE(gpmi_sels));
--	hws[IMX6UL_CLK_BCH_SEL]	  = imx_clk_hw_mux("bch_sel",	base + 0x1c, 18, 1, bch_sels, ARRAY_SIZE(bch_sels));
--	hws[IMX6UL_CLK_USDHC2_SEL]	  = imx_clk_hw_mux("usdhc2_sel",   base + 0x1c, 17, 1, usdhc_sels, ARRAY_SIZE(usdhc_sels));
--	hws[IMX6UL_CLK_USDHC1_SEL]	  = imx_clk_hw_mux("usdhc1_sel",   base + 0x1c, 16, 1, usdhc_sels, ARRAY_SIZE(usdhc_sels));
-+	hws[IMX6UL_CLK_GPMI_SEL]	  = imx_clk_hw_mux("gpmi_sel",     base + 0x1c, 19, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
-+	hws[IMX6UL_CLK_BCH_SEL]	  = imx_clk_hw_mux("bch_sel",	base + 0x1c, 18, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
-+	hws[IMX6UL_CLK_USDHC2_SEL]	  = imx_clk_hw_mux("usdhc2_sel",   base + 0x1c, 17, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
-+	hws[IMX6UL_CLK_USDHC1_SEL]	  = imx_clk_hw_mux("usdhc1_sel",   base + 0x1c, 16, 1, usdhc_nand_sels, ARRAY_SIZE(usdhc_nand_sels));
- 	hws[IMX6UL_CLK_SAI3_SEL]	  = imx_clk_hw_mux("sai3_sel",     base + 0x1c, 14, 2, sai_sels, ARRAY_SIZE(sai_sels));
- 	hws[IMX6UL_CLK_SAI2_SEL]         = imx_clk_hw_mux("sai2_sel",     base + 0x1c, 12, 2, sai_sels, ARRAY_SIZE(sai_sels));
- 	hws[IMX6UL_CLK_SAI1_SEL]	  = imx_clk_hw_mux("sai1_sel",     base + 0x1c, 10, 2, sai_sels, ARRAY_SIZE(sai_sels));
-@@ -268,16 +270,16 @@ static void __init imx6ul_clocks_init(struct device_node *ccm_node)
- 	hws[IMX6UL_CLK_PERCLK_SEL]	  = imx_clk_hw_mux("perclk_sel",	base + 0x1c, 6,  1, perclk_sels, ARRAY_SIZE(perclk_sels));
- 	hws[IMX6UL_CLK_CAN_SEL]	  = imx_clk_hw_mux("can_sel",	base + 0x20, 8,  2, can_sels, ARRAY_SIZE(can_sels));
- 	if (clk_on_imx6ull())
--		hws[IMX6ULL_CLK_ESAI_SEL]	  = imx_clk_hw_mux("esai_sel",	base + 0x20, 19, 2, esai_sels, ARRAY_SIZE(esai_sels));
-+		hws[IMX6ULL_CLK_ESAI_SEL]	  = imx_clk_hw_mux("esai_sel",	base + 0x20, 19, 2, spdif_esai_sels, ARRAY_SIZE(spdif_esai_sels));
- 	hws[IMX6UL_CLK_UART_SEL]	  = imx_clk_hw_mux("uart_sel",	base + 0x24, 6,  1, uart_sels, ARRAY_SIZE(uart_sels));
- 	hws[IMX6UL_CLK_ENFC_SEL]	  = imx_clk_hw_mux("enfc_sel",	base + 0x2c, 15, 3, enfc_sels, ARRAY_SIZE(enfc_sels));
- 	hws[IMX6UL_CLK_LDB_DI0_SEL]	  = imx_clk_hw_mux("ldb_di0_sel",	base + 0x2c, 9,  3, ldb_di0_sels, ARRAY_SIZE(ldb_di0_sels));
--	hws[IMX6UL_CLK_SPDIF_SEL]	  = imx_clk_hw_mux("spdif_sel",	base + 0x30, 20, 2, spdif_sels, ARRAY_SIZE(spdif_sels));
-+	hws[IMX6UL_CLK_SPDIF_SEL]	  = imx_clk_hw_mux("spdif_sel",	base + 0x30, 20, 2, spdif_esai_sels, ARRAY_SIZE(spdif_esai_sels));
- 	if (clk_on_imx6ul()) {
--		hws[IMX6UL_CLK_SIM_PRE_SEL]	= imx_clk_hw_mux("sim_pre_sel",	base + 0x34, 15, 3, sim_pre_sels, ARRAY_SIZE(sim_pre_sels));
-+		hws[IMX6UL_CLK_SIM_PRE_SEL]	= imx_clk_hw_mux("sim_pre_sel",	base + 0x34, 15, 3, sim_epdc_pre_sels, ARRAY_SIZE(sim_epdc_pre_sels));
- 		hws[IMX6UL_CLK_SIM_SEL]		= imx_clk_hw_mux("sim_sel",	base + 0x34, 9, 3, sim_sels, ARRAY_SIZE(sim_sels));
- 	} else if (clk_on_imx6ull()) {
--		hws[IMX6ULL_CLK_EPDC_PRE_SEL]	= imx_clk_hw_mux("epdc_pre_sel",	base + 0x34, 15, 3, epdc_pre_sels, ARRAY_SIZE(epdc_pre_sels));
-+		hws[IMX6ULL_CLK_EPDC_PRE_SEL]	= imx_clk_hw_mux("epdc_pre_sel",	base + 0x34, 15, 3, sim_epdc_pre_sels, ARRAY_SIZE(sim_epdc_pre_sels));
- 		hws[IMX6ULL_CLK_EPDC_SEL]	= imx_clk_hw_mux("epdc_sel",	base + 0x34, 9, 3, epdc_sels, ARRAY_SIZE(epdc_sels));
- 	}
- 	hws[IMX6UL_CLK_ECSPI_SEL]	  = imx_clk_hw_mux("ecspi_sel",	base + 0x38, 18, 1, ecspi_sels, ARRAY_SIZE(ecspi_sels));
+ 
+-static const char *enet2_time_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_audio_post_div", "ext_clk_1", "ext_clk_2", "ext_clk_3",
+-	"ext_clk_4", "pll_video_post_div", };
++static const char * const enet_time_sel[] = {
++	"osc", "pll_enet_100m_clk", "pll_audio_post_div",
++	"ext_clk_1", "ext_clk_2", "ext_clk_3",
++	"ext_clk_4", "pll_video_post_div",
++};
+ 
+ static const char *enet_phy_ref_sel[] = { "osc", "pll_enet_25m_clk",
+ 	"pll_enet_50m_clk", "pll_enet_125m_clk",
+@@ -177,17 +169,11 @@ static const char *qspi_sel[] = { "osc", "pll_sys_pfd4_clk",
+ 	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd3_clk",
+ 	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
+ 
+-static const char *usdhc1_sel[] = { "osc", "pll_sys_pfd0_392m_clk",
+-	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd4_clk",
+-	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
+-
+-static const char *usdhc2_sel[] = { "osc", "pll_sys_pfd0_392m_clk",
+-	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd4_clk",
+-	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
+-
+-static const char *usdhc3_sel[] = { "osc", "pll_sys_pfd0_392m_clk",
+-	"pll_dram_533m_clk", "pll_enet_500m_clk", "pll_sys_pfd4_clk",
+-	"pll_sys_pfd2_270m_clk", "pll_sys_pfd6_clk", "pll_sys_pfd7_clk", };
++static const char * const usdhc_sel[] = {
++	"osc", "pll_sys_pfd0_392m_clk", "pll_dram_533m_clk",
++	"pll_enet_500m_clk", "pll_sys_pfd4_clk", "pll_sys_pfd2_270m_clk",
++	"pll_sys_pfd6_clk", "pll_sys_pfd7_clk",
++};
+ 
+ static const char *can1_sel[] = { "osc", "pll_sys_main_120m_clk",
+ 	"pll_dram_533m_clk", "pll_sys_main_clk",
+@@ -199,104 +185,47 @@ static const char *can2_sel[] = { "osc", "pll_sys_main_120m_clk",
+ 	"pll_enet_40m_clk", "pll_usb_main_clk", "ext_clk_1",
+ 	"ext_clk_3", };
+ 
+-static const char *i2c1_sel[] = { "osc", "pll_sys_main_120m_clk",
+-	"pll_enet_50m_clk", "pll_dram_533m_clk",
+-	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+-	"pll_sys_pfd2_135m_clk", };
+-
+-static const char *i2c2_sel[] = { "osc", "pll_sys_main_120m_clk",
+-	"pll_enet_50m_clk", "pll_dram_533m_clk",
+-	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+-	"pll_sys_pfd2_135m_clk", };
+-
+-static const char *i2c3_sel[] = { "osc", "pll_sys_main_120m_clk",
+-	"pll_enet_50m_clk", "pll_dram_533m_clk",
+-	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+-	"pll_sys_pfd2_135m_clk", };
+-
+-static const char *i2c4_sel[] = { "osc", "pll_sys_main_120m_clk",
+-	"pll_enet_50m_clk", "pll_dram_533m_clk",
+-	"pll_audio_post_div", "pll_video_post_div", "pll_usb_main_clk",
+-	"pll_sys_pfd2_135m_clk", };
+-
+-static const char *uart1_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_enet_100m_clk",
+-	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+-	"pll_usb_main_clk", };
+-
+-static const char *uart2_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_enet_100m_clk",
+-	"pll_sys_main_clk", "ext_clk_2", "ext_clk_3",
+-	"pll_usb_main_clk", };
+-
+-static const char *uart3_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_enet_100m_clk",
+-	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+-	"pll_usb_main_clk", };
+-
+-static const char *uart4_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_enet_100m_clk",
+-	"pll_sys_main_clk", "ext_clk_2", "ext_clk_3",
+-	"pll_usb_main_clk", };
+-
+-static const char *uart5_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_enet_100m_clk",
+-	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+-	"pll_usb_main_clk", };
+-
+-static const char *uart6_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_enet_100m_clk",
+-	"pll_sys_main_clk", "ext_clk_2", "ext_clk_3",
+-	"pll_usb_main_clk", };
+-
+-static const char *uart7_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_enet_100m_clk",
+-	"pll_sys_main_clk", "ext_clk_2", "ext_clk_4",
+-	"pll_usb_main_clk", };
+-
+-static const char *ecspi1_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+-	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+-	"pll_usb_main_clk", };
+-
+-static const char *ecspi2_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+-	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+-	"pll_usb_main_clk", };
+-
+-static const char *ecspi3_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+-	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+-	"pll_usb_main_clk", };
+-
+-static const char *ecspi4_sel[] = { "osc", "pll_sys_main_240m_clk",
+-	"pll_enet_40m_clk", "pll_sys_main_120m_clk",
+-	"pll_sys_main_clk", "pll_sys_pfd4_clk", "pll_enet_250m_clk",
+-	"pll_usb_main_clk", };
++static const char * const i2c_sel[] = {
++	"osc", "pll_sys_main_120m_clk", "pll_enet_50m_clk",
++	"pll_dram_533m_clk", "pll_audio_post_div", "pll_video_post_div",
++	"pll_usb_main_clk", "pll_sys_pfd2_135m_clk",
++};
+ 
+-static const char *pwm1_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+-	"ext_clk_1", "ref_1m_clk", "pll_video_post_div", };
++static const char * const uart_odd_sel[] = {
++	"osc", "pll_sys_main_240m_clk", "pll_enet_40m_clk",
++	"pll_enet_100m_clk", "pll_sys_main_clk", "ext_clk_2",
++	"ext_clk_4", "pll_usb_main_clk",
++};
+ 
+-static const char *pwm2_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+-	"ext_clk_1", "ref_1m_clk", "pll_video_post_div", };
++static const char * const uart_even_sel[] = {
++	"osc", "pll_sys_main_240m_clk", "pll_enet_40m_clk",
++	"pll_enet_100m_clk", "pll_sys_main_clk", "ext_clk_2",
++	"ext_clk_3", "pll_usb_main_clk",
++};
+ 
+-static const char *pwm3_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+-	"ext_clk_2", "ref_1m_clk", "pll_video_post_div", };
++static const char * const ecspi_sel[] = {
++	"osc", "pll_sys_main_240m_clk", "pll_enet_40m_clk",
++	"pll_sys_main_120m_clk", "pll_sys_main_clk", "pll_sys_pfd4_clk",
++	"pll_enet_250m_clk", "pll_usb_main_clk",
++};
+ 
+-static const char *pwm4_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+-	"ext_clk_2", "ref_1m_clk", "pll_video_post_div", };
++static const char * const pwm1_2_sel[] = {
++	"osc", "pll_enet_100m_clk", "pll_sys_main_120m_clk",
++	"pll_enet_40m_clk", "pll_audio_post_div", "ext_clk_1",
++	"ref_1m_clk", "pll_video_post_div",
++};
+ 
+-static const char *flextimer1_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+-	"ext_clk_3", "ref_1m_clk", "pll_video_post_div", };
++static const char * const pwm3_4_sel[] = {
++	"osc", "pll_enet_100m_clk", "pll_sys_main_120m_clk",
++	"pll_enet_40m_clk", "pll_audio_post_div", "ext_clk_2",
++	"ref_1m_clk", "pll_video_post_div",
++};
+ 
+-static const char *flextimer2_sel[] = { "osc", "pll_enet_100m_clk",
+-	"pll_sys_main_120m_clk", "pll_enet_40m_clk", "pll_audio_post_div",
+-	"ext_clk_3", "ref_1m_clk", "pll_video_post_div", };
++static const char * const flextimer_sel[] = {
++	"osc", "pll_enet_100m_clk", "pll_sys_main_120m_clk",
++	"pll_enet_40m_clk", "pll_audio_post_div", "ext_clk_3",
++	"ref_1m_clk", "pll_video_post_div",
++};
+ 
+ static const char *sim1_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+ 	"pll_sys_main_120m_clk", "pll_dram_533m_clk",
+@@ -334,15 +263,11 @@ static const char *wdog_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+ 	"pll_enet_125m_clk", "pll_usb_main_clk", "ref_1m_clk",
+ 	"pll_sys_pfd1_166m_clk", };
+ 
+-static const char *csi_mclk_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+-	"pll_sys_main_120m_clk", "pll_dram_533m_clk",
+-	"pll_enet_125m_clk", "pll_audio_post_div", "pll_video_post_div",
+-	"pll_usb_main_clk", };
+-
+-static const char *audio_mclk_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
+-	"pll_sys_main_120m_clk", "pll_dram_533m_clk",
+-	"pll_enet_125m_clk", "pll_audio_post_div", "pll_video_post_div",
+-	"pll_usb_main_clk", };
++static const char * const csi_audio_mclk_sel[] = {
++	"osc", "pll_sys_pfd2_135m_clk", "pll_sys_main_120m_clk",
++	"pll_dram_533m_clk", "pll_enet_125m_clk", "pll_audio_post_div",
++	"pll_video_post_div", "pll_usb_main_clk",
++};
+ 
+ static const char *wrclk_sel[] = { "osc", "pll_enet_40m_clk",
+ 	"pll_dram_533m_clk", "pll_usb_main_clk",
+@@ -508,44 +433,44 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
+ 	hws[IMX7D_MIPI_DSI_ROOT_SRC] = imx_clk_hw_mux2_flags("mipi_dsi_src", base + 0xa380, 24, 3,  mipi_dsi_sel, ARRAY_SIZE(mipi_dsi_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_MIPI_CSI_ROOT_SRC] = imx_clk_hw_mux2_flags("mipi_csi_src", base + 0xa400, 24, 3, mipi_csi_sel, ARRAY_SIZE(mipi_csi_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_MIPI_DPHY_ROOT_SRC] = imx_clk_hw_mux2_flags("mipi_dphy_src", base + 0xa480, 24, 3, mipi_dphy_sel, ARRAY_SIZE(mipi_dphy_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_SAI1_ROOT_SRC] = imx_clk_hw_mux2_flags("sai1_src", base + 0xa500, 24, 3, sai1_sel, ARRAY_SIZE(sai1_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_SAI2_ROOT_SRC] = imx_clk_hw_mux2_flags("sai2_src", base + 0xa580, 24, 3, sai2_sel, ARRAY_SIZE(sai2_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_SAI1_ROOT_SRC] = imx_clk_hw_mux2_flags("sai1_src", base + 0xa500, 24, 3, sai1_2_sel, ARRAY_SIZE(sai1_2_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_SAI2_ROOT_SRC] = imx_clk_hw_mux2_flags("sai2_src", base + 0xa580, 24, 3, sai1_2_sel, ARRAY_SIZE(sai1_2_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_SAI3_ROOT_SRC] = imx_clk_hw_mux2_flags("sai3_src", base + 0xa600, 24, 3, sai3_sel, ARRAY_SIZE(sai3_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_SPDIF_ROOT_SRC] = imx_clk_hw_mux2_flags("spdif_src", base + 0xa680, 24, 3, spdif_sel, ARRAY_SIZE(spdif_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ENET1_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_ref_src", base + 0xa700, 24, 3, enet1_ref_sel, ARRAY_SIZE(enet1_ref_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ENET1_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_time_src", base + 0xa780, 24, 3, enet1_time_sel, ARRAY_SIZE(enet1_time_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ENET2_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_ref_src", base + 0xa800, 24, 3, enet2_ref_sel, ARRAY_SIZE(enet2_ref_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ENET2_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_time_src", base + 0xa880, 24, 3, enet2_time_sel, ARRAY_SIZE(enet2_time_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ENET1_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_ref_src", base + 0xa700, 24, 3, enet_ref_sel, ARRAY_SIZE(enet_ref_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ENET1_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_time_src", base + 0xa780, 24, 3, enet_time_sel, ARRAY_SIZE(enet_time_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ENET2_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_ref_src", base + 0xa800, 24, 3, enet_ref_sel, ARRAY_SIZE(enet_ref_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ENET2_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_time_src", base + 0xa880, 24, 3, enet_time_sel, ARRAY_SIZE(enet_time_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_ENET_PHY_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet_phy_ref_src", base + 0xa900, 24, 3, enet_phy_ref_sel, ARRAY_SIZE(enet_phy_ref_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_EIM_ROOT_SRC] = imx_clk_hw_mux2_flags("eim_src", base + 0xa980, 24, 3, eim_sel, ARRAY_SIZE(eim_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_NAND_ROOT_SRC] = imx_clk_hw_mux2_flags("nand_src", base + 0xaa00, 24, 3, nand_sel, ARRAY_SIZE(nand_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_QSPI_ROOT_SRC] = imx_clk_hw_mux2_flags("qspi_src", base + 0xaa80, 24, 3, qspi_sel, ARRAY_SIZE(qspi_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_USDHC1_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc1_src", base + 0xab00, 24, 3, usdhc1_sel, ARRAY_SIZE(usdhc1_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_USDHC2_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc2_src", base + 0xab80, 24, 3, usdhc2_sel, ARRAY_SIZE(usdhc2_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_USDHC3_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc3_src", base + 0xac00, 24, 3, usdhc3_sel, ARRAY_SIZE(usdhc3_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_USDHC1_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc1_src", base + 0xab00, 24, 3, usdhc_sel, ARRAY_SIZE(usdhc_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_USDHC2_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc2_src", base + 0xab80, 24, 3, usdhc_sel, ARRAY_SIZE(usdhc_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_USDHC3_ROOT_SRC] = imx_clk_hw_mux2_flags("usdhc3_src", base + 0xac00, 24, 3, usdhc_sel, ARRAY_SIZE(usdhc_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_CAN1_ROOT_SRC] = imx_clk_hw_mux2_flags("can1_src", base + 0xac80, 24, 3, can1_sel, ARRAY_SIZE(can1_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_CAN2_ROOT_SRC] = imx_clk_hw_mux2_flags("can2_src", base + 0xad00, 24, 3, can2_sel, ARRAY_SIZE(can2_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_I2C1_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c1_src", base + 0xad80, 24, 3, i2c1_sel, ARRAY_SIZE(i2c1_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_I2C2_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c2_src", base + 0xae00, 24, 3, i2c2_sel, ARRAY_SIZE(i2c2_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_I2C3_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c3_src", base + 0xae80, 24, 3, i2c3_sel, ARRAY_SIZE(i2c3_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_I2C4_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c4_src", base + 0xaf00, 24, 3, i2c4_sel, ARRAY_SIZE(i2c4_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_UART1_ROOT_SRC] = imx_clk_hw_mux2_flags("uart1_src", base + 0xaf80, 24, 3, uart1_sel, ARRAY_SIZE(uart1_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_UART2_ROOT_SRC] = imx_clk_hw_mux2_flags("uart2_src", base + 0xb000, 24, 3, uart2_sel, ARRAY_SIZE(uart2_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_UART3_ROOT_SRC] = imx_clk_hw_mux2_flags("uart3_src", base + 0xb080, 24, 3, uart3_sel, ARRAY_SIZE(uart3_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_UART4_ROOT_SRC] = imx_clk_hw_mux2_flags("uart4_src", base + 0xb100, 24, 3, uart4_sel, ARRAY_SIZE(uart4_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_UART5_ROOT_SRC] = imx_clk_hw_mux2_flags("uart5_src", base + 0xb180, 24, 3, uart5_sel, ARRAY_SIZE(uart5_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_UART6_ROOT_SRC] = imx_clk_hw_mux2_flags("uart6_src", base + 0xb200, 24, 3, uart6_sel, ARRAY_SIZE(uart6_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_UART7_ROOT_SRC] = imx_clk_hw_mux2_flags("uart7_src", base + 0xb280, 24, 3, uart7_sel, ARRAY_SIZE(uart7_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ECSPI1_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi1_src", base + 0xb300, 24, 3, ecspi1_sel, ARRAY_SIZE(ecspi1_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ECSPI2_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi2_src", base + 0xb380, 24, 3, ecspi2_sel, ARRAY_SIZE(ecspi2_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ECSPI3_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi3_src", base + 0xb400, 24, 3, ecspi3_sel, ARRAY_SIZE(ecspi3_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_ECSPI4_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi4_src", base + 0xb480, 24, 3, ecspi4_sel, ARRAY_SIZE(ecspi4_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_PWM1_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm1_src", base + 0xb500, 24, 3, pwm1_sel, ARRAY_SIZE(pwm1_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_PWM2_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm2_src", base + 0xb580, 24, 3, pwm2_sel, ARRAY_SIZE(pwm2_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_PWM3_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm3_src", base + 0xb600, 24, 3, pwm3_sel, ARRAY_SIZE(pwm3_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_PWM4_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm4_src", base + 0xb680, 24, 3, pwm4_sel, ARRAY_SIZE(pwm4_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_FLEXTIMER1_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer1_src", base + 0xb700, 24, 3, flextimer1_sel, ARRAY_SIZE(flextimer1_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_FLEXTIMER2_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer2_src", base + 0xb780, 24, 3, flextimer2_sel, ARRAY_SIZE(flextimer2_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_I2C1_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c1_src", base + 0xad80, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_I2C2_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c2_src", base + 0xae00, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_I2C3_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c3_src", base + 0xae80, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_I2C4_ROOT_SRC] = imx_clk_hw_mux2_flags("i2c4_src", base + 0xaf00, 24, 3, i2c_sel, ARRAY_SIZE(i2c_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_UART1_ROOT_SRC] = imx_clk_hw_mux2_flags("uart1_src", base + 0xaf80, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_UART2_ROOT_SRC] = imx_clk_hw_mux2_flags("uart2_src", base + 0xb000, 24, 3, uart_even_sel, ARRAY_SIZE(uart_even_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_UART3_ROOT_SRC] = imx_clk_hw_mux2_flags("uart3_src", base + 0xb080, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_UART4_ROOT_SRC] = imx_clk_hw_mux2_flags("uart4_src", base + 0xb100, 24, 3, uart_even_sel, ARRAY_SIZE(uart_even_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_UART5_ROOT_SRC] = imx_clk_hw_mux2_flags("uart5_src", base + 0xb180, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_UART6_ROOT_SRC] = imx_clk_hw_mux2_flags("uart6_src", base + 0xb200, 24, 3, uart_even_sel, ARRAY_SIZE(uart_even_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_UART7_ROOT_SRC] = imx_clk_hw_mux2_flags("uart7_src", base + 0xb280, 24, 3, uart_odd_sel, ARRAY_SIZE(uart_odd_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ECSPI1_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi1_src", base + 0xb300, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ECSPI2_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi2_src", base + 0xb380, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ECSPI3_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi3_src", base + 0xb400, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_ECSPI4_ROOT_SRC] = imx_clk_hw_mux2_flags("ecspi4_src", base + 0xb480, 24, 3, ecspi_sel, ARRAY_SIZE(ecspi_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_PWM1_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm1_src", base + 0xb500, 24, 3, pwm1_2_sel, ARRAY_SIZE(pwm1_2_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_PWM2_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm2_src", base + 0xb580, 24, 3, pwm1_2_sel, ARRAY_SIZE(pwm1_2_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_PWM3_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm3_src", base + 0xb600, 24, 3, pwm3_4_sel, ARRAY_SIZE(pwm3_4_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_PWM4_ROOT_SRC] = imx_clk_hw_mux2_flags("pwm4_src", base + 0xb680, 24, 3, pwm3_4_sel, ARRAY_SIZE(pwm3_4_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_FLEXTIMER1_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer1_src", base + 0xb700, 24, 3, flextimer_sel, ARRAY_SIZE(flextimer_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_FLEXTIMER2_ROOT_SRC] = imx_clk_hw_mux2_flags("flextimer2_src", base + 0xb780, 24, 3, flextimer_sel, ARRAY_SIZE(flextimer_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_SIM1_ROOT_SRC] = imx_clk_hw_mux2_flags("sim1_src", base + 0xb800, 24, 3, sim1_sel, ARRAY_SIZE(sim1_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_SIM2_ROOT_SRC] = imx_clk_hw_mux2_flags("sim2_src", base + 0xb880, 24, 3, sim2_sel, ARRAY_SIZE(sim2_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_GPT1_ROOT_SRC] = imx_clk_hw_mux2_flags("gpt1_src", base + 0xb900, 24, 3, gpt1_sel, ARRAY_SIZE(gpt1_sel), CLK_SET_PARENT_GATE);
+@@ -554,8 +479,8 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
+ 	hws[IMX7D_GPT4_ROOT_SRC] = imx_clk_hw_mux2_flags("gpt4_src", base + 0xba80, 24, 3, gpt4_sel, ARRAY_SIZE(gpt4_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_TRACE_ROOT_SRC] = imx_clk_hw_mux2_flags("trace_src", base + 0xbb00, 24, 3, trace_sel, ARRAY_SIZE(trace_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_WDOG_ROOT_SRC] = imx_clk_hw_mux2_flags("wdog_src", base + 0xbb80, 24, 3, wdog_sel, ARRAY_SIZE(wdog_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_CSI_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("csi_mclk_src", base + 0xbc00, 24, 3, csi_mclk_sel, ARRAY_SIZE(csi_mclk_sel), CLK_SET_PARENT_GATE);
+-	hws[IMX7D_AUDIO_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("audio_mclk_src", base + 0xbc80, 24, 3, audio_mclk_sel, ARRAY_SIZE(audio_mclk_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_CSI_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("csi_mclk_src", base + 0xbc00, 24, 3, csi_audio_mclk_sel, ARRAY_SIZE(csi_audio_mclk_sel), CLK_SET_PARENT_GATE);
++	hws[IMX7D_AUDIO_MCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("audio_mclk_src", base + 0xbc80, 24, 3, csi_audio_mclk_sel, ARRAY_SIZE(csi_audio_mclk_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_WRCLK_ROOT_SRC] = imx_clk_hw_mux2_flags("wrclk_src", base + 0xbd00, 24, 3, wrclk_sel, ARRAY_SIZE(wrclk_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_CLKO1_ROOT_SRC] = imx_clk_hw_mux2_flags("clko1_src", base + 0xbd80, 24, 3, clko1_sel, ARRAY_SIZE(clko1_sel), CLK_SET_PARENT_GATE);
+ 	hws[IMX7D_CLKO2_ROOT_SRC] = imx_clk_hw_mux2_flags("clko2_src", base + 0xbe00, 24, 3, clko2_sel, ARRAY_SIZE(clko2_sel), CLK_SET_PARENT_GATE);
 
 -- 
 2.56.0
