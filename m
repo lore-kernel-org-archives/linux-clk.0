@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235370;
-	b=UaFYGWPk1N7Gvp7fo0vgtGYTpKNLz4yFbND5Y4FLUzs947+cSIazJqdgzukwfhlZuizg
-	 Uj19KQlal626CvDtCAsQ5heoZJ76VNJ+CEOyMJLn5YKgYDjENPFOZgA2FPOIWlD/0wcoW
-	 /qhC3x28NSsVYVH8mbKhjyGYDlpdqqhhKORG9aTd3uftq/wfGzxa7EtUsa3B7rg/RSmOc
-	 a8nkaFPwQV97cZzkVsC8G1X4Ufp+D7pxLNEVQF4W1e1czu6F/2u/Hh2hz2CES9wGsWK+L
-	 Yp77D2EiDQTPUxjH0PMGS4WqJtpCYt5RsEbMHJqMTGcnYWCr0FZyFnl/+f00PDYdajA==
+	t=1797236611;
+	b=nTsiLZ0HILK6g8psrWywyF3PXvO2ihuRVSlnj3Vma+Yfsr0pKqVG2rgeVcOGDWDkK4HM
+	 bvGQnd/pu05Ph13P49RtAQVm/Uc3TQ/9jOEZJ0B0nDbFEgqXfl0HMUH3z0lFytpKcBk7/
+	 d/82GFjvsBtoup0i6BZAeGXLG12Ljm5t2iI3LL+Ige3C/G51XEV+lHFPo9o0JoFpfBIBk
+	 hWXsglZTQkEFSnuy/XaidGbwmoR+/lcZTotLI+2gIGXYNOukP//OeHm/uj1U8ZsVjsVYc
+	 PHbC6BjONCqOdn6t9uLDiT/ZjHDNoXFu3MyjwkXxMcoIfLwosAXQkBnm+uSsmmzS6aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
-	b=aOsY/LrGEYYG8ZKUua0/BYmeW5wbOa7z5DHeLfMo/Ui4wqt+yS9G7snLpSOhbq5MSnVq
-	 aqgPpus96EUmzNWrU6I9vUQMbCUO5/QjsdW0TsHidEcErSSMAEXkh8fZgB4wmxVZOP8gC
-	 Sz2hud2U+AunA8bUdZraR8lWpn4yU+5fbPU/HP8Ehuala9+EYD647N6Rx+MDXtOcr/MLq
-	 vfL/NlMmVd3SWYDx/1CxIEqxHMRZLbufmiIhH2EOmgIOgOeRRDaK7pWHseySJZ62XeONA
-	 e5O6TKTOW9HdidbaKq4KLN5CW2/fxb1jxIOHB/T9NWTBZpAiI03JRuVkLNy9k0jaAXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236611;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=B4qN3ZXivGUz/AVWWIswyxDODpK7b6s7pY6tsqLLm8Y=;
+	b=4wOVENL/MgsqPIm5z3M8uHtlYe8/kItR4yOqaz8350RZww5N0tIjZsnx2908mGlk00Jd
+	 3I8VqMgOU4fG1Rblb//e2/4018ESuibeEZoqxWb9j5hUpWP6VjaYZ1kf2selOZSKHGdkW
+	 UVH++49FuxuNxTes+HnAO4WTcc4ndQQFMqOxXwIyR6BgoJ7xJr9+PjrUSS2r528tKjy+P
+	 3B03nNQVn6C57Ddq9cWZd0fIyC8NUSZS1CViEQeSQ5813f5g1Rg/fz92XIpEpkVcBLy2o
+	 OfrF3rIa5wW2ZJgNHSAVmLxb1hzhi4FPuRNq4md8igpfSnKq8MYhxzaEieN2pLDG16A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lsoqj6WU;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="WW7J/uk8";
+	arc=none smtp.remote-ip=115.124.28.101
+Received: from out28-101.mail.aliyun.com (out28-101.mail.aliyun.com [115.124.28.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF649606A329
-	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 08:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF649606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F177606A6A9;
+	Mon, 14 Dec 2026 08:23:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F177606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lsoqj6WU
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1746327f8f.3
-        for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 00:02:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797235367; x=1797840167; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
-        b=lsoqj6WUf2rwMPkJMRfz7ouRVuRvC/0+AnRITsOaPzdlc9mXJxj6mRUcP00G+H2HOu
-         dSHZw6GHhQJlrFZuNg1UcIXpgug/ABShoQxnVSRvVazduY3eeMNxOudtnxxFVqoR6NL0
-         uJTH2nZ4W83ZfHtrVWLdGVjlbF51ai8w7a9y7InHrvyYo9Yarl9kVIEDtebCsxsfwXrR
-         yMKfbxaW1QlBwq9uyIjCsMblcwzQc7MkEfpzRvUlWGPvnEXbd3SIUSRHxeN0uPFuUth2
-         aboFmcHoyxfFfPWP2kd9bmUKldbXjYrR94YOE/y1fAMJgkqX/+lWZye7TFgtWyxuXzmp
-         VYTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797235367; x=1797840167;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
-        b=IzQC0IHGN3blwpPBcpaZwUz5mOfGepnKf7pOnaYo/HpPWJF1zgZcrWxWWNMp+Db+4f
-         MS4X6lbvqECPSmd1Sqmig1joVHYaROWCIu7mLqYcdUW7OfmNZTkdIziATcmE1rnR3yI4
-         g/3gazAybX9Stgi9pOOmUlLxxQlDAAfOH7KegWRgsvAUMOVTJOIhXOUKy37A+ya5j+sd
-         gx98LGNshWy9xWx6XIHuzXNGtkH4MK/UskEcA38y4lhQCH1b+PlP8zPPXKquVSMPBcdo
-         rb+HcRhzzZEJA3ylY6PIgx1GG8xCrJb3nkJktXJGcp975qrSNdAwZfliqH92tTnVpX09
-         Tr+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEK+MuG7n8Sj4gqa+eEunxNEJ+4dPLAPkJHaRG+Qx4SQ5uFFY3SSPeRMd5OCJdUU0cdK+jH4e1iy3M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3Bl0PmhTJeflIPFcCBCG+pVV96848i8ykovlB3uCcvmJmlmir
-	8bW9bqECmIuSLzTeM68msEdEvJLWzLD3lyM+TGCLN6/dxtfFzkO59OPx6MCMTGrXmEw=
-X-Gm-Gg: AZFdTZdV/OalQD6SnCobR7yXFwKc4DWkY6Z+aCnJx1zrfEBre3W2qu5jsCT6/OB7uTE
-	roe0jBBTN6pHBr2Pjh70izEjb1oiWxK37yYYEea+12+It7ai1Uyc79txrAcE9VSOByHYx0Y7jiu
-	zEBTq9x+ycGQNBN1s1C4A37oHCa49Rq1SHJrLvQ2pPlBo1GSumPwBMr8pBrR71pZPTBIXr6lFZP
-	YSEZfDIQIh9xGS7KIKwWvqU/7xsxREqwFAYEQAEC/kZh3qcyOk9k3Q0byjlbZ6MJvxWRrKpmwDq
-	0kgn9w2DI7VC2vi4nzn3/7KhNsgWcGVXsgzOlxIOu673L4z+F2hrRgpIbi8MJ41+ZG4SoJYvwW8
-	74FBlhzmjPEInO2Ss7KB/Dk87BFO/NpotGgKCbLwa5gyqG1bSVez/vVU51ENL0iVJFIQXyWzKrk
-	rqSoWCVz16ZEkrO5gRn0SOVfpGwEioQvcxZ3mPillse8dToQWX4gMnevTBv3MLXBPFnWP7w9O6E
-	4axrAQZg0DnJaSAIIVPznhf+HiLAf2PoMxaOzz8RiGcaq6SiCS4JVY6V2Lx/wuP569oAfyIM82I
-	1zcv0x1Jyr1ZcAqfJCICjzbR1DM1y0aeD1t1g8VluSb0SFy1fJN82Ni5rLjZ9ae63WXm4SDtxje
-	mIAYa/LzxAzYrjIQRc2NefVI6LQVl8urVqzmTt6G+f6qX5mKJgfB0zAko3ka7
-X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr57152335e9.26.1797235367230;
-        Mon, 14 Dec 2026 00:02:47 -0800 (PST)
-Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7824d4sm224379535e9.7.2026.12.14.00.02.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:02:46 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:02:45 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Daniel Palmer <daniel@thingy.jp>, Romain Perier <romain.perier@gmail.com>, 
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
-Message-ID: <ax-gSPRxs7ciTZ1M@monoceros>
-References: <20261211153336.1657776-1-angelo.compagnucci@gmail.com>
- <20261211153336.1657776-2-angelo.compagnucci@gmail.com>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WW7J/uk8
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797236599; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=B4qN3ZXivGUz/AVWWIswyxDODpK7b6s7pY6tsqLLm8Y=;
+	b=WW7J/uk8lT15dr1RcjDV2u25P27uE9JRWohUZnW8AAbZq0Bfy1HET0g2jXKK5WhJqRLXj1XCibUXwtnA1i4DHUs6/9Rr8f5r8vLSmBA1zfRAOFK4qcpVd0JMLg9AmPcNYD3cgOjvRJ5WXWL5Yb2a89oDKu6ZfBup/XRGZNu6XUg=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.080122|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00857914-0.00195349-0.989467;FP=16507317679743952518|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kNWIF1d_1797236598;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kNWIF1d_1797236598 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 16:23:19 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Max Filippov <jcmvbkbc@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Michael Turquette <mturquette@linaro.org>,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] clk: cdce706: reject a divider rate that has no usable parent
+Date: Mon, 14 Dec 2026 16:23:18 +0800
+Message-ID: <20261214082318.3538175-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -102,159 +64,62 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cc6cfdivsyxy7bhp"
-Content-Disposition: inline
-In-Reply-To: <20261211153336.1657776-2-angelo.compagnucci@gmail.com>
+Content-Transfer-Encoding: 8bit
 
+cdce706_divider_determine_rate() searches the dividers that bring the PLL
+frequency into its supported range:
 
---cc6cfdivsyxy7bhp
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
-MIME-Version: 1.0
+	unsigned long best_diff = rate;
+	unsigned long best_div = 0;
+	...
+	for (div = CDCE706_PLL_FREQ_MIN / rate; best_diff &&
+	     div <= CDCE706_PLL_FREQ_MAX / rate; ++div) {
+		...
+		if (diff < best_diff) {
+			best_diff = diff;
+			best_div = div;
+		}
+	}
 
-Hello,
+	div = best_div;
+	hwd->div = div;
+	...
+	req->rate = req->best_parent_rate / div;
 
-On Fri, Dec 11, 2026 at 04:33:36PM +0100, Angelo Compagnucci wrote:
-> Add a driver for the clock generator (CLKGEN) of the SigmaStar SSD201
-> and SSD202D. The register layout comes from the SigmaStar vendor kernel.
->=20
-> - Each clock is a gate and a mux in a 16-bit register. Register it as a
->   composite of the generic mux and gate.
-> - The gate bit is set to stop the clock.
-> - Some mux inputs are MPLL outputs divided by a fixed factor inside the
->   block. Register them as fixed factor clocks.
-> - Two or three clocks share each register, so one lock covers all of
->   them.
->=20
-> The CPU, bus and memory clocks of the block are not registered. The
-> boot loader sets them up, and gating them would hang the SoC.
->=20
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> ---
->  drivers/clk/mstar/Kconfig              |   8 ++
->  drivers/clk/mstar/Makefile             |   1 +
->  drivers/clk/mstar/clk-ssd20xd-clkgen.c | 192 +++++++++++++++++++++++++
->  3 files changed, 201 insertions(+)
->  create mode 100644 drivers/clk/mstar/clk-ssd20xd-clkgen.c
->=20
-> diff --git a/drivers/clk/mstar/Kconfig b/drivers/clk/mstar/Kconfig
-> index b9bcb5e028141..b9e9194263559 100644
-> --- a/drivers/clk/mstar/Kconfig
-> +++ b/drivers/clk/mstar/Kconfig
-> @@ -14,3 +14,11 @@ config MSTAR_MSC313_MPLL
->  	help
->  	  Support for the MPLL PLL and dividers block present on
->  	  MStar/Sigmastar SoCs.
-> +
-> +config SSTAR_SSD20XD_CLKGEN
-> +	bool "SigmaStar SSD20xD CLKGEN driver"
+best_div is only written when the loop finds a candidate.  A rate above
+CDCE706_PLL_FREQ_MAX makes both bounds of the loop zero, so the loop makes
+no usable iteration, best_div stays zero, and the rate request divides by
+zero at the end.
 
-This cannot be tristate?
+Return an error when no divider was found.
 
-> +	depends on ARCH_MSTARV7 || COMPILE_TEST
-> +	default ARCH_MSTARV7
-> +	help
-> +	  Support for the clock generator of the SigmaStar SSD201 and
-> +	  SSD202D. It makes the clocks of most peripherals.
+A userspace copy of the function, asked for 400 MHz, is reported by UBSan:
 
-s/makes/provides/ ?
+  runtime error: division by zero
 
-> [...]
-> diff --git a/drivers/clk/mstar/clk-ssd20xd-clkgen.c b/drivers/clk/mstar/c=
-lk-ssd20xd-clkgen.c
-> new file mode 100644
-> index 0000000000000..d857861601c40
-> --- /dev/null
-> +++ b/drivers/clk/mstar/clk-ssd20xd-clkgen.c
-> @@ -0,0 +1,192 @@
-> [...]
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/clk-provider.h>
-> +#include <linux/device.h>
-> +#include <linux/err.h>
-> +#include <linux/io.h>
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/overflow.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/spinlock.h>
+A request for 1 MHz picks divider 100 and is unaffected.
 
-Please don't include <linux/mod_devicetable.h>,
-<linux/platform_device.h> already gives you of_device_id with less
-unused build dependencies.
+Fixes: 0c7665c35602 ("clk: TI CDCE706 clock synthesizer driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+ drivers/clk/clk-cdce706.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> +#include <dt-bindings/clock/sstar,ssd20xd-clkgen.h>
-> +
-> +/* Input clocks, in the order of the binding */
-> +enum {
-> +	IN_XTAL,
-> +	IN_MPLL_432,
-> +	IN_MPLL_288,
-> +	IN_MPLL_216,
-> +	IN_MPLL_172,
-> +	IN_MPLL_144,
-> +	IN_MPLL_123,
-> +	IN_MPLL_86,
-> +};
-> +
-> +/* Fixed dividers of the block */
-> +enum {
-> +	DIV_MPLL_288_2,
-> +	DIV_MPLL_288_4,
-> +	DIV_MPLL_216_2,
-> +	DIV_MPLL_216_4,
-> +	DIV_NUM
-> +};
+diff --git a/drivers/clk/clk-cdce706.c b/drivers/clk/clk-cdce706.c
+index 828125a8610b..b6c4b54f2426 100644
+--- a/drivers/clk/clk-cdce706.c
++++ b/drivers/clk/clk-cdce706.c
+@@ -343,6 +343,8 @@ static int cdce706_divider_determine_rate(struct clk_hw *hw,
+ 		}
+ 
+ 		div = best_div;
++		if (!div)
++			return -EINVAL;
+ 
+ 		dev_dbg(&hwd->dev_data->client->dev,
+ 			"%s, altering parent rate: %lu -> %lu\n",
+-- 
+2.50.1
 
-For my gusto these names are too generic.
-drivers/spi/spi-amlogic-spisg.c also has a DIV_NUM, so looking at a line
-
-	struct clk_hw *div_hws[DIV_NUM];
-
-makes me wonder if DIV_NUM is a global constant and jumping to its
-definition might also confuse your (or my) editor and pick up the spi
-one. If you ask me, add a driver specific prefix to all these names.
-Also applies to P_IN, UART_PARENTS et al below.
-
-> +struct ssd20xd_div {
-> +	const char *name;
-> +	u8 parent;
-> +	u8 div;
-> +};
-> [...]
-> +static struct platform_driver ssd20xd_clkgen_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "ssd20xd-clkgen",
-> +		.of_match_table =3D ssd20xd_clkgen_of_match,
-> +		.suppress_bind_attrs =3D true,
-
-IMHO setting .suppress_bind_attrs =3D true should always have a comment
-about why this is set. None of the few reasons I'm aware applies here.
-
-> +	},
-> +	.probe =3D ssd20xd_clkgen_probe,
-> +};
-> +builtin_platform_driver(ssd20xd_clkgen_driver);
-
-Best regards
-Uwe
-
---cc6cfdivsyxy7bhp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfoqEACgkQj4D7WH0S
-/k6ypgf/b5ZmKxDkI6WuH7z1+pmXS728JFp5BL8plVf0EA1nHohYp/5c+TIi0uZU
-GsQEUmGg3Q+9Pm/sxcDIWXZmNNM9evd3Ze/d1sTMvthHe8ATrI1AihHMN/Dd/62f
-PDpkvAVRDfZL7mdsloNGwi8Z5H+uy6YFM+g3q1tH8oTID8ysr9dl0FigIcp5eSk1
-Frn5I0J6thOiRvZh4mK6uKj8xYDpq2IE0lYPz2MekaxkBBIjJ89ILBwXUqxmPsv7
-BEBwpjNIuVGQd2IH8gICqnspEXxaeHCHSpWCWliJ0AUdLax93SNhLc1yn2bMyJC1
-ak0Eu1x67py6NtjXeiDQSaPJArymxA==
-=khLs
------END PGP SIGNATURE-----
-
---cc6cfdivsyxy7bhp--
