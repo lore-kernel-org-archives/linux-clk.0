@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797247218;
-	b=WOuhJcpegRaYhbfdRcA0isl4MFLIaO5V97NZN9zDL+WxGpyI6VrqYuldbGvINt8HwdS/
-	 L7ZOHKvwf+DcqmIRP3iN6tz4lkBDbUUwAAzPvFV/dYzl69km5ipG4CS8zdh5/VyBqXlwS
-	 V8F7dJujQYMAp0gMOEzN9nGSDdGuS9sQGntHZrDB4re+1l8AuNJT7oWWOmoY4zDTMyTj/
-	 uF35yBRz8fP0NIo7lF6gwF37GVhnsLiRMZr2sCEQthXyjqt82+1XHBnBQnlVdXitFCIrg
-	 QzOxNsLw5pst9E7oIQMldeoQcl6sqwCLtFE9CBwNTtjgMrrXDnStbvVhtbyvKUyj4zw==
+	t=1797247216;
+	b=se6H8VR90mVxZRgFkfeQr0iMljAwQDTJ49L0ytPE6y8bOXxZQZQLebicOKvscyzR3ctR
+	 zdYmPKfACDtHd9w1VBUJDHGrdYdUqqPy3zYiIUIA4HGOiw0ZMqpFQ8yJ0tcKUGuZKnqiz
+	 i/gTIHxjV9Tz/S8SiX2FFPYoQzYdpK7ae/x+3r0OFoHX22AI1FiHcOrWJWvFyl9dgPYMu
+	 AOr0IHbab9ovIhPzO1k917Rw3/89gK15pemRQisWs+aH50vLy15Po1TWfNVSyQN/p4yPJ
+	 eb9chGNWvMgIOoUd94WBk91rjxZgWhFxuIbD2106rEy8QRCuEAbOrgCw9wb3GdjPMGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247218;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wL5MnzIEv8p4pI+puOxW/QspZyAzZpqucEsNx9PJp7g=;
-	b=Vtsyv6Rw7f/6Gu9kpOZAtWCyNwUIn0B48W4+XbGQrOyPNB1ivevqpTGyv6S8W1HTRf1G
-	 dpbOV1VX2MaC3e53UAO3k/sAkRpglLRAaau8YOPWsjgnSjsELkCP5L6SkpT6aKRie4EM7
-	 qU+7fShfTp/kiGEkhWB/j4IVR4FIEoVpfhbEl7nBu33Or59qV2HzV4pGVVF8Uy+x9qegY
-	 C1ZYKSdTkHds3JCRpw8xhVg2sQZrtpbASLuq+GcMfPPtp9lUVgEVU36mcqVPz7Vaj8bnW
-	 p+TkjCQR/cIe+lWTz+wwgDIGSyjyy6Ezfk6SSvwBlSTk0gQdbfSxGhZx3ZRG39LrAYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247216;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=63YGjAZgpoCwu8J7aPkujb04QFMsRAXogGAmpGWqvbQ=;
+	b=NMQFdw2UaiedRh8E96GCuAETtbkafRYjy1LyVY3qAYdXcPaKxhv9aT4crOV8hhOrB7a6
+	 IZpj3gTkz30GCPzbUQp7bG9OfU/7uYWgm2LZMCP7sTrILjtogtMvdtY0sgzDgX62L3xbe
+	 jVtK2SnC1op3U03a6vSr4YZWHrC6f+ZBZTcirHPM/ry9X9lpQ7JgIszBnNWrSxxyVWvg7
+	 DvwT837QfDveeVvTrqyO9lPfddWoTWIFDwW1KzmSUBzpZkKy+57IUmCfce0qNj4JAK4JG
+	 bZpGmG9vohWwU7xajzj1H9jrbgtVLf0uxEqgA84rprnANVAx0UrQ00cgluLXeBBO7RA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WrO6i/Kv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLXI11Iz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D9C606A6BC;
-	Mon, 14 Dec 2026 11:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA841606A6A7;
+	Mon, 14 Dec 2026 11:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrO6i/Kv
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLXI11Iz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797247217;
-	b=JHlCsNVQs/DV0WYUfpvYrppA10nmEgWT45P8367TXsKcZMAc77caWCCd8Vi85ScKyG6j
-	 PW5XDEWM5qF5aDBA++ZbpionNryfqWygZ37BKZFlzTaaKaRDe8/jKST967UK2jONhNUfO
-	 KfP8PvUA58pxAKD451a/h2sUbuprOGlrwhQWXDNNvXIpdPCxZZZCVJdBrj+8mHlUHJjTG
-	 rF6gAb0y0FY0O8L31jmwDEWEqDbCQVUD7GXPgdBu33M4tdopXhB0hLnIoPf4yIoGfJdt1
-	 hPUuKa1hb+e4AAZdaO+nty/vQcvqzCimOWP8fQdpOTOxHaOx36/dKsbHDAgB9fD1Ueg==
+	t=1797247216;
+	b=I0lRqsjYboyT+fcIdmtsTCcPAvDFVOHGP7NfgHXXt1iVBBUojM1HeXZWWOYptsLC0EYj
+	 9OyRrycXExHgq+ALoqi5+WcEPHGfCJwHzNI3tQ/sdUgkEgs5UDA9nhsJvvs9PsYai3LUS
+	 EFQPwSgtLhX+XH89NJDMPBYmHuopmO2akb7T0XvX4Z4mo1wJnHvzWsbvxaiwVGOmRl3p7
+	 cOYyjEPYhkWP5uDbwqTE0uhrx/TkFOxff2JKnGQNld9gGt+Sn0kIc6haqhwq1M2jJMdSO
+	 wgojLe0TACpFa8Lh1OzpHO8TPQXAEPqCVoghvhggl3z3yXscoFwbrG6A5eQ21vsVOMA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797247217;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wL5MnzIEv8p4pI+puOxW/QspZyAzZpqucEsNx9PJp7g=;
-	b=sCIH4MCSxM5V08RsNEVdTSJyaY/XRQRhaaq2rCWf2CrAI+CaxpH80v/TNyJ4eGKbDaDl
-	 3otjlo1gcQ0HBDlxlEr8Xso6dDIptkBMJhQaeME1MIuA4gZrXe2oDBhW2RwSexMOchHk9
-	 HLD/QU6J1FGkHDNGJkJAGbJsFGtnkRL5QKk5/Lga0Y0+Y3zKsQqxC+CRxYnL+eMdL0VFu
-	 /rYX/fR3HMUuk0B5GpgJSLpAHYHl+n4orWYqqxxtUYb3kqbTqfc5XT10P0DSCeSpm10Sw
-	 Z6bCJwnpYJxLwNJIRiHSwQWY+HV/5eZi8LvGyILO7vBpqTK16xdW+me+BD8ftMriyHg==
+	c=relaxed/relaxed; t=1797247216;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=63YGjAZgpoCwu8J7aPkujb04QFMsRAXogGAmpGWqvbQ=;
+	b=ITvvaN2SuwbOS6jrrsyu5I/yPJt88G4Am5TZ2YOpGkJhqvM6pVfdcoCxk9xaoJs6UGiR
+	 DmiCxklT60azJLYGIQQjLZVxdqMkSmbjMib/n0OwH1uk1EGmZ/o/agbmWrxmQTAZGdErJ
+	 Z2xpZosu7tT5hCWJEUHMlhcHT/uFN49A3g/EmO2rwkqJdqZMoAO1dkLo5vnY3KVIhCoKp
+	 cua4BxFpKWwHW+HzU99sy9FVGrQm+cl3vEKRKXh4iuM7S5vGcHYzi8mqPbkgkeMerxtGK
+	 20pmURwApbvOEP8bUTURIMbDBW3rFqRD8exIEbuCgFqOo8dzXJyehbnjM5D9H2P1dvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AB2601F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3FB161F00936;
 	Mon, 14 Dec 2026 11:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247217;
-	bh=wL5MnzIEv8p4pI+puOxW/QspZyAzZpqucEsNx9PJp7g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WrO6i/KvzCFnDqvOXTLeGmnuHDimrio+NTeuAEdpXPHgg2Rmm4pzGcET6StR0Np6a
-	 SCiAOGFoZlhokm1x6edykpD85Y+gaExU33oPad35GqeXZsW1itV0WAAcu9gCB2+5ns
-	 2xQh6sNMOQkwHDeb1Plp//lQ5y1PacXwXv5dyxK+IWk4UwCfJStDmhOA6uW+tb4OAO
-	 2Px4o1PRqvFbAYBR//GRG2HjzSE+XV01xgUuEcrRNRZNUgnIrHfHVzjGM0aKObMQno
-	 lyl586SbPC1l+KtDrCGWLh8oTjV9kqwP2rLKHecwZSpuu56p+cGuk6RWf5Du+SF9/F
-	 JY7qZbRg/Lcdw==
+	s=k20260515; t=1797247216;
+	bh=63YGjAZgpoCwu8J7aPkujb04QFMsRAXogGAmpGWqvbQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=gLXI11IzcUiV1BEoiGcrxvTrCrjQ+m5kTQwCgJ9Zk1RDm0ewRC5TbB2PpyyPCM5iF
+	 lknYrnQQWCU3ilA75DZxjcgCfIAGojd5kFmdKN2SQC8J6si+KJ9+NR5vCTBPDPseVa
+	 7TUu13uYk1QBQfItB7/GCvmQYWPkWsXhqhlUINqjd2uFheXzu6Y7jiL975FXc5fRWJ
+	 MtA26m0HOL8Z7qVjyO6WzSfDgf4TSQ2aA7QJPtqOq5rNgOF+WBio0GCVsrhEPRbOlj
+	 uEfxqvo2xQseoYbETrcJrO/eA+tVN5hHTTl7A9keABSKGXJG4SILSiqK6th76emQfL
+	 +ElMdE7mKZdcA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 35AB753B34;
-	Mon, 14 Dec 2026 11:20:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BD09653B30;
+	Mon, 14 Dec 2026 11:20:15 +0000 (UTC)
 From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 19:20:16 +0800
-Subject: [PATCH 2/2] clk: hisilicon: Add Hi3516CV610 CRG driver
+Subject: [PATCH 0/2] clk: hisilicon: Add Hi3516CV610 CRG driver
+Date: Mon, 14 Dec 2026 19:20:14 +0800
+Message-Id: <20261214-b4-hi3516cv610-clk-v1-0-037f7a57bbb3@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-hi3516cv610-clk-v1-2-037f7a57bbb3@gmail.com>
-References: <20261214-b4-hi3516cv610-clk-v1-0-037f7a57bbb3@gmail.com>
-In-Reply-To: <20261214-b4-hi3516cv610-clk-v1-0-037f7a57bbb3@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAO7QH2sC/yXMQQqDMBBA0avIrB1wYhqsV5Eu4jjWqUUlaaUg3
+ t1ol2/x/wZRgkqEOtsgyKpR5ymB8gx48NNTULtkMIVxZMhia3HQ8kaOV0cF8ntEtv7uqRLTVyW
+ kcAnS6++aNo+/47d9CX/OE+z7ASkO99V2AAAA
+X-Change-ID: 20261214-b4-hi3516cv610-clk-c4a9a18e2f83
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -93,611 +96,47 @@ To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Liu Yufei <lyf98405@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797247214; l=19097;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797247214; l=1227;
  i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
- bh=+ebrH/KDHCQTEqkbfao+MQ9krTfJh9QNGADw5lnUC1Y=;
- b=jqU9GGEOiY++G49FmxdKPatU1sWVYMhqTefWngvsFs9IWPi9PLuPrvCJrcQVFvS86ibEQtyUv
- /ZUCJfJu0DWBv1u4/42n/4IUjMvlrsJCcplmoXAbgOwI9KWUPxpbmW6
+ bh=6wBw8pABhlt7FGQ6ATMOw2Ie7YZsJmHu2TCuhqWUBt0=;
+ b=n0PF3adLNdl2SPKQj7O5lsSG/1u5P0KFhMnbOZHIczRaRkozurv9ptXfLi7IcbOJM2gpmBYyS
+ GfWa/3V+x/yBtmnEfTT2ryOk+0PY9yvcSXrz7h/IWenecXYfYhjKooT
 X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
  pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
 X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
  auth_id=1873
 X-Original-From: Liu Yufei <lyf98405@gmail.com>
 Reply-To: lyf98405@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Liu Yufei <lyf98405@gmail.com>
+This series adds the Devicetree bindings and Clock and Reset Generator
+(CRG) driver for the HiSilicon Hi3516CV610 SoC.
 
-Add clock and reset controller driver for the HiSilicon Hi3516CV610 SoC
-CRG, supporting fixed-rate PLL outputs, clock muxes, clock gates, and
-peripheral software resets.
+Patch 1 adds the CRG Devicetree binding schema and clock/reset IDs.
+Patch 2 implements the Hi3516CV610 CRG clock and reset controller driver.
+
+Tested on a HiSilicon Hi3516CV610 DEMB board: booted Linux 7.3 into an
+initramfs shell over PL011 ttyAMA0 wired to the CRG clock, and verified
+the clock tree via /sys/kernel/debug/clk/clk_summary (CPU at 950 MHz,
+UART0 at 24 MHz).
 
 Signed-off-by: Liu Yufei <lyf98405@gmail.com>
 ---
- drivers/clk/hisilicon/Kconfig           |  11 +
- drivers/clk/hisilicon/Makefile          |   1 +
- drivers/clk/hisilicon/clk-hi3516cv610.c | 537 ++++++++++++++++++++++++++++++++
- 3 files changed, 549 insertions(+)
+Liu Yufei (2):
+      dt-bindings: clock: hisilicon: Add Hi3516CV610 CRG bindings
+      clk: hisilicon: Add Hi3516CV610 CRG driver
 
-diff --git a/drivers/clk/hisilicon/Kconfig b/drivers/clk/hisilicon/Kconfig
-index e70bcfa91..5e9c4235d 100644
---- a/drivers/clk/hisilicon/Kconfig
-+++ b/drivers/clk/hisilicon/Kconfig
-@@ -12,6 +12,17 @@ config COMMON_CLK_HI3516CV300
- 	help
- 	  Build the clock driver for hi3516cv300.
- 
-+config COMMON_CLK_HI3516CV610
-+	tristate "HiSilicon Hi3516CV610 Clock and Reset Driver"
-+	depends on ARCH_HISI || COMPILE_TEST
-+	select RESET_CONTROLLER
-+	default ARCH_HISI
-+	help
-+	  Build the clock and reset generator (CRG) driver for the HiSilicon
-+	  Hi3516CV610 SoC. It provides fixed-rate PLL outputs, clock muxes,
-+	  clock gates, and peripheral software reset controls. If unsure,
-+	  say N.
-+
- config COMMON_CLK_HI3519
- 	tristate "Hi3519 Clock Driver"
- 	depends on ARCH_HISI || COMPILE_TEST
-diff --git a/drivers/clk/hisilicon/Makefile b/drivers/clk/hisilicon/Makefile
-index 2978e56cb..f215fe800 100644
---- a/drivers/clk/hisilicon/Makefile
-+++ b/drivers/clk/hisilicon/Makefile
-@@ -9,6 +9,7 @@ obj-$(CONFIG_ARCH_HI3xxx)	+= clk-hi3620.o
- obj-$(CONFIG_ARCH_HIP04)	+= clk-hip04.o
- obj-$(CONFIG_ARCH_HIX5HD2)	+= clk-hix5hd2.o
- obj-$(CONFIG_COMMON_CLK_HI3516CV300)	+= crg-hi3516cv300.o
-+obj-$(CONFIG_COMMON_CLK_HI3516CV610)	+= clk-hi3516cv610.o
- obj-$(CONFIG_COMMON_CLK_HI3519)	+= clk-hi3519.o
- obj-$(CONFIG_COMMON_CLK_HI3559A)	+= clk-hi3559a.o
- obj-$(CONFIG_COMMON_CLK_HI3660) += clk-hi3660.o
-diff --git a/drivers/clk/hisilicon/clk-hi3516cv610.c b/drivers/clk/hisilicon/clk-hi3516cv610.c
-new file mode 100644
-index 000000000..f1905f08c
---- /dev/null
-+++ b/drivers/clk/hisilicon/clk-hi3516cv610.c
-@@ -0,0 +1,537 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * HiSilicon Hi3516CV610 Clock and Reset Generator (CRG) Driver
-+ *
-+ * Copyright (c) 2026 Liu Yufei <lyf98405@gmail.com>
-+ */
-+
-+#include <dt-bindings/clock/hi3516cv610-clock.h>
-+#include <linux/cleanup.h>
-+#include <linux/clk-provider.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset-controller.h>
-+#include <linux/spinlock.h>
-+
-+#define HI3516CV610_NR_CLKS		(HI3516CV610_TIMER1_CLK + 1)
-+
-+struct hi3516cv610_clk_mux {
-+	u32 reg_off;
-+	struct clk_mux clk;
-+	int id;
-+};
-+
-+struct hi3516cv610_clk_gate {
-+	u32 reg_off;
-+	struct clk_gate clk;
-+	int id;
-+};
-+
-+struct hi3516cv610_rst {
-+	struct reset_controller_dev rcdev;
-+	void __iomem *base;
-+	/* Protects concurrent read-modify-write access to CRG registers */
-+	spinlock_t *lock;
-+};
-+
-+struct hi3516cv610_rst_map {
-+	u32 offset;
-+	u32 mask;
-+};
-+
-+static const struct hi3516cv610_rst_map hi3516cv610_resets[] = {
-+	[HI3516CV610_RST_CPU0_CORE]	= { 0x204c, BIT(4) },
-+	[HI3516CV610_RST_CPU1_CORE]	= { 0x204c, BIT(8) },
-+	[HI3516CV610_RST_EDMAC]		= { 0x2a80, BIT(0) },
-+	[HI3516CV610_RST_MMC0_CRG]	= { 0x35c0, BIT(16) },
-+	[HI3516CV610_RST_MMC0_DLL]	= { 0x35c0, BIT(17) },
-+	[HI3516CV610_RST_MMC0_SAMPLE]	= { 0x35c0, BIT(18) },
-+	[HI3516CV610_RST_MMC0_CARD]	= { 0x35c4, BIT(1) },
-+	[HI3516CV610_RST_MMC1_CRG]	= { 0x36c0, BIT(16) },
-+	[HI3516CV610_RST_MMC1_DLL]	= { 0x36c0, BIT(17) },
-+	[HI3516CV610_RST_MMC1_SAMPLE]	= { 0x36c0, BIT(18) },
-+	[HI3516CV610_RST_MMC1_CARD]	= { 0x36c4, BIT(1) },
-+	[HI3516CV610_RST_ETH0]		= { 0x37cc, BIT(0) },
-+	[HI3516CV610_RST_FEPHY]		= { 0x37cc, BIT(3) },
-+	[HI3516CV610_RST_UART0]		= { 0x4180, BIT(0) },
-+	[HI3516CV610_RST_UART1]		= { 0x4188, BIT(0) },
-+	[HI3516CV610_RST_UART2]		= { 0x4190, BIT(0) },
-+	[HI3516CV610_RST_I2C0]		= { 0x4280, BIT(0) },
-+	[HI3516CV610_RST_I2C1]		= { 0x4288, BIT(0) },
-+	[HI3516CV610_RST_I2C2]		= { 0x4290, BIT(0) },
-+	[HI3516CV610_RST_SPI0]		= { 0x4480, BIT(0) },
-+	[HI3516CV610_RST_SPI1]		= { 0x4488, BIT(0) },
-+	[HI3516CV610_RST_PWM1]		= { 0x4598, BIT(0) },
-+	[HI3516CV610_RST_LSADC]		= { 0x46c0, BIT(0) },
-+};
-+
-+#define HI3516CV610_FIXED_CLK(_name, _rate)				\
-+	static struct clk_fixed_rate fixed_##_name = {			\
-+		.fixed_rate = _rate,					\
-+		.hw.init = CLK_HW_INIT_NO_PARENT("fixed_" #_name,	\
-+						 &clk_fixed_rate_ops, 0), \
-+	}
-+
-+HI3516CV610_FIXED_CLK(950m, 950000000);
-+HI3516CV610_FIXED_CLK(792m, 792000000);
-+HI3516CV610_FIXED_CLK(634m, 634000000);
-+HI3516CV610_FIXED_CLK(594m, 594000000);
-+HI3516CV610_FIXED_CLK(475m, 475000000);
-+HI3516CV610_FIXED_CLK(396m, 396000000);
-+HI3516CV610_FIXED_CLK(297m, 297000000);
-+HI3516CV610_FIXED_CLK(264m, 264000000);
-+HI3516CV610_FIXED_CLK(237p5m, 237500000);
-+HI3516CV610_FIXED_CLK(200m, 200000000);
-+HI3516CV610_FIXED_CLK(198m, 198000000);
-+HI3516CV610_FIXED_CLK(150m, 150000000);
-+HI3516CV610_FIXED_CLK(148p5m, 148500000);
-+HI3516CV610_FIXED_CLK(100m, 100000000);
-+HI3516CV610_FIXED_CLK(61m, 61000000);
-+HI3516CV610_FIXED_CLK(50m, 50000000);
-+HI3516CV610_FIXED_CLK(25m, 25000000);
-+HI3516CV610_FIXED_CLK(24m, 24000000);
-+HI3516CV610_FIXED_CLK(3m, 3000000);
-+HI3516CV610_FIXED_CLK(1m, 1000000);
-+HI3516CV610_FIXED_CLK(400k, 400000);
-+
-+static struct clk_hw * const hi3516cv610_fixed_clks[] = {
-+	&fixed_950m.hw,
-+	&fixed_792m.hw,
-+	&fixed_634m.hw,
-+	&fixed_594m.hw,
-+	&fixed_475m.hw,
-+	&fixed_396m.hw,
-+	&fixed_297m.hw,
-+	&fixed_264m.hw,
-+	&fixed_237p5m.hw,
-+	&fixed_200m.hw,
-+	&fixed_198m.hw,
-+	&fixed_150m.hw,
-+	&fixed_148p5m.hw,
-+	&fixed_100m.hw,
-+	&fixed_61m.hw,
-+	&fixed_50m.hw,
-+	&fixed_25m.hw,
-+	&fixed_24m.hw,
-+	&fixed_3m.hw,
-+	&fixed_1m.hw,
-+	&fixed_400k.hw,
-+};
-+
-+static const struct clk_parent_data cpu_mux_pdata[] = {
-+	{ .hw = &fixed_24m.hw },
-+	{ .hw = &fixed_396m.hw },
-+	{ .hw = &fixed_475m.hw },
-+	{ .hw = &fixed_594m.hw },
-+	{ .hw = &fixed_634m.hw },
-+	{ .hw = &fixed_792m.hw },
-+	{ .hw = &fixed_950m.hw },
-+};
-+
-+static const struct clk_parent_data fmc_mux_pdata[] = {
-+	{ .hw = &fixed_24m.hw },
-+	{ .hw = &fixed_100m.hw },
-+	{ .hw = &fixed_148p5m.hw },
-+	{ .hw = &fixed_198m.hw },
-+	{ .hw = &fixed_237p5m.hw },
-+	{ .hw = &fixed_264m.hw },
-+	{ .hw = &fixed_297m.hw },
-+	{ .hw = &fixed_396m.hw },
-+};
-+
-+static const struct clk_parent_data mmc_mux_pdata[] = {
-+	{ .hw = &fixed_400k.hw },
-+	{ .hw = &fixed_25m.hw },
-+	{ .hw = &fixed_50m.hw },
-+	{ .hw = &fixed_100m.hw },
-+	{ .hw = &fixed_150m.hw },
-+	{ .hw = &fixed_200m.hw },
-+};
-+
-+static const struct clk_parent_data uart_mux_pdata[] = {
-+	{ .hw = &fixed_100m.hw },
-+	{ .hw = &fixed_50m.hw },
-+	{ .hw = &fixed_24m.hw },
-+	{ .hw = &fixed_3m.hw },
-+};
-+
-+static const struct clk_parent_data i2c_mux_pdata[] = {
-+	{ .hw = &fixed_50m.hw },
-+	{ .hw = &fixed_100m.hw },
-+};
-+
-+static const struct clk_parent_data eth_mux_pdata[] = {
-+	{ .hw = &fixed_61m.hw },
-+	{ .hw = &fixed_100m.hw },
-+};
-+
-+static const struct clk_parent_data pwm1_mux_pdata[] = {
-+	{ .hw = &fixed_1m.hw },
-+	{ .hw = &fixed_24m.hw },
-+	{ .hw = &fixed_198m.hw },
-+};
-+
-+#define HI3516CV610_CLK_MUX(_var, _id, _reg, _shift, _mask, _flags, _pdata) \
-+	static struct hi3516cv610_clk_mux _var = {			\
-+		.reg_off = _reg,					\
-+		.id = _id,						\
-+		.clk = {						\
-+			.shift = _shift,				\
-+			.mask = _mask,					\
-+			.hw.init = CLK_HW_INIT_PARENTS_DATA(#_var,	\
-+				   _pdata, &clk_mux_ops, _flags),	\
-+		},							\
-+	}
-+
-+#define HI3516CV610_CLK_GATE(_var, _id, _reg, _bit, _flags, _phw)	\
-+	static struct hi3516cv610_clk_gate _var = {			\
-+		.reg_off = _reg,					\
-+		.id = _id,						\
-+		.clk = {						\
-+			.bit_idx = _bit,				\
-+			.hw.init = CLK_HW_INIT_HW(#_var,		\
-+				   _phw, &clk_gate_ops, _flags),	\
-+		},							\
-+	}
-+
-+#define HI3516CV610_CLK_GATE_NO_PARENT(_var, _id, _reg, _bit, _flags)	\
-+	static struct hi3516cv610_clk_gate _var = {			\
-+		.reg_off = _reg,					\
-+		.id = _id,						\
-+		.clk = {						\
-+			.bit_idx = _bit,				\
-+			.hw.init = CLK_HW_INIT_NO_PARENT(#_var,		\
-+				   &clk_gate_ops, _flags),		\
-+		},							\
-+	}
-+
-+/* Muxes */
-+HI3516CV610_CLK_MUX(cpu_mux, HI3516CV610_CPU_MUX,
-+		    0x2040, 18, 0x7, CLK_IS_CRITICAL, cpu_mux_pdata);
-+HI3516CV610_CLK_MUX(fmc_mux, HI3516CV610_FMC_MUX,
-+		    0x3f40, 12, 0x7, CLK_SET_RATE_PARENT, fmc_mux_pdata);
-+HI3516CV610_CLK_MUX(mmc0_mux, HI3516CV610_MMC0_MUX,
-+		    0x35c0, 24, 0x7, CLK_SET_RATE_PARENT, mmc_mux_pdata);
-+HI3516CV610_CLK_MUX(mmc1_mux, HI3516CV610_MMC1_MUX,
-+		    0x36c0, 24, 0x7, CLK_SET_RATE_PARENT, mmc_mux_pdata);
-+HI3516CV610_CLK_MUX(uart0_mux, HI3516CV610_UART0_MUX,
-+		    0x4180, 12, 0x3, CLK_SET_RATE_PARENT, uart_mux_pdata);
-+HI3516CV610_CLK_MUX(uart1_mux, HI3516CV610_UART1_MUX,
-+		    0x4188, 12, 0x3, CLK_SET_RATE_PARENT, uart_mux_pdata);
-+HI3516CV610_CLK_MUX(uart2_mux, HI3516CV610_UART2_MUX,
-+		    0x4190, 12, 0x3, CLK_SET_RATE_PARENT, uart_mux_pdata);
-+HI3516CV610_CLK_MUX(i2c0_mux, HI3516CV610_I2C0_MUX,
-+		    0x4280, 12, 0x1, CLK_SET_RATE_PARENT, i2c_mux_pdata);
-+HI3516CV610_CLK_MUX(i2c1_mux, HI3516CV610_I2C1_MUX,
-+		    0x4288, 12, 0x1, CLK_SET_RATE_PARENT, i2c_mux_pdata);
-+HI3516CV610_CLK_MUX(i2c2_mux, HI3516CV610_I2C2_MUX,
-+		    0x4290, 12, 0x1, CLK_SET_RATE_PARENT, i2c_mux_pdata);
-+HI3516CV610_CLK_MUX(eth_mux, HI3516CV610_ETH_MUX,
-+		    0x37cc, 7, 0x1, CLK_SET_RATE_PARENT, eth_mux_pdata);
-+HI3516CV610_CLK_MUX(pwm1_mux, HI3516CV610_PWM1_MUX,
-+		    0x4598, 12, 0x3, CLK_SET_RATE_PARENT, pwm1_mux_pdata);
-+
-+/* Gates */
-+HI3516CV610_CLK_GATE(fmc_clk, HI3516CV610_FMC_CLK,
-+		     0x3f40, 4, CLK_SET_RATE_PARENT, &fmc_mux.clk.hw);
-+HI3516CV610_CLK_GATE(mmc0_clk, HI3516CV610_MMC0_CLK,
-+		     0x35c0, 0, CLK_SET_RATE_PARENT, &mmc0_mux.clk.hw);
-+HI3516CV610_CLK_GATE(mmc0_hclk, HI3516CV610_MMC0_HCLK,
-+		     0x35c0, 1, CLK_SET_RATE_PARENT, &mmc0_mux.clk.hw);
-+HI3516CV610_CLK_GATE(mmc1_clk, HI3516CV610_MMC1_CLK,
-+		     0x36c0, 0, CLK_SET_RATE_PARENT, &mmc1_mux.clk.hw);
-+HI3516CV610_CLK_GATE(mmc1_hclk, HI3516CV610_MMC1_HCLK,
-+		     0x36c0, 1, CLK_SET_RATE_PARENT, &mmc1_mux.clk.hw);
-+HI3516CV610_CLK_GATE(uart0_clk, HI3516CV610_UART0_CLK,
-+		     0x4180, 4, CLK_SET_RATE_PARENT, &uart0_mux.clk.hw);
-+HI3516CV610_CLK_GATE(uart1_clk, HI3516CV610_UART1_CLK,
-+		     0x4188, 4, CLK_SET_RATE_PARENT, &uart1_mux.clk.hw);
-+HI3516CV610_CLK_GATE(uart2_clk, HI3516CV610_UART2_CLK,
-+		     0x4190, 4, CLK_SET_RATE_PARENT, &uart2_mux.clk.hw);
-+HI3516CV610_CLK_GATE(spi0_clk, HI3516CV610_SPI0_CLK,
-+		     0x4480, 4, CLK_SET_RATE_PARENT, &fixed_100m.hw);
-+HI3516CV610_CLK_GATE(spi1_clk, HI3516CV610_SPI1_CLK,
-+		     0x4488, 4, CLK_SET_RATE_PARENT, &fixed_100m.hw);
-+HI3516CV610_CLK_GATE(i2c0_clk, HI3516CV610_I2C0_CLK,
-+		     0x4280, 4, CLK_SET_RATE_PARENT, &i2c0_mux.clk.hw);
-+HI3516CV610_CLK_GATE(i2c1_clk, HI3516CV610_I2C1_CLK,
-+		     0x4288, 4, CLK_SET_RATE_PARENT, &i2c1_mux.clk.hw);
-+HI3516CV610_CLK_GATE(i2c2_clk, HI3516CV610_I2C2_CLK,
-+		     0x4290, 4, CLK_SET_RATE_PARENT, &i2c2_mux.clk.hw);
-+HI3516CV610_CLK_GATE(eth0_clk, HI3516CV610_ETH0_CLK,
-+		     0x37cc, 1, CLK_SET_RATE_PARENT, &eth_mux.clk.hw);
-+HI3516CV610_CLK_GATE(fephy_clk, HI3516CV610_FEPHY_CLK,
-+		     0x37cc, 2, CLK_SET_RATE_PARENT, &eth_mux.clk.hw);
-+HI3516CV610_CLK_GATE(pwm1_clk, HI3516CV610_PWM1_CLK,
-+		     0x4598, 4, CLK_SET_RATE_PARENT, &pwm1_mux.clk.hw);
-+
-+HI3516CV610_CLK_GATE_NO_PARENT(edmac_axi_clk, HI3516CV610_EDMAC_AXICLK,
-+			       0x2a80, 5, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(edmac_apb_clk, HI3516CV610_EDMAC_APBCLK,
-+			       0x2a80, 4, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio0_clk, HI3516CV610_GPIO0_CLK,
-+			       0x4768, 0, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio1_clk, HI3516CV610_GPIO1_CLK,
-+			       0x4768, 1, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio2_clk, HI3516CV610_GPIO2_CLK,
-+			       0x4768, 2, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio3_clk, HI3516CV610_GPIO3_CLK,
-+			       0x4768, 3, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio4_clk, HI3516CV610_GPIO4_CLK,
-+			       0x4768, 4, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio5_clk, HI3516CV610_GPIO5_CLK,
-+			       0x4768, 5, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio6_clk, HI3516CV610_GPIO6_CLK,
-+			       0x4768, 6, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio7_clk, HI3516CV610_GPIO7_CLK,
-+			       0x4768, 7, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio8_clk, HI3516CV610_GPIO8_CLK,
-+			       0x4768, 8, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio9_clk, HI3516CV610_GPIO9_CLK,
-+			       0x4768, 9, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(gpio10_clk, HI3516CV610_GPIO10_CLK,
-+			       0x4768, 10, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(lsadc_clk, HI3516CV610_LSADC_CLK,
-+			       0x46c0, 4, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(timer0_apb_clk, HI3516CV610_TIMER0_APBCLK,
-+			       0x4750, 0, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(timer0_clk, HI3516CV610_TIMER0_CLK,
-+			       0x4750, 4, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(timer1_apb_clk, HI3516CV610_TIMER1_APBCLK,
-+			       0x4754, 0, 0);
-+HI3516CV610_CLK_GATE_NO_PARENT(timer1_clk, HI3516CV610_TIMER1_CLK,
-+			       0x4754, 4, 0);
-+
-+static struct hi3516cv610_clk_mux * const hi3516cv610_clk_muxs[] = {
-+	&cpu_mux,
-+	&fmc_mux,
-+	&mmc0_mux,
-+	&mmc1_mux,
-+	&uart0_mux,
-+	&uart1_mux,
-+	&uart2_mux,
-+	&i2c0_mux,
-+	&i2c1_mux,
-+	&i2c2_mux,
-+	&eth_mux,
-+	&pwm1_mux,
-+};
-+
-+static struct hi3516cv610_clk_gate * const hi3516cv610_clk_gates[] = {
-+	&fmc_clk,
-+	&mmc0_clk,
-+	&mmc0_hclk,
-+	&mmc1_clk,
-+	&mmc1_hclk,
-+	&uart0_clk,
-+	&uart1_clk,
-+	&uart2_clk,
-+	&spi0_clk,
-+	&spi1_clk,
-+	&i2c0_clk,
-+	&i2c1_clk,
-+	&i2c2_clk,
-+	&eth0_clk,
-+	&fephy_clk,
-+	&pwm1_clk,
-+	&edmac_axi_clk,
-+	&edmac_apb_clk,
-+	&gpio0_clk,
-+	&gpio1_clk,
-+	&gpio2_clk,
-+	&gpio3_clk,
-+	&gpio4_clk,
-+	&gpio5_clk,
-+	&gpio6_clk,
-+	&gpio7_clk,
-+	&gpio8_clk,
-+	&gpio9_clk,
-+	&gpio10_clk,
-+	&lsadc_clk,
-+	&timer0_apb_clk,
-+	&timer0_clk,
-+	&timer1_apb_clk,
-+	&timer1_clk,
-+};
-+
-+static int hi3516cv610_clk_init_plls(struct platform_device *pdev)
-+{
-+	int i, ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(hi3516cv610_fixed_clks); i++) {
-+		ret = devm_clk_hw_register(&pdev->dev, hi3516cv610_fixed_clks[i]);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int hi3516cv610_clk_init_clks(struct platform_device *pdev,
-+				     struct clk_hw_onecell_data *hw_data,
-+				     spinlock_t *lock, void __iomem *base)
-+{
-+	int i, ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(hi3516cv610_clk_muxs); i++) {
-+		struct hi3516cv610_clk_mux *mux = hi3516cv610_clk_muxs[i];
-+
-+		mux->clk.reg = base + mux->reg_off;
-+		mux->clk.lock = lock;
-+
-+		ret = devm_clk_hw_register(&pdev->dev, &mux->clk.hw);
-+		if (ret)
-+			return ret;
-+
-+		hw_data->hws[mux->id] = &mux->clk.hw;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(hi3516cv610_clk_gates); i++) {
-+		struct hi3516cv610_clk_gate *gate = hi3516cv610_clk_gates[i];
-+
-+		gate->clk.reg = base + gate->reg_off;
-+		gate->clk.lock = lock;
-+
-+		ret = devm_clk_hw_register(&pdev->dev, &gate->clk.hw);
-+		if (ret)
-+			return ret;
-+
-+		hw_data->hws[gate->id] = &gate->clk.hw;
-+	}
-+
-+	return 0;
-+}
-+
-+static int hi3516cv610_rst_assert(struct reset_controller_dev *rcdev,
-+				  unsigned long id)
-+{
-+	struct hi3516cv610_rst *rstc = container_of(rcdev, struct hi3516cv610_rst, rcdev);
-+	u32 val;
-+
-+	guard(spinlock_irqsave)(rstc->lock);
-+	val = readl(rstc->base + hi3516cv610_resets[id].offset);
-+	val |= hi3516cv610_resets[id].mask;
-+	writel(val, rstc->base + hi3516cv610_resets[id].offset);
-+
-+	return 0;
-+}
-+
-+static int hi3516cv610_rst_deassert(struct reset_controller_dev *rcdev,
-+				    unsigned long id)
-+{
-+	struct hi3516cv610_rst *rstc = container_of(rcdev, struct hi3516cv610_rst, rcdev);
-+	u32 val;
-+
-+	guard(spinlock_irqsave)(rstc->lock);
-+	val = readl(rstc->base + hi3516cv610_resets[id].offset);
-+	val &= ~hi3516cv610_resets[id].mask;
-+	writel(val, rstc->base + hi3516cv610_resets[id].offset);
-+
-+	return 0;
-+}
-+
-+static int hi3516cv610_rst_reset(struct reset_controller_dev *rcdev,
-+				 unsigned long id)
-+{
-+	int ret;
-+
-+	ret = hi3516cv610_rst_assert(rcdev, id);
-+	if (ret)
-+		return ret;
-+
-+	usleep_range(10, 20);
-+
-+	return hi3516cv610_rst_deassert(rcdev, id);
-+}
-+
-+static const struct reset_control_ops hi3516cv610_rst_ops = {
-+	.reset		= hi3516cv610_rst_reset,
-+	.assert		= hi3516cv610_rst_assert,
-+	.deassert	= hi3516cv610_rst_deassert,
-+};
-+
-+static int hi3516cv610_clk_init_reset(struct platform_device *pdev,
-+				      spinlock_t *lock, void __iomem *base)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct hi3516cv610_rst *rstc;
-+
-+	rstc = devm_kzalloc(dev, sizeof(*rstc), GFP_KERNEL);
-+	if (!rstc)
-+		return -ENOMEM;
-+
-+	rstc->rcdev.dev		= dev;
-+	rstc->rcdev.owner	= THIS_MODULE;
-+	rstc->rcdev.ops		= &hi3516cv610_rst_ops;
-+	rstc->rcdev.nr_resets	= ARRAY_SIZE(hi3516cv610_resets);
-+	rstc->rcdev.of_node	= dev->of_node;
-+	rstc->lock		= lock;
-+	rstc->base		= base;
-+
-+	return devm_reset_controller_register(dev, &rstc->rcdev);
-+}
-+
-+static int hi3516cv610_clk_probe(struct platform_device *pdev)
-+{
-+	struct clk_hw_onecell_data *hw_data;
-+	/* Shared lock for clock and reset CRG register access */
-+	spinlock_t *lock;
-+	void __iomem *base;
-+	int i, ret;
-+
-+	hw_data = devm_kzalloc(&pdev->dev,
-+			       struct_size(hw_data, hws, HI3516CV610_NR_CLKS),
-+			       GFP_KERNEL);
-+	if (!hw_data)
-+		return -ENOMEM;
-+
-+	hw_data->num = HI3516CV610_NR_CLKS;
-+	for (i = 0; i < HI3516CV610_NR_CLKS; i++)
-+		hw_data->hws[i] = ERR_PTR(-ENOENT);
-+
-+	lock = devm_kzalloc(&pdev->dev, sizeof(*lock), GFP_KERNEL);
-+	if (!lock)
-+		return -ENOMEM;
-+
-+	spin_lock_init(lock);
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	ret = hi3516cv610_clk_init_plls(pdev);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "init plls failed\n");
-+
-+	ret = hi3516cv610_clk_init_clks(pdev, hw_data, lock, base);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "init clks failed\n");
-+
-+	ret = hi3516cv610_clk_init_reset(pdev, lock, base);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "init resets failed\n");
-+
-+	return devm_of_clk_add_hw_provider(&pdev->dev, of_clk_hw_onecell_get, hw_data);
-+}
-+
-+static const struct of_device_id hi3516cv610_clk_match[] = {
-+	{ .compatible = "hisilicon,hi3516cv610-clock" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, hi3516cv610_clk_match);
-+
-+static struct platform_driver hi3516cv610_clk_driver = {
-+	.probe		= hi3516cv610_clk_probe,
-+	.driver		= {
-+		.name		= "hi3516cv610-clock",
-+		.of_match_table	= hi3516cv610_clk_match,
-+	},
-+};
-+module_platform_driver(hi3516cv610_clk_driver);
-+
-+MODULE_DESCRIPTION("HiSilicon Hi3516CV610 CRG Driver");
-+MODULE_AUTHOR("Liu Yufei <lyf98405@gmail.com>");
-+MODULE_LICENSE("GPL");
+ .../clock/hisilicon,hi3516cv610-clock.yaml         |  53 ++
+ drivers/clk/hisilicon/Kconfig                      |  11 +
+ drivers/clk/hisilicon/Makefile                     |   1 +
+ drivers/clk/hisilicon/clk-hi3516cv610.c            | 537 +++++++++++++++++++++
+ include/dt-bindings/clock/hi3516cv610-clock.h      |  84 ++++
+ 5 files changed, 686 insertions(+)
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261214-b4-hi3516cv610-clk-c4a9a18e2f83
 
--- 
-2.53.0
+Best regards,
+--  
+Liu Yufei <lyf98405@gmail.com>
 
 
