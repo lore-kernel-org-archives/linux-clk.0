@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233588;
-	b=GhwMSH7dNTzgi4STOt8qPz3+a2ib3YLZhG76TSUxrmwrAUKoDhR/nB0RedlCdf2Lw3L/
-	 05QxeiexQcgP4oDhh7NJDArAzCchZhnnqc7Uni7RZtsA+MAIuEgRXqpz7WckBP8MhYyhd
-	 paftlfI2uGsq5AL5ch+fLT0k6gKF0hbiLuM+tt3ZB2M0uGyowpGNbyHKEuugyOiyq8pE7
-	 vDSNswESOkE0pJOaW5zv752ymrF+yOzjeiNr2OdUsJ3cRLz4MABbZWDkzTUCtFqY03Ex5
-	 GtJbcyz2++kQeM9jy6Z7P8hP380e4Yq4vm+MxAvFq8altoSRmnzT8Y3tWzNBnsKihwQ==
+	t=1797234417;
+	b=RBchDTeWmdJp4/YcTeJxN6IK4SL4XK9jJg3F30n5ykFKcVGTsZqJA+qnSqVZi6gODmyI
+	 0lE3OpEBIoPdCUMOD6lZDbZjzr3t8rueMfMXlBEXUU+Pn3XCyiS3NmJiaQ5xr8VOMZ+UP
+	 PANkY8KvyJ7U2Z/HePu7g/EPomXxb6MXHPrV3XPInO9NPJEIZhFS5PWzQ4SjgED1Im7wU
+	 Wng+vHyGM2r1lKPAU9wEx3n/8bSWpzbReb1YtGKrmKtvD3z56he6LdWyGC/G49chAUgQj
+	 U5XKTk+cqJG3EcKjWyfuu2sxUdkAeaAV0vEkZAS09SdolxxVhqciaGjeCWyDD5RqJMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233588;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gxvgSZa0867E3F9gevWbfMOPfbEdcdHvP38VP/G4yZY=;
-	b=WeQllwwqBw6X4I+VR6P1DsB7M2RF1rtkF4xGlc3BdIbYPJyt8JyPH5Hp9XUTL7codKfd
-	 acRSr8fRkinUwVMsG/nxy1Ax4RreZavYte8OSX5CtJHYfLIaO8d87GxbGcw4pVXm20CHz
-	 aucUDU3H06FzC99M3RvZMxu27d5v6rV2f+QKdNSOXLiSW119WWPiODAUmSPaG1nqTEzm+
-	 d0oVFo4EvBNqaR+A4hZsGkDHIr8bXcq4iFiT2RQmYhkTo1JRGRHgE2YbFQZUjxe2dNzRL
-	 dnfENdXXeSrRtDU3SWWPnDyWW/oZdbDpitrFR81DyxkxGplJRNQDj2X4fKRmIWw33Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234417;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2YWNMSIisU6VqHQXYGeH+peVHcsTinhl2ze8QDKIRWw=;
+	b=J9iw6hlXQRdNluio5FU7T18JmlmCuRTut+t3sX1f2xs528qjip7WRpLtYZmKAAhUEwns
+	 nDj3QEjczTTQagxmYDwH7dqK7tKvtcwyCwAu7vsHG0FYlZfvQzRsz3laETy6vt/DIZsgN
+	 pFdfjAyYv+KCE+DeTAZ+Vnwhq9bS9Ev3b62ibw715TdUsVxqI8lxXrDeL4rjprUPWKFcZ
+	 xBKTynhvMttoR0XHtzP5nLU/IpSMECSZ1RxYDpkRuIAVPaHSfRhRpc35zBYpP4UDls1o/
+	 BwZRfW7JlxClbnUlR4a6EHQDCMUep2QCV/DVCqiOd8uiwQQcG7dyjl/P2qmAKXO91EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okk1id8k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeBX52cD;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C33E606A32D;
-	Mon, 14 Dec 2026 07:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D28606A327
+	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 07:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D28606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okk1id8k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2539A1F00936;
-	Mon, 14 Dec 2026 07:33:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233588;
-	bh=gxvgSZa0867E3F9gevWbfMOPfbEdcdHvP38VP/G4yZY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=okk1id8kD0SrL0XZpGnaZ1zHp/ryn14XlI+t43o46zLKOz/vCndgs/Od4H5xaHfbv
-	 5hfLDf4BkIF3sWWcT+IRR033N31iFUW25iY/wYSMpp9r0gxitoxtiLi2qjIwYdVKww
-	 G5xsuHDps8YNGkS7+rbxnT1MciaFhpojwu9jlRmLdKANmr27G1cjpgUvdKLsDoj75b
-	 Iq1HVMklDrshrv9Hqw8K8n5boDJ+RsvB0nM0QLS8Gt3GuSNCDl10iqJCm793LA8RWw
-	 g5NtEjbuXDPV4Aqz61gDujt2j0awYX0RbCydtv5UyZVPsbl4G0KtLDMokcHhz9Iwny
-	 ikehScsMV37xA==
-Message-ID: <sashiko-outbox-267981@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] clk: qcom: Add Global Clock controller (GCC) driver
- for Camano
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-camano-clk-v1-2-46819cc1f5fb@inferno0230.in>
-References: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
- <20261214-camano-clk-v1-2-46819cc1f5fb@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeBX52cD
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1604204f8f.0
+        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 23:46:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797234416; x=1797839216; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2YWNMSIisU6VqHQXYGeH+peVHcsTinhl2ze8QDKIRWw=;
+        b=ZeBX52cD19WyoovBO1/TZdkGgtdSfhH+Hmp62JvMatQbxVap5RHsmD9a+uB7pvtBIi
+         UB4ajFKxh4I1FY472R32Tkg46olqMxBYwFilT4JekydHBtZsaVsSJks190MrR28Nk3xO
+         n6EIdQy/MPNAuD6dOAYxH1kLr4m+sKJmpilocKnxlZ19lnrd0gtjuyNENY4LyqNQc/1L
+         yFtYD9NEGRwWhE/E5tka0kvXsirBCPZ/O+PFixfLCtLl7n41xQO2ysgwL8K7g87vruz9
+         jjfgCpo+JM7tgJl2tvg+p96w2wxOteW4tNu4zAfcJeYNGLLMi6PVRcai7hnyO73Ciis+
+         /IlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797234416; x=1797839216;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2YWNMSIisU6VqHQXYGeH+peVHcsTinhl2ze8QDKIRWw=;
+        b=TY4MynyzpAkIcJYJeI6ww6fhBoo1mIMM54LRPC0/DsIBffmxkjbfH1sMFQ2RfLjZKy
+         z2YI5E3CDJ6t4uHTfL4HkGLwbEEi72sB18ql/Y8HC4P3QrcwcjQMusZCKNygYLFpP1dr
+         kKAQTk4gFdqo+wu1rCyGwhRVaymfQYwTrhAvWfZo6Spi3bu4+jiwQ2IbuXIf/BN3zX/2
+         CyI37BgU+lL6NEgzkzDuAq91ZdAWjCN38Bq50ssV4rtvXmQehFgI4FvY6lDxbJJ0VEKn
+         qX5PclQ5bIrgeSvPNlPWgww0jvCZXwJzPDM2tGca37iOpcPyzTMrORu1fmLtiji/jYSd
+         0rTA==
+X-Forwarded-Encrypted: i=1; AL+hErG8SQaIIAZc/XbCsMsRGvf+Zn6ECynImJWUhXT/fsfv6wBW042u94FMx8znxooFremGu+axrQI2/jE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNj78pYlLewfe57505K11L453dx0pusC/5ntVyuuwsSEyYxvZn
+	k5+lXXE4CRpthxHqiaBmVaOMiKVtAyWsR90pBgzrfIkZQ614V+6hPgvt
+X-Gm-Gg: AZFdTZcdzjAdZILHBsRn4EFXQ+BQ3pXX0+xZL3coZEl4p+Lh+mBS1bMrins7BIbTw7A
+	rcR2634GMzj120StR9bxviH7H8qGt/AUD/FZq0N2jJ4JNagB26pxozRCNrPRaCNl2yvLzDO7ABf
+	qTQaiAfTDWfk+ME5Whx4SF3Al1INUODrgehJl1mO0PIV7XOrk6X8KGJCW+bxmC41uzQq5YPPHm3
+	bQUss+C4LU+zUHWStmxyGPgeyEH0T84kFmCe7MSnMdQhh/Wxvkb1PIKwmSQi0oPOjQRf8C6AnNk
+	5D0e1lZwkAHSpM6l/cg6A4rCpM5YjDzcRcoVDH9Ij/BPT58+n99oTRCyRHw+w2Af8paKJdFcmyM
+	RTIaEeOyti2vQQnMPISeVQoOODuZJlURdbTEUuHBC2Wy9jwr6Xs7coGu0aDuOzw9fzbO720xasT
+	YXof8sqqKDprcsUbTLkvIBu7N/ptu6J/NQn6rerKK2lHddMDAIKU1R3YwfQRZbecqCuD09KbxxQ
+	DuD5EQYNooaCjwXeIe6lD51l3TpPNKSIfAEpi66emy8lpHkYd4h2+ka+j2+YdIUGT1eVhItAxzf
+	TRsTl1rSclz4oWACukZTQDSaW6fHdh97jor5Lo56PMtZSMll/jJ8lqlEPSQAsMu5kLeJCmexs5a
+	R0gd06fEPT/QsHjMdW5/aj4KLmA71KmysQMD1bcC61VDu5skLMVTOc0s0QmVAKkwGokBItrXSg7
+	3Z2VWMORIk7ZLCG4CG
+X-Received: by 2002:a05:6000:2995:20b0:4b2:1d92:211b with SMTP id ffacd0b85a97d-4e4b56192c9mr9157256f8f.17.1797234415594;
+        Sun, 13 Dec 2026 23:46:55 -0800 (PST)
+Received: from navid-pc ([2a01:4b00:a856:6220::a10])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d97cfsm8417955f8f.27.2026.12.13.23.46.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:46:55 -0800 (PST)
+From: Navid Ghahremani <ghahramani.navid@gmail.com>
+To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	arnd@arndb.de,
+	krzk@kernel.org,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
+Date: Mon, 14 Dec 2026 07:46:54 +0000
+Message-ID: <20261214074654.1277033-1-ghahramani.navid@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <P2sItgLkRqGZa4OOeZAnJw@gmail.com>
+References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261014072109.1759502-5-ghahramani.navid@gmail.com> <P2sItgLkRqGZa4OOeZAnJw@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,161 +109,30 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:33:07 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] clk: qcom: gcc-camano PHY muxes lack clk_regmap_phy_mux_ops
-  parking
-- [High] clk: qcom: gcc-camano: missing suppress_bind_attrs crashes on
-  rebind
-- [Medium] clk: qcom: gcc-camano: GDSC_SLEEP_ENA_VOTE not cleared for
-  PCIe GDSCs
-- [Medium] clk: qcom: gcc-camano: missing udelay on video AXI ARES
-  resets
-- [Low] clk: qcom: gcc-camano: sentinel in num_post_div causes
-  divide-by-zero
---
+Hi Stefan,
 
-commit e1244590ffa1a5b41cf4236602873dcaf95a6d4c
-Author: Aditya Choudhury <mail@inferno0230.in>
+I tested the LSP0 timer2 resets on the H3600 with the v7.4-rc1
+console-only RAM image. Timer2 is not used, and its control and load
+registers read 0 and 0xffffffff. I wrote 0x22 and 0x12345678 into them
+as markers, so a reset would show.
 
-clk: qcom: Add Global Clock controller (GCC) driver for Camano
+Clearing bit 3 at LSP0 offset 0x0c reset the register side: control
+went back to 0 and load to 0xffffffff. Then I started the timer and
+cleared bit 4. Control, load and enable kept their values, but the
+counter went to 0xffffffff and stayed there until bit 4 was set again.
 
-This commit adds the Global Clock Controller (GCC) driver for Qualcomm
-Camano (SM7550) platforms, along with its Kconfig and Makefile entries.
+For comparison, clearing the timer work-clock gate, bit 1, froze the
+current count and resumed from that count when re-enabled. It did not
+reset it to 0xffffffff. So bits 3 and 4 look like two resets, one for
+the registers and one for the counter, and not like two more clock
+gates. All changed words were restored after the experiment.
 
-> diff --git a/drivers/clk/qcom/gcc-camano.c b/drivers/clk/qcom/gcc-camano.c
-> new file mode 100644
-> index 0000000000000..52a1a0ce62466
-> --- /dev/null
-> +++ b/drivers/clk/qcom/gcc-camano.c
-> @@ -0,0 +1,3294 @@
+I am still looking at the other unnamed LSP bits and will not give them
+names until I know what they do. Once I know which reset bits belong to
+which device, the lsp0crpm and lsp1crpm bindings get #reset-cells and
+the reset IDs.
 
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_gcc_gpll0_out_even[] =
-=3D {
-> +	{ 0x1, 2 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv gcc_gpll0_out_even =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 10,
-> +	.post_div_table =3D post_div_table_gcc_gpll0_out_even,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_gcc_gpll0_out_even),
-> +	.width =3D 4,
-> +	.regs =3D clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-> +	.clkr.hw.init =3D &(const struct clk_init_data){
-> +		.name =3D "gcc_gpll0_out_even",
-> +		.parent_hws =3D (const struct clk_hw*[]){
-> +			&gcc_gpll0.clkr.hw,
-> +		},
-> +		.num_parents =3D 1,
-> +		.ops =3D &clk_alpha_pll_postdiv_lucid_ole_ops,
-> +	},
-> +};
-
-[Severity: Low]
-Can gcc_gpll0_out_even trigger a divide-by-zero in
-clk_alpha_pll_postdiv_fabia_recalc_rate()?
-
-num_post_div uses ARRAY_SIZE(post_div_table_gcc_gpll0_out_even), which
-includes the trailing { 0, 0 } sentinel.  If the hardware post-divider
-field reads 0, clk_alpha_pll_postdiv_fabia_recalc_rate() matches the
-sentinel, sets div to 0, and divides parent_rate by 0, returning 0 Hz on
-arm64 or faulting on architectures that trap on integer divide-by-zero.
-
-Using ARRAY_SIZE(post_div_table_gcc_gpll0_out_even) - 1 avoids matching
-the sentinel.
-
-[ ... ]
-
-> +static struct clk_regmap_mux gcc_pcie_0_pipe_clk_src =3D {
-> +	.reg =3D 0x6b070,
-> +	.shift =3D 0,
-> +	.width =3D 2,
-> +	.parent_map =3D gcc_parent_map_5,
-> +	.clkr =3D {
-> +		.hw.init =3D &(const struct clk_init_data){
-> +			.name =3D "gcc_pcie_0_pipe_clk_src",
-> +			.parent_data =3D gcc_parent_data_5,
-> +			.num_parents =3D ARRAY_SIZE(gcc_parent_data_5),
-> +			.ops =3D &clk_regmap_mux_closest_ops,
-> +		},
-> +	},
-> +};
-
-[Severity: High]
-Should gcc_pcie_0_pipe_clk_src (and gcc_pcie_1_pipe_clk_src,
-gcc_ufs_phy_rx_symbol_0_clk_src, gcc_ufs_phy_rx_symbol_1_clk_src,
-gcc_ufs_phy_tx_symbol_0_clk_src, and gcc_usb3_prim_phy_pipe_clk_src) use
-struct clk_regmap_phy_mux with clk_regmap_phy_mux_ops instead of
-clk_regmap_mux_closest_ops?
-
-clk_regmap_mux_closest_ops has no enable or disable callbacks, and the
-in-tree Qualcomm PHY and controller drivers (such as qmp_pcie_power_on())
-only enable and disable the child branch clocks without calling
-clk_set_parent().  Without clk_regmap_phy_mux_ops, these muxes are never
-switched to the PHY clock source on enable or parked on BI_TCXO on
-disable, which can break PHY bring-up, GDSC power transitions, or
-suspend/resume.
-
-[ ... ]
-
-> +	[GCC_VIDEO_AXI0_CLK_ARES] =3D { 0x32018, 2 },
-> +	[GCC_VIDEO_AXI1_CLK_ARES] =3D { 0x3201c, 2 },
-
-[Severity: Medium]
-Do GCC_VIDEO_AXI0_CLK_ARES and GCC_VIDEO_AXI1_CLK_ARES need .udelay =3D 1000
-like sibling Qualcomm GCC drivers (for example gcc-sm8550.c)?
-
-When .udelay is omitted, qcom_reset() holds the reset asserted for only
-1 us.  Consumers such as iris_vpu3x_power_off_hardware() rely on
-reset_control_bulk_reset() to meet the hardware reset hold time, so a 1 us
-pulse can leave the video AXI reset incomplete or hang the video
-subsystem.
-
-[ ... ]
-
-> +static void gcc_camano_regs_configure(struct device *dev, struct regmap =
-*regmap)
-> +{
-> +	/* FORCE_MEM_CORE_ON for ufs phy ice core clocks */
-> +	qcom_branch_set_force_mem_core(regmap, gcc_ufs_phy_ice_core_clk, true);
-> +}
-
-[Severity: Medium]
-Does gcc_camano_regs_configure() also need to clear GDSC_SLEEP_ENA_VOTE
-at 0x52024?
-
-The four PCIe GDSCs are marked VOTABLE with .collapse_ctrl =3D 0x52020,
-matching the vote register layout in gcc-sm8550.c where
-gcc_sm8550_regs_configure() writes 0 to 0x52024 so APPS GDSC votes are not
-auto-removed in sleep.  If 0x52024 is left set, active or retained PCIe
-power domains can collapse during sleep behind genpd's state tracking.
-
-[ ... ]
-
-> +static struct platform_driver gcc_camano_driver =3D {
-> +	.probe =3D gcc_camano_probe,
-> +	.driver =3D {
-> +		.name =3D "gcc-camano",
-> +		.of_match_table =3D gcc_camano_match_table,
-> +	},
-> +};
-
-[Severity: High]
-Should gcc_camano_driver set .suppress_bind_attrs =3D true?
-
-gcc_camano_clocks[] holds file-scope static clk_regmap structs passed
-directly to qcom_cc_really_probe() -> devm_clk_register_regmap() ->
-__clk_register(), which clears hw->init to NULL on the first probe and
-unconditionally dereferences init->name.  Without suppress_bind_attrs,
-unbinding and rebinding the device via sysfs causes a NULL pointer
-dereference in __clk_register().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-camano-clk=
--v1-0-46819cc1f5fb@inferno0230.in?part=3D2
+Best regards,
+Navid
