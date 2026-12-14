@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215492;
-	b=Hd9JmqSOgBYqGfoYAZgYY8Hh4bfz0/zSi6MvMrBv7E+7OMgHmxAHlwdj9+W+p8ruImoh
-	 4Y/NDWw3P+itPx8PslT91Po7pnh1PP7dit4j2xOlK/7geS7x7raf4XMJM7jVEAPK6zQzv
-	 aZxDTQ5yuh1alzhFkCXJ2jF3cVsKXawlT32d1t6RBkUzrQ94JEdIAfr3kIWVWsYEUvkvk
-	 uCcMy3tBtMFEzIu9eMyk41NlmqtOrfeJRLd/mSE2SobMZjGHaWA6LLU/7o0u3DHy017Lf
-	 foFGbWGX7JdVDVKY+GJ2HuyWDGKVm9wKoDL9V/veEFdT9p8GpsBF1MGTnURdfv3FVTA==
+	t=1797216170;
+	b=WIZ44sxOhcNW5pCRDNG46tf4qq+8G2DbFVffyCOokoiUjCxm7hb+1niWil9SAVioBnbj
+	 WLOZXSbBn+HzWs9eEX5MQS0KyynRbiM8MtPlSppZd94MbOGdZUX0jMyHZBquZcg11r6Gq
+	 t2+eUEhRHmY26KoCvbbGA5/u/O8AsxK7Iskt6XT/SHZZY61oX0M3sEc6oVldq2JQlnsju
+	 y+ar4JESF+bBtaM6k72R7m5RyqD5CwttDnuWRY68rbLeri3h/iB7wIvw3pQj0z+BLuFJV
+	 y0ZUcil5o25hr8t591neWUCNLH3+iTRctJYizjiEcqsWenu8EuXsHatQLGOjKZuaOxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216170;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KepkMwvaZN4gphb0IKZ3oisfFIn1pMNjoVHipbOrdFg=;
-	b=NHPcF8yQjftpZo0GaMlbZZWN7eNE3zVUmMtgf4SOOkuvMGBM5szcntCUSHzBhamlBit3
-	 xyqixxrl4dN80NgQlml3Z0mCcLR7MqPjab+RW+QldwDSUaVuNdmBKZ9VYgQ76k+38aEFR
-	 yZhmAlx6dgwM77mWF13jMm5MlhF8gpU0APIoDkaxU9v/ndW/R3lz/114RT4xGdrId07bl
-	 zYeAYVtsk+FdDnsBBZuvdevYy4BCN+YxhKoxrzxqdfZDsassKERQz3Jig9SO8d+6ozGyw
-	 csu3iNzySeE0aQMjSpMLfUStIvgxGXwWj5k9RDh7kRrUwf8yxS6lM110duVrO2I3yYg==
+	bh=RVJ41T2v48CbPZoLZ1flIsgGjf7RSA4XzxMfyDZpgdg=;
+	b=zyVcB9X0v9prV/H4/qoSz4NMcDS9T1/nkKDuvKy88dVSau081lFjt5hrn3ge5TBRdH58
+	 3etjZT/YazUr8F8WLoRvOzK67ieiZsgdoQPdtCv9lrNxVeidonfj/vojd9ULlIOiOCaZk
+	 M8CksIf2+2d5T6IxHd3tY2cNaftao/sU+Aq+oezzkzS6FEdMRjkt/WJk3M3XqqX4Jy+4E
+	 UN6lNPvFMeRd4+FlX3nhcsNDDqMQr2sAWszddanJLrlIcxxozJu7UTqMf2B9CIZJVH9fn
+	 dXUqSPkIcD2scfYQlAW7RZESMDFCnyKvfeOuYJiozU8uAhv90mOLQsbK8G66uSdMtEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Zo0PCB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAR2qkJs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CE3606A31D
-	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 02:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F697606A31D
+	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 02:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Zo0PCB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A2A01F01563;
-	Mon, 14 Dec 2026 02:31:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAR2qkJs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBC9F1F00936;
+	Mon, 14 Dec 2026 02:42:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797215492;
-	bh=KepkMwvaZN4gphb0IKZ3oisfFIn1pMNjoVHipbOrdFg=;
+	s=k20260515; t=1797216170;
+	bh=RVJ41T2v48CbPZoLZ1flIsgGjf7RSA4XzxMfyDZpgdg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U2Zo0PCBi6elkWJ9Ziq2Kg4wIwmrcaPi5ctXW62Fbvc2tm5HgI3IIG51oEu6hR5xk
-	 U6EWDl7BRDH3/bTq1x/n9BV0mX5qJ24Nzyzg+Bh3LWWuxhynyMQ0OVTsvra0cBXSGN
-	 a9iHvUV75gm43hOMvnnf25jJqCdrzHzFw/NjjGWBpDqOTVC9Ey9sOm8JG+6FLV8Agk
-	 +B/Aw/olwNBQstFJswspoHTPSthFVh8k1+7Y3Dvs7/Jt5ij6tjaGiQ5qEFejYdcaU1
-	 JWtc7kDfzPnP6c/G08lfTztH0CGVtlDhd/ImNjBpVI3FJGoyxUhVzle9fDzHOai88r
-	 +Qit1BYnJqn8w==
-Message-ID: <sashiko-outbox-267654@kernel.org>
+	b=BAR2qkJsI+G+N2wF01dOsogKbkjDvQvhvWa3hkQUQynQvL3cTpC5L/ArY1inP37Wf
+	 NSqjg+EvwysuWZQ0v1HxH2Tt9x8zLznTeRtyyKnor5tTwAQ86gKpNBuvvDwMGLkNce
+	 KPWsap0DubQ2+zWdxit2mKrinyiKN90kdL48YqL1mS/ffcmZjGw1r8tqtxiUD+Gc26
+	 yGkoUX1pQxx9QjhChUt9oFZQaRGnSXQm50fC7wXIUd9p/qd5SPXTO2FsaNQkaxNhGl
+	 XUK/CU1qYgNFuM1x9hUVU1WpeTj9jiOxsObzUzivNL7vQ77rihmLoy7LL4Gre+qTs8
+	 a4lakXvASgAyg==
+Message-ID: <sashiko-outbox-267695@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 11/19] i2c: cadence: Restore dividers only for a
- prepared clock increase
+Subject: Re: [PATCH v3 16/19] clk: send abort notifications when a parent
+ change is vetoed
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-11-c1028917ac0d@gmail.com>
+In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-16-c1028917ac0d@gmail.com>
 References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
- <20261213-submit-clk-parent-abort-v1-v3-11-c1028917ac0d@gmail.com>
+ <20261213-submit-clk-parent-abort-v1-v3-16-c1028917ac0d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,107 +61,118 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:31:32 +0000
+Date: Mon, 14 Dec 2026 02:42:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] i2c: cadence: lockless pm_runtime_suspended() race in
-  cdns_i2c_setclk()
-- [Low] i2c: cadence: PRE_RATE_CHANGE bypasses clk_guard check when
-  runtime-suspended
+- [Medium] clk: ingenic_drm_update_pixclk() unlocks unheld mutex on
+  vetoed abort
+- [Low] clk: contradictory GFP_NOWAIT and lock drop in
+  clk_notifier_register()
 --
 
-commit ae33b944f094ae080c8c30e90eaf457ac1207c72
+commit 66356d40b7e4d4d7586beb33c1905037acb9e9c6
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-i2c: cadence: Restore dividers only for a prepared clock increase
+clk: send abort notifications when a parent change is vetoed
 
-This commit guards clock rate increases in the Cadence I2C clock notifier
-with struct clk_notifier_guard so ABORT_RATE_CHANGE only restores dividers
-for a prepared increase, and defers the register write to runtime resume if
-the controller suspended in between.
+This commit records pending clock rate notifications during parent
+changes so that ABORT_RATE_CHANGE can be sent to notified clocks when a
+PRE_RATE_CHANGE callback vetoes clk_set_parent(), returning -EBUSY
+instead of a positive notifier code.  It also reserves the first change
+record during clk_notifier_register() to avoid allocating on ordinary
+parent changes.
 
-> diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-ca=
-dence.c
-> index 0c6887da47d19..36735b55c5ff7 100644
-> --- a/drivers/i2c/busses/i2c-cadence.c
-> +++ b/drivers/i2c/busses/i2c-cadence.c
-
-[ ... ]
-
-> @@ -1330,7 +1332,9 @@ static int cdns_i2c_setclk(unsigned long clk_in, st=
-ruct cdns_i2c *id)
->  	ctrl_reg |=3D ((div_a << CDNS_I2C_CR_DIVA_SHIFT) |
->  			(div_b << CDNS_I2C_CR_DIVB_SHIFT));
->  	id->ctrl_reg =3D ctrl_reg;
-> -	cdns_i2c_writereg(ctrl_reg, CDNS_I2C_CR_OFFSET);
-> +	/* A suspend between PRE and ABORT leaves the write to runtime resume. =
-*/
-> +	if (!pm_runtime_suspended(id->dev))
-> +		cdns_i2c_writereg(ctrl_reg, CDNS_I2C_CR_OFFSET);
-
-[Severity: High]
-Can this lockless pm_runtime_suspended() check race with runtime suspend or
-resume and write CDNS_I2C_CR_OFFSET while the peripheral clock is disabled?
-
-cdns_i2c_clk_notifier_cb() runs without a runtime PM reference or a lock
-shared with cdns_i2c_runtime_suspend() and cdns_i2c_runtime_resume(), which
-only gate the clock with clk_disable() and clk_enable().
-
-CPU0                                CPU1
-cdns_i2c_clk_notifier_cb()          rpm_suspend()
-  cdns_i2c_setclk()                   __update_runtime_status(RPM_SUSPENDIN=
-G)
-    ...                               cdns_i2c_runtime_suspend()
-                                        clk_disable(xi2c->clk)
-    if (!pm_runtime_suspended())
-      cdns_i2c_writereg(...)  <-- MMIO write with clock gated off
-                                      __update_runtime_status(RPM_SUSPENDED)
-
-Because rpm_suspend() leaves runtime_status at RPM_SUSPENDING until
-cdns_i2c_runtime_suspend() returns, pm_runtime_suspended() still returns
-false after clk_disable().  Writing CDNS_I2C_CR_OFFSET with the clock gated
-off can trigger an asynchronous bus abort, SError, or bus hang.
-
-The same window opens during rpm_resume(), which sets RPM_RESUMING before
-clk_enable().  In addition, cdns_i2c_init() reads id->ctrl_reg without
-synchronization, so a concurrent resume can overwrite the dividers restored
-by ABORT_RATE_CHANGE with the stale temporary value.
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 69872f2f9bf38..fd6f05c38af47 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
 
 [ ... ]
 
-> @@ -1371,28 +1372,43 @@ static int cdns_i2c_clk_notifier_cb(struct notifi=
-er_block *nb, unsigned long
->  		unsigned int div_a, div_b;
->  		int ret;
+> +static void clk_notifier_end_change(struct clk_notifier_context *ctx)
+> +{
+> +	struct clk_notifier_change *change, *tmp;
+> +
+> +	/* Vetoed parent changes have no provider completion. */
+> +	list_for_each_entry_safe(change, tmp, &ctx->pending, node)
+> +		clk_notify_complete(change->core, ABORT_RATE_CHANGE,
+> +				    change->old_rate, change->new_rate);
+> +
+> +	clk_active_change =3D ctx->parent;
+> +}
+
+[Severity: Medium]
+Can delivering ABORT_RATE_CHANGE to all notifiers on a vetoed clock
+trigger an unbalanced mutex_unlock() on priv->clk_mutex in
+ingenic_drm_update_pixclk()?
+
+When an earlier notifier on the same clk_core vetoes PRE_RATE_CHANGE
+during clk_set_parent(), __clk_notify() stops before calling
+ingenic_drm_update_pixclk(), so priv->clk_mutex is never locked.
+clk_notifier_end_change() then invokes all registered notifiers on that
+clock with ABORT_RATE_CHANGE via srcu_notifier_call_chain_all(), and
+ingenic_drm_update_pixclk() unlocks priv->clk_mutex unconditionally
+without a clk_notifier_guard:
+
+drivers/gpu/drm/ingenic/ingenic-drm-drv.c:ingenic_drm_update_pixclk() {
+	...
+	switch (action) {
+	case PRE_RATE_CHANGE:
+		mutex_lock(&priv->clk_mutex);
+		priv->update_clk_rate =3D true;
+		drm_crtc_wait_one_vblank(&priv->crtc);
+		return NOTIFY_OK;
+	default:
+		mutex_unlock(&priv->clk_mutex);
+		return NOTIFY_OK;
+	}
+}
+
+This can corrupt mutex state or prematurely unlock priv->clk_mutex while
+ingenic_drm_crtc_atomic_flush() holds it.  Guarding
+ingenic_drm_update_pixclk() with clk_notifier_guard, like the other
+stateful notifiers converted earlier in this series, would prevent the
+unbalanced unlock.
+
+[ ... ]
+
+> @@ -4982,6 +5030,21 @@ int clk_notifier_register(struct clk *clk, struct =
+notifier_block *nb)
 > =20
-> -		ret =3D cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
-> +		if (pm_runtime_suspended(id->dev))
-> +			return NOTIFY_OK;
+>  	clk_prepare_lock();
+> =20
+> +	/*
+> +	 * Allocate the first change record without holding the prepare lock
+> +	 * unless the caller already owns it. A nested caller cannot sleep.
+> +	 * Recheck below in case another registrant filled the slot.
+> +	 */
+> +	if (!clk->core->notifier_change) {
+> +		gfp_t gfp =3D prepare_refcnt > 1 ? GFP_NOWAIT : GFP_KERNEL;
 > +
-> +		if (input_clk > ndata->old_rate) {
-> +			if (!clk_notifier_prepare(&id->clk_guard, ndata))
-> +				return NOTIFY_STOP;
+> +		clk_prepare_unlock();
+> +		change =3D kzalloc_obj(*change, gfp);
+> +		if (!change)
+> +			return -ENOMEM;
+> +		clk_prepare_lock();
+> +	}
 > +
-> +			ret =3D cdns_i2c_setclk(input_clk, id);
-> +			if (ret)
-> +				clk_notifier_complete(&id->clk_guard, ndata);
-> +		} else {
-> +			if (clk_notifier_is_prepared(&id->clk_guard, ndata))
-> +				return NOTIFY_STOP;
-> +
-> +			ret =3D cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
-> +		}
+>  	/* search the list of notifiers for this clk */
 
 [Severity: Low]
-Should clk_notifier_is_prepared() be checked before pm_runtime_suspended()
-in PRE_RATE_CHANGE?
+Is the prepare_lock drop and GFP_NOWAIT fallback here necessary?
 
-If the controller runtime-suspends while an outer prepared rate increase
-holds id->clk_guard, a nested rate change hits this early return unvetoed.
-When the outer change later aborts, ABORT_RATE_CHANGE caches its stale
-old_rate dividers in id->ctrl_reg, leaving wrong SCL timing on resume.
+The comment and commit message state that a nested caller cannot sleep,
+but prepare_lock is a sleeping mutex and clk_notifier_register()
+immediately performs sleeping operations under it: kzalloc_obj(*cn) with
+GFP_KERNEL, srcu_init_notifier_head() (which allocates with GFP_KERNEL in
+init_srcu_struct_fields()), and srcu_notifier_chain_register() (which
+acquires nh->mutex).
+
+Because non-sleeping callers cannot succeed here anyway, selecting
+GFP_NOWAIT when prepare_refcnt > 1 risks spurious -ENOMEM failures under
+memory pressure without keeping allocations outside prepare_lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-submit-clk=
--parent-abort-v1-v3-0-c1028917ac0d@gmail.com?part=3D11
+-parent-abort-v1-v3-0-c1028917ac0d@gmail.com?part=3D16
