@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214665;
-	b=jIocawI4uUBvvn7/D6LOn4F2g/tlXc3xPo/QxDn+kuqIcix1seQP1eWxa1k+lIb132W4
-	 OlITBCx93OHnJ/NSiJbv02H3HuKZ2/6EMFG+oZviMh/wCGo0K5VpX49A+4ofM6dgDSvpc
-	 BvEQWOfgd+QaQ5U/Ob5y/N+dwIq0m17eSFA6DiCVJU1qzYIVEbGJHhRwXv/cyMewq7Tz8
-	 KPC4i32GUPZ0UCvr16Wtbk8Hru4dkiBmPuNbqfWSD/2D5N4ZzaV9zucq9wjKNQJ1YJtop
-	 VYHSUwOEXbXZHXB8HNcdIKzyZPDNhmRrtiXtzboGVHdE8G29VcVpZe7DaigsbGzo5fQ==
+	t=1797214666;
+	b=c+5GlNL09VJ1mTT0lfrLVOjx40/VeYbtAGRj28QTHlmfgj06DCFUSNEXAHFTlfEVEno8
+	 pqq7UTuMHVQ6vVmqF0E7a95T8tV1y5T3DlhYergGpo22u2MHQbk+6BA9oLNdhIEiajIwa
+	 ttJoiM3V28rSzaqI73Wo0Sc3QJ/BobV76XjCs0r4NzQnIsix7WMxTCar5yLs44Rm3rjdb
+	 BQ/KMIq+DaxyfDe6wENN9D/83/3jIX/GBagb+j6oTut04JVGYnrfQvcObcZ59oOSDJT/Y
+	 NqIErDH+PcZmxs3N8VylzyQaal2yN3/DSZ5Hvy/SNoUlcEUMc0wFzIn5/tt/mc3wfrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-	b=KiB2fPdUSD2PLF5xF+HIKsOsaujAfgVnmTw2LUMMP2C3axtb2Z/HKTBWFpGNwD25lmiN
-	 HuzubjJLLBza+ZYpz/RrFBsMmkbV67No1rnk/AB9qZTSzFvK6d3Mb+6u3o15x42xS3hmb
-	 /ltdwEMg+MLsjPFhLfOaoluOQMFlsaOIIJO0foZsKaw/IWxWsBV+5bDEAPTT5N8YPTcm+
-	 U/xP5HN5IURlp99DGzxg8PhNK0hL+J0feeNgyYGzuLy1qmWorUW1K0DslE+Pj8JiKgXy6
-	 7e5DQdvv5D4XzWaoyDV2N9M9deRhF47UzLf3YLvDD9xwB1+dUAiVrOj2PzWbCzcpcTQ==
+	bh=3GyLW84ZNcRjZeMYyNrpjUp4MYU5KZ770wdsQwb5X/0=;
+	b=IHPWwxSEnW9jV8Lm3h5Mt1aJWP+OzNJz+LTgC6q8fELkaNDmIKdGfnODCZMlTdkSNEUK
+	 VVgwhYfgTkV/q4iud/8Mz520DLUs06DnzMgKFEns5n+PYg2YE6g3Uky+nVp6Mgj8hb4nA
+	 aEwFhetAQWQboHF36XNNvEavA6SUUVBIZGo10svUyI6NvsBuCrrC4bJWHILka9xu/wbLW
+	 MOqplcyhM7gfV9izhlLEYB42nk+oKQMqLYCfVnecJTYyZTXU/1thcE/nCawftEYQ6WU8V
+	 YTbzRjVoPHXK5sA65Fhv6S1wf7SrVjAuP0BB0Gic8oGLdtBUb1g5NSjQ9dNJNIZTwQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSwNO9TH;
-	arc=none smtp.remote-ip=209.85.161.44
-Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N+h0g89M;
+	arc=none smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DEE60A6F45
-	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 02:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99DEE60A6F45
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE00E60A6F45
+	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 02:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE00E60A6F45
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSwNO9TH
-Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71b45386310so1615461eaf.3
-        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 18:17:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N+h0g89M
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-4a77761ff8aso1864251fac.2
+        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 18:17:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214664; x=1797819464; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797214665; x=1797819465; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-        b=KSwNO9THr2HdBwXdyCPyR2JxsowyAGlA2OUx4jDBTE48aPbGhUbxDwXXzMvUvraxyz
-         OtPP0ulKkCx6nbsLeyZJCRakU+P0dRJm9WFG1WDIYaUsREkBmXkOqDKvqqlhVOhRj67K
-         jp2lD8URp9wdtGuRnkTiXlULKfY2N6PLkBMulHi7pvwBQZBxMEMSn2yUNO4U9sr7wNxH
-         TPxC4wn+ue3WP/zdNStBRH9D3Ben4Ii632Ty2k2w1GnmAUVGrllH4cauYsreS5cKlf+c
-         8DCQTfUrk8x6Y4UmT9NUNwPFTijJP4V75dYik2NNrFyn2opEH6frdtWOh5FaqKmocNbZ
-         zUlg==
+        bh=3GyLW84ZNcRjZeMYyNrpjUp4MYU5KZ770wdsQwb5X/0=;
+        b=N+h0g89MHPfEKdG+Y2Zl0WWy8PKyYhTAnYRelPlR+wgk00hatrohIlsTvr9YjkbspP
+         gIM80iw+VbrAtkdN6WLJoyibwAMpu5kJkD+I/yo+ivDPEM/SUz0xTPnwpDIMulBdcSMc
+         XycEx8SEVkVIuweZJ8rXqM+anzhzG7s5/rd1yPuUN7JmW01dO00Af0DPfI2zWmkbXA7g
+         0OpaDxJa98/a3cWJBw593iZ4ukm9t+0nFQ/Qe+AeDZ2j36gvtISfy/WQmJKbGtx6bDcE
+         wlpKbapEKElDR6jwadtKWK9Yxu9IIzrL0khGUovS+ALiWkroWJMJsPOejUyaVYSEokfx
+         a58Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214664; x=1797819464;
+        d=1e100.net; s=20260707; t=1797214665; x=1797819465;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-        b=mT1WWIzbrbp2fAWSM9SqNHQ6DQdiErKNSDEmuLi2NaWN70gbI5RJqXIkkXOWSBFivh
-         mVBNaWt2rpYxku249YR8mbdp0/txtI8fZU7TMGSIUqbLhFaF1XUd3bvJUWR4HYqhv/xN
-         tWBK+qyPfoyklMUhuA0YuR2r1gFlShUsVc6ovcvKOH/kHU7c7CnkMRuf3kxBAOqlqaTd
-         3uhJAXtq4oV5WJxXUqGaNXyT0nmcLlGV0KWI4LjQKMfbyiFhTedNZEzvy3aC7UrXI8nB
-         tdwHpaCALW2GVC9I+ePRHeRj/tmvudxA7lF8rGTBdvxLq4OpEz3GIT5i/9Y+L3Fu0qBH
-         xF1w==
-X-Gm-Message-State: APuU4Z9WOfq0Jbpj0HZ6aZNw04NaCy4bEVvKhm2Sd7IfLqq3TgIBN9Lj
-	ltWiSymsGhjA+MkzsZiZ3F/2YL16xXOeHEwqtCGEBC/bt8pVZrSQ04OS
-X-Gm-Gg: AZFdTZeZv5uhbSRkxhqUg6cTWPoXpfjoumRNNvJjaqVo/9Z1LGrs/WwKtEhNHwmbwxX
-	0ReHBDWYSzjNhksKnEiP8ZrQtc7NdF+8uQKSgrPOeqzRxlMvSkZy+yw/HJk+piOx0XWv/iXzriJ
-	5WNvfDw/RFLCB7Ekt1E63wnoRmMr5Dy1PwrS1NfqIZsY5L2CO47O1P93b2UZIBP3ujUf621dLTF
-	yK/so1ACu5ET8aDSYTF6YcLKyx5D7W9syXSbrZ6lUi3x/uS+VbZ9UY2YuUql8yAjZlG9alXJRBP
-	nSfcdPfVYvMBRVbpTRn/g3RgfuyS4dBFMuMcWWW1fwiYJxPllQ91KZTpoKnCta37RWP9F4mYHSq
-	jsgW+wvtvIeURcOi4GpFbg+1UTkY1JD6Oq1JVqpBOenbTNRL1tiVe1G3OBE9u9VPDtX/pnShLG8
-	PA1oNtdUoEXpV1yCWOea/WCLvuwBdXEtOyqLUmoNK0DfJhdY65+1iwMHw9YIGFj4DaeiqMCDCg6
-	9kyNZcAhpM7RIds0enlK0hajOomoa1eJSqPdQFRWcjpF3NBN7omS+dnf8JrpF11ITgmQxhpgKJ4
-	c+/JrzKHLj5KpyJn/RbdS7ljSRviMa58LLub1TOowUbfzflRqbtxUwHx/1JLh48AnITd1wwAVCz
-	bdF1HQpknL/vDOdhPgbn8wWe6cQOpYz24AT4Bw1RXe6Ov6CXFDHioB4mnRjyLhgKjDOyijfXhJp
-	O4W9PR4Ya+nhI41VqR8RyVtEqmQirq7lzT8E0uSBxARe7qpLbQ/CslF6nsY2aJpLD9qXJ+0RKS+
-	A0=
-X-Received: by 2002:a05:6820:2016:b0:71b:7deb:6531 with SMTP id 006d021491bc7-71c623939famr5296834eaf.22.1797214663706;
-        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
+        bh=3GyLW84ZNcRjZeMYyNrpjUp4MYU5KZ770wdsQwb5X/0=;
+        b=04IuoqJIUV/Ae4W9FAMITkK6BeEP9bJrX0S4g9GoumpWN09fvMYGcl6VadQ0+x6ql5
+         j/G+6ztC2YICz4bYERVYPpcjGFnPcPST8IYpibWpqLtEn3bnZjF3wgt5rrk/lkOfgLI0
+         uPr2mvQkfz8U/4kC/ZL13cSI13/7/vqiIaT0bffnbnICBkFBV33NrVVSwVQM5hgRJ1iA
+         asVjpkqiXlR8ebShUmBNTOROyxOxXJ7CgG4oBGKYv1pEflZFuULtBJI61aGgpgZ3qHYw
+         SdqokWWyx7YVQbx4446+d04bM51MgQQ1Fnt8CmMowIb9r55EgQZuBuIe9ANwo/6mGXLB
+         zahw==
+X-Gm-Message-State: AB4q+uEQfyKgrHbphtXtJXPGQAqGm7YcMXE17w8ZOhlYPVjYwMNLWDI3
+	2DGPc8uy2SgiwauLS6jzAXsEhZUQDE3/7DupQNKM+pDqXqCkStO2M+au
+X-Gm-Gg: AZFdTZfuogyZnfCgpMomeZzYW5CX0vRR0Ft8f/E2XT7TDte8KUMbeZMPqp1SMosbN+t
+	IhdQv1/hzYFooTMW5RgXgoPatn/3tsNJJX9Uy/t2TdA0Kha56NhLgmPOB3T7kMwOd8HA/RR+ukR
+	zJ+lkpoc7yOXjSP/6Q5iYPFoMsE2hiD+K4YQ8sitUaYSWijVC3OxkbGlzo0shdZlolT3z8haI3e
+	zhXvmjV60fmJVn4/WSiC4ByoEBGBfLLGp9Oc4Qm22LxoZEuC2ta+ugaSGyUN85jMaJHJ7QlVmh+
+	xKC9F9sIB0duORD3ZJktOx9idYk02gwdNoBCLEKsxmHYvCjcQwsjQTpvYhDJJC3ZsNNp0L/f8R1
+	VtgTXMPRukbTTO0cIxlHVVZZC0tz2eykwzxV8ZcgnMn0Qp7cMp+ThtB7qwgSdy2hNvjp297hktx
+	4wR5j1NXCm/HcZgCiYmRhPdm5YgbBj4eZw9ttI+QCMWmVYpKfIQh7pYFXbNwl739gYUL0LPkNnd
+	DubC9xHl4OqmFRh6pEmKnxK3Piw+ioVnIAmUrmUe33yh+EHsWQlujCR9HWDrMH4YS3ATIRc4zyN
+	1lS3k2eE4O385MPRPY1xKLxXryHJs9NtOFt6JvgyokpLXPN/WeJTOtpjmZEtqFgWgjaQUiLuX8r
+	g/Imbi2YvjRTlQYZA0AW2C+bUKpSi3FGqQNxnXiYl0B0w9pK0rgab+DkNyDXHsEtLFbpV51oVEo
+	oGy66VifarSWeUbLA2msqj/DznC03ELvJDW91e1VpjQ50jpM4VZo0Skh2TRjlu4w92Sajy2jaOJ
+	uI=
+X-Received: by 2002:a05:6871:8782:b0:475:e066:770e with SMTP id 586e51a60fabf-4fef21ca31amr4889118fac.21.1797214664896;
+        Sun, 13 Dec 2026 18:17:44 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.42
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
+        Sun, 13 Dec 2026 18:17:44 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:12 -0700
-Subject: [PATCH v3 13/19] i2c: rk3x: Restore dividers only for a prepared
- clock increase
+Date: Sun, 13 Dec 2026 19:17:13 -0700
+Subject: [PATCH v3 14/19] notifier: Add an SRCU call for events that cannot
+ be vetoed
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,101 +96,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-13-c1028917ac0d@gmail.com>
+Message-Id: <20261213-submit-clk-parent-abort-v1-v3-14-c1028917ac0d@gmail.com>
 References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
 In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
- Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
- linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
+ James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-When a clock rate increase is vetoed before the controller programs
-its dividers, ABORT still enables the peripheral clock and rewrites
-the tuning and divider registers. An earlier notifier may have vetoed
-the change, or this driver may have rejected the proposed timings.
+If a clock notifier returns an error on completion, the SRCU walk
+stops before later subscribers can release locks or restore their
+hardware. Only the preparation phase of a clock change can be vetoed.
 
-Record the change only after validating the timings and before
-programming the new dividers. Restore the old settings only for its
-matching ABORT. Keep an enclosing change's dividers in place across
-nested notifications.
+Add srcu_notifier_call_chain_all() for events where the caller must
+ignore callback return values. Share the existing notifier traversal
+so both forms use the same locking, callback checks and tracepoints.
+Keep the stopping rule for all existing interfaces.
 
-Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
-Cc: Andi Shyti <andi.shyti@kernel.org>
-Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Doug Anderson <dianders@chromium.org>
-Cc: Max Schwarz <max.schwarz@online.de>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/i2c/busses/i2c-rk3x.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ include/linux/notifier.h |  2 ++
+ kernel/notifier.c        | 38 +++++++++++++++++++++++++++++++++-----
+ 2 files changed, 35 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
-index 9ec3beced9f9..7adeba691168 100644
---- a/drivers/i2c/busses/i2c-rk3x.c
-+++ b/drivers/i2c/busses/i2c-rk3x.c
-@@ -179,6 +179,7 @@ struct rk3x_i2c_soc_data {
-  * @clk: function clk for rk3399 or function & Bus clks for others
-  * @pclk: Bus clk for rk3399
-  * @clk_rate_nb: i2c clk rate change notify
-+ * @clk_guard: clock change that installed temporary dividers
-  * @irq: irq number
-  * @t: I2C known timing information
-  * @lock: spinlock for the i2c bus
-@@ -202,6 +203,7 @@ struct rk3x_i2c {
- 	struct clk *clk;
- 	struct clk *pclk;
- 	struct notifier_block clk_rate_nb;
-+	struct clk_notifier_guard clk_guard;
- 	int irq;
+diff --git a/include/linux/notifier.h b/include/linux/notifier.h
+index 4eeae9741a6e..638bdba01bcb 100644
+--- a/include/linux/notifier.h
++++ b/include/linux/notifier.h
+@@ -181,6 +181,8 @@ extern int raw_notifier_call_chain(struct raw_notifier_head *nh,
+ 		unsigned long val, void *v);
+ extern int srcu_notifier_call_chain(struct srcu_notifier_head *nh,
+ 		unsigned long val, void *v);
++void srcu_notifier_call_chain_all(struct srcu_notifier_head *nh,
++				  unsigned long val, void *v);
  
- 	/* Settings */
-@@ -932,6 +934,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
+ extern int blocking_notifier_call_chain_robust(struct blocking_notifier_head *nh,
+ 		unsigned long val_up, unsigned long val_down, void *v);
+diff --git a/kernel/notifier.c b/kernel/notifier.c
+index 55fbd2be7407..f9a908116e2c 100644
+--- a/kernel/notifier.c
++++ b/kernel/notifier.c
+@@ -52,7 +52,7 @@ static int notifier_chain_unregister(struct notifier_block **nl,
+ }
  
- 	switch (event) {
- 	case PRE_RATE_CHANGE:
-+		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
-+			return NOTIFY_STOP;
+ /**
+- * notifier_call_chain - Informs the registered notifiers about an event.
++ * __notifier_call_chain - Informs the registered notifiers about an event.
+  *	@nl:		Pointer to head of the blocking notifier chain
+  *	@val:		Value passed unmodified to notifier function
+  *	@v:		Pointer passed unmodified to notifier function
+@@ -60,12 +60,13 @@ static int notifier_chain_unregister(struct notifier_block **nl,
+  *			value of this parameter is -1.
+  *	@nr_calls:	Records the number of notifications sent. Don't care
+  *			value of this field is NULL.
++ *	@stop_on_veto:	Stop the walk when a notifier sets NOTIFY_STOP_MASK.
+  *	Return:		notifier_call_chain returns the value returned by the
+  *			last notifier function called.
+  */
+-static int notifier_call_chain(struct notifier_block **nl,
+-			       unsigned long val, void *v,
+-			       int nr_to_call, int *nr_calls)
++static int __notifier_call_chain(struct notifier_block **nl,
++				 unsigned long val, void *v,
++				 int nr_to_call, int *nr_calls, bool stop_on_veto)
+ {
+ 	int ret = NOTIFY_DONE;
+ 	struct notifier_block *nb, *next_nb;
+@@ -88,13 +89,21 @@ static int notifier_call_chain(struct notifier_block **nl,
+ 		if (nr_calls)
+ 			(*nr_calls)++;
+ 
+-		if (ret & NOTIFY_STOP_MASK)
++		if (stop_on_veto && (ret & NOTIFY_STOP_MASK))
+ 			break;
+ 		nb = next_nb;
+ 		nr_to_call--;
+ 	}
+ 	return ret;
+ }
++NOKPROBE_SYMBOL(__notifier_call_chain);
 +
- 		/*
- 		 * Try the calculation (but don't store the result) ahead of
- 		 * time to see if we need to block the clock change.  Timings
-@@ -942,18 +947,24 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 			return NOTIFY_STOP;
++static int notifier_call_chain(struct notifier_block **nl,
++			       unsigned long val, void *v,
++			       int nr_to_call, int *nr_calls)
++{
++	return __notifier_call_chain(nl, val, v, nr_to_call, nr_calls, true);
++}
+ NOKPROBE_SYMBOL(notifier_call_chain);
  
- 		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
-+		if (ndata->new_rate > ndata->old_rate) {
-+			if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
-+				return NOTIFY_STOP;
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
-+		}
+ /**
+@@ -654,6 +663,25 @@ int srcu_notifier_call_chain(struct srcu_notifier_head *nh,
+ }
+ EXPORT_SYMBOL_GPL(srcu_notifier_call_chain);
  
- 		return NOTIFY_OK;
- 	case POST_RATE_CHANGE:
-+		clk_notifier_complete(&i2c->clk_guard, ndata);
-+		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
-+			return NOTIFY_OK;
++/**
++ * srcu_notifier_call_chain_all - Deliver an event to the entire SRCU chain
++ * @nh: notifier chain
++ * @val: event passed to each callback
++ * @v: data passed to each callback
++ *
++ * Use for completion events that cannot be vetoed. Ignore all return
++ * values, including NOTIFY_STOP_MASK, so every callback can clean up.
++ */
++void srcu_notifier_call_chain_all(struct srcu_notifier_head *nh,
++				  unsigned long val, void *v)
++{
++	int idx;
 +
- 		/* scale down */
- 		if (ndata->new_rate < ndata->old_rate)
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
- 		return NOTIFY_OK;
- 	case ABORT_RATE_CHANGE:
--		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
-+		if (clk_notifier_complete(&i2c->clk_guard, ndata))
- 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
- 		return NOTIFY_OK;
- 	default:
++	idx = srcu_read_lock(&nh->srcu);
++	__notifier_call_chain(&nh->head, val, v, -1, NULL, false);
++	srcu_read_unlock(&nh->srcu, idx);
++}
++
+ /**
+  *	srcu_init_notifier_head - Initialize an SRCU notifier head
+  *	@nh: Pointer to head of the srcu notifier chain
 
 -- 
 2.53.0
