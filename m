@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797243389;
-	b=p7fdXF5ZrT4oTNMIRbGNY+2QbQgnBWb2vCk8kFxbD/Rzu4yN3Ai9slm8BO5kAFd0PRT5
-	 xSfqovParuoI96VrHcqC9Z9YvCLxg9HTkLeXnjxFExPAaS2Dv3tIrQ97DN4z97YJfaHsw
-	 I80x9BmWYmhCJP/94cx92gC23gyjnuAt1CMQvIjTSl5ECZacj776d264FQi0GlxQIOuTM
-	 ftnBqj5oLV7zSccpTyzfCmZ5zkD1e6SQr19m9l48aXWb4BluQlCP5ju//yruFPR9b7pct
-	 k9rr3g/Vj6PlsA0wsP8mQumCG/dEtVDWOrZz+XABh4RxfUE05KndE9Exyf3pCRSoGWQ==
+	t=1797243390;
+	b=ihLUkqGNlHuJBLo7n+NScEvHKqh9yFrdBJWIMA0lMbOCBLYmLJ6K4oDKnjsCfwXQb6tp
+	 uSEbZtN5LZMlx0iuVyWUuwZOwBXVMKm4hx1FmhOZ3a8gVlc7mV4EL/Q0yryxRQRaFHu9I
+	 u3RQDoTNYUw321XCY3OMMi7vhmweiY9lNg0pB/ob+mM7btICV9EyJXH5VxKaWe71tF9aU
+	 IvWiiUActy0Af2FiMZGDuBIo+w7sLXIKzDeghnOqkTz6r8iAKekecvaqESQPgA8Ihe9eF
+	 4JhE18JEBYfcxSmY3pQGYo6NdF77xjn1YJBA38tYQ3HIh9ijQ5ehyNbgCxczKd+g+iA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243390;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZdZ8eHkfSbODGtURJ/dcLlUijkDKNc4ICwSEO1owcXM=;
-	b=ouZebV6d8XdH8JgH6uTfqJyMqZG+lRHjJJ9bMQWjLXHc0XDmQAVvbrHuAsBNFKKFHz0i
-	 q+05xSw0uADCbN/VfowoUyzLAmCr2Rec3Wd6XaRJflKMBWz47+0i8n2ciroVuSESIqkbQ
-	 K3Ncm2kS0P/aLgfhHu5mPf63qZqd+idn6PFpUa3u/qZBC7Bht34TMh7QvJ1qDjOwzs7Md
-	 Vb6+fqYLSuZzP8RKyQcBUwghSvph/qx2WDC17FsN7ibhCiGiGX5S3PgyV9XapPKnrRut6
-	 qbBoEsudqvtLsFicEiI08ORItz/j85yP8xxLy/OsfwpuIBY33NDfxAaXLFIkohDifRw==
+	bh=n57oiTFeFKiWcGKvjM8NZUKx6h7g40pPed/1JkHRhr4=;
+	b=M9SQiHksduCWZW3bLOfgfCWu2/HyosBBStVp4TDQz+OUdDuzi1AMQL/UoSKjP3wchWkW
+	 xL0kq5PPPTVBio2RyouzszLfHUI8BSjmkb4fWIxOWM40J43QHuKAd6zjpONoMHTPnOnvZ
+	 bz5OOt4VG/wN2TcROG5/8h4NfYfvQO40sh0QYJzF3vwCVVbWXnLa7sjps84cV5YvjjKRx
+	 sc9aGXf52T/Al2QXsE1hBg6WLs6dTPHM8/0Db7JGSwm3uoRf+1v2PBoTg7pBCAuJtKuKQ
+	 /6BAVCkj0e+SQdgC1lDZDrsrDxaQPF1eIc3rcyLrYvng3zlho0EyOGjzZ+42+or6iBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvoZCOS8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBgk5ssr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4574606A32D;
-	Mon, 14 Dec 2026 10:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E9B606A336;
+	Mon, 14 Dec 2026 10:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvoZCOS8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBgk5ssr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797243389;
-	b=0JGhQRm/QfcbURdI6iNuxZrQ/tHeOCt5T+4IyJvHI0G3n6DxvWJpCvBUc3ayvzXS1fw1
-	 K80C0ymhP7KB7gerFMypEGUIBlNTiKl3tbAaUj2ha7llTUx1xgtxmHqb9wVb8IIJp6DHK
-	 YVs4eatKTnUT/H8pbwouqvq1K2ajBGzkqXYmRPxwbjMgZ/D98zUlwv+gkz4cw5KfH9qXS
-	 OS8WrsxRDu746lqW+jdw7TmiYs0asC6DlUc+yx5KVIuL3beG7hZgDCCNKHOT4Ihq96O7K
-	 ZCr5Ptemq3gH2mHBQaMNbfPg5RWqk9mXkEuZsQnv7aoGGsMErp2Ifj/DgkxDzTmwg0A==
+	b=aA/Rl2z2u/46f1KkLHfYLyGA20a4I47cC1kycZMUD6DemyZmzV6XIcAjK0jAWrJLIGqW
+	 pKDH1brD+ug+veKzTOynHz1x8YX/qmncCVlf/XbpUmuOZxWV8qaG/ygrnbj/lz6W5tIp7
+	 REscXM9Gbx5S5r0pFooAcI8SPTRgXJjgIAHtuOe/Fykm1ChDtUGYuVtJy2WoFU33v+PaB
+	 Rau10lO3Fej5RpFh99FDeTLlVJZW5sBzJsTECcqhmTH6DdTSoZt0HZByZMlWe0nkNaJgu
+	 8cAmMFuNlumJsX+NOvGAkTeOT5qTMgqe64mi0nXft9yL24Oo+N9wazYhSceJnX6g/qw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797243389;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZdZ8eHkfSbODGtURJ/dcLlUijkDKNc4ICwSEO1owcXM=;
-	b=yWqqTnqfglO23Q/q3K8A41mexpVVpps9c0zW1SsWXLk7II+5VZNQc4ujs46Fx+KeBRZY
-	 ROsRIhIoqJkXckGqm5vXNrtCLdke9D5tfUIRJXAelieStzOUTm9+cVRrRgpZ7fiya3uYa
-	 u/19rTPrLseLN+ygCYTUWkx6dXRCo0/xZMN5YdrP5CbgBhBb+8eyktPSij3hCY5MZ3Xux
-	 7rLXps+TqExpQCUhFT/5UBDoVzIdcnZ779sDiwGUYmdhp+Z2/hfpSwAtFAZ1LYxDnshSA
-	 0XTpODhnZNBZSNTKvKY05jcKyUs4yr/gjzbHqTz0AqOMOWpEw5CedjxK69oNL7FyrqA==
+	bh=n57oiTFeFKiWcGKvjM8NZUKx6h7g40pPed/1JkHRhr4=;
+	b=t7CnH/jYs5g7KFpZslpnc8iQk8LZeEovVo3fS9Af6J4TwzvWqxkaQ25Jo0WeJ59LpbCb
+	 xHd5G4LrJh8AqnLozbnFJn4fL8S42Ma5snmAse4hf7l299t4kaFdIbHNuZcUIingwLegl
+	 DYRcj/cDJYYc6n8Zw+zLiExTkqYDeMMgmx+99oRwRCWC4/35qmCR0lWpvw+h14e5owbA8
+	 gpsNsha2Hapv2t4o3xiOumUUvzJ4hjUL7a0pCF4ie0fA8pNwKHcXd9hm9a0UPJY6scBR6
+	 anF36UCNNxnzuW3xy033Xc1WoRRnCWuGUbHn2j14/eep2y/kATFlapWfObK4N0EZetA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ED1C21F0156F;
-	Mon, 14 Dec 2026 10:16:28 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 27C3E1F01564;
+	Mon, 14 Dec 2026 10:16:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797243389;
-	bh=ZdZ8eHkfSbODGtURJ/dcLlUijkDKNc4ICwSEO1owcXM=;
+	bh=n57oiTFeFKiWcGKvjM8NZUKx6h7g40pPed/1JkHRhr4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DvoZCOS8CQH5kd5qEXXzRnKwpQbBRPc6vwauSVUdXZNKss1TdkoL3XHsFQi9dhwO6
-	 Iut4FqO1WA4mmex9PHnQHXF6TlBm0LXVPcLJJJ/aoRuQQaUSG8BpmwKS2NjzmIa3bk
-	 QYTfzJ5BesQqnqswVtuP9vu8xP/52heMm7bNMwct+xjMja4VbmEMCUz7/DeAYJmL90
-	 J4YrYRUVucqi37r+BwJj7L8m4CwsoBUAAw1+ieIyA/Ca1vqQyy4QPK368HXWTJyU0I
-	 QK4JquxgDgG6+hs1vfsIBJg8Rl90HXH8PgBpRNPVVbVtnAf2It1H3epXtYBh7NHxG7
-	 r9TySJ6UO3o6A==
+	b=EBgk5ssrnzNXNmlAo4iscCJwAOqPRA3b5s90nYe3PmcNdMcUB7hqRyL1ZTjbGGjkP
+	 HX63nGTbI/CVo1gwlk1Rn3BRpy7AsXOjk7468CgCO2zdFj8J6hCx2Btse/lguRx/BA
+	 IedRfUCOZNhQ/5HSNq0luQesI41z/suXJqeOvrYFE66d6pnrhjtGBcz7ZVKe8SCEra
+	 55Stpn1AyFVsYitiYAG14xq41UnWd3A8Oab2/Cwq/ag5tgzfikhclRyVD8B1VYK1Cv
+	 QaB+6F5cL0Xt5WdrIknIHzFeElduu37AHqKmmgmnuR5TFAB3FA9WUHDZC/Z0bQpBKM
+	 7AqdnuK3nFOVQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B5C153AFC;
+	by lkml.kernel.org (Postfix) with ESMTP id A94BD53B01;
 	Mon, 14 Dec 2026 10:16:28 +0000 (UTC)
 From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 18:16:24 +0800
-Subject: [PATCH v4 1/2] Revert "clk: qcom: dispcc-sm8550: do not park the
- MDP RCG at probe"
+Date: Mon, 14 Dec 2026 18:16:25 +0800
+Subject: [PATCH v4 2/2] clk: qcom: clk-rcg2: quiet the init-time
+ force-enable timeout
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-rcg-v4-v4-1-6cb064cb7c16@163.com>
+Message-Id: <20261214-b4-rcg-v4-v4-2-6cb064cb7c16@163.com>
 References: <20261214-b4-rcg-v4-v4-0-6cb064cb7c16@163.com>
 In-Reply-To: <20261214-b4-rcg-v4-v4-0-6cb064cb7c16@163.com>
 To: sboyd@kernel.org, andersson@kernel.org
@@ -92,11 +92,11 @@ Cc: jbrunet+clk@baylibre.com, linux-clk@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, abelvesa@kernel.org, bmasney+clk@redhat.com, 
  Yong Zhang <zy349931@163.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797243386; l=1318;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797243386; l=3454;
  i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=l1MRVpJK1ZMwE0eCyrqcCK7kOiF3zEhBOXU1DwdPt5o=;
- b=IrvDtqO8dHbcVXjgp/GUr+44nXAZZtalfSIXkcqkLDNPfuf2QcF+xl2Id3f6TkTO9bh4qKq0f
- v8B/RKpIrUFD/jt3G9FSLBRMFzIN+7NRYcHjq1qqfTep/u+sjOrBOwF
+ bh=NphSG2+YlGXnyydb7tdMGq/Ssk1fZRbDuLZXNqlMt1I=;
+ b=H54TczBZPU2QGYOGEOOG7X3OStFsn82LmY5Ulq1lTnaj3FwDVAcK7YHuFRaUz2stsGbQkMcH2
+ +qk0ea18uENAUTAm82nS+yrsSgXCg0inxVuLkAGf2xkRn+bP/bJKWY4
 X-Developer-Key: i=zy349931@163.com; a=ed25519;
  pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
 X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
@@ -107,37 +107,103 @@ Content-Transfer-Encoding: 7bit
 
 From: Yong Zhang <zy349931@163.com>
 
-This reverts commit db2fdc637d820c3fcd161c1b899aecdf2d8cf218.
+clk_rcg2_shared_init() parks a shared RCG on the always-on safe source.
+The force-enable is set before the RCG is switched away from its previous
+parent, so if that parent is not running at registration, the force-enable
+times out and logs "RCG did not turn on" even though parking succeeds.
 
-The no_init_park variant leaves disp_cc_mdss_mdp_clk_src running from
-disp_cc_pll0 while the clock is not marked enabled.  If the display
-driver probes after late_initcall_sync (for example with
-CONFIG_DRM_MSM=m), clk_disable_unused_subtree() disables and resets
-disp_cc_pll0; powering on mdss_gdsc later while the PLL is off can wedge
-the GDSC and make display probe fail.
+Only the init path is expected to hit this; runtime enable/disable and
+rate changes keep the error.  Pass a quiet flag to the force-enable
+helper and log the init timeout at debug level.
 
-Park the RCG on the always-on safe source again so the parent can be
-disabled safely.  The init-time timeout is handled separately.
-
-Fixes: db2fdc637d82 ("clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe")
+Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/clk/qcom/dispcc-sm8550.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/qcom/clk-rcg2.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
-index cae4643ad..030fc7ef1 100644
---- a/drivers/clk/qcom/dispcc-sm8550.c
-+++ b/drivers/clk/qcom/dispcc-sm8550.c
-@@ -622,7 +622,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
- 		.parent_data = disp_cc_parent_data_8,
- 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_8),
- 		.flags = CLK_SET_RATE_PARENT,
--		.ops = &clk_rcg2_shared_no_init_park_ops,
-+		.ops = &clk_rcg2_shared_ops,
- 	},
+diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
+index 9e3d7e5c8..316729dff 100644
+--- a/drivers/clk/qcom/clk-rcg2.c
++++ b/drivers/clk/qcom/clk-rcg2.c
+@@ -1312,7 +1312,7 @@ const struct clk_ops clk_gfx3d_ops = {
  };
+ EXPORT_SYMBOL_GPL(clk_gfx3d_ops);
  
+-static int clk_rcg2_set_force_enable(struct clk_hw *hw)
++static int clk_rcg2_set_force_enable(struct clk_hw *hw, bool quiet)
+ {
+ 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
+ 	const char *name = clk_hw_get_name(hw);
+@@ -1334,7 +1334,10 @@ static int clk_rcg2_set_force_enable(struct clk_hw *hw)
+ 		udelay(1);
+ 	}
+ 
+-	pr_err("%s: RCG did not turn on\n", name);
++	if (quiet)
++		pr_debug("%s: RCG did not turn on at init\n", name);
++	else
++		pr_err("%s: RCG did not turn on\n", name);
+ 	return -ETIMEDOUT;
+ }
+ 
+@@ -1352,7 +1355,7 @@ clk_rcg2_shared_force_enable_clear(struct clk_hw *hw, const struct freq_tbl *f)
+ 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
+ 	int ret;
+ 
+-	ret = clk_rcg2_set_force_enable(hw);
++	ret = clk_rcg2_set_force_enable(hw, false);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1427,7 +1430,7 @@ static int clk_rcg2_shared_enable(struct clk_hw *hw)
+ 	 * Set the update bit because required configuration has already
+ 	 * been written in clk_rcg2_shared_set_rate()
+ 	 */
+-	ret = clk_rcg2_set_force_enable(hw);
++	ret = clk_rcg2_set_force_enable(hw, false);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1443,7 +1446,7 @@ static int clk_rcg2_shared_enable(struct clk_hw *hw)
+ 	return clk_rcg2_clear_force_enable(hw);
+ }
+ 
+-static void clk_rcg2_shared_disable(struct clk_hw *hw)
++static void clk_rcg2_shared_disable_common(struct clk_hw *hw, bool quiet)
+ {
+ 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
+ 
+@@ -1461,7 +1464,7 @@ static void clk_rcg2_shared_disable(struct clk_hw *hw)
+ 	 * the safe source is always on while application processor subsystem
+ 	 * is online. Therefore, the RCG can safely switch its parent.
+ 	 */
+-	clk_rcg2_set_force_enable(hw);
++	clk_rcg2_set_force_enable(hw, quiet);
+ 
+ 	regmap_write(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
+ 		     rcg->safe_src_index << CFG_SRC_SEL_SHIFT);
+@@ -1509,6 +1512,11 @@ clk_rcg2_shared_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
+ 	return clk_rcg2_recalc_rate(hw, parent_rate);
+ }
+ 
++static void clk_rcg2_shared_disable(struct clk_hw *hw)
++{
++	clk_rcg2_shared_disable_common(hw, false);
++}
++
+ static int clk_rcg2_shared_init(struct clk_hw *hw)
+ {
+ 	/*
+@@ -1535,7 +1543,7 @@ static int clk_rcg2_shared_init(struct clk_hw *hw)
+ 	 * can never get stuck on or off. This ensures the GDSC can't get
+ 	 * wedged.
+ 	 */
+-	clk_rcg2_shared_disable(hw);
++	clk_rcg2_shared_disable_common(hw, true);
+ 
+ 	return 0;
+ }
 
 -- 
 2.56.1
