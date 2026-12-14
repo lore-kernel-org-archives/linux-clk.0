@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217844;
-	b=1t7OcxK6P7Kz6bNHTnmlCZqFKGiU+tj0z+GU8moZXRBsWWExffca1XBw5bcxnkPdcbbN
-	 6gdaBfU5HUD//w7oDAlxQHpTRTyU0Hb6BgWGRi07Xgm2Shu3y4sc4ktgmvAZY6RqTO6ZP
-	 ylHuQsyR1DyiWk8P/J6qJXQYnWU+cxeygoQHznZ5LgNX7rW/DUO53X9452i8DqVpe+Xro
-	 Y+pZ6PSxggfQbU6hpwiZbkwJ1EQeJyurRqCC0guHnVyricA+S3pPeD9PSROj0DfsEhS9y
-	 PqqW9OosAvI+noNW+PLlge5h2U1/0tcqmgnSGRU6hUJQv89T0Y38Y/pzJG7LHiO6WuA==
+	t=1797220113;
+	b=ciuDBeunalhroH7Lu/xfM6BFGq3lcfwUku+2ljdvOpVS6rYdb/pnK/o2Je6/ZOKM7avC
+	 FjebVkZP5AbAbEjDtDiyjkBtgeOJit2Gm6h4GJ5XBXJfOVSNNQHgC2NM8Dx2Ew3+pwMiZ
+	 fTAU3JCWm//70GqXw95bQvYQXt5rYmOE8IR6bK5l8RW7yB3Eu9hoxk+VOSIu0phtzOxoS
+	 9NFroj8agsAhD6Qx6xYtAQ1LBbVs88DZU2To1x96y1X+4dSOoDzoM/Kc+x/WouiE9Kljs
+	 0EqR+VeXIuzeeYmIYd3ePpCV3BOYX2xAjaVKuuPctX2YT5ThFZq9l6RxoMV/qtM0DlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217844;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=lsowGkxk5kgagF6M63mJC5cPDh39oJBE5lFEVoDB+tM=;
-	b=1LfSGXNVdsAEv2RqvbX/oIObN8zBlQPYrq3i/TuR8ZoaENqlFtU3av/X+wmSu/wSUbkS
-	 UANu/QkJFfRRBhtSTTrmp2IcH3sIlMO1jkOJaEaTIEcLbgyK+R/qpsyz/wsPSdPk/eqDM
-	 vqHwtDxWvwGVzEem0v2FHjsgJGr3q0Q9xaFJZm+JhyesIP5SOuzko5muwIypo33t+ekii
-	 ZRlzUJ4SFJ+6KTz5Jd6zNw9wXDA4Lb7KTlM+xbZ8FY8qJiPUpD4EGHPyRltT9KWDOdnIA
-	 VXszHcL/o7mxL7ckeux8va+4nlUQpZLiWeJ2nnmG4ItlFfT3u52rUAXxwiuBNAyBRcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220113;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lByVjveOql5v5SG6dgtPGuF5jc9Bw5ISSU09Ie6KEA8=;
+	b=Hf/CNsa+UnLSR075lPnpc+VDsqtPXxjNFrRVB231uVVsAWgFTz47K78jqfX7UOlbl62T
+	 r7HLV6+lIDvyf4il+kixsE6qoYFa+ovzqIm8DOZIutRmM9oeG2OTpjDy//qb9rO/7YHq+
+	 x0DyT5f3PcsPBGy89rTYEVXM07PCokdfV2OCFkom8SlHBxgzkPeWntx74xYACiq+Dljcu
+	 UoE6cGsqqTDuPdadeAyldFsWdqCkr8Ui2u/sMSJu2OZ6EjThBC1rNjsmYUQ3GVp62K3db
+	 hU18i7Vjz+3yEXTASlI3xiAKHADxzZqLma5JEqSuPpGH1uHa8YpICIjWip7JZcb2xiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJWdhPrJ;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBF2vXUB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEFF606A31D
-	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 03:10:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DEFF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1259606A31D;
+	Mon, 14 Dec 2026 03:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJWdhPrJ
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1920244a91.1
-        for <linux-clk@vger.kernel.org>; Sun, 13 Dec 2026 19:10:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797217843; x=1797822643; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lsowGkxk5kgagF6M63mJC5cPDh39oJBE5lFEVoDB+tM=;
-        b=VJWdhPrJCJMgvvUBzUrBCi4VRScTAMXLCYUgjxhFoIkQ7KPrZsh8i4/CmhgNgLUFad
-         SgOHulTPf8+HH6OR35mCg2zrdSYTe7qJKb896X6dfmc3RncvWzyYGPRKYpeXdgzbm8ql
-         Am8aIG/K0AAIU0gbg8H7crn7+gpgPANucI1LnjGn4rQ/7TrKL+PoI+j0grdjBsmpSLa0
-         Tyu0YPSCc7Fb5Q8ZZV4h0Ti6ycxxHsV06FujIG8gpQBWqhpmTU33KyZ0SRYswHulZoD5
-         j9mEvy0DKTQKsKTXv8LWBcJ6rrsa3mueY4Eavw0bmI3SVrU0xgZKr9025UyJ8XfcFUPV
-         W79Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217843; x=1797822643;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lsowGkxk5kgagF6M63mJC5cPDh39oJBE5lFEVoDB+tM=;
-        b=L+XiESESF8Q9FR66h9SaF5rcA/xSIJIubmUNpqKZlKxuPQe4yjeDkjQnDlRWh2KTQv
-         zhTRP7sjMqQWdWG4lot4zdG+GylysMRpAb0Id38oFXJIF4FK02Ql7160yYs1hOQ5/jTO
-         0rskD1007zSaxKLE5MbcWYfnUmE5PQi8cLIJDiAyyA6gyZSkMrlNjIxQdVBBn8wg5joU
-         nMbOmnyf65EVlDgujhCZxRAVYmc6JMBxhMDVQt7BOsDG5RaOTVVEfGoMNkezh2DH9qbe
-         AW2WAcdDR7LGzT0K1CoD2APDrQ2GTrD2sKl8s+LPIfUcv5rYb2OVvxAeuSruSJJqLCa4
-         /UXg==
-X-Gm-Message-State: AB4q+uF3e9+6wLfx2AtrbXiuSrpq/pMnl7iPlOLctfg5vB0i5ATFcvqD
-	qbLa9SoP8oUGi0o+DRboq3GESEaTYQ7x7S84n4uHzNKysWUBgTXaEWj9
-X-Gm-Gg: AZFdTZf7xuzqWLdi6FlsZLIyYnq20XoDgcrF/8q2h+q7DCB55kbGEc815KwyT5MRy23
-	Z4UP0lo/v4s6mfRvlQSO29T/81bh6zYZH62pMCTB2j9UphUlV/2oJRVzdwNI31VdvERoVhO5NuA
-	LSA52K/HdDe/tqJ+UkEaNCC3E93PfgrG82NQkmZKfsP6RHy+/8D5wzUREeLRMK/OfCGbtrSKnpt
-	e/rtrBSujtU7sKoqwekhuJ4SU/pPAzgRxjSurmXfbhfYFmrOMWRf1oM2m/3alavAOHoS1RMuHo1
-	q/9ebjd8/PpKmZzMFMyE+u+PLjPldEv1TvmqW4A1hfNTi7abrQCubakpMrvY2CjkHqmm+VzROjX
-	eaPO1oZn9T3GxBSPFuf0QGirCBMvBy7HCftyRECQgpS+h/k9gpLIdj/teiOjHQOiySZK6noDF52
-	G9ARRjgoudDYq4cl3ZhUdize/efuMZc/Lnjnzvkr1AChBLBvMvNMLIrBs1JSoMX/qTUqKq1XQIY
-	MvV/PKD4RHrKy45tRpaMba+vBBjh0wltov1+XONE7o8mMeE9u+rIhEPeGv5I9JzJnkN6easiA+w
-	5uwyeMfsvpbcZTIx5Jg2K2bHnYSSOMpf/fepv4qbGVi7XXSZMmPZfmI8WgxyN/kpXd1S9yXzPDc
-	iUvqQGW3qnCAoAy3H7c03OWFvfKpArtNJt6T6YhuNT9OwDRT1URXmMq/e9NznFS1R7cvq95OpWt
-	iGi7HaXCFkEt4InxLV+nK7OB8xlGJgxs4Ot8nDvI/ytm+aO+3uDNRu2v7ZBKQ=
-X-Received: by 2002:a17:90a:d888:b0:3ac:ffb8:183b with SMTP id 98e67ed59e1d1-3b8ea026cadmr3439923a91.51.1797217843522;
-        Sun, 13 Dec 2026 19:10:43 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm14199587a91.2.2026.12.13.19.10.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:10:42 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBF2vXUB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8481F00936;
+	Mon, 14 Dec 2026 03:48:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797220113;
+	bh=lByVjveOql5v5SG6dgtPGuF5jc9Bw5ISSU09Ie6KEA8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mBF2vXUBKLtiF1Rjr5VIZpdKLnyaMzE/ogLTpFhFKWtFPyLu1bEwmac77QG3PN283
+	 aPReHfJg67DXW8qyICnziVxdmsgdS/BwLb8lyImqyFD+zWEf2FV+LTVxh+ezm/t/yC
+	 UE3Z9rwvzpMQUAQNuYVIMcGYBaLzyuGK/g3S2Q1QEGLL6ssipIXfqO76p1izE4nmTH
+	 ZCRI9DhqZtXPbd93rvFqyRVriZFUQw4mvG7dI8ZXGQxN2x8G/+sLTAk9q9UtJKFEkm
+	 oUuna4wF6qFNhvVSfZBjjFrJ6SEatVwrpuaUUlCAxzZ8o+GRomb+ooIm1XvAGsa45Y
+	 pn+AznbpICELQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Taniya Das <taniya.das@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Gabriel Fernandez <gabriel.fernandez@foss.st.com>,
-	Etienne Carriere <etienne.carriere@foss.st.com>
-Cc: linux-clk@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] clk: stm32mp1: use devm_clk_get_optional() for clock dependencies
-Date: Sun, 13 Dec 2026 19:10:35 -0800
-Message-ID: <20261214031035.956233-1-rosenp@gmail.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Sreeshankar K <sreeshankar0910@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Petr Vorel <pvorel@suse.cz>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
+Date: Sun, 13 Dec 2026 21:48:27 -0600
+Message-ID: <179722005695.1366814.4337619772375882019.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
+References: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -101,69 +84,28 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-get_clock_deps() looks each dependency up with of_clk_get_by_name(),
-then takes a managed reference with devm_clk_get(dev,
-__clk_get_name(clk)) and drops the first one. That second lookup uses
-the provider's clock name as the con_id instead of the clock-names
-entry.
 
-On boards using the secure RCC, the parents come from SCMI and must be
-named "ck_hse", "ck_hsi", ... for the RCC parent lookup to work, while
-clock-names are "hse", "hsi", ... The second lookup therefore always
-fails, the error pointer is silently stored, and the device ends up
-holding no reference at all. Nothing then stops the SCMI clock provider
-module from being unloaded while RCC clocks are parented to its clocks.
+On Sun, 06 Dec 2026 05:15:11 +0000, Sreeshankar K wrote:
+> This patchset introduces foundational upstream support for the Qualcomm SM7250
+> SoC (internally codenamed Lito).
+> 
+> SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+> octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+> and 6x Silver Cortex-A55) and Adreno 620 GPU.
+> 
+> [...]
 
-devm_clk_get_optional() does the lookup by clock-names, returns NULL
-for an absent clock, and keeps a managed reference, so use it instead.
-EPROBE_DEFER and real errors are still propagated. The devres entry
-holds the reference, so the clk_deps array that nothing ever read is
-dropped as well.
+Applied, thanks!
 
-Fixes: 21e743300dd0 ("clk: stm32mp1: new compatible for secure RCC support")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/clk/stm32/clk-stm32mp1.c | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/clk/stm32/clk-stm32mp1.c b/drivers/clk/stm32/clk-stm32mp1.c
-index 8c36f54a0e2b..2cfb1000e21f 100644
---- a/drivers/clk/stm32/clk-stm32mp1.c
-+++ b/drivers/clk/stm32/clk-stm32mp1.c
-@@ -2311,26 +2311,14 @@ static int get_clock_deps(struct device *dev)
- 	static const char * const clock_deps_name[] = {
- 		"hsi", "hse", "csi", "lsi", "lse",
- 	};
--	size_t deps_size = sizeof(struct clk *) * ARRAY_SIZE(clock_deps_name);
--	struct clk **clk_deps;
- 	int i;
- 
--	clk_deps = devm_kzalloc(dev, deps_size, GFP_KERNEL);
--	if (!clk_deps)
--		return -ENOMEM;
--
- 	for (i = 0; i < ARRAY_SIZE(clock_deps_name); i++) {
--		struct clk *clk = of_clk_get_by_name(dev_of_node(dev),
--						     clock_deps_name[i]);
--
--		if (IS_ERR(clk)) {
--			if (PTR_ERR(clk) != -EINVAL && PTR_ERR(clk) != -ENOENT)
--				return PTR_ERR(clk);
--		} else {
--			/* Device gets a reference count on the clock */
--			clk_deps[i] = devm_clk_get(dev, __clk_get_name(clk));
--			clk_put(clk);
--		}
-+		struct clk *clk;
-+
-+		clk = devm_clk_get_optional(dev, clock_deps_name[i]);
-+		if (IS_ERR(clk))
-+			return PTR_ERR(clk);
- 	}
- 
- 	return 0;
+[1/8] dt-bindings: clock: Add SM7250 global clock controller                                                                                                          ▕
+      commit: e0c8b7ba8cdac9cfd28a96139d2061d70c28726b
+[2/8] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+      commit: ed1e900a76e022c96be0cbd9254bec998db1fdd3
+
+Best regards,
 -- 
-2.56.1
-
+Bjorn Andersson <andersson@kernel.org>
