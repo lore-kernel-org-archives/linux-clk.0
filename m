@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255757;
-	b=Yq2xxIdhwOI9OhNocnXlpyRBs/7cFhbA10T5hUp9VGngmj3KNrdfwX7b+fkleF3ePxc4
-	 ygGrzcdXnkqPIVP6Gc5vGahQltqIV0iWm81cBBme40Dh/gdFSr2sxZ4VrSYEG5c77znN7
-	 ZEZaacnqXZ4rMPASlLQPZCNaWa0aPLX5m9Qld+QSo4+6q5Z8CancvCl4ikxzrYxVvD4kU
-	 sm5iqISaAIWfN3+y7Ccbk0Hz86jwBGmpUND0IUKuWx5JCyI3hpLnvkW+S6jW2TFLB1wj/
-	 EFxQCrFND7uZ8AKcUKQr7SdjcHyrg1Wqi/vJozhO7qF5MWii/lHr4hm/4Fd1EQHEfUg==
+	t=1797256879;
+	b=uBwf9IOZpxtHcG2iBc/Fi0R4Di6DDIkPiQ/z2jqRYi9zEeb50/VB+QNDuuooHJ7067MN
+	 shs4Qxia+E1Vy/WUQqnUhT7fCJh/400zuKU8AyRXQxdhk7/f1C3+hVsMOSxLCo/vkHdUv
+	 vYGTPHRTu4v2Bn0MsIWy2fl3H4F/a/GsqGB+rAR0Rko3lksARByZ8iX2AmJxUeRoq1KqZ
+	 MAHnwIj3chx9gRqG4lK0lBRjpuXGSeCxZ80iw/qr5KdlXXrvgl5VzkljbVaQloRJPI+oB
+	 6dDK6gjK00HI7r7Sq5VUZt9yvcowbWulYG+VnC+88BRW7X7gB3sWUHK6QYchGfre6+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255757;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=Fvw2/dN+XCP2h2bOkIr0QJqMJ29M80g+b4fyndL8qe8=;
-	b=D14RJAjfxcC1IzwKLUvTCM0YxbTYbcQZ+x4D1KLejp2I7DBHRhGIia7l0fY34sB+xZKY
-	 xZ9NXT7sPlxPfJ7l+66KHGcwndncVtzygw5CDme3a+m9jXO/7jiSAikaOggOjtux9qWcv
-	 IMBiETpEnn09ClljJZHCOmuIGCuH9Tk7OoHzCkK/LjI+sPwJ5Iy4jslKfHBz3cabg7qMN
-	 foVsSut44lGE3QXX7K2ttT++aSoLN/Ggk0qLEX57I2Po01mYOZZ9HshbMt+OUkjjv7KiU
-	 0wNSGREb/NBmV3WUomTwMUSpC512BZ/nLvWG0UV8kTB3EG8FhxTcgWjKrCiabRanyUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
+	b=svtxbMQDj5w35tUnW6J4fjoTSGIhiAlcIo7Pnn4Sul75m5BTUa8AJC69ANDVD2Z8vNd1
+	 z6zufufsD4at0m3LuBUmXmgENesvXgoGLxN5rLg2tknKR8L8VPEwYcn5oqL3aoeMCXmnO
+	 8OBiuCpijVww+yoAqu8b+eUb6ECqVSds0MvYEqyZrFF7+FgYuGC11qXhSl4Qa3mXN+n6H
+	 TellrDdSis/xrksqUegM978VPopSCZWCGK1x3JIVsuGI6avnaHH1YWOoLIDetJ6uGMJhH
+	 k0CJIWPmfyLV47iEMBxb3rF+R82dMt6qaPUFzbLDg9QTxDQnvBmkEmBttVTC6XxEphg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rim7d0z4;
-	arc=none smtp.remote-ip=95.215.58.148
-Received: from mta1.migadu.com (out-148.mta1.migadu.com [95.215.58.148])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOtdGjRM;
+	arc=none smtp.remote-ip=74.125.227.199
+Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5160606A327
-	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 13:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5160606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5BD606A329
+	for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 14:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D5BD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rim7d0z4
-X-Envelope-To: linux-clk@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mTUz67BOUkb9+e17El+ZALdvyon8rMdouOSwcyXzQ24=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797255754; v=1; x=1797860554;
- b=Rim7d0z4grdhtzC2mKfxrL+39LJ85ON1KRuLhN7TAUIrvwlDAduElPOW6zXyoYtySg5TIR8D
- vpCDTnwH1ErTSMRt/mYPkxLCl0dMWUzwUesZlo3VXRRJb68PrD00hImCol4gXPxYRjYWs8TNsEx
- vtgTw9zHVmhWb2KrtSMIVB9c=
-X-Envelope-To: linux-clk@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 32e2bc69c4ddedc1;
-	Mon, 14 Dec 2026 13:42:34 +0000
-X-Mizu-Trace-ID: 32e2bc69c4ddedc1
-X-Migadu-Flow: FLOW_OUT
-From: Peng Fan <peng.fan@linux.dev>
-Date: Mon, 14 Dec 2026 21:41:28 +0800
-Subject: [PATCH 10/10] clk: imx: imx7d: Remove SPDIF clk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOtdGjRM
+Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce1babedddaso432621a12.1
+        for <linux-clk@vger.kernel.org>; Mon, 14 Dec 2026 06:01:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797256878; x=1797861678; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
+        b=rOtdGjRMry/7+SkYIxegDHglhdW3K8Uj2HCIRVhLKSFIrkoDuRCN8XdHyw6Xo5lq4v
+         Scg8RYr85jObVq3UacTJ4EDlpPNDfnpr4cAnWSAO/J763TU5lFrmGxJP6SJIhAeW5d3F
+         OV2TiGG/oQ6aXA6AgqJMdQR+gkLgdIrZ2WVY9coi1fqeU92WUx1CT5MlK294CnKMIRLq
+         8glu4SuC8aA6jQyIu4K9Rj6tkQlGF8z2Lc8VSPSQzPCzLlG9W/bTIsDzYiR8AY0P8jxH
+         nOvfOwyBxUfuCDCV7yEwCDTC5Dc5ejDNSS7djukawIcL/OIiFGQGej2vUIZt+Iail4jP
+         kkLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797256878; x=1797861678;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
+        b=EwLXgp7RqEkVeq7vUjyXjwihO0V5OCS7dE3UVwN/iUyUrpKvzMG8nzVFgKkCTkuIlh
+         6CjWIYANu3EhA4wljDnp1mcCKg/BitH9cXJVoDAALmPW5M3EADMyKjlB2qbEcNPaDbRq
+         Ayns792AV0/+EcLqLGL4mzgtToFay87rM9jNguCjaKaLhXgfnru6YE+8lVuueMOEu9n3
+         DcBBeZjnP38rpxl+AwxaLHX5ZnuynYBJZ368o/YZZbpIVPYXiYbjQSQr6Vdg5il5IV1Y
+         yU49layZ41X8aNG8pbOSGT5DKzie3uBuGtUy7vGf8PvxydfvwuANNoD+2KXez7OHF2Vg
+         gj8g==
+X-Forwarded-Encrypted: i=1; AL+hErElT94Zv16N5TOcyVFLF/qUHHhvN0PJH3sxHowMyxeitdxyaiZpcrgNTe9ozMCZd9NEsHpIFKgafdQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvaYq4GYGb4vvtQwVtWDicoKTWPFXem/bTaoxKtJukhYNehmtQ
+	aHNMQGofdXrVnmTuOAwALsa0Ec9G4zHyK4tycnZ664ZSHZZ0FQUmL2+Z
+X-Gm-Gg: AZFdTZfFsqFmc3W/Qu58JwFTX3ci3zKEq6Q/INKvEAqOqlmkILkPoWInReObhSiV7e6
+	7EG8cOmETvlmxRfcWrAZFUa2mYftj2nKC54JG+KJQGm69VaujtIOFBsn8CbUQb/owoxSJ9ISOkD
+	NoDP1MNaZCqKlpMWh9jlytaapbEUc2InMeGIt+oMAssDTBTw7jLdpzxvDc0YpsVyIvqI7MvCec8
+	w+CN+2Dce6ggMJVsogeMlSdSddsBc1w7gTnBILnswF6DKPwCWyxpIW0aUYIPJ3LAE69ypU/NV57
+	SmjqQJQ+tk0db837HGYj5KWX9G15wCDQ5FfwGOgo28q2yNXGpwBTvcBvmq5v/DJ3umdjFoRT8YA
+	Mzxvhz3yhRx4lowK38FwX2Y6hIvtVejxXLjosJOos2aybWPxStridqxnYrKnUz1u9PTAhTM9bue
+	zvcYqj9DnBMZ47nfiMMbkkgAYRXv2maftLGDMnpCzOoLcyGlz6vs2N48u7sCO+sf17uqBDHWbKo
+	YfE8dHQT78A6cUMsnY9wp5Fot+pe2EGHfWDtyApzidweyOplcUZucghCvfBzL4o6GZrK3TPYoVc
+	nv0ojEXxF0lV5sguz/CNeO3KJX9PrLtjJ+RSNDIcgUGApXSF0us=
+X-Received: by 2002:a05:6a00:2e93:b0:8e1:3062:d2c2 with SMTP id d2e1a72fcca58-8e9e97178dbmr4532808b3a.27.1797256878237;
+        Mon, 14 Dec 2026 06:01:18 -0800 (PST)
+Received: from [0.0.0.0] ([129.126.71.118])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea451741d2sm3645516b3a.34.2026.12.14.06.01.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 06:01:17 -0800 (PST)
+Message-ID: <d0ae66b8-582b-4bfa-9e92-ef25d5e04cf2@gmail.com>
+Date: Mon, 14 Dec 2026 22:01:08 +0800
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,90 +90,106 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC/RFT v2 02/18] clk: meson: pll: add support for
+ fractional mode enable bit
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-2-e23b60e8a3d8@aliel.fr>
+From: Chuan Liu <chuan.liu686@gmail.com>
+In-Reply-To: <20261212-aml_pll_clock-v2-2-e23b60e8a3d8@aliel.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-imx-clk-improve-v1-10-847cca65b083@nxp.com>
-References: <20261214-imx-clk-improve-v1-0-847cca65b083@nxp.com>
-In-Reply-To: <20261214-imx-clk-improve-v1-0-847cca65b083@nxp.com>
-To: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>
-Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
-X-Mailer: b4 0.14.3
 
-From: Peng Fan <peng.fan@nxp.com>
+Hi Ronald,
 
-Per the i.MX7D Reference Manual, address offset 0xa680 is reserved and
-there is no SPDIF clock. There are no users of these clocks, so remove
-them, including the now-unused parent table.
+On 12/13/2026 4:44 AM, Ronald Claveau wrote:
+> Some Amlogic PLLs require an explicit enable bit to be set when the
+> fractional divider is used.
+> 
+> Add a new `frac_mode` parameter to `struct meson_clk_pll_data` and
+> update `meson_clk_pll_set_rate()` to set or clear it depending on
+> whether the calculated `frac` value is non-zero.
+> 
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> ---
+>   drivers/clk/meson/clk-pll.c | 3 +++
+>   drivers/clk/meson/clk-pll.h | 1 +
+>   2 files changed, 4 insertions(+)
+> 
+> diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
+> index c7ef84c8a23f..2caca36f7105 100644
+> --- a/drivers/clk/meson/clk-pll.c
+> +++ b/drivers/clk/meson/clk-pll.c
+> @@ -490,6 +490,9 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+>   	if (MESON_PARM_APPLICABLE(&pll->frac)) {
+>   		frac = __pll_params_with_frac(rate, parent_rate, m, pll);
+>   		meson_parm_write(clk->map, &pll->frac, frac);
+> +
+> +		if (MESON_PARM_APPLICABLE(&pll->frac_mode))
+> +			meson_parm_write(clk->map, &pll->frac_mode, !!frac);
 
-The IMX7D_SPDIF_* binding IDs are kept to preserve the DT ABI.
+For additional context:
+   1. On older Amlogic SoCs, DCO-based PLLs supporting fractional 
+division or Spread Spectrum (SS) typically have an explicit control bit 
+to enable the fractional functionality. Newer SoCs have generally moved 
+to VCO-based PLL designs, which do not have this control bit.
+   2. The frac_mode bit enables the fractional functionality, which is 
+needed in two scenarios:
+     - To achieve finer PLL output frequency resolution.
+     - To enable Spread Spectrum for EMI reduction, where the fractional 
+value is dynamically modulated.
 
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
----
- drivers/clk/imx/clk-imx7d.c | 9 ---------
- 1 file changed, 9 deletions(-)
+Since our PLL ops do not currently implement set_spread_spectrum() [0], 
+setting frac_mode based on whether frac is non-zero is sufficient for 
+the current implementation.
 
-diff --git a/drivers/clk/imx/clk-imx7d.c b/drivers/clk/imx/clk-imx7d.c
-index 7bccf13d76a1..637156582bb0 100644
---- a/drivers/clk/imx/clk-imx7d.c
-+++ b/drivers/clk/imx/clk-imx7d.c
-@@ -134,10 +134,6 @@ static const char *sai3_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
- 	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
- 	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_clk_3", };
- 
--static const char *spdif_sel[] = { "osc", "pll_sys_pfd2_135m_clk",
--	"pll_audio_post_div", "pll_dram_533m_clk", "pll_video_post_div",
--	"pll_sys_pfd4_clk", "pll_enet_125m_clk", "ext_3_clk", };
--
- static const char * const enet_ref_sel[] = {
- 	"osc", "pll_enet_125m_clk", "pll_enet_50m_clk",
- 	"pll_enet_25m_clk", "pll_sys_main_120m_clk", "pll_audio_post_div",
-@@ -436,7 +432,6 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
- 	hws[IMX7D_SAI1_ROOT_SRC] = imx_clk_hw_mux2_flags("sai1_src", base + 0xa500, 24, 3, sai1_2_sel, ARRAY_SIZE(sai1_2_sel), CLK_SET_PARENT_GATE);
- 	hws[IMX7D_SAI2_ROOT_SRC] = imx_clk_hw_mux2_flags("sai2_src", base + 0xa580, 24, 3, sai1_2_sel, ARRAY_SIZE(sai1_2_sel), CLK_SET_PARENT_GATE);
- 	hws[IMX7D_SAI3_ROOT_SRC] = imx_clk_hw_mux2_flags("sai3_src", base + 0xa600, 24, 3, sai3_sel, ARRAY_SIZE(sai3_sel), CLK_SET_PARENT_GATE);
--	hws[IMX7D_SPDIF_ROOT_SRC] = imx_clk_hw_mux2_flags("spdif_src", base + 0xa680, 24, 3, spdif_sel, ARRAY_SIZE(spdif_sel), CLK_SET_PARENT_GATE);
- 	hws[IMX7D_ENET1_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_ref_src", base + 0xa700, 24, 3, enet_ref_sel, ARRAY_SIZE(enet_ref_sel), CLK_SET_PARENT_GATE);
- 	hws[IMX7D_ENET1_TIME_ROOT_SRC] = imx_clk_hw_mux2_flags("enet1_time_src", base + 0xa780, 24, 3, enet_time_sel, ARRAY_SIZE(enet_time_sel), CLK_SET_PARENT_GATE);
- 	hws[IMX7D_ENET2_REF_ROOT_SRC] = imx_clk_hw_mux2_flags("enet2_ref_src", base + 0xa800, 24, 3, enet_ref_sel, ARRAY_SIZE(enet_ref_sel), CLK_SET_PARENT_GATE);
-@@ -507,7 +502,6 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
- 	hws[IMX7D_SAI1_ROOT_CG] = imx_clk_hw_gate3("sai1_cg", "sai1_src", base + 0xa500, 28);
- 	hws[IMX7D_SAI2_ROOT_CG] = imx_clk_hw_gate3("sai2_cg", "sai2_src", base + 0xa580, 28);
- 	hws[IMX7D_SAI3_ROOT_CG] = imx_clk_hw_gate3("sai3_cg", "sai3_src", base + 0xa600, 28);
--	hws[IMX7D_SPDIF_ROOT_CG] = imx_clk_hw_gate3("spdif_cg", "spdif_src", base + 0xa680, 28);
- 	hws[IMX7D_ENET1_REF_ROOT_CG] = imx_clk_hw_gate3("enet1_ref_cg", "enet1_ref_src", base + 0xa700, 28);
- 	hws[IMX7D_ENET1_TIME_ROOT_CG] = imx_clk_hw_gate3("enet1_time_cg", "enet1_time_src", base + 0xa780, 28);
- 	hws[IMX7D_ENET2_REF_ROOT_CG] = imx_clk_hw_gate3("enet2_ref_cg", "enet2_ref_src", base + 0xa800, 28);
-@@ -574,7 +568,6 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
- 	hws[IMX7D_SAI1_ROOT_PRE_DIV] = imx_clk_hw_divider2("sai1_pre_div", "sai1_cg", base + 0xa500, 16, 3);
- 	hws[IMX7D_SAI2_ROOT_PRE_DIV] = imx_clk_hw_divider2("sai2_pre_div", "sai2_cg", base + 0xa580, 16, 3);
- 	hws[IMX7D_SAI3_ROOT_PRE_DIV] = imx_clk_hw_divider2("sai3_pre_div", "sai3_cg", base + 0xa600, 16, 3);
--	hws[IMX7D_SPDIF_ROOT_PRE_DIV] = imx_clk_hw_divider2("spdif_pre_div", "spdif_cg", base + 0xa680, 16, 3);
- 	hws[IMX7D_ENET1_REF_ROOT_PRE_DIV] = imx_clk_hw_divider2("enet1_ref_pre_div", "enet1_ref_cg", base + 0xa700, 16, 3);
- 	hws[IMX7D_ENET1_TIME_ROOT_PRE_DIV] = imx_clk_hw_divider2("enet1_time_pre_div", "enet1_time_cg", base + 0xa780, 16, 3);
- 	hws[IMX7D_ENET2_REF_ROOT_PRE_DIV] = imx_clk_hw_divider2("enet2_ref_pre_div", "enet2_ref_cg", base + 0xa800, 16, 3);
-@@ -645,7 +638,6 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
- 	hws[IMX7D_SAI1_ROOT_DIV] = imx_clk_hw_divider2("sai1_post_div", "sai1_pre_div", base + 0xa500, 0, 6);
- 	hws[IMX7D_SAI2_ROOT_DIV] = imx_clk_hw_divider2("sai2_post_div", "sai2_pre_div", base + 0xa580, 0, 6);
- 	hws[IMX7D_SAI3_ROOT_DIV] = imx_clk_hw_divider2("sai3_post_div", "sai3_pre_div", base + 0xa600, 0, 6);
--	hws[IMX7D_SPDIF_ROOT_DIV] = imx_clk_hw_divider2("spdif_post_div", "spdif_pre_div", base + 0xa680, 0, 6);
- 	hws[IMX7D_ENET1_REF_ROOT_DIV] = imx_clk_hw_divider2("enet1_ref_post_div", "enet1_ref_pre_div", base + 0xa700, 0, 6);
- 	hws[IMX7D_ENET1_TIME_ROOT_DIV] = imx_clk_hw_divider2("enet1_time_post_div", "enet1_time_pre_div", base + 0xa780, 0, 6);
- 	hws[IMX7D_ENET2_REF_ROOT_DIV] = imx_clk_hw_divider2("enet2_ref_post_div", "enet2_ref_pre_div", base + 0xa800, 0, 6);
-@@ -728,7 +720,6 @@ static void __init imx7d_clocks_init(struct device_node *ccm_node)
- 	hws[IMX7D_SAI2_IPG_CLK]  = imx_clk_hw_gate2_shared2("sai2_ipg_clk",  "ipg_root_clk",  base + 0x48d0, 0, &share_count_sai2);
- 	hws[IMX7D_SAI3_ROOT_CLK] = imx_clk_hw_gate2_shared2("sai3_root_clk", "sai3_post_div", base + 0x48e0, 0, &share_count_sai3);
- 	hws[IMX7D_SAI3_IPG_CLK]  = imx_clk_hw_gate2_shared2("sai3_ipg_clk",  "ipg_root_clk",  base + 0x48e0, 0, &share_count_sai3);
--	hws[IMX7D_SPDIF_ROOT_CLK] = imx_clk_hw_gate4("spdif_root_clk", "spdif_post_div", base + 0x44d0, 0);
- 	hws[IMX7D_EIM_ROOT_CLK] = imx_clk_hw_gate4("eim_root_clk", "eim_post_div", base + 0x4160, 0);
- 	hws[IMX7D_NAND_RAWNAND_CLK] = imx_clk_hw_gate2_shared2("nand_rawnand_clk", "nand_root_clk", base + 0x4140, 0, &share_count_nand);
- 	hws[IMX7D_NAND_USDHC_BUS_RAWNAND_CLK] = imx_clk_hw_gate2_shared2("nand_usdhc_rawnand_clk", "nand_usdhc_root_clk", base + 0x4140, 0, &share_count_nand);
+However, once SS support is added, this logic will need to be extended 
+to account for the SS enable state as well. The condition would be 
+conceptually similar to:
+
+if (MESON_PARM_APPLICABLE(&pll->frac_mode) &&
+     (frac || (MESON_PARM_APPLICABLE(&pll->ss_en) &&
+               meson_parm_read(clk->map, &pll->ss_en))))
+         meson_parm_write(clk->map, &pll->frac_mode, 1);
+
+In other words, frac_mode must remain enabled when either fractional 
+division is in use or SS is enabled.
+
+[1] 
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/clk-provider.h#L293
+
+>   	}
+>   
+>   	/* If the pll is stopped, bail out now */
+> diff --git a/drivers/clk/meson/clk-pll.h b/drivers/clk/meson/clk-pll.h
+> index 1100bd795056..c8ca0a037413 100644
+> --- a/drivers/clk/meson/clk-pll.h
+> +++ b/drivers/clk/meson/clk-pll.h
+> @@ -24,6 +24,7 @@ struct meson_clk_pll_data {
+>   	struct parm en;
+>   	struct parm m;
+>   	struct parm frac;
+> +	struct parm frac_mode;
+>   	struct parm l;
+>   	struct parm rst;
+>   	struct parm current_en;
+> 
 
 -- 
-2.56.0
+Best regards,
+Chuan
 
