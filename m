@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310473;
-	b=lbrbPazaKZoQj9nN/38/Vi426bv8B0AcvwHPLEHa2pzdTB7Ls3fltuMmTeQ/rItITc3A
-	 Rl38BS5YjspSKE4j8HnXwe695jIpgxBukr8fv25z39nX+Fg2xn1+FonotfiiYvo3cLvrj
-	 RXv7OjWZivGu+bW3VLeRWzmRBky66jxO/SVgMsPw4PMfPCn2eGOtmoOfUnpXvp+P7/Rwr
-	 oYWMgNYOLuLHzhmAaSRgJVfGk8BPpG/C9nULsNy47vKxNaOdKpRqVvt+0NJ6rsI6bDfEW
-	 stCju7i31QLxfvP37T8+WeBzwnb3NGMdP/y7wMmvCl47IIK2QHBMnF/gbT16knNg56w==
+	t=1797311614;
+	b=k3OIFvZjIoa1AgFGByI0G2mYoDoOdgGJQ42ToN+M3SBypjLJyypx+QJfG8bk2BXXdYs/
+	 gI4P2Dy50VALDuoirR3JACgFYJJL7T7xsQESBMOl+YPf+PqqzcfsBTgwAytgGO2+/cbbh
+	 b+mxyb+cFxD2z5Y6LiVTWWgjyvRPlRdgGCHR+gGFAZ+e96Mb/psHP05/Mc7yluu+JnnUO
+	 Fb2XEljLBrDg14Q7TXM3u9TR3uGoVJPrG/Z1EEKoTmzNBR5F96zHVNUdAxSvsHQC8p6p6
+	 g7mRiKgEz2/Ltv6pZJKdy2L9heiwV4d7ucf70+QHzr28gHNU+MyzfYLs7o+WasxT61A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311614;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ulLHf3IiU3kyTw61A1JnuTZeGqOQuN0dZZ1dQxmwhB0=;
-	b=Mkv6lakfTIEjfyZ//cN2EY3ZjACxAlBEvM6rtD4CO+pCtQxyGPzUpDZYuNXW7Mmer/Mc
-	 /NFhfW7KfG7j56zbdiHflEZhW6Eb+t5t9mAQph/vtB3jgNEiwsTuThjmN07cMB/3u17kj
-	 7CUTeVCgTXWbRbuPBzGxMZkBDnpVtPqdkF/xI4G1IWkF/kq/A/ZkZAeLLuChreNAkUIc6
-	 sF3CfBXb2IfhlBaDGaZiwZuDJmKZttMjHxMs9jB4JA1j4Knw5SrKTbFXOgf9A4V0R1FwM
-	 WT1GFiTFjTPYaPgp8UHIJIlXz27uZj1Lj6ub270oO0tI0obxUtLmQKBT6OKQG1q/3tg==
+	bh=X/meyPS3xp98nrqHw+eaY9CSvQ16KSp4SuV5ABzJ+9E=;
+	b=KcJkBufQD6jewE5N3zgyLA7LzN3QiDpbsLP4uE8kiNww8RzdskMPUc8nmVLjk35iBHK8
+	 TM0q6kd2Y5PuEHBVMDIxIBs4sX6YUxYB+G0UJqOkEsvC8egjrG7xjfUE3Rs1whGjMbdrs
+	 IivpeCfMUIld3vqFmKNNjrDh9JWgk5aFJCc/0GqV5x8SgF9o2Ys2mhLqAq5XokEaJq9SF
+	 bvEFNssIxt7uxKNB1RJUgl15CmpppK0b8siEcX7SLGNQdnyqytcWqSvELOL168ap/1Zp0
+	 qPSt2A8kXmd7NWFhesv5iJN7Br+muQUjZA2cG7E4esyl9Z/grL9HjeMJOMA9/KbO/ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7raf1KP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuL55YKH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C65606A31D;
-	Tue, 15 Dec 2026 04:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A67606A31D;
+	Tue, 15 Dec 2026 05:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7raf1KP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD0A1F00936;
-	Tue, 15 Dec 2026 04:54:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuL55YKH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAFC1F00936;
+	Tue, 15 Dec 2026 05:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310473;
-	bh=ulLHf3IiU3kyTw61A1JnuTZeGqOQuN0dZZ1dQxmwhB0=;
+	s=k20260515; t=1797311614;
+	bh=X/meyPS3xp98nrqHw+eaY9CSvQ16KSp4SuV5ABzJ+9E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M7raf1KPFPTX6VKCFK64XS7JFKCktIAuL4jsgz0M3Q7g7lxJfHhS7/poCXQFfOoAJ
-	 2Io0eCk3eQ1hjWCBgZKXX852Li6/xxHQUHru7Q58VGyiJVeSfOYNMXBM7obWJ/9W7G
-	 5s+oGbpXLYe4CR0d+BmjWJ7XzuOLR6wtpML1tgIegHxFIVKIIUf+d07bNhCVVvBJ7u
-	 gzHeH4Qim6/EaA+Z+XL6om00sdgRlllKCqqF9/VruWbLDL+rxBwSj2NyHmxBzCuuX1
-	 nf5vpmlR2Zvw1WwH8oybhB6M/g55c3bZJgYmE+Td1u8WUymqKAmiAqPgUtilUV8NW4
-	 GKY3v4ObHUVVw==
-Date: Tue, 15 Dec 2026 05:54:30 +0100
+	b=KuL55YKHHKhInandKsrskMCYLKK+1AZIbJ4gkR1/zBol/Z1BhFfm2SoY9XbiEFW8B
+	 Hx/i+pcoW47yAbP/8plu+9eZ9OxcvdMdEeLPcbIQZGsJHy+FyC0JGGhiAZ8fnw9ori
+	 MASeOZOY3mxi8z8mEduI1JT4isV1T1DqoJWtDnaMI4jxb2NAKhW6LUgNEyo2Ihera6
+	 ja9lDgFia/yL7LKSQaAo4o6CoTgUSLWHUbTR+pVSDoVbeLmigV/Hf9zWcKBQdzLRsH
+	 fLWjlf4iMra8jiyDGeOXHNfEkzrOmmkX31bP+batmuw9KGyfWyzAUvDeL+k8+4ytXO
+	 XiwgVv93Quusg==
+Date: Tue, 15 Dec 2026 06:13:30 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
- audio clock controllers
-Message-ID: <20261215-accelerated-beautiful-nightingale-d1c59d@quoll>
-References: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
- <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Romain Perier <romain.perier@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Stephen Boyd <sboyd@kernel.org>, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Daniel Palmer <daniel@0x0f.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Russell King <linux@armlinux.org.uk>, linux-arm-kernel@lists.infradead.org, 
+	Daniel Palmer <daniel@thingy.jp>
+Subject: Re: [PATCH v3 1/9] dt-bindings: clock: mstar,msc313-cpupll: Fix
+ #clock-cells
+Message-ID: <20261215-portable-fluffy-narwhal-73abb6@quoll>
+References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
+ <20261211135837.1216279-2-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,54 +65,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
+In-Reply-To: <20261211135837.1216279-2-angelo.compagnucci@gmail.com>
 
-On Mon, Dec 14, 2026 at 06:44:57PM +0100, Neil Armstrong wrote:
-> +  compatible:
-> +    enum:
-> +      - qcom,sm8650-lpassaoncc
-> +      - qcom,sm8650-lpassaudiocc
-> +      - qcom,sm8650-lpasscorecc
-> +      - qcom,sm8650-lpasshm
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    minItems: 1
-> +    maxItems: 3
-> +
-> +  clock-names:
-> +    minItems: 1
-> +    items:
-> +      - const: bi_tcxo
-> +      - const: iface
-> +      - const: tx_mclk
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +  required-opps:
-> +    maxItems: 1
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +  '#power-domain-cells':
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - power-domains
-> +  - '#clock-cells'
 
-Are you sure each device is a clock controller and needs clock-cells?
-Your commit msg suggests that but lack of headers for all devices
-suggests otherwise.
+On Fri, 11 Dec 2026 14:58:29 +0100, Angelo Compagnucci wrote:
+> From: Daniel Palmer <daniel@0x0f.com>
+> 
+> The CPU PLL has a single output, so #clock-cells should be 0.
+> 
+> The driver registers the output with of_clk_hw_simple_get(), which
+> ignores the clock specifier. The cpupll node in mstar-v7.dtsi has used
+> the value 0 since commit 6979b5fedb92 ("ARM: mstar: Add cpupll to base
+> dtsi"), and its consumers reference it as <&cpupll>. Only the binding
+> says 1, so dtbs_check warns on every MStar Armv7 board.
+> 
+> Changing the value breaks the binding but not any user of it:
+> - every in-tree DT already uses 0;
+> - a DT that followed the binding and used 1 still works, because the
+>   driver ignores the cell.
+> 
+> Fixes: c952e5075de1 ("dt-bindings: clk: mstar msc313 cpupll binding description")
+> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+> 
+> [...]
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
