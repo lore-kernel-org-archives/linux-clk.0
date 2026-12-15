@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357967;
-	b=pBHip+tahaBm4VnaROv3L1TfbH9/1ilbIkqQ0Oo4aQRLY6JVj7jCOuhuNC00zAIgsAhb
-	 mU+FoN3eBy2cxXVKL3ENKQOIvdQaVHouytVtP15wEZ3hmL59Hdso7iZX/T2w6Fqem1NFX
-	 0M00yaJ80lJ0ezHwyr5UDc2BZ4MUAo/W0XNJSIQT7i/ssE9NK/wG7Ycmd8HNF+pZd9WlT
-	 /PJINR+Ynq8nObwWhp5Zo7XEsJagy36cNb/RQl7re9riBO7RievoDP+TPYovC4EyPCp7b
-	 vg7tDcC1HgXQCQNUiG20+au4Re9j1ndmBipUMAsgLLK5UW25IuUixg9OgHkOxVopm5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357967;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+p4rBnIWVKAiIc5G/FW01eVdJzwSuru/MShGegIDFQA=;
-	b=mJ9W14qTgLccxWVk63uXLWNSkq8WHn8TACr5yBc9RX9e4nBL16yue5YGRH5nL9Vw8ace
-	 2kLmKWhxyiezSXnvW2IuyJ/NCbyCSgncTR++4s8l7wzzVCvDo5ZcOXvQEFrbVxlynNnKC
-	 kW8oq9H+1yTaTCSsVMpy7+zb8pzsHfOWaS+trpshamKqcuQHr5wrQBQiGg1boHajtLFpH
-	 LaD27a2SuiFKnfBsu4iWayB3+LkhbZ9QWbsTmoIV4Uoj9206xG5ofCGlAcfp2wwukWaZP
-	 3dGMKlAij5kbp/z6mkOERsN0qci8Hr8NkJSwTJ+vD3ExlCl3XYrnZTcSyjTSM4isaIw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz3j58dT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797358216;
+	b=JJTPioGnhvbRQ/zUw7Kv2uZBcDOkQPGEV8/6cNRM/ZylBxypozL5WOVfbtm3otDsBLxU
+	 dr7j4N750HbFlJuAVRum6gwEbrRSnTCoKOsLjt98OoQ/XMheL4o3FOsgK6aqw2lda3rFU
+	 5OoQrz7lX0rYsLH/ikNp+G0zUe5zpTBZz1Lsroi7dTBhj7B3yfYScHXXiX9g0Kn3/sytJ
+	 bOFP1yaP/fLHDhuDxfNO+hqxdJ1wV7ZEfVeJVsMiIS25UoQi20EGIHtSUY06ANcxuUf+9
+	 9fyomn6KUMND29fRC82zbYCdDhf808jnCgtRViIrfPmRFVrBYFODf/eqNCOmGLTe+MA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=;
+	b=fPasUxHYgWdde5nju0z8r+r7lUeWnsO1MOpp05ZH21dZRH0d4RJ+LiCdHGKt2SOz/nxw
+	 uDws0FgCaappu4yCOMki8P5uwFehopvpsVgzrAaQQmG2Oam9xKfgu1OTwkVr0lIS/J/aP
+	 cAYtpcUFfAS/BcCZvGldH6ZeU7jDYX6AUHmRsV096CW1tdwnBhUAoRDJ6B5UfGTVrOqjx
+	 cGYuAYo1aAyzvB/MoWUeNtPIQM8x4dW9Jru7y2X4dM/Pu9QR60jHzrSvao8+Awq5ENBgb
+	 SyEQ5/QqnJSSeN/Uht3XiktI7oI7YjgQAPkGyEC/f9DM8B+ToQT7hzG0f2caWjOTsAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1ab3X7k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B040606A31D;
-	Tue, 15 Dec 2026 18:06:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39602606A322
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 18:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39602606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz3j58dT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C951F01564;
-	Tue, 15 Dec 2026 18:06:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357967;
-	bh=+p4rBnIWVKAiIc5G/FW01eVdJzwSuru/MShGegIDFQA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fz3j58dTiP+0Wyoqa09zz87QMBOcsp9qctrYhobKPh6a/W14Z4wcToXh1F7HEXmxz
-	 GoUQhlsEYSFc+ZVspmVEeq2rg/2HdF/06jG2k1ahlNAhi+/NZR57B5IpEL1Dmwoq4R
-	 0Y7ehv2JnGc1d8WNOytQvK1RPh8ia818C4Uh7fVA4eFvTvCH4E/RnMewyVpeUXq34U
-	 SSymeiOj+0/oUbV+6MEinEqxZ3VU3zti0lPxJh3LreURIrmkohUyuJ54uVqGoaKaOO
-	 6u5+9GwY8JMS/4AThmbQ505W0zdTNlCeTlBdlg9idTz0q9DE6izEpxCWhUS4DIHafO
-	 Ur+/JU+rZwhzQ==
-Message-ID: <sashiko-outbox-271206@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 10/12] iio: adc: stm32-mdf: add dmic audio filter
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Olivier Moysan" <olivier.moysan@foss.st.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-upstream_mdf_v2-v3-10-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-10-62589170d6fd@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1ab3X7k
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921d59aa5d2so7317956d6.0
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 10:10:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797358215; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ed76JqO26ezgpaA0mlx+ARrYoEbgmvQJO83tE1F5un16kMhw00pf/vSuSc1nRyHSRQ
+         98CNp9N9RfyPWhlqLjjv3+yF0i599pefmdD6K6j3ZoHuWt0dceBeLxPLNVt2H2csDtmV
+         rDnTp2JcUBkDlP38lEi5eJ7Xky37VGDnkNumwRIp5XAZXKjXG2qLUaGM9/ExggHs52S9
+         FZoW3PAkAyN/EVIVcOHNPchCrwpnOrlA00quLtzfmPnUWk4If+/f4G7PR5A6hHz7xvZu
+         y0iEErTnsWZQecrSf/M/iD/jKfPevDfeanP9ApSgct8Ct3V4dQzDzgeFx9jQm9QVPzep
+         ltfw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=;
+        fh=mX9Qptos54ldEI6jD3bDG8VXD2VN7S5lX2gsjtmXFXM=;
+        b=MAgdQMhok4WueryNL814L3izeExi2xPk9cp3Yjylh9BGwyWIVPkzqS6aRGx8CrbAr0
+         ZuV0fSxBX8YbvQgVvqCa9XwKlrDcV1N9QiUFygCmD0j6hm3UM7eEwk2xsdJT6FEMINj4
+         6dg+MaO8GtjKdCQaj6B3ejnA+/NsSBDl38akGqk2A+pnVA9h7bV3b75C+qAVLFI/wqMx
+         ueAi0tRZTWoORHu9bQg3A5XQgIDu/kl+H0oqQqsTTfA995Scj9YyEO1wO3qGA2yS5YBZ
+         1F1KKGDg5CI8BC2iedNM/GBBqPaqQisSKhShlqNOx9KQjOFEEwqf5q3XS5q39cM1eiOQ
+         Bj/A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797358215; x=1797963015; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=;
+        b=T1ab3X7kRj43r2mztPhWRAzI8Mex8n90cecFrWJk7E80xmx/d2LOySzlSMeyN4K8S6
+         RxrU9Z1bUZFgvyHij5iq3keuHWl74EoDfyPK2zzf8ZnUjrDU92T+t4K01bbsfp9+4tE0
+         P5PbPERvR5G/z9boP3ErhARa+O2eT1nBfj/5h7YCiaDNIqUOM5ayxGo/cProwuE3jLqA
+         QvY8P1cmpV75dinYmwApjSOzONiAwBZi4RQUajhk7LysnKCjMMWoVA+M7ku8S5UIigmy
+         PXxloXMjf8i8U0c50B8EZAyLHfU5zm9wvp4QIpVR3wbEu+vt23KOjFX4wJEzmpMajBj1
+         qKpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797358215; x=1797963015;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=;
+        b=Xx5av01a4EkliVxu6K+t/Y1/TXBtlppgS1M4w2Ky4by+VLeXa3dPI+OssN8b1fYKae
+         txVu7/3Z6sbBIopnlgxP7HyCY7STZE/guJOyqBsxIOTTJWjfvph4dNKmy7w+FcTNtf2n
+         mwE047cPXA8BjTvgNs4S/FbGNi0Kbkhtub/qlUW5mNWaaOCP30eYQdPg7KtvmYkpUq+w
+         CCT5+OraHR8dL2bGTxc87PlSOGPbe8OV1Vx7ht9TkBtK6rxxySQB+aYtgBknbj8Ih+Y8
+         xEvtti4HnYp+CDNlYWpO33pc4ttOEA+AfHo/KQh+OuWIPshSsUSrlRUf6jlmKz3CvPgt
+         agBg==
+X-Forwarded-Encrypted: i=1; AL+hErEtaolz/Mk+8OSsWv/lV0Ot0YS9Kr35uSNjMVG01zbVqs8lpjqnjS/vlVindP/TUQFq2SaxwB6a180=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiY5/LnxlBnSAoX0VKa1O1Ht5Qs7b8vKy+lv4tSqQ/otJh8n9d
+	lDE0Yt3PDp7KJhrZeEz5b5wjFPbGEf+Q4To03UqOpcwKidr94Lrd/C3D/Ns55s0JJCXZM8KwIGM
+	Aco2S89IJXaMlAI55HO17AwiSxfTjx3g=
+X-Gm-Gg: AZFdTZeAWeu/uo/6YGuLf6SAMMBL2WPUJ2o2XixurDeFwredLZeSTi3opL69lWkdL9k
+	ZFtM9ipaaX/WeKgOCTbSXzifQT4Lf8yJoNOvtLQ4qBeso019SQDDJEu4bnOeF9oZ+3vTzV+qI+n
+	Tx8XejHAbikDcQIjnls3T2VQWhlyd3CuT6ciEUJ63iK0Jw9xSFCXIxqeZ6HPs8seO7cGg7x6G0z
+	C7J5+PZcer0fqBv76z1pEEuHeWAnajqv55V5JL43p5agO459tWM68UYelqx8nFvjFjT5eTTcMMX
+	6dZygN+RteFweDKdpOXi71/QEGH4fCBzIpGoW2c42dCy4KT1F0rjL7S9ZObsNIk8F+8FBcjCSzS
+	lRXFqS+AmVubTCDsqxqrxIEZoQVLNwMY52YZ+uwB8aOGKiZA7N2J+CdE=
+X-Received: by 2002:a05:620a:4505:b0:943:e946:8c6d with SMTP id
+ af79cd13be357-94b00314657mr2031829385a.72.1797358215157; Tue, 15 Dec 2026
+ 10:10:15 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,324 +104,40 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:06:06 +0000
+References: <20261129014745.3375923-15-akkun11.open@gmail.com> <f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com>
+In-Reply-To: <f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com>
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+Date: Wed, 16 Dec 2026 03:10:05 +0900
+X-Gm-Features: Aa3M54phskGHR5hJ_avnYX5sRs-bHJn9FGUUcVOW9WtTwIlpHwXb2bECodjWnyI
+Message-ID: <CAKr_iV67e_dtOh3KG4XWSKCPqoqyE3bWqaq0PyvZgEOsBf3KGg@mail.gmail.com>
+Subject: Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs
+ after common probe migration
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: angelogioacchino.delregno@collabora.com, bmasney+clk@redhat.com, 
+	conor+dt@kernel.org, devicetree@vger.kernel.org, jbrunet+clk@baylibre.com, 
+	krzk+dt@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com, 
+	miles.chen@mediatek.com, robh@kernel.org, sboyd@kernel.org, 
+	wenst@chromium.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] iio: adc: stm32-mdf: UAF of channels allocated on
-  indio_dev->dev
-- [High] iio: adc: stm32-mdf: data race on adc->cb and cb_priv with DMA
-  callback
-- [High] iio: adc: stm32-mdf: secondary interleaved SITFs and clocks
-  never enabled
-- [High] iio: adc: stm32-mdf: MMIO and rate setup run before runtime PM
-  resume
-- [Medium] iio: adc: stm32-mdf: write_raw() skips rate check for
-  STM32_MDF_AUDIO
-- [Medium] iio: adc: stm32-mdf: missing bounds check on st,cic-mode DT
-  property
-- [Low] iio: adc: stm32-mdf: undocumented sub_channels_nb sysfs ABI
-  duplicates export
---
+On Thu, Dec 3, 2026 at 6:56=E2=80=AFAM Ryan Brue <ryanbrue.dev@gmail.com> w=
+rote:
+>
+> On Sun, Nov 29, 2026 at 10:47:26AM +0900, Akari Tsuyukusa wrote:
+>  > Migrating the MT8173 infracfg clock driver to the common probe/remove
+>  > helpers stopped using CLK_*_NR for onecell data allocation, causing
+>  > a out-of-bounds registration due to an missing dummy slot for ID 0.
+>
+> Tested on MT8173 (Amazon Fire HD 10 2017): v7.4-rc5 with board patches
+> and the mtk-clk-for-v7.5 tag merged in, KASAN on, two boots each way.
 
-commit ad796ff1cc411717c7561b3a10da0ec536590058
-Author: Olivier Moysan <olivier.moysan@foss.st.com>
+> Tested-by: Ryan Brue <ryanbrue.dev@gmail.com> # MT8173, amazon-suez
 
-iio: adc: stm32-mdf: add dmic audio filter support
+Thank you very much!
+I've added your Tested-by tag to my tree for v2.
 
-This commit adds digital microphone audio filter support to the STM32 MDF
-ADC driver, introducing an audio device type, DMA buffer callback
-registration helpers, and child DAI platform device population.
-
-> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-=
-adc.c
-> index 5add4ae8edf23..dcb4ddfb06b1d 100644
-> --- a/drivers/iio/adc/stm32-mdf-adc.c
-> +++ b/drivers/iio/adc/stm32-mdf-adc.c
-
-[ ... ]
-
-> @@ -1156,6 +1168,42 @@ static const struct iio_buffer_setup_ops stm32_mdf=
-_buffer_setup_ops =3D {
->  	.predisable =3D &stm32_mdf_adc_predisable,
->  };
-> =20
-> +/**
-> + * stm32_mdf_get_sub_channels_nb() - Get the number of MDF sub-channels
-> + * @indio_dev: MDF IIO device
-> + *
-> + * Return: Number of interleaved filters for filter 0 in interleaved mod=
-e, otherwise 1.
-> + */
-> +unsigned int stm32_mdf_get_sub_channels_nb(struct iio_dev *indio_dev)
-> +{
-> +	struct stm32_mdf_adc *adc =3D iio_priv(indio_dev);
-> +
-> +	if (MDF_IS_FILTER0(adc) && adc->mdf->nb_interleave)
-> +		return adc->mdf->nb_interleave;
-> +
-> +	return 1;
-> +}
-> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_get_sub_channels_nb, "stm32_amdf");
-> +
-> +static ssize_t stm32_mdf_adc_audio_get_channels(struct iio_dev *indio_de=
-v, uintptr_t priv,
-> +						const struct iio_chan_spec *chan, char *buf)
-> +{
-> +	return sysfs_emit(buf, "%u\n", stm32_mdf_get_sub_channels_nb(indio_dev)=
-);
-> +}
-> +
-> +/*
-> + * IIO channel extended info used by the audio device IIO channel consum=
-er.
-> + * sub_channels_nb: provides the number of audio channels associated to =
-the IIO channel.
-> + */
-> +static const struct iio_chan_spec_ext_info stm32_mdf_adc_audio_ext_info[=
-] =3D {
-> +	{
-> +		.name =3D "sub_channels_nb",
-> +		.shared =3D IIO_SHARED_BY_TYPE,
-> +		.read =3D stm32_mdf_adc_audio_get_channels,
-> +	},
-> +	{},
-> +};
-
-[Severity: Low]
-Does stm32_mdf_adc_audio_ext_info need to expose in_voltage_sub_channels_nb
-to userspace when stm32_mdf_get_sub_channels_nb() is already exported
-directly to stm32_amdf?
-
-The comment states that sub_channels_nb is used by the audio device IIO
-channel consumer, but the audio DAI driver calls
-stm32_mdf_get_sub_channels_nb() directly and never reads the sysfs
-attribute.  Keeping this ext_info entry publishes an undocumented custom
-userspace ABI with no corresponding entry under Documentation/ABI/testing/.
-
-[ ... ]
-
-> @@ -1516,6 +1577,13 @@ static int stm32_mdf_adc_read_label(struct iio_dev=
- *indio_dev, const struct iio_
->  	return sysfs_emit(label, "%s\n", name);
->  }
-> =20
-> +static const struct iio_info stm32_mdf_info_audio =3D {
-> +	.hwfifo_set_watermark =3D stm32_mdf_set_watermark,
-> +	.write_raw =3D stm32_mdf_adc_write_raw,
-> +	.read_raw =3D stm32_mdf_adc_read_raw,
-> +	.read_label =3D stm32_mdf_adc_read_label,
-> +};
-
-[Severity: Medium]
-Does wiring stm32_mdf_adc_write_raw() into stm32_mdf_info_audio let invalid
-sampling_frequency writes succeed silently on STM32_MDF_AUDIO devices?
-
-drivers/iio/adc/stm32-mdf-adc.c:stm32_mdf_adc_write_raw() {
-    ...
-	adc->requested_sample_freq =3D val;
-
-	if (adc->dev_data->type =3D=3D STM32_MDF_IIO) {
-		ret =3D stm32_mdf_core_lock_kclk_rate(adc->mdf);
-		if (!ret) {
-			ret =3D mdf_adc_set_samp_freq(indio_dev);
-			stm32_mdf_core_unlock_kclk_rate(adc->mdf);
-		}
-	}
-    ...
-}
-
-For STM32_MDF_AUDIO, mdf_adc_set_samp_freq() is skipped, so any positive
-rate returns 0 without validating clock dividers or updating
-adc->sample_freq.  Reading sampling_frequency via stm32_mdf_adc_read_raw()
-then returns -EAGAIN before the first capture or a stale rate afterward,
-and if mdf_adc_set_samp_freq() later fails during stm32_mdf_adc_postenable(=
-),
-adc->requested_sample_freq is not rolled back.
-
-[ ... ]
-
-> @@ -1579,6 +1647,42 @@ static irqreturn_t stm32_mdf_irq(int irq, void *ar=
-g)
->  	return IRQ_HANDLED;
->  }
-> =20
-> +static int stm32_mdf_audio_init(struct device *dev, struct iio_dev *indi=
-o_dev)
-> +{
-> +	struct stm32_mdf_adc *adc =3D iio_priv(indio_dev);
-> +	struct iio_chan_spec *ch;
-> +	int ret;
-> +
-> +	/* Secondary filters feed filter 0 and expose no IIO channel. */
-> +	if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc))
-> +		return 0;
-> +
-> +	ch =3D devm_kzalloc(&indio_dev->dev, sizeof(*ch), GFP_KERNEL);
-> +	if (!ch)
-> +		return -ENOMEM;
-> +
-> +	adc->channels =3D devm_kzalloc(&indio_dev->dev, sizeof(*adc->channels),=
- GFP_KERNEL);
-> +	if (!adc->channels)
-> +		return -ENOMEM;
-
-[Severity: High]
-Can allocating ch and adc->channels on &indio_dev->dev cause a
-use-after-free during iio_device_unregister()?
-
-iio_device_unregister() calls cdev_device_del(), which invokes
-device_del(&indio_dev->dev) -> devres_release_all() and frees both
-allocations before iio_disable_all_buffers() runs stm32_mdf_adc_predisable()
-and before indio_dev->info is cleared.  Unbinding the driver while an audio
-capture buffer is active will dereference freed adc->channels[i].backend in
-stm32_mdf_adc_predisable().  Allocating both on dev instead of
-&indio_dev->dev, matching stm32_mdf_adc_init(), keeps them live until after
-iio_device_unregister() returns.
-
-> +	ret =3D stm32_mdf_adc_chan_init(indio_dev, ch, 1);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	indio_dev->num_channels =3D 1;
-> +	indio_dev->channels =3D ch;
-> +
-> +	ret =3D stm32_mdf_dma_request(dev, indio_dev);
-
-[Severity: High]
-In stm32_mdf_adc_start_mdf() (invoked via stm32_mdf_buffer_setup_ops), do
-MMIO accesses and sample rate setup run before runtime PM is resumed?
-
-drivers/iio/adc/stm32-mdf-adc.c:stm32_mdf_adc_start_mdf() {
-    ...
-	ret =3D clk_prepare_enable(adc->sitf->sck);
-	...
-	ret =3D mdf_adc_set_samp_freq(indio_dev);
-	if (ret < 0)
-		goto err;
-
-	ret =3D stm32_mdf_core_start_mdf(adc->mdf);
-    ...
-}
-
-stm32_mdf_core_start_mdf() is where pm_runtime_resume_and_get() and
-clk_rate_exclusive_get() are called.  Because STM32_MDF_AUDIO defers
-mdf_adc_set_samp_freq() until buffer enable, starting capture after the MDF
-core has runtime-suspended writes MDF_CKGCR_REG and filter registers while
-the power domain is off and computes dividers without locking kclk.  Calling
-stm32_mdf_core_start_mdf() first would ensure the power domain is active and
-kclk is rate-locked before hardware access.
-
-[Severity: High]
-In interleaved mode across multiple serial interfaces, are the secondary
-filters' SITFs and serial clocks ever enabled?
-
-Each SITF carries at most two bitstreams, so configurations with 3 to 8
-interleaved filters (or 2 filters on separate SITFs) bind secondary filters
-to different SITFs than filter 0.  While stm32_mdf_adc_start_filter()
-iterates adc->mdf->filter_list to start secondary filters,
-stm32_mdf_adc_start_mdf() only calls clk_prepare_enable(adc->sitf->sck) and
-stm32_mdf_adc_start_conv() only calls stm32_mdf_sitf_start(adc->sitf) for
-filter 0 (and symmetrically on stop).  Any SITF used only by secondary
-filters stays disabled in hardware, starving those filters of bitstream
-input.
-
-[ ... ]
-
-> +int stm32_mdf_get_buff_cb(struct iio_dev *iio_dev,
-> +			  int (*cb)(const void *data, size_t size, void *private), void *priv=
-ate)
-> +{
-> +	struct stm32_mdf_adc *adc;
-> +
-> +	if (!iio_dev)
-> +		return -EINVAL;
-> +	adc =3D iio_priv(iio_dev);
-> +
-> +	if (!adc)
-> +		return -EINVAL;
-> +
-> +	adc->cb =3D cb;
-> +	adc->cb_priv =3D private;
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_get_buff_cb, "stm32_amdf");
-> +
-> +/**
-> + * stm32_mdf_release_buff_cb() - Unregister the buffer callback
-> + *
-> + * @iio_dev: Handle to IIO device.
-> + *
-> + * Return: 0 on success, or a negative error code on failure.
-> + */
-> +int stm32_mdf_release_buff_cb(struct iio_dev *iio_dev)
-> +{
-> +	struct stm32_mdf_adc *adc;
-> +
-> +	if (!iio_dev)
-> +		return -EINVAL;
-> +	adc =3D iio_priv(iio_dev);
-> +
-> +	if (!adc)
-> +		return -EINVAL;
-> +
-> +	adc->cb =3D NULL;
-> +	adc->cb_priv =3D NULL;
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_release_buff_cb, "stm32_amdf");
-
-[Severity: High]
-Can stm32_mdf_get_buff_cb() and stm32_mdf_release_buff_cb() race with
-stm32_mdf_adc_dma_buffer_done() on adc->cb and adc->cb_priv?
-
-Cyclic DMA is already active when the audio consumer calls these helpers
-from PCM trigger START and STOP.  stm32_mdf_get_buff_cb() writes adc->cb
-before adc->cb_priv without locking or memory barriers, while
-stm32_mdf_adc_dma_buffer_done() reads both without locking:
-
-CPU0 (PCM trigger)                CPU1 (DMA completion)
-stm32_mdf_get_buff_cb()
-  adc->cb =3D cb
-                                  stm32_mdf_adc_dma_buffer_done()
-                                    if (adc->cb)
-                                      adc->cb(..., adc->cb_priv)
-                                        <-- NULL cb_priv dereference
-  adc->cb_priv =3D private
-
-On stop, stm32_mdf_release_buff_cb() clears adc->cb and adc->cb_priv without
-synchronizing against an in-flight DMA completion callback, which can cause
-a NULL pointer dereference or a use-after-free once the consumer tears down
-the PCM stream.  Serializing adc->cb and adc->cb_priv accesses and callback
-invocation with a spinlock would prevent both races.
-
->  static const struct of_device_id stm32_mdf_adc_match[] =3D {
->  	{
->  		.compatible =3D "st,stm32mp25-mdf-adc",
->  		.data =3D &stm32h7_mdf_adc_data,
->  	},
-> -	{}
-> +	{
-> +		.compatible =3D "st,stm32mp25-mdf-dmic",
-> +		.data =3D &stm32_mdf_audio_data,
-> +	},
-> +	{ }
->  };
-
-[Severity: Medium]
-Does stm32_mdf_get_filters_config() validate the st,cic-mode property before
-storing it in adc->cicmode?
-
-stm32_mdf_get_filters_config() assigns the u32 value from Device Tree
-directly without checking val < ARRAY_SIZE(stm32_mdf_cic_max_decim_sitf).
-If a Device Tree passes a value of 6 or greater,
-stm32_mdf_adc_get_cic_decim() reads out of bounds on the 6-element
-stm32_mdf_cic_max_decim_sitf[] array, and
-stm32_mdf_adc_set_filters_config() then loops adc->cicmode times,
-overflowing max.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-upstream_m=
-df_v2-v3-0-62589170d6fd@foss.st.com?part=3D10
+Best regards,
+Akari
