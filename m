@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302859;
-	b=izM0SSmt7LDOzK+qkeU3nY1rt4AcxjzrDqll10vCML0svIANWMXWJn3QCmCcHq4NI/ut
-	 4WXDf7tDMAM6cMlfUPtH1bcamaXtr9eaF9ZNJ3qsamD41PcpowNEDZ9ww0bJdEex1qxnC
-	 IhbooHWcq6DsWK1tm1Qww4r4J6dZxQCvnoVw55nhSN60bLIG4p2vESj8MgbwFGGxPKexS
-	 pafWuqo8t9RwNGsUDsdUAOCALm/GaNUR5mR2Rdd70SNzRXFJ4U4/K4GOGWwkmmOdrF+0G
-	 /DpMao0akKpxJ7Hg/ykTpfopvtCwxAhhp7E8hPdZGnN5H8WamffRTp+8NDUyBoRJuaQ==
+	t=1797310473;
+	b=lbrbPazaKZoQj9nN/38/Vi426bv8B0AcvwHPLEHa2pzdTB7Ls3fltuMmTeQ/rItITc3A
+	 Rl38BS5YjspSKE4j8HnXwe695jIpgxBukr8fv25z39nX+Fg2xn1+FonotfiiYvo3cLvrj
+	 RXv7OjWZivGu+bW3VLeRWzmRBky66jxO/SVgMsPw4PMfPCn2eGOtmoOfUnpXvp+P7/Rwr
+	 oYWMgNYOLuLHzhmAaSRgJVfGk8BPpG/C9nULsNy47vKxNaOdKpRqVvt+0NJ6rsI6bDfEW
+	 stCju7i31QLxfvP37T8+WeBzwnb3NGMdP/y7wMmvCl47IIK2QHBMnF/gbT16knNg56w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302859;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	b=hi0aIYk5/77col2RzZQJdkJaLVJVWatf025s1AO3AsJQMasPl9T9re1e3SzwKi7erEPS
-	 Pkm6t837VndsDYYkBphpi2QHESNZ+fBAxOkcEJ3N628LzpE3UYOEDtC9nbWvqgFwAqcAM
-	 xVVEC/ckQR0XT3trGmIqf34nRedADd0sdBpQmPwx29SHM0umHKZIVfrf4CDkTPQgiczNq
-	 uWQv8dEXgaDQJkZWvH6la0nckUGIqZrSpuP6Vba1O4Znzl9r7LBvZxy0CQxY/w3+8Y2P9
-	 pRYGPanlrc7Tuafb9o20GvxAigoTKxndrjVVL345MEIscsCmYgOPmEdys/vUtHGlXUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310473;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ulLHf3IiU3kyTw61A1JnuTZeGqOQuN0dZZ1dQxmwhB0=;
+	b=Mkv6lakfTIEjfyZ//cN2EY3ZjACxAlBEvM6rtD4CO+pCtQxyGPzUpDZYuNXW7Mmer/Mc
+	 /NFhfW7KfG7j56zbdiHflEZhW6Eb+t5t9mAQph/vtB3jgNEiwsTuThjmN07cMB/3u17kj
+	 7CUTeVCgTXWbRbuPBzGxMZkBDnpVtPqdkF/xI4G1IWkF/kq/A/ZkZAeLLuChreNAkUIc6
+	 sF3CfBXb2IfhlBaDGaZiwZuDJmKZttMjHxMs9jB4JA1j4Knw5SrKTbFXOgf9A4V0R1FwM
+	 WT1GFiTFjTPYaPgp8UHIJIlXz27uZj1Lj6ub270oO0tI0obxUtLmQKBT6OKQG1q/3tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7raf1KP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5568F606A31D;
-	Tue, 15 Dec 2026 02:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C65606A31D;
+	Tue, 15 Dec 2026 04:54:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35C41F00936;
-	Tue, 15 Dec 2026 02:47:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7raf1KP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD0A1F00936;
+	Tue, 15 Dec 2026 04:54:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302858;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OpM2WifJjzmLlZiLIgCV3/9431uU2ScWXepUpHNIQr6VGd2C3lA9u9WhinZnKqOmV
-	 T0iUlIEwO82+2xYKKKBlTavxu6uXBlegBIsJjVLhHZZVlBuQ8Ivf3t3J2R6i/nA6Cm
-	 BsZNEuWKKTOUMBa1bZiaxdKOvuPm56vUsdnROTXcZnX9lf6BlHTiA1/SnaquH3dRs6
-	 sOfiJaM0RCux3DzIyola1kFVwkLXgUowZTwVQx4ViUJ92vMyPCTQiNh7uIy1O2Hq7T
-	 sDVNBsri2AMdjtpsh1Fgh+aXqWflyf215G2KSUOiiwhbDsiJ4sN4FLhIqrP/kQmroX
-	 rJhc9w8NE+XVw==
-Message-ID: <df0ddc64-45d5-4de2-90bc-d8a66bfb742f@kernel.org>
-Date: Tue, 15 Dec 2026 03:47:26 +0100
+	s=k20260515; t=1797310473;
+	bh=ulLHf3IiU3kyTw61A1JnuTZeGqOQuN0dZZ1dQxmwhB0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=M7raf1KPFPTX6VKCFK64XS7JFKCktIAuL4jsgz0M3Q7g7lxJfHhS7/poCXQFfOoAJ
+	 2Io0eCk3eQ1hjWCBgZKXX852Li6/xxHQUHru7Q58VGyiJVeSfOYNMXBM7obWJ/9W7G
+	 5s+oGbpXLYe4CR0d+BmjWJ7XzuOLR6wtpML1tgIegHxFIVKIIUf+d07bNhCVVvBJ7u
+	 gzHeH4Qim6/EaA+Z+XL6om00sdgRlllKCqqF9/VruWbLDL+rxBwSj2NyHmxBzCuuX1
+	 nf5vpmlR2Zvw1WwH8oybhB6M/g55c3bZJgYmE+Td1u8WUymqKAmiAqPgUtilUV8NW4
+	 GKY3v4ObHUVVw==
+Date: Tue, 15 Dec 2026 05:54:30 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
+Message-ID: <20261215-accelerated-beautiful-nightingale-d1c59d@quoll>
+References: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
+ <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -51,93 +62,56 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display
- driver
-To: Lucas Tanure <tanure@linux.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-20-tanure@linux.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213100421.907799-20-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
 
-On 13/12/2026 11:04, Lucas Tanure wrote:
-> Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
+On Mon, Dec 14, 2026 at 06:44:57PM +0100, Neil Armstrong wrote:
+> +  compatible:
+> +    enum:
+> +      - qcom,sm8650-lpassaoncc
+> +      - qcom,sm8650-lpassaudiocc
+> +      - qcom,sm8650-lpasscorecc
+> +      - qcom,sm8650-lpasshm
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    minItems: 1
+> +    maxItems: 3
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    items:
+> +      - const: bi_tcxo
+> +      - const: iface
+> +      - const: tx_mclk
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  required-opps:
+> +    maxItems: 1
+> +
+> +  '#clock-cells':
+> +    const: 1
+> +
+> +  '#power-domain-cells':
+> +    const: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - power-domains
+> +  - '#clock-cells'
 
-"Amlogic Meson T7 VPU" or something similar. You are adding to
-kernel-wide defconfig, so be explicit which products are you enabling
-here. I have no clue what is T7 and whether I should search for it in
-Qualcomm (and commit msg is not enough).
+Are you sure each device is a clock controller and needs clock-cells?
+Your commit msg suggests that but lack of headers for all devices
+suggests otherwise.
 
-> modules, for the HDMI output of the Khadas VIM4.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  arch/arm64/configs/defconfig | 2 ++
->  1 file changed, 2 insertions(+)
-> 
 Best regards,
 Krzysztof
+
