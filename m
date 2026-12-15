@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357175;
-	b=c9Ch/tmygiegTsLM8B+ZObTCqlNMplkqsh6ERH0OKV8+x+EUfoNUIHmxS270tC3kba/H
-	 yMJ+Ik58rfDE42RIs5coFqEchPBHPCUFNsw6YO415HDTd93+tzLH/tWCUUGyrMeDBTpaB
-	 W0AgaZVwm94EqcJq0hmfMEU2WVHGnRaiobwRxcCLY1PdaPYKt3Vqi+Fi8Dkdb6DnUWzs8
-	 aLnqG4ENmaJ+7b/CgpUbGfl5qvl0xh9YqbGSaXydpMRyJlHz2GOqoVqekVJTe5dskh/B2
-	 67oUU1DxjXs/PzLbRDhqxdAFnhHYD1U1jtzZTZKqIKiTbEgOz4T2OH1SREtTuxx3lCg==
+	t=1797357225;
+	b=qN8UWv4YtCGj2tsL/eAaYsjZopcvSlD3S6gHAQZQio0pjOrYegR4O2kwv+4vqHn1AZRB
+	 xgOIfvvcTKag2nxDoqTs43U6/mNy0tzQkej88iRUF96Wm1gL9pzaWDOrwp/iivFNZ4FYK
+	 uV0vJRMAJ5GM23pH5EMbj6MMjSniRF7OXMKBuYXR3p8ewhAUOX34jPyvoCyO56X/7YWxD
+	 K9CiM5p8qbtl8ANLcJP5RA89Cgk/qW0w/YEsj8V0FeJpvI73Fv9/9AUp52RYg3EPxt9VL
+	 TnLcbgSURuZjak+zq3smy4in37IvPGP4F2RJVsvQFQUZ1Y6vjVPtbs/YhnGGf6f4AoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357175;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BtWAsZzvCi+R0P7w4Zjed2pYwGH1BC6yubsExzfwVOg=;
-	b=wEum4iJNpjbMm/qyQKOUn4+65uCjV6ezNjaE6Za33V6UAHrMfAqMlLW3PkNK4R6q82vW
-	 c44i5rGI3tO14lN7SKAWDcP4g5igJeY6bfLJAXYrlOLlpeg4HmAv3GCjlluNTvsxwqOwd
-	 kks1VwSaRF2XVCR+uLpf3IU63/ZTyeGsZUGMGc88E9/3GohuWo0tVUVwVHL6sa0xRBZ//
-	 bcX/SVdN5KsVtCUPpXJjDieO30dOqTku+0ZzHwMMM18EQmFALzft+VIokasxMlRCvVfBA
-	 eDA+KSd81K6kq0OGLeiE3vJeuPqZF1x9CGoQ8QRDLfWrJrwH3cyDkEjviZxy06n4Twg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357225;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=TVm14bYK+HfrqRrbaq6TMkxhEbBkZImdEkzywbLF2Ps=;
+	b=T3uCM+KIYTCvP83YMzLj6qRfinv2ZmtrhU4ynTRjK1Vf+Pmj3rqgLHj5A/aAGCEmp6ua
+	 GA2jpcth6fUZ9uxTvjKgaRD66G8WbFYVMZwWqe/r+IVu1uhATcqSF2XrlmGCvWD8BcH8K
+	 mCc/OcvkOY2ZyEFgiJ99JO66gcZoVPOd9LNTevxIIh9CGNN/oz0+Vn7chwCGYvSJKKKRp
+	 93iemNqFZ6//vVbmRdu/+p2fqISvqSOUJdQ86FKV10VjtBoN7OU6H1CgBTT+8JQkrsgt7
+	 tLDNUfgkxj+e8RcgJA8ApC4ut+iGHNNjHknkuu3glWfsujrX3A46wT7BpyhgEGwOSTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dDI/jETg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.181
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E488606A33B;
-	Tue, 15 Dec 2026 17:52:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDI/jETg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63D5D1F00936;
-	Tue, 15 Dec 2026 17:52:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357174;
-	bh=BtWAsZzvCi+R0P7w4Zjed2pYwGH1BC6yubsExzfwVOg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dDI/jETgualbBUJQypGdrThLwwABSv51laUoQ9RRTRfQfq/B9vDfxnJu9qqz3fxBr
-	 Dhl9MbfZe2jl7wwMP4PFdrH/iXrQ69k0RlTLZhQnb77xfMORiIgLNwAEyDgQHmfens
-	 xbs+mFFD0oy7zhXja/v6PQ/cGztfhU8c5Ev8knaFp6vK1iulEJWRWxVY/dk06UmeGg
-	 HEAz/fqaS5AVezNzLXDRLLD8Cxv/gYueraRDN5V/b2uH2hUdCKLXI+6JSNpTJeOrrZ
-	 Vtz1RHl0QC2OD8trFHUlBJa4Kh7O54zHrXhwwVC7S3dis52AcHh6HMmZDlB8suGl8R
-	 +ebyUtsTBgv7g==
-Message-ID: <sashiko-outbox-271186@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 01/12] dt-bindings: iio: adc: add stm32mp2 mdf filter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Olivier Moysan" <olivier.moysan@foss.st.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D67A4606A321
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 17:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D67A4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso528666e0c.0
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 09:53:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797357224; x=1797962024;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TVm14bYK+HfrqRrbaq6TMkxhEbBkZImdEkzywbLF2Ps=;
+        b=ojBmwarxujX27dJLiXBP07e06VdyRyKoVHaTaTRt0QhRKLQ4xJjA+bOSLaVM3YCtog
+         jDouQGgYNah/+Bc+KgVoCjTlB6BqdEKs2NMXka3Vnbtpi1cgUZJkDcMB4QE1FGiLjd5i
+         5NbkCJa0p6tVyMDVHK7LZJv5wDXuDS7C3ggrtfx/dwWSR2/3vR0W/9eQdbVtYL59dJjS
+         nAEzt9qlPi33Lc3U0EGLFojd/AjQZq2ekUbL+kMiMm8s9puTxhb2NfXPuNhS7PXj/YLh
+         RkziCW57zxnGbgkqNIM1cYbHMkNHv/N3bmD+FvmKzb+duZGLJobvQWb5JT4uu0AWtRPU
+         iOTg==
+X-Forwarded-Encrypted: i=1; AL+hErFQrdxx4GxjvLLJXTPRgAft1LGoLriz7fj0aBKteZ6YY06EdGkuNwH1q+gA6PqdLCxqLka3tpShmqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG48iG8iOwa+MjQr6fkNC/8ZM5xQym1CU9nk5vR77iQO1SlEyQO
+	3hOaFcefz6z1yo/5cct09Fb6Kp4DI3wKxC1bOD7A0PDaF+cWOp9cZVVb7skvPExF
+X-Gm-Gg: AZFdTZd8C41Mk5cqdNf3iWHdt2A0rteqLHtmA1oIa88rw4J6vVxbIAsdxy3zjIhxwrs
+	b9gMs2L2H4CLYvOTeLFqP5pEDqrOd7A8zXP1JNPEz/7q3aIVDqI7RsfNPxNCp85wBjqXWTIlsUv
+	0E4Ejm1FFI+qz04hj10G7MAogsBcphm3WdsHnZl7DCJf32nQ+DJJow6ACgcL/2cju6oq3uDMpEd
+	MYR/F2yO6Iyx46LnbvluP7R9SDyDRjKYP+SUVMkZl6EsStUqAs83IJX1GYGBcngPVeSh4PfcNcT
+	WzYyvwrO6n1Qc3byPxQOoP1WPnn1yI/7CyCrq4tVp9aAbtLKd4/RVLIU5PC+AjhRM+17cbcYh7/
+	WQ6avTjJWbZjzwpW8iYSOKb7f3Fhjk1f5hwiP6T2o7JrDt/02t+Zfot3t+4ah42dDTtpdarJKTo
+	wGjdFLaoRCKg/vZQLj30lNgOVLZClm36qNwofl9nw+dkS/lVc4s4JvGL8XAoQgAeNxkQQhEF1wV
+	p37Bvrp4rNsNANvWz7tJbTivLd4HthqPSJRLmC+daf/M1NzG8rGlSqb44FE5ayBCgrgPXyDsAE2
+	gkC7w5vVfgz6vZjVE7i1+GFA5JTN8tfHqfiCtGWKrR/i4iQia1p2NT0rhiBouKJseWxfUSE813T
+	o/7P7/JaV9JJb
+X-Received: by 2002:a05:6122:3c46:b0:5f0:fd1:c8db with SMTP id 71dfb90a1353d-5f1ab67fe99mr327560e0c.6.1797357223810;
+        Tue, 15 Dec 2026 09:53:43 -0800 (PST)
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com. [209.85.217.48])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a16918b6sm839811e0c.0.2026.12.15.09.53.42
+        for <linux-clk@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 09:53:42 -0800 (PST)
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7d2bf046d7fso503188137.3
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 09:53:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHuplfwW7lOLAuLvdaSSqTgI3GW3sWnLgrJFRE/ENPdTyxvBKTSYP99HWeP3fo+/UFWrpTQfu57eCs=@vger.kernel.org
+X-Received: by 2002:a05:6102:5490:b0:7d5:c1e0:2482 with SMTP id
+ ada2fe7eead31-7dbd01a0f30mr175036137.11.1797357222525; Tue, 15 Dec 2026
+ 09:53:42 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,299 +81,105 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:52:52 +0000
+References: <20261209141839.1235590-1-elder@riscstar.com> <20261209141839.1235590-4-elder@riscstar.com>
+In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Tue, 15 Dec 2026 18:53:31 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdX0DyAONBXUL1id6cLa59k7=hNi-eWZTAAPtjzsKq9KZg@mail.gmail.com>
+X-Gm-Features: Aa3M54rgRmWjPYZY3hWKtKtDQT5XzAKLzTMlNfGxx4g3av--TcujzoLl7yQ7P9c
+Message-ID: <CAMuHMdX0DyAONBXUL1id6cLa59k7=hNi-eWZTAAPtjzsKq9KZg@mail.gmail.com>
+Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
+To: Alex Elder <elder@riscstar.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org, 
+	abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
+	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+	lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com, 
+	alexandre.torgue@foss.st.com, marex@nabladev.com, 
+	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] dt-bindings: iio: adc: clock-output-names breaks positional
-  CCK clock IDs
-- [Medium] dt-bindings: st,hpf-filter-cutoff-bp has 100x unit and
-  formula scaling error
-- [Medium] dt-bindings: iio: stm32mp25-mdf: inverted io-backends and
-  required st,sitf
-- [Medium] dt-bindings: stm32mp25-mdf uses role-based compatibles and
-  synthetic DAI node
-- [Low] dt-bindings: iio: adc: top-level reg omits items descriptions
-- [Low] dt-bindings: iio: adc: non-canonical property order in required
-  and examples
-- [Low] dt-bindings: iio: adc: sitf/filter use decimal regex and
-  instance reg text
-- [Low] dt-bindings: iio: adc: st,sync uses unconstrained phandle-array
-  in allOf
-- [Low] dt-bindings: iio: adc: st,sitf sets unreachable default on
-  required cell
-- [Low] dt-bindings: mdf-dai io-channels lacks maxItems and has inverted
-  description
-- [Low] dt-bindings: stm32mp25-mdf example uses 4-cell hpdma specifiers
-  instead of 3
---
+Hi Alex,
 
-commit 88642ef5a463146d1363a3a0e0264f6c1988ad71
-Author: Olivier Moysan <olivier.moysan@foss.st.com>
+On Wed, 9 Dec 2026 at 15:18, Alex Elder <elder@riscstar.com> wrote:
+> Define a new platform driver that manages clocks implemented by the
+> Toshiba TC9564 SoC.  There are 21 gate clocks that can be enabled
+> and disabled, but currently only the clocks that are (or will soon be)
+> used are defined to be controllable.  The I2C and PCIE clocks marked
+> as CRITICAL to prevent their state from ever changing.
+>
+> Two registers in an MMIO region manage the state of the clocks.  The
+> region is provided via a BAR on one of the PCI functions embedded in
+> the TC9564 SoC.
+>
+> This driver creates an auxiliary device responsible for managing the
+> reset controller implemented within the SoC.  Definitions found in
+> <linux/soc/qcom/tc9563.h> specify the interface between this driver
+> and the reset auxiliary driver.
+>
+> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Alex Elder <elder@riscstar.com>
 
-dt-bindings: iio: adc: add stm32mp2 mdf filter
+Thanks for your patch!
 
-This commit adds the Device Tree binding schema and clock ID header for
-the STM32MP2 Multi-function Digital Filter (MDF) ADC.
-
-> diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.y=
-aml b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
-> new file mode 100644
-> index 0000000000000..3e1575ba5bc2f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
-> @@ -0,0 +1,343 @@
-
-[ ... ]
-
-> +  reg:
-> +    minItems: 1
-> +    maxItems: 2
-
-[Severity: Low]
-Should reg list items with a description for each of the two register
-regions?  The example provides two distinct ranges, so without an items
-list their roles and required order are undocumented (keeping minItems: 1
-if the second region is optional).
-
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -186,6 +186,16 @@ config COMMON_CLK_CDCE706
+>         help
+>           This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
+>
+> +config COMMON_CLK_TC9564
+> +       tristate "Toshiba TC9564 clock support"
+> +       select AUXILIARY_BUS
+> +       imply RESET_TC9564
+> +       help
+> +         This enables support for the clock controller embedded in the
+> +         Toshiba TC9564 SoC.  It is also required to support the embedded
+> +         reset device, which is represented as an auxiliary device created
+> +         by the clock controller driver.
 > +
-> +  clocks:
-> +    maxItems: 1
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +    description: |
-> +      Clock ID from dt-bindings/clock/st,stm32mp25-mdf.h. CCK0 and CCK1 =
-can
-> +      operate as MDF clock inputs or outputs. CLK_SITFn identifies the i=
-nternal
-> +      serial clock mux for SITFn, which can select CCK0 or CCK1. The res=
-et
-> +      parent is CCK0.
-> +
-> +  clock-output-names:
-> +    description: |
-> +      CCK0 and CCK1 are optional output clocks, which share the same clo=
-ck frequency,
-> +      but can be gated independently to save power.
-> +    minItems: 1
-> +    uniqueItems: true
-> +    items:
-> +      - enum: [cck0, cck1]
-> +      - const: cck1
+>  config COMMON_CLK_TPS68470
+>         tristate "Clock Driver for TI TPS68470 PMIC"
+>         depends on I2C
 
-[Severity: Medium]
-Does repurposing clock-output-names as an output-enable selector break
-positional clock ID lookup?
+> --- a/drivers/misc/Kconfig
+> +++ b/drivers/misc/Kconfig
+> @@ -574,6 +574,7 @@ config TC9564_PCI
+>         tristate "Toshiba TC9564 PCI function support"
+>         depends on PCI_DYNAMIC_OF_NODES
+>         depends on PCI_QUIRKS
+> +       imply COMMON_CLK_TC9564
 
-STM32_MDF_CCK0 is 0 and STM32_MDF_CCK1 is 1, and of_clk_get_parent_name()
-in drivers/clk/clk.c indexes clock-output-names by clkspec.args[0] when
-clock-indices is absent.  Enabling only CCK1 with clock-output-names =3D
-"cck1" places "cck1" at index 0 (STM32_MDF_CCK0) and leaves STM32_MDF_CCK1
-unresolved.
+This conflicts with commit 50116671ec4397e3 ("irqchip: Introduce
+TC9564 SoC MSIGEN support") in irqchip/irq/drivers, which already added
+"imply TC9564_MSIGEN".
 
-Fixed names "cck0" and "cck1" also collide across multiple MDF instances,
-and clocks has maxItems: 1 with no way to describe external CCK0/CCK1
-input clocks mentioned under #clock-cells.  A dedicated vendor property
-should be used to configure CCK output direction instead.
+>         default m
+>         help
+>           This enables support for two PCI functions implemented by the
 
-[ ... ]
+Surely all these TC9564 Kconfig symbols (TC9564_MSIGEN, TC9564_PCI,
+COMMON_CLK_TC9564, RESET_TC9564, ...) should depend on some common
+gatekeeper symbol, so people who configure a kernel without TC9564
+support aren't faced with a bunch of question about it?
 
-> +required:
-> +  - compatible
-> +  - reg
-> +  - ranges
-> +  - clocks
-> +  - "#address-cells"
-> +  - "#size-cells"
+Perhaps TC9564_PCI can be that gatekeeper?
+As that symbol already implies the other symbols, perhaps the other
+symbols can just be made visible depending on COMPILE_TEST?
 
-[Severity: Low]
-Should required: and the examples follow the canonical property order
-(compatible, reg, clocks, interrupts)?  Here ranges appears between reg
-and clocks; in the example, mdf1 places ranges before reg and
-#address-cells/#size-cells before clocks, and both filter0 and filter@104
-place #io-channel-cells between reg and interrupts.
+Thanks!
 
-[ ... ]
+Gr{oetje,eeting}s,
 
-> +patternProperties:
-> +  "^sitf@[0-9]+$":
-> +    type: object
-> +    description: |
-> +      Serial interface configuration, managed by the MDF core. Pin contr=
-ol
-> +      states for the serial interface pins belong to the MDF parent node.
-> +
-> +    properties:
-> +      reg:
-> +        description: Specify the SITF serial interface instance
-> +        maxItems: 1
+                        Geert
 
-[Severity: Low]
-Should ^sitf@[0-9]+$ and ^filter@[0-9]+$ use [0-9a-f]+ for hexadecimal
-MMIO unit addresses, and describe reg as a register offset and size rather
-than an instance index?  With #size-cells =3D 1 and ranges, reg encodes an
-MMIO range (such as <0x300 0x4> and <0x84 0x70>), and decimal-only regexes
-would reject hex offsets containing a-f.
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-[ ... ]
-
-> +  "^filter@[0-9]+$":
-> +    type: object
-> +    description: Digital filter path child node
-> +
-> +    properties:
-> +      compatible:
-> +        enum:
-> +          - st,stm32mp25-mdf-dmic
-> +          - st,stm32mp25-mdf-adc
-
-[Severity: Medium]
-As reported by Conor Dooley on v2 [1], do st,stm32mp25-mdf-dmic and
-st,stm32mp25-mdf-adc describe different Linux use cases for the exact same
-filter hardware rather than different hardware?  The binding also retains
-the synthetic mdf-dai child node (with compatible st,stm32mp25-mdf-dai and
-io-channels pointing back to its own parent filter0 node) purely to probe
-a Linux platform driver.
-
-In addition, #size-cells =3D 1 and ranges still require raw MMIO offsets and
-sizes instead of logical instance numbers with #size-cells =3D 0, and the
-mixed audio/analog example sharing sitf5 remains unsplit.
-
-[ ... ]
-
-> +      st,hpf-filter-cutoff-bp:
-> +        description: |
-> +          High Pass Filter (HPF) cut-off frequency expressed as a fracti=
-on of the PCM sampling rate.
-> +          Cut-off frequency =3D st,hpf-filter-cutoff-bp x Fpcm / 10000.
-> +          If this property is not defined the HPF is disabled.
-> +        enum: [625, 1250, 2500, 9500]
-
-[Severity: Medium]
-Is st,hpf-filter-cutoff-bp off by a factor of 100?
-
-Dividing 9500 by 10000 gives a cut-off frequency of 0.95 * Fpcm, which
-exceeds the 0.5 * Fpcm Nyquist limit.  The hardware HPF cut-off ratios are
-0.000625 to 0.0095 * Fpcm (parts per million, not basis points), so using
-the -bp suffix and / 10000 bakes a 100x scaling error into the DT ABI.
-
-> +
-> +      st,sync:
-> +        description:
-> +          Synchronize to another filter.
-> +          Must contain the phandle of the filter providing the synchroni=
-zation.
-> +        allOf:
-> +          - $ref: /schemas/types.yaml#/definitions/phandle-array
-> +          - maxItems: 1
-
-[Severity: Low]
-Can st,sync use $ref: /schemas/types.yaml#/definitions/phandle directly?
-Wrapping phandle-array in allOf without an inner items constraint allows
-arbitrary trailing specifier cells (such as <&filter0 1 2 3>) to pass
-validation.
-
-> +
-> +      st,sitf:
-> +        $ref: /schemas/types.yaml#/definitions/phandle-array
-> +        items:
-> +          - items:
-> +              - description: Phandle of the serial interface connected t=
-o the digital filter
-> +              - description: |
-> +                  The phandle's argument selects the bitstream on the fa=
-lling or rising edge
-> +                  of the serial interface clock:
-> +                  - 0: rising edge
-> +                  - 1: falling edge
-> +                enum: [0, 1]
-> +                default: 0
-> +        description:
-> +          Should be phandle/bitstream pair.
-
-[Severity: Low]
-Can the default: 0 on the second cell of st,sitf ever take effect?
-List-form items without minItems: 1 requires both cells to be present, so
-omitting the clock-edge cell is rejected by schema validation and default:
-0 is unreachable.
-
-[ ... ]
-
-> +          io-channels:
-> +            description:
-> +              From common IIO binding. Used to pipe external sigma delta
-> +              modulator or internal ADC output to MDF channel.
-
-[Severity: Low]
-Is this io-channels description inverted for mdf-dai, and should it have
-maxItems: 1?  External modulators and internal ADC backends connect via
-io-backends on channel@, whereas mdf-dai consumes a single parent MDF
-filter IIO channel (as shown by io-channels =3D <&filter0 0> in the
-example).
-
-[ ... ]
-
-> +    required:
-> +      - compatible
-> +      - reg
-> +      - interrupts
-> +      - dmas
-> +      - dma-names
-> +      - "#io-channel-cells"
-> +      - "#address-cells"
-> +      - "#size-cells"
-> +      - st,sitf
-> +
-> +    patternProperties:
-> +      "^channel@([0-7])$":
-> +        type: object
-> +        $ref: adc.yaml
-> +        description: Represents the external channel which is connected =
-to the MDF.
-> +
-> +        properties:
-> +          reg:
-> +            maximum: 7
-> +
-> +          io-backends:
-> +            description:
-> +              Used to pipe external sigma delta modulator or internal AD=
-C backend to MDF
-> +              channel.
-> +            maxItems: 1
-
-[Severity: Medium]
-As reported by Conor Dooley on v2 [2], does requiring st,sitf on every
-filter node and modeling external modulators or the internal STM32 ADC as
-io-backends of the MDF channel conflict with the internal ADC data path?
-
-In the IIO backend model, the analog converter/modulator is the frontend
-referencing the digital capture/filter engine as its io-backends provider,
-and st,stm32-adc.yaml does not provide #io-backend-cells.  In addition,
-internal ADC inputs (ADCITF1/ADCITF2) bypass SITFx, so unconditionally
-requiring st,sitf contradicts the internal ADC use case described here.
-
-[ ... ]
-
-> +      filter0: filter@84 {
-> +        compatible =3D "st,stm32mp25-mdf-dmic";
-> +        reg =3D <0x84 0x70>;
-> +        #io-channel-cells =3D <1>;
-> +        interrupts =3D <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
-> +        dmas =3D <&hpdma 63 0x63 0x12 0>;
-> +        dma-names =3D "rx";
-
-[Severity: Low]
-Should both example filter nodes pass 3 DMA specifier cells to &hpdma
-instead of 4?  Documentation/devicetree/bindings/dma/stm32/st,stm32-dma3.ya=
-ml
-and arch/arm64/boot/dts/st/stm32mp251.dtsi define #dma-cells =3D <3> for
-hpdma.
-
-[1] https://lore.kernel.org/r/20261123-barbecue-trickily-4ae8d9f01b3d@spud
-[2] https://lore.kernel.org/r/20261119-stick-armored-64cd8e1cea62@spud
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-upstream_m=
-df_v2-v3-0-62589170d6fd@foss.st.com?part=3D1
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
