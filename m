@@ -1,56 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358236;
-	b=BtHVl9aZ3LaTP1MNkv/eahObR8F0KCeYDEOrAvRD8hEZD9LSB+J1tsi89/U2DwcLJ+YA
-	 gNMBO6jJS3FeqQQbK8JaP/pHzFNpf6ghwQ6IMhvPMg62UlCUJxR9bgfvwjJYTPAVIdgdZ
-	 EBL7L13zxCZsnsGRYyknxc3x3EXsvnrIPbF/1yNE9H2cIyPjFW/Prc96CRWgyMwbivGnX
-	 MGoV5ep7ZLb8Hm3m1oFasYGuaqdvsLOlZ90OjuiZKomq2vBiUl4CkkhLpV9DM2zct3mrv
-	 6qJ2di7OluXJmi/PlwGoEQf4YalBXr5u4N156psa4ZNPFEIRafImE8UywFE6jYAG+/A==
+	t=1797359761;
+	b=Jayj6p7gL4UIaW1KyZManUTWHy2wWaFmTjtVrLKaxKwr0fuejq/BOwP7U15uzOwEaVni
+	 oK2vlno+5GFyBvJynMHyBrTF5YXbXuorQGwEdKvg98BoEap6tAWGZWDqLEC5NH6motBPb
+	 kJaVXgQ2lmGtNG6sOLAA7WK3H/1thKteQSDl7/H5GBg5TL/YcIs4GYS7SQ97W36N5PVZN
+	 jYEA11N8jd8lSiwrpQVx8VxYIjoT5L1gfHQ+JkZZb6ZnDjID3v45wlDgJ7imHziz8XYkQ
+	 pldyQ3KaDfR0QcUj4HfnsKoi6hjHlHXsB/A8ePFifgEDey3Pi4dK3kPRxmi1zi743ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358236;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9gWqPBzyHVDmlmrVuobHoRou1SE6dCl/B9He1O/PLRA=;
-	b=Cstg6ZR95uvRfg27mDHz2FGVNXZycE8QjNk06oRg0zdUFtiQORg/NRtQGZM/zRdz7qTx
-	 LzE09xcBJOpqm5K2TCjCXVKEhBH4gOAUbRm9VfEW8JAB4KgDqhciRCCjrvAfRsNfpPoj6
-	 DCIe1S6UoOCa6NdP9KN+a7yRfjL4J33gKv+SIkODPxvuEdiqWPtIcA2nWt2nNo5Vt7Cza
-	 4qQZ8zkhpcYNE8DkCXrAKZguaKFJF894ipfvTJsX6UAfaXHAB4Oil8zEd/fiD2jcOWZGo
-	 oWH52wXvoElWA7JPcTNdMlNvyv/yfHqaAgP2Op2/PIXvJTQ5N7MdxgN54LXIAyPmUyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359761;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=MYz/SbZwzlPQrsPnckLXYZzXEXeY1x6xtQNhZ5KAWLk=;
+	b=3EuaFCBh/NrOD2uUb4YXu3sxOR3kIcbXH42sAoIbqUSlozspFLP/iQtp45/3r93bBesG
+	 jG/FfTQDY61MOkpqNRUa4lubSkXeJJGUve92YArnVbZYgvQ140cEVI9E9vCBxeNML/Qt5
+	 eXCp4KbGYjSaDRqe+Vr+5UnYFySuJdWzC0vKF6GQbSoFHYScsLbCcl1NuJu2JiXqaPk0X
+	 cGtCWn3AzO3haUsaqxSBX9DPiik0WM2zl2eWjP5RPxgwWMP1DwzUIMbRnjvEuw87cywTa
+	 1pWh+wA1ehNignPC5WvpyguMAve2S4OUgoqrhtlkOfR/fwv5DROHq88f6y0g9Sdz+Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DURiGIP1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QktTJfuF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YkRQFji9;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0211F606A31F;
-	Tue, 15 Dec 2026 18:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0154606A31D
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 18:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0154606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DURiGIP1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2AF1F00936;
-	Tue, 15 Dec 2026 18:10:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358235;
-	bh=9gWqPBzyHVDmlmrVuobHoRou1SE6dCl/B9He1O/PLRA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DURiGIP1irOaPMrujPGoZNHhBRkzjpCN3DMJHyK9ABI0Dkj+iXYdKXaF7EY2b5jYk
-	 qdQ/luNT5KqrU4n+tMQ0u39WvOc4ek0uYyt7+qcY+r5wXCCJwXxO/0x1hsR2BqAmgj
-	 MeMHjvrl4oSJNq5qjtrFcRcEs86a3fdZHCj4j/xGLcxT5yMAqpJV0f8zqjhPMoa56I
-	 2LS85I3DIaccYfsdWEvSk4fBd34Ta8vAGi6F6BjmErKa+FiRGKatz53TO/fF1zgr+H
-	 QKu3OwzIrgZCkt0jNCiuemm2JvEo3HrYgwgvS/4OVlRlK0hjujaUGMoJ2tdlGgDFTy
-	 oS68O0/CwyI5g==
-Message-ID: <sashiko-outbox-271210@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 11/12] ASoC: stm32: add mdf dai support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Olivier Moysan" <olivier.moysan@foss.st.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-upstream_mdf_v2-v3-11-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-11-62589170d6fd@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QktTJfuF;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YkRQFji9
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFGwxqg3110046
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 18:36:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	MYz/SbZwzlPQrsPnckLXYZzXEXeY1x6xtQNhZ5KAWLk=; b=QktTJfuFkE0AHW9S
+	xpwJk0bKVQriI+3SsX/wZNvZUn24RhdqtRWQ6Uwo3y78ukXkeXjkfeNGDXQP/s6P
+	/nu5ZMMKRAEl6M6onvzvNiI+gYCYHywixf8RN/+n1PNZGTyvqf73XiDhRVupuW7p
+	kXP6/1tHUUq7NGB+1nYIs1/2tZsg4rAM3i+rjYD9/vr5m9qnd4ESB3WWFT/1wkvI
+	atgOTkFl/e/BRw92t/0XK1EqaLjvA/n38dPSRi8DVL8jSFHe+EbeeS5thBbDj38D
+	wODcf41gRrkOiSJBs3n4+Snvn/ZVUMgoPVKMYqvpBIYrK2YHLc+vD5BkyznU0587
+	omO4NA==
+Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy43f7e-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 18:35:59 +0000 (GMT)
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-99e0a55e4b4so216008241.0
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 10:35:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797359759; x=1797964559; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MYz/SbZwzlPQrsPnckLXYZzXEXeY1x6xtQNhZ5KAWLk=;
+        b=YkRQFji9iKTtOA09AbWwWoz4HyWfLOGdMXdqTdDAaEbNKYvrjWCFNuVzCpUKd3AdQb
+         n1FhH0SS8vo8J+zXDPjcq1V4UVp2luxnIvrsuNzJyugWALeXrT2Gu/bShVBs/UaZVzcv
+         znvcT9kL0kE/hTMjHhdZfHgKHiKazVSrc4oXNkr/97rNk6J7OZ0NYmwNPkQUVw7XWgiC
+         FhhQO96aqXEIDlH+iquQEjXXy9Dro+Sc712dDSFy9LpuRcpYHk8grQcnwUjboZv8J2In
+         fHN4T/vbJpm8lFrbTSrKARBqzsKyoB+JWCr1oXki1QLr8OqVjxGQqqEBOst3I8oNQatX
+         AyZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797359759; x=1797964559;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MYz/SbZwzlPQrsPnckLXYZzXEXeY1x6xtQNhZ5KAWLk=;
+        b=GAewooqUXW3PjIFniqYPA5DwseO4LaV5q/yeDZEOwy5cpOZ3JGXm4q5lCyWYu6yKkp
+         tHO+QB+JkXINXJrI/le2basTJjznlNSoamV+Z0euZEyLlq8mGlyLT21PlFtKRFBAnADs
+         D5zllnuChOSLzrt7GBdduAFNNYHNQ9c4WrWiFVfScRbDj5DQPTXvwVtSszy/DQ8qjVcR
+         dleo3ZwYRBkjpkqACvRsnRNOeRbAX3ZvnGX52k44uyN87sH3sFFCxDiaucUI+DRcZ+u6
+         K5hm+5/NczaQmcZbZNyxjFXPpNsXhefbUXei4smV3wPy2yu4q+MtfHDen1uiRdm47VfW
+         tL6A==
+X-Forwarded-Encrypted: i=1; AL+hErFe/ia9V6SkG6VQGd04LhcU/B4scJ2wMGu1f3/T98siJenBeuCe2djNghLHA3JS2knH/Akk2Dz7e1A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE62rL+lHlGu8uJ2KFyoHnO18hEUMRJhRO+z5/CrooQ6HvsC9Bb
+	DVNwLfjnF7vAJ2lF24HdBXfB2W21wJJvORO7VRXKvWya7LwQlGRZ5RSo0LRlzBqhTNjcX3Gw9Z+
+	EkLeHNZAEICDqMHA34FE1NvasdR0bImHdSuV6Jp9V9Lg3+OUDWybru2JP56huucA=
+X-Gm-Gg: AZFdTZeTQUIpeFb+YVBS8BVhORUK2LQYYAyMqY3zWHccjabENv2bAQdfJE6VLNEiVr9
+	bVH2n9IOhoLtCof5CW8/Mi7LvLQN4vyJGvFq0X80xNXQ3+/hlMPKQkDh7Hn/4ANIYGiJatbUEz9
+	vuUpZVzwCWCrefMvMz/EPQXTFg2BiFVN12Qdvy2/Hyim6gs9oTVstBkTUOM/zOeBVCQVI0V7MDb
+	Ni0PqW2Pjy6N5DuB7GKCZWmEM+gM4tfCcVA85w8popUOZ1O0Wu6//sVkKKv7GYli7tJUsZ1qybq
+	52GXAUOcInOLM+xdwK2Lr/Dof78utPIADXFzMNdwVuBPGjXwK05iCyOew7ZIU3twi32VyLBVTz8
+	Yd1NgpI8VnBwKfhofJRggDeLvqx+UPiNODEHCH/Cmj96/YDM1QDvJEruHITgJS98PfK18ECLDAw
+	==
+X-Received: by 2002:a05:6102:4bc8:b0:7cc:118e:7bfe with SMTP id ada2fe7eead31-7dbd021cd8emr307136137.19.1797359758707;
+        Tue, 15 Dec 2026 10:35:58 -0800 (PST)
+X-Received: by 2002:a05:6102:4bc8:b0:7cc:118e:7bfe with SMTP id ada2fe7eead31-7dbd021cd8emr307109137.19.1797359758005;
+        Tue, 15 Dec 2026 10:35:58 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b994ad4sm173975f8f.12.2026.12.15.10.35.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:35:57 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:35:55 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Jordan Crouse <jordan@cosmicpenguin.net>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+        Haritha S K <haritha.k@oss.qualcomm.com>
+Subject: Re: [PATCH v2 16/17] arm64: dts: qcom: maili: Add GPU cooling
+Message-ID: <5e6dgs4tdhd5d2f6aaoletawdknwqadxpmvrwsrs23aw5osuuf@eol3j3kew6ky>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,328 +146,51 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:10:35 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b21888f cx=c_pps
+ a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=3W1yRxDTcY_M_aWfLUwA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
+ a=TOPH6uDL9cOC6tEoww4z:22
+X-Proofpoint-ORIG-GUID: 3koB58nEVl18c1gGs1jG6kMA6zHKdhlc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NCBTYWx0ZWRfX2JOXVn+uGJvF
+ lhaJI8eaxTIeQKaJj6UBeYfvuyyoGFRC9UQx2l//9iwJupX+2SoBoQ6RVVaglJvtjbf83DwNWAL
+ QMfcgRT5cSd/QOh4QeiPT+/UhExEHQm4TvsTuZfh/+ZrHXSEwBVz/oGvyuVxMVihCpf1U/TJdzG
+ SMPb9S4brTl3eLA4M9Bx/8jP8kXPsshJIb40Ywty2dgIbfLUhS6RBov6v6PHCtzMKgRG84FYi3P
+ ePZyNTWvVFV/Bwvk/u2tyip40xgK2Jqel5zxm86kgwGs8rvTbrOvFXnYSbZiT607j1N4L5XaxX/
+ sMu4tAMxbwiRXDHP06U43MHdv+GR+gVRwnV7dCldsMIAEG4CmllaCAzLNBGI2qyq0aL3CwSE5TK
+ HPWcFuLu35cd1YuTH01BihJGCHjWqQFjlqfKNtZ6G2lSMJuNhudWHl7JLjB64IzXrmuvgQIsEpK
+ qx8HAYkPz/bjnm8VrpQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NCBTYWx0ZWRfX4GyW1q54MDqL
+ y9pVG0XM7gqlhbA/btZMtB6VauJGADbRLMQ2xGoQ4fgLQ5aGMIfqfA8WaR0T0ghmFTyDUANb/OP
+ esK9Il9/mHGdkeaZTsS7H376FY1NFt4=
+X-Proofpoint-GUID: 3koB58nEVl18c1gGs1jG6kMA6zHKdhlc
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150074
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] iio: adc: stm32-mdf: secondary interleaved SITFs and clocks
-  never enabled
-- [High] iio: adc: stm32-mdf: MMIO accesses outside runtime PM resume
-  window
-- [High] ASoC: stm32: register DAI before platform component breaks card
-  rebinding
-- [High] ASoC: stm32: unsynchronized adc->cb and adc->cb_priv race in
-  trigger and DMA
-- [High] ASoC: stm32: missing sync_stop allows UAF and OOB writes in
-  stm32_afsdm_pcm_cb()
-- [Medium] ASoC: stm32: mono-sized period and buffer limits bottleneck
-  multi-channel MDF
-- [Medium] ASoC: stm32: cyclic DMA and MDF stay running after
-  TRIGGER_STOP until close
-- [Medium] ASoC: stm32: PAGE_SIZE-scaled period exceeds stm32-dma3 max
-  block on 64K pages
-- [Low] ASoC: stm32: undisclosed IIO driver changes bundled in ASoC
-  commit
-- [Low] ASoC: stm32: SND_SOC_STM32_MDF selects unused
-  SND_SOC_GENERIC_DMAENGINE_PCM
-- [Low] ASoC: stm32: amdf uses uncached SNDRV_DMA_TYPE_DEV for
-  CPU-copied PCM buffer
---
+On 26-12-15 19:00:41, Akhil P Oommen wrote:
+> From: Haritha S K <haritha.k@oss.qualcomm.com>
+> 
+> Unlike the CPU, the GPU does not throttle its speed
+> automatically when it reaches high temperatures.
+> 
+> Set up GPU cooling by throttling the GPU speed
+> when reaching 105°C.
+> 
+> Introduce a passive polling delay to ensure more than one "passive"
+> thermal point is considered when throttling the GPU thermal zones.
+> 
+> Signed-off-by: Haritha S K <haritha.k@oss.qualcomm.com>
+> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 
-commit 99de79cc778318ee6a29ce223c046cb9344b951f
-Author: Olivier Moysan <olivier.moysan@foss.st.com>
-
-> ASoC: stm32: add mdf dai support
->
-> Add driver to handle DAI interface for PDM microphones connected
-> to MDF STM32 IP.
->
-> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-
-[Severity: Low]
-Should the commit message document the changes made to
-drivers/iio/adc/stm32-mdf-adc.c, or should those IIO changes be split out
-into the IIO patch?
-
-This commit also changes stm32_mdf_adc_dma_buffer_done() to scale
-scan_bytes by the sub-channel count for STM32_MDF_AUDIO and changes
-stm32_mdf_set_watermark() to round the watermark down and return -EINVAL
-when it becomes zero, neither of which is mentioned in the description.
-
-> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-=
-adc.c
-> index dcb4ddfb06b1d..a496aa1b2762b 100644
-> --- a/drivers/iio/adc/stm32-mdf-adc.c
-> +++ b/drivers/iio/adc/stm32-mdf-adc.c
-
-[ ... ]
-
-> @@ -1378,6 +1383,11 @@ static int stm32_mdf_set_watermark(struct iio_dev =
-*indio_dev, unsigned int val)
->  		return -EINVAL;
-> =20
->  	watermark =3D min(val, MDF_DMA_BUFFER_SIZE / (2 * scan_bytes));
-> +	if (adc->dev_data->type =3D=3D STM32_MDF_AUDIO)
-> +		watermark =3D rounddown(watermark, stm32_mdf_get_sub_channels_nb(indio=
-_dev));
-> +	if (!watermark)
-> +		return -EINVAL;
-> +
->  	adc->buf_sz =3D 2 * watermark * scan_bytes;
-> =20
->  	return 0;
-
-[Severity: Medium]
-Can adc->buf_sz / 2 exceed stm32-dma3's maximum cyclic block size on
-64 KiB page kernels?
-
-On CONFIG_ARM64_64K_PAGES, MDF_MAX_PERIOD_SIZE (PAGE_SIZE / 2) allows a
-32768-byte S16_LE period (16384 samples) and MDF_DMA_BUFFER_SIZE is
-4 * PAGE_SIZE, so stm32_mdf_set_watermark() computes adc->buf_sz =3D 131072.
-stm32_mdf_adc_dma_start() then passes period_len =3D 65536 to
-stm32_dma3_prep_dma_cyclic(), which rejects anything above
-STM32_DMA3_MAX_BLOCK_SIZE (65472) and fails stm32_amdf_dai_prepare() with
--EBUSY.
-
-> diff --git a/sound/soc/stm/Kconfig b/sound/soc/stm/Kconfig
-> index 2753d6c2a8266..6661b3a8e4f87 100644
-> --- a/sound/soc/stm/Kconfig
-> +++ b/sound/soc/stm/Kconfig
-> @@ -44,4 +44,19 @@ config SND_SOC_STM32_DFSDM
->  	  Select this option to enable the STM32 Digital Filter
->  	  for Sigma Delta Modulators (DFSDM) driver used
->  	  in various STM32 series for digital microphone capture.
-> +
-> +config SND_SOC_STM32_MDF
-> +	tristate "SoC Audio support for STM32 MDF"
-> +	depends on ARCH_STM32 || COMPILE_TEST
-> +	depends on SND_SOC
-> +	depends on STM32_MDF_ADC
-> +	select SND_SOC_GENERIC_DMAENGINE_PCM
-
-[Severity: Low]
-Does SND_SOC_STM32_MDF need to select SND_SOC_GENERIC_DMAENGINE_PCM?
-stm32_amdf.c implements its own PCM platform component and never calls any
-generic dmaengine PCM helpers.
-
-> diff --git a/sound/soc/stm/stm32_amdf.c b/sound/soc/stm/stm32_amdf.c
-> new file mode 100644
-> index 0000000000000..4646d904e8518
-> --- /dev/null
-> +++ b/sound/soc/stm/stm32_amdf.c
-
-[ ... ]
-
-> +#define MDF_MIN_PERIOD_SIZE	256
-> +#define MDF_MAX_PERIOD_SIZE	(PAGE_SIZE / 2)
-> +#define MDF_MAX_PERIODS	6
-
-[Severity: Medium]
-Are MDF_MAX_PERIOD_SIZE and MDF_MAX_PERIODS too small for multi-channel
-interleaved capture?
-
-Unlike DFSDM, stm32_amdf_probe() exposes up to 8 interleaved channels.  At
-8 channels, 48 kHz, S32_LE on 4 KiB pages, a 2048-byte max period is only
-64 frames (1.33 ms, forcing at least 750 DMA interrupts per second), and
-the 12288-byte max buffer holds only 8.0 ms total, making overruns likely
-under normal scheduling jitter.
-
-[ ... ]
-
-> +	if (!priv->iio_active) {
-> +		ret =3D iio_channel_start_all_cb(priv->iio_cb);
-> +		if (!ret)
-> +			priv->iio_active =3D true;
-> +		else
-> +			dev_err(dai->dev, "%s: IIO channel start failed (%d)\n", __func__, re=
-t);
-> +	}
-
-[Severity: High]
-Does starting and stopping the IIO buffer here access MDF core and filter
-MMIO registers while the MDF core device is runtime-suspended?
-
-stm32_mdf_core_probe() drops its initial runtime PM reference so the MDF
-core power domain can suspend when idle, and stm32-mdf-adc does not enable
-runtime PM to propagate resumes from stm32-amdf.  In
-stm32_mdf_adc_start_mdf(), both clk_prepare_enable(adc->sitf->sck) (which
-writes MDF_CKGCR_REG in clk_cckx_gate_endisable()) and
-mdf_adc_set_samp_freq() run before stm32_mdf_core_start_mdf() calls
-pm_runtime_resume_and_get():
-
-drivers/iio/adc/stm32-mdf-adc.c:stm32_mdf_adc_start_mdf() {
-	ret =3D clk_prepare_enable(adc->sitf->sck);
-	...
-	ret =3D mdf_adc_set_samp_freq(indio_dev);
-	...
-	ret =3D stm32_mdf_core_start_mdf(adc->mdf);
-}
-
-Symmetrically, stm32_mdf_adc_stop_mdf() calls stm32_mdf_core_stop_mdf()
-before clk_disable_unprepare(adc->sitf->sck).  On platforms that power-gate
-the MDF domain during runtime suspend, these register accesses can fault or
-be silently dropped.
-
-[ ... ]
-
-> +	switch (cmd) {
-> +	case SNDRV_PCM_TRIGGER_START:
-> +		WRITE_ONCE(priv->pos, 0);
-> +		fallthrough;
-> +	case SNDRV_PCM_TRIGGER_RESUME:
-> +		return stm32_mdf_get_buff_cb(priv->iio_ch->indio_dev, stm32_afsdm_pcm_=
-cb, priv);
-> +	case SNDRV_PCM_TRIGGER_SUSPEND:
-> +	case SNDRV_PCM_TRIGGER_STOP:
-> +		return stm32_mdf_release_buff_cb(priv->iio_ch->indio_dev);
-> +	}
-
-[Severity: High]
-Can stm32_amdf_trigger() race with stm32_mdf_adc_dma_buffer_done() on
-adc->cb and adc->cb_priv and cause a NULL pointer dereference?
-
-Because stm32_amdf_dai_prepare() starts cyclic DMA before
-SNDRV_PCM_TRIGGER_START and leaves it running across SNDRV_PCM_TRIGGER_STOP,
-stm32_mdf_get_buff_cb() and stm32_mdf_release_buff_cb() modify adc->cb and
-adc->cb_priv without locking or barriers while DMA callbacks are active:
-
-CPU0                              CPU1 (<softirq>)
-stm32_amdf_trigger(START)
-  stm32_mdf_get_buff_cb()
-    adc->cb =3D stm32_afsdm_pcm_cb
-                                  stm32_mdf_adc_dma_buffer_done()
-                                    if (adc->cb)
-                                      adc->cb(..., adc->cb_priv)
-                                        priv->substream  <-- NULL deref
-    adc->cb_priv =3D priv
-
-The same unlocked reads in stm32_mdf_adc_dma_buffer_done() race with
-stm32_mdf_release_buff_cb() on stop, where CPU1 can pass the if (adc->cb)
-check and then invoke a NULL pointer or pass a NULL adc->cb_priv.  Note
-that holding a spinlock across adc->cb() would invert with the ALSA stream
-lock, since stm32_amdf_trigger() holds the stream lock while
-stm32_afsdm_pcm_cb() acquires it inside snd_pcm_period_elapsed().
-
-[ ... ]
-
-> +static int stm32_amdf_pcm_new(struct snd_soc_component *component, struc=
-t snd_soc_pcm_runtime *rtd)
-> +{
-> +	struct snd_pcm *pcm =3D rtd->pcm;
-> +	struct stm32_amdf_priv *priv =3D snd_soc_dai_get_drvdata(snd_soc_rtd_to=
-_cpu(rtd, 0));
-> +	unsigned int size =3D MDF_MAX_PERIODS * MDF_MAX_PERIOD_SIZE;
-> +
-> +	snd_pcm_set_managed_buffer_all(pcm, SNDRV_DMA_TYPE_DEV, priv->dev, size=
-, size);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should this use SNDRV_DMA_TYPE_CONTINUOUS (or SNDRV_DMA_TYPE_VMALLOC)
-instead of SNDRV_DMA_TYPE_DEV?
-
-priv->pcm_buff is only written by the CPU in stm32_afsdm_pcm_cb() and never
-passed to hardware DMA.  Using SNDRV_DMA_TYPE_DEV allocates non-cacheable
-coherent memory on non-coherent ARM64 systems, forcing uncached accesses
-for every captured sample copy and userspace read.
-
-[ ... ]
-
-> +static const struct snd_soc_component_driver stm32_amdf_soc_platform =3D=
- {
-> +	.open		=3D stm32_amdf_pcm_open,
-> +	.close		=3D stm32_amdf_pcm_close,
-> +	.hw_params	=3D stm32_amdf_pcm_hw_params,
-> +	.trigger	=3D stm32_amdf_trigger,
-> +	.pointer	=3D stm32_amdf_pcm_pointer,
-> +	.pcm_new	=3D stm32_amdf_pcm_new,
-> +	.debugfs_prefix	=3D "pcm",
-> +};
-
-[Severity: High]
-Can omitting .sync_stop here allow a use-after-free or out-of-bounds write
-in stm32_afsdm_pcm_cb() after SNDRV_PCM_TRIGGER_STOP?
-
-stm32_amdf_trigger() returns immediately on SNDRV_PCM_TRIGGER_STOP without
-waiting for an already-running stm32_afsdm_pcm_cb() to finish.  Without
-.sync_stop, ALSA's snd_pcm_sync_stop() in do_hw_free() and
-snd_pcm_hw_params() is a no-op:
-
-CPU0                              CPU1 (<softirq>)
-                                  stm32_afsdm_pcm_cb()
-                                    old_pos =3D READ_ONCE(priv->pos)
-snd_pcm_drop()
-  stm32_amdf_trigger(STOP)
-  snd_pcm_sync_stop() (no-op)
-do_hw_free()
-  snd_pcm_lib_free_pages()
-                                    memcpy(&pcm_buff[pos], ...)
-                                      <-- use-after-free
-
-Even when the preallocated buffer is reused, a concurrent
-snd_pcm_hw_params() can shrink runtime->buffer_size below old_pos while
-stm32_afsdm_pcm_cb() is running, causing buff_size - pos to underflow and
-corrupt memory.  Implementing .sync_stop to call iio_channel_stop_all_cb()
-under priv->lock would ensure cyclic DMA and its callbacks are drained
-before hw_free or hw_params proceeds.
-
-[Severity: Medium]
-Without .sync_stop (or .hw_free), does cyclic DMA keep running and firing
-period interrupts after SNDRV_PCM_TRIGGER_STOP until the PCM device is
-closed?
-
-Because stm32_amdf_trigger() only clears adc->cb and
-iio_channel_stop_all_cb() is only called in stm32_amdf_shutdown(), any
-client that stops or drops a stream while keeping the PCM handle open
-leaves the MDF filter and DMA running continuously just to discard every
-sample.
-
-[ ... ]
-
-> +	channels_max =3D stm32_mdf_get_sub_channels_nb(priv->iio_ch->indio_dev);
-> +	priv->dai_drv.capture.channels_min =3D channels_max;
-> +	priv->dai_drv.capture.channels_max =3D channels_max;
-
-[Severity: High]
-Are secondary interleaved filters' serial interfaces and clocks ever
-enabled when channels_max is greater than 2 (or when filters use distinct
-SITFs)?
-
-stm32_mdf_adc_start_conv() only calls stm32_mdf_sitf_start(adc->sitf) for
-filter 0, and stm32_mdf_adc_start_mdf() only calls
-clk_prepare_enable(adc->sitf->sck) for filter 0, rather than iterating
-adc->mdf->filter_list as the filter start/stop helpers do.  Any secondary
-interleaved filter routed to a different SITF or serial clock gate will
-never have MDF_SITFCR_SITFEN or its clock enabled (and the symmetric stop
-paths omit them as well).
-
-> +
-> +	ret =3D devm_snd_soc_register_component(dev, &stm32_amdf_dai_component,=
- &priv->dai_drv, 1);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to register %s\n", stm32_amdf_dai_component.name);
-> +		return ret;
-> +	}
-> +
-> +	ret =3D devm_snd_soc_register_component(dev, &stm32_amdf_soc_platform, =
-NULL, 0);
-
-[Severity: High]
-Does registering stm32_amdf_dai_component before stm32_amdf_soc_platform
-break sound card binding when the card is already on unbind_card_list?
-
-snd_soc_component_register() immediately runs call_soc_bind_card() for
-cards on unbind_card_list (which happens on deferred probe or after
-unbind/rebind).  Once stm32_amdf_dai_component is registered,
-snd_soc_add_pcm_runtime() finds the CPU DAI and instantiates the card
-without stm32_amdf_soc_platform, leaving the PCM device without its
-.pcm_new, .open, .hw_params, .trigger, and .pointer callbacks (and with
-pm_runtime_enable() still not called yet).  Merging the DAI and PCM
-callbacks into a single component, or enabling runtime PM and registering
-stm32_amdf_soc_platform first, avoids premature card binding.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-upstream_m=
-df_v2-v3-0-62589170d6fd@foss.st.com?part=3D11
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
