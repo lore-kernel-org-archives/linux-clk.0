@@ -1,63 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294100;
-	b=i1MrOK6W/L148tRTIISDM2IOSzp13NHZ74/eXHYTLjYFYBUYpJbtDElMxDRRMeOvCYxa
-	 G7UvyCv5Dh8miIK8zcxngxAD+YhEox40prwRKjRhyVNjs2arnq3b5FiJ7fIIkwnSFGw4d
-	 uH3CELA8SBAPh7+NNeS3gCl8VpaOMFJMnC/zU0/ErJxQtw2LnBg4/EE77JxdnE451l9y3
-	 f+llgwlpb9CZ51jsBkSFTj+TUoH6901n0YEOiMI2OvGorh9A8W/gpanTXpqd6B9A7dzpG
-	 n0OZNKhnbR3zyZb6ZyUdGYa8Tao/zZpn9lxEU49hjXnqVD+aN0ZRQpT8KsjzvSP+orQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294100;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MU0YSqFOb3lDfMqVdRcvxhwqrK2paTcdyma0ihSy63E=;
-	b=c2KX3wD2iGraZLYFb8EdrqrFqXNElJVlr8aiztcsOa3EP8m9k462m6cI9QRkPtJJ0+b6
-	 xUw4/7t9U4ANYtJs1kO5Lb3rJkadPLibpC+AgDeUYlpFgtoMQ496xXl0m1/8yc6ur4kGH
-	 lRLC1B3iURKnPES9FSxjJp5EnWFrBZ1zGo0xrctaKZWtTQ8M+/VXMDpqLyG/7U3yEAPtd
-	 mmAPcnDJY/m/z2PKsMw5+IHvSo+rKEDvEkCfKQT9QFgs2HNxBljhCHG2NS8mUn53WwUwT
-	 /iXODLpNMJFIB9pR4ZqqmP/hURVdSS05fa5NWv3LfApsc0+UGZCQB8LJTm+TXitqYUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8vPScXC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797302627;
+	b=ftv1feWOhMXcjRb8RcLoENsm+PT0qw74GI3uxukNc8ZYrdBF3MzgY7mRxOSFm46z2gDC
+	 uP8NJ01+nNu1wqS7qHinrbTSA4ihiAa7a1quPWCoDK5JiIXtE6OACjjOR5WWI1Q1RBd2Z
+	 5Dw6ngXDz+AF9E4Eal7D1IN3Y7a/s52NWQm2F1EeXzCnwfl6quaFT+6m4k1deeBNTpwfi
+	 koohkGWt1bJahA5mi+GKxbOxO5B8MoWHoq8mygxlispScFLaWdwU72GgAq3rVqRhRn3fN
+	 R8tM5omRtXR/FY0wyeK2wJtOeRDuXEMmSLmljv0HfK41sNe3gxtVWJzP4/um1ZPJBFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302627;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Rfi+xpDb8f0BVopvRYY424DOKILJhHybaCDYdIwSVN8=;
+	b=ye5CKj80XdYS1GMKyPod4aBscBpEyq6mL8BHwMR3HBk/c/nbYWSIG+KHOZietDfIAJN9
+	 R+gyP6dQLV8qde5V59ucq3DGDeKgjUW7wYfd1RhoZ84IVNwt/A2J+HBii2ojaJhPaVnZ4
+	 JT03Pd9MzFv2sH47S/oVasWDcwmA9WxqB3XsvfEqka36wDncZ7IwYfSl3HayCQt6p5fVS
+	 kf79FUJkf42eT4GnSOns/WSkGn8TGDf/ReQ9EGRafFMoN29bU7wgoEgOc7Y1MSPHkGYDw
+	 Zhob3dn7+AKk1F1cpPg87cgCjjj5OOR3kyqKr28iAbcptzW3mfODYuINUb+lR4ZobGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=hC+zTMFo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.135
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022135.outbound.protection.outlook.com [52.101.126.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71384606A31F;
-	Tue, 15 Dec 2026 00:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7191E606A31D;
+	Tue, 15 Dec 2026 02:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7191E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8vPScXC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D470F1F00936;
-	Tue, 15 Dec 2026 00:21:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294100;
-	bh=MU0YSqFOb3lDfMqVdRcvxhwqrK2paTcdyma0ihSy63E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X8vPScXCBb4XkbUEq16mii+dHfaon/R10cm0X5nxb7sQa0eVn4N18pqvSlk6tL3dr
-	 RQYp4nxUSXZZkoMQU0YjW2ABOFkBjIN8ETn5UzEfauo40BEdk+XiueRf59YNk3B+Cz
-	 lFDbB55hEVTwTV3yMuhQ3R+TmDxmnANeXLsHHtJGVG3FArhUAsnsmX9pB0WhfshwZr
-	 lVe9DQVgvAqtAh630vMDbR6AOfkzn1h70IfAA1ZVo75CrDRbgLpo68T5p2UiLdgNN7
-	 gzawkl5nvoHY/pYr/bNuLYWX7mKQ2RTbDS6kRx40EySWZAHn4y9qLYZqYNhG4qWoqI
-	 sXBuDYYFGCb/g==
-Date: Tue, 15 Dec 2026 00:21:35 +0000
-From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jun Chang <jun.chang@metanoia-comm.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate
- clocks
-Message-ID: <20261215-morbidly-work-6c7e47f96967@spud>
-References: <20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com>
- <20261214-mt2824-clk-v2-2-ef58d51270ff@bootlin.com>
- <20261214-oxidizing-jujitsu-51c2ab687cef@spud>
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=hC+zTMFo
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=j/YkWz+sj/iYJ+qlxOiGG3GGyJRLJewoDLfMllXYKW7LB3slSjjSRC+9sq4CSJsIkg5irkHfBYZ1WNFMmx73uDS7L0enwejhV2Rj9dhvVgFtn2Fr1foa5XkDGATZ+whlLS9wPnkYSdhqYU/iz3a3amspwcHJ2j1jCHz372vFcfScM31506mV6rAB4oiP9IQN0FcaIvNXVWlnG4lnvqirbOwEuQCZh5FqUhpBBQiCzmDP0RoDk0WgXz/YRLQhWoLwGywlfOrhKDwHypZozv0Y39QULRFuyc4ptWwFipvwUChlQdA5cB6RTsd5p598fdZh9BVEK+FJS6q33zxfzY1NRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Rfi+xpDb8f0BVopvRYY424DOKILJhHybaCDYdIwSVN8=;
+ b=GTOmxCTgYcPVnne3ZfYRx0pCXalULQus96dgaJAfSS8Xz9gzvETDVycZsCmZD0yrYX0MnYlur7rM+H9llaaQk8g+HfTYpQ8EeK9QSHtuuRqw1q+CucbFTzBbWlkrnBMTU1FU7WVuRMGmeozMZ9eyZG9glxjRuF3Auok1YgL0N+XatjK7AifT54YgWnWZtBd1p3Juk1LRf8tPPDnPDJ20hVYnzJq83VIpAi5Q+1EIS5qEQvEl/cmdZkIf+J1PVaKMbNG8nlk1jQTGAN5ul4uckbxujeeNi9jS1gZMyCCX7UA7DIRW2PiG06GYL6FasGfuTmwrxrWJUKYfjstHbik0Sg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Rfi+xpDb8f0BVopvRYY424DOKILJhHybaCDYdIwSVN8=;
+ b=hC+zTMFo9+OK4WgEl/YariUCjKbVkELGQPkzQRLVEPWUxWiTyQWC2+CHETUDyhQIGaM7+mvZs0/GA9cIXxlNnFM+TORTjVrEbicvwks2bDRVvh46NhZqKsTHW5fE2f8+VGMTDDAIzZekCsm1sYt88wndaEoQrcuIvtXkQNrbiUIiGDXG3tTdEVLXe76gYarpYar3ZYOitwdyuR0iJNKmHx2Osy9EL1hnP+duAh4g/1qMPed/vADaqY2/yb9KxqA6on/oBIquf9n135IPYATZmhO1gLFLilfDQ50EIWybOyaqOno/k003HOFlcNGNfUNa/rcC6iJ9A7buBoksLChkbg==
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+ by KUYPR03MB10142.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 02:43:42 +0000
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 02:43:42 +0000
+Message-ID: <141688ba-455f-44ac-aff8-970487df9720@amlogic.com>
+Date: Tue, 15 Dec 2026 10:43:38 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC/RFT v2 04/18] clk: meson: gxbb: enable rate setting
+ for HDMI PLL
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-4-e23b60e8a3d8@aliel.fr>
+ <c786ce18-b296-4908-9e39-9fdd03d55ef3@amlogic.com>
+ <848a712e-c957-4bbd-a278-96c7eead57bb@aliel.fr>
+From: Chuan Liu <chuan.liu@amlogic.com>
+In-Reply-To: <848a712e-c957-4bbd-a278-96c7eead57bb@aliel.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI2PR01CA0029.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:192::8) To KL1PR03MB5778.apcprd03.prod.outlook.com
+ (2603:1096:820:6d::13)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,81 +107,152 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="h7KJn+IgK94yM7s9"
-Content-Disposition: inline
-In-Reply-To: <20261214-oxidizing-jujitsu-51c2ab687cef@spud>
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|KUYPR03MB10142:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f7cb456f-bd67-451e-a558-2e789e2571d5
+request-id: 8fa2bfd3-9adf-42d3-b5e9-08df5a553b02
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|1800799024|56012099006|11063799006|4143699003|261009223027099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261022105027099003|261021123027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	3Tr+y9mgLwvOhi9wrNty65UezHwjCKqAMteEWIjNuaGBvgl5rzpPNDd5FKAI6kfrjZ7A3Rm8sNcb0e+3YOtjzBuHG9ROgiYLwfPi2KMCKOhMrdiuJ9iOFnS+20zhvDK/KUAiU1zCFMG9rH47CC51c77jmKWNTWVIEVCj0bHC9kXl97SztNe/O/gBpNozUA4XZaycWk/hRmaz3zfDHzwiKY+LLQbLFmh66NBMEhyy4ZGlGw9twiXbVx08CckhuZe1u4ixmHAg+lMTlbhiBFzfd14r0Jjcp4Tps0+591HYLf65T63ldFEzBYtNwNKLam2TZ5JGx7eEjZ0jhTt9PzU9e19xuWT0TEUqcDQ+CRwSEVrzdXFYHo6nQykHuL+F323D8Xk7KIgTs3foAEcqMRGv7llkvJbo8za7l3nYF+uinBdiqNTgbjkLGXKO3g4Zdb4+rIOZymUUybrhCX5e+g/Qb/h5eKAENwJeAq0RA3KKcqWcKRK7BQPEyxb8eamMnM7CPybRBqSsmqbJv5U1Rt6LSvVgM6hIgDz+hIs6OyQOY0iM1zOU0YKaD5/M6xH4DjKiHx3ozyEEfCcAQtZqtpTeOBLm+MkIxy/mx4P5QkDYETGtdlZEbC9eZbh/0V3R4ByNSXPKnK7Yixx+YKMGKu1sE7CIfqAQVJ+qUZrQa2ivRAw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261022105027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MTRsMFFTSHRTazVNL1ZaK0NhUGVLQ3lwb3BUcWYxQVA0WDQrOWJDMVlsdTJF?=
+ =?utf-8?B?RDZ4UTVLLzV3YWhvL1AxL2t4WVMrd2VNMmFnUXpBZFF6Sit6MWxlbVBmTnZH?=
+ =?utf-8?B?NXhXTGNYZWRTUWhJN3J1QXJvY3pBZ2tmU0VnYWdjeDdTUDQ4bERyVnRTNHQ3?=
+ =?utf-8?B?OE1wSVdzZ1I0YzMrcC9ac3BsT2Jnd0piYlhqRHY3ek1DeTU2OGtCc1pNVEtJ?=
+ =?utf-8?B?UDlQa3NvL05LM3VTRE9lZkdIQ1FMWVV4TERkeWhGNGE3ckd6dis3U3N5cWhR?=
+ =?utf-8?B?eVNHY3kva0l0WjEvYWl4UEduRmE5MEJhYjIrcnVad0ZFT2hkbFJBT3VhSldw?=
+ =?utf-8?B?UXR1OEtEZ2dCbE1qZWtWbTBNNXY0QU5uQkZUa3crcWZ4dWN3QXZrS1RJdGxU?=
+ =?utf-8?B?RFFTZDdPdWxoTjFyMGM5TDhFT0FDNEtqM0NGYzd4TXBqemtJMmp4YU5xTmdn?=
+ =?utf-8?B?aEp6OTFLQ1RJay9kUTFuNjlYeHU0ZHZQaG11UmNDSWdRWndEcko2L3JkUlRD?=
+ =?utf-8?B?LzYzN3B6eW81T0RoNmtBb2d0L0drMnl2RTkxdkhKbklleDBLYW1kSU55NHhK?=
+ =?utf-8?B?NW1tVWFiQ1VJRmRWZEFjWllDeml3d01GT05DRFJJcllzcTY5UDNkUGdlS05B?=
+ =?utf-8?B?YzNVNGZ1SWxibjh4STBxbDNzU1pWdTlROWNXNnZaaHFNc1FYSFhoTnVVTThS?=
+ =?utf-8?B?UVNxM0dRQ3F0bXFLekJuWlNiajh4NVNmUmVPVytPNkh1Q3BBekliV01ldDJo?=
+ =?utf-8?B?cmhQVnVJVkpWM2lCS2lVaEtGRmRzTVNwZFBxYW13bk1SUEpKc3RZRHozNitk?=
+ =?utf-8?B?YmdNc3lCM1UwYzBjV0hIZ0dTMHlFdWcvUlYrWWpuQ0ZDVjVsS1BQdjVoRzRl?=
+ =?utf-8?B?NVVrMHY0cXppVHJZS0d1TUpHQmVDdlNIZ2Vjc3IveXU1bXAyZUR3N1lhdkFM?=
+ =?utf-8?B?eEVmQ1N3M1o1WFQ0dWR6bkdXaVZUYU9IcHZiYkNLNVNTQmg0c09DNFA5SGFZ?=
+ =?utf-8?B?WGhISHRXZDNjVFQxbGFNanZ4cnNYMGE2ZUs0YzkxaU9WU2Jpa1J1d1Z6NWsx?=
+ =?utf-8?B?NmVySDVJZ1dIRFlpT2VuZE41aVhNTysyTWQycW9oVExxYWExeE1BUWNHSkw1?=
+ =?utf-8?B?dDBpR1g2bUFWMUwxT0VmckdxTjUzMmZwSXVBRkxTZCtuenl0S1FtbXBOMThU?=
+ =?utf-8?B?MnVTaDc4aXdIMXUvVjFZN1JWSnpxVzh0RFZZOGp3OTBrZlRWTGNTUmE2dWVh?=
+ =?utf-8?B?OUpIaHd3cngzLythNVUxSUIzQVdOaTg2MS91SGVrY3FkT3hVZy95eWYrczU2?=
+ =?utf-8?B?S3BIWThBYVJJSmVBOE9jWUVYV3A3bHhTazVPSFNGQ0YwZzRTWmdvV0NwKzY0?=
+ =?utf-8?B?ajdiUFJCanhSRldWM2pTYktNbmJyWXVzUnRhMkNveVNhdVBEQU9IRXRJODNk?=
+ =?utf-8?B?dkFVNDV0VDhZM3ZmeFVDak1SR1BZYmp2bFVRZEJWdGFDRmkvNm5TM3V5Mjkr?=
+ =?utf-8?B?K0ptc1RNRVFCdkpMT0EyWm9NUisxOGg1NEo4Zkhab0RXMVJNQWdRV2U1c214?=
+ =?utf-8?B?VzNiZkJkYjcrbjdpOGFQdzFubWFaYVpTU1YycjR6M3RHekptVUpTNVl5MjFp?=
+ =?utf-8?B?d2ZYMXJFbDNNdDJleDNVbVE0ZldiQng1L0pDT1VINTNHbGVrMmtIcWRiaWkx?=
+ =?utf-8?B?WmNCbUxpSDZiMTNRVUxRaVphYVBsU3dUWi9nTmVGVnNYRTJHaHlERjk2OGJS?=
+ =?utf-8?B?MEp0S21vSVBzQk1GNHNFdU9jRVRHdEU1bVgwWEE2cHZCMXlZZUQrNHZQajRG?=
+ =?utf-8?B?amxZZ3dCS0RhejI0UjRDd09zcG10cmplOHdkaDloODZBaDUyYjlxbGFMZlVh?=
+ =?utf-8?B?MEM4dUlKcmpabU5DNndldFNkSEUzQ0NwY1ZKZGxtRWkrMTZ6TmR6aFdIZG13?=
+ =?utf-8?B?Q2pZRVpuRUc1ZlZqNkJpS1p6c2VhWDRFOWN4OVNYdVZ4cVNvUGtQRnVRODlu?=
+ =?utf-8?B?M2Q2dXQ1cDFWWEhrV1dmR29yRkJvaHkybFh6enhlaGVsME51T1QwaHJFY25r?=
+ =?utf-8?B?cTY0MjdkZm5lam5iVHp5c3JqcnViTjEyb1E1MEVqMm9WYWhyUG1kNjFjLzFv?=
+ =?utf-8?B?QXNzSUhaeENQWXY1SFdkUW1ZMFlIdkJLcFMvUzh1Z0lZdDc3RW1IYnNIRmlj?=
+ =?utf-8?B?azd6VlFNLzlnL1E4aDUzeGZmMkJmcWxaR282b21OKzVpWXdiM25RVEZCYnJl?=
+ =?utf-8?B?SDRacmdrMHdHMlFNODJjdHpqdnYwVk1ZdkxyUHBKT1kzZGw1Q0hHcWMwSS9L?=
+ =?utf-8?B?cjdPbXBiNjhrWEpKOXhzdHRCdUZsWHd2ejZzbklGT2RKb3p2V3VzZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8fa2bfd3-9adf-42d3-b5e9-08df5a553b02
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 02:43:42.0751
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Su6RwZoM1L6Z881sgVUvf/prIyns7QOaylZLHMOxuvgLXnZm+8/IIpy+cNz4tTHuEsqKj245aHEPY8tZ9qLDpg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR03MB10142
 
---h7KJn+IgK94yM7s9
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Ronald,
 
-On Mon, Dec 14, 2026 at 11:38:24PM +0000, Conor Dooley wrote:
-> On Mon, Dec 14, 2026 at 04:38:49PM +0100, Beno=EEt Monin wrote:
-> > Document the MT2824 CFG clock gate provider. In hardware the gates are
-> > a sub-block at offset 0x404 of the shared CFG system controller. The
-> > gate provider consumes the platform clock pclk/2 and pclk/4 dividers
-> > and exposes the peripheral gates.
-> >=20
-> > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
-> > ---
-> >  .../bindings/clock/metanoia,mt2824-cfg-clk.yaml    | 64 ++++++++++++++=
-++++++++
-> >  .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
-> >  2 files changed, 99 insertions(+)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cf=
-g-clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-cl=
-k.yaml
-> > new file mode 100644
-> > index 000000000000..dc6f49c75a34
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.y=
-aml
-> > @@ -0,0 +1,64 @@
-> > +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg-clk.yaml#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: Metanoia MT2824 CFG Clock Gates
-> > +
-> > +maintainers:
-> > +  - Jun Chang <jun.chang@metanoia-comm.com>
-> > +
-> > +description:
-> > +  The MT2824 CFG block is a shared system controller (syscon/simple-mf=
-d).
-> > +  The clock gates described here are a sub-block of the CFG register
-> > +  space. The gate provider consumes the platform clock dividers and
-> > +  exposes one gate clock per peripheral.
-> > +
-> > +  The parent "metanoia,mt2824-cfg" syscon node is described by its own
-> > +  binding.
->=20
-> Sashiko's comments here are correct. This ideally should be part of the
-> parent syscon node, unless there's some mitigating circumstance.
+On 12/14/2026 11:11 PM, Ronald Claveau wrote:
+> [ EXTERNAL EMAIL ]
+> 
+> On 12/14/26 15:12, Chuan Liu wrote:
+> 
+> Hi Chuan,
+> 
+> Thank you for your feedback and your help on this series.
+> 
+>> Hi Ronald,
+>>
+>> On 12/13/2026 4:45 AM, Ronald Claveau wrote:
+>>> Currently, the GXBB HDMI PLL and its output dividers are registered
+>>> with read-only operations, leaving HDMI clock configuration to the
+>>> display driver via direct register writes.
+>>>
+>>> Configure the multiplier range, initialization register sequence, and
+>>> `frac_mode` parameter for `gxbb_hdmi_pll_dco`, and switch it along with
+>>> the `hdmi_pll_od`, `hdmi_pll_od2`, and `hdmi_pll` dividers from read-only
+>>> to read-write clock ops.
+>>>
+>>> Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
+>>> scale independently without always propagating rate changes up to the
+>>> DCO.
+>>>
+>>> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>>> ---
+>>>    drivers/clk/meson/gxbb.c | 37 +++++++++++++++++++++++++++++--------
+>>>    1 file changed, 29 insertions(+), 8 deletions(-)
+>>>
+>>> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+>>> index 69ba06c367f2..e33d35505692 100644
+>>> --- a/drivers/clk/meson/gxbb.c
+>>> +++ b/drivers/clk/meson/gxbb.c
+>>> @@ -233,6 +233,18 @@ static struct clk_regmap gxbb_hdmi_prediv = {
+>>>        },
+>>>    };
+>>>    +static const struct pll_mult_range gxbb_hdmi_pll_mult_range = {
+>>> +    .min = 53,
+>>> +    .max = 123,
+>>
+>> Could you share where you got this parameter from? I may not be very
+>> familiar with the background of these older SoCs, but the information I
+>> have shows that the HDMI_PLL_DCO frequency range constraint for GXBB and
+>> GXL is 3 GHz to 6 GHz. Converted here, it should be:
+>>    .min = 125,
+>>    .max = 250, /* HDMI PLL supports fractional, so 249 might be more
+>> appropriate here */
+>>
+> 
+> The values come from meson_hdmi_pll_validate_params() in the DRM driver,
+> where they are documented as "empiric supported min/max dividers". On
+> GXBB, the DCO parent in CCF is hdmi_prediv, fed by hdmi_pll_pre_mult
+> (fixed factor x2 on the 24 MHz xtal), so the DCO input is 48 MHz, which
+> matches meson_hdmi_pll_get_m() ("The GXBB PLL has a /2 pre-multiplier").
+> 53..123 therefore gives 2.54..5.90 GHz. On GXL there is no
+> pre-multiplier, the parent is the 24 MHz xtal, and the DRM range is
+> 106..247 (2.54..5.93 GHz).
+> 
+>>> +};
+>>> +
+>>> +static const struct reg_sequence gxbb_hdmi_pll_init_regs[] = {
+>>> +    { .reg = HHI_HDMI_PLL_CNTL3, .def = 0x0d5c5091 },
+>>> +    { .reg = HHI_HDMI_PLL_CNTL4, .def = 0x801da72c },
+>>> +    { .reg = HHI_HDMI_PLL_CNTL5, .def = 0x71486980 },
+>>> +    { .reg = HHI_HDMI_PLL_CNTL6, .def = 0x00000e55 },
+>>
+>> Also the default timing of PLL configuration here is different from the
+>> documentation I got.
+>>
+> 
+> The values come from meson_hdmi_pll_set_params() and are the same in
+> meson_venci_cvbs_clock_config().
 
-I probably should have seen this on v1, but idk why I never reviewed
-that binding.
-Maybe my eyes passed over it...
+Thank you for your feedback. I have been busy with other things 
+recently. I will sort out the historical background of these problems 
+later and give you feedback. Thanks!
 
->=20
-> pw-bot: changes-requested
+-- 
+Best regards,
+Chuan
 
---h7KJn+IgK94yM7s9
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCIDwAKCRB4tDGHoIJi
-0qK4AQDf+8DqVChzHKJKolYDedOh0rvWA7ZQomcmCjSC4quVnQD+Pl1gSLZbO6jX
-RNZIl5WRneKepIoTa2wI1euO7L2djQw=
-=xHPg
------END PGP SIGNATURE-----
-
---h7KJn+IgK94yM7s9--
