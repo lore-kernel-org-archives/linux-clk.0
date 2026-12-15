@@ -1,106 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350997;
-	b=qWwmHmLE6baC5SXPuwX04ou3fYDuQW4Od3gtlnhOTaSyCG+WXc2S8X82Qres2TwmmwIh
-	 Z7djbe6lG5asDJGSmRYQwL1Edo3b2gSaYESUAhNv9brEmzK2nrasefZjZhUivB+ondcHr
-	 SKK8Atul9vFYqX1i6yoUeEkll9NiHDCKphVR79yf72uEjR+o/dj2ta/CyWiBpgMLEbnVi
-	 VIokUZ7cdrOakFfacczVM9CO5H6GA9CZWXR1lFmtqe0p7WFNge+WY6O4kwSq0q0qsFWcg
-	 3+s8jc05YLCczX+l+t3Uvcwsi3lDsPKi5GC5XqKtKHXCvIZocp/NZYr0/FKe1FrDAHg==
+	t=1797353752;
+	b=aL9Rd9gCwqOE0QLajvjqtcOOMNZAjf2fsHva4eaqu2tq2gNZJMwF7d743EWbBbEoI4x6
+	 Fab3d1SScFYH79zJjHcryxb4YDVaFcBTC3kvOs/8279+mppcChbI/5IjDvPfuCVc2tuA/
+	 B+Iu2WQCcsKXuKnHaGuzrhhL+9Mda+ZzC6HAop3K9NgyhQnzfyf5Xl9jDpQeocMphROPj
+	 0Vv4OyNn8AwDJ3TOn4VzExwbgeu02Wr2eDqFD2wIi/DFv/PqWotUWXBqH9ePxkxrNYKCv
+	 vJlO3sbGX3ig1h3aGq/Kw07dLdyoDS95koL4vkmD6rerh2OWBjtGkMd1uMd85LxUawQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353752;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
-	b=y3Lw/0fWG06CEfbHsCLPWHq86vTFvOD3OlECBbvrT0DPns5VSjtrAXvIJ34yLO15aPRi
-	 S1Koliy4LESINldlUkPd+cd5qHZAD3eMEhzo2Y9qFnNd8bTLvFPuDIuySCvgk46txt/yt
-	 7woY5Vxirhe6pKGBv8xVq3iZCjNp4igSRIjWii/N85fi1I4ewkQ8GNhHfmReNLLatI8Tu
-	 StetESF2X+zBmkGyW/KaJU6TH5PEzlLMTPhMbr2fCK4T+zin2gkfAeukmNgNJGB3Tayeg
-	 CxnVfHEHhDIcLmHnEbBUvlYSnqyWI0SucowLL0thiLyItxigOl3zx7WuwWVJs96l3DQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
+	b=a7qfjZULdBjqMguLLwcB6CqGhV/w28lzYKMSyCnB1SWAM/DQ1APJECnPXPRW3gpxu+SS
+	 0WiG3p5Q2W5ECBDq2Sc9tq8tGafUCx2JU+iyfum1QxivMk0lUHUrlzSuB9/uI3SKxa6qd
+	 VY1PvO4a71fH5BpoF0/NA1FMZvSeuy8mMymUkZuwyyBUG8Qc+axejne/PdLG4g/Ls5jza
+	 4S6q5YThsgT6PZlfUj1xRtgzBk7fiQpoUDtMXI3PbpFRjET+jIA5JbVl/1D72CECwHQIR
+	 Clg8jeRI+2QY9C31gkDjJA3MB0FFqqMPLwl5cqOzrvPfq89j6jt6iV7ckc2rXAz1THw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/oWQZCg";
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIsdf6LG;
+	arc=none smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0714F606A31D
-	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 16:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0714F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0417606A31D
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 16:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0417606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/oWQZCg
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a9be758734so631177f8f.1
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 08:09:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIsdf6LG
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-57e47de950fso589273b6e.0
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 08:55:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797350995; x=1797955795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
-        b=y/oWQZCgDtGfNl3iMRWkWGb2ZmZf5RxFpNzb6ygf0d5o99KVtvdXU7RLrMgKvPsKGe
-         gfCgg1I+bIVCzKebWCOHTP+EK8GvUtfFJe9+En2z4niqeQok4k0J/hVAms1kUj6aZDQs
-         tZZtyY6CYsfuCSUOsu10k0hR99E3rFGGyJSLVCXpYl+SQmtuefVzkpNGh0Tu/SEkI48K
-         HPQQSjaSm3RUzFKW6eKHpZ0wsM8y4m0dxu3ypxCkm+oGEVnD3/3dQx901hNpjy+tKdbE
-         Sdkyxwz2Jun68f3h/5czb+kxfV137kjF23KeNW4RxvrWzk5EZg3k32nQ931LZuajTygT
-         8xqA==
+        d=gmail.com; s=20260707; t=1797353751; x=1797958551; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
+        b=SIsdf6LGV8i7fMKhG8jo/Fzvwcr/lFdxnmNKQB3NnoHHOZ+WaWS6sWc4rO6Rcahqmo
+         OSU7D/sYyqAE8pr3xxo8QPgZZD6N2aaUO3Kh8GcoETSTdAM+3fRpotDRbDGu7mDcROcw
+         F3OCh4kLo+HlHLFerF+LqmQaWwNVd9qI+XBLRpv/4c7aw5DnQ0zDFz3vW6oWNchQLi5G
+         0SbqXkUhvo/LmoORCqMd3+SaRYAKkTTYb1s6/276WdxdZ+/fGMRw7qwFt9jVzAcmpMOP
+         Uoz6gqs9d6+9vLGQzxG2juS1QXOxUZ6ArK9ywxZniJRSaN9NrlimBqyxhOcrMxS1BlwV
+         kXdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350995; x=1797955795;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
-        b=BOhqKPcN6+X4VgNsNVtT0p+qFH2TdZv5SdZdnO7nm9e5xPremJ8koxvgU6R9T0+0NC
-         m9I54mZ8DqkUd4xPYMgmpsFP9QMX0rSoSNDQbBzJMgrjU5qcOD1KTO16/+bYD7TWjy0K
-         eiiyah83nBc5UMOgyCwIx3nWKmYXVoC+7qjn/ZAUh066vesmCK4S017vCS7adNNGCIy1
-         08ZgSsS0Jh+RoP8eU5Ht08/oRMNa6ddP1Uhe24zxBEWnvb+JtZRxAJ1xJtEc/5fFK6VX
-         h2S245L/Kjj312uYtRf+BsnBcVsBPl23pCaGbKi98dLKlxt3QoInSBDNRZfzPODyW+yP
-         3uPQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVW32IiL0Rll7ss/G6UhxTkJd82Pp3hkiKYCUmmoI7MxguITe7FOae2JGzml/HJNjQF2xHwERKl4o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFX3GumsBKWQ8GdI9AFEbo+szv6s+boAAz6LiFR5uInlVYxq9TK
-	WfmKHWkKCpKR1riNew5N0xo4mP2rtEunL0xRrhaYF9zReOcaI+mpIx4t
-X-Gm-Gg: AZFdTZdL5b3zoQJltffUVD2eIhzRZwYUCzSllyEiGtgqnde++Ql3hrOkgp8ADCIjE8F
-	0w2QyfVzPQDQhaOCDQZullPnYRWKf5Bu5i0IB5hJAgASHkgTOGvNmH2jeQ/teMj6WSko57LMFRS
-	27ALB0KQ4Gz51R6jb1+z8UGrruuG9PvexydvsDi48VDm/mp80cT1Cyetx2XOJpt8mjEr5PfU6p9
-	kYRIWOP7st2p+HJg7MQ24o0WqKIgAnakWMzmAQWzvkXDAN6GSyiyh4X18E15R/MATjY6nCYlIPe
-	Xktw110txpsxO5z5xsBfNQxxrlQI168ZpwL47i4i42RniVJb/PtQuFchS/jgI5uhMC7eEpTF2CQ
-	Elv1udd3gnbOGjRH+QUTPqq3GxzrdnnzO/oeFKtVGzD9s0W46Sk4qSurYywxSM//ZMI6JvFCMc/
-	2RXW5yt/gO6LsSnLAoDKt1uzc6K5SFHhcCfco43+K+qnSA8Tn4Vn9SAobZBQfuoRxwfbJsdd6gy
-	HRx+ZQjZDkv/8RhM4eVb49sGnYG0K1LqSFy5QZDkhlXd7MwSzikyQs6TO+2rqisCmQdjrGkDuQX
-	uh0axQ5eIfhhCCL+pSZxcwKmUU4abn6k9OdOLGe2PfWKPiJxIqt7Alh7k6guLAmA7nlp8dJb4x7
-	4uun2W1rTSRqBTw7dhCMtbOL2oeNyXp3ZQP8/LZgxPW1GCuCF1M1q4PAfxxXP1mpzXA+2+HQXOP
-	rYidRv+LuG1oxI0BIO
-X-Received: by 2002:a5d:6f15:0:b0:495:5c83:51b9 with SMTP id ffacd0b85a97d-4e925da2584mr5216404f8f.50.1797350995186;
-        Tue, 15 Dec 2026 08:09:55 -0800 (PST)
-Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9e96d4347sm1598211f8f.9.2026.12.15.08.09.54
+        d=1e100.net; s=20260707; t=1797353751; x=1797958551;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
+        b=DZYXy2rBUwqBiHBuBwnWt+Jb5TwseH6PeW8E79fSaRYXX22hj0zWan0MMICwOAE9xo
+         91pSnMsiC8O7Sn7ce1FAeC8bjxCIXTRaA3U51DSILYdUcE1x9fYOS1QVrFZanQe1B9cG
+         cZupJhac6b8Xl6dqsVG8aJ+K8tHGKF3ovXoEMxZ/6V1lf7JMQzMdhCGobtF/ljIx+xLM
+         pzCjR5jPOrMWPCpkRqmmyCoar8XwOyhGbHahZl+tzToTtmNmYRe9GHiyu+jKIAiEGNVd
+         rOsgY9cHrIQz5NOQOY18dl5QeDBGX4hk5J3ngTkQm1jU5qpWxEoX522D5za36omEo5Ly
+         MvcA==
+X-Forwarded-Encrypted: i=1; AL+hErHHArAIEXwMAoViSvNq31hYW15KUMIdgKIs1d0KR1nXT3UxsqGa+4d3FoF6sMeCGbrTURCwZHwlK04=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+rjGV3MMnquAqm14NTZH0ERYYtMRhAMW08MNeKoPQEiyVPfKxp
+	YcFwC1zoe+tgd2s/ZzVRvC3raLpKyAWBrkcvMivfaT6R+tSW9ATS0A5G
+X-Gm-Gg: AZFdTZfJDyP9BOEVHkGxSV+y1hjPkM3oImd+26sN01UlXy2fJUPoUMAiT8cEnFbhaqz
+	xDsfFAMEbf3tb9QJrJHJLfPvhyCOTjX3DvdTfkOFW8hW/AzN7GDVkcXw85GOzlvwtl9uD54VgDM
+	LAycckbpRLB6eLSGW9LndJAQJhE77fZAEXMrlFECp4rwBCtPSp6lv7yijk+SEXchDoG0zrvqbwK
+	jJHfEM6EIXtRDZSujhCzURmVtXARrH8dxYM/FFsCyJPY6d3Vq20S/rHGtDZ80szB8tYBdXmsyRm
+	LgBdNeSCztQz5cneQlchk+xSpseW7trNLIOMVwLVrabRLR9I4QMh2j38oOeE5oCjsj04xqjPk4N
+	sRM5j/raXqH+Hj7L2w3t/ZB4UOLr7qATtO5eQzRlErY4obJC6Zi4EPeZSL13dnLuRmfCMcf5a1e
+	AQPun3B4SnNY235Or5XpoU0IFdxyDeZdFaNoDw1oP450b1wUoe/qR3HPgnsdEO7KiT5FXRdBpmD
+	yu+bFtm4pk4e9+sdHMEka2vs4sOpUj2Wxk2/3s4OIoKKcUiAA0EN4oB+OxobtL5zJHuJ6sR/ZQp
+	ccmxOqalEb6YDoFAo/lmAaG831vylH8Tur1GGqzxcb9BGVDgOwlIrFze2W1rbC69DPXHaBII0mO
+	nzfAyBmqMXgluQKHkR4whBvZiJnolDGj5Iw7R4D3Esc/4u57L0G9UHfweRXrftbG/WjwuqvJ0/L
+	XXonpXppLZx8KMOAjR7s+bCE1NsHLYSbjLmg==
+X-Received: by 2002:a05:6808:c1b4:b0:57f:86d1:6b35 with SMTP id 5614622812f47-581e574e882mr131579b6e.15.1797353750810;
+        Tue, 15 Dec 2026 08:55:50 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043cf5f1bsm1656786b6e.3.2026.12.15.08.55.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:09:54 -0800 (PST)
-From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	arnd@arndb.de,
-	krzk@kernel.org,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
+        Tue, 15 Dec 2026 08:55:49 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Tero Kristo <kristo@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	linux-omap@vger.kernel.org,
 	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
-Date: Tue, 15 Dec 2026 16:09:49 +0000
-Message-ID: <20261215160949.2137542-1-ghahramani.navid@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] clk: ti: omap5: Put the clocks used for the DPLL setup
+Date: Tue, 15 Dec 2026 16:55:35 +0000
+Message-ID: <20261215165546.3025356-1-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215081450.828949-1-ghahramani.navid@gmail.com>
-References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <P2sItgLkRqGZa4OOeZAnJw@gmail.com> <20261214074654.1277033-1-ghahramani.navid@gmail.com> <nSura5MsSLGCgD7f9h5mUA@gmail.com> <20261215081450.828949-1-ghahramani.navid@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -110,40 +101,81 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Stefan,
+omap5xxx_dt_clk_init() looks up seven clocks with clk_get_sys() to set
+up the ABE and USB DPLLs, and never puts them. Each lookup allocates a
+consumer handle, so every OMAP5 boot leaves seven of them behind, still
+listed as consumers of these clocks in debugfs clk_summary.
 
-One correction to my mail from this morning, and a heads-up about v3.
+Put each clock once it has been used.
 
-I wrote:
-> The boot value of the word is 0x218, so timer2 starts with both clocks
-> off.
+Fixes: 52b14728dd89 ("CLK: TI: add omap5 clock init file")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped write and run this reproduction test.
 
-That was wrong. 0x218 is what is left after Linux has switched off the
-unused clocks. I have now read the words in U-Boot, and there timer2 has
-0x21b, so it starts with both clocks on. It is the same for all the
-other LSP devices that have both clock gates.
+Tested on clk-fixes 65cf6d500df2 (multi_v7_defconfig with KASAN, QEMU
+"virt" with a Cortex-A15). QEMU has no OMAP5, so a test-only initcall
+called omap5xxx_dt_clk_init() on "virt", with fixed-clock stand-ins in
+the DT for the seven clocks it looks up, set up so that every
+clk_set_parent() and clk_set_rate() in it succeeds. Before the patch,
+debugfs clk_summary listed one extra "deviceless" consumer on each of
+the seven clocks, with the clock's own name as connection id. With the
+patch those seven entries are gone, the rates are unchanged, and there
+is no WARN or KASAN report. A W=1 build of the file shows no warnings.
+Not tested on OMAP5 hardware.
 
-So clk_disable_unused() switches these clocks off on every boot, and
-nothing guarantees that it does the work clock first. Today it does,
-but only because of the order in which the clocks are registered.
+ drivers/clk/ti/clk-54xx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-For v3 I have a small patch for the shared code in drivers/clk/zte. It
-adds a gate type for work clocks that names the register clock gate of
-the same device. The register clock stays on while the work clock is
-used, and when neither has a user any more, both bits are cleared in
-one write. I tested it on timer2: turning off the register clock first,
-which locked up the board before, worked 200 times in a row. Your
-zx297520v3 tables do not use it and their gates behave as before.
+diff --git a/drivers/clk/ti/clk-54xx.c b/drivers/clk/ti/clk-54xx.c
+index 74dfd5823f83..06e884d31b5b 100644
+--- a/drivers/clk/ti/clk-54xx.c
++++ b/drivers/clk/ti/clk-54xx.c
+@@ -622,6 +622,7 @@ int __init omap5xxx_dt_clk_init(void)
+ 	abe_dpll_ref = clk_get_sys(NULL, "abe_dpll_clk_mux");
+ 	sys_32k_ck = clk_get_sys(NULL, "sys_32k_ck");
+ 	rc = clk_set_parent(abe_dpll_ref, sys_32k_ck);
++	clk_put(abe_dpll_ref);
+ 
+ 	/*
+ 	 * This must also be set to sys_32k_ck to match or
+@@ -631,26 +632,32 @@ int __init omap5xxx_dt_clk_init(void)
+ 	abe_dpll_byp = clk_get_sys(NULL, "abe_dpll_bypass_clk_mux");
+ 	if (!rc)
+ 		rc = clk_set_parent(abe_dpll_byp, sys_32k_ck);
++	clk_put(abe_dpll_byp);
++	clk_put(sys_32k_ck);
+ 
+ 	abe_dpll = clk_get_sys(NULL, "dpll_abe_ck");
+ 	if (!rc)
+ 		rc = clk_set_rate(abe_dpll, OMAP5_DPLL_ABE_DEFFREQ);
++	clk_put(abe_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to configure ABE DPLL!\n", __func__);
+ 
+ 	abe_dpll = clk_get_sys(NULL, "dpll_abe_m2x2_ck");
+ 	if (!rc)
+ 		rc = clk_set_rate(abe_dpll, OMAP5_DPLL_ABE_DEFFREQ * 2);
++	clk_put(abe_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to configure ABE m2x2 DPLL!\n", __func__);
+ 
+ 	usb_dpll = clk_get_sys(NULL, "dpll_usb_ck");
+ 	rc = clk_set_rate(usb_dpll, OMAP5_DPLL_USB_DEFFREQ);
++	clk_put(usb_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to configure USB DPLL!\n", __func__);
+ 
+ 	usb_dpll = clk_get_sys(NULL, "dpll_usb_m2_ck");
+ 	rc = clk_set_rate(usb_dpll, OMAP5_DPLL_USB_DEFFREQ/2);
++	clk_put(usb_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to set USB_DPLL M2 OUT\n", __func__);
+ 
 
-As it is your code, please tell me if you would rather have this solved
-in another way. And do you know if the zx297520v3 locks up too when bit
-0 is cleared while bit 1 is set? If it is like the zx279128s, the router
-freezes and you need to power cycle it to make it alive again.
+base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
+-- 
+2.56.1
 
-I plan to send v3 when 7.5-rc1 is out.
-
-Best regards,
-Navid
