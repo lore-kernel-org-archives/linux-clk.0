@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355662;
-	b=T+b2/xDmRyY8czrm+h/52yA46+KAta9XJveJZKkGwToimTxwyiamzfpTw26SnVrtzBYZ
-	 6QqEHVrZWfynHCOSC86Dw4FGaD3UKbQLoD4f4ayKxieG43WWztUcadkD5T0Xg/TVXuFAV
-	 CLegF4GT+wHGtRAXEmMsnmso5m14q8VDu6gsusa8Gx4p0sZgwxb7WVF5uuC3wXrwARJ8r
-	 /LaIO948Td6La3i2iV5HlwG+4xA3jQi3Op4bPQXU+OdRnOSFdCSKlj6LVfXJL2Qii6EFG
-	 ro/clQSk3nHA5z8rR0LYO8agzzbFTFOBGqL/RZfCHVtZ4pIk+aX62DmFgB9a5qG8zuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355662;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=;
-	b=DGNT7c4WDKuSZcWC7XBUQ4Y2JuxPlOYpPCK79n8ex3HD+j2eEizU7LJokGWErGulMS4J
-	 Xp9VXxKivV7Jw34DqZ3XFWf2h5d9VjBa/sk72SuziIAWyzrD6etCIobX/HO/pZm45LxDQ
-	 mcS9FCxXiHzSGi070+qKalcyOkUT6lOxQEZ3/tx2/n1QTQdXeDLVK19RLwBn7etvMfVAm
-	 EZAf5qWfNS8ORRk1pcLb1Ikvn2uUfssINVmHcOrt0gx92NCQIVGkgQmMpO1V4Vk5kq8Re
-	 kO9pFAVfoGNHjj4f+3hn7VKU0WCspYlA11U/vmzbvzIAWxmcgVjdoxPsqz3ptggqllA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IUFHYoPX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PpqmccW+;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797356317;
+	b=5tp8wvJoCT6vsv+RMtTOdmd51nFZJRVGsHdl2MTkib8tyj34CB90YodZlRg4eqr69tQ+
+	 92TG0EuoWOS+wsUjQFA0MRuxwrzOJFs5N2WFWSZEHpLiPvcLpIZADq/HewcQyLXsSUKOd
+	 WK+8GCGX2Kd5NtH4XH17Ekpk3sgLXO2Y97AckS1owTVifFz01uXijgY/2fANjavhw5fqL
+	 4L80hdWoQmD3K0wx7hB60HBlLS8F6padb79ynJ260faQRQvVb10720ajNMF8R+7bG7CmA
+	 tE2BT04wzKyWyHvnV/aYm3tRj0FV2wBeXPbQNPkZTIXVTD2cmptxnB36fDVQ/+KmVvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356317;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fAtD5yrdxi0KJ9tZ1FzqmOE6pL0P/tmCfHYWz50AULM=;
+	b=dkPRsMHJFBcbisiGWr4bIdnrrOGfv9Hee1GWBiFHGNsNLH4NY5iErfY0SNx3j4fmbL5L
+	 Ov9TvcWdspKDg2NGPEspS6RBscLk4Ivg6A6FVG+XIjoLDXQGE8hmFxFvbTdKMOUmnLxpK
+	 hAc65v15GWw5W5AGUBXlcYmOSjDvRlbthwhkau+NgO90vpZsOycqjEFzNrKBpQ+Y/FdT4
+	 OqrNuXtqeVNk3VV3Uepyof6BM/6bRONjkz8gHbXsCXTXMmYM8HDpOZKUWBHvEz+BoFiMv
+	 DhgQkoUS5hGGe0RP0xQSylVKDSs4NbxPbF7EvebTNhpm44W/BrgZH9s0PQ+Opf7tyuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=IOosAuk8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.54
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012054.outbound.protection.outlook.com [52.101.66.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65070606A327
-	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 17:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65070606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD9A606A329;
+	Tue, 15 Dec 2026 17:38:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD9A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IUFHYoPX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PpqmccW+
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFGxcng3730636
-	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 17:27:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=; b=IUFHYoPXv2KKVRsH
-	wYgIsdMOshUvPwASGQkcxuHDs1JXoZRfj2ek9AJO7MUDMjZ2ALeVKDE/M5QesHdd
-	zDpzCpdfuJTWeLdEAlFgWUDqxdtxCiOBAwlE3hSAng1B6l8aLLIHL05ZpYia4xzM
-	GGkZ9CZH5DHgwHN/IlEvUnuZ4s8tHm4tWp1R395OJJjLaj8WAZ/VTRR0X1zkxTxQ
-	OGaoVgbejCeVNM3krED3Xgw5nPJPwSYEODW61UVGbnlPmjGd/MAss+cXa8Z07yKZ
-	gtMje2PiklWCcZd179sWZvwdTezFVFcTqcy6Ud0EWZB/G/FGjXQN5GBJHvuhzyKK
-	t2VLRA==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e2kj1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 17:27:40 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f0282786c5so79708e0c.2
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 09:27:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797355660; x=1797960460; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=;
-        b=PpqmccW+vCx/WTDaFV9YM1O2zU2LHP9LBpj5THI5nSIm2QCj80Vd/8/bpj4WHCV2QT
-         IjY/Dw9GTwWEJ+Epc1pjw4zEV24uejyt0H3EAioGezpFV00YDhTbRul3/gyDhr2KiYWj
-         0nSbau9yw+TYYFsEh6VyJ95eQIG+T02lD92C2DEFbq0vyfDPnWY25I3giax5SzQKrix9
-         Ye/H7R00i3D91GBPtu6TaZxZlwzaLOaBSfPdUx0IQycYvKr9Jy1I/qWYDPuj9fjtjiaE
-         /pz4xeuaAMZo3vFlFZnirp5XN/2CI8wLJ0ae0D3oPV6n6uOMSl3sAPdX61eDCGCt97w3
-         t5+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797355660; x=1797960460;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=;
-        b=G9+vQWQfrh4RluBsW8DGBsvoo8UeD3oyxzZsQ1jsfjAKQgxDARj4IQ7dEAp4xK+4Z1
-         6jROhS4yyLKcLz/QOgXHG/97nXrtY20H0GZNRP/TNvrTVAHR4lV2FPc33HrvnUbq+tei
-         63OrlOhUgkjfeYb2Y4DaMIppG8Ka2HZDDAENU9ZjtLyzYWOlGkG3ROqHxHzcAfoCcTNw
-         WL3xOnv/5YWcGaRaO7TrmbdgAu5hLwTmDljw60bRoeeRqNp/1ZbD0nABR+ZDRmbOhr8o
-         x9ewO5HWxemrJiUO48vNaQuE4pjt0ZFN5No43I/pD8e3pZnvhc3u975/JJ+6k/Var4IV
-         Dn9g==
-X-Forwarded-Encrypted: i=1; AL+hErFi1h/KGOi3Za54JvPoGcab6195QLkE2A5i+masZmR0HP1UhiJYO/Xj/8QJLGRTuIb0URQOAaha0Ls=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHq65g7k2BT3CM10G/pIiQpeAMrYFNBBQd5wJ0eZb57ZSEuYSCh
-	tnm/5DTcCE5jr39g/56rqOZdtnX/1PloW6DcXp1KmXMol7Ri1P+v1EPB46LYY2AGvQi4KdUVNSM
-	PXJakD5u+LQ06V8UJ034P/DdBouAtyNstxatx5s+yk+cm4BYjceEPilpfJmImMOs=
-X-Gm-Gg: AZFdTZcRoKVB/90RY7KW76EXbePWw40OLOjQPIGzGk00pgDEevFWQAo5eVS09RI2Gjy
-	0VL3yzIew2EmnDrI/NMbDwwgLT+EFWa+ElRbmOM0AhikwOX0s5CbLVNEfqhXpgHaqhFiAhNUMY6
-	GTTGJFVAuclSZgPsVHkvGts4C3ss8yPyO0g5wAsIdoXU6pzfomuLKy+zRFOk/B7bnLVuBDiQjnK
-	jcZhxGm4tp97sPgRQmemxoQFyc7dY4B6HNay92fQSlvyX6lEIu1288cecgtqwxS3h9VnIosi+P/
-	efXeeYH37D8Yw0RU3rrdoDyZ92/ubU2P4f9WkO7wEa7EBxxkqgvLk42rJtJumJcA80q4a0q4onZ
-	glp9szbRcnjv817g9IR7OeFm9W1a4kaKzu4ZmN29SrFdlYi74y9g9EAOcTmiyBexYuV0bnEg=
-X-Received: by 2002:a05:6102:a216:20b0:7db:a33b:c095 with SMTP id ada2fe7eead31-7dbd0269627mr111524137.3.1797355659454;
-        Tue, 15 Dec 2026 09:27:39 -0800 (PST)
-X-Received: by 2002:a05:6102:a216:20b0:7db:a33b:c095 with SMTP id ada2fe7eead31-7dbd0269627mr111495137.3.1797355658939;
-        Tue, 15 Dec 2026 09:27:38 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c803625f9fsm972094a12.5.2026.12.15.09.27.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 09:27:37 -0800 (PST)
-Message-ID: <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 18:27:32 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=IOosAuk8
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YfkqcPy8Z27EEkdzaGsGeeddjoMpWDMa9/kUAj5EQzhDmjU2PBNac/kWrXz+iBL9dCAvzZLfsWqolUaRbKffcC4TS7SMH2O8F4fguZD6oDxiNwgq4l0yJ+R4eI3MHzi0oijdTCL28aM40OpITwerCO249wlD/QG+fhcaUBO4yL6cSFdZmfyHjCpn1YDmxMpuQ1gBYRZe6Ptj0VQSldBju+DsILxYU8WLQnGbdBQ+8pZXxYdXr+lW6KHKAW13I26E7AreGM/kpSKIgtGoQ6IJRqzat/gVJkxa+UEeQEI5GCDYIPN/gE2wi6ay6ecFVKvsYXEDAT10ShJV3IfT8w85Rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fAtD5yrdxi0KJ9tZ1FzqmOE6pL0P/tmCfHYWz50AULM=;
+ b=avohO/4y/pWSbLbCWeAei9l5uEOaKUZ7Oa/Pk4mxlFJhfA4zBHr1eP4n6GefylC3oxZuHSZ71DYw8CRTZ9SvKuIsl1uhIxkBw3XwLcddfJ4Oa7WAGSIshNxyDBBKGeflpXV7UwfOsqBR1ph+iMkdV971DTx4X3gkJWS5DvuJeMf8b2LYcb8q3WuNFzVYhAbpXgrpPw8adxMtwA6NfQGSdc95l+JuJju0IjUjfGvHOzJFgRCddGiAKEvKSBRQ/iAWhE/w40z1CDT6nACoPA4Reso8AHQ35cuUMO9C+OHi8xLCBNS3/rhz6BHgqZ8AV+7SHbDTwFvPOpt3dKLoP7xqvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fAtD5yrdxi0KJ9tZ1FzqmOE6pL0P/tmCfHYWz50AULM=;
+ b=IOosAuk8W8yhNtYrZlDYDIaMEbg35IuzqQwWdliQgeJK7YG9zw3B5PaUhdnj3O4Rhy+oj98iaZO4hdG7XJ5A/NH0+eIpUNXYNi+efbonpDJ0y+2tfs8flVPgrWgRbeUSuzDa+krEyk5cK5hQqZCGic7B+3EtazHTM3woJ8vuJRj+JVtWz9an+yDWxNRwCUcTySOzlG/69yqgqIc3NYHFJn5xIJ6Lqx7ZiFsY1d6rKG9rCe/7hsRgPQQUQ9TPFiaaCH9tmGQXxAdF/fsVnVdRgGj3Qtt/KNl4x2m0WixFwyP1I0CRVMfzVJq2o9jfxcPlSIZogQZSzAGsP4OSdxQ/rQ==
+Received: from AM9P195CA0023.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:21f::28)
+ by VI0PR10MB8522.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:213::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.2; Tue, 15 Dec
+ 2026 17:38:27 +0000
+Received: from AMS0EPF0000056C.eurprd02.prod.outlook.com
+ (2603:10a6:20b:21f:cafe::7c) by AM9P195CA0023.outlook.office365.com
+ (2603:10a6:20b:21f::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 17:38:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ AMS0EPF0000056C.mail.protection.outlook.com (10.167.242.122) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:27 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 18:39:50 +0100
+Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 18:38:26 +0100
+From: Olivier Moysan <olivier.moysan@foss.st.com>
+Subject: [PATCH v3 00/12] iio: adc: stm32: add mdf support for stm32mp2
+Date: Tue, 15 Dec 2026 18:38:05 +0100
+Message-ID: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -115,173 +105,140 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4 router
- driver
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Andreas Noever <andreas.noever@gmail.com>,
-        Mika Westerberg <westeri@kernel.org>,
-        Yehezkel Bernat
- <YehezkelShB@gmail.com>,
-        Mario Limonciello <mario.limonciello@amd.com>,
-        Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
- <20261201083618.GV953667@black.igk.intel.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201083618.GV953667@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OSBTYWx0ZWRfX4SSe3Bs672gK
- hcd5YKK6f2DzlH31d5Mz0cvaMWxX+WPZ8LwPo92/lsk0ySx/cXdSqQvMxsJxCJ8MfQ57+qzDNoJ
- ZiPX+AKm08b5naTGvkdA2UmT6WTBF6Q=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b21788c cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=uDzOEVib7lFyEgTn5WwA:9 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-ORIG-GUID: YvJ8UmMuZqHKkEEyn_iph8TkBE1sWu0j
-X-Proofpoint-GUID: YvJ8UmMuZqHKkEEyn_iph8TkBE1sWu0j
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OSBTYWx0ZWRfX1jBXxawoWkJn
- YcUxX1ZcvQkrRH6j+KSH6fGTzTBMp5jRLdK9Oyh1kkX+AswZDh6dJHuOOa45SDHt6/gCabhpf/j
- QpGfQTNXDvKu+tb9oGYA1mOQgd3TL0lY6yET1/6JmES4fJjB/WLz9bNiabnfQNvoCBt9Cj8l6ve
- gu23Z8UCvF069awJVu0IbsqmTrntVNWowYbXzPvagewsIkx9zGFy/VYa1C+BvmGTzxGgZ3pHdhV
- oyHPf+WEgd5b5cg5Tx66eV7G+zky8sD3DcEM4EQ96LI3h/svr6ipmZKf6F+HCA0ZexGwfgmGQ2r
- aSrM9wLifDgkdtWLMsOglo1gFzaaK9mPAFZF794UmEAp5XuUsbnRLvSpWhHxXfWbbdXdXAArJn1
- UGj6BxavdJt2ghHSksjT1QT+Dj2sL3xvuWZByDh3ptxBpLNx7E1t5ovlU4rpLyzYqKzqM7oYdrG
- zNjO91Qdcws6+rIw+ng==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150069
+X-B4-Tracking: v=1; b=H4sIAP16IWsC/2WNywqDMBREf0XuupE8ipqu/I8iIuZas4iR3DS0S
+ P69qdBVYTZnYM4cQBgsEtyqAwImS9ZvBdSlgnmdtgcyawqD5LIRQkj23CkGnNzozDImydqGX7n
+ RWqgOoaz2gIt9ncb7UHi1FH14nwdJftufq/tzlXDWaqWNmlUr+dQvnqimWM/ewZBz/gCsoKmKs
+ AAAAA==
+X-Change-ID: 20261112-upstream_mdf_v2-76040d99138e
+To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
+	<jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko
+	<andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Philipp Zabel
+	<p.zabel@pengutronix.de>, Sumit Semwal <sumit.semwal@linaro.org>,
+	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, Philipp Stanner
+	<phasta@kernel.org>, Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam
+ Girdwood" <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav
+ Kysela" <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+CC: <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS0EPF0000056C:EE_|VI0PR10MB8522:EE_
+X-MS-Office365-Filtering-Correlation-Id: ea02d60a-7e5b-467d-f061-08df5ad23a3b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|7416014|1800799024|376014|82310400026|18002099003|921020|261021121427099003|10067099003|261022113327099003|261026140227099003|261026121527099003|261026130827099003|261022115727099003|261021130227099003|261021135927099003|261021123027099003|261022075727099003|261028144727099003|261022105027099003|261102123227099003|261102130727099003|261009223027099003|261009221227099003|6133799003|11063799006|56012099006|5023799004|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	LQ3neUu6mxLwNXp7h1hdP+rKAB3rg9pgRrOEGi4DQYCBFJYenx5KaJ9CW71mB8oby8s7TmaJJegUcl4DrXjAOL+AMIcciqDoggYpNQeHfJ8knbvmEtN79f8MHe4y2eq4gkj8TwDJmAbSBoLSFCt6R4OW37PVbBCol1iJ28fZANghafLcFLUYnGTfPtLzZnyZN3BLTupqz8RY6Ay+bx04bZ47rQMP8hQUP904jdsomaBlQv1hq0unN8VknJRbA15HlJBAZQ3ImtAqWdoRnJC++22TeNg/BHlrC+mfQ/VOU//mIPL3I+/mJw1nKb64OFpnsMbUSg9RZBm15TeRnwbZT8A2r3tct67FUTHCrY15oRepvyeS7HlPMAJQyzdfqJuLBeTfwldHqvpiZSpHoB5kW3eec9lyLR5hJAbOu+ODf3qhv6n2kf+L5UFCnvH4dXa6goMiYhJWUm0IAhLq2XZvBJ1JkIh+bv67ZERar/vNYmyLm66hPbG6Qk85MQnkKcjJXq5jJIurtRDUnVq3MAm6ax2HAhAcaKYzVc5D3c7yWjF7MMsD/G1kosBAGh0FvwhtyKBONrngJId37OSWJKBvasDMuHHMvBbRbQiqlgts0fZ10/PSya3Ia3yWdAQ7vi99QpaxfAZfTC82K2c9tBLrmt/Vjma925E65Xdvggk6d7Q5LrO00Tz0t6ckspw3pBm3otDQcUIYnMfko43Yt3afWA==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(7416014)(1800799024)(376014)(82310400026)(18002099003)(921020)(261021121427099003)(10067099003)(261022113327099003)(261026140227099003)(261026121527099003)(261026130827099003)(261022115727099003)(261021130227099003)(261021135927099003)(261021123027099003)(261022075727099003)(261028144727099003)(261022105027099003)(261102123227099003)(261102130727099003)(261009223027099003)(261009221227099003)(6133799003)(11063799006)(56012099006)(5023799004)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	uFYXDLTO+YGpeJF8lc1KFJWWRC6F+yohYtfiTe2ev21LYWRqTzS6v9kcGMY4KUWg0jexse3PMihdUiL4ar4dxfhKfEia2Mu9Sudwzch2fET9WQ5uyFlP36wUBQdvDL8Tvo8DLhSdVboxXpHPLc1DKpiZbf6bSoqORZ0MHxLrOleuFAsizrRGiYJk5FfjGRr/De0lzeym+4UluhGPo8YrTPVKARaI0IbsicWEW6yKe5JsjhK0ZjKEVVJFpiy5mw0NpR8y1iPTKBpRNi1TzRd4GDSb39uEw31WRZ6m6rjAQxThsRTmG0TxlbOVdAmh8f6YKJkQcN2GeZXFYkHh/9LFZsv3F++gewVrvLukbAM2Pd7Wr5T5uadI5KbaTNk0Hpt2NvXwku3vzdLJypz0D06ecb4YZK1gHgxu3Mp0ZUrZdGOVKkjosILJUJWzKo9vBbay
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:27.5976
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea02d60a-7e5b-467d-f061-08df5ad23a3b
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS0EPF0000056C.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR10MB8522
 
-On 12/1/26 9:36 AM, Mika Westerberg wrote:
-> Hi,
-> 
-> On Tue, Nov 24, 2026 at 09:01:42PM +0100, Konrad Dybcio wrote:
->> Introduce a driver for the in-house Qualcomm USB4 router driver.
->> It consists of resource enablement, uC firmware loading and
->> communication, Type-C infrastructure and power state handling.
->>
->> Unlike many other implementations, the power state of both the router
->> and the native protocol controllers has to be manually coordinated,
->> which much of this driver ends up doing.
->>
->> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->> ---
+This series adds support for the STM32 Multi-function Digital Filter
+(MDF) found on STM32MP2 SoCs. MDF converts bitstreams from external
+sigma-delta modulators and PDM microphones into samples for IIO and
+ASoC consumers.
 
-[...]
+The drivers support direct IIO conversions, cyclic DMA acquisition,
+CIC configuration and scaling, synchronized and interleaved filters,
+and external timer triggers. An ASoC DAI provides PDM microphone capture.
 
+This revision introduces a clock mux for each MDF serial interface
+(SITF). These muxes allow each interface to select CCK0 or CCK1 as its
+parent via assigned-clock-parents, instead of referencing MDF's own
+CCK outputs in its clocks property. This removes the CCK clock
+self-references from the device tree.
 
->> +/* ROUTER_CS registers */
->> +#define ROUTER_CS_CS_1			0x4
->> +#define ROUTER_CS_CS_5			0x14
-> 
-> CS_CS? And we do have ROUTER_CS alread in tb_regs.h. If these are not the
-> same perhaps prefix them QCOM_ or so to avoid confusion?
+The hardware allows each CCK0 and CCK1 pin to operate as an input or an
+output. The clock-output-names property identifies the pins driven by
+the MDF. unlisted CCK pins remain inputs. However, this series supports
+only MDF-generated CCK clocks as SITF mux parents. External clocks
+supplied on CCK0, CCK1, or CKIx are not yet supported.
 
-I know, I know.. The router has >20 register regions, some mixing
-either backdoor-access or shadow copies of standard registers with
-proprietary tunables and I tried to make *any* sense out of it.
+The existing IIO backend interface is retained for external sigma-delta
+modulators. The frontend/backend abstraction remains an open discussion
+point.
 
-"router_cs" is the name of the region that houses the spec
-registers as they are (with the correct r/w semantics etc.)
+Changes in v3:
+- Change clock topology to avoid self-references in clocks.
+- Change licence from GPL-2.0-or-later to GPL-2.0-only.
+- Rework core configuration parsing: separate reset handling from
+  interleave configuration and use generic device property APIs.
+- Introduce per-SoC chip information for both supported compatibles.
+- Restrict exported MDF helpers to their consumer modules.
+- Rework PM callback declarations and simplify error handling.
+- Fix exclusive clock-rate reference counting.
+- Add device links to manage dependencies between interleaved filters.
+- Defer synchronized acquisition restart until the filters have resumed.
+- Add the STM32 MDF MAINTAINERS entry.
+- Clean up headers to follow IWYU principles.
+- Clean up Kconfig dependencies.
+- Limit code and comment lines to 100 columns.
+- Apply miscellaneous style cleanups.
 
-I named it like this to say "register CS_1 in the ROUTER_CS
-space" lacking better ideas.
+Link to v2:
+https://lore.kernel.org/all/20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com/
 
-[...]
+---
+Olivier Moysan (12):
+      dt-bindings: iio: adc: add stm32mp2 mdf filter
+      iio: adc: stm32-mdf: add core registration
+      iio: adc: stm32-mdf: provide cck clocks
+      iio: adc: stm32-mdf: add serial interfaces support
+      iio: adc: stm32-mdf: add digital filter device support
+      iio: adc: stm32-mdf: configure cic filters and sample rates
+      iio: adc: stm32-mdf: add direct iio conversion support
+      iio: adc: stm32-mdf: add dma buffered acquisition support
+      iio: adc: stm32-mdf: add external timer trigger support
+      iio: adc: stm32-mdf: add dmic audio filter support
+      ASoC: stm32: add mdf dai support
+      MAINTAINERS: add STM32 MDF driver entry
 
+ .../bindings/iio/adc/st,stm32mp25-mdf.yaml         |  343 +++
+ MAINTAINERS                                        |   10 +
+ drivers/iio/adc/Kconfig                            |   29 +
+ drivers/iio/adc/Makefile                           |    3 +
+ drivers/iio/adc/stm32-mdf-adc.c                    | 2200 ++++++++++++++++++++
+ drivers/iio/adc/stm32-mdf-core.c                   |  912 ++++++++
+ drivers/iio/adc/stm32-mdf-serial.c                 |  240 +++
+ drivers/iio/adc/stm32-mdf.h                        |  275 +++
+ include/dt-bindings/clock/st,stm32mp25-mdf.h       |   16 +
+ include/linux/iio/adc/stm32-mdf-adc.h              |   19 +
+ sound/soc/stm/Kconfig                              |   15 +
+ sound/soc/stm/Makefile                             |    3 +
+ sound/soc/stm/stm32_amdf.c                         |  374 ++++
+ 13 files changed, 4439 insertions(+)
+---
+base-commit: d922ed738439e1d5b4701df7f4cdd49a09925624
+change-id: 20261112-upstream_mdf_v2-76040d99138e
 
->> +/* ROUTER_CONFIG registers */
->> +#define ROUTER_CONFIG_CS_6		0x18
->> + #define CS_6_ROUTER_READY		BIT(24)
->> +#define ROUTER_CONFIG_CS_7		0x1c
->> +#define ROUTER_CONFIG_CS_8		0x20
-> 
-> Also ROUTER_CONFIG_CS and ROUTER_CS_CS? Its fine if these match the
-> datasheet but if you invented them then I suggest rethink the naming so
-> that it's not that confusing ;-)
+Best regards,
+--  
+Olivier Moysan <olivier.moysan@foss.st.com>
 
-"router_config" is the set of proprietary registers housing a
-couple of backdoors to a subset of the spec registers in
-router_cs and some impl-specific tunables.
-
-The precise name of this region is ROUTER_CONFIG_PROP, should we
-go that route? (pun not indended ;))
-
-[...]
-
->> +	/* The router alone can't differentiate between physical and logical disconnects */
->> +	FW_CMD_PHYS_DISCONNECT = 0x6,
->> +
->> +	FW_CMD_DEPRECATED	= 0x7,
-> 
-> This is not used anywhere so drop it (also ditto similar if there are).
-
-This is the only public place where the commands are enumerated,
-so I thought it would be good to plug the holes. I can drop it
-if you prefer.
-
-[...]
-
-
->> +	/* The uC is either down, or about to be */
->> +	if (!qcusb4->uc_online) {
->> +		dev_warn_ratelimited(qcusb4->nhi.dev,
->> +				     "Dropping cmd=0x%x arg=0x%x, the uC is not running\n",
->> +				     msg, args);
-> 
-> Does this happen how often? Is ratelimited needed? Maybe this can be debug
-> instead or drop completely?
-
-This is mostly a defense against the system being in a messed
-up state.. I'll drop the ratelimit but keep the warn, as I
-foresee the PM flows breaking a nonzero amount of times in the
-future..
-
-[...]
-
-
->> +	if (!qcusb4->fw_ev_rb_base || !qcusb4->fw_ev_ring_size) {
-> 
-> How this can happen BTW?
-
-The former can't right now I think, the latter may with a
-rogue/broken firmware, but I can check for that earlier.
-
-[...]
-
->> +	if (next_entry_index >= qcusb4->fw_ev_total_entry_num) {
->> +		dev_err_ratelimited(dev, "Invalid FW event index %u/%u\n",
->> +				    next_entry_index, qcusb4->fw_ev_total_entry_num);
-> 
-> Same question about the ratelimit here. Seems it is common to get invalid
-> events from the FW?
-
-No, i can drop the ratelimit but prefer to keep the defensive
-check itself since it's externally sourced data after all
-
-Obviously ack to all the other comments
-
-Konrad
