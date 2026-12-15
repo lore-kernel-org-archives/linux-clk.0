@@ -1,74 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341775;
-	b=3UHbBHycLM9NdvYVvYE1fmFyB4EOdiQL8iaxv3CjLeg9D+oTH5JbeYQlvmSZGoOqtrFT
-	 2naMv/vnlH1ZiGSU8CAMZTMXqugOXY2h7fs/LX4feKW1m0+mIs2KNp1Y/5PqGefpNjMZ1
-	 MhCtqTMkPvYbClEzWxks9XYMWUon0cg7aGTMw/GDYlhqXw+6g9SUCYRpcjECo2eBxUphi
-	 rjvsoOXYMob7w4s3v9qVY2v5YGBCAmqLCr31Cv3HbAP08lZx0ShAeKEvvzNHoAvMzF5Z5
-	 FEoKi04nQLZmQ0DGQfs/ASNBd5vuYxgMl5MQrIdmXOi2DJV11GsowUsXXT95knyZ5Tw==
+	t=1797341784;
+	b=UUt/QQOY+LH+64s7/3zv+eCnw72aAx9sgxKVS1S5R6iiiVHmVlogOkptLFSRwb6kn91/
+	 PGJ6zk7hdecIPVN0MJhDUcVBftQL1xewX0FzCb/ZVB2ORZGIdwZ4K8KdJOj8qcgZEQpB9
+	 0uejusJkmZS6M3u5eUUj3dghcHHH4rLuXFpInkD9pNyEk7afqU5bVWzEvLG3uc8cbAH9m
+	 Uz9WIC0+LN9PTuVq4PglOf9ulorEuiYt2WziMEPPRZn8vSSKdOdea7xabDVxh9tYhJ/od
+	 NyMBMwnpuBLFBIQbgh/gibPavvxru15JIRi4x/79w5Aga5/BVSQjWfFr1tmUmbp7DkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341784;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=I6QU5+MX3aXwxY+yFwMLniHHnxyoMhaGjwBPKgiVhLA=;
-	b=m23s4XypyEn2rR6UqrGRBM8VR45FEbDn9wNC+C2X/+yOGiGyle4Is0Pl0JOfOqffzPp1
-	 i9lpuybgeP2MQjx+DEwRVchZCPw8ffayNT7CwCuhD6hFpOiDyFktFKSV5/vsUf6/wREwT
-	 IyhvCrcB+vAbQhHG4hVUcCsk+UN0ufRKwuoIKazJIVZcYJlyb8bUqysijOUJg/ocLdIUB
-	 Jblf/b5yvjRCfEaWsCdGv15NGiOJ5EKaLpivntSbnmSolT3CttZENHdK2li2/L45luekp
-	 y6rr9+7T9g7EGk2drgcWGC457KDTBSopySLIjV8pErrRz/L5nbq2C0tIGgEfeE/M2dw==
+	bh=2Tcwh7lVj4/f5Xzq9cYB6fXtfDyqRp0UZlvprhHARPo=;
+	b=noXVCYDP76lbLj7Buqicv3llSaazV4Jtw6fOlt6MtkHX8IplrqmvflJc65txnieIaqDe
+	 guoXGD2B28BZQLPa8IgljIX23tZN9COhYD0JI/SzFLGISe01cReGgW2fLXiyXkdpcE6Nv
+	 nrK3fIsdlVqqy31Z6ZPO6ICCf7LZfVZoMVqzry4U/ghIrXXWXfvAaqKNds2utMMIw4GxK
+	 jMoLxbK3yg2yEUUsIJQXLnh7eI5L2DjzkMNGSup3Ac7bLwt/vI6Yg9AvxrjMpHSo+LoFq
+	 9j1EyMq5hIE4noj9/qb48Skaqt+xbNXUa3o0l+RuXKIope/oUneW2sgSD2wtlsMMl6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="P+w6/BcL";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zAn8gZ8c;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5351606A327;
-	Tue, 15 Dec 2026 13:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5351606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338D3606A329
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 13:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338D3606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P+w6/BcL
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zAn8gZ8c
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 059EE4E419C9;
-	Tue, 15 Dec 2026 13:36:12 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 0A493C08CBD;
+	Tue, 15 Dec 2026 13:36:38 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CDA3E60080;
-	Tue, 15 Dec 2026 13:36:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2B67C103C1BAB;
-	Tue, 15 Dec 2026 14:36:00 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 534B960080;
+	Tue, 15 Dec 2026 13:36:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 90308103C1BAB;
+	Tue, 15 Dec 2026 14:36:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797341767; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797341776; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=I6QU5+MX3aXwxY+yFwMLniHHnxyoMhaGjwBPKgiVhLA=;
-	b=P+w6/BcLE2rpZx3cNfDOs1AwneN1UIe0bebM4KBhLx3VxM57g6HPl9+tfOw0mcTizJ5kWE
-	HsRQWnDFyad7hpwbReZQuZJLcXBUD/WyXVxyjFq7lwHqSz9SdgPsEnKzFgW4DwX1/maYLz
-	yEwTEC4ps+eJQdfZJW6vZD37XkyvcZjR0J1Ig7H1xUZ8Xy66Rw0TvHZ5pFDgBmCmcfa3Yj
-	7TaOtoJNYEs4TK9DJpXlPI6MSuw/L8el4laJC9/iDWhTTSTl6189+4o8g99qwJTs3MtjaF
-	AuQMxTCEmQqX6KgurQpttXVtARUK76aP0TuxH+i3tbCtopWqeF3N7f1T4fR8hw==
+	bh=2Tcwh7lVj4/f5Xzq9cYB6fXtfDyqRp0UZlvprhHARPo=;
+	b=zAn8gZ8cDlRi+iprOkqiJvDGVOv5jPIX1f6CDeaKSAqn+AA+QUSOKrZY+pJN0KqAmmLEPs
+	+WaoygmhiNlN6WO5JOoqo+Vqo11A6iqJDFJe/z82jJyZoKNmF3LE4iyfq2TAIe+Hvd5Aq+
+	w4VqovqGgt+p9iRdkN0MMc9M2tol9N15IHL75HRrTYqdXSlwIkAHOJdRjEGQG/ao+ooPwt
+	cTrF3sGfalkQPOBYn7uOTz7FAaiLxJAjCCxwRBMId6TrDP2EMImAe6xxuZC/zfZCothTiV
+	9NoiIJZzw28bKa6jBxAfTOKBH8N/efOEctMFkJ4LWsvInjjttGO1m/DB8M3KMA==
 From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jun Chang <jun.chang@metanoia-comm.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Randolph Sheng-Kai =?UTF-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate clocks
-Date: Tue, 15 Dec 2026 14:36:00 +0100
-Message-ID: <VtbeW-xmTXWCfvlE6LK4cA@bootlin.com>
-In-Reply-To: <20261215-morbidly-work-6c7e47f96967@spud>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject: Re: [PATCH v2 3/4] clk: metanoia: add MT2824 PLL driver
+Date: Tue, 15 Dec 2026 14:36:14 +0100
+Message-ID: <zW9OJuGQT2W71_DGKbjbBA@bootlin.com>
+In-Reply-To: <sashiko-outbox-268931@kernel.org>
 References:
  <20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com>
- <20261214-oxidizing-jujitsu-51c2ab687cef@spud>
- <20261215-morbidly-work-6c7e47f96967@spud>
+ <20261214-mt2824-clk-v2-3-ef58d51270ff@bootlin.com>
+ <sashiko-outbox-268931@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -82,69 +75,85 @@ Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Tuesday, 15 December 2026 at 01:21:35 CET, Conor Dooley wrote:
-> On Mon, Dec 14, 2026 at 11:38:24PM +0000, Conor Dooley wrote:
-> > On Mon, Dec 14, 2026 at 04:38:49PM +0100, Beno=C3=AEt Monin wrote:
-> > > Document the MT2824 CFG clock gate provider. In hardware the gates are
-> > > a sub-block at offset 0x404 of the shared CFG system controller. The
-> > > gate provider consumes the platform clock pclk/2 and pclk/4 dividers
-> > > and exposes the peripheral gates.
-> > >=20
-> > > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > > Signed-off-by: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
-> > > ---
-> > >  .../bindings/clock/metanoia,mt2824-cfg-clk.yaml    | 64 ++++++++++++=
-++++++++++
-> > >  .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
-> > >  2 files changed, 99 insertions(+)
-> > >=20
-> > > diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-=
-cfg-clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-=
-clk.yaml
-> > > new file mode 100644
-> > > index 000000000000..dc6f49c75a34
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk=
-=2Eyaml
-> > > @@ -0,0 +1,64 @@
-> > > +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> > > +%YAML 1.2
-> > > +---
-> > > +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg-clk.yam=
-l#
-> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > > +
-> > > +title: Metanoia MT2824 CFG Clock Gates
-> > > +
-> > > +maintainers:
-> > > +  - Jun Chang <jun.chang@metanoia-comm.com>
-> > > +
-> > > +description:
-> > > +  The MT2824 CFG block is a shared system controller (syscon/simple-=
-mfd).
-> > > +  The clock gates described here are a sub-block of the CFG register
-> > > +  space. The gate provider consumes the platform clock dividers and
-> > > +  exposes one gate clock per peripheral.
-> > > +
-> > > +  The parent "metanoia,mt2824-cfg" syscon node is described by its o=
-wn
-> > > +  binding.
-> >=20
-> > Sashiko's comments here are correct. This ideally should be part of the
-> > parent syscon node, unless there's some mitigating circumstance.
+On Monday, 14 December 2026 at 16:50:50 CET, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] clk: metanoia/ inserted out of lexicographical order in
+>   drivers/clk/Makefile
+> - [Low] clk: metanoia: mt2824_pll_recalc_rate() drops remainder before
+>   DSM addition
+> --
 >=20
-> I probably should have seen this on v1, but idk why I never reviewed
-> that binding.
-> Maybe my eyes passed over it...
+> commit 1e5be472718ce7d9e9d7fcac91345ab3e69828af
+> Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
 >=20
-Ok, I will rework that into the parent syscon.
+> clk: metanoia: add MT2824 PLL driver
+>=20
+> This commit adds the read-only PLL clock provider driver for the Metanoia
+> MT2824 SoC, reporting pclk, pclk/2, pclk/4, and pll-out3 rates from
+> hardware registers.
+>=20
+> > diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+> > index 52d138d4ffc88..c42ca55035cc1 100644
+> > --- a/drivers/clk/Makefile
+> > +++ b/drivers/clk/Makefile
+> > @@ -142,6 +142,7 @@ obj-y					+=3D imx/
+> >  obj-y					+=3D ingenic/
+> >  obj-y					+=3D keystone/
+> >  obj-y					+=3D mediatek/
+> > +obj-y					+=3D metanoia/
+> >  obj-$(CONFIG_ARCH_MESON)		+=3D meson/
+> >  obj-y					+=3D microchip/
+> >  ifeq ($(CONFIG_COMMON_CLK), y)
+>=20
+> [Severity: Low]
+> Should metanoia/ go after meson/ here?  This section of drivers/clk/Makef=
+ile
+> asks to stay sorted lexicographically by directory path name.
+>=20
+Ok I will fix that (letters are hard...)
 
-> >=20
-> > pw-bot: changes-requested
+> [ ... ]
 >=20
+> > diff --git a/drivers/clk/metanoia/clk-mt2824-pll.c b/drivers/clk/metano=
+ia/clk-mt2824-pll.c
+> > new file mode 100644
+> > index 0000000000000..108216babbb70
+> > --- /dev/null
+> > +++ b/drivers/clk/metanoia/clk-mt2824-pll.c
+>=20
+> [ ... ]
+>=20
+> > +static unsigned long mt2824_pll_recalc_rate(struct clk_hw *hw,
+> > +					    unsigned long parent_rate)
+> > +{
+>=20
+> [ ... ]
+>=20
+> > +	fvco =3D div_u64((u64)parent_rate * fbdiv, refdiv);
+> > +
+> > +	if (FIELD_GET(MT2824_PLL_DSMEN, cr1)) {
+> > +		u32 frac =3D FIELD_GET(MT2824_PLL_FRAC_MASK, cr2);
+> > +
+> > +		fvco +=3D div_u64((u64)parent_rate * frac, refdiv << 24);
+> > +	}
+>=20
+> [Severity: Low]
+> Can truncating these two divisions separately under-report fvco by 1 Hz?
+>=20
+> When MT2824_PLL_DSMEN is enabled with refdiv > 1, the remainders dropped =
+by
+> the integer and fractional divisions can add up to 1 Hz, propagating into
+> the output rate.  For example, parent_rate =3D 25 MHz, refdiv =3D 3,
+> fbdiv =3D 100, frac =3D 0x800000 yields 837499999 Hz instead of 837500000=
+ Hz.
+>=20
+> Capturing the first remainder with div_u64_rem() and adding (u64)rem << 24
+> to the fractional dividend avoids the precision loss.
+>=20
+Good point, I will handle the remainder of the first division.
 
-Thanks for the review,
+Best regards,
 =2D-=20
 Beno=C3=AEt
 
