@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797311614;
-	b=k3OIFvZjIoa1AgFGByI0G2mYoDoOdgGJQ42ToN+M3SBypjLJyypx+QJfG8bk2BXXdYs/
-	 gI4P2Dy50VALDuoirR3JACgFYJJL7T7xsQESBMOl+YPf+PqqzcfsBTgwAytgGO2+/cbbh
-	 b+mxyb+cFxD2z5Y6LiVTWWgjyvRPlRdgGCHR+gGFAZ+e96Mb/psHP05/Mc7yluu+JnnUO
-	 Fb2XEljLBrDg14Q7TXM3u9TR3uGoVJPrG/Z1EEKoTmzNBR5F96zHVNUdAxSvsHQC8p6p6
-	 g7mRiKgEz2/Ltv6pZJKdy2L9heiwV4d7ucf70+QHzr28gHNU+MyzfYLs7o+WasxT61A==
+	t=1797311770;
+	b=tX/s+rN/i9qia5byjmgHUnfNTNRRgJQYE8gj/1GqmAeCpZP9JNWZLZ/baCTahKcSgKU6
+	 45rl4phYZxd7gh7RhzYMeT2hFzOu96sMHLK/eH2ew12J8WUgtK/mroEJWC3e4fbR8DKw4
+	 fll2IdShYMmyJyWVbck2220du8XXqkBokRsX3BXO+vXotm2l/hGML8Hx6j/e2kkDjvaeq
+	 Sopwd1zklt1Er71FyPSBS4AxdmkpNDtGA324vZ3WY30Is92vJoy22n3qLbQpLDGOxNtMR
+	 J9BB8q8jiqt9LbYgsCkGHMKrBHFc4ph7HN2+Sc/W+dIMCaaRDe//HCsdpTzlHHIAW8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311770;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=X/meyPS3xp98nrqHw+eaY9CSvQ16KSp4SuV5ABzJ+9E=;
-	b=KcJkBufQD6jewE5N3zgyLA7LzN3QiDpbsLP4uE8kiNww8RzdskMPUc8nmVLjk35iBHK8
-	 TM0q6kd2Y5PuEHBVMDIxIBs4sX6YUxYB+G0UJqOkEsvC8egjrG7xjfUE3Rs1whGjMbdrs
-	 IivpeCfMUIld3vqFmKNNjrDh9JWgk5aFJCc/0GqV5x8SgF9o2Ys2mhLqAq5XokEaJq9SF
-	 bvEFNssIxt7uxKNB1RJUgl15CmpppK0b8siEcX7SLGNQdnyqytcWqSvELOL168ap/1Zp0
-	 qPSt2A8kXmd7NWFhesv5iJN7Br+muQUjZA2cG7E4esyl9Z/grL9HjeMJOMA9/KbO/ug==
+	bh=O1UVzPjL0HHWXokMphsE7xHrkGEsKpQZe5vPJm6fk9A=;
+	b=3zSDDM2H1X+vnnN8qdeRC3pHIgONwJCBBEhQWHG+MNPMDHIxOHXNL+TQDt4Z+nkKWKwN
+	 572s9ER+Ztr2NC57iyegFX3WxwtFVLawK6UK3+UO0iwgn+j56z/Vyqkft6ZWLi1LL50ZM
+	 WwXS8xbS8MMpnypbGvsLjvj9zHRmwqykClnV3IV1Kadla5132RhGMhS8oMWXZi9FhTuLo
+	 td3zfu2A2VgHEmJPJGy1hN82vPA5wFGEo3vrAo9h8QW819shxZOpkiSdZ2kOpZgkqL0G3
+	 t0//gjA6rsjsg8nCMvYRlYDSjI3rlJdqx+4Uir6eSu94ji8BBbrwGgeeGsB7tgwitRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuL55YKH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYkkefdW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A67606A31D;
-	Tue, 15 Dec 2026 05:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CF6606A31D;
+	Tue, 15 Dec 2026 05:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuL55YKH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAFC1F00936;
-	Tue, 15 Dec 2026 05:13:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYkkefdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9222B1F00936;
+	Tue, 15 Dec 2026 05:16:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311614;
-	bh=X/meyPS3xp98nrqHw+eaY9CSvQ16KSp4SuV5ABzJ+9E=;
+	s=k20260515; t=1797311770;
+	bh=O1UVzPjL0HHWXokMphsE7xHrkGEsKpQZe5vPJm6fk9A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KuL55YKHHKhInandKsrskMCYLKK+1AZIbJ4gkR1/zBol/Z1BhFfm2SoY9XbiEFW8B
-	 Hx/i+pcoW47yAbP/8plu+9eZ9OxcvdMdEeLPcbIQZGsJHy+FyC0JGGhiAZ8fnw9ori
-	 MASeOZOY3mxi8z8mEduI1JT4isV1T1DqoJWtDnaMI4jxb2NAKhW6LUgNEyo2Ihera6
-	 ja9lDgFia/yL7LKSQaAo4o6CoTgUSLWHUbTR+pVSDoVbeLmigV/Hf9zWcKBQdzLRsH
-	 fLWjlf4iMra8jiyDGeOXHNfEkzrOmmkX31bP+batmuw9KGyfWyzAUvDeL+k8+4ytXO
-	 XiwgVv93Quusg==
-Date: Tue, 15 Dec 2026 06:13:30 +0100
+	b=KYkkefdWr9lwpuc8brXJQyXtE5U6XAgQFKHrysPm/5wGcA67MelFiII9JT1NITzXL
+	 waeEbYSoCHgmm7iR4Kq3ypfhgkGldCiYwvkkbAAVia4ofFrVsZB6DyrZIRP7GmMMaV
+	 rjTy0h4+ik893rvZAo751ZjWTL8wiVb4XdcgMmO/a8IhAfU7+CwYEP4cpHGKytPv7S
+	 aHP7nzXgJaRUwfpKiz+BuRFlwBIulw1vYKKYjIBrjMY51EhtH+JLDWMzVjBIth0uXv
+	 Lnhyem8rHvxRxSRDLngKR1jQREIDZhM2CESoNGte198PhtF40q5RlkRx7HvImB5CZM
+	 lCjZCl68j4Kkg==
+Date: Tue, 15 Dec 2026 06:16:07 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Romain Perier <romain.perier@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Stephen Boyd <sboyd@kernel.org>, linux-kernel@vger.kernel.org, 
+Cc: Russell King <linux@armlinux.org.uk>, Rob Herring <robh@kernel.org>, 
+	Romain Perier <romain.perier@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	Daniel Palmer <daniel@0x0f.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Russell King <linux@armlinux.org.uk>, linux-arm-kernel@lists.infradead.org, 
-	Daniel Palmer <daniel@thingy.jp>
-Subject: Re: [PATCH v3 1/9] dt-bindings: clock: mstar,msc313-cpupll: Fix
- #clock-cells
-Message-ID: <20261215-portable-fluffy-narwhal-73abb6@quoll>
+	Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	linux-kernel@vger.kernel.org, Brian Masney <bmasney+clk@redhat.com>, 
+	Daniel Palmer <daniel@thingy.jp>, Daniel Palmer <daniel@0x0f.com>, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 9/9] ARM: multi_v7_defconfig: Enable MStar/SigmaStar
+ Armv7 SoCs
+Message-ID: <20261215-rousing-gleaming-saluki-69c5b0@quoll>
 References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
- <20261211135837.1216279-2-angelo.compagnucci@gmail.com>
+ <20261211135837.1216279-10-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -65,31 +65,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211135837.1216279-2-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261211135837.1216279-10-angelo.compagnucci@gmail.com>
 
 
-On Fri, 11 Dec 2026 14:58:29 +0100, Angelo Compagnucci wrote:
-> From: Daniel Palmer <daniel@0x0f.com>
+On Fri, 11 Dec 2026 14:58:37 +0100, Angelo Compagnucci wrote:
+> Enable the MStar/SigmaStar Armv7 SoCs, like the SSD202D. Mainline
+> supports several boards with them, like the BreadBee, the M5Stack
+> UnitV2, the Miyoo Mini and the Wireless Tag IDO-SBC2D06-V1B.
 > 
-> The CPU PLL has a single output, so #clock-cells should be 0.
+> ARCH_MSTARV7 selects the interrupt controller and the MPLL clock
+> drivers, and the CPU PLL, GPIO and RTC drivers default to it. Also
+> enable the watchdog driver, which has no default.
 > 
-> The driver registers the output with of_clk_hw_simple_get(), which
-> ignores the clock specifier. The cpupll node in mstar-v7.dtsi has used
-> the value 0 since commit 6979b5fedb92 ("ARM: mstar: Add cpupll to base
-> dtsi"), and its consumers reference it as <&cpupll>. Only the binding
-> says 1, so dtbs_check warns on every MStar Armv7 board.
-> 
-> Changing the value breaks the binding but not any user of it:
-> - every in-tree DT already uses 0;
-> - a DT that followed the binding and used 1 still works, because the
->   driver ignores the cell.
-> 
-> Fixes: c952e5075de1 ("dt-bindings: clk: mstar msc313 cpupll binding description")
-> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
 > Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 > ---
+>  arch/arm/configs/multi_v7_defconfig | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> [...]
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
