@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366328;
-	b=I/Q9IyQyM1ubNX7MFfLY7JEYjYTEKe2ncui4kWAt80wFKNKwoUxdjHLPAwMZrcOndBmI
-	 BkenuTyIThvQwqzQ6iRn08UvK9Fwh4MM9rXyillWaW2mfLJQdsSdgMVgLfal1UBVQ3wrt
-	 ozvYV54zLBjW4yj0fIIg9VpWn3Wz9Qge5/0UarfSSYxknUdS9gGoz6ZhqbtpQMwr85XgZ
-	 t2/k24PpmZqJ5yfFluTuc/F9LnkR66DCbU5a6kZCBLo5c1NHboLQhrKDs5WYPdvdGxFqw
-	 OT2O2WOJmK8odvaZzLikHr1pIupxoHDfu3Bypk14Y4J4UDUtA6GMClnNDo1OR5vj+yQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366328;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797366445;
+	b=T0dbhZpQt8+7x1HAn3jEUveiPQZHmt18iZLXwHRcC4GWvs6RWf7aSfx4kAWGTxtBWwza
+	 H9OuWmS0figaXLM2WTCBSb7ZDrooGLpa/nWue4NIeoJ97ajBE2Ydt3jLifWjQ5hCxdMaf
+	 nJ4SDxKAAEuNJCZ+IEIiiyCurC/JFwEQRjCH7I7QcoZVtDqnQ7nOjixqQPX94N4iAOssg
+	 p1nKO/wjO862SPyIE4Tsda4Uc3OBVauOVIRlVuaNFpyz0rvY0pE04hrUc4CiPTzMQxJDo
+	 Ac6e8nxaxRb3Cl8kKGHybInriLz8e3ZR6kBk5DxkpPwNTj9bmVIeEoIJrfznq7cU0KA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366445;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=+4FZC/Hi6Bym0g/roDZzK9d7c3NriOHr2slyZ6Wjz4Y=;
-	b=xwOnH0M+kiABwNrGlFHlhdSLxhrRJ5DwdkVALs4rwA2WhZvpVJmNUzIEoSD6wO38wHBu
-	 lGUf2Lc4RB+wSrnn1/wZ+o4l00XZyVuDDo3g4FzFmzFAQ8m3ppDQJXia5eWAt/HjM1Wzg
-	 3PZQW1qUfPr7H70njBla6U8kuamiuBDN1vgJexenRVpRnUTqe0pwB4urpMmP4hbsmlyv6
-	 RihEjmHlvYA442i+yqNZmIzpd7MRxOMSt/EHq9eiZGPNRY9/xzk+gDTWHGK+JdYcvyQvu
-	 4rKXwiofw3giJCWsQvJzGIdvj0pta7UnM8V0GNFOARB6BrIskppxcyuyfQLzJWbq54w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+	b=rH44O9Y71Z0iZ3B1E9SXgXOMtVzkqxb7b6bnz1pM0y31QwCTzgnOY6JX9CH60zMeS0M6
+	 ho1t3Vb97ULUB5naIPegQoDO8AAmhyAZl2383KoJ4UcouS/O9CmbVUHMvfqV6AbPt2K6C
+	 5/d5gYP5N2gCGHWk6kAvGBxNfPG/q1CP2hrnxP+xc+k7P1+xLkh9CrlCML2rbxG9zdj2p
+	 8asRzf+7x+n+sZkZAONE1oaB7TzukB5NtGD04pZNbmVD+ucicuaM0M4CfokovEBUX9XZp
+	 9GxzwZTzkfGtjUoZB2Pahhjxp/eSGkZmYEhx3/J3Hv0knkS2y81EITn6lo+T095e9Yg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hctWXAuj;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLBjQ6eB;
+	arc=fail smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B94606A31F
-	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 20:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5B94606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BCF606A31F
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 20:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BCF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hctWXAuj
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1578477c88.1
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 12:25:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLBjQ6eB
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-4d7034a99a9so806937b6e.3
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 12:27:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797366444; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kxacOD0vDTFVWboRU1sgZh+S+QpR/2kIyo85PevqV2WqjFjHv6ZvLQ/tdr6It0tNPa
+         9fGycAOsPTt9rIBw9h5mSUbfk3tHNeAR4geEJOZC15fkxPLW8/rE3+HYWV3zacuGGiGi
+         FI8uTEemXj6LXZJiRligMd3m7GyfW1lHxiQ0xy3BvdlUooDXF6CNBWN6jYEe1WZdbSPX
+         ZSrpzC00fFgSvq59XaMl8Ucz8rXAi2TEE10jKbaVWBEgUsDDaVzBiLl5FIIa95bzhmIe
+         xZoPH9hPj6o0X8Q03+KRe8AcULzikjOVSb4stqD0COvKFtSQeE5I4Pyg0CPyPXQH5OKg
+         LRzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+        fh=CCgCyEKqglUd10sEGmtu+5HzOWph4mTzcCV9QDqdyvI=;
+        b=FL7CIv+iuAhbVuNdGBMX3Eu5YHeobynqw5dfI2FlxDhTCJAipFeN0yx1IWKz1DIuxM
+         xaPPI5ID0NiiBh0TTXYuiMeUDymPN3K6ZbenFTBi+e/Afb9StKGEtoid+XQBWFC8HbGC
+         AqcQWCGd1GykL9QTPGt23ckMzrOra3wqbxzvJfQEA9gnfbIHWZIi3BuVAwUHGNCG4cz0
+         F5wF/GxZGqsEja+/C4kpnF2H6m4GPTqzxEHQ4SoL3oK+jmXcyJUxkGsAqZMFCCPAAjmy
+         00e6yoA826NQvFcu0v5rKRxvQAPFm7UOurLalrN4EIu4aPLrUmI4ei8x8GuGdIEphOxK
+         mVeg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797366327; x=1797971127; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+4FZC/Hi6Bym0g/roDZzK9d7c3NriOHr2slyZ6Wjz4Y=;
-        b=hctWXAuj8b4tKy6A43aAunPDBMrNmEjCW5cJPLsJW7K0Q8VAUh0eSVvt2HzF3nRRqr
-         +fKaIhoI4Ce+d80Vku5BMquZLXniTd0Fy8xJflHrwk67BH3h6pDLryLrGyCp20xwhVXU
-         +pHjpTCXM+FP1qBnpXoZ1mtpvFFmfy6TUnPp7Y14x1iT4NHxWLCTKdrWhw9Hg47M4ngR
-         nFOZlTCmetLGhCvXx2yHDC0JSngLXRfbOQcKR+rhicVY8Z33/AOm6hntJEWZywq5W1FI
-         5HRNT0niXCrTs2RuwyVPD1ZQlY4YEwvQQzFgsSI0T7bWXspeJ0fAr/+VBbjD8D4RjZjW
-         H0mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366327; x=1797971127;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797366444; x=1797971244; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+4FZC/Hi6Bym0g/roDZzK9d7c3NriOHr2slyZ6Wjz4Y=;
-        b=EiysTtdRmbBjv3N8fGM0tIlIidVedoA61yqLlAUToojqky3dpCLBS2/tz4MnPgz43I
-         rtjokGh4rK++zOHErsMl6PYpZDlOyuqY3jP8CRW8H1sbK2laK96ZCw/85Hu4felqXfmt
-         63IfBv+laFtXCUkaAtGFockN0wxDDkrQdtwWU67WSScyAe0M7ZNfA2ME3SH4dVVVVP/X
-         VlowSV8P+BUzcCGUygnwFsSAQHuRkLgjIEa+zZCE1/VH8LWOUCu62qf2I6hHZgSeDky3
-         VOeA/Vmz67jopR0G3FrgS5Tn+xhc2lGc9QelxyZH1/FRdF1FuYGXWuH9HbPwQJMafoM6
-         oYAQ==
-X-Forwarded-Encrypted: i=1; AL+hErGndlAqE8bhSwBLOJoZgPzP9ulf3N7Wp+erGzSFG3dPJ/nAmphMJoyi3R+BYQ1ZuVMZiWVi+n3AMpU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGn8Dk5/CkEcuNjfcAzNwIAvn9JKDuQgIINBpTbce3JRkD5Fm8X
-	vuT73tni65By+uoI+JZsnwhuXEhPv5iUmNUKm/mDjk6G5s1Y+nIgOPClF1qxFNcVTAg=
-X-Gm-Gg: AZFdTZcw22nKmdLav6qJHH33gz5jWEDT6P0v7O6PaRL6bxQvNFySi4CjauDM++FAkfw
-	8nAhXRWW4QhGxXKTqBDjKNo+/GD2EfjYY1JFbNSvAyFcO/sZYA5Nx7E40zBqYCRur+1Nmu4W7ET
-	ClioidrH96IN8GdGCRzdZMUhvF+ZI+7TJLIbR8ho0k/a9MmuoFgEvnGwGqVoeW9/YVpN3H6o7YD
-	x2dLpo5YdmTRHd1MS590Ov/H8uEjRND51ci6MGfdBWB0Uvpe+IUFd9cDB2XD5/THhbqlJl2gwqY
-	yRgZD9XqwVr9PPYpu0Izj1Y+6CdoAeilR3G+Gw+GfpCsMPHAT3ywDub4Qk24HCMMithoNC1gugo
-	zDL+GE29Fi5iFPMKSt1TjpoHLChtUuQosbXNs2PUEp1phxaFwUfn8Igz9tGs+68+gu/szptELii
-	I8pJLsXjBFlza8g277xMpHdr7Y+gDcNEfJQbrcHjpD36znHRowM15pxW34j9Lwfz72zDfvgNROw
-	BeHNAkZqclxs1zt+WbQHUt6mMou7UlC07sMMe1980vk1d7F+Iqj2yyoVv7i0fYPElcaWLCmPCeI
-	ThPCMoGmaclb0mlDwnsAfzoygAdWTe9mgNdkW2bZnXJZ/Lv9S739UmAW/l2ydQ==
-X-Received: by 2002:a05:701a:ccd4:20b0:160:a80f:3ed2 with SMTP id a92af1059eb24-1b85bac923cmr563755c88.10.1797366326626;
-        Tue, 15 Dec 2026 12:25:26 -0800 (PST)
-Received: from strix.localnet ([197.250.59.173])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm6219684c88.1.2026.12.15.12.25.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:25:25 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, arnd@arndb.de, krzk@kernel.org,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
-Date: Tue, 15 Dec 2026 23:24:22 +0300
-Message-ID: <nR8UNBfyRruUre-ObY-mkw@gmail.com>
-In-Reply-To: <20261215160949.2137542-1-ghahramani.navid@gmail.com>
-References:
- <20261014072109.1759502-1-ghahramani.navid@gmail.com>
- <20261215081450.828949-1-ghahramani.navid@gmail.com>
- <20261215160949.2137542-1-ghahramani.navid@gmail.com>
+        bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+        b=VLBjQ6eBjdm3m698p+l4D/FYCmx8JK0jaq+IgVSt419efZcajOFnn7Gm3kjjUD0YL7
+         MPcwbBZWIBtbaVGg+HGEnovasBqR4OoTtuqcUJuLh82TEL+v797y0pKO8Aog4lcjhWKP
+         zR61Iea9igI1QKSnFW2i2vQT1KEIJb5UZdaoO3rzMIKwD0rbcazT2boFfqf37Quodo3b
+         rFhGoU6lQeTv+1OpBzdo1BPzBNvO+grqgyFLFJFn02Lz9pRuFhU+DOmyMUzv/9xXd21F
+         fPlJUolUThhf7dHqThbwlab0K9FM/qCDtmxGThiGqMROO4yfY84D+oz8HvkqlHaG4Tet
+         LYPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797366444; x=1797971244;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+        b=k795rEMKVLsju77KxvHYaPiClOz80XDK91DjzGjjx9lXdfdcH2EZOreuwk8z7YhL+F
+         VeVQRPdKqRsGRp169aYnvH10deFlhu1Tl6IHlcHkeIgeoxd2SF5D/szngkXqCw+rjjEd
+         dofVpKzeQQ8cadPuHA2aYatA2ahg4EGOh3sPGUOrgGrztkN0doRscCZzkBifaGQWPcFx
+         d2Dzy9Hqv1WW0wf2gqzznLBIo5Wyj77/+hw8wLGusxx8nHb/DoN9/em8tEznHvDTo2Cz
+         tsgYmZebpI26k0u0XgwzvbRAyAnc4aafi1y2Vh6KIivKahmOWVAy9O8gudWtetgxdASt
+         i7iQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJYlp8ZSoRGM2npCSwgjYo9v0JFLBz99JTprG5UPLi5jGJWfBRFgSJ5/HodjlbtogVC/oM4SjfDPk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgp6K6JGP/iHE4daNtC2aT0cHpkdHDN4zOYyXjiBiqX1O6kUyd
+	BGAzdkLvgk1e0y1IA6ZdTJrMDiR1bkTCB7dSsEJKjMWzBfGDH+EQusYm8o/GEchJjiv0D0wivtC
+	jcOBLV6sp+gEfJMmxqz2cu5jVJeUPk8o=
+X-Gm-Gg: AZFdTZdH95SgsIIk8CI4tSdwd6rxHGKfU3TvVzX7IqWD6scH+LlZbKlIE/SQey9EWap
+	iQXPQyH7pP3CmjYd5beUv/cKRgcqEDVIHijJ7+ODJEW6B6K7bxqGJFwEAcVV7CBCM860Mx7/z3c
+	j5ABs4oBDKR91/7hC3xtfgzKEBNLLWrXK1grtYp4Gs8r5Nv6/5ulDprXBMEiJTUd4qkSoZe+DNP
+	yycqNVSABQwIAw4MvTEhTlo6gw762KHaDEiB/G1gumluZailHUkYkMX0YdJMYj+z+smHIiGmkSs
+	oozkkRzih9d6Zm84RVLRc9ekifxKRBwuAVw85O/clgnOuaHX5B7n8MrSBTR/aC6A9hQCyjEHqzg
+	Iie48E2wgqNHDgX+ehyNsJtLPDDsic04lewh362utaPlqbD0iqRX/gs9OPX+VDAF9+Qw7qMhZ
+X-Received: by 2002:a05:6808:320c:b0:580:3763:b385 with SMTP id
+ 5614622812f47-581f2248550mr769529b6e.63.1797366443656; Tue, 15 Dec 2026
+ 12:27:23 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -104,85 +104,85 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart9rtjqH6vS06SYJTZRHoNLg";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
+References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com> <CAAhSdy2je4-1+9dyv3CtUjURFXxJbNDmBZAA9j+PkztGDmZ+nw@mail.gmail.com>
+In-Reply-To: <CAAhSdy2je4-1+9dyv3CtUjURFXxJbNDmBZAA9j+PkztGDmZ+nw@mail.gmail.com>
+From: Jassi Brar <jassisinghbrar@gmail.com>
+Date: Tue, 15 Dec 2026 15:27:11 -0500
+X-Gm-Features: Aa3M54qXqiR9U4HnGtvCM-wzCNmTrkQrLm2HcBvpEz51qsI3VpQExQGvgXsrYAw
+Message-ID: <CABb+yY3z4EcZn8vf5aDNtoOUH-8xmNgg4dhFktDdxdGB99+2UA@mail.gmail.com>
+Subject: Re: [PATCH v3 0/5] Parallel message send using SBI MPXY
+To: Anup Patel <anup@brainfault.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Sunil V L <sunilvl@oss.qualcomm.com>, 
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, Atish Patra <atish.patra@linux.dev>, 
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Anup Patel <anup.patel@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
---nextPart9rtjqH6vS06SYJTZRHoNLg
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Date: Tue, 15 Dec 2026 23:24:22 +0300
-Message-ID: <nR8UNBfyRruUre-ObY-mkw@gmail.com>
-In-Reply-To: <20261215160949.2137542-1-ghahramani.navid@gmail.com>
-MIME-Version: 1.0
+On Tue, Dec 15, 2026 at 8:16=E2=80=AFAM Anup Patel <anup@brainfault.org> wr=
+ote:
+>
+> Hi Jassi,
+>
+> On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Anup Patel <anup.patel@oss.qualcom=
+m.com> wrote:
+> >
+> > This series primarily extends mailbox framework and SBI MPXY mailbox
+> > driver to allow sending messages in-parallel from multiple CPUs. It
+> > also serves as perparatory series for the upcoming RISC-V ACPI EINJ
+> > support and RISC-V TEE support.
+> >
+> > These patches can also be found in the riscv_mpxy_imp_v3 branch at:
+> > https://github.com/avpatel/linux.git
+> >
+> > Changes since v2:
+> >  - Rebase on Linux-7.4-rc5
+> >  - Added tx_len checks in sbi_mpxy_send_message_with_resp() and
+> >    sbi_mpxy_send_message_without_resp() for PATCH1
+> >  - Dropped last paragraph in Documentation/driver-api/mailbox.rst
+> >    added by PATCH4 since it was citing a non-existent source file.
+> >
+> > Changes since v1:
+> >  - Rebase on Linux-7.4-rc2
+> >  - Replace PATCH2 to factor-out per-hart MPXY shared-memory acquisition
+> >    with a new patch to Use irqsave to prevent interrupt when accessing
+> >    MPXY shared memory
+> >  - Adopt Jassi's implementation of mbox_send_message_sync() from:
+> >    https://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.gi=
+t/log/?h=3Djsb/rfc-synch-xfer
+> >
+> > Anup Patel (2):
+> >   RISC-V: Move common MPXY helper routines to arch/riscv
+> >   RISC-V: Prevent interrupt when accessing MPXY shared memory
+> >
+> > Jassi Brar (3):
+> >   mailbox: add direct synchronous transmit API
+> >   mailbox: document direct synchronous transmit
+> >   mailbox: convert RISC-V SBI MPXY to direct transmit
+> >
+> >  Documentation/driver-api/mailbox.rst          | 346 ++++++++++++++-
+> >  arch/riscv/include/asm/sbi.h                  |  86 +++-
+> >  arch/riscv/kernel/Makefile                    |   2 +-
+> >  arch/riscv/kernel/sbi_mpxy.c                  | 344 +++++++++++++++
+> >  drivers/clk/clk-rpmi.c                        |   3 -
+> >  drivers/irqchip/irq-riscv-rpmi-sysmsi.c       |   3 -
+> >  drivers/mailbox/mailbox.c                     | 144 +++++-
+> >  drivers/mailbox/riscv-sbi-mpxy-mbox.c         | 415 +++---------------
+> >  .../pmdomain/riscv/riscv-rpmi-device-power.c  |   3 -
+> >  include/linux/mailbox/riscv-rpmi-message.h    |  17 +-
+> >  include/linux/mailbox_client.h                |   9 +-
+> >  include/linux/mailbox_controller.h            |  38 ++
+> >  12 files changed, 1006 insertions(+), 404 deletions(-)
+> >  create mode 100644 arch/riscv/kernel/sbi_mpxy.c
+> >
+>
+> Can this series be considered for Linux-7.5 ?
+>
+I will pick p3 and p4, while the p5 goes via risc-v.  ok?
 
-Hi,
-
-Am Dienstag, 15. Dezember 2026, 19:09:49 Ostafrikanische Zeit schrieb Navid 
-Ghahremani:
-
-> For v3 I have a small patch for the shared code in drivers/clk/zte. It
-> adds a gate type for work clocks that names the register clock gate of
-> the same device. The register clock stays on while the work clock is
-> used, and when neither has a user any more, both bits are cleared in
-> one write. I tested it on timer2: turning off the register clock first,
-> which locked up the board before, worked 200 times in a row. Your
-> zx297520v3 tables do not use it and their gates behave as before.
-
-I think there is a nicer way: Use CLK_IGNORE_UNUSED or CLK_IS_CRITICAL for now 
-and let a driver for the timer handle it later. Two questions / ideas first:
-
-1) Is the timer running when you turn off pclk? If it is, it might try to 
-raise an interrupt with pclk off, and that might cause the crash
-
-2) Could another part of the board be using the timer? On zx297520v3 that 
-would be some firmware running on the M0 or ZSP. On your board maybe the 
-Ethernet hardware/firmware accesses the timer?
-
-3) Does the proprietary timer potentially feed the cortex-a9-global-timer or 
-cortex-a9-twd-timer? If you turn off that proprietary timer, does the Linux 
-time still increase? I don't expect a cross-link between the proprietary and 
-architected timer, but it is worth a check
-
-So my proposal is this: Mark the pclks with CLK_IGNORE_UNUSED or 
-CLK_IS_CRITICAL for now to prevent them from being turned off. Later, add a 
-driver for the timer that consumes the clock and turns them off in the right 
-order on probe and turns them on and off on timer start and stop. I suspect 
-your watchdog(s) will need similar handling.
-
-If however other devices have a similar wclk-then-pclk dependency, making the 
-clk driver itself know about this restriction is certainly an option.
-
-I am not aware of similar interactions on zx297520v3. There are some devices 
-where register access will stall when pclk is off - e.g. if the sram clock is 
-off, attempting to access the sram mmio region will cause the board to crash. 
-But that's something the sram driver knows how to handle.
-
---nextPart9rtjqH6vS06SYJTZRHoNLg
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmshofYbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoi4QsP/iaVP7rmuClOy3TeUIPc
-LBd72kjXCcdx4g8kL7kOx7mctoTYV4YMyL86g+YMd+OBMtKtV9QsXHQ77KqsGuJE
-DItp4F31Ox6+eckTx0VzuikVPoGNAD4jaV00Xh5YmFiSZt0b172qjR2vUE8MPrJz
-Y7niteeV+stBoaifia79+b3yZ52A836sLyzweN5cCQxnxL0lvwaLWgwJgSI0Wdcx
-DtU505TyOmGtMvagxQhTZFY+epsYvpagYIsXE+uQy5hjHGwtiN9TI1TD4Fxs2YKC
-MlBgS7Lw4YhBJk8pvFpjYqGU7YTpRjRnpzIHK17V/o+El/cimZxOIbEGtxl0mT2q
-Rr6ZnhH22oDW34sxBUj9PLveDoApQ+ZHEnQm5X+xLisrwc72np6pClujWF3D/6Uy
-D1ICYZAkfqzWUkxtiSGcECtWMroAO3kp1MXxpuIstHoj/vPd91TybHtLM/s/CZzj
-BvGiCA2B6pq5gJTPkQoTMrtB3xVqZlD3WrYqkWgNIeTMM10dscTglSym4YTLf4NH
-21/nRcdNNgcg2nh1aW8zTcZpqgtwGtKnHGu2sDJUscm2mN/6iL2PebqSP6p8fwdd
-iHvtbGSvUT1M+2g5HYTwiMtNw17Bi5ljao+y9YbRlPRmQkqnDe/urACi8O22+zZz
-9rtfiKXCAXxnGwfGOh+/eb1C
-=S+Du
------END PGP SIGNATURE-----
-
---nextPart9rtjqH6vS06SYJTZRHoNLg--
-
-
-
+Regards
+Jassi
