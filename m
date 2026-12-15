@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797344181;
-	b=upJ1T13nhc6hHZK0Jygs7gaAdjInw9zsya4yYkj1GYadl3zQ+BzBM1e29xVVVk5m8eB/
-	 SB4nT4+h8VvXsR1lLhPg/c+2Xs6q5lKIsybGABtqyud6V0CeQWn+NABMOjFKcm5P9w8dA
-	 6D1CrMMRJu6vKJef4+aw8lzzU2P8wfTE2Xy5rRfu61W0G8gdTt24f36u3NdWP/MIdHdlv
-	 vCVFa03ptwKALATztfQ/vvHAyxOpwnIf0lZJQ1vP7gel5x1IuLMOIsav3kmdo093eR5p2
-	 ROQoeU1gItDKak5kT3qz39TUI9e6650wmGPZb62KwK6aV5xMoWZm2gqKkYc8lZRXfYA==
+	t=1797344960;
+	b=aCH1z71FoBU7UnjaprxKZALTqvdoiT6NZ8xzts7OXHCbHlTBt5DTv+dVMB9Olo7XVVSn
+	 Pk9iCYuBx1isVyHHCqy11B7ZeDyZS86t0Ac9R4VmJWACEizb53Okp5cyi6WligKd1htGm
+	 AQm38nwgYm5iKulq5FRqfZtN7HYxOJPSBiRRsrBs+svZWEcWJxCJ7X2BTn4rJ5oDKMFsm
+	 AjIMEtZ/aKY5PdR1Wia+v3w500A4PifWpPEMTtCKXX1vy5bnL/9b+9YHYoj93bTQNOk45
+	 s9zyAjp1Ht5+1K0d91Dmq+OD6IPcJMv5Sss4/JdntliZMZTNDFTNWqAfub3/Je8SO2g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344181;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-	b=PwF3rbn+xNnWIrDwkr977oaYu2tVJkPz2+5VVIDbSQsxObkqYfj6pDNT1iUa7RytvU4U
-	 KZqPkbLeG6e6YSANxdobRn8K7kIgMiqCkT1TpqLj/4uRxR+viY9iAFSHDHSf3FtO0A5p3
-	 o3x/SU7ImEChc+P5LWwA3Lt1PiydeWvjJNNmRj9dYodR8t1cYiVRGVmENWIMC8hn3HZmC
-	 7bBY3h4YQOoRqsiOrqg35hNNWEY4qFk6lYODkNY9s6sn9JnkrjCk+zQj6lp6S2hsHscm7
-	 NAZMETgrfk7kDYxPiwmg0QL4yBdssfLj9/bbZVzO+JZUZRdiWVzFumKZIYua4TaZuYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344960;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ENDYX6LlDBKzPpzdiZLC3439R5D4IcsWot4Dk8Ty0Ww=;
+	b=FNa5X2iXWJ4DTF3k2yIvIfkAOwDLek86TO0nvq7eGZwL0uXKNZ/Wp4EvCKSeAOUVRKNo
+	 /fzUitzgQxrFeR0TMHAo2dW1XBDZa04ZnEjn3GZcwPh4WLruxahpvSBj0IRtHzdRhXoEZ
+	 ePDRTUaVKY2tnMS+RkYMtR3JnEsjb5hetE1WJxeiyRoE4bypVLkqXVArWlaRPcXDllEz7
+	 WFrVE/H68Ruqcenv8nZdeY2atqoCSyaLXaZhlqWdF0PmnwlllDeDohSvZqkwQc3jBAjUy
+	 LSZgJuiT8UTHgskzjh+/96RpRqFa8bJC/Ysb6I2JYJKZ2iPvxAW6mFStIYz9Id3Xu0A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=geyU7rYL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzlWvznO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F8C606A31D;
+	Tue, 15 Dec 2026 14:29:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzlWvznO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797344960;
+	b=NIjYe782Cad2P4lVkUYOoE0FoBv6o/wU7DOkuxDEqj70Ek2JOMFX6PxVQ55cKS3itUhv
+	 +WtJHOQ+enCBXsH8WCN2woUFNu1062880+/A/mHgNT+aXRplME/1KVFvcdWK0NbDLW3rK
+	 +EffTnx06DnDkzO8JrWAZgQRq7O/ikEx9QqMrYbS7NjBWKFgJNIWqm7fD+3CufWWX2Wd8
+	 wO4WiTrDNC29AVBE2/LwPS+xlVz8KW6imrDIwJjaWHv29m53Jw+zpZRhzjPz8HwFwaOYL
+	 Da/qDi6agcDxSoPWwxb3elI+Eh7CFazGX2Wp0jHq4b3qV0+2LXA40KZ8UC+MhM7BLWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797344960;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ENDYX6LlDBKzPpzdiZLC3439R5D4IcsWot4Dk8Ty0Ww=;
+	b=1jNVnZlIxlJ+TQa2Z5tDoFnZjQWb9OKgaj9Dor+GV+pAOF4LxrmWlqOEnsyDUaSQ5zUR
+	 9vNOtz8twg0BEHwRklAvjFZRSqzEZlslgNX3ynRJOJG20kDAiIehPhgQPlNC8CaIOrgWK
+	 wJlYp1snDsMSwb02XwgZHbXzL3V8+drQyONmqPK8BMl8rDgFREYzNlLI0oD/Nb+Ly/peN
+	 JvP+LaBRVOVs6M4UFPmwlH9cyY2guZ++6XWn0KjEGPIGU87o53K6TPASykAA2AO2xz2Y3
+	 lQsls1fs2bAd9MpVOiX6BVQ8WJwLomC5U0koVrxI3YHRjTCy/PTCVL0LGCNhgUipxiw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE51D606A321
-	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 14:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE51D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=geyU7rYL
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so7345445e9.2
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 06:16:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797344179; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WkcyO1aXlxFARz81Lwfin8xG7JzwYGMnBTyFTIMG28NUiplRqJnr+Y0AWsPA0kiNu+
-         kMTr8M0qRKGRJ7yYb8pjw4wTt9EXGwfPyXisMo1T/HgquEeOCLhI2X/TSMjaoo6Dbumy
-         Ger517bcPaoObJKF27JquS9glUvGhwkeUgLAy049fEB8fVtYwfWenxRnuVLHj6Qvsy+T
-         horf+y84IbmyIYzDS58hHeH0sJdaTmwOK5ou4F8XWQN0niCoSXGC8gAoqo0nlG364e+Q
-         7PNt3CykpLgVs6Gsn7RsHLBllNotPowV377K20j2Lo1aBLeTn6gqDlakLvTVJc6fxBhq
-         NcWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-        fh=y24mTKYRi1YR2TtMKUFwALdpyuRwT2zpVBlPby+LdkY=;
-        b=Hkttuqg/IM3xE3Vu74CUJwGZoTIvFz78HvB8hhFFch+s18k+r1RNInYh9bi5uHF6kc
-         Y4uVx5f5jWDgvzZI2usJi26JBXHTIVj2AM00D6/eFP7/OQ2ESxwrxr0NipEqciXKODcA
-         fegFDg/YyWB/gNVPJ8equLiMCNgtqKcb/Dfu46Koo/nSigOb82shKJD8TWtWCpWcZyaF
-         VEyiXTkd6MVKrHb+1kieZ0mpQhlsLMukOZ8SeR3R3jvQ1ImfEYYuyB4julnTfVxa5CDn
-         +TPYOt6YfioSe0LAehtRnJJQX/coxxIXGmIRrb/A0qVhEkaYH8Y06hf/C8AQunttfmtu
-         Cy1w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1797344179; x=1797948979; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-        b=geyU7rYLeKvqWGRLV9GpJ/JpqlKYpZg5Tav7x9R5IPig3xn58ZiJVjlAUoN49rUhPe
-         npH8iPet00HSo86BgDDhH99yg6LAdAue05qtuDqNHnYRC5NFN1FF6NycNQ/3zYaLh9ey
-         7dAFa5+UdO8tIiSk1gRnBurckn4liAexlci7lUxGG7LMeV7lmbdITBXbp5AzUTGPIqtD
-         m3oKdrE+rIDi+WYdfsPYnJ++whRoCJKbR7CB9rOXgh536/QRi5EzUztiCwO/RsAuJnFS
-         xKlYHlE9kinYNO0y78QySg/086TQP1iQkbzMX+QH1+6pvEz+/s02s+V1vKmbxhmkjtrv
-         RdEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344179; x=1797948979;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-        b=rRsiHa223anhM4B0iukdGc3HDQKefQDiMWRts2A0D4hc5jGqckzGjxi+oWtYVCPq1S
-         mnCikKQu/TkDEM+rBKdUdCbaSEpNdgjC9sMBjZ7QGjnPa6vZQqdsJAXt+HNQTPLmqVI9
-         RvaoxrSZuKz4EDSjGssh3oFYK2Gc2Ry8Tfq3FPMAZRYDN46Ap/0nrjGhy/ZCftVbSxF7
-         En3bq7gtknLWwCDfz4whDRV7VRppKDb3koITSih+LYPRkO/MEksXZmoRIRq/bnLJ4pxV
-         /s4rfc1pzAIGnTajPECoIXc5eO011PUzUR23cMg20jBp2Gu1RVCpgZI0wArxgOB+I1Hq
-         IVcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHONaWJLIkj8CA+FzDSrQuOk5C/+DDjmJjYAH51NqZwSytrSDTSw9xMgAcaRXx8s/Et04ESNy/jQAM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwk6YdcJUJfZ3WUJ4KnAtlNDjhG90AJed3+MsK+ohIqdGWL85S
-	PyL7o/A8DjFU7UPwh3HIUyVVUMjBe+4tONt8fuElbURDR/HaJO25Rim48KOMDl+MUEqBFITsYny
-	JrKIzYYLEdC5/Jz97rziRJUFPNBK9WTWtXaY3ToiFAA==
-X-Gm-Gg: AZFdTZdNCoXNI+on0mZ6/q3sBPX+V3co2N0sFTtHnXklVMpSZJ44SCde3vPB5jjI5rL
-	e8T7y5A7dR9igdHNCMnQR3GjP43R+KtFEd7/1GbceTBzakY1H24a9JZxGy0/joltVseMFqi6fC+
-	K8mMt7VtVQHEsECqa8LwyVNuG1uKzgHVV3aJMwQdWuP7mr2zhussSxLO9xiWDL6k0mPQEcBD4Ly
-	EG63oOoBca848H6ABnwJaq/w4ZS6KlKKfk0Tco70CIF1RxJBRZZndi59Xy2iMD8OWkTI4VE0z1j
-	j8P4Il0/hOP35Oe2eT3kZ/eof5ngUadyHHJkb/8/TQY+6//iy5uikqzJ6/sBBR0HImMKFUhvyzP
-	Rbb1hb1oEC008hqD6qCPeYp6eYWneguf3rlEC3kC/YvZfyxg2hXCNpA7JqTPG9ImPFqEXa1ZGtT
-	XZmiFi5zV3oIWCv9IEsclZIigiSRgEuOBA1GRxnENYCjO56v3mo/zjbnlN5IhegkjBXaohdzSyd
-	2X/uQ==
-X-Received: by 2002:a05:600c:3f0d:b0:4bc:549a:d53 with SMTP id
- 5b1f17b1804b1-4bc549a0fa1mr136377415e9.5.1797344179175; Tue, 15 Dec 2026
- 06:16:19 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 63CD31F01564;
+	Tue, 15 Dec 2026 14:29:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797344959;
+	bh=ENDYX6LlDBKzPpzdiZLC3439R5D4IcsWot4Dk8Ty0Ww=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SzlWvznOTIIjR7AHGDxPID7a7GIFQxWsH6TonVjx9+FIA6q+5uxXf2wRs6rSgBiJ/
+	 QKTjwsPM5YiRi5ip7tUiVuYAZjp+OgqutxN1zFJny3346z/19kTtGcCBzvhq8s/SP+
+	 CNaG1UDjNT0j4VHa3V1OI95iCDaNAqzuS8+HXInqpkOVJHE1xiwzkMGTVxsY54jtBO
+	 PfYyRaDcm6AxXPH8aucftH5RMc5HfxpvCO/e6YALwnYKzJrQe0wCdXpincrXk5PVYY
+	 Z7bcE7L+jQ1MbCtGMfHNtx8wv0tRN3EORIKSnUJKEmvk3cA7XoHD6i0hte1THsIbt8
+	 NPLPQT9599Ysw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B873C54157;
+	Tue, 15 Dec 2026 14:29:18 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 14:29:17 +0000
+Subject: [PATCH v4] clk: mvebu: ap-cpu: fix missing clk_put() in
+ ap_cpu_clock_probe()
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -106,80 +83,101 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
-In-Reply-To: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Tue, 15 Dec 2026 19:46:05 +0530
-X-Gm-Features: Aa3M54qbjQfE-zPTNndV_gnrA_XqoZ90i_6cUOvW9Ekc15mVzZ0ac8-1yYASaX0
-Message-ID: <CAAhSdy2je4-1+9dyv3CtUjURFXxJbNDmBZAA9j+PkztGDmZ+nw@mail.gmail.com>
-Subject: Re: [PATCH v3 0/5] Parallel message send using SBI MPXY
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Sunil V L <sunilvl@oss.qualcomm.com>, 
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, Atish Patra <atish.patra@linux.dev>, 
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	Anup Patel <anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-apcpu-clk-v4-1-ad083315be06@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAL1OIWsC/yXM0QpAMBSA4VfRubayhZZXkYs5Dg5ibUhp7264/
+ Orvv8GTY/JQJTc4OtnztkbkaQI4mnUgwV00qEyVUslCGIv2ELjMAnWudCezlnoDsbeOer6+V93
+ 89kc7Ee7vAEJ4AF6BawNtAAAA
+X-Change-ID: 20261215-apcpu-clk-c8428d10befa
+To: sboyd@kernel.org, bmasney@redhat.com
+Cc: grandmaster@al2klimov.de, jbrunet@baylibre.com, andrew@lunn.ch, 
+ sebastian.hesselbarth@gmail.com, linux-clk@vger.kernel.org, 
+ gregory.clement@bootlin.com, linux-arm-kernel@lists.infradead.org, 
+ vulab@iscas.ac.cn, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797344957; l=2880;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=FSZAJdl54QXdKP0X/sKXlldG3RLyW9U2hgA+TceRl/Y=;
+ b=lx7X/tzr3efCkNGu4ffq4Y64Zfgbp7C3Hnc6D+vy0au565o7Ebu4tcVNAzElaerICNxDAoIlK
+ 3MEAmq0ELehCxrnmvhMUamNgnL1DKv9cpfwlFBw/T78p4b1kbiw5rug
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-Hi Jassi,
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Anup Patel <anup.patel@oss.qualcomm.=
-com> wrote:
->
-> This series primarily extends mailbox framework and SBI MPXY mailbox
-> driver to allow sending messages in-parallel from multiple CPUs. It
-> also serves as perparatory series for the upcoming RISC-V ACPI EINJ
-> support and RISC-V TEE support.
->
-> These patches can also be found in the riscv_mpxy_imp_v3 branch at:
-> https://github.com/avpatel/linux.git
->
-> Changes since v2:
->  - Rebase on Linux-7.4-rc5
->  - Added tx_len checks in sbi_mpxy_send_message_with_resp() and
->    sbi_mpxy_send_message_without_resp() for PATCH1
->  - Dropped last paragraph in Documentation/driver-api/mailbox.rst
->    added by PATCH4 since it was citing a non-existent source file.
->
-> Changes since v1:
->  - Rebase on Linux-7.4-rc2
->  - Replace PATCH2 to factor-out per-hart MPXY shared-memory acquisition
->    with a new patch to Use irqsave to prevent interrupt when accessing
->    MPXY shared memory
->  - Adopt Jassi's implementation of mbox_send_message_sync() from:
->    https://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.git/=
-log/?h=3Djsb/rfc-synch-xfer
->
-> Anup Patel (2):
->   RISC-V: Move common MPXY helper routines to arch/riscv
->   RISC-V: Prevent interrupt when accessing MPXY shared memory
->
-> Jassi Brar (3):
->   mailbox: add direct synchronous transmit API
->   mailbox: document direct synchronous transmit
->   mailbox: convert RISC-V SBI MPXY to direct transmit
->
->  Documentation/driver-api/mailbox.rst          | 346 ++++++++++++++-
->  arch/riscv/include/asm/sbi.h                  |  86 +++-
->  arch/riscv/kernel/Makefile                    |   2 +-
->  arch/riscv/kernel/sbi_mpxy.c                  | 344 +++++++++++++++
->  drivers/clk/clk-rpmi.c                        |   3 -
->  drivers/irqchip/irq-riscv-rpmi-sysmsi.c       |   3 -
->  drivers/mailbox/mailbox.c                     | 144 +++++-
->  drivers/mailbox/riscv-sbi-mpxy-mbox.c         | 415 +++---------------
->  .../pmdomain/riscv/riscv-rpmi-device-power.c  |   3 -
->  include/linux/mailbox/riscv-rpmi-message.h    |  17 +-
->  include/linux/mailbox_client.h                |   9 +-
->  include/linux/mailbox_controller.h            |  38 ++
->  12 files changed, 1006 insertions(+), 404 deletions(-)
->  create mode 100644 arch/riscv/kernel/sbi_mpxy.c
->
+The function ap_cpu_clock_probe() calls of_clk_get() to obtain a
+reference to the parent clock for each CPU cluster, but it never
+releases it with clk_put().  The returned clk is used only to read
+the parent's name via __clk_get_name(), and the reference is leaked
+on every successful cluster initialization as well as on the error
+path when devm_clk_hw_register() fails.
 
-Can this series be considered for Linux-7.5 ?
+Rather than adding clk_put() calls, replace the of_clk_get() +
+__clk_get_name() pattern with of_clk_get_parent_name(), which is
+the intended API for this use case and handles the reference
+counting internally.  This matches the pattern already used by the
+sibling drivers clk-cpu.c and clk-corediv.c.
 
-Regards,
-Anup
+Fixes: f756e362d938 ("clk: mvebu: add CPU clock driver for Armada 7K/8K")
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Reviewed-by: Brian Masney <bmasney@redhat.com>
+[Suyuan Wang: rebased on next-20261211, no functional change]
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Brian asked for a version that applies upstream on 29 June, and I have
+not seen one since, so I am sending it. Wentao is still the author.
+
+v4: Rebase on next-20261211. The code change is the same as in v3, so I
+    kept Brian's Reviewed-by.
+v3: Replace incorrect Fixes tag.
+v2: Replace of_clk_get() + __clk_get_name() with of_clk_get_parent_name()
+    as suggested by Brian Masney, instead of adding clk_put() calls.
+
+v3: https://lore.kernel.org/all/20260617014126.1716291-1-vulab@iscas.ac.cn/
+
+Alexander Klimov sent a clk_put() version of the same fix in May:
+https://lore.kernel.org/all/20260526184105.18962-1-grandmaster@al2klimov.de/
+
+Compile tested on arm64 (W=1). I don't have the hardware.
+---
+ drivers/clk/mvebu/ap-cpu-clk.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/clk/mvebu/ap-cpu-clk.c b/drivers/clk/mvebu/ap-cpu-clk.c
+index 467ecbb1a84f..ab7dd2e5ae54 100644
+--- a/drivers/clk/mvebu/ap-cpu-clk.c
++++ b/drivers/clk/mvebu/ap-cpu-clk.c
+@@ -287,7 +287,6 @@ static int ap_cpu_clock_probe(struct platform_device *pdev)
+ 		char *clk_name = "cpu-cluster-0";
+ 		struct clk_init_data init = {};
+ 		const char *parent_name;
+-		struct clk *parent;
+ 		u64 cpu;
+ 
+ 		cpu = of_get_cpu_hwid(dn, 0);
+@@ -303,13 +302,12 @@ static int ap_cpu_clock_probe(struct platform_device *pdev)
+ 		if (ap_cpu_data->hws[cluster_index])
+ 			continue;
+ 
+-		parent = of_clk_get(np, cluster_index);
+-		if (IS_ERR(parent)) {
+-			dev_err(dev, "Could not get the clock parent\n");
++		parent_name = of_clk_get_parent_name(np, cluster_index);
++		if (!parent_name) {
++			dev_err(dev, "Could not get the clock parent name\n");
+ 			of_node_put(dn);
+ 			return -EINVAL;
+ 		}
+-		parent_name =  __clk_get_name(parent);
+ 		clk_name[12] += cluster_index;
+ 		ap_cpu_clk[cluster_index].clk_name =
+ 			ap_cp_unique_name(dev, np->parent, clk_name);
+
+
+
+
