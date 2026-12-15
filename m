@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376435;
-	b=PpOm9lQjM2Ix9JTeF+/Qylc8HvHNR80kjgmS0mrnkASgidAOAQ3EjpO//skIsoWDbvSB
-	 g8I3GZFWWZvW6pWwZ3h+A6mellmLdpiBKvz+leTVy09QphvRwhDuaFAJPVm8rMK2wBhTd
-	 cOLMBABXCKhsZn4PP4SnwZ9HBEH8Mc2Kbk3bZ9wA89OIjuD5FjnZbUY8IvK6Cmscq94Tm
-	 qWM9mt1JP/UzEfCMEvtGy6TRBYJNuoCqm/6WxjKWBWLIz+YpffHiSyCv5sqlJddhGCjA5
-	 zVISUmhMlIY9xc+qZiIYGjntprnL3wkOhAJlSooa5Sz6qbbdAk3g8EVyhNTjJOf+rTA==
+	t=1797378651;
+	b=XHcrcpkF3SlWxHxwyl1efQhhYVEBIjn7ME1SSNwyB0f3D+LS+Rb0zcohCV6ASEpxTMVg
+	 9JWHtX+1TKpbws9D8i3ju6ctPwoLdEKjaBpPst6F/DV6tGrSlU18QdCnYr/6tqnPBn954
+	 ViIWrxcIyIJHsgAnWmLpHNL1DurbcNtc9/p9HDj92V5d/GL2wj8fHCdRBBVrQytjPYeDQ
+	 s7+2iqxXZqPKhHKA+uuaZayfmJpHW/7IbIhlKBUNs+g0SVag+GnxL2Dsu5fjEde8E//8Z
+	 4Ve4CP6qzsxEsfT0uKU7fpF6ayGLCHmjmdQX7Fg6o1hPfwpF6cgYPnTqcsNrUVP0pXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376435;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=w/CBMEfmK2vhCjkFSkM4S+LjU88kFoBZX29EQXfBt8g=;
-	b=zcIoNcyGbZW36xgHp83EoyK+mP94r+tnPFaEu+H3PYn2gCLAGVdM0hrzIlm5xR6K93s9
-	 nF4orEnSEfS0gQQIeQgJ8LNABm5NWQMiK2KA0l9U/UUKwbDcqNxL3U9Q+6fYUEfUuRRw2
-	 UU0xlfMmaCwKk0PpPd8dIiVXW3ugvLwif3Xs2lzdq4CRrA2aaz32aKsxXEnB06Wo4Lga5
-	 tKwRucmjThhNULuJNloKuxDNy3sQQ95B3ni/wujUiieN7ZKTNw2u3PW6Agrrunv9hfPrB
-	 ZcqAGOjVkWHUoe4DBWpvCLimigFTBF9w1Ey/9XBCNqmiFaxDWQDzQH/ohZMFlpVIZpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378651;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=bayGcAu5WaLVhCLKdRTE+JWgsVk760Y37+xav8XnGf8=;
+	b=UA6nZ9mrA5rrI280f7IyHVjKnVgAUTsXAGcd74LcKuCFVsSIwS1DOm/v3sAVaRsGYKan
+	 3Mk7GbpnyKVDoK6fLSb+4Pk/isDk0Z78MEw84697ZjEkn52JE5NTon/OmJixXE2dTnocP
+	 vSxDq/rhAxeBbMFy7l46bhbC+k4rN1532auqxrkHIDHDeTw9/vwxp3FXfWGWlcE8qN5/c
+	 kGeYrgN18q+jGgEFOa9gzkOpbRuNBDfJd4lh/QZcIKzmoYu3MU2kAcbwFn9pWLPM9Lrpp
+	 2nNseOjfT3DSHLC74KNlkx37AgWLbGPtx/KnLeK0NkrZm4bfEI+YK3vHw3B+9w1+xHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8u6feu6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P0dtpX2J;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B10606A31D;
-	Tue, 15 Dec 2026 23:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF77E606A329
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 23:50:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF77E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8u6feu6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D691F00936;
-	Tue, 15 Dec 2026 23:13:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376434;
-	bh=w/CBMEfmK2vhCjkFSkM4S+LjU88kFoBZX29EQXfBt8g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g8u6feu6z6KwWBxL0Y+DdYgJWr4+0sbAp1xSr2W2OVSGPACek+/zRzcgcQZP2mU1H
-	 hLqq7UVtyjEQ4sdpPoRSND/iUu/R2zc+36jYmvOtIQM5c2qyWKaIk5L1ZGXg8BM9Xa
-	 iqIdCx+7PAS9UaEXYG9UxmS2D1df4QoXNO33DEbQOBRsuyY6vPqg2Ad1MvSOiJ56gH
-	 11ZfBxxilShl5Cd9YCUVdpGrvm9iRX90FL5LOgTjMKKJWpSfoeT9AmmeXHhJ5ph8xK
-	 /1DX5WAFyuegI77m6ApB+SGiBxK82ovbJOiOa6V76h2o5M6DXWk+c6rBAzaKN5n0om
-	 DWvkRRL1Xc+rQ==
-Message-ID: <sashiko-outbox-271574@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/7] PCI: meson: add T7 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261215230037.460215-6-tanure@linux.com>
-References: <20261215230037.460215-1-tanure@linux.com>
- <20261215230037.460215-6-tanure@linux.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P0dtpX2J
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a489564e1so965143eec.0
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 15:50:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797378650; x=1797983450; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bayGcAu5WaLVhCLKdRTE+JWgsVk760Y37+xav8XnGf8=;
+        b=P0dtpX2JAdLk/rshtJ6k9FWSshj3PkLqoY/8tFpvaG0JFoGvW7/Y+CQAjLO40kdgzS
+         srJYZnLBHCsLFQ0l08NCRX5bsOBxXJsbC8kVHS2Q9wIfiPTNh6Cl399Poy55EYzA7DpX
+         VyaaWLXdDoWwqntjWqMUdwqrcwNnB5rHo3U6Fl+LbV3x996pb6KbPLGqPbLo8OeYO1QC
+         TMdkwcmYai5RoV3VoO6ei1S7nzEm/lZRYa0ZfeiMHX2Zjy1scRXKz49Z/TcTliHyTWRP
+         bR47oP1uyddTd9lZsU75PuHYsVweyPNW5qIlAVq/794zOUEg1Mi07smj5ZPyP+DCIw/v
+         LJuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797378650; x=1797983450;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bayGcAu5WaLVhCLKdRTE+JWgsVk760Y37+xav8XnGf8=;
+        b=0aMHpF5k10E1MW0xqi9plpiP534XOmLhDRwkmSFcKxYxTokRbPl9Ce3X9j4NfKEj1g
+         xb63SEiPfntAPHudT0rZAUi/BNyfyr1biKj5CngN9L9xnVjPu9BilteIUnXRvcNOOIOp
+         xxwPz/Rh9MTPTlgHExYO9ycPl5w5b8xsiRgYAfGwQw38mbzJoVLKzf7D22PfHeKL0+KO
+         dyrO1yKoGtNq6gieAANywpn6S36I5xr8mUd9rFxqBeF85/Jo75hhcD+sujuDLJlYHCc9
+         XIfznyAaXNiPSlYYyO30Jucks1FtOU2CB4GNPcKyVqBvFjV6w5z5npTuTA59LrSbPBKP
+         kZ/w==
+X-Forwarded-Encrypted: i=1; AL+hErFfgmWoct+Adru+ToZVYlZOH6XyDW6C3wOEDPkfwsIPFoYvnSASfJzGA0lKhXaeHrMik2h8C/k2joc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4nvu+3UlLbOKrdivyxGAa/5D8dBVB9zRKRtN8N7dHBd/EbPIG
+	wr+gfudED5zfVVyY0YNJ1wCuxq/rYQ6XNzZHr9BNcYEyxzCnzqJE9P8dxeFv2w8sroW8Es6OQYI
+	2AR9/Cag6qCBhOg==
+X-Received: from dlbdm31.prod.google.com ([2002:a05:7022:6b9f:b0:1b7:761b:f89a])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701a:ccd4:20b0:1b2:42db:8a1d with SMTP id a92af1059eb24-1b8ee5b7f8cmr329695c88.29.1797378649537;
+ Tue, 15 Dec 2026 15:50:49 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:50:48 GMT
+In-Reply-To: <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -59,115 +77,40 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:13:53 +0000
+Mime-Version: 1.0
+References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com> <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com>
+Message-ID: <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
+Subject: Re: [PATCH v2] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock
+ gate parents
+From: Mo Elbadry <elbadrym@google.com>
+To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Yongbing Chen <yongbingchen@google.com>, 
+	linux-clk@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] PCI: meson: missing DMA_RESTRICTED_POOL check for T7 DMA
-  window
-- [Medium] PCI: meson: missing shutdown callback leaks T7 DMA window
-  across kexec
-- [Low] PCI: meson: incomplete 32-bit DMA window validation before T7
-  SMC32 call
---
+Hi all,
 
-commit 9784d9035b58dfe00e69a43e4f719fdd4425d7e6
-Author: Lucas Tanure <tanure@linux.com>
+Please disregard v1 and v2 of this patch; I am withdrawing it. Sorry
+for the noise, and for sending v2 so quickly after v1.
 
-PCI: meson: add T7 support
+Problems I found after sending:
 
-This commit adds Amlogic T7 support to the Meson PCIe host driver, using
-SMC calls to open a firmware DMA window over the device's reserved memory
-region at probe and close it on removal.
+- The changelog says PCIe and MAC drivers see a 0 Hz rate. I could not
+  find an in-tree consumer that reads the rate of bclk-gate or the
+  mac*clk gates, so that impact statement is not supported and the
+  Fixes: tag is not justified as written.
+- I have not verified the SCU0_CLK_SEL1[22:20] divider (parent and
+  divider table) against the AST2700 datasheet.
+- The devm action added in v2 unregisters the bclk divider while its
+  non-devm child gate is still registered, so v2 is worse than v1 on
+  the unwind path.
 
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/control=
-ler/dwc/pci-meson.c
-> index edf9670783897..eb0fbc9f66ac5 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
+I will only resend if I can confirm the register description with
+Aspeed and show a real consumer. Ryan, if you can confirm what
+SCU0 0x280[22:20] selects on AST2700, that would help.
 
-[ ... ]
-
-> @@ -378,6 +385,39 @@ static const struct dw_pcie_ops dw_pcie_ops =3D {
->  	.start_link =3D meson_pcie_start_link,
->  };
-> =20
-> +static void meson_pcie_t7_close_dma_window(void *data)
-> +{
-> +	struct arm_smccc_res smc;
-> +
-> +	arm_smccc_smc(MESON_T7_SMC_UNPROTECT_MEM, (unsigned long)data,
-> +		      0, 0, 0, 0, 0, 0, &smc);
-> +}
-> +
-> +static int meson_pcie_t7_open_dma_window(struct device *dev)
-> +{
-> +	struct arm_smccc_res smc;
-> +	struct resource res;
-> +	int ret;
-> +
-> +	ret =3D of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "no DMA memory-region\n");
-
-[Severity: Medium]
-Should this check that CONFIG_DMA_RESTRICTED_POOL is enabled and that the
-restricted DMA pool actually attached to dev?
-
-PCI_MESON neither selects nor implies DMA_RESTRICTED_POOL, which defaults
-to n.  When it is disabled, or when of_dma_set_restricted_buffer() fails to
-attach the pool, of_dma_configure() still succeeds and
-of_reserved_mem_region_to_resource() still returns the reserved region.
-
-Probe then succeeds and opens the firmware window while PCIe endpoints DMA
-to general system RAM, where the memory controller drops their transfers.
-Checking IS_ENABLED(CONFIG_DMA_RESTRICTED_POOL) and
-is_swiotlb_for_alloc(dev) (as in drivers/net/wwan/qcom_bam_dmux.c), along
-with selecting or implying DMA_RESTRICTED_POOL in Kconfig, would prevent
-this.
-
-> +
-> +	if (upper_32_bits(res.end))
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "DMA window %pR above 4 GiB\n", &res);
-> +
-> +	arm_smccc_smc(MESON_T7_SMC_PROTECT_MEM_BY_TYPE, MESON_T7_MEM_TYPE_PCIE,
-> +		      res.start, resource_size(&res), 0, 0, 0, 0, &smc);
-
-[Severity: Low]
-Can resource_size(&res) still overflow 32 bits before the SMC32 call?
-
-MESON_T7_SMC_PROTECT_MEM_BY_TYPE (0xb200e023) is an SMC32 call with 32-bit
-arguments.  Because struct resource has an inclusive end, a region spanning
-[0x0, 0xffffffff] passes upper_32_bits(res.end) while resource_size(&res) is
-0x100000000, truncating to 0.
-
-Validating that res.end >=3D res.start and that res.start, res.end, and
-resource_size(&res) all fit in 32 bits avoids passing a truncated range to
-firmware.
-
-> +	if (smc.a0)
-> +		return dev_err_probe(dev, -EIO,
-> +				     "firmware refused DMA window %pR: 0x%lx\n",
-> +				     &res, smc.a0);
-> +
-> +	return devm_add_action_or_reset(dev, meson_pcie_t7_close_dma_window,
-> +					(void *)smc.a1);
-> +}
-
-[Severity: Medium]
-Does relying only on devm_add_action_or_reset() leak the firmware DMA window
-across kexec?
-
-meson_pcie_driver has no .shutdown callback, and platform_shutdown() does
-not run .remove() or devres actions.  Because EL3 firmware state persists
-across kexec, MESON_T7_SMC_UNPROTECT_MEM is never called, which can cause
-the next kernel to fail opening its DMA window.
-
-Also, meson_pcie_t7_close_dma_window() discards smc.a0 without logging a
-warning if firmware refuses to close the window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215230037.4602=
-15-1-tanure@linux.com?part=3D5
+Thanks,
+Mo
