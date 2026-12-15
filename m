@@ -1,92 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797324039;
-	b=qfp0f3G5IPcdLcX48y6FAgxeeYFbSmJSMiGcBfj3m4IE+QqdGrkoBzI8ZTPknuM6oNL+
-	 0dN+otgmxpoC3jxnbcBOne/PrzdgBbZc9yFNm/KwNvB5f7ikp70zZ64gIKsx4HoA7GexS
-	 tqq+Ghnsw5rNsi7/Wqm6Y3IKPf3URufj5yUakF78Vs/ccjxNsp6nt8er699DcPfPwlVTL
-	 ZwehpEc2GPudCdYj6vdCa1Xg4Lr8Ap87KRr7GoJEgN61Oxy/bVSM9fwCVVb6qs41d/a2G
-	 hCgQYXb+SXV6VPFCYA7XV60LIkpzrho59BOe9U8tk/FSAXxPbMp+RcAID7qahiZ8aNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324039;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tX1nG+OvarxHizy7MsyTUjqqe72+8jtMyggNzWWLKeg=;
-	b=s7d3H9Q22BfoJO3g1SjprhJm+K5xuAOnOQCNP4rCc5f4Hut1WIVB8l33ukwjDB0rgV/9
-	 58BE/ONfV/ejtkN0UlPtCfddjU+17yk4ZmuNWKf/2lFaDqzxX1BfDUN6RfAouRmW+cJDy
-	 p5YFQwSRytYolG+MS/T7Z5IJ7JixKhWJpkkQEgNzerkrWo9RvarrFl+FUp3KMLsa0sMND
-	 CjrA5E1X44D3DBPqdB09+9j9U6LwU9f0uuCJjU4mQY8M1Fd+MhZlGGkDhPZR8at3bOGqL
-	 H3E4jrd2IWGUeeSsSNTjqOjdBWzGSNLip9Z0vr9gDjhEQgQN+9SmHVy7qp970SZjdtw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ykVI98Sx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.124
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023124.outbound.protection.outlook.com [52.101.127.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324432;
+	b=ITJ5Zk4patO+IUu9O2HgBlKW2lMno6TnHGYtIgh7x69xn4Iq8//PUvRlglxu2xgBAikJ
+	 QwN6w69lYIIC2YW54BY+CO/9s7bOfNTWigrHb4AqYHObYSP3jNUqLOtB7GxtoapRPuQ7J
+	 jDk8jCCv0aBChm/rQV6N2z+ZKFPcxa30AHRgI7rnEKjrXDoVWdPJ6dxquEr9eH2xU7niW
+	 PuvkCfBRjmdk6HT5g7ZGPyl076YlDM+Jwtq0HC9ljkJ6Ryd6UumdCIitKhskju9k5ENf6
+	 zHQUbw5lZxoVbbB1eN+zKDptFSdcAvSE7tjjRum8haUjkC0qVpOKS+rFNJT6N69TOgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324432;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2IgoYYAQKFOkC8nS9fIiOWyMt1voncKdz/qnpbpFFi8=;
+	b=fn+sf9JfT0IXXLuPc1uYZMaR9MOboekPF5DciS+eXUP1zcCXSSrHoq1IPW066ubYvUex
+	 mEfrd5XK6hL2JzL39aHzGa+KCn7crW63pDmbHX4epCkON9zfX+MVXUwRH8lzzSRoyYtLU
+	 9OHEnF0fIIuij8GuaKuXCY74movpmTlywQ9oCd8aY7nae31L1dEApR6WfJalVAhBnVlQr
+	 H0x4nIVjmUBJ8jeKzHuxGGJY5Zo/ZpKx/MScpcIhIcQbrEP4ngx92Qveidrax8oN4Z5Zv
+	 HJsVLnj60pEorhMD731kxdkzO1JGdSctNgGuLXAKPV0xjcojhzrk6z/6ds5VPEpGXAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DCwktoL7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z6eDKnSo;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C79F606A31D;
-	Tue, 15 Dec 2026 08:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C79F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05628606A32C
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 08:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05628606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ykVI98Sx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t7tEqqLEl5Z3PgPMcUC45vm/Dbl0DdIrka+nAEXjjwEtwoNvm7BMxBzx+BtsEZ1ZRBlmfVQq/e2b+U3arM3Q1FeSVenOGjNnBTE7NnNUFlRJpu1by7mw4N/cAxacrqRpleSgmC0zq+Cb7kIgxU1L7YjJkXriYuVUQX1MpZJjyYQjG4Y1jnlJOANRlEidCdKgBmvBLjQIOBPoSX1dAsOluXDuzGVq7bekeEUC6B07ftvrK6KyRq35EUVWs7TnT2IPMYFtuSP3XsdxYV4KQ+RR3RH0CoT86cLaehB6r7hr1ek0a3UgUY01vMS8HffR2cYIjKusyCUssIwtMSAgLaCJUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tX1nG+OvarxHizy7MsyTUjqqe72+8jtMyggNzWWLKeg=;
- b=avn5ioDfoeFneHc34Y2nLTtiSQz6WQk4vcKVRMVGHdnoxjsX0rVU2bDBAmKZgKo+i2L3rCrP3YkmowIhCdqE5p8fM9NsQnnDTyxzFHPwGmhwWw+5xxD962EKCxKaXkPUcI/yeItTTj9oIw+xtrSPoxIZMovBGBW2ElXhduHPcp7SvWHU5H1Pc+DhCMSt0YoRQjcj0sSSysEnFs6rJwHdY4EbsbxfVZ8osgX9wXk6Urnch6NcNrk78RqP4S0byhal8oBYKlIarwJ9zYECixutE2+yqdx19ygg+A/qiIWwtzHQyf0ji4b+EgkFg8MwQjFhDPzuQt2FBL/hljxzZu8sRg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tX1nG+OvarxHizy7MsyTUjqqe72+8jtMyggNzWWLKeg=;
- b=ykVI98SxfrY4I1jPVJk7JKmmwaROm5fYSNMEfn4WPa2XEe5EOLSe9YPgFCoX7Avv7SSyeYxrs8CcrDv5VT9XiUpYikFVvOeEoS6vhgHKJt1lCm3C7aH/0sFhaxMG5+FVg7Uz5ReDk1ckNVYiqdhBT38yAXolHrkduRR5g8j7LCjPmE6Y4R6ueqcF0xGeSDH1r0/DbnlEVghok+KZp6uWT6RjoNELMeovJIVH+CaMC3yn6KO+mvGmR6dKkOHll9099LXQezxR1sFoafuj5dq0ADpLNDnDlprDluqAJY0YPUm2u2AUclgXrzSjAKoYnIV9xAg6booe8m+55D9Mwqt7tQ==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by KUXPR03MB10526.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 08:40:35 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 08:40:35 +0000
-Message-ID: <e1c93d57-09f6-4fbe-86f8-6a0a753678ca@amlogic.com>
-Date: Tue, 15 Dec 2026 16:40:33 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT v4 08/14] clk: meson: gxbb: Model the PLL pre-divider
- as a divider clock
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
- <sashiko-outbox-260942@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-260942@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI3PR03CA0011.apcprd03.prod.outlook.com
- (2603:1096:4:297::6) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DCwktoL7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z6eDKnSo
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3GJ9S2763117
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 08:47:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2IgoYYAQKFOkC8nS9fIiOWyMt1voncKdz/qnpbpFFi8=; b=DCwktoL7bh2aLF1l
+	MTriAishjF7xDRzQrpmF4+3F7xqDZhLJ6lhSxImzrqGdPtlgjgLvJlwW8WYKy/Y8
+	gJH1UAwqX+D9Jbd5MVHhgcO97sTXky5T7BNq156YVuSCyZo4B4EA40oNDXodUoWG
+	KfACVmOvKvpe6bfeMnYy8ZT5w9iCN/Ybk/9UN2NweSWmP6shnOW0pDO87zKMpgdi
+	O44211en3qAuC0zZnb8gKhOIqlaB0P4rDMIedMJNqk+9J30y+T057BOtu+v4QPk9
+	rK6tOgHPArcRbsIirybUJxkpv6M84YHxJHpq18G/AxcnZKCNTFb0dXLjqQgEOiND
+	okLEjw==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5sa8xm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 08:47:10 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ea8213ca4so4507931cf.1
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 00:47:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797324430; x=1797929230; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2IgoYYAQKFOkC8nS9fIiOWyMt1voncKdz/qnpbpFFi8=;
+        b=Z6eDKnSobwfk1fkNxVALE1MBZ+om1KtBBxHy6vT+W0Q/I5nU/IE0U/wdyij2DHHqYx
+         N7KeMeoaleL3I9r8W0iBiRh5FVFGHpG9W8vfMw+b8yF9FMpz5hIsu8/A5yObmEPCCWil
+         Z+LrTVvidUhOSYzhVJCqu3gDVZWLW4SR+JGa5mQdYDTaBJOE5HpRMEFxe9cCxkmkViY7
+         xAdfCQhnK4CZd1hd41k9i1ubFVhLohnzD/kZNaqsDmdPQ8arldCbBOieiCP2yAVdJy3/
+         xJo5IVfD7jktJ63vjlilIDf01fFjJSsJt49IntpQx1fLbnon7YVs5e1DCmw0qhzKXjh2
+         XK5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324430; x=1797929230;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2IgoYYAQKFOkC8nS9fIiOWyMt1voncKdz/qnpbpFFi8=;
+        b=UPGTo/eEqw/Gp+u0lHVYY6f3YLSKTpi+BzyZIQgfswmDTSPy+z+HtGiUwVE9nILhUR
+         q5Z6MMqBxyZAhsCExHXk2MsQ4wfL7Hd7ATMHvoygx59K1L4PQNO+zGmJPCZX4v3Evehn
+         fzmEbKozNVGtcC/keIdAkfgwqT5AQ8EUqRv5vKbpvjn9oWqNqbm3/tAvdd28NcrVHKWY
+         JDeitSa/FfuJwk7ax1QGnAHQ3TRNr02rB7uoxL6Qdc8Tw0TxL/t7J/RJHkjJmM8g94MG
+         oY8lhOsghqIEW+Q67p8PaTJrz1HMcDja31Kn27QQ5vv5DlqQum/D1LIv0SZlbkaedfDd
+         gtlg==
+X-Forwarded-Encrypted: i=1; AL+hErEXjwoC7l7WgmhVugq1q7jGhynro8NjBOaL66Xy7Sv008o76I4o61Lwlm0PI/LfxhDBPgd2JYt7m5c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aO/gbn53VJ641xIqzdHAjujYuatgUhxg8UiKR8J5UsymT4In5
+	VIkk78CzKcVvCDIeCEt1RIFSCmOVd295TrkTu2WMK5NvxjQ/N9lEz7T5FfCKyQOJCx4lNf2map8
+	vpr3TYRSauX+5+XgP5Cxp0LNGhSR6gZk0EX7iPynplwhauXzTyRPCJtgcLd8T9oyP+RP++Xk=
+X-Gm-Gg: AZFdTZf3z1wn0OLPlntFltXQX0hiYuDackxMiLKJ74r6XbsT3Y3NUh3csnRKjrYIVkL
+	BQ1y8MZa3NwoXht+MuuMQEtRdx6SqJK6jAmbsSei4hdksVmqXgBmJOhvtPgCr3QR+XZ9NkTR/ng
+	inoiCDy3jH/KoE+o43hc/woQVhv//TjaCw/H2p9APpGTDx9sGdXGbBDJ3vRKv59KtH03uiY1Ue3
+	8LFSMZHr4ODLSK4vWTRHNf5h/mywBgnowjOhjt4GHVtTq9trK4DNd9LDGvcMpHvUKf3iEQP9Q6d
+	09tNxer9iTY+g2lDKln3RC0KKGnyymU0rsnjbjhBpIbZ9YOATCXIfblGsKfrqE0ehWBNUqB7x0Q
+	55ycejaKBAZ+Fd0ki+tJwOBBJLGLFQXVivXjgffQ2Mrw3W+rO7bq5Lsbpq/uuQRmYB/yrxmM6jb
+	EsiDLWkQcFHTkHpJ4Y7ZSm08YJ3+vBcLILoyAyQJiOGy5+rKBm6Ja8kr/3DCYW2MWx0U8W7fTbi
+	A==
+X-Received: by 2002:ac8:5a52:0:b0:55e:da8e:db64 with SMTP id d75a77b69052e-55eda8edc4bmr133072411cf.44.1797324430268;
+        Tue, 15 Dec 2026 00:47:10 -0800 (PST)
+X-Received: by 2002:ac8:5a52:0:b0:55e:da8e:db64 with SMTP id d75a77b69052e-55eda8edc4bmr133072111cf.44.1797324429643;
+        Tue, 15 Dec 2026 00:47:09 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm30824655e9.9.2026.12.15.00.47.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:47:08 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 09:46:59 +0100
+Subject: [PATCH 1/2] dt-bindings: clock: qcom: rename the Seca TCSR clock
+ controller compatible
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,193 +118,116 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|KUXPR03MB10526:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b92eb186-7a2e-4375-b783-1ee70a82ff31
-request-id: df5fe4af-fa25-4b55-4b8e-08df5a871625
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|10067099003|261028144727099003|261022105027099003|261026140227099003|261022075727099003|261021123027099003|261009223027099003|4143699003|11063799006|22082099003|56012099006|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	O7O3FtUkHQ/jJ+/SXXjy5tKMAkfBtoKVirlvfF9yfUb4G+gbxZ17R+EaLK3XemCi48vSX8s0FpoAtJlFi6DexstqD2lIrIJFi/APKewdzAaam4QDkH3lLySkKQaipBHQtFbRXCjHCx/ArBDqSEfGLfBUnOxrfU2xrTGUjNXynXKSrThr2WSOvUrTZNC5YvPHX1Gf5C3wgGFjCnXo48SKvZ3CkH+ofiD/WdK43qXYdrG/YavS4bB1/XGUKCtalpS9ltMP6+y9KiG3PrNcJB9Fw7Xe20wrppfGZEO+CVsScOW7SdEug90K5sn9OtLSy2IItlmpCPY6TQd6yXP1jzY6USxrB0uFIMyegJHF27m58Pk48iUsGT3jWyFE8K86tRSPu4VYfX//dGuC9otL8oXmvL6V5zwPNZgATByi2Tylfeab4MuaHt3mWXIRlTq10czv/w8T1pAizaUntC+lTHJA2xxykbKqPHM+dV5ylmGYnxF2aIWjSV/1NtVISUQl8W018gHo9TvX+YvxVJT1zJr5eI4dmmNvoq7sRiaw8zys/inpfN4Hz/Oo8zEyFO0fR01ez2260njYMZ5C3i8y8jdCbTdOFH9JgCilEQk4QtHYlF4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021123027099003)(261009223027099003)(4143699003)(11063799006)(22082099003)(56012099006)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Y2xGL0YwYS8vUTM5OHZpeTNtUEkwK3dpNEkyTFg0WjRqb3FYT0RiSVlPVlVB?=
- =?utf-8?B?TFc2czFmK3F6UHQySWtlbitJVmVsWHF0bkpQMnBUR0g3OVg1aC94cFBCNjIy?=
- =?utf-8?B?amJsT0lUT0owcWxTNy9LTlowS3k2ays0TmhEcTJxWHZDQXJYVllEeTBaNTg4?=
- =?utf-8?B?OEtMZEJ1eEtxcXpwdGE2ODQzRUp5dHIvem1rZU0wZ1Q5N3V4ZFFkbC9Yd1BZ?=
- =?utf-8?B?dEVJcnkraEtjeFRvWFZYbi9rWE40aVF2ZHh4TWNvNnE4cllKWEJkQUtuRlZ5?=
- =?utf-8?B?YkR6TkhPcGQ2dTdsSDNjcUl5WkM5UzRZTWgycmZINnJ6QnZMeXBqSFJmYzZG?=
- =?utf-8?B?ZXFhUUp5dnE0L2RYLzkrNWgzek5xNkFKWXNSZXBaMGZ3VWZUcHhaRGh6QklN?=
- =?utf-8?B?bkp4WmI3WDhLQ0NPY2h0QVBvVy80bjJIcGIxWXZmTmVFTFE5Q3ZQQ0VMSVZZ?=
- =?utf-8?B?TkcvMjJSai9qcWNreXZkbWtubmpYemVjT1h3N3N0QzR4OWxCd3NkWXJQcUxj?=
- =?utf-8?B?aWxZa1BsUmlGcEkzUEwyQUU5QkNEdzB0bXY1K29qTWwybUpOcnE2dnVjUnAy?=
- =?utf-8?B?MTZkWHdISnhYK2ZOcURYZ0lCWE9XTWFrd1QzdytoVHdpeUp3UHRuWWc0Yy9Z?=
- =?utf-8?B?aVBxNE5kcm5IYVgrdmkzNlpXRUxDQkppOXRkYUdDR0c5bWlJUldRaXo4WHkv?=
- =?utf-8?B?MEFVbit0WHZtK1ZuVEIrR3E3ZnZ2emdvOGZZSnFHQ3VGYUZhRjBHRXN2bnU5?=
- =?utf-8?B?T0FYaVRHeFNycWNmM3lDYjlYSmNna0t1SkhYbXBYZVBCN2xXcWovWVp0OUZo?=
- =?utf-8?B?Yk1yM2VWdG15eEU0aWl3MHY5bTFZeXdQRDB4dFVMdzYwVGo4WUNnWnFyUlM5?=
- =?utf-8?B?VURYTFE0aDFZMXo5R2xuaDFLd1dHUjkySXZ2SXEvTGpWWms2L0pLd1JiOVJX?=
- =?utf-8?B?UGMyQ1R2UWZVY0I3emlJYVViVlFYOGptUGREQ1ZmMzFkWHZFam1uNElCUFR6?=
- =?utf-8?B?cUlqMnFmZzlPdi9GWWgraFdZOHlmQUtNR21IeGNoRGdGTC9ZL1YrWmZXc1F6?=
- =?utf-8?B?Q1U1RXpCcXhFYjVVWkFpREpkd29jZExVQklYMFB0VjhwSFRTYVQzcko5NlFY?=
- =?utf-8?B?UGZ2SlhmbTNzVVoxemorMXhKd3lXZVlTd0NEUmRGbHB2Q0lGNE05U3FvaG5m?=
- =?utf-8?B?Qm5LWVZSYkh4WEtlTDBNZ2E0TDF0Q3Z1L29FbC9ZL1RTSGJwZVdGOG9RSkxv?=
- =?utf-8?B?VFo0bGlyYnFwcisvclI4Q1lWQm4zTEN5ZmVtZnhwOFpBa3ErM1BVSXQwbFA3?=
- =?utf-8?B?NTJ2T3VvYVJMdk5sV053MVpobUJONHpBTFVZbjBGZDNPSHJmbDVLREg4YWZ0?=
- =?utf-8?B?azRkcjdLa3hlSkNPaUVoRnRWWVdSNWl5NktieVgrOTE0QTJDZ3ZJekQxdmph?=
- =?utf-8?B?em1ROXdFUTZGQ1JzaWpvVTRKdVhtYUE4RG1sSVduM2Rnc284SGp0TGdiMlJt?=
- =?utf-8?B?SDJMU1pIcmV1WUZORDE0WVFLa2ZMcmxodUhmN1Q5M01hS3dLTTRJazZpenpY?=
- =?utf-8?B?eVlDSU1kNHRBeU0wQnBOL1FycDI2RXg0UmNaWFozK1MrUlV1VjM0RG9zNEhY?=
- =?utf-8?B?ZnBOMm9JOE5WVWlOZE9FbFA2VXVpb3RwdDlubDE5RTVyNTNlVDJaZFJtY01k?=
- =?utf-8?B?VkdNWDVwOG15YkJqa0dPM1lLWmhEN2R0Vk9oamd3WXEyR1Y4UGU4NmUydkl3?=
- =?utf-8?B?NWRMcjJ3L1JZdXkxYWNZa05XU0w4YzVWYzl5SVg2bVE4OVltQnZmemFLVis5?=
- =?utf-8?B?TXp2VFR3ajEzcmVmbHFacVcrRFdOMTJsVC91dDY1MXJtV2oxZDdEVXFsMnhi?=
- =?utf-8?B?WDREYXBpNnAranc3a0IzUFlsQ0llS1hKTStLYWFKaWhlczZkQ29BN2ZEOHNF?=
- =?utf-8?B?MC9LNjhncXRmdGZZQkNQbnhjdTV1U1hMK1FUYjJhS0lwd1NFeUx3akZUekpa?=
- =?utf-8?B?cm9hZ0dOalYvMUFDYVFJOXVvQ1hWeDIrRWNUUXdKQ0s0WU1LNTlxY29UUGZq?=
- =?utf-8?B?eWsyQVZJOTJXWVM5NHpVQ0h1bTlNeEJJYXlRd0JIMjJnTSsvcWZZQmhJZ1Zo?=
- =?utf-8?B?MnBuUnFxbmtKc0ZSbW82OHpYellqRDYramhnOU9EZk11SDBYN2JzTnRnb3pB?=
- =?utf-8?B?bmt6OHV4SjV3S1I2ZE1GUndoc2h2KzFYZy9xMURGbGFzTHdjU2FiZURYdTdI?=
- =?utf-8?B?a1R2MFFhT3VyMCttQWpSM0VIaWxjSHBYNmN6aVFvWFdJekxianE0NUtaak15?=
- =?utf-8?B?THU3VjJqTlh4NllTY3ZBVEVVZGkrQ2Y3ZWI3bGJNYVZaY3BFbEJsdz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: df5fe4af-fa25-4b55-4b8e-08df5a871625
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:40:35.0328
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XA8RYZtACkWl/GEbLprZTyn0LvIYUS8j1tlL7HtzxXxKG3pNO0Nem4f10uFuleUIh9JLpQtyh4jyrrw6ooqcWA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR03MB10526
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-seca-tcsrcc-fix-name-v1-1-a2106e51f378@oss.qualcomm.com>
+References: <20261215-seca-tcsrcc-fix-name-v1-0-a2106e51f378@oss.qualcomm.com>
+In-Reply-To: <20261215-seca-tcsrcc-fix-name-v1-0-a2106e51f378@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Tyler Baker <tyler.baker@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2002;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=eKlvDhiTZLMdMT0z1CkU6SN/cLlgS6fyrnOAzJ4e+44=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIP6JS/poECHMKg2hlE0cIVAYWmAFIkAS7kHat
+ BHzVaFa7saJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayD+iQAKCRAFnS7L/zaE
+ w229EACdAUVQ7yk0QDcel9GVXv3dCEZGdvffx7FDzvrGvS7D5I3mS7VTmt8t7NwKryqjZ9c+bhR
+ RAu9Sqw+zdUOhBX5gLan9fKKlV/wfEaljwqv8bsR6qnPhclx5cMFUrGgo30QyoIekOnzy0KFa7G
+ G+fwjBuaHvRuLQ2KqTG5yLxdpD9Vw9XVsfaJdCGRIRIOKwo0lRED1Rj29JX7hcrEuKTnejQWbJw
+ KLmGf5yzZ2/W1IoGBR3NB1puHhGA9y+/Kj2ssT0qd7XxNs26FceFPg86mrpx/ipEv/NI4iw6+wE
+ Vs9K9AkiCXh4C0zrchCgGVz3JZNWhdNNXdNKD7zR86QnC5Gm8GUbkeoK+LVOpaesAP2YB8cPyya
+ BQuzNX8JFkIhLmo6G0/WqB6vFUgldZD/eKbbok4rlZXGRukR94rUeJwjLvJ8i30fg7e/5b6XNK6
+ jBM3YSLBUFOGQG06niD455xDbotYkK1UufdNe5/XcyzSUIF7durO7l1KFPVzkN8MzvixKZ/D+nn
+ 1LFwXWPf27H8T3Vfhwy7aoDNh5rlZhuFyEQEvqf2t0upp/P551CVCUYamZJIIYZhIdJ9YtmQscX
+ cZRzN34mCKTz59tzf7cSTWpCctAfPGcVEZ72ZR39l2CrklILEGWI1W0uU+ZV19tNSelPXqp8rg+
+ V1Z8QdGz8iPD2eA==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfX2F8HsKenOeF+
+ u3JF6PY018zEFbpNOVLa3++h/k1OotiJZl9b86u7EdvZkJf3POfxwEmMip5QRfgFeUATMHiY+Ka
+ VW8KjAsaojDP9vNNzpuzPWQK9r8A0ZE=
+X-Proofpoint-GUID: 6DPol3TWFtAV3AfvSWohBlDEK8pUFBIG
+X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b20fe8e cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=OnZqSJwk0XpSFAYPfr8A:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: 6DPol3TWFtAV3AfvSWohBlDEK8pUFBIG
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfX/PEwjPG+MRMz
+ +BMwxAdkZHfpP/F6T/6YlDCsAxL2Cx3bLSII+cAldPuB4m8D5pZWz5H+BTxPbucizzPYLRy74FO
+ lUHPHTuDYb18w8IqxfOfNv6mJujMPO5b98Zd/iN4KVbGmB5GDlJvLvx8Emu3MPcFyvbLqiVf7T7
+ N5N+lC2Gdeb4UtX0PDuluNSH+em7A5v8hwVJcXXjVX0WuxFdrc+O16He7zhJztjMGzPaBUGzjZK
+ jGqqfmnliOzw+lfJ3uvGwE46G8+1v95qUf5P9umhRbfZ59Do92IYfQctteA3hMFSnLhvJ909nB8
+ vqobjo6Hrka29gQdt8yWp2LH/OmxHqSVKNj98wbm10hzCcNZGLASBh40SyfsF3QO+6qXMVDog12
+ U0Q325WMDXmV/JuFSTlGBCvV0btOmNhD+sB5T9P8PrP064Y/zpegkt4XO4rmIuY/ogNxUF8XCwo
+ 1TE2UEhmX0NDxriOXCQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150034
 
+The Seca TCSR clock controller uses the qcom,seca-tcsr compatible, which
+on the cousin platform Nord, names the TCSR register block represented
+as a syscon. Seca also has that syscon register range.
 
-On 12/10/2026 7:46 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] clk: meson: gxbb: HDMI pre-dividers use ALLOW_ZERO instead of
->    INVALID_ZERO
-> - [Low] clk: meson: gxbb: redundant duplicate gxl_gp0_prediv clock
->    definition
-> --
->
-> commit 2f11ddcd7b26641826e9e3ffcd54fb53e990dac4
-> Author: Jian Hu <jian.hu@amlogic.com>
->
-> clk: meson: gxbb: Model the PLL pre-divider as a divider clock
->
-> This commit splits the PLL pre-dividers out of the GXBB and GXL PLL DCO
-> definitions into separate regmap divider clocks and converts the GP0 PLL
-> parameter tables to pll_mult_range descriptions.
->
->> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
->> index 2d5128c0bf9e6..69ba06c367f24 100644
->> --- a/drivers/clk/meson/gxbb.c
->> +++ b/drivers/clk/meson/gxbb.c
-> [ ... ]
->
->> @@ -192,6 +210,29 @@ static struct clk_fixed_factor gxbb_hdmi_pll_pre_mult = {
->>        },
->>   };
->>
->> +static struct clk_regmap gxbb_hdmi_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_HDMI_PLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             /* The pre-divider: divide by 1, 48 MHz input */
->> +             .flags  = CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
->> +     },
-> [ ... ]
->
->> +static struct clk_regmap gxl_hdmi_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_HDMI_PLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             /*
->> +              * The pre-divider: divide by 1, 24 MHz input.
->> +              * The same applies to below.
->> +              */
->> +             .flags  = CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
->> +     },
-> [Severity: Medium]
-> Should gxbb_hdmi_prediv and gxl_hdmi_prediv use CLK_DIVIDER_INVALID_ZERO
-> instead of CLK_DIVIDER_ALLOW_ZERO?
->
-> With CLK_DIVIDER_ALLOW_ZERO, _get_div() turns an uninitialized zero
-> pre-divider into a divide-by-1 bypass.  When HHI_HDMI_PLL_CNTL[13:9] reads
-> zero out of reset before the DRM driver programs the HDMI PLL,
-> divider_recalc_rate() reports 48 MHz on GXBB or 24 MHz on GXL instead of
-> 0 Hz, and divider_ro_determine_rate() succeeds instead of returning -EINVAL.
->
-> Before this change, meson_clk_pll_recalc_rate() returned 0 when n == 0,
-> and meson_hdmi_pll_set_params() always programs N = 1 (0x200) rather than
-> 0.  Earlier commit "clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag" in
-> this series added CLK_DIVIDER_INVALID_ZERO for this reset state.
+Rename it to qcom,seca-tcsrcc, the same as qcom,nord-tcsrcc. It has not
+been released yet so there are no users to break.
 
+Fixes: 2606a05944a6 ("dt-bindings: clock: qcom: document the Seca TCSR Clock Controller")
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+ .../bindings/clock/{qcom,seca-tcsr.yaml => qcom,seca-tcsrcc.yaml}   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Yes,  it should be CLK_DIVIDER_INVALID_ZERO.
+diff --git a/Documentation/devicetree/bindings/clock/qcom,seca-tcsr.yaml b/Documentation/devicetree/bindings/clock/qcom,seca-tcsrcc.yaml
+similarity index 90%
+rename from Documentation/devicetree/bindings/clock/qcom,seca-tcsr.yaml
+rename to Documentation/devicetree/bindings/clock/qcom,seca-tcsrcc.yaml
+index c1ba7827cb83c26fb99a3905c287426cba30a4af..55d3db131bee7acc030fa68343862d1ac599b98b 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,seca-tcsr.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,seca-tcsrcc.yaml
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+ %YAML 1.2
+ ---
+-$id: http://devicetree.org/schemas/clock/qcom,seca-tcsr.yaml#
++$id: http://devicetree.org/schemas/clock/qcom,seca-tcsrcc.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+ title: Top Control and Status Register Clock Controller on Qualcomm Seca SoC
+@@ -17,7 +17,7 @@ description: |
+ 
+ properties:
+   compatible:
+-    const: qcom,seca-tcsr
++    const: qcom,seca-tcsrcc
+ 
+   reg:
+     maxItems: 1
+@@ -51,7 +51,7 @@ examples:
+     #include <dt-bindings/clock/qcom,rpmh.h>
+ 
+     clock-controller@f1d7000 {
+-      compatible = "qcom,seca-tcsr";
++      compatible = "qcom,seca-tcsrcc";
+       reg = <0xf1d7000 0xf00c>;
+       clocks = <&rpmhcc RPMH_CXO_CLK>;
+       #clock-cells = <1>;
 
-This is my mistake; I will fix it.
-
-> [ ... ]
->
->> +static struct clk_regmap gxbb_gp0_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_GP0_PLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             .table  = gxbb_gp0_pll_prediv_div_table,
->> +             .flags = CLK_DIVIDER_INVALID_ZERO,
->> +     },
->> +     .hw.init = &(struct clk_init_data){
->> +             .name = "gp0_prediv",
->> +             .ops = &clk_regmap_divider_ops,
->> +             .parent_data = &(const struct clk_parent_data) {
->> +                     .fw_name = "xtal",
->> +             },
->> +             .num_parents = 1,
->> +     },
->> +};
-> [ ... ]
->
->> +static struct clk_regmap gxl_gp0_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_GP0_PLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             .table  = gxbb_gp0_pll_prediv_div_table,
->> +             .flags  = CLK_DIVIDER_INVALID_ZERO,
->> +     },
->> +     .hw.init = &(struct clk_init_data){
->> +             .name = "gp0_prediv",
->> +             .ops = &clk_regmap_divider_ops,
->>                .parent_data = &(const struct clk_parent_data) {
->>                        .fw_name = "xtal",
->>                },
->>                .num_parents = 1,
->>        },
->>   };
-> [Severity: Low]
-> Is gxl_gp0_prediv needed here?  It is identical to gxbb_gp0_prediv, so
-> gxl_gp0_pll_dco and gxl_hw_clks[CLKID_GP0_PREDIV] can share
-> &gxbb_gp0_prediv.hw directly, like gxbb_fixed_prediv and gxbb_sys_prediv.
-
-
-Yes, gxbb_gp0_prediv is enough. Let GXBB and GXL share it.
-
-I will remove gxl_gp0_prediv in v5.
-
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com?part=8
-
---
-
-Jian
+-- 
+2.47.3
 
