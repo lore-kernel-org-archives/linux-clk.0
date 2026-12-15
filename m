@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375648;
-	b=bKGbRir2EYftpeeZJpuhrkvxpUY9PhyjXbXwrGKlbwG/9m+wiEXmGVG71ba/IykVrH/g
-	 bHfp7Ov6L5p4U1RdVdk28i/HbWlN1ox9nE7eyi8e0LNL6Nv4lL8nQWrU21lHeZ1jO3XOV
-	 hI2EAg2HW5eehtK5NIlyFZvApxCutVtj+NCHyLC9RXNEzy51I/HByKOv6kpl2c+7wstB+
-	 AE4owsG4vtg4Prq0L7GepCBAC2LhgVAWPq4rbGKxmCqpvi9aVeD94BizXBs+pb7WMn0u+
-	 PKdWVvhBeQDiOu2stdJ8ITzefXG1DoVDoj5Q6kghtJ1e99I5BWILlL+eaJVZUgdqagg==
+	t=1797375649;
+	b=UTa53/0X35NPobm/QGtanZt1xsZEMp79BZymAjp8FUKs2aL9clhJAa/MZ1a7fIeqPJNk
+	 nZd1xx0MCYkgdBWcHh/jVz1YL46r6B2bRaUQWLn8C4u6q9j1Dzgpc6kLNk+G7B2JugJQP
+	 uOJNyBM7zKFbl4hVNGz2aoVCTUY0c7Luj8aljPc26Jc7piU7melRt51fIlU5vgQBFuAbw
+	 ZwCXmB2ofI0b5ojI8WTQfbDCWQJ8uCVZJOcvI0JryC9ArLUdXijNptf93i6oPx3Wnqfcn
+	 yEiWt37NN9XjTXIftUn8KMbVD2Ij5BYhaZnkTmAt3JEjU+R2jDVFS2uwHDrA+NbYakg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375649;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=M7lyGFl8L2I5Nlzw0vBZoi0BKSD/7fxqP1R48aifxwU=;
-	b=GOWcb4Diih7xUYgcTmx2RK+VH8ZmqDghBVipKrBouZN70rWZszMl3z7ih5/jxOCS4NLe
-	 plVuF2rIuNz0jsdA6VBs/mHPSX10+8wUop8ohuE8qK71hgU1pG9nELiut8WLax/JXtOCv
-	 FueQMptKlwr7ReYSTQXKDlly8SnDVeBhJTUr2WAvVj2WijKhCl5Z+qVUHEkmwn/MHXkng
-	 ByuMHDDRb0XojmYPBYo/1Vsw0xoYkEUmjbXbg3u1qEJD2W8lOni8c3qxwoHGA7qN66oH/
-	 n7U7j4Z+HWM27a5dHs8spkmu1NZrUFBkMJpQyyRKZSQ9T2EWZhlyEWy+YJm2VkDxEHQ==
+	bh=47qeDH69pSG1MWw2GdhMIwzMPgE3ResUhRjW/a9ZJxc=;
+	b=g790Nek/Z6CfjO1LqjDGg9plx73wMtMmGo0IGtrf33ATBzwnGBaPAXnI9rN28eIa1GLn
+	 5goXLjHo4cqlPwjNNJOxEGnG3GQEBK9iCtwssjmZNJfGIFsywjDSx/LLtess/kQroJAwP
+	 r5QyMNHZKQtdqEm74jlSm1I5luWfv9i7qgaptbd4hcK1qUgYF4+6ByGJVbK7vyDfHxfDy
+	 SNh3gJAysDt+85lAZLv5fsNHLnJeIOOf5cdxDvxEp86izl1i0cPVhldu3M1YXpZnVD26B
+	 CE2DfIDn3eLRtr0VuZ4RZu7R8cUUQEmNbn7sz0OYB4wfLQxUu6dn3Xexf7RcX/umBbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25DA606A681
-	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 23:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D25DA606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C37AB606A680
+	for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 23:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C37AB606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so13167845e9.1
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 15:00:47 -0800 (PST)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso8151805e9.1
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 15:00:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797375646; x=1797980446;
+        d=1e100.net; s=20260707; t=1797375647; x=1797980447;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M7lyGFl8L2I5Nlzw0vBZoi0BKSD/7fxqP1R48aifxwU=;
-        b=YCsh6Zou790wZ2zDzOabhbwyOb0L25GCz2Xu2126R8dO+PHWChbVEuLqlOcNhHGFDD
-         KPrLYhmZ0WR4V18IFGI6QoNWMNX5EPQa1NypkXStnpagjNSVS6RaftN6xmdF/DuUTX4l
-         hh/E0020cdraZO8uiWD8Xiwc5ITYeymoxHARNgNoA9SQM3MKSq+lZXH+lTm8Tir6uKOB
-         GAGsI4B7mAFluqTHscL+Kguq69MuwlZXZE+W8SKGWfNMFm1JhCRO31TEoOVb3tbDsM9Y
-         3VpzItM62IuB8Rmsbt4BOZqmuNj48rccsI+RbVl51bGldAyForSpnigUMpBEjduW4cvy
-         PQxQ==
-X-Forwarded-Encrypted: i=1; AL+hErESC8uCGa85iwB8OEmC9+9hP28dNzS0C1PGktX44Io71nvUbUPf4FGI+A0z/ZFp0duefJN6A8OYum0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFeukSYFUbroGpPOFxhtpVb6DYMfyV4V3OqjfUp/5PJE/ERFxyH
-	4MRjqEbTOeTpleEy6p056KlT3CSGpGePkie9CBByrLnnHkHD6k3dKpvq
-X-Gm-Gg: AZFdTZffbpvrsc3OS8X/mGv79aOA98lznziCstrok+ieO4Sc7w7uXo/y5jSFWvi87/M
-	zXHJj2qX9UeRdu4cY0LAhDu2vaQTx+Tv4CQiG+U0HmzW1C603Y55jCO6445Ckutq4p852zFemkR
-	Ja5urLM1R267P27dfbcCmjemd7FiMO4AZNj0lqeJJXs++igNhr6Vsa574jcHGW1u+PlL+/k0hfk
-	hoJbgrPNLVWF2UpbGYK49kY3X+bT3O0D4dLXayGlobHDTWtRH6WPcsbC5dM5ZKa9APC4KB7o6nD
-	InTQg1ZBmEVdCZ3F9rYNir0Qt7rXLa7YTP96s4VDnqJcZUCEei08uGfkrFKirqksu/RNdrdACQD
-	CY1QfDZcJ23gCJWTZhPbNVnSr5eSnuFsNDG2SDLW3csAlYcheYKChaPBxydHTitsgs9yCMpOt9z
-	E4NTh0jvLowo1ss8tVB/wiXF1b9cq7/NRAJIpzeBLZ6HgNZRjy8liJi+eHPAoz+8TF3FTlVq2DF
-	Ho3+n1rFHRW8hSEkCrWFunrb+vS0KFRsonE02MCxyStPJlOMvf2BcOlGTRDX9h61t30yN8NcX3i
-	APLyNdJr5dXujFSVXnx5DRecjLBCg+DDPDYcqn8lqbMq0SzVfe8oXT8tOP1cCIMiBgkTV7Hpfwd
-	7xzvGhjXpv2nRGK97DOBev1ONZg==
-X-Received: by 2002:a05:600c:3496:b0:4bd:8c0a:316c with SMTP id 5b1f17b1804b1-4bd936aa38cmr7370055e9.7.1797375646306;
-        Tue, 15 Dec 2026 15:00:46 -0800 (PST)
+        bh=47qeDH69pSG1MWw2GdhMIwzMPgE3ResUhRjW/a9ZJxc=;
+        b=c6/PHvUDDmQCfMquF7Vc9s3CEKZWMggPsl+5Tx4IsaO4yXXBvd/8DoLHp4P70EJxqS
+         7Jmj2e/npJBXbZnqZIqoFD7mQbhpAizuSi3fxV+ewea50DVBkaCYFyWr52nmQN8qiJS8
+         CCvfIxkeOFk1CjZGffcGn7SRICGpdiuGy9415E/KwFUFPvbit0tgkKInWTCI8JLCjABy
+         T82IL45J1gWgzltfMFGgN+9GVd+wWaMoIoCS88Sb8U2sS+wKNjUZHGTj/jCpWYPoJ3s1
+         Uu04ctV31Si2ykWuyKW0QB1dGDjHe15jmQJDjZ1lNYzo/NJ/L/jqeXhW15tjA7qLVTTV
+         Aw+g==
+X-Forwarded-Encrypted: i=1; AL+hErGXZav/gi8wxIJKmTJvaf3DDmxsEUhQmTns4K/Eh553rxI6gOKxlDDCYwvNqbC9970F2EYk3ghiVjY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXakt3mFfK1kNuwWM/MRhUYSvK4lFzyI32vhTiu9Psm2l1Zbvf
+	6frU7aB+RJa3PxBUGblEw8XK8kuGAN8frdyu4vjdIzn1FYQkIo3TJCRs
+X-Gm-Gg: AZFdTZc63jb1xcXtpiZYZ1HUBViHge1UkjnM41r1XpcYcqnoKljNb1X1DUemajGe9ZV
+	f+7BO0sLV7dGsO8IX7/mraRoSaQEXD+Nddv70uvxTLIf95Nz87ef8thy5jeZff9ZpKvpwZ3nb+O
+	XlpU3Vt8V5SR0SlPZBXsc482o3THk273XJKBmGMDtFlL6bRcZ4PNI0tQkOZZ/6WEusnRCjADjY9
+	sBbFZVPj7i9J6PrcXn8qwP9BrAEFZlSPjuCKVp51xkrDdZe194dG4YqJuC0QIRt7sHYE+nXQhZI
+	1qSnoghzb8l3goYBvgNZPhsOP4RHy6P2f7lX+3Wr8eSO9TItmpKxHyTtEvX9Me8NbTHAB3LcoOr
+	izXercem4jrH2flzvrrgwtzkbiZrlDecPkazmSNqHXNA5SP3fXX/bN94OwGn1IUwyvZ2Z+bkHLn
+	NIBiEmt5pRar+zw/7ENDOvgCwm4LwKr5GcWcf/0Nmu4DFoFqNabtEKdS60moocxqpEKXSlYQa/i
+	kPcJZwmcXfHdtqMsIjgCEf4WzxE7mWOVUcsZS0B7yrR+CQGsnLJUx3sFm1O8tkSDFApf5+IUTQq
+	4r7DVCBjAhI0PGG+gOOmvVDF3K2q12eEb/kI0N301scS83mA0rx3ebcrL3EcXXZKHRHKKqttBbM
+	4KqtdVy9u6lmRhhK9UpMvPyXFdRV8lSAs+WIqac+R79Vu9A==
+X-Received: by 2002:a05:600c:8284:b0:4bd:7f96:5f0d with SMTP id 5b1f17b1804b1-4bd92d3c0e5mr13894195e9.24.1797375647263;
+        Tue, 15 Dec 2026 15:00:47 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:00:45 -0800 (PST)
+        Tue, 15 Dec 2026 15:00:46 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org,
 	linux-clk@vger.kernel.org
-Subject: [PATCH 4/7] dt-bindings: PCI: amlogic,axg-pcie: add T7
-Date: Tue, 15 Dec 2026 23:00:34 +0000
-Message-ID: <20261215230037.460215-5-tanure@linux.com>
+Subject: [PATCH 5/7] PCI: meson: add T7 support
+Date: Tue, 15 Dec 2026 23:00:35 +0000
+Message-ID: <20261215230037.460215-6-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215230037.460215-1-tanure@linux.com>
 References: <20261215230037.460215-1-tanure@linux.com>
@@ -105,67 +105,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On T7 the memory controller blocks DMA from the PCIe controller,
-except into one region that the secure firmware opens for it. All
-device DMA must be bounced through that region, so a T7 node needs a
-restricted DMA pool in memory-region.
+On T7 the memory controller drops all DMA from PCIe devices by default.
+An NVMe drive enumerates, but its first command times out because the
+data it writes to memory never arrives.
+
+The secure firmware can open a window for PCIe DMA over one region
+below 4 GiB. Open it over the restricted DMA pool from the device tree
+at probe, and close it again on remove.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../bindings/pci/amlogic,axg-pcie.yaml        | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/pci/controller/dwc/pci-meson.c | 50 ++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-index d67cb7a850a3..7565371cb83d 100644
---- a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-+++ b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-@@ -15,6 +15,17 @@ description:
- allOf:
-   - $ref: /schemas/pci/pci-host-bridge.yaml#
-   - $ref: /schemas/pci/snps,dw-pcie-common.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: amlogic,t7-pcie
-+    then:
-+      required:
-+        - memory-region
-+    else:
-+      properties:
-+        memory-region: false
+diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+index edf967078389..eb0fbc9f66ac 100644
+--- a/drivers/pci/controller/dwc/pci-meson.c
++++ b/drivers/pci/controller/dwc/pci-meson.c
+@@ -6,11 +6,14 @@
+  * Author: Yue Wang <yue.wang@amlogic.com>
+  */
  
- # We need a select here so we don't match all nodes with 'snps,dw-pcie'
- select:
-@@ -24,6 +35,7 @@ select:
-         enum:
-           - amlogic,axg-pcie
-           - amlogic,g12a-pcie
-+          - amlogic,t7-pcie
-   required:
-     - compatible
++#include <linux/arm-smccc.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/of_reserved_mem.h>
+ #include <linux/pci.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/reset.h>
+ #include <linux/resource.h>
+ #include <linux/types.h>
+@@ -36,6 +39,10 @@
+ #define PCIE_CFG_STATUS17		0x44
+ #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
  
-@@ -33,6 +45,7 @@ properties:
-       - enum:
-           - amlogic,axg-pcie
-           - amlogic,g12a-pcie
-+          - amlogic,t7-pcie
-       - const: snps,dw-pcie
- 
-   reg:
-@@ -84,6 +97,12 @@ properties:
-   power-domains:
-     maxItems: 1
- 
-+  memory-region:
-+    maxItems: 1
-+    description:
-+      restricted-dma-pool region that all device DMA is bounced through. The
-+      memory controller blocks PCIe DMA everywhere else.
++#define MESON_T7_SMC_PROTECT_MEM_BY_TYPE	0xb200e023
++#define MESON_T7_SMC_UNPROTECT_MEM		0xb200e024
++#define MESON_T7_MEM_TYPE_PCIE			0xc
 +
- required:
-   - compatible
-   - reg
+ #define PORT_CLK_RATE			100000000UL
+ #define MAX_PAYLOAD_SIZE		256
+ #define MAX_READ_REQ_SIZE		256
+@@ -378,6 +385,39 @@ static const struct dw_pcie_ops dw_pcie_ops = {
+ 	.start_link = meson_pcie_start_link,
+ };
+ 
++static void meson_pcie_t7_close_dma_window(void *data)
++{
++	struct arm_smccc_res smc;
++
++	arm_smccc_smc(MESON_T7_SMC_UNPROTECT_MEM, (unsigned long)data,
++		      0, 0, 0, 0, 0, 0, &smc);
++}
++
++static int meson_pcie_t7_open_dma_window(struct device *dev)
++{
++	struct arm_smccc_res smc;
++	struct resource res;
++	int ret;
++
++	ret = of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
++	if (ret)
++		return dev_err_probe(dev, ret, "no DMA memory-region\n");
++
++	if (upper_32_bits(res.end))
++		return dev_err_probe(dev, -EINVAL,
++				     "DMA window %pR above 4 GiB\n", &res);
++
++	arm_smccc_smc(MESON_T7_SMC_PROTECT_MEM_BY_TYPE, MESON_T7_MEM_TYPE_PCIE,
++		      res.start, resource_size(&res), 0, 0, 0, 0, &smc);
++	if (smc.a0)
++		return dev_err_probe(dev, -EIO,
++				     "firmware refused DMA window %pR: 0x%lx\n",
++				     &res, smc.a0);
++
++	return devm_add_action_or_reset(dev, meson_pcie_t7_close_dma_window,
++					(void *)smc.a1);
++}
++
+ static int meson_pcie_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -437,6 +477,12 @@ static int meson_pcie_probe(struct platform_device *pdev)
+ 		goto err_phy;
+ 	}
+ 
++	if (device_get_match_data(dev)) {
++		ret = meson_pcie_t7_open_dma_window(dev);
++		if (ret)
++			goto err_phy;
++	}
++
+ 	platform_set_drvdata(pdev, mp);
+ 
+ 	ret = dw_pcie_host_init(&pci->pp);
+@@ -467,6 +513,10 @@ static const struct of_device_id meson_pcie_of_match[] = {
+ 	{
+ 		.compatible = "amlogic,g12a-pcie",
+ 	},
++	{
++		.compatible = "amlogic,t7-pcie",
++		.data = (void *)true,
++	},
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, meson_pcie_of_match);
 -- 
 2.56.1
 
