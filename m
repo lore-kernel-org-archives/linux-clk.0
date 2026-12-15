@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797360140;
-	b=2Ogw0zfSITpWq0vRIT3IK95D2MkvrTzQdYFSCF3M0+J4CtfnqIo2QZD1Myc9r7+A6ME/
-	 BzWF5U9GFMzDicxPJSFpXYr78OBbJ0mYwVBbWuTSm3DbHQ/5UEyBt0/NJh2xbgiz0WO2p
-	 BU+tHfnB5J2KRBTI1+WQKXpMUZqKyzMZO5qVvBVaqDM21xwvq0QKqry8c1Cq9UM9/CyAF
-	 eUMN/iCQs2Z9GC2dT0CPCGOtLe9Czp3mVcEmfPvNPRZv9b+RFm3UjadeTwAO+QT9Yr3MC
-	 hxhmoqGEGL0VgunSx+74n8J01Qd4G46wEq048JEHbJNvrUKS6TYovUz+xwZkO0fjnsQ==
+	t=1797360141;
+	b=L+wB2rONcBMEx3BxOB0LNH4FOwPoqNewHDZ+s84nz4Bnz+bwdWySr7bdvqjkzCkrudWv
+	 CJVJrOn+duQg66BFtUoryAqoqdraNkVAOPhemFtn6VAQlywE+kWynTNYxPIu/lJPMDzXP
+	 2U3IMt9rAL6gcDLtyeahiYNA1QS/qODUE3zz02MH3vHsuKPsZTLP0YQZWuY5W2sPp9S1d
+	 CKfs3xP2D4l8lKP+Rvj1Q+dkkj+D6j09/ROwV7UlxQI/Sauz9aCHfhU7PFZ1rh+TSx8Ex
+	 jrpBNCtNB9pIdwYH2UJzL9KoJZtSITYUJsAMaAPM9h3amOxuJhHfWYsVk/oKyvujFYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360140;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=+/ZORQzMWUFzmAE2TMmAHMqwjOymxWOGolTJwDAm8i4=;
-	b=Iq0uwQAu4/9RmsF6cs45dn61nsmNmsunH73X4xzsY0ZmuolEKi2rvKRLla3g1QbwLLyW
-	 jwnmJbwgyO9REaZ3LC3gLxC5DN54SAXuGJd6JjK+eUDkMRfj6t2YOQMaHfpV/PB/WymS7
-	 Ha3BRKNxQpY1iclCVoGXgjq1EcOC1xL7BgQwA65s9TAZXX8eNrBDjr4PBHHvkvh0nb6ED
-	 642/vOw/REy2ScAD0Bl4ZT7rENP+xUGTXnx9+xkD7rCoupohSDkc88oFtOkDu2nk0qCb9
-	 o/dj+RLW4BKKlxjxtKlrlAFA0NOoLEV/M7FTTHsw7x9wLbJViLzS/BUhLpPTVc9cKag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360141;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	b=wrKi/tN/H8eS9uGgWv5Pgi3iawzxqRgljhvKTNj5M4vJ0ON4GSgvVgGXZkIGysIaSObO
+	 khoi9e45etsKxKHdkT6LyTfPICnWLuOepYpA379ULp8Q2neRmyEPoDAZrxZdqefOulscp
+	 nqPiTGf6naDh0WUnJuh/SvqBaSvV+1OTaSahSIrqlVCKcYFf8Gp2KOwX+adazsu2ymixY
+	 xmj080bgQtae0jlEoua3NX9plVnyJnMlaJ24DI3Dgl86TKBY1lkqiDUHinWcHZvMhjERA
+	 8pkaUVWaNPNx3q7YTvb7CToCNC+PJP5QpCLzUvZWqGTvERlbKs73q8V8WIm7w1hMJaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c91ttYN3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsLvzWgA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0F7606A32C;
-	Tue, 15 Dec 2026 18:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD39606A338;
+	Tue, 15 Dec 2026 18:42:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c91ttYN3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsLvzWgA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797360140;
-	b=baYZl6GzKl+A75ZPiJbNSG2DadSSqRvF2pk/Fy2YG9d8kTSIjJugG+rrdyiML3O+SDoc
-	 PKPxn352ht3O0rnggDGdozOzfz5IkAj5jroKF+wjegg9P0s4h7lONCJveSMzrBE2sZK+F
-	 LC8CjTrzPPqjRaI/wClYN8CMDCQVq5liGrbA3YYV7TAqKFyo1aSK0md7BjFEF6upBhy5b
-	 rB91fED7tPreKDMtykSNYyqurQYO/puNLx25dFJF9z7FxUaKUv51pkBhRKntcSwZyVesh
-	 2Ql1xOftT+TZwN3vZNB+8evMd9wT02MfdeArXoDC4HWi3Zcovp5qCFSbZUxdHybVAbA==
+	t=1797360141;
+	b=hh7ExwIB/GEq7hrENffmnC/sW7P9e6CJcsz8Sfs+t8OxO3MNduw9U8UX52tihwblG3vW
+	 KdgUdVW8emHDepbVyzVuqrB4qIFclvZ6F4OaakXSLaJ4ls5lBR7fFXcbaGfjXwq2H2xEg
+	 wixvW0W1BW9xdVtgHCNqaK5Nr4QZYoQnfm27KJD1o//Avct3bhaXtgGYfJyIba7TcW06P
+	 pEFCA6yBZZCpCypPuNpnJC2q5pXFhBlxSu2ZOGItKW4UP6ezYYAHrbpZrG5z9zadt2BrK
+	 6V3BtiOYgop1ucydV26vKWuqhrJ9Mup75Zru1SovUXTUdiovHJlXGXkspqyH5q2xxEw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797360140;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=+/ZORQzMWUFzmAE2TMmAHMqwjOymxWOGolTJwDAm8i4=;
-	b=RMdWg5yQN1YJl8cR4XFyANArklnp0u/u3SoXarGFPGn3J4Ftirsmjq2ep8unhYPmYPDV
-	 bLTVmaR90zAxJGwskwfTo5jqXpdS5kabiEcYVCSxn8oj7NHhUjEwD3PJYb9fxNeGUE5Qk
-	 EnIvYPjhRQH0y5lmJj69MoktPWEyGKbiyP/i+kNvVajf5iLw2laCN2WJJmv1Ng6E2AzY2
-	 GUsara7F0QVlC/ybm3oWFCeUr/xhuuYSXXLM/H4IcxT0H44La2c4eqh563oDg3Q4VOez6
-	 HZEUzGHrgBUgwVXjCGFse8wn4SazH05kZm7w92W+Hv49ygJmFYK+USYHQLQISrDjDRw==
+	c=relaxed/relaxed; t=1797360141;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	b=Z4di8P+KHWZsSIJ1mpC2VYiBoC2O/JNdt8IuSxhb036NfhGMjQelP9BBPvRD5sHklP2e
+	 hPKSbPiUxhveW3WBrIRbDkfV24w7OymkTlJwsQmxGrlPeIoh5TNRfkLs/H6MkeoYwL8I0
+	 CESnrFE0k4Zs8dQ4x9SpY8ZW/m9OTz8nRy2lI42oOCRs9xuGGZcFbx31HpHHTRSoiIhRl
+	 5ak3TRkgI1BlI3DCBlxLXd/7700/8+V18qSHR12PaVnmRlsB6GpAfqTVnxaLm5yfGSSog
+	 mlMl8vYX7yEcYdpotGEmVFGdpdw53OfT+7oFDk4O1bHHRn/l40qCDBqhWCu/BVP7R5g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 72F101F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id BBA0B1F01565;
 	Tue, 15 Dec 2026 18:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360140;
-	bh=+/ZORQzMWUFzmAE2TMmAHMqwjOymxWOGolTJwDAm8i4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=c91ttYN3tbHvtU+/1iIGM2BTqMjNcMTtTGHe6+rfoJqS0TxzG7dk3h+CzzQIY38cZ
-	 5XQ2T0lAXU30YYaPtCblpWbaRFxKoM9rhzHDSuQAxhzltBUrdE9CTPNEfoBnW9Euwi
-	 mc45SIIo2Wk4T6FtvCTmfKeH8qCLjf2UckR2HoGbcS0wrBG1fh1PveKWPIhjq4T2pD
-	 wGt7Hr55G7uLB33X47L1tsJsTrKP+K/VQiCZmBbqEmgRUH0Y9FnhPpwJ8eccakQJuF
-	 yTUrN/d/uhJcUacolWRX7l1eNlcTf23BEvwXmXuBfFlZAa0bWyL5qsfpO8n0Kc/jZp
-	 yMIWAkBtMCEzQ==
+	s=k20260515; t=1797360141;
+	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=IsLvzWgABQ/u5NK/vdx70TJpqE5H5DmGy+knm6nq+LVWMjQBLrLRyngytClVoq+c2
+	 +1wIQtJQ8ORST6AKYglMVGqR2hFiyk2ZVC7HO/aRo7sAj26/KCqHl7wTNYqXt6E+ux
+	 HVf6HegVe3QFjHM0lUPRsfP6iddRE/b3/tLRPb11z2aKaIuYSEe4MXxiPDmYS41EUL
+	 zgS8nORWLaDWY8XD9WvoaVjoJV0Vv9rQ/3mVHydvMWWTLT85W2eEg3ayKTqLVM5qaM
+	 FrQPXsWzbSAxieELWPe/mZbsTf67Fm8u+LXcRXmKX/6qPT/DKa2OnBfGqJ+3Mnv5bD
+	 CNVcGgw6VFJpw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C57B7542DC;
-	Tue, 15 Dec 2026 18:42:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 48B46542EC;
+	Tue, 15 Dec 2026 18:42:19 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Subject: [PATCH v10 0/5] Add Initial Support For MSM8952, Add General
- Mobile Shamrock
-Date: Tue, 15 Dec 2026 21:41:40 +0300
-Message-Id: <20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org>
+Date: Tue, 15 Dec 2026 21:41:42 +0300
+Subject: [PATCH v10 2/5] dt-bindings: clock: qcom,a53pll: Add MSM8952
+ compatible
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -85,14 +84,9 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33SzWrDMAwH8FcpPs9DUvy5095j7ODYSmtYk5J0Y
- aP03eeUsQbm9Cgh//xH9kVMPGaexMvuIkae85SHvhQITzsRD6Hfs8ypNAQBGfDg5XE6Oq9J5j6
- fc/iQ0+fpNIxnaSCA9pEYNYty+jRyl79u9Nt7qQ95Og/j9+2mGZfur4m0ac4oQQJbRdq6VpN6P
- Ybcf5Sxfv88jHuxwDOtMbONUcGsd7HMUUqMVaxZYYTbWFOw1psuNR2Td20VU38YAjxIpgrGMcW
- IIRqCWMX0CsMHyXTB0GkLVnlPXMfMCiO3jZklGdiUkmtjp+qYXWENbGO2YCFZ5ULkxupUxdwdQ
- 9DbmCtYgxjYsetQ1R/A3zGCBzvzyz8zzMFGbzvj/2HX6/UHId4kLiwDAAA=
-X-Change-ID: 20260909-msm8952-initial-support-60a059c2e15e
+Message-Id: <20261215-msm8952-initial-support-v10-2-47ac8807958b@mainlining.org>
+References: <20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org>
+In-Reply-To: <20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
  Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
@@ -107,147 +101,69 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-clk@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
  linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
  phone-devel@vger.kernel.org, Muzaffer Kadir <muzafferkadir@mainlining.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797360131; l=5759;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797360131; l=1455;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=whNyOWVHlyC+EQhtD1qbrJ15LCe7H91ShWmFDSo8ufo=;
- b=/czWIHihDurxdRsUljDQMpK7H5Z8S/KlPkPR/+WaG16wTysONlfHh2+qg8qTaGW0I3bx6hRZB
- v9CcczVgPQYDHkQk2XzN/mSpqmIS24xmZZy7wUfFn9SBHj6SawsWLzs
+ bh=ZxzVc819a1JakrVgnSnjMRnsK86k0KqpBEnwlvVkoLc=;
+ b=s9coFDSd0tZaHB/dDAcxE0iALcCqzkLBeEwK/v+oVZE5DCUDil3bMu56jnOKrq0nhihtQsgwU
+ m6YWhpXD0plDTwTDHvx3heJv9IofHvho6ejZL7PaWppENo+EBNoVIxC
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
  with auth_id=954
 X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 Reply-To: muzafferkadir@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-MSM8952 is a SoC with 8 core cpu and Adreno 405 gpu.
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-Ported without uart connection. ramoops and usb
-mainly used to debug.
-USB is not enabled in this series because it
-depends on the not yet upstreamed (and not developed by me)
-pmi8950_smbcharger.
+Document the a53pll found on MSM8952.
 
-General Mobile shamrock display panel driver
-is generated using MSM8916's mdss dsi panel
-driver generator and tested with it. I didn't
-include it.
-
-Pinctrl driver was submitted and merged here:
-https://lore.kernel.org/all/20260907-msm8952-pinctrl-v5-0-9a2d8d72ffdb@mainlining.org/
-
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
-Changes in v10:
-- Drop "output-high" from pin definetions (Konrad).
-- Changed usb_phy ref clock from xo_board to rpm xo (Konrad).
-- Changed subject line of device patch as Abel Vesa requested.
-- Link to v9: https://patch.msgid.link/20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org
+ .../devicetree/bindings/clock/qcom,a53pll.yaml     | 25 +++++++++++++---------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-Changes in v9:
-- Drop applied patches
-- Rebased to next-20261201
-- Link to v8: https://patch.msgid.link/20261105-msm8952-initial-support-v8-0-311ae8e8f14b@mainlining.org
+diff --git a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
+index 1eec77e75a0a..4abfaa24bc71 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
+@@ -15,16 +15,21 @@ description:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,ipq5018-a53pll
+-      - qcom,ipq5210-a53pll
+-      - qcom,ipq5332-a53pll
+-      - qcom,ipq6018-a53pll
+-      - qcom,ipq8074-a53pll
+-      - qcom,ipq9574-a73pll
+-      - qcom,msm8226-a7pll
+-      - qcom,msm8916-a53pll
+-      - qcom,msm8939-a53pll
++    oneOf:
++      - enum:
++          - qcom,ipq5018-a53pll
++          - qcom,ipq5210-a53pll
++          - qcom,ipq5332-a53pll
++          - qcom,ipq6018-a53pll
++          - qcom,ipq8074-a53pll
++          - qcom,ipq9574-a73pll
++          - qcom,msm8226-a7pll
++          - qcom,msm8916-a53pll
++          - qcom,msm8939-a53pll
++      - items:
++          - enum:
++              - qcom,msm8952-a53pll
++          - const: qcom,msm8939-a53pll
+ 
+   reg:
+     maxItems: 1
 
-Changes in v8:
-- Change USB ASYNC and USB to USB DP and USB DM on mpm (Konrad).
-- Removed mdss mpm as I saw problems related to it on my last tests.
-- Changed thermals cooling maps from hot point to passive point (sashiko).
-- Added tbu clock to mdp and gpu_iommu. (Konrad and sashiko).
-- Dropped the "assisted-by LLM" from the msm8952.dtsi patch.
-- Link to v7: https://patch.msgid.link/20261030-msm8952-initial-support-v7-0-ad748ace375d@mainlining.org
-
-Changes in v7:
-- Dropped the tsens sensors which was renamed at v6 and l2 sensor.
-- Wired mdss mpm (sashiko).
-- Changed size of master_stats addresses that exist on rpm_msg_ram from
-  0x14 to 0x50 (sashiko).
-- Renamed crypto_dma and usb_dma to cryptobam and usbbam.
-- Changed device dts, si-en led label property to color and function
-  properties and replaced multi-led function from indicator to status.
-- Fixed hexagon_smsm interrupt, also added adsp_smsm.
-- Added opp-tables to sdhci_1 and sdhci_2.
-- Link to v6: https://patch.msgid.link/20261028-msm8952-initial-support-v6-0-e07ddd8bcf4c@mainlining.org
-
-Changes in v6:
-- Use one-per-line in SoC dtsi as Konrad requested.
-- Drop unneeded dr_mode in usb as Konrad requested.
-- Drop 1651200000 from pll_opp_table_c1 as Konrad requested.
-- Added new patches for more msm8952 specific compatibles as Konrad
-  requested.
-- Renamed 'aoss0', 'modem', 'camera' sensors to generic names as Konrad
-  requested.
-- Drop clock-frequency from timer as Konrad requested.
-- Switched passive and hot of cpu0-3-thermal trip types
-- Link to v5: https://patch.msgid.link/20261011-msm8952-initial-support-v5-0-1857074992ec@mainlining.org
-
-Changes in v5:
-- Added opp table for spi and uart.
-- Wired all i2c and spi power-domains
-- Dropped default slope from thermal driver.
-- Link to v4: https://patch.msgid.link/20261006-msm8952-initial-support-v4-0-ecdcc1ac620c@mainlining.org
-
-Changes in v4:
-- Dropped 1651200000 freq on cluster 1 because it depends on speedbin 3
-  and speedbin is not included in this patch series
-- Dropped applied patches
-- Changed mdss_dsi0 power-domain to MDSS_GDSC
-- Reformatted SoC dtsi file
-- Added the remaining reserved-memory entries for not added parts
-- Rename adsp_mem to adsp_fw_mem
-- Drop the "ts-" prefix of touchscreen pinctrl in device dts.
-- Link to v3: https://patch.msgid.link/20260921-msm8952-initial-support-v3-0-b96fd3fe298b@mainlining.org
-
-Changes in v3:
-- Improved GCC driver, also rewrote resets part
-- Rewrote the dt-binding side of gcc
-- Reformatted Device tree files with dt-check-style tool
-- Added reset to sdhci1 and sdhci2
-- Added cx regulator to gcc
-- Added gcc commit messages that it is a derived driver
-- Dropped adsp_mem, renamed lpass_mem to adsp_mem
-- Changed tusb320 interrupt from rising to falling as downstream uses
-- Link to v2: https://patch.msgid.link/20260916-msm8952-initial-support-v2-0-798c2602dde1@mainlining.org
-
-Changes in v2:
-- Changed device dts file as David's and Konrad's suggestions
-- Removed accidental duplicated clock assigments and fixed wrong gcc gp1,gp2
-  and gp3 parent_maps
-- Updated commit messages to make it wrapped at 72 character.
-- Fixed spi1 tlmm node naming
-- Added remaining spi and i2c nodes
-- Wired up mpm
-- Add mmio-sram to rpm_msg_ram
-- Reformatted msm8952.dtsi
-- Removed rpmcc-msm8952 driver entry and replaced it with rpmcc-msm8976
-- Merged sdhci tlmm pins to single nodes, now it is similar to existing SoCs
-- Rebased to latest linux-next, now storage works
-- Removed polling-delay properties from tsens
-- Link to v1: https://lore.kernel.org/r/20260912-msm8952-initial-support-v1-0-0e742578b524@mainlining.org
-
----
-Muzaffer Kadir (5):
-      dt-bindings: sram: qcom,imem: Document MSM8952 compatible
-      dt-bindings: clock: qcom,a53pll: Add MSM8952 compatible
-      dt-bindings: remoteproc: qcom: adsp: Add MSM8952 ADSP compatible
-      arm64: dts: qcom: Add initial support for MSM8952
-      arm64: dts: qcom: msm8952: Add General Mobile Shamrock
-
- .../devicetree/bindings/clock/qcom,a53pll.yaml     |   25 +-
- .../devicetree/bindings/remoteproc/qcom,adsp.yaml  |   33 +-
- .../devicetree/bindings/sram/qcom,imem.yaml        |    1 +
- arch/arm64/boot/dts/qcom/Makefile                  |    1 +
- .../dts/qcom/msm8952-generalmobile-shamrock.dts    |  442 +++
- arch/arm64/boot/dts/qcom/msm8952.dtsi              | 2905 ++++++++++++++++++++
- 6 files changed, 3383 insertions(+), 24 deletions(-)
----
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20260909-msm8952-initial-support-60a059c2e15e
-
-Best regards,
---  
-Muzaffer Kadir <muzafferkadir@mainlining.org>
+-- 
+2.56.1
 
 
