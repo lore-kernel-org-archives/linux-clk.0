@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.63
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.29
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797356327;
-	b=DYVtnuDthCAKygcz/Q4DOUIXtCq4NuqdOVpbArUyAR+J6LQWl5gpysrNXqlmCCuatsgk
-	 9WWPfcaBIKzlxxk+mEgRRuHaD6S1hFDfnFMfdTqjdYXPMBaUIYQpmv8jsvtdfsKMsttc+
-	 Mhha0DVhatBPmAQOLrs40NyaCag1qudv8jjiujVAWU9UTJcUaSSWcis7n0A30p84YOEdT
-	 U3dh15CYItN37G4NRug4Vk9HFfe4V406Ma5R4pBexnkFtBh0819VQ+rZYPe5oA7cf7EBb
-	 0vfAn5UyGVNCmTKT71T3ZFXETMdo6AaJmupqX0POxo8DJH7ajn8cBtomWXBV2eK+kAg==
+	t=1797356323;
+	b=4/d5BiR1717oWNBRi7Ih6UTveWs7FQZt74crSS4rrjU07rRjjG3m9uMykXklstDdfHdd
+	 OaK8TA+wXshEiGqEINQPBRGS1nWeEYAoG84/uCr9rcDTJITGFhcMCIcZZAPihM7ck+hur
+	 0RuERvJf2esEVWPS1daGXSiA2q6nO5hNSAyKTDFMuFHpUaQGdRkuN5uRasHjA1J3KSwoI
+	 4EekuS/th9m4ZkqjZMvgGOKuOg5ZuBkP0OeEnrZ9J8LwIyeGB2qKkgTQ7tn3c2SieJXsu
+	 FxornP488CpUERtxVeKp8Aa48c86W8cxARw68sriocdlt2v6ihmcgdyLJh2as/794Fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356323;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
-	b=qiwD9xiGh28kEqg6PhlS932MlADnggmZnTMEI5bD/O0NJjxNRzHQBgw5mqPdglYqM9/T
-	 80ZWDUtI8TkuX/DFJSoT/z87/sv19P9wzMOIdT/b+o+Z2vbo2WTBvmzt7nQFLO2LN7Oie
-	 hcXmwu5n6mOpCV6d+t4L1yGc7UKsuS+YWrJ4rCbjUpSWfG8jDxpSYnTdanUvRb+IZeYsd
-	 EX5uSMssgmI6QZWO71yV0HutcTALMx3tEsUnJSXPm9sFbCW7/JE9QdAeNzu46xqAtKpzM
-	 pi8lKJtpmL9zSBphWri5Q3rKNDdF5vFQ2t+F8EKoc0Yp7gMARMQJMHSOQEY8JIajJoQ==
+	bh=1DBwgeC5yWNCFHCHveJ+rEE2pVDswsukitP5qYzAayE=;
+	b=huUB91seTqMNm3ILvstiqnxbYy4zoZ3Uaos86ooCEYbyqVTDoeY92LbwZ8pf5XvG5dc1
+	 /BQojIutYpiEdvR6ApDmvuFdtGYPv0eqAcZydHH/Mf/lEpDIGbpLkP1P8ZH7/RrzJIecw
+	 RYvXf0CK/jjowrKqH1mO8bD2ZTEFx/KH/NR3Un8eIdZzkvIO3LNOdG04VXhAiSTwyg0YJ
+	 d1w40RcGESSmwRUDHj4NZC3rjy35veZPFOZF5bEYDU0IfbNoQvUtZTFkffIR7oSu15m7Y
+	 Tvjf6MBba9uGu4e9olezifn/0W54gGLGyCrfxwTsYiUgTiOfG+8nuQ3QegVSSdJK0BQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=dKPBOPth;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.63
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011063.outbound.protection.outlook.com [40.107.130.63])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hQKHjkos;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.29
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013029.outbound.protection.outlook.com [40.107.159.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F20606A6BC;
-	Tue, 15 Dec 2026 17:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F20606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F82D606A32E;
+	Tue, 15 Dec 2026 17:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F82D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=dKPBOPth
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hQKHjkos
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sOCkkoDtqfd57zhd/A9ypfSG8srugrGbRfvjxvTEOlHFC+dqeGXVe+kdCU5QM1GjRU4Kb+2rxrr3LM4LQcTDb8qdOJyQ8/AfZOtDUXn6ks3LpB5vi1Fim1cDxaVJ1RUqhUHTcFboTSBk6QLn442GjXoz1lfIa5NJqca8OY161ZbsImPjVZDck/fAOEDuM+aI7GUH2/ndPoi5GIKfh3qqQ89zoGb5BsQNkEWxwUbizv9yTSMu1qAlSkD5QN8h01vJ8OFTDEfjiDqxZ9mcEo1wEhGaGqVLphKb1tZwMQQjlGFaC+a23tczi1EZkSLA+NjuDdmk8HNVTPkeVoAS6rSQJA==
+ b=rJaWQxJBg5JP2yjK7ZvfgSD42fm4dj+Vw4OcB6Sr9ygisqeZsljp2VYT1Y5GfWxsYJzvfbDNiJkmiOSkryZ9+K4KX9KhpajqlvOtz/coh0V14khTkIOweWqRsFzhY9XhqVQgddNeDRszyXczacODyTBJ3roQUYgxgMCaHLL2gn/Bq6WibOW9ScXH6kApOMZQMQnui05p3Uj/BkexpR/CNIAU1gMKJdqWUrVvfNK9C5pIynLFu2hQVG9p9Z11haF+9OKXCaVaWWMcjdr90f9yxAkyXAOZrDN/jZI4vvGm+qgefDQcEetr0W0yfWL5uBQ19TrVXYXZpithNaKBaetsWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
- b=VVeSjQE90Wo6L9oEGUrh60SIUt9MA0iD/OQvuOV+xK/SSZYAIFVrABS/NTBxPVZiiOIUOEYjhzezHk9QvLWpDQtMConbsE5EA3T7xMvyMqil1TBdYCLciVq7vyMBShGrlmnyjD9/p1yGsXyeZ5unrSTRwpMZUXxSHmZFa4qVZG8jky2okhj+vjyTFERBqyheBEH/8V8J0q4N9Dk7VgSDD8PlBNqRN0UG3qXhFmzztdbigrSOI0LvUbRTqsf3nQY0OoFZBUrK/QAGGiBVkaqq7wjZ3z/Wy36hNKxjJRsHlBb/K8CfFI8nIFPYsryXEove6CPNYGGw5GVedCEIrDUCwg==
+ bh=1DBwgeC5yWNCFHCHveJ+rEE2pVDswsukitP5qYzAayE=;
+ b=PFpgRElnF+BI22UICM9KHhfPf+4nGXis/Kd40OGJtgZZgbxuQCRsUSgFIq8PzK2LBDq8O0QtHsVSEnIclARBwiwybNzhD7/G7SwAp3GLvlGcNbdpJKzNXGfW3KAqCmFXUfSWLcmNN/yZzATzZC8iAKDXmWNFtO8zLnwNoIn4I3DTV48gAgCSkfPmvBPHFDWRVWYG4nlTQ98WkIgIvWDDegw222GlesTISgypUM9kU/3D24dYHgEIyy4rvCMrroIfdPZDM0daLjMXZwXWpP/SPxZQ7wqqS3pID+r0CIIjv9mrrHQCNbhk9HQQ/MDnSsSRHavEbtX186BpfppUc2mBYg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
- b=dKPBOPth9f4qxns8eWOeLuk/oSD5pDhVwijYhUH+A9kV4wmqdUofJRI6pB03eVOjvWSNjKS0TIBXC/zU+UAXJePHj3UEIkVjp1WKJEn8TZ6c+t9uI0/V740bAH8CS0A1kKMxdW0HY3jg6YJpQbSDR0d3HS0Od9wfOqgmRnMOq6FT88vrAY9izV2azDRt4xwjss/E/xWzuqliLUbGPNGYZVOC/UdPNfTwT0rn1zrPQMKAAaXWlfohaJt8arv1vFWl8fAuzl8jWNiblwvFW26vg7KQT61Qou5tnqmpK/rTv2iTL5XfZUBoVyzmJvFBm4u5eptcUnnMOeBXlfZkdV6nEA==
-Received: from DU2PR04CA0224.eurprd04.prod.outlook.com (2603:10a6:10:2b1::19)
- by GVXPR10MB5863.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:7::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.5; Tue, 15 Dec
- 2026 17:38:36 +0000
-Received: from DU2PEPF00028CFF.eurprd03.prod.outlook.com
- (2603:10a6:10:2b1:cafe::61) by DU2PR04CA0224.outlook.office365.com
- (2603:10a6:10:2b1::19) with Microsoft SMTP Server (version=TLS1_3,
+ bh=1DBwgeC5yWNCFHCHveJ+rEE2pVDswsukitP5qYzAayE=;
+ b=hQKHjkosqG6pK1kCpV6iCENIU1Q4Bzkml1BYbh6MLlB5SCoq//58zagEMsoJ3PFpH1Z4Ze6T4IUHMfnQ9AQVFWWkF8zw1rr48uZZQEEFeuF3ea88x32dLZy6IjJQk2MGuKRq9mKcQct6oI9jHx50/X8S/KXq5qGXWrxFTm77/rMx3wibVGrP62g9IuBTkNyf1od1DPDfU66dLY9sRxP4vOjSQknTo5GXPfRPmVAMRh1TJU7jIs+mHLz4uQqGRIhuuXyWznqC2eWth04ndOnNvbDx+NaxflUFGf2BI5a2wANOAVeSFcO0B6vciwEQMPK8SPquF4+FEG4e0RbDz0f9yw==
+Received: from DUZPR01CA0093.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4bb::21) by PA1PR10MB8587.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:102:442::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 17:38:34 +0000
+Received: from DU2PEPF00028D01.eurprd03.prod.outlook.com
+ (2603:10a6:10:4bb:cafe::94) by DUZPR01CA0093.outlook.office365.com
+ (2603:10a6:10:4bb::21) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 17:38:35 +0000
+ 15 Dec 2026 17:38:34 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -81,20 +81,20 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
  designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
  client-ip=164.130.1.60; helo=smtpO365.st.com;
 Received: from smtpO365.st.com (164.130.1.60) by
- DU2PEPF00028CFF.mail.protection.outlook.com (10.167.242.183) with Microsoft
+ DU2PEPF00028D01.mail.protection.outlook.com (10.167.242.185) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:35 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:34 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
  (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:40:08 +0100
+ 2026 18:40:07 +0100
 Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:38:34 +0100
+ 2026 18:38:30 +0100
 From: Olivier Moysan <olivier.moysan@foss.st.com>
-Date: Tue, 15 Dec 2026 18:38:14 +0100
-Subject: [PATCH v3 09/12] iio: adc: stm32-mdf: add external timer trigger
+Date: Tue, 15 Dec 2026 18:38:09 +0100
+Subject: [PATCH v3 04/12] iio: adc: stm32-mdf: add serial interfaces
  support
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -107,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-upstream_mdf_v2-v3-9-62589170d6fd@foss.st.com>
+Message-ID: <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 In-Reply-To: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
@@ -133,279 +133,523 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028CFF:EE_|GVXPR10MB5863:EE_
-X-MS-Office365-Filtering-Correlation-Id: f525790e-6918-47b7-067b-08df5ad23efc
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D01:EE_|PA1PR10MB8587:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0b1d12de-a560-41ba-6a43-08df5ad23e10
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|376014|7416014|36860700016|1800799024|11063799006|6133799003|261009223027099003|921020|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261021123027099003|261102123227099003|261021121427099003|261026140227099003|261022075727099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|7416014|376014|36860700016|11063799006|56012099006|261009223027099003|261009221227099003|6133799003|3023799007|921020|22082099003|18002099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261102130727099003|261021121427099003|261021135927099003|261022105027099003|261022075727099003|261021123027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	TIdg303pT4WScwxXFeq2haXzv1TH9yk+U+p+no6wPP/D9SrcNBmWCHG1/WFDK27Wov+hwyRJPVb0+ncgZ5Sv4szIJPQbir64UJjWuMIgN8tZ7Gm4AcQv6rTPFdV3WSso1OPoVL0jFV1+x/wUQazX7yqyb1JxNrTsr27x2Dzne8czQh7qPGmmzwVJx+xAIQ+xPCq410RSqRPwiLViVNsBunZjq0eHjMrwct33Js4Ag3RnWGlvwzL5nw4e8MwW1TqGhdfiXvtS52VNyluF2diyOGCmM52cG2IXSoKI8OhkCIFHFghgJTdp+N7RfQRw6OasJ/i8WrTauBCr2vQETNMypzHEJtO3XWhe5R0ytg8wk/vwKeBuNF8Htv+npt0j8ELmQmUOH2Cg6hVc52m0jtgOX3hD5dm1ZobTVoGcogP5kl8tiSEi6onpHArPkLXm7/d7uRJPC6JUiJ7txtt/gypP8Mm732sBJnQfj+EcYggwlr7kxbkvbwBgMtdZXbWGfDivyjPsyk9QEs3VBgyfDLHp8z/awf7jmwp8FfIMSz+CUkUDEJVXOMWYFJaEf2lJ2iT1sqsPSwhR+JbI5eVcyVBb3G7YdmqqdaQFzjAbqSqEkV1TjyMlxQNMyYxBygN8IUbEkM0iUuJQmn5oTecVrAkZzL2wi6SAkJMBNbQBjM/C3rxtYG5rUKhpoEkUbDw94q/KlrEsCUvK79sJaSV4FNL93M9K5nJHZ9//uT+r0cRYcaMqvULx8N4YP49d1XsayPzI
+	mTTdMJ1SEYYvLh7+d4Bl7/Q5woN40iBhNaPn4Ryp2o8BQJuMj1PAVmZZk/28OVIvyQucAsKECo5pr+w3m+WLWytCJQU5loyPbLn2IixXMhCIzL7OIBecCwGXpg6IFWH+mHZtRuqwIZvNhGij+Va61fZU+J3NRDqa3VoRvtBUDt/NZvMgPraJATqj8yEIBHyt9lQ73NNFeRryN0PqSLpik4M4QMkwOveXMSuRG8N9dAcR9KfkT3cXDJjP3nzQnn3GCfBl57XWTYOeBaVJrYnXK2xYrggYcorkKvUfazH8k6dk+JGN1/8QNBImCXiTiAyhhCiLg9fwmuGDEjP5eTUS+YHlEMzmWd5SSKbkOhFVDkZgNatp7DAveQucISmdqfER3lSo3YXHBeUpuZrn78tuEZYKs4MRRUMkUxcrMIGCR7atl1zyESjzBJfmOAYPYbC8yCu3ePpj5YJhAlxeL3Wh8a0yfhjAW00FRlMJU0HBW+VYofB4m7bbXn6MbQAw/UwQEypvXEdyrDvs9wim95vaL88u0abQTA2MGvyC3wtGn96kxzDbulZzNR8hobxurk3uPNq61dWRFemt25e0NIFwr5SuGeIiuUj7S4GiBCn//9i6csjnFBmarVe/1vaXUtYvmlhokj+J+XEjZK49Z2BjoYrU3/KYlMppOy7mCfOYN4KW0lte7SzxqHsTzkoQBzTrFmDBkB7Pk0FOOVfXrULdAz/Yr76sL34bTyV9y/uE4pJrkZ7GIPFRoIVFqScqDrD7
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(7416014)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(921020)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(7416014)(376014)(36860700016)(11063799006)(56012099006)(261009223027099003)(261009221227099003)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261102130727099003)(261021121427099003)(261021135927099003)(261022105027099003)(261022075727099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	WsmAXNzFtCXDJZFvhry1ales9favRaniqiJ9f9EQWFlYUAMR5DcQBF6SCWBi31W3ybAIyZ5wd/yZmcIHpgGUh5vw+Qwr1No4Ld2wRzXvzXJqhUNeZNRtjFRp5lu+OuqIowqPmqpBgBEcZRONaON7PJNIKuNZh7/5G7J89HPsjy3oO3EEN2weaHJSXdaDipicwQywjQj4KXSdhZJ9ou7smRpXxFEhN0PIOu71pg4dWa3mtns2e020j0iBMkX+2GtrGslMHxJy5JUf45IIvGaGt/tkHK8pbucr+7t6GfQDST9Wo/0YRHkD7D9RaSm0jVhdjBzb4SqXB+bOrmkIRTAOEc6hQYHKFQMJyFvKgOqXOBd5re/B8OT8HIB81KW/1+Fd0p9zJHfdW7HRrmS189tapPnTVNN8FhyQL8wCylmOsXc12Vww4G9l0SsW/hRITNPX
+	XywtBg9vqYyEXSrsB/ruj+j2BXQdgbTY5ZQYz3xHQZTrRFVfHo/xRNW8aRe7oUMK4GqFiU45bvCxtu0TQ7Q7EP/dSqnwQAN5+0wGLBFEqKa9AUnOfsgEHpDOJk5FApi98fuVFcjrtzrz9u8gEENhWdkQt/hQ7CLgDdGHt8HOMi3iBzovDyzl1RsvUhTYUNynAyTgAcotnWi0G2ZE57ci/BvQpTm3O3DcFsQ+YpTYjJr9R7SVSEfzfXQPjXwQBscD7jA2UyMu4Nu/sIY4aUp8+OzqXmtrj1p0UFjD1TNmwpc8tcJs0YKIy00kt2Nd90kVRMFAXiuesWtX6CyPwN6Cy2bMisiGUEL3HElYpCRcNV7WRGzo3B0HhjksdoJxf/FoSddjVz5VB79t9FfngRxCuUPfXmGIlzQHKeD1YZMdVTCFfy94PIdWCkKGxfwllkuA
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:35.5242
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:34.0001
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f525790e-6918-47b7-067b-08df5ad23efc
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0b1d12de-a560-41ba-6a43-08df5ad23e10
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DU2PEPF00028CFF.eurprd03.prod.outlook.com
+	DU2PEPF00028D01.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB5863
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB8587
 
-Introduce the STM32 timer and low-power timer trigger source definitions
-and lookup table. Add the IIO trigger validation hook and filter trigger
-source and polarity programming.
+The MDF serial interfaces receive the bitstreams from external sigma delta
+modulators supporting SPI and Manchester protocols.
+
+Select an external serial clock or an MDF CCK output, validate the clock
+requirements of each mode and program the serial interface.
+Expose reference-counted start and stop helpers so that multiple filters
+can share an interface.
 
 Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
 ---
- drivers/iio/adc/stm32-mdf-adc.c | 142 +++++++++++++++++++++++++++++++++++++---
- 1 file changed, 134 insertions(+), 8 deletions(-)
+ drivers/iio/adc/Makefile           |   2 +-
+ drivers/iio/adc/stm32-mdf-core.c   |  50 ++++++--
+ drivers/iio/adc/stm32-mdf-serial.c | 240 +++++++++++++++++++++++++++++++++++++
+ drivers/iio/adc/stm32-mdf.h        |  46 +++++++
+ 4 files changed, 329 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-index ef672e0d797b..5add4ae8edf2 100644
---- a/drivers/iio/adc/stm32-mdf-adc.c
-+++ b/drivers/iio/adc/stm32-mdf-adc.c
-@@ -20,6 +20,9 @@
- #include <linux/iio/iio.h>
- #include <linux/iio/kfifo_buf.h>
- #include <linux/iio/sysfs.h>
-+#include <linux/iio/timer/stm32-lptim-trigger.h>
-+#include <linux/iio/timer/stm32-timer-trigger.h>
-+#include <linux/iio/trigger.h>
- #include <linux/int_log.h>
- #include <linux/interrupt.h>
- #include <linux/jiffies.h>
-@@ -181,6 +184,43 @@ enum stm32_trig_type {
- 	STM32_MDF_TRGSRC_NB,
- };
+diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
+index d5fc809c33ca..811ef85a88fb 100644
+--- a/drivers/iio/adc/Makefile
++++ b/drivers/iio/adc/Makefile
+@@ -147,7 +147,7 @@ obj-$(CONFIG_STM32_ADC) += stm32-adc.o
+ obj-$(CONFIG_STM32_DFSDM_ADC) += stm32-dfsdm-adc.o
+ obj-$(CONFIG_STM32_DFSDM_CORE) += stm32-dfsdm-core.o
+ obj-$(CONFIG_STM32_MDF_CORE) += stm32-mdf.o
+-stm32-mdf-y := stm32-mdf-core.o
++stm32-mdf-y := stm32-mdf-core.o stm32-mdf-serial.o
+ obj-$(CONFIG_STMPE_ADC) += stmpe-adc.o
+ obj-$(CONFIG_SUN20I_GPADC) += sun20i-gpadc-iio.o
+ obj-$(CONFIG_SUN4I_GPADC) += sun4i-gpadc-iio.o
+diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
+index 766ed5780c40..19d93e44634f 100644
+--- a/drivers/iio/adc/stm32-mdf-core.c
++++ b/drivers/iio/adc/stm32-mdf-core.c
+@@ -516,6 +516,7 @@ static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
+ 	int index = 0, ret, clk_id;
+ 	struct clk_hw *mdf_hw[] = { &clk_cck0.hw, &clk_cck1.hw };
+ 	struct clk_cckx_gate *gate;
++	struct stm32_mdf_sitf *sitf;
  
-+enum stm32_trig_sens {
-+	STM32_MDF_TRGSENS_RISING_EDGE,
-+	STM32_MDF_TRGSENS_FALLING_EDGE,
-+};
-+
-+enum stm32_trig_src {
-+	STM32_MDF_TRGSRC_TIM1_TRGO2 = 0x2,
-+	STM32_MDF_TRGSRC_TIM8_TRGO2,
-+	STM32_MDF_TRGSRC_TIM20_TRGO2,
-+	STM32_MDF_TRGSRC_TIM16_OC1,
-+	STM32_MDF_TRGSRC_TIM6_TRGO,
-+	STM32_MDF_TRGSRC_TIM7_TRGO,
-+	STM32_MDF_TRGSRC_EXTI11,
-+	STM32_MDF_TRGSRC_EXTI15,
-+	STM32_MDF_TRGSRC_LPTIM1_CH1,
-+	STM32_MDF_TRGSRC_LPTIM2_CH1,
-+	STM32_MDF_TRGSRC_LPTIM3_CH1,
-+};
-+
-+struct stm32_mdf_ext_trig_src {
-+	const char *name;
-+	unsigned int trgsrc;
-+};
-+
-+static const struct stm32_mdf_ext_trig_src stm32_mdf_trigs[] = {
-+	{ TIM1_TRGO2, STM32_MDF_TRGSRC_TIM1_TRGO2 },
-+	{ TIM8_TRGO2, STM32_MDF_TRGSRC_TIM8_TRGO2 },
-+	{ TIM20_TRGO2, STM32_MDF_TRGSRC_TIM20_TRGO2 },
-+	{ TIM16_OC1, STM32_MDF_TRGSRC_TIM16_OC1 },
-+	{ TIM6_TRGO, STM32_MDF_TRGSRC_TIM6_TRGO },
-+	{ TIM7_TRGO, STM32_MDF_TRGSRC_TIM7_TRGO },
-+	{ LPTIM1_CH1, STM32_MDF_TRGSRC_LPTIM1_CH1 },
-+	{ LPTIM2_CH1, STM32_MDF_TRGSRC_LPTIM2_CH1 },
-+	{ LPTIM3_CH1, STM32_MDF_TRGSRC_LPTIM3_CH1 },
-+	{},
-+};
-+
- static const unsigned int stm32_mdf_hpf_cutoff_ratio[] = {
- 	625, 1250, 2500, 9500
- };
-@@ -408,9 +448,84 @@ static void stm32_mdf_adc_stop_filter(struct stm32_mdf_adc *adc)
- 			stm32_mdf_adc_stop_filter(adc_inter);
- }
+ 	clk_cck.hw.init = CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_data, &clk_cck_ops, 0);
+ 	clk_cck0.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_cckx_gate_ops,
+@@ -529,15 +530,16 @@ static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to register clk_cck");
  
-+static int stm32_mdf_adc_get_trig(struct iio_dev *indio_dev, struct iio_trigger *trig)
-+{
-+	int i;
-+
-+	/* lookup triggers registered by stm32 timer trigger driver */
-+	for (i = 0; stm32_mdf_trigs[i].name; i++) {
-+		/**
-+		 * Checking both stm32 timer trigger type and trig name should be safe against
-+		 * arbitrary trigger names.
-+		 */
-+		if ((is_stm32_timer_trigger(trig) || is_stm32_lptim_trigger(trig)) &&
-+		    !strcmp(stm32_mdf_trigs[i].name, trig->name)) {
-+			dev_dbg(&indio_dev->dev, "Trigger [%d] found\n", i);
-+			return stm32_mdf_trigs[i].trgsrc;
-+		}
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int stm32_mdf_adc_validate_trigger(struct iio_dev *indio_dev, struct iio_trigger *trig)
-+{
-+	int ret;
-+
-+	ret = stm32_mdf_adc_get_trig(indio_dev, trig);
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static int stm32_mdf_adc_filter_write_trig(struct stm32_mdf_adc *adc, u32 val)
-+{
-+	return regmap_update_bits(adc->regmap, MDF_DFLTCR_REG,
-+				  MDF_DFLTCR_TRGSRC_MASK | MDF_DFLTCR_TRGSENS, val);
-+}
-+
-+static int stm32_mdf_adc_filter_set_trig(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev), *adc_inter;
-+	struct iio_trigger *trig = indio_dev->trig;
-+	u32 trgsrc = STM32_MDF_TRGSRC_TRGO;
-+	u32 val;
-+	int ret;
-+
-+	if (trig) {
-+		ret = stm32_mdf_adc_get_trig(indio_dev, trig);
-+		if (ret < 0)
-+			return ret;
-+		trgsrc = ret;
-+	}
-+
-+	dev_dbg(adc->dev, "Set trigger source [%d] on filter [%d]\n", trgsrc, adc->fl_id);
-+	val = FIELD_PREP(MDF_DFLTCR_TRGSRC_MASK, trgsrc) |
-+	      FIELD_PREP(MDF_DFLTCR_TRGSENS, STM32_MDF_TRGSENS_RISING_EDGE);
-+
-+	if (MDF_IS_FILTER0(adc))
-+		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry) {
-+			ret = stm32_mdf_adc_filter_write_trig(adc_inter, val);
-+			if (ret)
-+				return ret;
-+		}
-+
-+	return stm32_mdf_adc_filter_write_trig(adc, val);
-+}
-+
-+static void stm32_mdf_adc_filter_clear_trig(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev), *adc_inter;
-+
-+	stm32_mdf_adc_filter_write_trig(adc, 0);
-+	if (MDF_IS_FILTER0(adc))
-+		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry)
-+			stm32_mdf_adc_filter_write_trig(adc_inter, 0);
-+}
-+
- static int stm32_mdf_adc_filter_set_mode(struct stm32_mdf_adc *adc, bool cont)
- {
- 	struct stm32_mdf_adc *adc_inter;
-+	struct iio_dev *indio_dev = dev_get_drvdata(adc->dev);
-+	struct iio_trigger *trig = indio_dev->trig;
- 	u32 mode;
- 	int ret;
+-	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK), GFP_KERNEL);
++	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK + priv->mdf.nbf),
++				GFP_KERNEL);
+ 	if (!clk_data)
+ 		return -ENOMEM;
  
-@@ -422,7 +537,7 @@ static int stm32_mdf_adc_filter_set_mode(struct stm32_mdf_adc *adc, bool cont)
- 		}
+ 	/*
+-	 * Set num to max number of clock. This allows any clocks indice below maximum in
+-	 * of_clk_hw_onecell_get, whatever the actual number of providers.
++	 * CCKx use fixed IDs 0 and 1, followed by one mux per SITF. IDs of unregistered clocks are
++	 * allowed in of_clk_hw_onecell_get.
+ 	 */
+-	clk_data->num = STM32_MDF_MAX_CCK;
++	clk_data->num = STM32_MDF_MAX_CCK + priv->mdf.nbf;
+ 
+ 	of_property_for_each_string(node, "clock-output-names", prop, clk_name) {
+ 		if (index >= STM32_MDF_MAX_CCK) {
+@@ -570,6 +572,8 @@ static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
+ 		index++;
  	}
  
--	if (adc->synced || MDF_IS_INTERLEAVED_FILT(adc)) {
-+	if (adc->synced || MDF_IS_INTERLEAVED_FILT(adc) || trig) {
- 		if (cont)
- 			mode = STM32_MDF_ACQ_MODE_SYNC_CONT;
- 		else
-@@ -787,7 +902,7 @@ static void stm32_mdf_adc_stop_mdf(struct iio_dev *indio_dev)
- 	clk_disable_unprepare(adc->sitf->sck);
- }
- 
--static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev)
-+static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev, bool external_trigger)
- {
- 	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
- 	int ret;
-@@ -800,7 +915,7 @@ static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev)
- 	if (ret < 0)
- 		goto stop_filter;
- 
--	if (adc->trgo && !adc->resume_trgo) {
-+	if (!external_trigger && adc->trgo && !adc->resume_trgo) {
- 		ret = stm32_mdf_core_trigger(adc->mdf);
- 		if (ret < 0)
- 			goto stop_filter;
-@@ -982,15 +1097,20 @@ static int stm32_mdf_adc_postenable(struct iio_dev *indio_dev)
- 		goto err_irq;
- 	}
- 
--	ret = stm32_mdf_adc_start_conv(indio_dev);
-+	ret = stm32_mdf_adc_filter_set_trig(indio_dev);
-+	if (ret < 0)
-+		goto err_trig;
-+
-+	ret = stm32_mdf_adc_start_conv(indio_dev, !!indio_dev->trig);
++	list_for_each_entry(sitf, &priv->mdf.sitf_list, entry)
++		clk_data->hws[STM32_MDF_MAX_CCK + sitf->id] = &sitf->mux;
+ 	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
  	if (ret) {
- 		dev_err(&indio_dev->dev, "Can't start conversion\n");
--		goto err_conv;
-+		goto err_trig;
+ 		dev_err(dev, "Failed to add %s clock provider: %d\n",
+@@ -577,6 +581,12 @@ static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
+ 		return ret;
  	}
  
- 	return 0;
- 
--err_conv:
-+err_trig:
-+	stm32_mdf_adc_filter_clear_trig(indio_dev);
- 	stm32_mdf_adc_dma_stop(indio_dev);
- err_irq:
- 	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
-@@ -1014,6 +1134,8 @@ static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
- 
- 	stm32_mdf_adc_stop_conv(indio_dev);
- 
-+	stm32_mdf_adc_filter_clear_trig(indio_dev);
++	/* The SITF mux parents are selected by the provider assigned clocks. */
++	list_for_each_entry(sitf, &priv->mdf.sitf_list, entry)
++		if (!clk_hw_get_parent(&sitf->mux))
++			return dev_err_probe(dev, -EINVAL, "Missing CCKx clock for SITF%u\n",
++					     sitf->id);
 +
- 	stm32_mdf_adc_dma_stop(indio_dev);
+ 	/* Configure CKGCR register */
+ 	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
+ 				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
+@@ -733,16 +743,22 @@ static int stm32_mdf_core_probe(struct platform_device *pdev)
+ 		return ret;
  
- 	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
-@@ -1225,7 +1347,7 @@ static int stm32_mdf_adc_single_conv(struct iio_dev *indio_dev,
- 	/* Force trgo as a workaround for STM32_MDF_ACQ_MODE_ASYNC_SINGLE_SHOT mode */
- 	adc->trgo = true;
+ 	priv->kclk_rate_hz = clk_get_rate(priv->kclk);
+-	ret = stm32_mdf_core_register_clock_provider(pdev, priv);
+-	if (ret)
+-		return ret;
  
--	ret = stm32_mdf_adc_start_conv(indio_dev);
-+	ret = stm32_mdf_adc_start_conv(indio_dev, false);
- 	if (ret < 0) {
- 		regmap_update_bits(adc->regmap, MDF_DFLTIER_REG, MDF_DFLTIER_FTHIE_MASK, 0);
- 		goto err_conv;
-@@ -1399,6 +1521,7 @@ static const struct iio_info stm32_mdf_info_adc = {
- 	.write_raw = stm32_mdf_adc_write_raw,
- 	.read_raw = stm32_mdf_adc_read_raw,
- 	.read_label = stm32_mdf_adc_read_label,
-+	.validate_trigger = stm32_mdf_adc_validate_trigger,
- };
+ 	ret = stm32_mdf_core_configure_interleave(priv);
+ 	if (ret)
+ 		return ret;
  
- static irqreturn_t stm32_mdf_irq(int irq, void *arg)
-@@ -1532,6 +1655,9 @@ static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
- 		return dev_err_probe(dev, ret, "Buffer setup failed\n");
- 	}
++	INIT_LIST_HEAD(&priv->mdf.sitf_list);
+ 	INIT_LIST_HEAD(&priv->mdf.filter_list);
  
-+	/* lptimer/timer hardware triggers */
-+	indio_dev->modes |= INDIO_HARDWARE_TRIGGERED;
++	ret = stm32_mdf_sitf_init(dev, &priv->mdf);
++	if (ret)
++		return ret;
 +
++	ret = stm32_mdf_core_register_clock_provider(pdev, priv);
++	if (ret)
++		return ret;
++
+ 	platform_set_drvdata(pdev, &priv->mdf);
+ 
+ 	pm_runtime_get_noresume(dev);
+@@ -780,6 +796,7 @@ static int stm32_mdf_core_suspend(struct device *dev)
+ {
+ 	struct stm32_mdf *mdf = dev_get_drvdata(dev);
+ 	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
++	struct stm32_mdf_sitf *sitf;
+ 	int ret;
+ 
+ 	ret = pm_runtime_force_suspend(dev);
+@@ -795,7 +812,12 @@ static int stm32_mdf_core_suspend(struct device *dev)
+ 	regcache_cache_only(priv->regmap, true);
+ 	regcache_mark_dirty(priv->regmap);
+ 
+-	/* Leave the clock prepared for the lifetime of the core regmap. */
++	list_for_each_entry(sitf, &mdf->sitf_list, entry) {
++		regcache_cache_only(sitf->regmap, true);
++		regcache_mark_dirty(sitf->regmap);
++	}
++
++	/* Leave the clock prepared for the lifetime of the core and SITF regmaps. */
  	return 0;
  }
  
-@@ -1849,7 +1975,7 @@ static void stm32_mdf_adc_complete(struct device *dev)
- 		return;
+@@ -803,6 +825,7 @@ static int stm32_mdf_core_resume(struct device *dev)
+ {
+ 	struct stm32_mdf *mdf = dev_get_drvdata(dev);
+ 	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
++	struct stm32_mdf_sitf *sitf;
+ 	int ret;
  
- 	adc->resume_trgo = false;
--	if (adc->trgo && stm32_mdf_core_trigger(adc->mdf))
-+	if (adc->trgo && !indio_dev->trig && stm32_mdf_core_trigger(adc->mdf))
- 		dev_err(dev, "Failed to trigger resumed acquisition\n");
- }
+ 	ret = pinctrl_pm_select_default_state(dev);
+@@ -818,9 +841,20 @@ static int stm32_mdf_core_resume(struct device *dev)
+ 		goto err_cache;
+ 	}
  
++	list_for_each_entry(sitf, &mdf->sitf_list, entry) {
++		regcache_cache_only(sitf->regmap, false);
++		ret = regcache_sync(sitf->regmap);
++		if (ret)
++			goto err_cache;
++	}
++
+ 	return pm_runtime_force_resume(dev);
+ 
+ err_cache:
++	list_for_each_entry(sitf, &mdf->sitf_list, entry) {
++		regcache_cache_only(sitf->regmap, true);
++		regcache_mark_dirty(sitf->regmap);
++	}
+ 	regcache_cache_only(priv->regmap, true);
+ 	regcache_mark_dirty(priv->regmap);
+ 	pinctrl_pm_select_sleep_state(dev);
+diff --git a/drivers/iio/adc/stm32-mdf-serial.c b/drivers/iio/adc/stm32-mdf-serial.c
+new file mode 100644
+index 000000000000..58a1c69169b0
+--- /dev/null
++++ b/drivers/iio/adc/stm32-mdf-serial.c
+@@ -0,0 +1,240 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * STM32 MDF serial interface configuration and control
++ *
++ * Copyright (C) 2023-2026, STMicroelectronics - All Rights Reserved
++ */
++
++#include <linux/array_size.h>
++#include <linux/bitfield.h>
++#include <linux/cleanup.h>
++#include <linux/clk-provider.h>
++#include <linux/container_of.h>
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/export.h>
++#include <linux/limits.h>
++#include <linux/list.h>
++#include <linux/of.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++#include <linux/sprintf.h>
++#include <linux/string.h>
++#include <linux/types.h>
++
++#include "stm32-mdf.h"
++
++static const char * const stm32_mdf_sitf_modes[] = {
++	[STM32_MDF_MODE_SPI] = "spi",
++	[STM32_MDF_MODE_LF_SPI] = "lf_spi",
++	[STM32_MDF_MODE_MANCHESTER_R] = "manchester_r",
++	[STM32_MDF_MODE_MANCHESTER_F] = "manchester_f",
++};
++
++/**
++ * stm32_mdf_sitf_start() - Enable an MDF serial interface
++ * @sitf: Serial interface to enable
++ *
++ * Enable the serial interface and increment its active-user count on success. Each successful call
++ * must be balanced by stm32_mdf_sitf_stop().
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf)
++{
++	int ret;
++
++	guard(spinlock)(&sitf->lock);
++
++	ret = regmap_set_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFEN);
++	if (!ret)
++		sitf->refcnt++;
++
++	return ret;
++}
++EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_sitf_start, "stm32-mdf-adc");
++
++/**
++ * stm32_mdf_sitf_stop() - Release an MDF serial interface user
++ * @sitf: Serial interface to release
++ *
++ * Decrement the active-user count and disable the serial interface when the last user releases it.
++ *
++ * Return: 0 on success, -EPERM if there are no active users, or a negative error code if disabling
++ * the interface fails.
++ */
++int stm32_mdf_sitf_stop(struct stm32_mdf_sitf *sitf)
++{
++	guard(spinlock)(&sitf->lock);
++
++	if (!sitf->refcnt) {
++		dev_err(sitf->dev, "Unbalanced serial interface stop ?\n");
++		return -EPERM;
++	}
++
++	sitf->refcnt--;
++
++	if (sitf->refcnt)
++		return 0;
++
++	return regmap_clear_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFEN);
++}
++EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_sitf_stop, "stm32-mdf-adc");
++
++static u8 stm32_mdf_sitf_clk_get_parent(struct clk_hw *hw)
++{
++	struct stm32_mdf_sitf *sitf = container_of(hw, struct stm32_mdf_sitf, mux);
++	unsigned int val;
++
++	if (regmap_read(sitf->regmap, MDF_SITFCR_REG, &val))
++		return U8_MAX;
++
++	return FIELD_GET(MDF_SITFCR_SCKSRC_MASK, val);
++}
++
++/* Parent indices match the SCKSRC register encoding. */
++static int stm32_mdf_sitf_clk_set_parent(struct clk_hw *hw, u8 index)
++{
++	struct stm32_mdf_sitf *sitf = container_of(hw, struct stm32_mdf_sitf, mux);
++
++	return regmap_update_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SCKSRC_MASK,
++				  FIELD_PREP(MDF_SITFCR_SCKSRC_MASK, index));
++}
++
++static const struct clk_ops stm32_mdf_sitf_clk_ops = {
++	.get_parent = stm32_mdf_sitf_clk_get_parent,
++	.set_parent = stm32_mdf_sitf_clk_set_parent,
++	.determine_rate = clk_hw_determine_rate_no_reparent,
++};
++
++static int stm32_mdf_sitf_register_clk(struct device *dev, struct stm32_mdf_sitf *sitf)
++{
++	static const char *const parents[] = { STM32_MDF_CCK0, STM32_MDF_CCK1 };
++
++	char *name __free(kfree) = NULL;
++	int ret;
++
++	name = kasprintf(GFP_KERNEL, "%s-sitf%u", dev_name(dev), sitf->id);
++	if (!name)
++		return -ENOMEM;
++
++	sitf->mux.init =
++		CLK_HW_INIT_PARENTS(name, parents, &stm32_mdf_sitf_clk_ops, CLK_SET_PARENT_GATE);
++	ret = devm_clk_hw_register(dev, &sitf->mux);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to register %s\n", name);
++
++	sitf->sck = devm_clk_hw_get_clk(dev, &sitf->mux, NULL);
++
++	return PTR_ERR_OR_ZERO(sitf->sck);
++}
++
++static int stm32_mdf_sitf_parse(struct device *dev, struct device_node *np,
++				struct stm32_mdf_sitf *sitf)
++{
++	const char *str;
++	int ret, mode;
++	u32 idx, sitfcr;
++
++	ret = of_property_read_u32(np, "reg", &idx);
++	if (ret)
++		return dev_err_probe(dev, ret, "Could not get interface index for %pOF\n", np);
++
++	if (!idx || idx % 0x80) {
++		dev_err(dev, "Unexpected reg property value [%x]\n", idx);
++		return -EINVAL;
++	}
++
++	idx = idx / 0x80 - 1;
++	if (idx >= sitf->mdf->nbf) {
++		dev_err(dev, "Interface index %u out of range (%u interfaces)\n", idx,
++			sitf->mdf->nbf);
++		return -EINVAL;
++	}
++
++	ret = of_property_read_string(np, "st,sitf-mode", &str);
++	if (ret)
++		return dev_err_probe(dev, ret, "Could not get interface mode for %pOF\n", np);
++
++	mode = match_string(stm32_mdf_sitf_modes, ARRAY_SIZE(stm32_mdf_sitf_modes), str);
++	if (mode < 0) {
++		dev_err(dev, "Unknown serial interface mode [%s]\n", str);
++		return mode;
++	}
++
++	sitf->mode = mode;
++	sitfcr = FIELD_PREP(MDF_SITFCR_SITFMOD_MASK, mode);
++
++	sitf->id = idx;
++	sitf->node = of_fwnode_handle(np);
++	spin_lock_init(&sitf->lock);
++
++	return regmap_update_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFMOD_MASK, sitfcr);
++}
++
++static struct regmap *stm32_mdf_sitf_regmap_init(struct device *dev, struct clk *kclk,
++						 void __iomem *base, const char *name)
++{
++	const struct regmap_config config = {
++		.name = name,
++		.reg_bits = 32,
++		.val_bits = 32,
++		.reg_stride = sizeof(u32),
++		.max_register = MDF_SITFCR_REG,
++		.max_register_is_0 = true,
++		.fast_io = true,
++		/* SITFACTIVE is never read: cache SITFCR for system sleep. */
++		.num_reg_defaults_raw = 1,
++		.cache_type = REGCACHE_FLAT,
++	};
++
++	return stm32_mdf_regmap_init(dev, kclk, base, &config);
++}
++
++int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf)
++{
++	struct stm32_mdf_sitf *sitf;
++	void __iomem *base;
++	int ret;
++
++	for_each_available_child_of_node_scoped(dev_of_node(dev), child) {
++		char *name __free(kfree) = NULL;
++
++		if (!of_node_name_eq(child, "sitf"))
++			continue;
++
++		name = kasprintf(GFP_KERNEL, "%pOFP", child);
++		if (!name)
++			return -ENOMEM;
++
++		sitf = devm_kzalloc(dev, sizeof(*sitf), GFP_KERNEL);
++		if (!sitf)
++			return -ENOMEM;
++		sitf->dev = dev;
++		sitf->mdf = mdf;
++
++		base = devm_of_iomap(dev, child, 0, NULL);
++		if (IS_ERR(base))
++			return PTR_ERR(base);
++
++		sitf->regmap = stm32_mdf_sitf_regmap_init(dev, mdf->kclk, base, name);
++		if (IS_ERR(sitf->regmap))
++			return dev_err_probe(dev, PTR_ERR(sitf->regmap),
++					     "Failed to init SITF regmap\n");
++
++		ret = stm32_mdf_sitf_parse(dev, child, sitf);
++		if (ret)
++			return ret;
++
++		ret = stm32_mdf_sitf_register_clk(dev, sitf);
++		if (ret)
++			return ret;
++
++		list_add(&sitf->entry, &mdf->sitf_list);
++	}
++
++	return 0;
++}
+diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+index f870d9c81169..7371e4227875 100644
+--- a/drivers/iio/adc/stm32-mdf.h
++++ b/drivers/iio/adc/stm32-mdf.h
+@@ -11,6 +11,7 @@
+ 
+ #include <linux/bitfield.h>
+ #include <linux/clk.h>
++#include <linux/clk-provider.h>
+ #include <linux/err.h>
+ #include <linux/regmap.h>
+ 
+@@ -22,6 +23,9 @@
+ #define MDF_IPIDR_REG 0xff8
+ #define MDF_SIDR_REG 0xffc
+ 
++/* Registers offsets relative to sitf base address */
++#define MDF_SITFCR_REG 0x00 /* 0x80 * x + offset */
++
+ /* Registers offsets relative to filter base address */
+ #define MDF_BSMXCR_REG 0x00 /* 0x84 * x + offset */
+ #define MDF_DFLTCR_REG 0x04
+@@ -180,8 +184,45 @@
+ #define STM32_MDF_CCK0 "clk_cck0"
+ #define STM32_MDF_CCK1 "clk_cck1"
+ 
++enum stm32_sitf_mode {
++	STM32_MDF_MODE_LF_SPI,
++	STM32_MDF_MODE_SPI,
++	STM32_MDF_MODE_MANCHESTER_R,
++	STM32_MDF_MODE_MANCHESTER_F,
++	STM32_MDF_MODE_NB,
++};
++
++/*
++ * struct stm32_mdf_sitf - STM32 MDF serial interface data
++ * @entry: serial interface list head
++ * @dev: pointer to parent device
++ * @regmap: regmap for register read/write
++ * @mdf: mdf common data pointer
++ * @node: serial interface node handle
++ * @mux: serial clock mux hardware
++ * @sck: sitf clock handle
++ * @lock: sitf state manegement lock
++ * @refcnt: sitf usage reference counter
++ * @id: serial interface index
++ * @mode: sitf mode
++ */
++struct stm32_mdf_sitf {
++	struct list_head entry;
++	struct device *dev;
++	struct regmap *regmap;
++	struct stm32_mdf *mdf;
++	struct fwnode_handle *node;
++	struct clk_hw mux;
++	struct clk *sck;
++	spinlock_t lock; /* Manage race conditions on sitf state */
++	unsigned int refcnt;
++	u32 id;
++	u32 mode;
++};
++
+ /*
+  * struct stm32_mdf - STM32 MDF driver common data (for all instances)
++ * @sitf_list: pointer to serial interfaces list
+  * @filter_list: pointer to filter interfaces list
+  * @kclk: kernel clock shared by the core and its children
+  * @fproc: processing clock frequency
+@@ -189,6 +230,7 @@
+  * @nb_interleave: number of interleaved filters
+  */
+ struct stm32_mdf {
++	struct list_head sitf_list;
+ 	struct list_head filter_list;
+ 	struct clk *kclk;
+ 	unsigned long fproc;
+@@ -227,4 +269,8 @@ int stm32_mdf_core_lock_kclk_rate(struct stm32_mdf *mdf);
+ void stm32_mdf_core_unlock_kclk_rate(struct stm32_mdf *mdf);
+ unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf);
+ 
++int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf);
++int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf);
++int stm32_mdf_sitf_stop(struct stm32_mdf_sitf *sitf);
++
+ #endif /* _STM32_MDF_H_ */
 
 -- 
 2.43.0
