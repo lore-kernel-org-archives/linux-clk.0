@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428961;
-	b=crfYRLpa42G1QvZqRkNpSeQA5S1v3cakdw/KMFCjwdsKha3B6tKY998HUsvasi+GHZTo
-	 Tr8o290FHqWOu97uKO8QqBVqsoP+dPtEKpEuT8WpDzqiqkOVymDMHhAFIShX2fv8Vr6Ou
-	 RN1MAFW3PWcEgbA4oYUPmWeszEmCKmIKyKx0PsQu7xCTNjaOBG1a4S+Qifp13rKCju0xB
-	 SQTNi3vdKXC1IGMZZ/cFPx7bYOWEQZEUz1QxvzdmFhbZsve6QGxNzmdeJ+PHZq5Di42vH
-	 s3Z03/xJqU4UOVaLfacz2V8vjzy86z0I9XhzNxWEmaqYMA/aJ6tfeFeQCvw6YSo/Ncg==
+	t=1797429144;
+	b=jt2BxY7uIt0rQKWtOFepMNEgcq7glKcJRMQU0M6JC2FtnW1GSaSnb+dnmqMTaWyHAajG
+	 9ilho1o4Omu7Wy7h0zXlAa6efYMNhPvjYEQ/hpyFxT+jPe4wfDxZFS0zVIEgDdsCmTJit
+	 TNfcbUrMKibIOZT/k/sKQgeC5O2AUk3XK4leXKx0RgD0Gk6Y8GmQLAyjIMVc0ui5dBidh
+	 ne5hgUjabOnY9rWDo47VpWq5B4sdS7vrv42nHUlAbprSOVu09dOnX+VwOMh0bVs45Xtv4
+	 cuC+h5KfrkONEPRvYdNsRXCiK0yqxh4LjQjfpFNRomYSzzXe0fXVHE/gykMPwUqxXVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428961;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=F5/ulbRLE3bew/90UvkwKMoCSnOkoiyMEsIooSpKjTs=;
-	b=RDyFdBzNty5yKUqSTt4wevQwnUm8uHOODTjnyulUvWqXVZhn3fljrJnGi/XVKq42sZxf
-	 NPTFvdeMrAdGos1iz1lpi/Aagt8Lg4BQgjTvW/yBF0SyujkhGEB6AQ3BTPheiywPWqock
-	 6BIci7EYmEPdezyqvtdrixm9pLHbCZ01ZTK7U1XWeXjfRlb7CmLu+G8sEoy6H4EeFHlM4
-	 pVj4vCwtdvgEdzj5weAEfvzk6JLah9u4yh/87Dq+QmSbaNiuKmovkvBgjbLZ3mQpBTsOa
-	 HxrJwRMY8TR8fe384sZdwUQxvzuZ98uhTcrHSqFvlTj/6e5UuSlTA8AzLu9Squ/aawQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429144;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=4+Gnq9VKiQdK1yM5QXERn+FcyWu+tcLsPAi/Blo01sM=;
+	b=VDVcrF2zLl+2l3zYUasq4wdKmlTLs3RVU2GnNGdbsy7YVwCwRnnaZwyKlK+19/YGACf2
+	 Ja7I+TAguYhPMoxOzxHoeoADt3tt5uX7Xc65JuvLyYElPNvCQqv0q1negVIJ25KaTDcvK
+	 HcCqV79sUmwimBlhRQ7DvPzDFv6v0+gLzEPZo+RuDefogoR0J2KSuvcJVnfSVdPde+Pzy
+	 4ZF6hn6Jj+i30wMlZdXcNAa6lC5u1q9HyH3OZPsDlBkKV+cuY/MbZGw6rx2jYRsqBAeba
+	 aIcJCYssNi2aOU4kO0pZJsN/VIqGfGVW0qRlFA6R431Ed6oxd8TtaH19JMlhjqvmlXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=CtVGL0Ji;
-	arc=none smtp.remote-ip=109.224.244.29
-Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SlhrYWqt;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F120B606A320
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 13:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F120B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9F5606A321;
+	Wed, 16 Dec 2026 13:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9F5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=CtVGL0Ji
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797428957; x=1797688157;
-	bh=F5/ulbRLE3bew/90UvkwKMoCSnOkoiyMEsIooSpKjTs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=CtVGL0Jic17OFnMxCtZLsomiqnSQfJGhKggOl8hFg5lspv98872D6quFjLq+w8Bth
-	 cndL2b1d/jMF6WSSDcKnB28Q6DeSSFi8O4FCAecwxACdS6G0/bR1hfwzgcJ25zsXTx
-	 Dkn+6z4lH4IuVI/4sLB/yEw/j8WrTuhmHJEoVb13H+jJnny9YvjK6eWOQZAoJim5sH
-	 Y5/Kd5IokSoDY8Ji4ZY0u4Xqm8XoLPhir7Kg28jW+90ZUOELUydae0uKcia/pvbgS2
-	 lDSdtBb8KYUtBRlTdcRLKNjSM6l8kljOJ0SLjYQvym0l6tSxHUcGjs6lJaJJqVWlXd
-	 5/7EJeuYoarzw==
-Date: Wed, 16 Dec 2026 13:49:14 +0000
-To: Stephen Boyd <sboyd@kernel.org>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>, Leo Yan <leo.yan@linux.dev>
-Subject: [PATCH] clk: hi6220: Release the stub clock mailbox channel
-Message-ID: <ckqifgmM-u3dBKfHHnR0HS6A_GHV3ZukcvRTHk0cYaGvtv9pHp0tYX2fq0PrHzCyVSRd_fcPtGziSzw_AzzRR4csWGl5JPSYzCp0LCPO8Nc=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: a74b0bd2672d5672de577c23ac53a6919d022838
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SlhrYWqt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 453D7C0728F;
+	Wed, 16 Dec 2026 13:52:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 23DD760887;
+	Wed, 16 Dec 2026 13:52:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A95DE103C1D44;
+	Wed, 16 Dec 2026 14:52:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797429135; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=4+Gnq9VKiQdK1yM5QXERn+FcyWu+tcLsPAi/Blo01sM=;
+	b=SlhrYWqtiQ6Ar8mJ5YRWHWzQThzCk0kHYPmcn6qO3XUbXSoV/h3Hhd13DjW6wH9kEHYLb1
+	BS8Fg0PD2EattZMjcFW42nidEL7QTugZlFzbOi17Xx79HJa2/KyNRqdQSgr5hkPhrSt8C6
+	DT5YAN8Iss2R9ce9z0Bv2khONu0mkeaZjw/CuqyB8qnfkl6umeDgi6JFIAZsUttbQWrT+A
+	x3Cavx3AvQUYzMWQuFlKn2G8bugVoruwuxZgXP4ZTzeyMVp30+rc4Eo/0osGjNDL9C7T/9
+	xpiiIA4iLqlCkG9t0QhIxU/uYzgzr5l7va2kCiMTqavxKWkahfYWRwmTOw35RA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Brian Masney <bmasney@redhat.com>,  Stephen Boyd <sboyd@kernel.org>,
+  Abel Vesa <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Frank Li
+ <Frank.Li@nxp.com>,  Sascha Hauer <s.hauer@pengutronix.de>,  Pengutronix
+ Kernel Team <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
+  Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,  Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>,  Ian Ray <ian.ray@gehealthcare.com>,
+  =?utf-8?Q?Herv=C3=A9?= Codina <herve.codina@bootlin.com>,  Luca Ceresoli
+ <luca.ceresoli@bootlin.com>,  linux-clk@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  imx@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/5] clk: Use v2 rate calculation on i.MX8MP
+In-Reply-To: <87cxsvh6po.fsf@bootlin.com> (Miquel Raynal's message of "Tue, 27
+	Oct 2026 09:45:55 +0100")
+References: <20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com>
+	<atjIIHkoNwBVDO5b@redhat.com>
+	<1jtsmch5id.fsf@starbuckisacylon.baylibre.com>
+	<87h5icnzs9.fsf@bootlin.com>
+	<1j8q3kkd8t.fsf@starbuckisacylon.baylibre.com>
+	<87cxsvh6po.fsf@bootlin.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 14:52:09 +0100
+Message-ID: <87sdzxbaeu.fsf@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -63,88 +87,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-hi6220_stub_clk_probe() requests a mailbox channel but never releases
-it. If clock registration or provider registration fails, the channel
-retains a pointer to the devm-allocated client after probe unwinds.
-The same channel also remains allocated when the device is removed.
+Hello Brian, J=C3=A9r=C3=B4me,
 
-Register a managed release action immediately after acquiring the
-channel. Use managed clock and OF provider registration so the
-provider disappears before the clock and mailbox channel on teardown.
+On 27/10/2026 at 09:45:55 +01, Miquel Raynal <miquel.raynal@bootlin.com> wr=
+ote:
 
-An x86_64 QEMU KUnit test forced clock registration to fail after the
-channel request. The channel release count changed from zero to one
-after device cleanup.
+> Hi Jerome,
+>
+>>>> For rate negotiation, my suggestion would be to reuse what the
+>>>> framework already has: clock ranges, and re-running .determine_rate()
+>>>> on the children being dragged along, with the common ancestor's rate
+>>>> pinned. When that rate does not suit a sibling's range, other ancestor
+>>>> rates can be tried within the constraints, rather than giving up.
+>>>>
+>>>> clk_set_rate() is a best effort function. It tries to get as close to
+>>>> the request as possible, honoring the ranges of every clock along the
+>>>> path, and it is up to the consumer to decide whether the result is
+>>>> good enough. That decision is lost if the framework recomputes the
+>>>> rates of a sibling branch on its own. Ranges could help it decide:
+>>>> either "I'm fine with the new rate", or -EBUSY.
+>>>
+>>> I see an upside with this approach: we could keep one single rate
+>>> negotiation logic. But it still requires modifications to be done on a
+>>> per user basis to be enabled (but that is needed from your perspective).
+>>>
+>>> While I fully understand all the concerns expressed above, there has
+>>> been one minor point that arose while working on your series: it's
+>>> very hard to determine the tolerance beyond which the clock rate shall
+>>> be refused. Expect bikeshedding on a per driver basis.
+>>
+>> This is my point exactly. Each consumer is going to need to do its own
+>> thing and it is why I would prefer if the decision was not a core or
+>> a provider thing.
+>>
+>> A decision must be made somewhere. I don't really see where else it
+>> could be made than with the consumer. It is the only one which has
+>> any idea what it is trying acheive.
+>
+> I agree, the consumer must make that choice. But I just wanted to warn
+> against the risk of endless discussions about what this tolerance should
+> be in each and every user. Myself, I didn't know what tolerance would be
+> fine for my own case. 1% seems ok, it leaves enough room for the CCF to
+> find a working set of dividers without risking a breaking choice, but
+> maybe some day someone will come with a panel that cannot be supported
+> with this limit, and maybe 1.5 or 2% would have been okay for
+> them. Since that's a very empirical limit, expect some back and forth on
+> those. "Back and forth" also means "more load on clk maintainers".
+>
+>> If the range is about HW capability (from the clock side I mean),
+>> a range can be set from the provider. Some already do that and I
+>> think it is fine for that purpose. In the experiment I've provided,
+>> I did not enable the propagation logic in that case, on purpose.
+>> It could constrain the clock tree for clock that are actually
+>> unused. It still participate in the decision logic if a consumer
+>> enable it however.
+>>
+>>>
+>>>> What I'm suggesting is to treat any clock with a range as one that
+>>>> needs updating. Its consumer cared enough to tell us what it can and
+>>>> cannot cope with. That removes the need for a specific flag, and puts
+>>>> the rate policy in the consumer, which is where I'd prefer use case
+>>>> choices to live, rather than in the provider or the core. It would
+>>>> also fix clocks being dragged out of their range during an update.
+>>>> Presumably, a clock without a range does not care enough to give us a
+>>>> decider, so the framework has no basis to act on its behalf and keeps
+>>>> today's behavior. I think this behavior will keep on being good enough
+>>>> for the vast majority clocks out there and it is a lot lighter
+>>>> on the math side (which is already quite severe as it is)
+>>>
+>>> Well, yeah, I see we share conclusions :-)
+>>>
+>>>> I've been checking whether the idea is remotely feasible. It involves
+>>>> multiple planning stages and multiple tops. It is still very rough,
+>>>> but there is the beginning of something:
+>>>>
+>>>> https://github.com/jbrun3t/linux/commits/clk/clk-rate-range-update/
+>>>>
+>>>> Miquel, if you fancy trying it, please let me know whether it works
+>>>> for you. All you should need is to set a range on the clocks you care
+>>>> about.
+>>>
+>>> I managed to pull most of the clock patches in your branch and apply
+>>> them to my 7.2 branch (with a couple of tweaks). I then made the changes
+>>> to request a tolerance as you hinted (available below) in the two
+>>> relevant drivers: it worked as expected!
+>>>
+>>> While doing so, I realized the whole operation (set rate, set rate
+>>> range, get rate and verify) needs to be repeated almost identically in
+>>> every user of the "tolerance composition" logic, which probably
+>>> indicates that a core helper would be relevant instead. I had in mind
+>>> something like ~clk_set_rate_and_tolerance() which would do the
+>>> equivalent of my fsl_ldb_link_rate_set() and lcdif_pixel_rate_set()
+>>> helpers.
+>>
+>> Indeed, I suppose an helper could be introduced for that if we don't
+>> already have one. It does not even depend on the experiment presented
+>> here. As long as there is a user for it, it would be fine IMO.
+>>
+>> Maybe something that takes a rate and a ratio, like the duty cycle API
+>> ?
+>
+> Definitely.
+>
+>>>> Sorry for this rather long explanation.
+>>>>
+>>>> Brian, your series is what got this discussion going, I know a lot of
+>>>> efforts have gone into it already. I'd be glad to work on this togethe=
+r.
+>>>
+>>> In case that is relevant, here is below the code snippet which I used to
+>>> get my panels working after removing the assigned rates from the DTS on
+>>> i.MX8MP.
+>
+> I'll let you two discuss about the direction you prefer taking. From my
+> point of view there are good and bad sides on both, but they also both
+> work in my case.
+>
+> Let me know once settled and I will post an adapted patch series on top
+> of it to adopt the selected solution in the LDB and LCDIF cases (+ the
+> core helper discussed above, if relevant).
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+Any news on this front?
 
-Fixes: c1628a2c416d ("clk: Hi6220: add stub clock driver")
+I don't want to intervene too much in this final decision, both
+solutions work and have downsides, yet it would be very nice to have
+these changes merged.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- drivers/clk/hisilicon/clk-hi6220-stub.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+Brian's approach requires enabling on a per-clock basis (manual work)
+the users of the new approach, unless we allow ourselves to go for a
+brutal transition (I'm fine with this :) ).
+Link: https://lore.kernel.org/all/atjBBPgt72Pug6IY@redhat.com/
 
-diff --git a/drivers/clk/hisilicon/clk-hi6220-stub.c b/drivers/clk/hisilico=
-n/clk-hi6220-stub.c
-index 5191f8bf8b9489c17a46940c582d81202400a9a1..0d371ee986c4c473ad40d916393=
-be89abc95ab72 100644
---- a/drivers/clk/hisilicon/clk-hi6220-stub.c
-+++ b/drivers/clk/hisilicon/clk-hi6220-stub.c
-@@ -51,6 +51,11 @@ struct hi6220_stub_clk {
- =09struct mbox_chan *mbox;
- };
-=20
-+static void hi6220_stub_clk_mbox_release(void *data)
-+{
-+=09mbox_free_channel(data);
-+}
-+
- struct hi6220_mbox_msg {
- =09unsigned char type;
- =09unsigned char cmd;
-@@ -197,7 +202,6 @@ static int hi6220_stub_clk_probe(struct platform_device=
- *pdev)
- =09struct device *dev =3D &pdev->dev;
- =09struct clk_init_data init =3D {};
- =09struct hi6220_stub_clk *stub_clk;
--=09struct clk *clk;
- =09struct device_node *np =3D pdev->dev.of_node;
- =09int ret;
-=20
-@@ -230,16 +234,22 @@ static int hi6220_stub_clk_probe(struct platform_devi=
-ce *pdev)
- =09=09return PTR_ERR(stub_clk->mbox);
- =09}
-=20
-+=09ret =3D devm_add_action_or_reset(dev, hi6220_stub_clk_mbox_release,
-+=09=09=09=09=09stub_clk->mbox);
-+=09if (ret)
-+=09=09return ret;
-+
- =09init.name =3D "acpu0";
- =09init.ops =3D &hi6220_stub_clk_ops;
- =09init.num_parents =3D 0;
- =09init.flags =3D 0;
-=20
--=09clk =3D devm_clk_register(dev, &stub_clk->hw);
--=09if (IS_ERR(clk))
--=09=09return PTR_ERR(clk);
-+=09ret =3D devm_clk_hw_register(dev, &stub_clk->hw);
-+=09if (ret)
-+=09=09return ret;
-=20
--=09ret =3D of_clk_add_provider(np, of_clk_src_simple_get, clk);
-+=09ret =3D devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
-+=09=09=09=09=09  &stub_clk->hw);
- =09if (ret) {
- =09=09dev_err(dev, "failed to register OF clock provider\n");
- =09=09return ret;
+J=C3=A9r=C3=B4me's approach applies a bit more "by default" but there is st=
+ill
+some kind of opt-in logic because drivers shall input a tolerance, which
+may lead to some bikeshedding on what is the correct tolerance in each
+case.
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
+At least this is my current understanding, don't hesitate to correct me
+if I'm wrong, but I'd definitely like to see this moving so we can then
+tackle the other "big" problem, the prepare lock.
 
-
+Cheers,
+Miqu=C3=A8l
