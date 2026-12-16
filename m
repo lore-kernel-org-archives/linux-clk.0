@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428775;
-	b=kquZmwsUswSv4pl8SAFMvJ/htLpOIYFYKjCxjy+BAdHs5Wfj+fEKbOept0TPb9ltsvYl
-	 TGBHl/KfqoU1APr4uMofkBwJWSkz62tV2EUOIQq/3WwXF5vwIexQ7e4Fp4AtA6Xd8QuQb
-	 8Q3sc8vV69AXo1QNtN/khFWYH4oVj+IBFLP4t1RuytVRzIw7pNWuIBk1hh/FAqqZD0P4z
-	 LqBaBPvu8SM575s9qkfN+lGtH+1ZkV/Lgj7qaM543xZ8wWT3HnINaiR1lE+0LocgS3023
-	 JB4zAFgVfSbqrunMa7lB77f4VlIMCo+hfb44o1CMm/Mkv6crzK7nCD+5TX3Oqg++CWQ==
+	t=1797428961;
+	b=crfYRLpa42G1QvZqRkNpSeQA5S1v3cakdw/KMFCjwdsKha3B6tKY998HUsvasi+GHZTo
+	 Tr8o290FHqWOu97uKO8QqBVqsoP+dPtEKpEuT8WpDzqiqkOVymDMHhAFIShX2fv8Vr6Ou
+	 RN1MAFW3PWcEgbA4oYUPmWeszEmCKmIKyKx0PsQu7xCTNjaOBG1a4S+Qifp13rKCju0xB
+	 SQTNi3vdKXC1IGMZZ/cFPx7bYOWEQZEUz1QxvzdmFhbZsve6QGxNzmdeJ+PHZq5Di42vH
+	 s3Z03/xJqU4UOVaLfacz2V8vjzy86z0I9XhzNxWEmaqYMA/aJ6tfeFeQCvw6YSo/Ncg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428961;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IbZ9OY8G7riHOqjGabBUSDW/EDSedemkMAuYBuVAlno=;
-	b=L5WasXf7uEKaVrzJBqjDhm0L2IsgK+3fCEimb3Ftlw+RShpxnOr4KISty8J3z3OGJaz/
-	 Zd9b0k14Tfl34mAwfP3OwBbPpIEBMI/C/x78DjfLrimKOarTuFjy86ex0Grl/RWgxOUMX
-	 xqlTM246IjQi+zsFCm7+bSbjNYts0i7XBsogSRS77h1iAJw1Pcb8XgwtFCMLt7ypQpBjV
-	 JKcyfLU2ugNsJ3hNSIP5HWZ8CHV+W3OZ9Id4IckrQ/Qlilp5MC+Ntj17mfDmAEWQCbbvN
-	 sNIIuj3z++rvtrHFUaEZSg2F8+REOosxu74U+e17jsfiMy/KwnMxTNt/ooVNSC0mGqw==
+	bh=F5/ulbRLE3bew/90UvkwKMoCSnOkoiyMEsIooSpKjTs=;
+	b=RDyFdBzNty5yKUqSTt4wevQwnUm8uHOODTjnyulUvWqXVZhn3fljrJnGi/XVKq42sZxf
+	 NPTFvdeMrAdGos1iz1lpi/Aagt8Lg4BQgjTvW/yBF0SyujkhGEB6AQ3BTPheiywPWqock
+	 6BIci7EYmEPdezyqvtdrixm9pLHbCZ01ZTK7U1XWeXjfRlb7CmLu+G8sEoy6H4EeFHlM4
+	 pVj4vCwtdvgEdzj5weAEfvzk6JLah9u4yh/87Dq+QmSbaNiuKmovkvBgjbLZ3mQpBTsOa
+	 HxrJwRMY8TR8fe384sZdwUQxvzuZ98uhTcrHSqFvlTj/6e5UuSlTA8AzLu9Squ/aawQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=vzAf7Iky;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=CtVGL0Ji;
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C837D606A329
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 13:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C837D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F120B606A320
+	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 13:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F120B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=vzAf7Iky
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=CtVGL0Ji
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797428772; x=1797687972;
-	bh=IbZ9OY8G7riHOqjGabBUSDW/EDSedemkMAuYBuVAlno=;
+	s=protonmail2; t=1797428957; x=1797688157;
+	bh=F5/ulbRLE3bew/90UvkwKMoCSnOkoiyMEsIooSpKjTs=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=vzAf7IkyNTTqe4+piQJBjmQUH2AI5DhwaXSCEhDEvHH2o/S+Vyb+OzSjUtUru4xz7
-	 m0osPb4FCnkKOCJyHeqVjinoAvU4pO4swyEKyIu6rJqpjoY3ELhCv6MXugPRd/oVz9
-	 4zlgejL1PySF71MZ6PKDMks7JIVClRQrqSZCRwV68lkSZ1DQfVtB8jWb4TsqQ0pIO0
-	 MOjzlirkRLAcdiEz1MQvmrHfXvA+jI0xWQ+9qiWeO3Sh5+QPYtJg+HlcRXrm6j+M2G
-	 dmOlA9+dYtyfbFoQc3Ipbh5XEX723NUhPccNK8hBwRW2zt+lc9OucVAZko1GxLZYbh
-	 027WZuXa/6cvg==
-Date: Wed, 16 Dec 2026 13:46:07 +0000
-To: Abel Vesa <abelvesa@kernel.org>
+	b=CtVGL0Jic17OFnMxCtZLsomiqnSQfJGhKggOl8hFg5lspv98872D6quFjLq+w8Bth
+	 cndL2b1d/jMF6WSSDcKnB28Q6DeSSFi8O4FCAecwxACdS6G0/bR1hfwzgcJ25zsXTx
+	 Dkn+6z4lH4IuVI/4sLB/yEw/j8WrTuhmHJEoVb13H+jJnny9YvjK6eWOQZAoJim5sH
+	 Y5/Kd5IokSoDY8Ji4ZY0u4Xqm8XoLPhir7Kg28jW+90ZUOELUydae0uKcia/pvbgS2
+	 lDSdtBb8KYUtBRlTdcRLKNjSM6l8kljOJ0SLjYQvym0l6tSxHUcGjs6lJaJJqVWlXd
+	 5/7EJeuYoarzw==
+Date: Wed, 16 Dec 2026 13:49:14 +0000
+To: Stephen Boyd <sboyd@kernel.org>
 From: Minwoo Choi <binast.c@proton.me>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Peng Fan <peng.fan@nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH] clk: imx: imx6sx: put LCDIF1 device node after checking assigned clock
-Message-ID: <TKchf5eIjBfTPsQd0bRV6uzM8KtEJSxHZ6yYQ8KKGvBxFCfhB6F51modzqsQGFGHHcU6Sfp_24NrhAWrJFoxwF7LylrqvuDX8ZYYH-D2uSs=@proton.me>
+Cc: Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>, Leo Yan <leo.yan@linux.dev>
+Subject: [PATCH] clk: hi6220: Release the stub clock mailbox channel
+Message-ID: <ckqifgmM-u3dBKfHHnR0HS6A_GHV3ZukcvRTHk0cYaGvtv9pHp0tYX2fq0PrHzCyVSRd_fcPtGziSzw_AzzRR4csWGl5JPSYzCp0LCPO8Nc=@proton.me>
 Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 91afdf22c173442dc3433e952d87b837ee9f7b8a
+X-Pm-Message-ID: a74b0bd2672d5672de577c23ac53a6919d022838
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,45 +64,86 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-of_find_node_by_path() takes a reference to the LCDIF1 node. The clock
-init code only reads assigned-clock-parents and never releases that
-reference. This leaves one extra node reference after initialization.
+hi6220_stub_clk_probe() requests a mailbox channel but never releases
+it. If clock registration or provider registration fails, the channel
+retains a pointer to the devm-allocated client after probe unwinds.
+The same channel also remains allocated when the device is removed.
 
-Put the node immediately after the property check. A KUnit reproducer
-running the LCDIF1 lookup in imx6sx_clocks_init() observes the node
-reference count rise from 3 to 4 before this change and remain at 3
-afterward.
+Register a managed release action immediately after acquiring the
+channel. Use managed clock and OF provider registration so the
+provider disappears before the clock and mailbox channel on teardown.
+
+An x86_64 QEMU KUnit test forced clock registration to fail after the
+channel request. The channel release count changed from zero to one
+after device cleanup.
 
 OpenAI Codex assisted with source analysis, code and commit-message
 drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-Fixes: 0a22b3a6f446 ("clk: imx: imx6sx: Allow a different LCDIF1 clock pare=
-nt")
+Fixes: c1628a2c416d ("clk: Hi6220: add stub clock driver")
 
 Signed-off-by: Minwoo Choi <binast.c@proton.me>
 ---
- drivers/clk/imx/clk-imx6sx.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clk/hisilicon/clk-hi6220-stub.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/clk/imx/clk-imx6sx.c b/drivers/clk/imx/clk-imx6sx.c
-index a7266e20258de1405d6d532e002b4b2776cb3904..db95223bb6be94fe4148d300368=
-1f3455246b8ca 100644
---- a/drivers/clk/imx/clk-imx6sx.c
-+++ b/drivers/clk/imx/clk-imx6sx.c
-@@ -500,6 +500,7 @@ static void __init imx6sx_clocks_init(struct device_nod=
-e *ccm_node)
+diff --git a/drivers/clk/hisilicon/clk-hi6220-stub.c b/drivers/clk/hisilico=
+n/clk-hi6220-stub.c
+index 5191f8bf8b9489c17a46940c582d81202400a9a1..0d371ee986c4c473ad40d916393=
+be89abc95ab72 100644
+--- a/drivers/clk/hisilicon/clk-hi6220-stub.c
++++ b/drivers/clk/hisilicon/clk-hi6220-stub.c
+@@ -51,6 +51,11 @@ struct hi6220_stub_clk {
+ =09struct mbox_chan *mbox;
+ };
 =20
- =09np =3D of_find_node_by_path("/soc/bus@2200000/spba-bus@2240000/lcdif@22=
-20000");
- =09lcdif1_assigned_clk =3D of_find_property(np, "assigned-clock-parents", =
-NULL);
-+=09of_node_put(np);
++static void hi6220_stub_clk_mbox_release(void *data)
++{
++=09mbox_free_channel(data);
++}
++
+ struct hi6220_mbox_msg {
+ =09unsigned char type;
+ =09unsigned char cmd;
+@@ -197,7 +202,6 @@ static int hi6220_stub_clk_probe(struct platform_device=
+ *pdev)
+ =09struct device *dev =3D &pdev->dev;
+ =09struct clk_init_data init =3D {};
+ =09struct hi6220_stub_clk *stub_clk;
+-=09struct clk *clk;
+ =09struct device_node *np =3D pdev->dev.of_node;
+ =09int ret;
 =20
- =09/* Set parent clock for LCDIF1 pixel clock if not done via devicetree *=
-/
- =09if (!lcdif1_assigned_clk) {
+@@ -230,16 +234,22 @@ static int hi6220_stub_clk_probe(struct platform_devi=
+ce *pdev)
+ =09=09return PTR_ERR(stub_clk->mbox);
+ =09}
+=20
++=09ret =3D devm_add_action_or_reset(dev, hi6220_stub_clk_mbox_release,
++=09=09=09=09=09stub_clk->mbox);
++=09if (ret)
++=09=09return ret;
++
+ =09init.name =3D "acpu0";
+ =09init.ops =3D &hi6220_stub_clk_ops;
+ =09init.num_parents =3D 0;
+ =09init.flags =3D 0;
+=20
+-=09clk =3D devm_clk_register(dev, &stub_clk->hw);
+-=09if (IS_ERR(clk))
+-=09=09return PTR_ERR(clk);
++=09ret =3D devm_clk_hw_register(dev, &stub_clk->hw);
++=09if (ret)
++=09=09return ret;
+=20
+-=09ret =3D of_clk_add_provider(np, of_clk_src_simple_get, clk);
++=09ret =3D devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
++=09=09=09=09=09  &stub_clk->hw);
+ =09if (ret) {
+ =09=09dev_err(dev, "failed to register OF clock provider\n");
+ =09=09return ret;
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 --=20
 2.54.0 (Apple Git-157)
 
