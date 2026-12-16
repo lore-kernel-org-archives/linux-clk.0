@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438341;
-	b=5hcugSZCEc9eCoESU1gWc07/VtyOUirkJa9hge38sWBuCTOraGkc/AXaEZm8Nvtr7DpG
-	 Hy2evye3njw8mz2wNY+2Cqwd0e/0zEG17hzFjbtyf1NUQSIRTMJ3KPz+mVSahcfjD5TBG
-	 Ez/+8yRtJ0MNRP3Nh9KR2KvCxmlWJMqb5liDYsLi+Ct7d6zmUp4jYlL1nu60o4bmvtetz
-	 RN2gKNGMToudVA9RRKnoY8B2XzkEChrP1v8vgOmhA5aYj6ovhn9kaK+1ONeT0Dh0gwiL5
-	 AbLI2dOXqRcAhvERhn2IAwTIINbwYx250U66WT7HSSmXpTDzk4fZ+P7+o7Rk8dbxGUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438341;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9rwvuMtQlCOLlN9Ln0oZ9R51OBBwt5WckniTZ3VX+ZE=;
-	b=KO5ttsfzFGGQ53OcqMStHzseGoQ4JTT+1ebZqucakf3sW2W9+9INgcQTrqxtu217f91F
-	 Uzb/kMLLr9+BO+HjnDRQ+jKOBrMwQcsfYjTstA+DbZpn/jHsJKY2MFpJvHqheuKQyeFqx
-	 KJTk9TG8nAlg05E+K6Ht481qLLJOg9aXCyS8FLIvg0KhSwv4gVRPsSJIyH8qhLSYUSUT0
-	 Y46gok2UYX3BrrIacLqi1ZogmgCT85h7CvU+ariLw7akAhDwK+WUndBGt9vUXj/49gyVm
-	 5V0ACwmxyXzQ5ZmvmpQ+b+DW3au6LRjp8QRbcnSaF0g4o4oST0KUNFVy+C0hV421NVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjZn9w9s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797438344;
+	b=F2MlFbtUAaZ4wIjbrIUqTK2Y2H+LRQzPTQPoHUpm9hHp6hXm8YlW+L6agi4IeNk7CzOL
+	 VD231j8Ot+81Fb0LVxjSWybGtNbcRFG8bvMCuiGlydN+tvQLLvvwDvtm1QXoKCFt1el/R
+	 zEjMXpS/weMLHvpSX7VgCeXZMrEs4B6uHYNyKptVRz0acLvNygFfuOhj6XxLT7PCLbBBI
+	 fMT55v0TcMdtRVSwImJfaLtpzJYx3uFt/mdVJfnDbHxKRzU8OvOxlCuArWH6dvAvd6bbo
+	 j25o2arsCGKKoEjtLerMbx7sCho7bw3S9nQwMU2rhFKVNQ3d5CpwWHU6ovI7vephmRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438344;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mrQFEpC1M0/nJxn1IQFX9WbP55Z/jIT80ebKwuTsa5I=;
+	b=hSDmwS6ETk1wFkje/c7wRbkD9k0TYVyr997GuBhoJfzlsmtDSF1Kinwmw6TM6Lgrw+Dw
+	 CBix8avn5wwh8yXGZhzOXObale3G0sqqWk8iWIoi77g1epFxqdA6v3Ba84D4/ZnMkcLHN
+	 cgO663h8yTG+39XjIkRiqq6Gzv65MKM0ZGIcTdpvj9Ex/lV1TnjoPXZhaDUwC7BIZDYu9
+	 W/1/jP8DXmECrLlapHkucOR2JYuoCcBU/8QS9b7zbPC35EDRLF7Q7oUnA4MdyOaN+4szK
+	 /A0slU4ocHmi1290uUvitBFO8PDlZOuc1pZ3uznMZ4hmk7fLwzDVMBk/qlbRVukc4HA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aTLquY35;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.9
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013009.outbound.protection.outlook.com [52.101.83.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB3E606A322;
-	Wed, 16 Dec 2026 16:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F265606A320
+	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 16:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F265606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjZn9w9s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 443FF1F01562;
-	Wed, 16 Dec 2026 16:25:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438341;
-	bh=9rwvuMtQlCOLlN9Ln0oZ9R51OBBwt5WckniTZ3VX+ZE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mjZn9w9szlmFZoWLnzTZ3c8S86X1JMW3s3AP8GNt5tpDxsMi8N4CK1Zm+Ycsnb+d9
-	 XlvqKn8H8fhnj7lsWZqV6ddnyZVvs3kJtwlf6PVIFRbJdmV/xrgGRTTVFurIlzzCt8
-	 S5r0T738XtyW0E5Hb25z9bevAQJDk6AWuuZrkGsU4jYP3satSnSnzq95mpoR7Ochja
-	 +lj38DJq7weeVKu4aq2Pz3opJWtseXcj2ts0S4iEfWP0Xc878NovXP1Cw+hkdpjAgO
-	 Pzl10VfDmaE4TzoXljOGcGCv9lGAxfOBlYCt9SomQzMzzTjGegMkuHquFoQjXuX/Om
-	 nBwQRA0Jc9sKg==
-Message-ID: <sashiko-outbox-273468@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] clk: qcom: Add SM7250 display clock controller
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ishu Brar" <patches@brar.si>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-dispcc-sm7250-v2-2-ce189b9695a8@brar.si>
-References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
- <20261216-dispcc-sm7250-v2-2-ce189b9695a8@brar.si>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aTLquY35
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YesKI2FSrv/mYRb3V0JOWNRE/8Lb2GaBQsu7QW3Gbi0WJp7ztuuErYXhrslPYUqHf59xDKa+ozUzWtS6Gq32WFOY/vUMwTbQs61Tma7nBtAjeaUAQ0y9pLzbpb17v/WrlRn8BWsgB3Qt9xqpXLzFruQgKcGdOA1CphMuq/hXzHKdZEpfhUqeYN5rarZFsVfCK9b7fnMEXsxj2vT6ecVSwqZblrg+5EfmeIBEvIM8lnuW/lNZ5oy4Un4niq7IhoIj5D1XIxFU4LyNjzvCJU4gWA1aW746BI2b1xIjS2R4oE2QVTTRFEZ4CqomeCl/pUBwdTOGpi0iLiNExThL17pryw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mrQFEpC1M0/nJxn1IQFX9WbP55Z/jIT80ebKwuTsa5I=;
+ b=AsBXlCaOWj8g/HtZ3fOum72qhrnE0ZXwrEn8vg8NmI4xcB93r5cEtMPfcFAgaQVcW8nCN55fex+jLNW/3Whb9B6VyBQX/CbQPTToKHX8Bd2RRe6BoD5pCz8sBuNnTh1Rd013/B1Q5LWtB22ZUSyUna+vgzvniLJY8eXaeCJWovbRRndsd5AaVxX0Hz7aoJbizcSHk+2z6Ffc91GphdSri+r7JyM1VHQvaiHWylljy0TMWydqwAJjqe37hliktL/ZDjEGcc79bTCTIqBbzFKa/N4e/3s4sm6kbbdDXcYEt3UPPfEs2WWArqeuB1fyzWL+bqnDcog4y4tkkAC72Kz90g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mrQFEpC1M0/nJxn1IQFX9WbP55Z/jIT80ebKwuTsa5I=;
+ b=aTLquY35lPke8286vfiVMqrF6UHZPXBiY0h81XVYr7zslpbfsoNcoNByqOvk85ojJv4GjdlBiYWpMI7MhYbmQEC7ij9dw6TjsMr6vDVLYI57HDtXERvobg44DyabLSPZDoNcibECDawtKO4Bz2RRhBrHLWJE/oB8pnOyRzBGi73zK8EhsSVoC3Y0r6+x6DdEMoH/z94g6iArIClp93XPhBvDke3c0+FxaiTjkAiXb5ZWQXmmHY9jLUG+1o9eWHojQdRiBFr2+9aYNlop6Lvm20IWu1mf92PPqtuwWPHpHifsyhmlq7I/9gmKuCHxvqE1qEoKzYBGpAUcU/6gbrUaWQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by MI7PR04MB154706.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 16:25:41 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 16:25:41 +0000
+Date: Wed, 16 Dec 2026 10:25:33 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Minwoo Choi <binast.c@proton.me>
+Cc: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] clk: imx: imx6sx: put LCDIF1 device node after checking
+ assigned clock
+Message-ID: <ayK7fWAiQ_wwTnsj@SMW015318>
+References: <TKchf5eIjBfTPsQd0bRV6uzM8KtEJSxHZ6yYQ8KKGvBxFCfhB6F51modzqsQGFGHHcU6Sfp_24NrhAWrJFoxwF7LylrqvuDX8ZYYH-D2uSs=@proton.me>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <TKchf5eIjBfTPsQd0bRV6uzM8KtEJSxHZ6yYQ8KKGvBxFCfhB6F51modzqsQGFGHHcU6Sfp_24NrhAWrJFoxwF7LylrqvuDX8ZYYH-D2uSs=@proton.me>
+X-ClientProxiedBy: CPBP307CA0007.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,219 +102,106 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:25:40 +0000
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MI7PR04MB154706:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b3a68353-3220-42ae-b9c7-da9ba5611b30
+request-id: 8c17abea-77fe-49a7-85fa-08df5b913a00
+X-MS-Office365-Filtering-Correlation-Id: 8c17abea-77fe-49a7-85fa-08df5b913a00
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|1800799024|23010399003|366016|7416014|11063799006|22082099003|18002099003|56012099006|6133799003|10067099003|261022075727099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	BUFdhnNVg10PXnbB07K7zYYlKyzWUMVxSWZYj5LIrTDCD8EDV0HqteD1JKWbtKJYV3VKT2+CL6PV5tw/YNGBQsSaxU1C5pmoP7fpAUl8iqP5dNBc2m6QZcNw3CTxkAG5JvIm9M/Mz+piWxWmsCOmF7izovUhyeyxGZUTIw+fYmZDJlijOYtEKddjx1x5g8V6CzggmzDewFxPeD3xSCDQluMTDPIB6etc8v6vMHQ5PPkircleodgjQbIjdlNKi+x5ehV0zDKeyWsfCpuQB3l3EmHzD1SLNg0lxeO2BFxLxBf4jHjl/dbzEJvqlPLmiygTDG61cYD7DdEdknL/ifEGlFP5fPdvJKxjbWX2VgWr7zuLB2pwzT/kMJF9RUbLrh+8XtGMyRMyHKb3qzeJF7zfhQLqqJHH8ZXleEhilH2+R0Wb1d3eQaE5uzBMhXqByQ5kT1on5elctkSBd/TFzHb4gU3S8GtNCuAs8YG6ma4CMbGLiUqF71UXC43ju/FXVmv0T3+mZL2tGPkePxNKw5dnD4NOVuna8/MbB+eOGIAmET6w3LiRyqqQVqvVAEBRIVrK8i/etdE9kH4veNbPrIoZGQExqVL0EIqMZCRIiJ1/zvTzqsDWp0WHJEzTsWnOT7sb1clLfQlI7BwfrLm6bvirgEDNGhAD3ipInnHYpW39Bjk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(23010399003)(366016)(7416014)(11063799006)(22082099003)(18002099003)(56012099006)(6133799003)(10067099003)(261022075727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?R6VPIlDAYtuGSeXPws/3sCkYgMjk7IEzIid5Y4G+Pw+oK29pvRLG+u/XmaF3?=
+ =?us-ascii?Q?aJxhJpPx5lDenfpNTl+sK8fzcRm+Tmt8lc2gi9yjhiJzv83J6OORo7YSjP+b?=
+ =?us-ascii?Q?t+Bg91YZBSEDS6n+Xguy6rTlj9NDxp7Q+h9Rg5UP5rFQBo9gVyYka2kauo9P?=
+ =?us-ascii?Q?v5E3hbK8TLnYzRqyM/QzEZhuy6jpt97HEPIn7504FvD+m7vZQJTu4zaZsOd7?=
+ =?us-ascii?Q?qUPSONZ7nxC8mk1olPSbCmMracHpXAfqtKsKjQ5fyAhISoyCfBtXTwBVygFP?=
+ =?us-ascii?Q?hXdfnH3CFOEi/KfAIlr7WxSTfwtxdM2EQq4EphRXWGE6m4iX8B7wsUCxhCGg?=
+ =?us-ascii?Q?onmtoHcQBv9iP7h7owNPK+lL7wqd6LxM/m58efRUc6Q8CgqZMiDvP9rhSJOx?=
+ =?us-ascii?Q?0hg0hOVWPdH1yVEuYrToVeymh+6V8kg0zYDEkVaMo+FDQTOk6afo+i8V5xtK?=
+ =?us-ascii?Q?qOYwiMe+a7if4WB51vFqZDs/MjvytcKdPkmPt+XxxfRrqzZZ8f88NKGI+IcK?=
+ =?us-ascii?Q?4srv8FtCBDMeExZ+A2lrA3iRfYvJn0UhYJy/ZwQzdqeguLty9VdgJMuVnfYQ?=
+ =?us-ascii?Q?vCuWjHWaqnKeg4lQukb9rkTW2ouhAvcNmDFbNlUNZXhiP+gx1VaUceb3aFNA?=
+ =?us-ascii?Q?csMKT5ENGZdkCHIeaYOt2KjfUWLPvDK596VpL3fUbQ2P81xOOipENCmmVqnU?=
+ =?us-ascii?Q?rCnLPWwiOLYgont92CHtdpctjx7AzYCxJ+BVvCgIq+9TkA6YKuBWdPJfbxy4?=
+ =?us-ascii?Q?AyK79t96p+8r5FC7iC6+rKWHAL5lNiD5pEQ3ukqYwufcb4vBvxGA6fsbOMLw?=
+ =?us-ascii?Q?qbuMs6ET/UHxnxggl6fBlw0Iaop4n/6MMJFZPNvj8IEclGVDorQWR9DwwpJi?=
+ =?us-ascii?Q?h9TEQBy3i+O0AH9ki99pWZm3HDG2199gr8u0veCqVID0C8ahUrMmZcxYzT0o?=
+ =?us-ascii?Q?Y86A9SJBnuIgIrfOt/H4LQBEYN8YtO4WNvJ5VV0t4MUWHfqjdkESL6PFhRi/?=
+ =?us-ascii?Q?vBZnUI47qrNCeyVX3lI9CK3tX0tg3Zh58cbfRX/W0DCBSpgYeWGXA5g3nlGZ?=
+ =?us-ascii?Q?8yxWMmMqTM+VXNNhRKGmzBOOO78ERA6P9701L8JzVI97jicSTOGct9X5TzrI?=
+ =?us-ascii?Q?QPCxj1DYXbLCxmDOE/zXGBTs3sCddTl5Eo+GRFvS+lVSjdJ8/2zdbz1jC3Iu?=
+ =?us-ascii?Q?SQWkohmdgS9RgrGYTB51EfvCYnj8QgY92canH2MJDIC2KmuGb+V6yHpDB/Tm?=
+ =?us-ascii?Q?3Hztb3rofaWg8Bv93sDn1Ti7smtoibwP0lPkM9yN9u+3VjoU5nIaE9bbwSui?=
+ =?us-ascii?Q?OzvXTGlNSRmbni1iQ6+VZqGpsA6cL/aC+6ZkpkDI9XBP7tNK0XkdhMa+UMlF?=
+ =?us-ascii?Q?U2WUfotmIFnEntHWivKRWQbAXlov8JkuMsagdSMv7STu4Zu8BHPmtLWseRc4?=
+ =?us-ascii?Q?ucXB2cCY2M0qurWtV/eXEzaneGgcj7Cm/2OPNca8hvD8g9o/7CZc/EYpPrB8?=
+ =?us-ascii?Q?gsoTj95w7w3FeAIBoISgaCT+QOkgQGg0y+QQVWa+bLq1ziECvCYMH8Bt/sS7?=
+ =?us-ascii?Q?fY1ao2ytoPVpRW/Ms4Vaypk29wkfmhPzWDjLGX1LMXxVPjuoAl/W8AmdU5Og?=
+ =?us-ascii?Q?XlpPqsmCusbsX3Vgw7gi+yzFvxO3Z0/Em9OYARDfM9ZC5Zc+6tOXmd4KRhvn?=
+ =?us-ascii?Q?ouBmvK7jM8HQPOnkOhBITUQEYoViIzpjUVKNe4x11lirZEp+4Jlvgsll/K1B?=
+ =?us-ascii?Q?oe4dGs7+5VZpyo1DI52gaxdqLYFhE2tDfXpWLcF2nfoIlSNdDp0t?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8c17abea-77fe-49a7-85fa-08df5b913a00
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:25:41.3714
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MWs9R8kDp1w5BRSNyJm1CyV5r5kxXTQlfxxExfc1ZwWYmxGQH9T7xv3pRkQhUCAhdlpa2gb28nDhXxHDFx7LpGVv3AYG4XSaY6bZLLIZVULDmXLcEN/tbdg9XzgpS7fK
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI7PR04MB154706
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] clk: qcom: dispcc-sm7250: MDP RCG parked on XO at probe time
-- [Medium] clk: qcom: dispcc-sm7250: non_gdsc_ahb_clk missing
-  BRANCH_VOTED
-- [Medium] clk: qcom: dispcc-sm7250: dispcc_xo_clk_src uses sleep-voted
-  XO
-- [Medium] clk: qcom: dispcc-sm7250: missing .use_rpm leaks CX power
-  domain
-- [Medium] clk: qcom: dispcc-sm7250: DP crypto freq table uses kHz not
-  Hz
-- [Low] clk: qcom: dispcc-sm7250: commit message misstates SM7150
-  differences
-- [Low] clk: qcom: SM_DISPCC_7250 Kconfig omits default m if ARCH_QCOM
-- [Low] clk: qcom: dispcc-sm7250: duplicates dispcc-sm7150.c driver
---
+On Wed, Dec 16, 2026 at 01:46:07PM +0000, Minwoo Choi wrote:
+> [You don't often get email from binast.c@proton.me. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> of_find_node_by_path() takes a reference to the LCDIF1 node. The clock
+> init code only reads assigned-clock-parents and never releases that
+> reference. This leaves one extra node reference after initialization.
+>
+> Put the node immediately after the property check. A KUnit reproducer
+> running the LCDIF1 lookup in imx6sx_clocks_init() observes the node
+> reference count rise from 3 to 4 before this change and remain at 3
+> afterward.
+>
+> OpenAI Codex assisted with source analysis, code and commit-message
+> drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-commit e2d6d4e5dbe846400464b12be7ae49e4de330ca3
-Author: Ishu Brar <patches@brar.si>
+Move after ---, needn't record in commit message
 
-clk: qcom: Add SM7250 display clock controller driver
+Frank
 
-This patch adds a display clock controller driver for the Qualcomm SM7250
-SoC, providing the MDSS clocks, MDSS GDSC, and core reset.
-
-> The register layout is the same as on SM7150,
-> which this driver is derived from; the differences are the Lucid PLL, who=
-se
-> settings come from the downstream driver of the platform, and the AHB, MDP
-> and rotator clocks, which take GPLL0 from the GCC as a parent.
-
-[Severity: Low]
-Is this description of the differences from SM7150 accurate?
-
-In dispcc-sm7150.c, dispcc_mdss_ahb_clk_src, dispcc_mdss_mdp_clk_src, and
-dispcc_mdss_rot_clk_src already take P_GCC_DISP_GPLL0_CLK from GCC as a
-parent; the AHB clock is identical, while MDP and rotator only differ in
-their frequency tables.
-
-At the same time, the commit message does not mention other behavioral
-differences relative to dispcc-sm7150.c: dispcc_xo_clk_src switches from
-DT_BI_TCXO_AO to DT_BI_TCXO, dispcc_mdss_non_gdsc_ahb_clk switches from
-BRANCH_VOTED to BRANCH_HALT, and dispcc_mdss_byte0_intf_clk adds
-CLK_SET_RATE_PARENT.
-
-> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-> index 677e0edccda2b..7ddd534e434bb 100644
-> --- a/drivers/clk/qcom/Kconfig
-> +++ b/drivers/clk/qcom/Kconfig
-> @@ -1705,6 +1705,16 @@ config SM_DISPCC_7150
->  	  Say Y if you want to support display devices and functionality such as
->  	  splash screen.
-> =20
-> +config SM_DISPCC_7250
-> +	tristate "SM7250 Display Clock Controller"
-> +	depends on ARM64 || COMPILE_TEST
-> +	select SM_GCC_7250
-> +	help
-> +	  Support for the display clock controller on Qualcomm Technologies, Inc
-> +	  SM7250 devices.
-> +	  Say Y if you want to support display devices and functionality such as
-> +	  splash screen.
-
-[Severity: Low]
-Should SM_DISPCC_7250 include "default m if ARCH_QCOM"?
-
-arm64 defconfig enables CONFIG_COMMON_CLK_QCOM=3Dy and relies on Kconfig
-defaults to build Qualcomm display clock controllers as modules, as all
-existing ARM64 *_DISPCC_* entries and SM_GPUCC_7250 do.  Without it,
-SM_DISPCC_7250 stays disabled in defconfig builds.
-
-> diff --git a/drivers/clk/qcom/dispcc-sm7250.c b/drivers/clk/qcom/dispcc-s=
-m7250.c
-> new file mode 100644
-> index 0000000000000..109cb290daff9
-> --- /dev/null
-> +++ b/drivers/clk/qcom/dispcc-sm7250.c
-
-[ ... ]
-
-> +static const struct freq_tbl ftbl_dispcc_mdss_dp_crypto_clk_src[] =3D {
-> +	F(108000, P_DP_PHY_PLL_LINK_CLK, 3, 0, 0),
-> +	F(180000, P_DP_PHY_PLL_LINK_CLK, 3, 0, 0),
-> +	F(360000, P_DP_PHY_PLL_LINK_CLK, 1.5, 0, 0),
-> +	F(540000, P_DP_PHY_PLL_LINK_CLK, 1.5, 0, 0),
-> +	{ }
-> +};
-
-[Severity: Medium]
-Are these ftbl_dispcc_mdss_dp_crypto_clk_src frequencies in kHz instead of
-Hz?
-
-With clk_rcg2_ops, qcom_find_freq() clamps any Hz-scale request above
-540000 Hz to the last entry (pre_div =3D 1.5), making the pre_div =3D 3
-entries unreachable and overclocking 108 MHz and 180 MHz DisplayPort
-crypto modes by 2x while reporting 540 kHz.  Either convert the table to
-Hz or use clk_byte2_ops as dispcc-sc7180.c does for this RCG.
-
-[ ... ]
-
-> +static struct clk_rcg2 dispcc_mdss_mdp_clk_src =3D {
-> +	.cmd_rcgr =3D 0x20c8,
-> +	.mnd_width =3D 0,
-> +	.hid_width =3D 5,
-> +	.parent_map =3D dispcc_parent_map_3,
-> +	.freq_tbl =3D ftbl_dispcc_mdss_mdp_clk_src,
-> +	.clkr.hw.init =3D &(const struct clk_init_data) {
-> +		.name =3D "dispcc_mdss_mdp_clk_src",
-> +		.parent_data =3D dispcc_parent_data_3,
-> +		.num_parents =3D ARRAY_SIZE(dispcc_parent_data_3),
-> +		.flags =3D CLK_SET_RATE_PARENT,
-> +		.ops =3D &clk_rcg2_shared_ops,
-> +	},
-> +};
-
-[Severity: Medium]
-Does using clk_rcg2_shared_ops here break bootloader display handoff?
-
-During probe, clock registration invokes clk_rcg2_shared_init() ->
-clk_rcg2_shared_disable(), which parks the active MDP RCG onto 19.2 MHz
-BI_TCXO mid-scanout and can cause flicker or panel blanking until DRM
-re-initializes MDSS.  Switching to clk_rcg2_shared_no_init_park_ops, as
-sibling Lucid drivers such as dispcc-sm8250.c do, avoids parking the live
-clock.
-
-[ ... ]
-
-> +static struct clk_rcg2 dispcc_xo_clk_src =3D {
-> +	.cmd_rcgr =3D 0x6044,
-> +	.mnd_width =3D 0,
-> +	.hid_width =3D 5,
-> +	.parent_map =3D dispcc_parent_map_2,
-> +	.freq_tbl =3D ftbl_dispcc_mdss_byte0_clk_src,
-> +	.clkr.hw.init =3D &(const struct clk_init_data) {
-> +		.name =3D "dispcc_xo_clk_src",
-> +		.parent_data =3D dispcc_parent_data_2,
-> +		.num_parents =3D ARRAY_SIZE(dispcc_parent_data_2),
-> +		.ops =3D &clk_rcg2_ops,
-> +	},
-> +};
-
-[Severity: Medium]
-Should dispcc_xo_clk_src use DT_BI_TCXO_AO instead of dispcc_parent_data_2
-(DT_BI_TCXO)?
-
-DT_BI_TCXO_AO is declared to match clock index 1 in the
-qcom,sm7150-dispcc.yaml binding but is left unused.  DT_BI_TCXO maps to
-RPMH_CXO_CLK, which votes in RPMH_SLEEP_STATE and blocks XO shutdown
-during system sleep whenever dispcc_xo_clk_src is enabled, whereas
-DT_BI_TCXO_AO (RPMH_CXO_CLK_A, as used in dispcc-sm7150.c) only votes in
-active and wake states.
-
-[ ... ]
-
-> +static struct clk_branch dispcc_mdss_non_gdsc_ahb_clk =3D {
-> +	.halt_reg =3D 0x4004,
-> +	.halt_check =3D BRANCH_HALT,
-> +	.clkr =3D {
-> +		.enable_reg =3D 0x4004,
-> +		.enable_mask =3D BIT(0),
-
-[Severity: Medium]
-Should dispcc_mdss_non_gdsc_ahb_clk use BRANCH_VOTED (or BRANCH_HALT_VOTED)
-instead of BRANCH_HALT?
-
-In clk_branch_wait(), omitting BRANCH_VOTED forces halt-bit polling on
-disable; if another hardware voter such as RSCC keeps this branch active,
-disabling it busy-waits 200 us, triggers a WARN(1) ("status stuck at
-'on'"), and returns -EBUSY.  All other Qualcomm dispcc drivers, including
-dispcc-sm7150.c for this same 0x4004 register, mark it as voted.
-
-[ ... ]
-
-> +static struct clk_regmap *dispcc_sm7250_clocks[] =3D {
-> +	[DISPCC_MDSS_AHB_CLK] =3D &dispcc_mdss_ahb_clk.clkr,
-> +	[DISPCC_MDSS_AHB_CLK_SRC] =3D &dispcc_mdss_ahb_clk_src.clkr,
-
-[Severity: Low]
-Can this extend dispcc-sm7150.c instead of duplicating it?
-
-SM7250 and SM7150 share the same DT binding, clock/reset/GDSC header, 43
-clocks and register offsets, MDSS GDSC, reset map, critical CBCR, and
-0x8000 clock-gating setup; only dispcc_pll0 (Fabia vs Lucid) and the MDP
-and rotator frequency tables differ.  Parameterizing dispcc-sm7150.c with
-compatible match data, as dispcc-sm8250.c does, would avoid duplicating
-over 1000 lines and prevent copy-paste drift.
-
-[ ... ]
-
-> +static const struct qcom_cc_desc dispcc_sm7250_desc =3D {
-> +	.config =3D &dispcc_sm7250_regmap_config,
-> +	.clks =3D dispcc_sm7250_clocks,
-> +	.num_clks =3D ARRAY_SIZE(dispcc_sm7250_clocks),
-> +	.gdscs =3D dispcc_sm7250_gdscs,
-> +	.num_gdscs =3D ARRAY_SIZE(dispcc_sm7250_gdscs),
-> +	.resets =3D dispcc_sm7250_resets,
-> +	.num_resets =3D ARRAY_SIZE(dispcc_sm7250_resets),
-> +	.driver_data =3D &dispcc_sm7250_driver_data,
-> +};
-
-[Severity: Medium]
-Does omitting .use_rpm =3D true leak the CX power domain vote?
-
-The qcom,sm7150-dispcc.yaml binding requires the CX power domain, which
-platform_probe() powers on via dev_pm_domain_attach().  Without
-.use_rpm =3D true, qcom_cc_really_probe() skips devm_pm_runtime_enable()
-and pm_runtime_put_sync(), leaving pm_runtime_suspended() false so
-genpd_power_off() can never power off RPMHPD_CX (or its parent mx.pd)
-while the driver is bound, and leaving runtime PM disabled on the
-registered clocks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dispcc-sm7=
-250-v2-0-ce189b9695a8@brar.si?part=3D2
+>
+> Fixes: 0a22b3a6f446 ("clk: imx: imx6sx: Allow a different LCDIF1 clock parent")
+>
+> Signed-off-by: Minwoo Choi <binast.c@proton.me>
+> ---
+>  drivers/clk/imx/clk-imx6sx.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/clk/imx/clk-imx6sx.c b/drivers/clk/imx/clk-imx6sx.c
+> index a7266e20258de1405d6d532e002b4b2776cb3904..db95223bb6be94fe4148d3003681f3455246b8ca 100644
+> --- a/drivers/clk/imx/clk-imx6sx.c
+> +++ b/drivers/clk/imx/clk-imx6sx.c
+> @@ -500,6 +500,7 @@ static void __init imx6sx_clocks_init(struct device_node *ccm_node)
+>
+>         np = of_find_node_by_path("/soc/bus@2200000/spba-bus@2240000/lcdif@2220000");
+>         lcdif1_assigned_clk = of_find_property(np, "assigned-clock-parents", NULL);
+> +       of_node_put(np);
+>
+>         /* Set parent clock for LCDIF1 pixel clock if not done via devicetree */
+>         if (!lcdif1_assigned_clk) {
+>
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> --
+> 2.54.0 (Apple Git-157)
+>
+>
+>
