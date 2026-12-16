@@ -1,57 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432181;
-	b=NeRNzrbtOvyQmnbP0506JIRI7ZlStI4QIZ2RD+cJNwpbOMyXlwVr1fgMcRjjncjJklSY
-	 iUBsRsKoG02h4RAKGQl2CiXXBx9lxecYYy0sYPuqOxS0Od2qkR99lZPz86wMh042v/gOx
-	 cjGL5+uCdccoL2ewiZkbUlbZGVpO246POqUmWC7CanQU7fpHYKYIEUSTZ84/rpicTa9Ky
-	 UC7V2/Vt9PnOMmNg+QdN7l5ceS1Ofi7DXrt4I9yyci6TOraAX0jztd3CpHSaIZtI9Rmyg
-	 JxQSDKVFlvon8oZHOFh+dCUI8JgkHcJf8MyuNCZh/Yt4z9uMzOCpLsZWeN/Ojj7oN2Q==
+	t=1797434014;
+	b=deFjK1bUyVQ/dz+a+mvuiiGh6dT/iY+jIoMEixtVflWAX+F+7kgDz23o98qrcbwW9e1d
+	 x84h8NMj97FUqUKU0BTEzLt21LU8ldvZG+5P5TRYMLMnZ/rq4DMjTOWhNwhSp5v9AiNLS
+	 CBJZ/Z2AYqApbYRXDBiXlV9u6WLS4i0itljlWY069dZCMFE5zl7XKZbyOtVBCMzqyzUAj
+	 6xpjp9hiHVqhtId1rpWbv0EsXKwdjuIsqqSROrD7A3pH3tWKk3196aINIvGMnCHE6Yj5V
+	 RKri9nieyF3ypPm3AHTodyNH0okiYIU8rC2kWrO9eJftoHI1NOUJIpjyaT87kNWZSTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432181;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=C8RyeAubnX4dNSByR4K0iLgSZGjY2nH9s7mwFJ5ZEI4=;
-	b=TCNGWDL+w8wXnnNbWX/yMG3LAZawxEybbR6QQJZ5KjPG9tQF4dgT06OuXnRvspX9AlI3
-	 QlbHAKpTtUCeHj8EcEes9Dp0rx1B5avqzxyhlcxOS1Ec8FkC5PLD5bzqThzsSCkNlXU1M
-	 RHCYgpEhGn3Jn5OXuPu4lHVNkmMXRy65r8Ns/QHGQg6N1yWy2QWIO5mZhNb4gRbE9YlUG
-	 +GwxQbgT0uA871NdyB078axViq9LYzYKeCyyrhEmHxocE6xWUahuFcVOa/3kmM4YfeHDP
-	 JM8QVDXfKRcs2b3RaYmTWrWUrPJFtHZG+Ihkd/wugifLNJfCQBZH3/Mlo2+c6d+B+4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434014;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=eIOVC+H5HgYL/u3mEw4cpYwATwk9belNN+m2YYuJRes=;
+	b=K8QTurtUZk+OgbT/eCSOpciOxmCmrm8sX9QYavp/FxOO/CDr6OKxNj0N7yDZUAyyD2xk
+	 yabwD45dBjxgRQSeXHOOmKGFwQjLUf6B5xMpLuH79K3iQ4UPb1lLkh5pBZP/Q7/DSR3ua
+	 buiwMMlbfBCp512eQZVDcBUiU7j4w5Iem5jPNEX3AUBatKMazMluICHvtQbrNJh8vLk2l
+	 q/yUqcOyvHUdZOspLTfoMXSBGXafWCzQV14PoKJtNJCTo8jXu9D94y3O/c2br6ViOtxQL
+	 VL1dKiGdd3EdAo7xDFQbihYq0CR1yrmpEVQ850X3cmS3Z1Wgl5wQQb9EVIb5PelD/ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxOkPBMB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ejQb/uNH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6087B606A31D;
-	Wed, 16 Dec 2026 14:43:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA1D606A320;
+	Wed, 16 Dec 2026 15:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxOkPBMB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02C991F00936;
-	Wed, 16 Dec 2026 14:43:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejQb/uNH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D898C1F01567;
+	Wed, 16 Dec 2026 15:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797432181;
-	bh=C8RyeAubnX4dNSByR4K0iLgSZGjY2nH9s7mwFJ5ZEI4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mxOkPBMBiELKis/gB3F2ETFjiPZGOl3+TqtVBjxRjFf8L98VW1yvERRDZ2YiT1LCr
-	 uxOvooGXT8UujzDyWm6Whng7KFmrqxUlpeySGslgu0nFRJp8nf7+U4nKznJooJh+HQ
-	 z3vH3vhyc5Y7sij7M5nvVV9TgDm4hGEatkkIhQfyHOqLroiLNTocLUHZ9Yx6WTD/qp
-	 +a2cG0Tej92vKLQlR2GKwN5Sq9QITIgu54p2Y8ihSwPahxVZIwqcHMIW24xSK7v55H
-	 lSw5NMWmgva5gBN0ZcabeTSfV7kfI1A4okGnM5wy5o/PBM1g42hQ1IbuQErkxvpJPp
-	 kjQz76CvqOTfQ==
-Message-ID: <sashiko-outbox-273241@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable
- MTU3a on PMOD
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797434013;
+	bh=eIOVC+H5HgYL/u3mEw4cpYwATwk9belNN+m2YYuJRes=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ejQb/uNH2FZURB8G94J7OpxqkKxUeG+AHZ9ooc1Fi2TQNzoFv9JyFgcDaV83Fjs+4
+	 FV1uuQZcILt9sarQZuRMQAKLifKS4k2eehy5SCAwIXoarqUoezzBDvdDYb5EZ+JdRp
+	 rsPQVBwViNv2liO5msrwg0upzBg+leUakMVUq6n6pVOluMkY94SulEyMWHjvGqugLo
+	 WwRCtfWxhTNbiBPQml52wt8wY/sCrG/BEZUvHcn6fcwRgTwbGe6sHVYjw7z3VEwkN4
+	 U98dYTeIrwhqI1MYYipbZqIG+Kdzyq8vK6RlQKuFKM999VQRT1KXZ6J5TcKcCWK4eT
+	 8E/9MGA+hogRQ==
+Date: Wed, 16 Dec 2026 15:13:26 +0000
+From: Lee Jones <lee@kernel.org>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rafal Milecki <rafal@milecki.pl>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Subject: Re: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain
+ and Reset due for the v7.5 merge window
+Message-ID: <20261216151326.GR87716@kernel.org>
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+ <20261211090722.GH49569@kernel.org>
+ <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
+ <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
+ <CAPx+jO8yNPnn3CHRj-+_FeSivOk44Vd-DEzgTE9P98vAKRaxMw@mail.gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,61 +80,56 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:43:00 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPx+jO8yNPnn3CHRj-+_FeSivOk44Vd-DEzgTE9P98vAKRaxMw@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: renesas: mtu3_pins omits power-source on 1.8V ISO
-  POC domain
---
+On Fri, 11 Dec 2026, Ulf Hansson wrote:
 
-commit ef3bb323560daf9934829be9142f51ce9c1a006d
-Author: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+> On Fri, Dec 11, 2026 at 2:16 PM Linus Walleij <linusw@kernel.org> wrote:
+> >
+> > On Fri, Dec 11, 2026 at 12:29 PM Ulf Hansson
+> > <ulf.hansson@oss.qualcomm.com> wrote:
+> >
+> > > Alright, so it looks like you decided to pick up the bcm pmdomain
+> > > changes as well. I still don't have anything queued for that, so this
+> > > should be fine as is.
 
-arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
+What's what happens when I see Acked/Reviewed tags in MFD sets. :)
+> > >
+> > > Rather than pulling this, I will just defer to queue anything for the
+> > > bcm pmdomain until the next release cycle, to make sure we prevent
+> > > conflicts.
+> >
+> > The driver is pretty simplistic so I don't foresee any urgent fixes
+> > for it this year.
+> 
+> With AI, I'm sure one can find something. :-)
+> 
+> >
+> > Maybe this was the first MFD driver with a power domain cell?
+> 
+> We have more I think, but usually it's better suited to use an
+> auxiliary device/bus, at least if it's the same device node that is
+> being shared.
+> 
+> >
+> > I'm kind of used to Lee's large-ish immutable branches since there
+> > are often GPIO and pin control in the MFDs. If I see conflicts or
+> > new development I just take a deep breath and pull it all in and
+> > put some fixes on top.
+> 
+> To me it is case by case, depending on how much there is going on for
+> the driver in question. If much, it's better to get an immutable
+> branch with only the minimal dependent parts.
+> 
+> >
+> > The only problem is that all the other commits from that branch
+> > end up in my shortlog in the pull request to Torvalds, but I usually
+> > just write that in my pull request letter and that's fine.
 
-This commit adds the MTU3a pinmux definitions and enables the mtu3 node on
-the RZ/G3L SMARC EVK when PMOD_MTU3 is set.
+Thanks chaps.  Let me know if you need anything else.
 
-> diff --git a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts b/arch/ar=
-m64/boot/dts/renesas/r9a08g046l48-smarc.dts
-> index 21fd0b3a47b15..1c2f09eead054 100644
-> --- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-> +++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-
-[ ... ]
-
-> @@ -220,6 +241,17 @@ i2c3_pins: i2c3 {
->  			 <RZG3L_PORT_PINMUX(2, 1, 4)>; /* RIIC3_SDA */
->  	};
-> =20
-> +	mtu3_pins: mtu3 {
-> +		mtu3-ext-clk-input-pin {
-> +			pinmux =3D <RZG3L_PORT_PINMUX(8, 4, 14)>, /* MTU_CLK_C */
-> +				 <RZG3L_PORT_PINMUX(8, 5, 14)>; /* MTU_CLK_D */
-> +		};
-> +
-> +		mtu3-pwm {
-> +			pinmux =3D <RZG3L_PORT_PINMUX(K, 0, 14)>; /* MTU4_IOC_A */
-> +		};
-> +	};
-
-[Severity: Low]
-Should both subnodes of mtu3_pins set power-source =3D <1800>?
-
-Port 8 (P84, P85) and Port K (PK0) both belong to the PVDD1833_OTH_ISO_POC
-domain in r9a08g046_gpio_configs.  The adjacent pin groups on the same doma=
-in
-(rsci2_pins, rsci3_pins, and rspi2_pins) all specify power-source =3D <1800=
->.
-
-rzg2l_pinctrl_register() only caches the existing register state at probe a=
-nd
-relies on consumer pin groups to program the domain voltage.  If PMOD_MTU3 =
-is
-enabled without RSCI or RSPI probing first and firmware leaves the rail at
-3.3V, these pins operate configured for 3.3V on a 1.8V rail.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216143034.1353=
-45-1-ramesh.shanmugasundaram.vt@renesas.com?part=3D4
+-- 
+Lee Jones
