@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436051;
-	b=ftS2c2FabDmg0wyahpUw1fhN8MIpU2XYRqY3EPoarGXMV3Y8BVueI6zcwdAwNQpr/UNJ
-	 SHyjkMp8mQzIJmCnqa9Pi4iIyAsHJppHOAWun5RTY/ecIVFuP8HeudTmnCspz1nSVpP/4
-	 zSsrO4Qtpcqmp3YBiFLzGDMWS/l6kH+re1ZLDXHn1daQrwxHZ6T2MFnUJnx+j3RKqNCxV
-	 OaEH7hEBFzim5rv7KSYczTGj+0RXbnvwuop+rjKwTjcPi4KEJfkmGMfwiQ+O86JcxNMLy
-	 +EhiRt61ip9DYxZNHrSBQBv0FRE5Ngx9OL9eGTqqdO9M7rHpryC3izK/QwL30tghIIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436051;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Yf7saH7Jf1lpgjm1dkk5CoEzuj/1nT3jN+v1cGKQTDA=;
-	b=qFmr/r/IkYqHooi2IaJOUB9zlQVOTQbQZqRtgrTwe500TuhP5A0FQSsJAJ+sez/mPkF2
-	 Av0OdGtACvQcYesDP+pUTAy0CxY9yKDcTLtp3vDXKqZWEf9Ya8sJs7Ia8jCzGcnk9f7Cp
-	 jrPHXgyBnlxl2cByxlk5rC9dJVYS43wdpKzuxWYVM7nRniUe2Fb10LW7qWEicqKY/ViJN
-	 UoKBLfmH4iM+dgB1EI3cFRygxJT4hTpBNZ17SUHfGd4P90kU2D1kbiWHrosyvqLSmlGLG
-	 qS+DylQIn/8DKl/FlUpw2awB8Q7pyIwW6FVMlhwUdADT3Oxv58SGxmd8tYMkNZH38Qw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797437348;
+	b=Z5MhnAli/tCp19PDKzCC+i8supEdyRaWtIbdExdz3qt/0nvos45nv53jQkJOvOZByiTR
+	 IKQiJMpWRaiMSoNEMpv03c9JA+aK0j0wxd+1d1JdDh1oDpjiqlnYC3bRo1VhMoqinUZEA
+	 A9bD/xvK3Zhe/thki8LL+Rv0eOmf/pUFplkpFVbycJKL3rvOqmjrB86kD72z0H0h8dgq/
+	 f8YHqW8toiKH+apaUsUY0yHF/+dGIZ0CXkHgl1kTAcmO4dZzPL50uOr5D8QatbB2uQAkN
+	 reEBmCIqwf+3zRdfiv2IxLA7EjAYcWhxdM+OTAMUOsASQCY8G7o3SyLai2ID8HVTLFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437348;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=jzZvCK0F2C55DkAPFeoZX8g5KVAX0ie/azNChY2Iay4=;
+	b=W4QxJlqFUqSLalkES3Jppz06Jup1AyOlJ35bN2PLb3exC+ArlosEEtes2cJe1U/puWks
+	 z4Bpau9dy3OVbwrg0o727GLSQi2dIEORd968p/lLet6NwlA9x4wxv2sXqTL/cBIBKvOLX
+	 thvcyXf6kUMv7Aks2YOa+zA652bxlUJrybji8Vbs1djOBzq7QpZwFY4iEOerA7TTT2ytO
+	 DckYJRLaAoKjWDoS3eXrYKqgx0JALVWUGZHh7iqhD933kRwbWgV0AZ+qRlxIKRtf9rrn/
+	 VHzq4krP8krYxLj+YUX7tuwWLbsaPUHA0CBP3/FXyq5YGLkBl9p9xtFg73Jq2D8RbGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/7r2Ido";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 287A8606A31D;
+	Wed, 16 Dec 2026 16:09:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/7r2Ido
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797437347;
+	b=n+fvjQ+aNtRX2ziCY0PrIcSTNIQ1gwwPEQMKa1QgeWmj0+mYYwzbXEgeY7XagvXBNSQd
+	 pnasTUbSoxE0WA36dzzv+GF+U9GVNT8vsk7c6NFffBId4O+DQ9FvWB2CcqLzQN5Ej78sH
+	 NQwFVjdutpq5gkRQk9E6cUDuvN0klQvZfR3ZBx43SXvD1uTw2x2A2yNKkSmAw83WJxOHZ
+	 D02e2VZn4+VilMgfFijHvUZy2PXCddNkKgWUiRTNzzd78NiWQYAEGkO1Cm77glPe6fays
+	 dK9Bs2WBnEshKPGvVJFU1L7VdnmBqx538mupEudak2/mnPhlYuwPhENByb0esdWL5sg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797437347;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jzZvCK0F2C55DkAPFeoZX8g5KVAX0ie/azNChY2Iay4=;
+	b=HU2QR+r+Tf1SqqEjr1p16LukdXsFx6YPwBScWJrDDoElkxXdH0tZMcTfGuI6+jJFX9UN
+	 reF8rxm1ET336QwrL03v/3qWl4HjJkZ4STkWxK1r1+IKCf3CUwONQ5z64P8DGbMZfWnSa
+	 r1oAMX00yuAqm6c7JkHYHICzVgqXy5fb6DNg3bshjJUnRImKAKqWUG1WiCRyhkvmEREi3
+	 +ho0eT240g2SdgAez6koNUSd0yQSTI1C0KLfizjZDl/cGy5CiG7Xd+KssZx+ydWJt/5LN
+	 VxE/BJ+gUBxrlVuhs6a0RPUcctsqYdm6xUl/yg+7HA292NV6A8D56OR17hSmzze2Rkg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6BA606A320
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 15:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F6BA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1819688f8f.0
-        for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 07:47:30 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436049; x=1798040849;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Yf7saH7Jf1lpgjm1dkk5CoEzuj/1nT3jN+v1cGKQTDA=;
-        b=S0LHfwZ5EtT3IdiQCMwgXE0BYkcnmWNAWfczUxbV122RdT0WptD2EsEl3GNRS8dIB4
-         ygvkqv5aCzvnTTncQgQgag0bHTB2/sOq242/7Y+JbjPWLk1MZoZ7ya8Pgx5wau3MfidZ
-         lythWIetnB747W3HxZx5Hf+EiYaiaiUpemcCBlLkNr6DtviE9QDdL9QUDUL/vrVs7p5z
-         zdd9nqu/+FiT7ix6oHv3GpTm46lrJ6V6mq3jCxGO4BQCW8JmUG01oj7cJRpXjHZXB/RI
-         k3SxKbWIe1KAtoYWD1XdszMWA7GaBmeN7HHuX5spGWvsX18kNZTXEJwGM6coqBNipXK5
-         UA0g==
-X-Forwarded-Encrypted: i=1; AL+hErFSV1p2/w6D8xobjlMI/LMwOfG9rhuQ/ca6mFgyzok/vX66akVKvdoIYEfAGxID3CHLLPlAuYarbiU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw515AzcY0fSWHm4wS8nmKk6xmmqzROyJwcFDg5pvCymyOvDhi
-	StrIeypd9FCQcLBNQONla8QPc/dRDOcSkw/Yvzb0Bkj6G0/IxahNkoBr
-X-Gm-Gg: AZFdTZcKafFJ3mNq0hPbKfLOPvYBYBYtWVs0kVTLt4KwseM1/vHlsSH7nrSwvfF46xx
-	gemBB2pNFKJJEQn9YdfeQmbsJkp9NY+WeCbcDe9aDVXRqxGREIXO8DCeE6g4K9rwc/mX0jdzAei
-	jB9M6D+Et8Vl/flt/KYB1DCWV7BSEmVsf1U9467CkEWd/jbpdAbxEbjwKAjigrF4plhLOr8GeTZ
-	oDv7OjAdaKTuWF6jKRs+xuhzjdGZS/CYScOiOY7td99hbmWwm43/Po0BitfNm5P1QWl+ExOppm9
-	mQTVFwUa6ZBQ2K6LHUQKYEN9QkY/apMRstQy3OdRnIYzgcLqr4Bv4lCvoYLwelLUp0yuaVuqrI7
-	JV2DhVP3ZHknqIqFIuFn9Bl4pCF+L2nkCMTdmxhdC8kCb7ndh3Ld5AB/f3HO/nd/TA2PaVtBsuA
-	p5WYpxAh27xqTZrOpIULvJJGVW+KuUpdlxBDPkVKHRrtCR7Vj2k0FvhMHcfDKP0BCXoEqcy83TQ
-	btD+ub5eFA9tcppnq7GSFSZhvX1XrMAOgB/ff2fltFgbuxCHHjNYHbME0fk60TqN6eJpG0kYvKC
-	nHoO1t1vYlAIUrJKB55/REOQ6M57b4IMbNN6RU5wVm/yP1Ci6WgDmS6O0/FtLuYS5BhltPhv58Z
-	B5k7eJ4WLh3Tsy6CvIrKfdarUiioJRx3RuZk8n/izNeU2nEJxIbEln/HwwM3JYysl654=
-X-Received: by 2002:a05:6000:18a5:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4ea5bc73449mr6258038f8f.11.1797436049390;
-        Wed, 16 Dec 2026 07:47:29 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm6830402f8f.36.2026.12.16.07.47.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:47:28 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jian Hu <jian.hu@amlogic.com>,
-	Chuan Liu <chuan.liu@amlogic.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-amlogic@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC/RFT v2 03/18] clk: meson: vid-pll-div: add set_rate and determine_rate support
-Date: Wed, 16 Dec 2026 15:47:27 +0000
-Message-ID: <20261216154727.1485022-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr> <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
+	by smtp.kernel.org (Postfix) with ESMTPS id 644E51F00936;
+	Wed, 16 Dec 2026 16:09:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437347;
+	bh=jzZvCK0F2C55DkAPFeoZX8g5KVAX0ie/azNChY2Iay4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Z/7r2IdoOV4dASyLUe4MoTdYXnP0sfmkDHFHca4iS7sTq22GW8ASUS3879AcTQ8/L
+	 /aGbiWKvJ5P/5Mf9wA01AcET2MEbx8cjQcaxi4T8IzXPINnupbwFIJmSBJDwGQqdq6
+	 Wz80PllMJce7o5GjXS4Spczyi/TKNhXum7tfEmM9U9GPhP1iNWqCZf/lUmRPvY+LUw
+	 Z6NfgJFG8Gp3wi+8x1uj0AnDkn5pw4Mr2NaRiDhMJxMkmHFghvxoTpLWglVLDQPPc8
+	 4kaNVNiHm7+cderunRDwrkEL3uc4GzuMrEhVqG7PYZF81B4AW2hnLAxkj5Vh5QDHRx
+	 nj1vACJNtCTBw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DB9F8547E4;
+	Wed, 16 Dec 2026 16:09:06 +0000 (UTC)
+From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
+Subject: [PATCH v2 0/2] clk: qcom: Add SM7250 display clock controller
+Date: Wed, 16 Dec 2026 21:38:42 +0530
+Message-Id: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -104,36 +83,76 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOTQ6CMBCFr0K6tqYtIOLKexgWtExlTAScKURDu
+ LsFTVy5/F7e3ywYCIHFKZkFwYSMfRfB7BLh2rq7gsQmsjDKHLQyqWyQB+ck3wuTK+kh1aCzIs+
+ UFzEzEHh8bn2X6sM82hu4sJZ8HQSPMQ6Fn61FDj29theTXtV/g5OWSqrCNuBtWR6VPluqac8oq
+ mVZ3kWOlvnPAAAA
+X-Change-ID: 20261023-dispcc-sm7250-fe31e147540f
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ David Wronek <david@mainlining.org>, Jens Reidel <adrian@travitia.xyz>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>, Ishu Brar <patches@brar.si>, 
+ Danila Tikhonov <danila@mainlining.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797437344; l=1732;
+ i=patches@brar.si; h=from:subject:message-id;
+ bh=358K9xD6k8iAFkizcu+OWVenwxIy3wDVRs/RLB+4xco=;
+ b=B6EKJ+DlQEttF8sHqxfKEq1DUKrq/8Tf3RKU4Szng2D8DWBW0B0zReeMm+gEC/65OEy2LTz12
+ ropfD8mQu33B637OoekzGbxEGPJR6K2o0QWFYR8Kbw+vUnRdHWNyH6s
+X-Developer-Key: i=patches@brar.si; a=ed25519;
+ pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
+X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
+ auth_id=1189
+X-Original-From: Ishu Brar <patches@brar.si>
+Reply-To: patches@brar.si
 
-Hi Ronald,
+Add the display clock controller of the Qualcomm SM7250 (Snapdragon
+765/765G/768G). It provides the MDSS clocks, the MDSS GDSC and the core
+reset.
 
-On 12/12/26 21:45, Ronald Claveau wrote:
-> Add a `preset` parameter to `struct meson_vid_pll_div_data` and implement
-> `determine_rate()` and `set_rate()` callbacks to allow changing the
-> divider ratio at runtime. Export the new `meson_vid_pll_div_ops`
-> under the `CLK_MESON` namespace.
+The register layout matches SM7150, so the binding and header are
+shared and the driver is derived from dispcc-sm7150. The differences
+are the Lucid PLL and the AHB, MDP and rotator clocks, which take GPLL0
+from the GCC. PLL settings and frequency tables were checked against
+the downstream driver.
 
-The T7 needs the same ops for its HDMI video PLL divider, which has the
-same val, preset and sel fields as on GXBB. I wrote a similar patch for
-my T7 display RFC [1]. I will drop mine and use yours.
+Tested on a OnePlus Nord with next-20261215: the DSI panel works and
+five DPMS off/on cycles leave no clock stuck. DisplayPort and the second
+DSI link are untested (the board has neither).
 
-Two comments from my version:
-- recalc_rate() rounds up (DIV_ROUND_UP_ULL), but determine_rate() and
-  meson_vid_pll_div_get_div() round to the closest. As sashiko noted,
-  the two can differ by 1 Hz, and then set_rate() finds no exact match
-  and returns -EINVAL. Using the same rounding as recalc_rate() in all
-  three callbacks avoids it. Mine did that.
-- In this version g12a_vid_pll_div still uses meson_vid_pll_div_ro_ops
-  (sashiko pointed at it on 13/18). I have a VIM3 (G12B) and can test
-  the next version there, and on the T7.
+Signed-off-by: Ishu Brar <patches@brar.si>
+---
+Changes in v2:
+- Add qcom,sm7250-dispcc to the SM7150 DISPCC schema and reuse its header,
+  instead of adding a copy of both (sashiko-bot)
+- Set CLK_SET_RATE_PARENT on dispcc_mdss_byte0_intf_clk, like byte1 and the
+  other SoCs (sashiko-bot)
+- Rebase on the qcom for-next branch, the GCC dependency is applied
+- Link to v1: https://patch.msgid.link/20261023-dispcc-sm7250-v1-0-07bdefb99801@brar.si
 
-Could you send the clock patches (01-10) as their own non-RFC series?
-The T7 clock series would depend on them, and it would not need to wait
-for the DRM part.
+---
+Ishu Brar (2):
+      dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
+      clk: qcom: Add SM7250 display clock controller driver
 
-[1] https://lore.kernel.org/all/20261213100421.907799-1-tanure@linux.com/
+ .../bindings/clock/qcom,sm7150-dispcc.yaml         |    9 +-
+ drivers/clk/qcom/Kconfig                           |   10 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/dispcc-sm7250.c                   | 1018 ++++++++++++++++++++
+ 4 files changed, 1035 insertions(+), 3 deletions(-)
+---
+base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
+change-id: 20261023-dispcc-sm7250-fe31e147540f
 
-Thanks,
-Lucas
+Best regards,
+--  
+Ishu Brar <patches@brar.si>
+
+
