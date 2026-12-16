@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797425357;
-	b=0CIWsfs6ByA01Pj4VRWwz/SonB0B9750k5+BnE8tkWTBHArRHZJ52ZrsBXe3Gyx/joUF
-	 7SDdAQnw2+0fPTivVTVQA+tYIMz/aBUd97i7zzpPhR0hiK++y77O0XTuRBdMdbjH9uVxw
-	 6lhyy/z8XTn6xwzLkWF5mCoX3riCZY1zUmE+xbv2w4ogdQ1EpcBneDZQjjatG5L9i1eJG
-	 ukFF5CvWAsOKzl/u+2xad+xxuqNwFeMDYxxbPEfpIIXsG42liZmIXLGd3krI0Ul+DUpPW
-	 Y7DWuS7BVvYT0D6I6LwyBFtRv8Tsw2Y3sW+NHj2d1eAzT2yamoXrSP2chh77mwVMOgw==
+	b=gbqDT7DfRQdyTjjypIqJXqarg+WiqiwX8Q9T6tZi5cTliVzstnfSED/f/26dOBK3W+mp
+	 qS7WgCMDmZQm7k//5os1YdYzFptWUFjNgGYziZUa0yw9kmktzgAcqMQin4TuVkfi9HVls
+	 cJOmfuQKfKd9O8hEF305+0Kv4VdG7TA6SOv/EQnaG7mf7iY5Arw4CvKyFft1zE7/63vBP
+	 9QacmSi2e0v1UChOZYogQx2/ivX+He2TdaEk4Io37lJmxNw1Lodq7q35GMXsvlz/bcx15
+	 b0ya8dk59crTEYyrIO3+6hrIcbcCsKJpBr2apbv2a+2XYJyxStFC89AObZC2Wjzu5cA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797425357;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XeTPJRzLnMfezFOItfK4riH5TSvgd53y/Fhcb/yKBhg=;
-	b=q39rjPi33dcFy+rFQSlHUj7/UM2GBNIElDLUCMFI5cJnjcnBRXe31FozAw9/rG34Htmw
-	 vuntN1eWsjosOTohG/tzhcFhNCWd7KgIkXpthUgAEKd3ythMqtoUq+iIzWphQdbdG3oMI
-	 fB4CVKjCD6GlWogxoCY9Z7LAZ6p1n0zYm8XxXeIJy7tSA4gLti6Ls+fwBWzpr2ImADX1D
-	 CmsKLQF6gYVID4Qz8EE5MDuxfDKQi2A8ANply3/3/T9d5V5dwEXfziDR/pumwcfsT8yeF
-	 koQwNQDyOUStwtlN4mOPXkGxydSVQqJIkU0CPWv62rR/OIfusjS0u4WUBMDKDhkxP1w==
+	bh=4GYaZ7XhJctrijfXuRJ/0JYJn3bBlQi6AeQiR9niZt0=;
+	b=ADjBJDhQ6hxS4TZCDwAFGAMy3JA4Xe5EbPc3+ZkKlTz460lONdkG3U6czIh7Dy6+3Bug
+	 KeuTWViyOHla9gSgEpfaMnpGulODU9Us1Fnum9zYKyQUiYO89u7EGCipWvlKBIzt4eMok
+	 9jQaMeD4gRpmpWhaeW3S9B2CU6XeJ8IUtIaY5iaf2tETKE1JZlcksB25zkVb015goFdD1
+	 m6bSHDlLXX1FKnY21EfcXL1EqcU8rkTBbi1XZn0zR8KF/dDDzWvFNbSdjNxAtmpIsjDDI
+	 aEH08Y7dNgAJivEQSoAFWGFY9DYESyFZkYWfSUzMMfcH0AG6Gzr4+I2B6MX6XZl8iaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P5+/f5Ib";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1c48rcU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47ED0606A6B8;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BA0606A6BF;
 	Wed, 16 Dec 2026 12:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5+/f5Ib
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1c48rcU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797425357;
-	b=IliAM9VhKN4I46Xqacufz4kd8apAo3qdg2a8++Gz9JcJdWyV9hVgllLDqXou7lt4oQaw
-	 Ka3s50xYIkbwAPv8d8IVb+UXQXBzdg0SPWdGiWWBrCegxUfxX4uL6cjqEp8swVXqXF5NU
-	 GvLAdtbySHILZHHzUDSaG1/k60S6WFSRTXb2Scq/Sj42lHlR/BeO/DEsjq7Ozf9+E4DzL
-	 B/PnmwBTZ0MXXUSlIHRsHFylRN2jXQ/AxcWKC0T1XGxkSh77fqMtXcKG5gZOBQ3d1cHKN
-	 01ak7Da2vFCNLZCWgSg/uJ2W2Gbj4y/n5NL1omo6Yn3gU7dKtuxetluxyLYxUKPWfZw==
+	b=kejvfd/lsTTMUjogqA35ZZERabTY/spoI1VuC4hmtsbVbMXQ5+CS6E4Sk5JRDHAMij6l
+	 RLkySi2sHjr/lZjNIGuX2gFrI6lMuUWcZd/TmyP5OwRBE4JT2sc6+sxf+VfyhuAkIM2FU
+	 1L88V928K0tLRyxGLGyKW0a+xP7EhOQZ9NYZtXftreyePp4PisDIiBydjnLp0x8E1zF40
+	 6uUa1+oEt+cVMfgDkiFLIQg1YA/TaywH5uyyj1gSaz31wbLC5LIfltoBKrFlpzFSIXvHr
+	 mEd39jLxRzwT3Me5PRqMNMu3PUjkr6p19wV7myU/dJyIMq5tmC/nTFjp/cfl7CSXg3A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797425357;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XeTPJRzLnMfezFOItfK4riH5TSvgd53y/Fhcb/yKBhg=;
-	b=t1JZNeOV5PE3w8CTd5eXKijvHJ7NXpqKQos/BiAgeqQfMKlbxDtB0+snEA2YTCi+pd4+
-	 en2ysiMpsEHShUs5eCGsn0qaSqgxM286izEvt6trvoWOO3rlSeDzkMennbv8LkfE1La9w
-	 aqmssUGemNv9lc0SDaz1/IhoF7xJQA5PmtkTjy88A6kDfgzBp+ehsU+kpnTSW5UKlgRDD
-	 wnuYwFytoxjMfZ2HY9qhZA98yg1q6jqeHqUFlV1vDjpWoPDiy2tAOE15LJpkkadVSGL9x
-	 VIdvHLnKw+70Prja0VnhxNj+8+MfGe5V5KeH7o08WlYavH2LNJZehJJg7aCvqYUxEyg==
+	bh=4GYaZ7XhJctrijfXuRJ/0JYJn3bBlQi6AeQiR9niZt0=;
+	b=JTalXvozM1bUqHqAERzGe55pehHL9HCLlXtGqfUJTrNfeWI7T5076m9YK7xkoFWHDMtH
+	 +jfXfxyZjoB4XzXqh/LGHDkhEqCjQaOY1/KSp0FUbFxnPtI5o6juJpxYrBSZosexD1zl+
+	 UHgGvegSlADkmzHlYHNyOJv9iWApsRT4XNvTmNdQ4jOQZfY6LVCYz2al6CvgBN80FIROC
+	 5KDmsHpsNeiT2+OHcUoHbNFHppygVyhdayexPqePmttEDuhCAY9oSlKBJp+iQ3LiIFhoI
+	 IyfBUe0NoqUAOx8uUT81shadXkFcWpMMDHf0t84jPvSHFXzhN6o3hDAXYxH2iWSNZ+A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 71C8A1F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3FA951F0156B;
 	Wed, 16 Dec 2026 12:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797425357;
-	bh=XeTPJRzLnMfezFOItfK4riH5TSvgd53y/Fhcb/yKBhg=;
+	bh=4GYaZ7XhJctrijfXuRJ/0JYJn3bBlQi6AeQiR9niZt0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P5+/f5IbUFp21tGB4AHr3pITOnpZDpJGUNAB1fFtdh9PaVWMvctUhgNMI7MhDgchZ
-	 1SMoSYj7JiT6kqeOqof9jv5HvxoBbjbOibcNp7Jszu/JO+VnDMSPS17ndqLdRqVvkP
-	 fAOATUsrUjSY0uhMMfbYTKHHPuJNcj6eXUEPU6PR7BAEceTUoU404CnlaXEmRX9dGW
-	 g9MGljPn60EH5b56niPDymTo6Ui3uz3eY80A/bLdrQEf9/zoBhdSzSI5fX4FWfwX9e
-	 STgzuWtn1c9Zbm54X2kkH17C/SWH97UAIbT1NMIeqQmikSUfLIRcUp8e4kHgg8Hb9L
-	 dP6+MqsV9l0fQ==
+	b=k1c48rcUPznElpGGj7iklfzV9kUJgiCkwhMVmWpX2XOq2Omabftu02Qhkwrc8LugT
+	 Ij8X9539r0RdzhDnyCAGm9mnY7+CU15/mt4bK9QF48kVTC7BSP6+jm2y+vKLROdAqw
+	 gxUKLgnl/FSNyzG0MOc6G6aH7MgztyJjJu+lSI+QOndVAOUp5J+lUdAeqwbQLh9TFw
+	 xhEXGfSfhNF8kOCQhopEkmRpPfXwbyZnlrcXdbl960yewNLCQBJaf4w5Li6LT4DZnb
+	 bImFnbsh9t5MW82h0YCndX9LP/GAhhTNHDYzjaU2cG6Hg3otepp5fpAFWhZCX7uDj6
+	 2jzGuaD5zI0kQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EEADE546C5;
+	by lkml.kernel.org (Postfix) with ESMTP id BAA38546C2;
 	Wed, 16 Dec 2026 12:49:14 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Wed, 16 Dec 2026 20:45:42 +0800
-Subject: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+Date: Wed, 16 Dec 2026 20:45:41 +0800
+Subject: [PATCH 08/12] clk: sophgo: sg2042: Keep the APB timer clocks
+ enabled
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+Message-Id: <20261216-sg2042-pisces-v1-8-f0466c2bda53@iscas.ac.cn>
 References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 In-Reply-To: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -106,11 +107,11 @@ Cc: Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
  Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, 
  netdev@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=889;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=2028;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=EYPwaK7EuwXjvLEWJobcww4J8QXHwFcsnJm0Wibi6GY=;
- b=gvKlrwoYMX3W440DMPJ1q1/CIAoC5bR8LvDeEzL904JPBRUgRgoIfew8Jdf1ZEdV1JejN8FOC
- g/Lw4QcgDsjBRAx/laip9YQLLz9mjb++9opEqeMrwMZi9iLbLkVE/gL
+ bh=/O/ieu0lH9yDaMck98huy9MvmdII+5w9HHFwquEPjEQ=;
+ b=Ip9GfdCboQaSHhwHvRZ5eLjFujvzZTMYVFjOF683IgjjLsWzr1HCrtDLhLFcdScRGdKmMI9w3
+ NsiPdJFOxR8DEWqq7QMuCENbJPvpZvbNiXNPdkcG0v7g2aFtaE9THcH
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -121,28 +122,42 @@ Content-Transfer-Encoding: 7bit
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-Allow each SG2042 PCIe host controller to specify its local NUMA node.
+Firmware can use TIMER3 of the DesignWare APB timer as its time source.
+On a dual-socket SG2042 system, it provides the TIME CSR for the harts
+of both sockets. Linux has no user of TIMER3, so it turns off the timer
+clock and possibly the APB clock of the timer block as unused.
+
+Mark both clocks critical.
 
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/clk/sophgo/clk-sg2042-clkgen.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
---- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-+++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-@@ -34,6 +34,10 @@ properties:
- 
-   msi-parent: true
- 
-+  numa-node-id:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description: NUMA node local to the PCIe host controller.
-+
- allOf:
-   - $ref: cdns-pcie-host.yaml#
- 
+diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+index b63afd6236f41ccb742082fb544e9c977c7b3535..67583f321d75ca352bd5178ff9163df06d48c8d5 100644
+--- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
++++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+@@ -710,8 +710,9 @@ static const struct sg2042_gate_clock sg2042_gate_clks_level_2[] = {
+ 		       CLK_SET_RATE_PARENT, R_CLKENREG0, 12),
+ 	SG2042_GATE_HW(GATE_CLK_TIMER2, "clk_gate_timer2", clk_div_timer2,
+ 		       CLK_SET_RATE_PARENT, R_CLKENREG0, 13),
++	/* Firmware can use TIMER3 as its time source. */
+ 	SG2042_GATE_HW(GATE_CLK_TIMER3, "clk_gate_timer3", clk_div_timer3,
+-		       CLK_SET_RATE_PARENT, R_CLKENREG0, 14),
++		       CLK_SET_RATE_PARENT | CLK_IS_CRITICAL, R_CLKENREG0, 14),
+ 	SG2042_GATE_HW(GATE_CLK_TIMER4, "clk_gate_timer4", clk_div_timer4,
+ 		       CLK_SET_RATE_PARENT, R_CLKENREG0, 15),
+ 	SG2042_GATE_HW(GATE_CLK_TIMER5, "clk_gate_timer5", clk_div_timer5,
+@@ -750,7 +751,7 @@ static const struct sg2042_gate_clock sg2042_gate_clks_level_2[] = {
+ 	SG2042_GATE_HW(GATE_CLK_AXI_SRAM, "clk_gate_axi_sram", clk_div_top_axi0,
+ 		       CLK_IGNORE_UNUSED, R_CLKENREG0, 10),
+ 	SG2042_GATE_HW(GATE_CLK_APB_TIMER, "clk_gate_apb_timer", clk_div_top_axi0,
+-		       CLK_IGNORE_UNUSED, R_CLKENREG0, 11),
++		       CLK_IS_CRITICAL, R_CLKENREG0, 11),
+ 	SG2042_GATE_HW(GATE_CLK_APB_EFUSE, "clk_gate_apb_efuse", clk_div_top_axi0,
+ 		       0, R_CLKENREG0, 21),
+ 	SG2042_GATE_HW(GATE_CLK_APB_GPIO, "clk_gate_apb_gpio", clk_div_top_axi0,
 
 -- 
 2.47.3
