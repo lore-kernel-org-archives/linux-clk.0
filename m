@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413563;
-	b=qvZFasqS2sqqHaA7c1cAj3OZ470aoXYog2ziJnuhB8xCF6G/MEKy5oN+J8J8b3jqbOhg
-	 r0bc5jUisXXWQHlgryjQwWja4ihq7HYCMEQM5+otTAfL7tcVOKToqIrfAwCTjkpKLZ4zS
-	 ejTZ6ywHBqt3M0Xm30vzvpJ103uiz+fJGJt5QEXI6OdESNJTM9TzqloUxHjYVn0MNBGUH
-	 2ncxCSj2NKFk5MNRij0qlYZCKg1fVmhJnkjkpsZndc18DbXrmftwUwGmT/O6bQQ+bGMAQ
-	 j0vAMjb5Bj3oJ15f/lQFhwnY6JLs+bOsHGM7JBez7c/WgZXXCQmD+yFr2RZSPOxJqxg==
+	t=1797413586;
+	b=MOLqMpj4B1DKkAVhVBndzSnDV9yjBdgOuQstgJoVWddZut+HetwtU290Ff+RgTSxwKio
+	 p/9r4U/jSx8+NWrrl5lxRkkXemNMOakiB58yg1gjmD9Hui/ukuucwKes+tQGMX//o7C9b
+	 0PHsFlsvcvGfID8W06sn+L4/4Mxz373E2+gimhLoEWDfHg8y8venj3RqTq7AqQV9TYsZl
+	 XwyRWJ32X7UtlVSJ+ZiZ7GgL6F23qroCJwdKW+C09o+wARapDkZ7DAbZA9A4AIoAz7baM
+	 cNVWO35CLpul7gDrNqNBCglpBHtcgJtU46GEklvBw79QGI1QU80HNqKY2bakF5i+vTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+ShuwF9JVsR7l+jUyAEu+1G9xjSEZuPaK4iycqCUrXU=;
-	b=gxmMxSeMsMSXxBnBx4MerZKg5Kj/eY8pwlAlyNiUEE3CuNgusCJPAlV99mfkIZzi1QwA
-	 DCCqUX/n485v4NqWCwrYgdPmZgXE/o/TouC5zik+YAP5/8OpTKdTmLQfisEHB/en69V+u
-	 WI0vTrBJJWZ5y3J9d7FW83zBEO5JpLfOsXdsMGq6LUEtg+CGO7wg+vH6N77lLI2ac7tJf
-	 QluWdyPISpEmxjEgmTna9gy4DFfDSdha8/qLdX0HrX8g7lSXcIg9SIiH14UmMZ7euF34W
-	 wJTePU78c6NjvHwOgU7VgNbdy4LJNmRjxrz5aD3PQyFFeH+OiPN4pHcaw1VcYec4RbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413586;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TJ+oYUUshIiJvFieuPTTOdBJomhW02u8U4DlVMLTbMQ=;
+	b=1sQEm33tfADnV56qszA1GP5ko96Nb3xDpXgPUoRokZu5DAzvZTmLqNke24NUZnJvur8i
+	 Ap1qncIp8v4LWx+NEhXmPXqQaHHmBHo4udDKha+b6f4L3gM2ATBX95YpE6gmBU86ARwiA
+	 p4VC205VRmAB/+IR9shF/T7ygvbC1cP0KFd0475a4o2raPlhfErol6aJiv0FsYZituPCM
+	 j2zrsQmHDJHwlKgB4GTW6bxx+UL6DtLBGQt6P2meLsV4nixcnLvpk/uRgTPu/AAbB4zUl
+	 /ED8Lu32NWGGNDSCNzxiLfqbnrEJe+o09xUuFNKVKwobu5cBXYCdAI2L7Hx7Ryqrbzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="lr/dqUBj";
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nLU8F/Ps";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DE7606A32C
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 09:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DE7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC25A606A322;
+	Wed, 16 Dec 2026 09:33:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lr/dqUBj
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so16302585e9.3
-        for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 01:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797413560; x=1798018360; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+ShuwF9JVsR7l+jUyAEu+1G9xjSEZuPaK4iycqCUrXU=;
-        b=lr/dqUBjYrsILFOSEJWTun4V/4AGjLLVh46Sxh8kweliujYGQYVXVmwviSYk9xYhGp
-         ESUNCDeznZm5KTKilqD4H96Xru7UoaZ/+GsfKMvnU3vrLX0dZGck+TrsOCcs5PlajWDY
-         E7eRH8vZw5B2DXZpDe7ZAZ/ffT11Y9ntE2a49PPdruvfujKYKv8xIbTuUcGUl2lg1VtN
-         /UBmos3irHIJh6fGAScej6z8uK3QBS5X42uK5j9C9WuCx2DrMbgvM7z3kwOPkrt7PG6J
-         xHeRfg+7gRej3ycoTv/TH+AmKR4i6Ha0rGys6Bs4a4Ub9HoM3UF+kNpbRPNNa6f6D6nV
-         YpaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413560; x=1798018360;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ShuwF9JVsR7l+jUyAEu+1G9xjSEZuPaK4iycqCUrXU=;
-        b=ypRXGcGQf3Va2RVWHVSDjlrK727ykob6OOAbyCfyF0NdI0YCG6+FsH9dblCaD7t7cI
-         86diwBpGWC3cVDVo9enlUBNiHoubwFqHvjjQU3B5fQgiIkJRPpDJaVlXamw2cQJdu5UZ
-         JIVgxdlg4eJm2ZQJdt3WlsgucpbYWnJmVCcZ9Sl2p3b15tXecKq39fexc3wF6hmb7mXo
-         kn0X/LZDWSsklJ3XhgA9GXN6oEQZHXx1FtSSkp3RiZZkeemvKi1LAZBXxgbqMZiR9not
-         NfMsHbLa1x1HHH2gc5yVxdlo8fWLrvTD65/ux1BcOPzuF4pglqZCYWUqBTjFelhSTca9
-         4BfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPL7iVdSCp4S3+vOgmQV+gdqqZEBkeubdwTTXmiq560Ijic8MaF1/iwlxHokoiNbEghWcFaTlJ9k8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeq+B8emEC/4Hq8QFj/xJhr9JJ/kYae36m7cl88K+vrOTnjRNr
-	C9KxjzPEOnxUcXPcBc34ppMfRDdw9TvpaTeyyXhSWEbuPd1+LXSfW/1Cj+9fHzg6ONM=
-X-Gm-Gg: AZFdTZelSNBxe/+kAI5KgYI8d7ods+dQ7KW4wb3yhLG2nXWgZWugV0kOSEAyWPi/omk
-	qBrBZ0u9ZLDOGu8KZn2T83tFVmj4H8/j7GkRGenukbJ4Vi0WtsHsjvhSEN4T5zPBAz/fnACm004
-	j7dtFnIDOp7K8sEkhbqoXOVPomydp6yj1+EPTUSVFy9yyhmb34gDc/KH2L2d4/++G/P38CVKPhJ
-	1wpk+Yce9npU9H1CIr+Nd5hjnKm5ES7k3ktaVhNba0Jf9eIXzjJfC3XC022eo2NiaUg3UWy/XUB
-	mhK6fYNqtZSGuSGu8cgvK18jMDrFWRv3ow+7AGlQtUbxX28qV1fjRJV4lPKX85KFY/PzkLlzZwW
-	oaA4hFC4sKQPRFoPVSrGQcD5ti1sE1Pg1jShSUz+CXw9nlMVekwnwKxnpSz4TBcgjO2IdCmXeYP
-	s+vlYnm10yRIpBQtvVcUtLe4KhxXGVoKBqoR+SgidcywZCweSKWJn912o1OdJBGbUWPiQsdNiBA
-	nhz846zeB36GqCI7XVGDVeCxY5T17rUwZzH/gZQoVNhUdUd0eTMhAIpOpg8Dl4QcPzApVXZk686
-	cQ+PLNI0AXOVgzfeqrBBA9z534TkDuC3mq0ohn+XQp9pFE7pXwbYdhCi7EhwunTnI3Kuz08rTy0
-	PdMPEp87Szb3dIpvwV5zSKH4QqtfJ2b4+PqtBhQ==
-X-Received: by 2002:a05:600c:468f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bd934885e2mr33149805e9.1.1797413560359;
-        Wed, 16 Dec 2026 01:32:40 -0800 (PST)
-Received: from localhost (p200300f65f125a0899534a4ad1e99e51.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:9953:4a4a:d1e9:9e51])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm146525035e9.8.2026.12.16.01.32.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:32:38 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:32:35 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-iio@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH v3 02/12] iio: adc: stm32-mdf: add core registration
-Message-ID: <ayJaAeK_1vtuB2y3@monoceros>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLU8F/Ps
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EDCF1F00936;
+	Wed, 16 Dec 2026 09:33:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797413586;
+	bh=TJ+oYUUshIiJvFieuPTTOdBJomhW02u8U4DlVMLTbMQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nLU8F/PsMO+AZU+hymbz9khlH6gvj4quh9bLgMzlOxNY4zxWKyNJY+vibMnFz6m1+
+	 edO+fTUJ7nVy4J+CreOAZQQ+81nek5THwkxXS17HfhOwObry4+pSwqIadovf3OT5OZ
+	 wtNiGqGpjf/SnarKEU2inYjy37zf8HG4supGPbQkbZin7r9HUAKXWdx1Scoe2zwyZZ
+	 vhSfWqDPPfXEHh7b4z96TsouKlYcfCqn32/1vRCW53cAN6ihttrM77N46qQow9gKsE
+	 a7Jle+UPLLJhlgFwohyWdCodhA74YgFZc/YM8j+I2uj0Pj9e+56Z7PUVOOMFVxg2Rj
+	 2bQ9oKSMbwDDA==
+Message-ID: <sashiko-outbox-272646@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216092127.1096401-3-angelo.compagnucci@gmail.com>
+References: <20261216092127.1096401-1-angelo.compagnucci@gmail.com>
+ <20261216092127.1096401-3-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -110,47 +60,60 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="knwwmgmpq4vu4lgs"
-Content-Disposition: inline
-In-Reply-To: <20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
+Date: Wed, 16 Dec 2026 09:33:05 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: mstar: ssd20xd_clkgen_probe() unconditionally sets SPI
+  mux enable bit
+--
 
---knwwmgmpq4vu4lgs
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v3 02/12] iio: adc: stm32-mdf: add core registration
-MIME-Version: 1.0
+commit 7d48046bffdc053dfa25a49ee34fec8536284bf3
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-Hello,
+clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
 
-On Tue, Dec 15, 2026 at 06:38:07PM +0100, Olivier Moysan wrote:
-> +#include <linux/mod_devicetable.h>
+This commit adds a clock driver for the SigmaStar SSD201 and SSD202D
+CLKGEN block, registering fixed dividers and composite mux/gate clocks
+for peripherals including the SPI flash controller window.
 
-Please don't include <linux/mod_devicetable.h>. That file is about to go
-away and <linux/platform_device.h> already gives you of_device_id with
-less dependencies added.
+> diff --git a/drivers/clk/mstar/clk-ssd20xd-clkgen.c b/drivers/clk/mstar/c=
+lk-ssd20xd-clkgen.c
+> new file mode 100644
+> index 0000000000000..89409228aaf5a
+> --- /dev/null
+> +++ b/drivers/clk/mstar/clk-ssd20xd-clkgen.c
+> @@ -0,0 +1,222 @@
 
-If you really want to do full IWYU (I'd say: In this case don't, just
-rely on <linux/platform_device.h> for of_device_id), use
-<linux/device-id/of.h> instead.
+[ ... ]
 
-Best regards
-Uwe
+> +static int ssd20xd_clkgen_probe(struct platform_device *pdev)
+> +{
 
---knwwmgmpq4vu4lgs
-Content-Type: application/pgp-signature; name="signature.asc"
+[ ... ]
 
------BEGIN PGP SIGNATURE-----
+> +	/* Let the mux drive the SPI clock, as the register layout assumes */
+> +	writel(readl(base + SSD20XD_SPI_REG) | SSD20XD_SPI_MUX_EN, base + SSD20=
+XD_SPI_REG);
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsiWq8ACgkQj4D7WH0S
-/k5DFwf/X8eV1qVojShL1m7ZzrJfQ6cch9NIzYN1CjnIAKt33g5v24PG9AuLHd07
-aRPVIAlEYKFP0xIT5cTlLQoXlqm9/rrYe9MAohyi2VKqeUTuutvkyqY6hl+C/yIQ
-b128Le8789EV4uJjXnd4T66ww1kf4IQDu7mWHlfxANogTSx2R1DEoTWt20whqARe
-PuHJGpOPB0O9s8m6KURYdakX1aU2IeGhlCpEiyWL+rxcHMBEU+rVHlxjvCL4/m6K
-F4tTNDZ44aEYXPWuEm8JRfFOg3q0+hSxtHAp+5Q8L6oLc2dXZa84h33SUx/NOAgR
-3zeY7h4phE9/CA0D6JpXKYFW1POpbA==
-=bc/u
------END PGP SIGNATURE-----
+[Severity: Medium]
+Can setting SSD20XD_SPI_MUX_EN unconditionally here switch a live 12 MHz
+SPI clock onto an unconfigured or overclocked source?
 
---knwwmgmpq4vu4lgs--
+When bit 5 is left clear by reset or the bootloader (such as when booting
+from SD or eMMC), bits [4:2] are inactive and can hold 0 (216 MHz
+MPLL_216) or an unused encoding (5..7).  Asserting bit 5 without gating
+abruptly switches the SPI clock onto that source, risking overclocking.
+
+Because SSD20XD_CLK_SPI omits the 12 MHz reference from its parents and
+sets CLK_SET_RATE_NO_REPARENT, clk_set_rate() cannot reparent away from
+that unintended clock later.  If ssd20xd_clkgen_probe() fails after this
+write, SSD20XD_SPI_REG is also left mutated with bit 5 set.
+
+Modeling bit 5 in the clock mux (for example as a two-stage mux or custom
+mux ops covering bits [5:2] with the 12 MHz reference as a parent) would
+preserve bootloader state and avoid mutating the register during probe.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216092127.1096=
+401-1-angelo.compagnucci@gmail.com?part=3D2
