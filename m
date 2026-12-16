@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411888;
-	b=XmZ01y88UKjgtPhD2sP9JnuZ+JkwqRM6657fBkYUQKpANrm7mPUi07ing+9dCg4bLZRQ
-	 7Ln+67HhmHiFii8PtHKEn2H/FZRSfGsLoTuzma93aLX7J3JVlc7z2sL1mY0Hwgp1qTqOP
-	 gFNzTV4GXTlkjBlp3N2LpWPFpfmbFuRJmSDQv3XJKkqtKu8y2MgZXrBsB5t113jYAyfcI
-	 4pGblG8X77LJo6eralts9i0lOsbquBct5VaZOu4CsQVu415Mg/iRRMqfQ/2t9XtW2H6kS
-	 FHS7Nacot3VOm76QFMQCLgvVSjmAHEw4HAJcl4im3Owv3Ev7SzL2tYoUxyN27M3DBRA==
+	t=1797411951;
+	b=Zj2i8/j95wSGcAZlb3koTe05FmpLsQtnbm5WYjwX8KkCeTPVmSd8CxzNtz5a74ZpZrSy
+	 yuouPIvsk/U0jmqvXoWG8u4BqZ4dyDHEzTJok7baKVoG34XZfpHyy4ITSjdh4Zx/viGGQ
+	 29F2nEB+hBfyaTLxmYlXdSDGZF4LE/O0QTbjB8SAuvN+35ZmwMKtK3nkA4N7SoBuwNZmp
+	 ivbzKAoM+YgqqE+3n3udr/gGx2cL5jpbTHX/ViutuedkA49N+lD0LnqU2puJHe9Aooh+Z
+	 vYtzEsz5C/iycszmCXpwhg2CAtkQ/Y7n1YiMOIUSgkSTtDetyF4Pdwo2DqngC7y6Crw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411951;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/MCgVB7MvBg3wFXP+W302e0bf4IL5lwXPtIHcGaSbK0=;
-	b=MCDQDcXpC3+n9uCoceLB8D/hffumjZ07VPpBEkk3+jgvgoPD+/ykhbflgGEPeZX0HinN
-	 uF/EMXIU0LqIhayVhRGZMgaZQYtCA+oNsydAf5LA15DBgj20rUsvwBKctfTDiW5mx6jZT
-	 plUbitx5a6OprM3Sdu0VU4BO0AuFGyrDgocJIUqhxnJOieqt55IPWjKBIfbh/akwxeQaX
-	 O9ZIhWmMfRF9k0mJ6Z9Q7E1K1/VwapFAKSnEXHjjsQLsnCnIXNOmlAlVySyFw5zgC9wPt
-	 8YMAew1BhBA+lv7N2dtMApaxRHEbSN6QAJBVXj0iO9JNDhZu5mkprLJdz7EZemL46XQ==
+	bh=2ATUOZItcLwe/TxN2zQhIjDFk67aq87JrsIdTpuCd8I=;
+	b=inV9HJxJyVozrIHDF3+jPFW8AiyIShUm6va1kRAmtEPKW+yJfIBmPavyVCtdGCxwSOvr
+	 JQQcay7+yeMnnffl3K5+NfNTCgi3ewEzVJK8vTeOLS4nDv1U4CrJW+oq343HXpV+9PCEc
+	 a26V+MQZb843b1oWM/LHBP9fIHTBAEW4BGhCk2QRg0y0g9hBbCdk/ZSVFTdch3zgXSMhj
+	 Mc64nadgtNBSA+z9eP7Ewwos0AqwfbM56bGO7gEyoBVRRGWAGW+UsqnuYNWPoxZRFgBIV
+	 qvw7aRoL/aVPLJrOExXfU8p/3BamepQhQjpRsxDHYoZj7zuqAUR8UrmhDedTCW5d7Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QqRQBJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqU9gGt7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FF7606A31F;
-	Wed, 16 Dec 2026 09:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C65B606A320;
+	Wed, 16 Dec 2026 09:05:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QqRQBJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC701F00936;
-	Wed, 16 Dec 2026 09:04:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqU9gGt7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFB061F00936;
+	Wed, 16 Dec 2026 09:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411888;
-	bh=/MCgVB7MvBg3wFXP+W302e0bf4IL5lwXPtIHcGaSbK0=;
+	s=k20260515; t=1797411950;
+	bh=2ATUOZItcLwe/TxN2zQhIjDFk67aq87JrsIdTpuCd8I=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N9QqRQBJk+3STdTwxWRrtxaERhKi7lCFBMQoh9IZ1nlRP/GLMob83ismMW43oazeg
-	 XF/mJV/qWrOh0ZsHzOszrH0slPtZwxR9qXXTjkD++5m90t5AiT8qT49upAB3YWnEVF
-	 AeZ95EahW/pA51WiORrArcJ5Qs1c5eLUdByOvlKPTDuQJHQ+NaY3/z8eHhWZe2ftsj
-	 5yFutaEKvcgZsSMghbkO9CRx1Jc57xVpWAFDjPmC2zCaWItVNeF0gkWcD+3ww3tfMk
-	 guOaORge/Oc4M5MJWfkAjI/dU3TYsT4xmrxRx86sW4r+UcC7MuJW1YYhAA1Wrcfy1A
-	 I7a/RPlPix6Ew==
-Date: Wed, 16 Dec 2026 10:04:44 +0100
+	b=UqU9gGt7M8DesujJtujvqMTPthEaf9R7W8fE9kMP2hZJNLab7YTWmW/erOT9Xa/l9
+	 hclltXQgcnkYhgwbHpit5zjo+CGfLXOJV7T7/IC6aL0DodWtcybUHC5JT9QsFBJzCH
+	 phY6amzVux+NQubrQl1sWVZ6NQfzCut60S6nS5XTFMjH6vZJKsyb5zEN3Aji/9OyLD
+	 iojoY+KOHQtLUxLlygWwfNdm0zY4uiW/Jrm+ESUlaGHxb0VNc2WYjqaqgIvzvMZ8q3
+	 TdKrA67IYMWG2YoIxs3yrhiMNvG5EHITU9mtc5QDotbipchl1QcUe2mZDU8fYKIiML
+	 Ypk+JkcxW9KtQ==
+Date: Wed, 16 Dec 2026 10:05:47 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -57,10 +57,11 @@ Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
 	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
 	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
 	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Subject: Re: [PATCH v2 02/17] clk: qcom: Add Hawi GXCLKCTL support
-Message-ID: <20261216-glistening-degu-of-agility-bddaab@quoll>
+Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
+ fallback
+Message-ID: <20261216-admirable-junglefowl-of-flowers-d193bc@quoll>
 References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -72,31 +73,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
+In-Reply-To: <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
 
-On Tue, Dec 15, 2026 at 07:00:27PM +0530, Akhil P Oommen wrote:
+On Tue, Dec 15, 2026 at 07:00:36PM +0530, Akhil P Oommen wrote:
 > From: Taniya Das <taniya.das@oss.qualcomm.com>
 > 
-> Hawi GXCLKCTL has an additional GX Malu power domain at a different
-> register offset from the Kaanapali controller. Select the Hawi-specific
-> descriptor for its compatible and register both of its power domains so
-> consumers can control GX and GX Malu independently.
-> 
-> Fixes: 96352d319e81 ("clk: qcom: Add support for Hawi GPUCC")
+> Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
 
-Missing feature is not a fix, since this did not have to be complete
-since beginning.
-
-Drop or explain what is the bug being fixed.
-
-Also, I see no reasons based on this patch why compatibility with
-Kaanapali is being dropped.
-
-Combined with previous commit which also is marked as fixes and other
-patches recently, I have impression you push things to stable which are
-not fixes. Don't.
-
-Or please explain EXACTLY user visible impact of this bug.
+Really so how did it work in the first place? This breaks users of the
+DTS.
 
 Best regards,
 Krzysztof
