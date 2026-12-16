@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431919;
-	b=EZUG6LxD7VaTwGT240WAVLxf4xeuDx2lafWW42fXYQ/YDB/1JzGkGEM1xgGDKCgjjBcM
-	 /T3SdBu55lOK+YmgsiT1OzAtTgcMAtTpUzOw8CuKM7iV6wt5B73ck0KiYWcAcmr9FVq6K
-	 LjeRA+C77D+RJ40zNfId86YmqdMYDKEH2aZCd869NCnyIW/E9VnsVuM1ArtkOAmLfTIzE
-	 2vrxaIUVSWwd8qRalPPKb3tTj2Fa4A+KIgYwDsrT2+1QqU+EoepA76OH/juA4Lweof2Sk
-	 41kApg+XZsTAxz4GDm3W9IMLx+F4mYkyRb4XxHG/cNWoTREHG5dI+2tNCuK34LKOa9A==
+	t=1797431966;
+	b=YLolazbb0dBsHNTkwS6W8mw11Pk8vkEuuDmed93GGee0PzJzeT3w2fAByTf816ZkZxFq
+	 ETKgMVMBCvt5kulGyTkqjl552WgfmYFwr4qh2Sfmybkk7MHhWsPAgRAjyWPfg/9MvEpsO
+	 gJpE3d008O1O4IzTyPW8ToF/qxypq9EjXzG1F1p0Gz7ZBVLQVFJbzNAxgOkGr8pQHlhlK
+	 OlJoG7s/Wh8rvQzoTjFWOuxoAtSotKSHkHCsrPSB6tjgrQGgMPGoApL8E+3RS5YwCWnF2
+	 kbTgO8+G5iWmLZodGUUQCHypJTOX4VSW7dlgSZjhlbECmozmt7HH2Adi5Mg7+bcjoaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431919;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Yb7AftlGY7WiY2Rqdc6mZ51u4WwhSiw9TxF5wFNfGWM=;
-	b=h0a11q9eDLP1dUHlpEfWuDB/kF5MZslgWvqGd91YoVnQOUcOa9d55rjftDcPTuyPNs0Q
-	 TfXqoPxmNn68MzPXKUoV3WV/ZdJmyMYYdEul1hM3rEt5rKkeenRwD0L1T3gYJWUlSpIRi
-	 ShRnzsEAThb7TWcLbWVlja0Q7iO9zBjk0IaqI5J4jlyELKGWYVaUXTNNlkz8BYucDj42e
-	 3oabGHtBZr/sWBGkfhqESUBwIvObor8GAyyctvZjIxwhB1ubf39+G7TfxqDYc58iVHWYP
-	 igLUIhxVf201i6/zgrlSAlpVEnEzHWf80ZN5X1M+gQuDDKG3nwpqbqY5kKJCpujoCUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431966;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ED/2qpa5WML+sLRQZmdRZNU6QubUYTMwzgO8BwP6g78=;
+	b=dXVXNJ79+MboRGKMlzc47M06BLm/da0KFxD0xPdwD9+jArrov90h82P/RhwkDyKuDWKC
+	 FFTKr9pI6PUyPGPNcIxfsbr5FAiKEJuqn1ZdaB6nPRxSvRkTVqtxOk+b9OnH90NerioP8
+	 FaIjgwY/VcLShA3f5y/QqdvfmXuGqrvV4SrQQPaFO+G6tvFCsj/GhhvYgJNo78uRH5GnM
+	 JJOIJMcVt2qCYuV683iPL4Kth5JSj/ZgyfvIJVpBt2jXcf8BHkVg130yMS2zAi5hNbp8c
+	 gI5S3gSBbx0biGESxIR4xzAEx44Y59u8jVQECDzqJktJq9vVTbsEII45zGyg2IKV5MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZ1aWgal;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThRmpOz4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E122A606A31D;
-	Wed, 16 Dec 2026 14:38:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDC6606A31D;
+	Wed, 16 Dec 2026 14:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZ1aWgal
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7C91F00936;
-	Wed, 16 Dec 2026 14:38:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThRmpOz4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3A81F00936;
+	Wed, 16 Dec 2026 14:39:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431918;
-	bh=Yb7AftlGY7WiY2Rqdc6mZ51u4WwhSiw9TxF5wFNfGWM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aZ1aWgalEOzRRxMdml//BRyCqgXsl0EPxY66MHeah/Besv7i3yJqRwLbANePt9RFT
-	 zITridW5D+jJw1khEJq5Ot1iml3lWHFLszZlmm9wuWi4XbmNGXC0LBH+bwcBYgKc1S
-	 L4nSLjAZpTa1HltnP3xa1me6C5WNVhKH8FoYSFF+o2xBcPclc7DjqkPNU/G0LUwUV3
-	 q5LF2km7+WTMWpYBEYdcZpRx1tSiO6fqPq/SvCGOeeCGbmDPHUwjTfXq1LD7E6EhNz
-	 JF6YbzUyzGSbX2bM19laLs4XVlFY8V38IlMT+bLR8NbGZFHSSDQBiOcL90+vVLZ+3S
-	 /R6NiV69ayuxw==
-Message-ID: <sashiko-outbox-273233@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] arm64: dts: renesas: r9a08g046: Add MTU3a node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261216143034.135345-4-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-4-ramesh.shanmugasundaram.vt@renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797431966;
+	bh=ED/2qpa5WML+sLRQZmdRZNU6QubUYTMwzgO8BwP6g78=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ThRmpOz4N0F+Tjj1mtdVk4r6bVebXWe2JHi9ilbT8mKL3Y4gcxssVq5WB1Oy7Vly2
+	 ffARavJH9xnew2aJEFp/s/ZmXdjzUZfA9LLYcJv3lOG3dtXvtkEyZ9YxKV59M0QKW1
+	 xsxKXJo/RuTJqkplYmU7b6Kr16Ex2N7NQw0RAeBBRtsuRY8uNaDY5GuMFrLdyVD18g
+	 orqVw/xDQ83W2R+RcqpwmHs4/QqMVbf1Lkbg/xCLkRfZEGvEsSTDOwutxfCn6Ds75b
+	 qayre6MsQIykYtQFTaH5eTzy3ULt0Vu0byrRaiAFvdBj5iL+d34SwyNPlU6tRUJchx
+	 LEpFyo/ehF2pw==
+Message-ID: <84ffeef2-3857-4f70-a6de-a07c6b96277a@kernel.org>
+Date: Wed, 16 Dec 2026 15:39:12 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,54 +51,121 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:38:37 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
+ fallback
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jordan Crouse <jordan@cosmicpenguin.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Taniya Das <taniya.das@oss.qualcomm.com>,
+ Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
+ <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
+ <20261216-flying-meerkat-of-acceptance-b51e0a@quoll>
+ <hc5lq2u7d3neekqstmbnqazblzfvlilelbckelaaebg3lwagvl@pv3gm5aawppp>
+Content-Language: en-US
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <hc5lq2u7d3neekqstmbnqazblzfvlilelbckelaaebg3lwagvl@pv3gm5aawppp>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: renesas: r9a08g046: mtu3 bypasses ICU interrupt
-  mux
---
+On 16/12/2026 12:34, Abel Vesa wrote:
+> On 26-12-16 10:07:39, Krzysztof Kozlowski wrote:
+>> On Tue, Dec 15, 2026 at 08:37:02PM +0200, Abel Vesa wrote:
+>>> On 26-12-15 19:00:36, Akhil P Oommen wrote:
+>>>> From: Taniya Das <taniya.das@oss.qualcomm.com>
+>>>>
+>>>> Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
+>>>> Kaanapali fallback compatible so the node is bound only by the
+>>>> Hawi-specific driver descriptor.
+>>>>
+>>>> Fixes: 6045db811eb4 ("arm64: dts: qcom: Introduce Hawi SoC")
+>>>> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+>>>> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+>>>
+>>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>>>
+>>
+>> Commimt msg is not sufficient to justify broken bisectability and users
+>> of the DTS (including CURRENT user, so the branch where this is going to
+>> be applied). Please do not accept such compatible renames with such poor
+>> explanations.
+> 
+> Really, register layout difference doesn't warant this fix then?
 
-commit 903497c026cd1b9cc46c4d0b86b6ec226568be5e
-Author: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+Register layout difference is just too broad. One difference is superset
+another difference is incompatible. How could it EVER work in the first
+place if this was the second case?
 
-arm64: dts: renesas: r9a08g046: Add MTU3a node
+> 
+> Or do you want a better explanation than just "register layout
+> difference" ?
 
-This commit adds the MTU3a timer node to the RZ/G3L SoC devicetree,
-declaring 43 direct GIC SPI interrupts and leaving the node disabled by
-default.
+Yes, commit msg must justify it, IOW, it must be obvious that NOTHING
+absolutely was ever working and everything was completely broken and
+never tested when this was posted.
 
-> diff --git a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi b/arch/arm64/boot=
-/dts/renesas/r9a08g046.dtsi
-> index 16c84a717b5fc..8454e728a3f66 100644
-> --- a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-> +++ b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-> @@ -277,6 +277,75 @@ soc: soc {
->  		#size-cells =3D <2>;
->  		ranges;
-> =20
-> +		mtu3: timer@10001200 {
-> +			compatible =3D "renesas,r9a08g046-mtu3",
-> +				     "renesas,rz-mtu3";
-> +			reg =3D <0 0x10001200 0 0xb00>;
-> +			interrupts =3D <GIC_SPI 205 IRQ_TYPE_EDGE_RISING>,
-
-[Severity: Medium]
-Should the mtu3 node route its interrupts through &icu instead of inheriting
-interrupt-parent =3D <&gic> from the root node?
-
-All 43 MTU3a interrupts pass through ICU INTPMSEL{0,1}, none reach the GIC =
-at
-reset, and 29 are shared with GPT.  Wiring them directly as 3-cell GIC SPIs
-leaves those interrupts non-functional and unarbitrated for any
-interrupt-driven MTU3a user (such as input capture) or another OS.
-
-The icu node (renesas,r9a08g046-irqc) uses #interrupt-cells =3D <2> and alr=
-eady
-arbitrates shared GIC SPIs via rzg2l_irqc_shared_irq_alloc() in
-drivers/irqchip/irq-renesas-rzg2l.c.  Reparenting mtu3 to <&icu> with 2-cell
-specifiers later will break DT ABI compatibility with existing DTBs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216143034.1353=
-45-1-ramesh.shanmugasundaram.vt@renesas.com?part=3D3
+Best regards,
+Krzysztof
