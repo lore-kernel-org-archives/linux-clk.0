@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439357;
-	b=IbFKcx7i1JEiREd6F6yEhdqLNVBSxK7CTucvqJNytHaSW63S65tpHWuEIFOY6bV3TijJ
-	 PzbEIA4q/hlVU0nTWUImoftsZtC9dwMPnAoT2aqqxpeEt5v3repcNPEwWunqVanaCJpN1
-	 oLWiN0eAxgWHGSbQm89TpySWE/Gj/FocAxmz0c/lCd0rurmUcOdSYsHFFvO9I5XeWp9Da
-	 5haAMXC+Sqlj0H9/m7ZKr4kX2SwxTDINqM2oHtFwN7Sdsj0iVsU6I17ZuGZYlyBrUuUkd
-	 ARgkQqieu0Q9MfqA4a1+gnca0rgfxIdDPo+UkM9CKJsmXCNaKwcmKbpfytwd6u5/9cw==
+	t=1797444945;
+	b=qHIyk+VuY0q1NrA7aKE4DO0oZFKrlEYMa3CnVukkaI4FjImsaB+mvL3hHPeNLPzhtYpm
+	 3UbFSjqVJFsqGXCTkdtBz05JDcPnBlUoKR0uUpmnS//9pJV+ZDgTYEDQEObGO4vC+SQRT
+	 jKxQjnpl2PSpAjl7dEVnVbOGy5eG82TwR353sh25nkDQ3sKHxC/8LSRh6O70ri8W2UiaK
+	 28lipWe9tK8qzxclLRFZ23VozSYiKZ+e66xbUgWF6qryh1zOwvuGjn1n2mZnwvEmTNcwF
+	 Yqd4o0zY9NEEn7fPjd2xo+LlRhoUHJzb1t1ezv9Ro+FPGITZm1oyer1UdPwemuyNWdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439357;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id;
-	bh=xifqP7wtB8aXpmO+7Pi8eMe+2ECPBzHBkGsJoa070Rg=;
-	b=jkyEA4+PZ/NduWX58WN49blXuq8smwaE7xSB7WGzU0Fyon8AkyImCfRtHl+i4zx6etL1
-	 egLnBljfYqcwGL1vJy91erDK9T5SpBo8i06/pkcJ5URVsPWN7Ti85WIeCxPh61iLI/iYi
-	 +8IbJbvIN/WjOxbFSZXhGMIhipF/3r5gEpcynCnwLFfMAnkiu7d8U93deU0pxfJ88u92L
-	 wi/tavUhPB/uYwICsT6HtpGWDzHIwWQJPRRVraMzMkyXAhWJICEbqIX6vW16DKM67mAGa
-	 ZJ8LJGtlodXUjEe8mO3LnIFZA8xKaz9RrkR5K2QqlePyZX3Duh9X4RB++7T25+cGFCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444945;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oupT8XOTt8orP9b1rOQciCVCZ4iBTDlwmZIWGy4Ngs4=;
+	b=1nwLIvUF3UrQSXKlcVuGxS8BfcUOxyXL1/HZg4u6La/FgjL1uHvH5GJPpfZmQmDbLRcE
+	 /iQFLLSxa4aWm+9lhcZpmCjXohIlYMFgy6sD0HFCMaQesaVqPYDammvt4/a3d4gPMQqfl
+	 W+tnsA32zv0bIPVbjHYAWH/0bqoQlLB4uN+ZNcg3WYQOIZ+U8aFkuLYykJY4Re4jZbJZ7
+	 LwtMBzSQ0218hUrjHLb2e9BsWUCgo+oY4RfJvyi2jyKQYQ5SIowubtJAAn4zbWxTefW2p
+	 WquXzvyraIxSgasckKnhr19rzzsOpk1BY+TJ2y4c6dEpQPmQ7Bbfn6rhqCgcsMwchkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=timmermann.space;
-	spf=pass smtp.mailfrom=timmermann.space;
-	dkim=pass header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=RC+xRARt;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV5UawPh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B0F606A31D;
-	Wed, 16 Dec 2026 16:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B0F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=timmermann.space
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timmermann.space
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F0B606A32E;
+	Wed, 16 Dec 2026 18:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=RC+xRARt
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jqKTN0Tb0zMlvp;
-	Wed, 16 Dec 2026 17:42:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timmermann.space;
-	s=MBO0001; t=1797439352;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xifqP7wtB8aXpmO+7Pi8eMe+2ECPBzHBkGsJoa070Rg=;
-	b=RC+xRARtfkFSpvkzb3tR93W8H4QojKS9DqASqiwZBQq0ubkAM5OIQWE867i7STRn6KE0H1
-	tGWLi3GEF9//T5OZjS5aWqa27YKKtAqYCihsDGg4iVgytR1BRHx5X9cB8vc5g9aoo5m3YE
-	ABx/M1PonGzlDL7BQMyc8FNPKSm73BkdWmJwAnOh2ZsNwKY8rFXNNkU0qo4pIa6ePsDLGn
-	RACcSpVvyajYpo3f+CVyFaBDl/fFAzErc8pytQEjXj6FNTABwqUnE2Ihnnh6yQ+8DuJZYc
-	hVcbvtPkAkGJOEIsJO8fMK0KzS7urSjTBYTP87rEr8JOb5uTOUYbnXyiUzTSjA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of linux@timmermann.space designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=linux@timmermann.space
-Date: Wed, 16 Dec 2026 17:42:29 +0100
-From: Lukas Timmermann <linux@timmermann.space>
-To: Henrik Grimler <henrik@grimler.se>, 
-	Lukas Timmermann <foss@timmermann.space>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
-	Sylwester Nawrocki <s.nawrocki@samsung.com>, Chanwoo Choi <cw00.choi@samsung.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] clk: samsung: exynos5250: Ignore trustzone clocks
-Message-ID: <ayK8d8uD1HtIuc6z@archstation>
-References: <20261128-exynos5250-clk-tzpc-fix-v1-1-fb0d9ba7b2fa@timmermann.space>
- <20261207070112.GA19324@localhost>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV5UawPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72BF51F01562;
+	Wed, 16 Dec 2026 18:15:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444945;
+	bh=oupT8XOTt8orP9b1rOQciCVCZ4iBTDlwmZIWGy4Ngs4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EV5UawPhj4buPcJWQucHLgAGYEwLvC8yoJ6CcI7ixuWrDbNZ6mUv7f1JQhv6ABUr6
+	 fdfLaIeU18NMNu8M7wR0+wiMhTPfJvHyXIm7u6o1X4ZUAWn8DK83KcMQ3aqoDVFDt6
+	 P2BiLIjI4tuzI5TAticqXY+io2reqUckvqrmmuMpJ1qikCrBgIQ2tIl9RfQoWCIVW2
+	 HXxW3x7OxGweC6ZHtNQzJSlxHJUU0mHiOLg96PflDMiYhzBkD2pkQaxqiCdLqIbkls
+	 BqOlooh/pNobYyke7lRTuG02Jq9zXa6Da2e43Okgqibcph588dbfitZhSxx1YNUAtj
+	 jI9fFLk5NccRg==
+Date: Wed, 16 Dec 2026 18:15:37 +0000
+From: Conor Dooley <conor@kernel.org>
+To: gaohan@iscas.ac.cn
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
+	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>,
+	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH 02/12] dt-bindings: timer: snps,dw-apb-timer: Add the
+ Sophgo SG2042 timer
+Message-ID: <20261216-thong-gentleman-7dc887c3b4d8@spud>
+References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-2-f0466c2bda53@iscas.ac.cn>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -76,28 +76,27 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lKrdwkU17EpWU+re"
+Content-Disposition: inline
+In-Reply-To: <20261216-sg2042-pisces-v1-2-f0466c2bda53@iscas.ac.cn>
+
+--lKrdwkU17EpWU+re
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207070112.GA19324@localhost>
-X-Rspamd-Queue-Id: 4jqKTN0Tb0zMlvp
 
-On Mon, Dec 07, 2026 at 08:01:12AM +0100, Henrik Grimler wrote:
-> Could you please add information about the crash to the commit
-> message? Did the error(s) happen occasionally on suspend, or every
-> time?
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Will do it on the next iteration. Quite obvious in hindsight, that
-these infos are missing from my commit message. Just for information: 
-The crash happened every time. The device seemingly goes to sleep
-but errors out late in the sleep process. UART would be disabled by
-then.
+--lKrdwkU17EpWU+re
+Content-Type: application/pgp-signature; name=signature.asc
 
-> Have you investigated whether all 10 clocks are necessary to fix your
-> errors?
+-----BEGIN PGP SIGNATURE-----
 
-I didn't yet. It would be interesting to find out. But on the other hand,
-I would argue that halting any TrustZone clock is an issue in of itself
-as my guess would be that TZ doesn't expect to get it's clocks partially
-turned off in any case. This only happens because no driver is bound to
-these clocks. So it seems like a side effect more than anything else to
-me.
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLVRgAKCRB4tDGHoIJi
+0uK6AQDwiG0arRxVmmg/cUW9nFwoyCjPj9ACp3qT/nAoMSPjlQEAvdjFgvb7fsVB
+dIa9HZCLJV/clnAnFd2a3FaJ2oxpgw0=
+=DppY
+-----END PGP SIGNATURE-----
+
+--lKrdwkU17EpWU+re--
