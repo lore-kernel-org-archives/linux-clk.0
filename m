@@ -1,59 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410593;
-	b=y+AG1CFOAWni9vZffD+KJw9iO8VShlB2EWI6PNTr6AUSqkrcNHkMDIDqlvl4hb9ftZDJ
-	 EeyyuljO3uf35yKJ0FroZ72d/8XrQY9GveUIJwP/QG6G8eWBDEZjZ/GNEXgOECoapG7i4
-	 5m17JpiDe9QrvM9Qyz8kuf1+vwpAmYdBOCMDfk+a50qJemryk9D6alMC2J2OBQL39iA2Q
-	 9OuTEIfnwyCcWqqNknmVQibEQrj3dWASzQXhC1XJ4eJe2sz9hDBsAJvhSYewXzNyQSZ20
-	 wIXWGr9iZUSWNdmtbOjh2Win/5HA0B5IvdPjWWOsvU9bU3MBiiSlebuEL1zrxGy69oQ==
+	t=1797411770;
+	b=hBAUoDF11HyrirDDXXeJS0rHbLAsVYrqONCG6azeD79mvZ6RLxHHBjOoDSwNfmwd8zTC
+	 AOhGgiaIuFUVhbttmbk3qYOFcCouGuay46Dw9FDFsevWRAglz0IeK5pAp4QKL6dosBEwX
+	 y+72h9vkd3v/Lw71z8ZXf9Ms3AXEXqqnnSOyN00PI/5ZBuJRO7w7QzLQvXEjpH4Q0OtEx
+	 PRnMP7IdtQ3iTFwAvFDdntUW+Z6z669T6YCEi6HoGKje/t1whelkXn2CUEBh+3hYMCVcb
+	 P2NxK14YaeAh+QQ4p0Hsd2y+d7xyrU/Q/smPGLcPFWLxy7SFiWQPtcxhINa5C468CQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411770;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FH/jnL/30bFblMKHUTuUWuAZuD/iu22jCqCWfLY/raM=;
-	b=Q+2QqS+imK9bO8AF1yN2wpX324p17Q5r4rokNzDo77wDK5iRVtHc+UBpW6em3+VwM0xP
-	 6fhC7NyteJU2ok5HyLbFJDY5SSnEhYNlXYlf+V8V1I7c0VenbOBIKTaRp5S799MXSXlD1
-	 2oaYuI43/uYCSKMDK3IwmgjUypo9ClsEbJkM3rJ8nKAvNV8H9vf/TeDQBzg6n0txcB931
-	 bLdn3VRlsvpng/2RyA92NfM+b0apSRC1vWKpivoyxHZkT4w7I+UyVhdJbobx92FyOnshA
-	 J1gVTBLisR5ryqZYNsIRVX+5qWG7CiKBdxvQ0MZZLjCG3Dg7hrrtZNOnEe575xk1UWg==
+	bh=DG3xFOdhd82S2BZNWGonekUvaeoPkETb3Aam40s0j44=;
+	b=NZm6pJiLD7zm4E6/v5d6QCtAls/QHmvFtU2DS0BzDqzl6WRWsQA0Nnn+abc+i4f5Lto0
+	 TqwuUN6tc0Fn0cF+oxObuK09o6/Ce8Hzt5Oll82TI3T3PmbCwblvAKlUN0Wcn6+VAonnd
+	 urYJ9iwz6WasQ7UgX3iIM31NurNva+fPscjrb3VKCY1anJ7d1lSd6bIMJnMvrMIefjX0R
+	 U23UG+Qx2ctYjQ8luOHEMk71KBT02PNp1EQsRmccBND1ZzGwhy9lWFS44KtCak2vUAnIS
+	 SE6JzET7hl1AuUIDjcGM3dmAoDnh3h19mWk5WNAxWG0zqiUT/gyDIBIe6mvJQP9HuTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXHqQSsY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L784gXB2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650B0606A33D;
-	Wed, 16 Dec 2026 08:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E58606A31F;
+	Wed, 16 Dec 2026 09:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXHqQSsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725021F01562;
-	Wed, 16 Dec 2026 08:43:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L784gXB2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1B81F00936;
+	Wed, 16 Dec 2026 09:02:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410593;
-	bh=FH/jnL/30bFblMKHUTuUWuAZuD/iu22jCqCWfLY/raM=;
+	s=k20260515; t=1797411769;
+	bh=DG3xFOdhd82S2BZNWGonekUvaeoPkETb3Aam40s0j44=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jXHqQSsYO9qpBAsms4sWl1JXkNH9Emuotg6rGjG3H91B0nKo2CRqV1SGBNQeKp6RN
-	 kQznLpXmEVyyUT6ViIUe0h82E+IJ1YcMr56BVevwAaU8g/tbYBSYNc0r6dFlT1sAm4
-	 EHYQw1HVG6zXGodMuloFX9Ohph5QPT7h3PS19FBJZ9Mfu2Fkom2y/F0yiVDDeDpLbX
-	 veHqxedtJ2rDG8H7P9RlwkKS4gFaiHUwP1709Ssk76EUa65Uwi0/X4mKgAEF3FE03N
-	 ik1VhaD/ZVKycuDU3OHafgetglHmk66I+1BP5KubJoTMz3NO1rvbHKCtgV67+jabUr
-	 9dLUtA5+wbuBw==
-Date: Wed, 16 Dec 2026 09:43:09 +0100
+	b=L784gXB2GtH4iHlgKwFL2lYKRYDPa2WxrkNZarXN+oHGSAqWgHH8ePV0KwOdV0vMn
+	 G2lv3A06QopjGsVt7fGEGUueOaOcPoWPi9dV/EU8rzz+DC06Y76mRrQjd1vKlW61pU
+	 244iNo+ALKki94daCpx0+fex++7eKiKL4XOcKW0Cnqdvcl6CLmpbLRQEL21reHRCfk
+	 Wm+lHxY+DUIrQ3/b15nAKlmyOe07gkqfS2fQ3LoCMqkjKO7Rs1WoD2pMsTbN5mv33v
+	 1xZYGP8Gq0rE+3k24qp4gpMbjuc9tfbDJpCeNVhHWXLrLUg0RBE8GHtD2ZMisjPtVV
+	 IJJAgnOwvOz8A==
+Date: Wed, 16 Dec 2026 10:02:46 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Jordan Crouse <jordan@cosmicpenguin.net>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
 	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Tyler Baker <tyler.baker@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: clock: qcom: rename the Seca TCSR clock
- controller compatible
-Message-ID: <20261216-macho-mustard-groundhog-1ca37b@quoll>
-References: <20261215-seca-tcsrcc-fix-name-v1-0-a2106e51f378@oss.qualcomm.com>
- <20261215-seca-tcsrcc-fix-name-v1-1-a2106e51f378@oss.qualcomm.com>
+	Taniya Das <taniya.das@oss.qualcomm.com>, Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Subject: Re: [PATCH v2 01/17] dt-bindings: clock: qcom: Update Hawi GXCLKCTL
+ compatible
+Message-ID: <20261216-enchanted-taupe-finch-ba0ea1@quoll>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-1-25da554ab8bb@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -65,21 +73,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215-seca-tcsrcc-fix-name-v1-1-a2106e51f378@oss.qualcomm.com>
+In-Reply-To: <20261215-hawi-gpu-v2-1-25da554ab8bb@oss.qualcomm.com>
 
-On Tue, Dec 15, 2026 at 09:46:59AM +0100, Bartosz Golaszewski wrote:
-> The Seca TCSR clock controller uses the qcom,seca-tcsr compatible, which
-> on the cousin platform Nord, names the TCSR register block represented
-> as a syscon. Seca also has that syscon register range.
+On Tue, Dec 15, 2026 at 07:00:26PM +0530, Akhil P Oommen wrote:
+> From: Taniya Das <taniya.das@oss.qualcomm.com>
 
-I see no relation between above statements. It does not matter that
-cousing platform has that compatible, because this platform cannot use
-other platform compatibles.
+Subject - everything is update, be specific.
 
-Probably you meant something like - the name conflicts with other device
-like TCSR which you are adding in next patch.
+> 
+> Hawi GXCLKCTL has a different register layout from Kaanapali and cannot
+> use qcom,kaanapali-gxclkctl as a fallback compatible. Describe the Hawi
+> compatible as standalone and add its GX Malu power-domain ID.
+> 
+> Fixes: c25898eb51eb ("dt-bindings: clock: qcom: Add Hawi GPU clock controllers")
+> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 
-And then add the next patch.
+...
+
+>    power-domains:
+> diff --git a/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h b/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h
+> index f32dade67cf2..1d7de06fa0c5 100644
+> --- a/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h
+> +++ b/include/dt-bindings/clock/qcom,kaanapali-gxclkctl.h
+> @@ -9,5 +9,6 @@
+>  /* GX_CLKCTL power domains */
+>  #define GX_CLKCTL_GX_GDSC				0
+>  #define GX_CLKCTL_GX_SLICE_GDSC				1
+> +#define GX_CLKCTL_GX_MALU_GDSC				2
+
+So you should have a new header for hawi.
 
 Best regards,
 Krzysztof
