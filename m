@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418060;
-	b=Nbz4M7LKbGlIXMnsJg/lWQe0gmRlz2vic8f9jQ6MrwBkVoKqR6qkivo00krdLDRVKdSx
-	 6c5aQfzv3pSHq4+MWFEKERH6l1WPtyq+RvQ2eK9zOVxY8SRrcgxj6mFT54364AGNTBbvt
-	 ZlUJ/QwZPdZgf5RsyeSoxf4xk8kELHSlR4eo2wuF9/1cbO3M0MiO91GqPnCcTlKjUeirR
-	 /fodUjbLfJ7PNcKrY3mJE028QDssAlIYilpe12YpO9SVYNIk10eGpZxleCFQ+vL6F+Mxq
-	 T2o71YbrJj8BrtT3ax5S99t0g8yW79IQ1HyspRQkXPN4qkGKLVdjZ94lhMduot5wcTQ==
+	t=1797418682;
+	b=wFGqxJQV3/4/7GT5MmEbHvMSPAQjSnOsbJNH4ZHRljmXK3IKZK7UY+FEpwOOGEkqvMp3
+	 VMV/5uxA6XfAYm3cloFds80wmGGMhNnTD0tmlTg1xcAh09iPlOSnYDHO3cfvgHue4ZDhd
+	 8OModyqTXzR66+4by9YvFh7ImsbTziCs/63d98l0/jKXB0E5Oq68+Pekwc5Tco0Gy/+Cv
+	 Cc8ZgnNqI4KvAPagwN2dHeZmw+J29qWTUgVolcj3ctUk1Id0Eiu2Vc9gXiCvhdtDi9rpv
+	 k5A3CTQU0cX8MnoJP9QqePAf/+o4Ne7inHRyXqHqJSotSQ7e5c1yzJnbLiWnXstIamg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418682;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jYqkgfMbSi0Agz3s7yxbTXB5qZtRx4lgnlhWPr28J0U=;
-	b=CRUDzfQpOWCaue7PUXQtDuJSyg8A0VaEQ+vN9r0B4d90dudUFZKNLPKWbNL4qFysReCU
-	 WKfK4UX7VNrE3rdLqHNBdVnCmhasjCDgf1ppukgJCY31vHTmaHO6cbDhv/cMoi4ajkmpv
-	 O8n0Uapyy94QkVu3gVgTaDYMReeNd4/SZq1YhDeVipRFduODxPJuv9KxsTlN1hUlIWo4L
-	 W8mk29FEDU/AwpPnFmFsHV4RFSqLtgCpxW0AUxI7vD0fpnOPl7qGf4/qwoAIwS3JqK1PU
-	 sMcg+RgJj5ILvcbWUYaDsUdmcOdxfrtrFTPSEp5SHje90OpyCg0+sXffSuezReOIM5A==
+	bh=g6jg90jq3ZgodER06HWb8zkAqSwNN4aLDE3+rZATORk=;
+	b=cTC+EhBtg3mSmMVZQOKo8QtW8CF1dl2Lq8ytWq5ugr4Ou0olKPvKjikZOPobVpL4ctN7
+	 184JK/DEgYYFWJ380x8o8c8ANjNd0OxKRY3rJEAD8pgAQ/4KA2IuV6Vr/tsS/Pz4jQnfM
+	 zIvaGuIc+iCyh+RAet7Yebmuho9HGJr+B9YfQfX+OhteVMbB4eCM304NIbMtKMq7hFJv8
+	 pFjRUr6t47LWYbKLrm6AD/DvtsTgwWdbn9YmKXPryZbFQIJSmjHMHEtOeG+IISEglfQb3
+	 UN/sPcnTSQctc6BoTuss5Oe7s56CG00zpFXXOdNRANPU5MPemsoJEyeex+fj+zeYcow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Remzub33;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ+swec+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C370D606A324;
-	Wed, 16 Dec 2026 10:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27827606A320;
+	Wed, 16 Dec 2026 10:58:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Remzub33
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4631F01562;
-	Wed, 16 Dec 2026 10:47:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ+swec+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7931F01562;
+	Wed, 16 Dec 2026 10:58:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418060;
-	bh=jYqkgfMbSi0Agz3s7yxbTXB5qZtRx4lgnlhWPr28J0U=;
+	s=k20260515; t=1797418682;
+	bh=g6jg90jq3ZgodER06HWb8zkAqSwNN4aLDE3+rZATORk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Remzub33fWfUZ7RU4sFDxMpeYFTEh7vxh9AUr7KATnx3yGmejXNeN5vv+sAED1ffV
-	 pTYyL5Z6v5j2g/tLTRvs2CiBnSxLf7znZxQ2YFwP0vVxiL7TKJfBOyAp7yWLqmKOyo
-	 lwpY60UG+Tg2se1r3Et2p7hlZsOg3oOqxmdgSnnbG0Q4yJoW9yh0HkPK9IfDtBLUmB
-	 5RSzcavHvYH5pbWz7t0BxMSbZQFVPcHdJe6wl31PmwJimsdRSQCGRzfkI1CiorMY+O
-	 tzh8VKAquuPMfouofBSCvmjPSV6b78zMSwblHvHXW2A8nxY4c7mz7pWLrl8oLwJafV
-	 3U8LupsWlnOUw==
-Message-ID: <sashiko-outbox-272789@kernel.org>
+	b=oQ+swec+bwzUp7qQWGC1WsNz/+MHxCG3IJrp8p67dSw+2PFbdoudqfPRusxhdwumU
+	 VRFjJ0PdAuBD1M4SuSRwB1dWMXJNOt1hDs3ZeTE8IE21YLd1EMsoVPB+asdtfWf7Jb
+	 eTOcTZXBFJbALohXvFsQTtVXQvxFP08E0bMIouKtatMtwnOWaUTj4YOpD4EPVM9Xmf
+	 F5K3F2xq2jUl+PRFRdtvdzd6DPwPmxkB0CWrfIQBwavjw9q00zCiSW2nwXUBWtHOzv
+	 xRLlXDBEyzg4s7QAsYmfvD/mx+5vv/7BPHX52tiGJNuKZlJ68KmIK2UwgNZ0Qklh/6
+	 /lgxeSAexXLNQ==
+Message-ID: <sashiko-outbox-272814@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/4] dt-bindings: clock: add Metanoia MT2824 CFG
- system controller
+Subject: Re: [PATCH v3 3/4] clk: metanoia: add MT2824 PLL driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
+In-Reply-To: <20261216-mt2824-clk-v3-3-676473df6f0c@bootlin.com>
 References: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
- <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
+ <20261216-mt2824-clk-v3-3-676473df6f0c@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,47 +60,83 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:47:39 +0000
+Date: Wed, 16 Dec 2026 10:58:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dt-bindings: clock: unregistered metanoia vendor prefix in
-  mt2824-cfg.yaml
+- [Medium] clk: metanoia: module unload unregisters critical PLL clocks
 --
 
-commit 81443da356ca6609bc7a3ba80047ea00ad5c076c
+commit 1147cd456b7cd4fc4f2d57398da8b69efa83ed5c
 Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
 
-dt-bindings: clock: add Metanoia MT2824 CFG system controller
+clk: metanoia: add MT2824 PLL driver
 
-This commit adds the devicetree binding schema and clock ID header for the
-Metanoia MT2824 CFG system controller and its peripheral clock gates.
+This commit adds the read-only PLL clock provider driver for the Metanoia
+MT2824 SoC, exposing pclk, pclk-div2, pclk-div4, and pll-out3 from the
+register configuration programmed by boot firmware.
 
-> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.=
-yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
+> diff --git a/drivers/clk/metanoia/clk-mt2824-pll.c b/drivers/clk/metanoia=
+/clk-mt2824-pll.c
 > new file mode 100644
-> index 0000000000000..e77da5460de87
+> index 0000000000000..7b845d559e76c
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
-> @@ -0,0 +1,62 @@
+> +++ b/drivers/clk/metanoia/clk-mt2824-pll.c
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: metanoia,mt2824-cfg
-> +      - const: syscon
+> +	pclk_hw =3D mt2824_pll_register(dev, "pclk", base, 2, CLK_IS_CRITICAL);
+> +	if (IS_ERR(pclk_hw))
+> +		return PTR_ERR(pclk_hw);
+> +	data->hws[MT2824_PLL_PCLK] =3D pclk_hw;
+> +
+> +	out3_hw =3D mt2824_pll_register(dev, "pll-out3", base, 3, 0);
+> +	if (IS_ERR(out3_hw))
+> +		return PTR_ERR(out3_hw);
+> +	data->hws[MT2824_PLL_OUT3] =3D out3_hw;
+> +
+> +	div2_hw =3D devm_clk_hw_register_fixed_factor_parent_hw(dev, "pclk-div2=
+",
+> +							      pclk_hw,
+> +							      CLK_IS_CRITICAL,
+> +							      1, 2);
+> +	if (IS_ERR(div2_hw))
+> +		return PTR_ERR(div2_hw);
+> +	data->hws[MT2824_PLL_PCLK_DIV2] =3D div2_hw;
+> +
+> +	div4_hw =3D devm_clk_hw_register_fixed_factor_parent_hw(dev, "pclk-div4=
+",
+> +							      pclk_hw,
+> +							      CLK_IS_CRITICAL,
+> +							      1, 4);
+
+[ ... ]
+
+> +static struct platform_driver mt2824_pll_driver =3D {
+> +	.probe =3D mt2824_pll_probe,
+> +	.driver =3D {
+> +		.name =3D "clk-mt2824-pll",
+> +		.of_match_table =3D mt2824_pll_of_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+> +module_platform_driver(mt2824_pll_driver);
 
 [Severity: Medium]
-Is the metanoia vendor prefix missing from
-Documentation/devicetree/bindings/vendor-prefixes.yaml?
+Can unloading the clk-mt2824-pll module unregister the CLK_IS_CRITICAL
+clocks?
 
-Without a ^metanoia,.* entry in vendor-prefixes.yaml, make dt_binding_check
-fails vendor-prefix validation on this schema and scripts/checkpatch.pl
-warns on any DTS or driver referencing metanoia,mt2824-cfg.  Adding the
-vendor prefix in a prerequisite patch would resolve this.
+CLK_MT2824_PLL is tristate and module_platform_driver() emits a module_exit
+callback that calls platform_driver_unregister().  Although
+suppress_bind_attrs blocks sysfs unbind, rmmod still detaches the device and
+runs devres teardown.
+
+Unregistering pclk-div4, pclk-div2, and pclk while they remain prepared
+triggers clk_unregister() warnings, leaks prepare_count and enable_count on
+the parent reference clock, and orphans any downstream child clocks.  Using
+builtin_platform_driver() (or omitting module_exit) would prevent rmmod from
+unloading the PLL provider.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-mt2824-clk=
--v3-0-676473df6f0c@bootlin.com?part=3D2
+-v3-0-676473df6f0c@bootlin.com?part=3D3
