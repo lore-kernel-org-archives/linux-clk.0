@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434328;
-	b=PZtguyrc2JC4c0SbnUdfNB29WBc/mhro/Ake51f6wuBBGtOB1KkIiVf4vt6ko3lSaKvC
-	 bzJQvjsfr/Jqoa9HfHg1M3lk9Jkv0eEvVvfjYrutYRcXe9PvPu+STzzZWnJnoKUav4/fX
-	 pUlHq30JKdUvqOHxbxeS1b8i+FmAHHocCFLlcQXdXEP99VtONz9h4JLgA3ncZd9UAvyFB
-	 eJR9BucoqQ9ulL6FrKxTYpLzEksDgjimPaGuIQnor9V0BjILLihLSWr+9BizqpgQBB/VR
-	 jGkAbPyWch56akvSpjuu48LM8FZXxN16q+cqO7LVRAUrj+KfnfCLv3msqfo1xRkzK/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434328;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=P/1NxU2ZXSjO1hSVKh6LSvcXeaV7DnlkyAC3cHnByS4=;
-	b=YvcNnrHK+WK7+OVuNCLUFdagleMNZY6rTI/3oEzFeOL4kUl1IR7UTF2JjjZTMmKh7lSn
-	 xqge3uZryUTgMzbplsRNpfErT3/vYGHM08v7mvltIMU4ykz6SFXPCkOQkcfvUDJtDf3X2
-	 zBzjlL9AJMjRJ1379sUfcHJEajyoZJFhQHT98xFd5SZ9MUHSYK7XY+0Ykx3CzwnK5Fk1l
-	 IvYXRocxxmKLrTJYyLdZMwIFPMoiXkzFJPgAv7Tq3WNTxetbFVHBrvHs0nQngmo/UaqCB
-	 bIDiBMP8yW2Ep/zTxDu9S3fImNTd/fFGExkZZwfS8YKbmGhVTeFmlvD5mB9jcBuhmZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKeuAAHE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797435396;
+	b=hjI44BYswAYfJMGzhp04srdlQSjeJJzSx9ZkSMptP6/3ruav2Pwf6S4tdJRUBesfpc2G
+	 ahfaI0b1YvrtL6FTnhS6nOgHZYbrRNj1FK7Ort9TEc12dyWLnxf/2jOHouutaaERSZOvM
+	 P4r6TGtGOr6fnn+gGx6GOqi8xEon0wcqY0IhyAgBJ4MTPk6GIGdcnMCuOY7iIrEYWmVsO
+	 0Ao0vQq4H1jJe/ptV2MH7K8t3xloS6xUZjY0Ay8blxzMPf2R2JT4gcWWZR7tE7KOnz5FJ
+	 VzdmhVlKf//BIR/2gGzmybhck7xpqemYsOF1n3/dDsxtmVUYhCCLD0qKfRu+K+XMbRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435396;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4VxoDQKcdi9WULincLYoJw4cey0ETC55MuSeHfJzuk8=;
+	b=TRJ9F/tbShwb8Oc+g1ZeyGQQdHhaahCKCBRIzd0ELY2yEfLRTWeX1/c+HwC4+XZcRf1M
+	 cvewTIzIolLjjELMssFg5ezQ6YD7vaoRHIB59yL/Y18f4YloLfcpbcWNos78kmXdYq3Qc
+	 xNO/zQahMyQcNLRR3OBmXwIutgd4VD7hYYXdw6DpMeA7+z+TAep+ZTr7amh+c6icul8oi
+	 tWIJT12EnnTsi4XV1GbWweRcQ/spDI509MmzgFV8tb6+Hvn7figaGTL4uNi5sxr2Ne4mW
+	 BYz7gsounBKzSLVpUqLzZlUXuR+JYR07R+C5AFUL3yum2nX4+6T/J3RQ7Z2qtSQEUYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pEaqtK+s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.0
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010000.outbound.protection.outlook.com [52.101.228.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52343606A31D;
-	Wed, 16 Dec 2026 15:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AF6606A321;
+	Wed, 16 Dec 2026 15:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AF6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKeuAAHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9781F01565;
-	Wed, 16 Dec 2026 15:18:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434327;
-	bh=P/1NxU2ZXSjO1hSVKh6LSvcXeaV7DnlkyAC3cHnByS4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bKeuAAHEo6garbB3xU+q/VRaoRLv/WNjSMYrBGUNTrcla86DopdTWehqvGks4hFYh
-	 J7pzNyRzTXkHh69uu6mUUxtCHR4wLxPalC+DvvLPBI49vLxTkW9tyjTz4yNREF27M9
-	 Rb/u0qqB83YVw6I6bvGiMmcJ2T6QEa7Qe9BxkxtkPtXCn1iC1VKBrsQB8G1qnx0ffr
-	 0BiUoTqAnytfBZaFPab76U7prVM2Sp65fLm6dhk3cu5L9SWAGos9Q5V6v/OamfTxpm
-	 FOGkVi9IKHxHRTtoDCpRtOhZwEuU0oj5+TCh2vLdbGIVi2yNHb8C8pT4tx62wtGt+c
-	 jRWjw/cFhjTdw==
-Message-ID: <sashiko-outbox-273295@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] clk: qcom: add the South-East Global Clock
- Controller driver for Seca
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-seca-gcc-segcc-v1-4-005852d6ae90@oss.qualcomm.com>
-References: <20261215-seca-gcc-segcc-v1-0-005852d6ae90@oss.qualcomm.com>
- <20261215-seca-gcc-segcc-v1-4-005852d6ae90@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pEaqtK+s
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=O8HQrVkbsLh23vxXp3j59duy61KM4KvTNDYXnVry9j4vzyBD06aC9EOC3MnhZBxjfSjcAS60BeOEAcw9UbMawy+NwwfPr2Ew1blCHoRGiVwg7VQGa1Mjt7/VNT3HfKkYIM8xQIIeTyC3iIn9oyMG5pkBjtjtkfuDW08G+crOpcqKEkYBx/aFHlaPcqqPMB4PPt67FFQJ9KgWk5CSaJO3IODUpOPX5c8sgjlOMoGhDG80zlNBZGeiQbnh6/W8NzDM2WrqguMhJqPE4jUfX5IxE765aNAvZPP6UjWtb9hBxD8TS4139ZAm6juvOjBwbocbVy/shsfhQOm2RqUB58zbUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4VxoDQKcdi9WULincLYoJw4cey0ETC55MuSeHfJzuk8=;
+ b=oqKvPsgo7SG7kuCvpevFcv4joxOTbSFyXTaF2QlTIMouS8jMevzXEXyb2RE7+FE9UaczB/pylAXldb3URKid9b8Yqivg/XIGyE+HgkoMkmIW8cmZTxQGqCkNHNYNP79kGpl2HwSxuglLqGy1VRhqKEjFBAQ76PSgkm208Tr834n563u5iOUYLsBHkbuEBy+8Y+0jwDKj55Z3cS+tb607kBtBHX2I2JiAs5Ptee6q905aLWagKCWbOBaI5t7O8YxODqDgKlvggnJDjS0x/7pkblfkZBSRN3RyGtKH+W5AHzxBQHaVHvEMSDxVTttLny8OXzCIphgD6r1MhYw+EckT/g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4VxoDQKcdi9WULincLYoJw4cey0ETC55MuSeHfJzuk8=;
+ b=pEaqtK+sP473kGpcOAdvvMcMoCnlHdXwtBKt7llodakYC72/Dst0ocptXoNCX4oo9gmg99rsbXAHXMtlcRs7genM1WS9UBOa+ExYiWSz2lQxjWdglOeMDtIOs1cTs7Aqal6sIJ8yivTOOgL/ZC8KWj4rs4VwCFYnISJ5iZSVAws=
+Received: from TYCPR01CA0178.jpnprd01.prod.outlook.com (2603:1096:400:2b2::19)
+ by TYCPR01MB8440.jpnprd01.prod.outlook.com (2603:1096:400:15d::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Wed, 16 Dec
+ 2026 15:36:32 +0000
+Received: from TY1PEPF0000BAD7.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:2b2:cafe::74) by TYCPR01CA0178.outlook.office365.com
+ (2603:1096:400:2b2::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 15:36:31 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
+Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
+ TY1PEPF0000BAD7.mail.protection.outlook.com (10.167.240.36) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Wed, 16 Dec 2026 15:36:31 +0000
+Received: from ramesh-linux-pc.Home (unknown [10.24.8.51])
+	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id 9DB223000264;
+	Thu, 17 Dec 2026 00:36:28 +0900 (JST)
+From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: biju.das.jz@bp.renesas.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	geert+renesas@glider.be,
+	magnus.damm@gmail.com,
+	wsa+renesas@sang-engineering.com,
+	cosmin-gabriel.tanislav.xa@renesas.com,
+	linux-renesas-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
+Date: Wed, 16 Dec 2026 15:36:27 +0000
+Message-ID: <20261216153627.151976-1-ramesh.shanmugasundaram.vt@renesas.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-273241@kernel.org>
+References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com> <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com> <sashiko-outbox-273241@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,154 +115,57 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:18:47 +0000
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY1PEPF0000BAD7:EE_|TYCPR01MB8440:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: b68ff401-49c8-48d2-e1e1-08df5b8a5c28
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|7416014|376014|4143699003|11063799006|261026121527099003|261022105027099003|261026140227099003|18002099003|22082099003|56012099006|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	rYwcMMMJUkEGuyZ0FTEqWeEmHw2eD9g8m68UzfvHpBhMubg4gzCOLR+u0skrkUzMb9A2XiLEMCRBBnZVpM9ZyOAQU2OSWHRZBKYnoA+A+JokiOyvH8/201DrLp7mhbA2cuyq3K+chGZhkPksZ8iRR3YKmOU6suy/+JrExL08MIVf5+yCkzveVHoKze6nj3l2K+QDtCUEHhVqqcY99tG3RQK7MQcHhRljx02FAGycYOxsJ2acFw+l5XaFVMU87YAzdpv42C5tVQHMaeptwyluOtrABRjh6sgUjMxOtWVf1YBm9d8BsYRDAWd3VA6d/nRBSr+YVvy9VvspPS7WRcAnYYwcLfgt2SRG/zW89BvUCIzNDRaK7lsQbFwMSkFhH1U1KFcmnv0TfEgQeVbPtE0pQFBT3YRUEl3DRuNeaEmqjUXmzTZ4NBqFx8UTvQ2TG3zSv5+59AsZrZYIST8K7SUVl+fm1zNeC+ndBQtNouimKpzNXlFC/AV2b+679TywGnQ8Y4VMkogoEjWI0yIns1vpvdFEmEcwWFwbAjImYXc+RoPGqTVgh/7RsnKhVkEIxfM5X09ZMU96PYyS5kO68NbbkjSUDFfPIog6gNCpFpzLhlvZ8xn+IFsQvNTpu9Vc15WL/skEwBdEGNYJoy8mfRKy7sTvw9joCk/x9/xbD3vVrvOG9p8mOMIOMnmx9sKYEWV/RezIHDgkLY26jMr23HKq5Q==
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(261026121527099003)(261022105027099003)(261026140227099003)(18002099003)(22082099003)(56012099006)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Z4WK9/VQ0Cs8RLZsWh/f/RUTdiSXodISH14ac7YnHHC5Gms4lSZrWdnx5MLtSUm1odKA2KSwIlnVEo3c5jtT9Ev6LiXSe4kUnBMx7vvnodI/ovRdX55Uc5Y6trybgkIRnSj5Qp9U9HMI51yVtzogpyGOwVw8FltSjrTitrafmJPw1N36oYg589gRwClF+5DxzCKChHwBUiQ/MoWiU3Gx+3XzRqFBuCwXGaORtmsx4eZqxdXKHV5X9MVDMmqv6h3V8psiWOaaVeZDrryMKEj3ToS3mXPu8rtFR1NgvihVKNu7FT6S7Td9W1vGX/Dd/e1PeY5PukiIJJbe6Fh1zPfY2mnz/Guga9w+EBWVaRdI7TAE62OPVubXYrFsnujMwFQkFIsLySUhZ2A7JdNIgQO2zt3g6IcEfmH4R6TlU4tIX4xJPSUdwqzzAN3tWLKZpvHu
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:36:31.9194
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b68ff401-49c8-48d2-e1e1-08df5b8a5c28
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TY1PEPF0000BAD7.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB8440
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] clk: qcom: segcc-seca: CLK_SET_RATE_PARENT on RCGs escalates
-  to fixed GPLLs
-- [Medium] clk: qcom: segcc-seca: missing use_rpm pins CX power domain
-  permanently on
-- [Medium] clk: qcom: segcc-seca: missing hw_clk_ctrl on
-  se_gcc_tscss_clk_src
-- [Low] clk: qcom: segcc-seca: num_post_div includes sentinel causing
-  divide by zero
---
+Hi,
 
-commit 4d170912be31322816da1835b834fe0f2173405d
-Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+On Wed, Dec 16, 2026 at 02:43:00PM +0000, sashiko-bot@kernel.org wrote:
+>> +	mtu3_pins: mtu3 {
+>> +		mtu3-ext-clk-input-pin {
+>> +			pinmux = <RZG3L_PORT_PINMUX(8, 4, 14)>, /* MTU_CLK_C */
+>> +				 <RZG3L_PORT_PINMUX(8, 5, 14)>; /* MTU_CLK_D */
+>> +		};
+>> +
+>> +		mtu3-pwm {
+>> +			pinmux = <RZG3L_PORT_PINMUX(K, 0, 14)>; /* MTU4_IOC_A */
+>> +		};
+>> +	};
+>
+> Should both subnodes of mtu3_pins set power-source = <1800>?
 
-clk: qcom: add the South-East Global Clock Controller driver for Seca
+Yes. P84, P85 and PK0 belong to the PVDD1833_OTH_ISO domain, which is
+supplied at 1.8 V on the SMARC SoM.
 
-This commit adds the South-East Global Clock Controller (SEGCC) driver for
-the Qualcomm Seca SoC and wires it into Kconfig and Makefile under
-CONFIG_CLK_SECA_GCC.
+The MTU3a pins should not rely on the RSCI or RSPI pin groups to set
+the shared POC bit. I will add power-source = <1800> to both subnodes
+in v2.
 
-> diff --git a/drivers/clk/qcom/segcc-seca.c b/drivers/clk/qcom/segcc-seca.c
-> new file mode 100644
-> index 0000000000000..25859ece16ae6
-> --- /dev/null
-> +++ b/drivers/clk/qcom/segcc-seca.c
-> @@ -0,0 +1,1005 @@
-
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_se_gcc_gpll0_out_even[]=
- =3D {
-> +	{ 0x1, 2 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv se_gcc_gpll0_out_even =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 10,
-> +	.post_div_table =3D post_div_table_se_gcc_gpll0_out_even,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_se_gcc_gpll0_out_even),
-> +	.width =3D 4,
-
-[Severity: Low]
-Can ARRAY_SIZE(post_div_table_se_gcc_gpll0_out_even) cause a divide by zero
-in clk_alpha_pll_postdiv_fabia_recalc_rate()?
-
-num_post_div counts the trailing { 0, 0 } sentinel.  If the hardware
-post-divider field reads 0, clk_alpha_pll_postdiv_fabia_recalc_rate() match=
-es
-the sentinel, overwrites div to 0, and computes parent_rate / 0 instead of
-using the default div =3D 1.  Using ARRAY_SIZE(...) - 1 avoids this.
-
-[ ... ]
-
-> +static const struct freq_tbl ftbl_se_gcc_eee_emac0_clk_src[] =3D {
-> +	F(66666667, P_SE_GCC_GPLL0_OUT_MAIN, 9, 0, 0),
-> +	F(100000000, P_SE_GCC_GPLL0_OUT_MAIN, 6, 0, 0),
-> +	{ }
-> +};
-> +
-> +static struct clk_rcg2 se_gcc_eee_emac0_clk_src =3D {
-> +	.cmd_rcgr =3D 0x240b8,
-> +	.mnd_width =3D 16,
-> +	.hid_width =3D 5,
-> +	.parent_map =3D se_gcc_parent_map_0,
-> +	.freq_tbl =3D ftbl_se_gcc_eee_emac0_clk_src,
-> +	.hw_clk_ctrl =3D true,
-> +	.clkr.hw.init =3D &(const struct clk_init_data) {
-> +		.name =3D "se_gcc_eee_emac0_clk_src",
-> +		.parent_data =3D se_gcc_parent_data_0,
-> +		.num_parents =3D ARRAY_SIZE(se_gcc_parent_data_0),
-> +		.flags =3D CLK_SET_RATE_PARENT,
-> +		.ops =3D &clk_rcg2_shared_ops,
-> +	},
-> +};
-
-[Severity: Medium]
-Should CLK_SET_RATE_PARENT be dropped from se_gcc_eee_emac0_clk_src and the
-other clk_rcg2 clocks in this driver?
-
-All parents of these RCGs are fixed clocks or fixed GPLLs using
-clk_alpha_pll_fixed_lucid_ole_ops.  With CLK_SET_RATE_PARENT set,
-_freq_tbl_determine_rate() computes best_parent_rate as (66666667 / 2) * 18,
-or 599999994 Hz, which does not match se_gcc_gpll0 at 600 MHz.
-
-clk_calc_new_rates() then escalates the rate change to se_gcc_gpll0, causing
-clk_change_rate() to re-run set_rate on every active sibling under that GPLL
-and leaving PRE_RATE_CHANGE notifiers unpaired.  Dropping CLK_SET_RATE_PARE=
-NT
-from all 11 clk_rcg2 definitions avoids this.
-
-[ ... ]
-
-> +static struct clk_rcg2 se_gcc_tscss_clk_src =3D {
-> +	.cmd_rcgr =3D 0x2a010,
-> +	.mnd_width =3D 0,
-> +	.hid_width =3D 5,
-> +	.parent_map =3D se_gcc_parent_map_3,
-> +	.freq_tbl =3D ftbl_se_gcc_emac0_ptp_clk_src,
-> +	.clkr.hw.init =3D &(const struct clk_init_data) {
-> +		.name =3D "se_gcc_tscss_clk_src",
-> +		.parent_data =3D se_gcc_parent_data_3,
-> +		.num_parents =3D ARRAY_SIZE(se_gcc_parent_data_3),
-> +		.flags =3D CLK_SET_RATE_PARENT,
-> +		.ops =3D &clk_rcg2_shared_ops,
-> +	},
-> +};
-
-[Severity: Medium]
-Is .hw_clk_ctrl =3D true missing on se_gcc_tscss_clk_src?
-
-Every other RCG in the Seca GCC drivers sets .hw_clk_ctrl =3D true, as does
-gcc_tscss_clk_src in drivers/clk/qcom/gcc-shikra.c.  Leaving hw_clk_ctrl
-false causes __clk_rcg2_configure_mnd() to clear CFG_HW_CLK_CTRL_MASK in
-CFG_RCGR on every rate update.
-
-Because se_gcc_tscss_clk_src uses clk_rcg2_shared_ops, clearing hardware
-clock control can prevent child branches (se_gcc_tscss_cntr_clk and
-se_gcc_tscss_etu_clk) from ungating the RCG, leading to clk_branch_wait()
-timeouts.
-
-[ ... ]
-
-> +static const struct qcom_cc_desc se_gcc_seca_desc =3D {
-> +	.config =3D &se_gcc_seca_regmap_config,
-> +	.clks =3D se_gcc_seca_clocks,
-> +	.num_clks =3D ARRAY_SIZE(se_gcc_seca_clocks),
-> +	.resets =3D se_gcc_seca_resets,
-> +	.num_resets =3D ARRAY_SIZE(se_gcc_seca_resets),
-> +	.gdscs =3D se_gcc_seca_gdscs,
-> +	.num_gdscs =3D ARRAY_SIZE(se_gcc_seca_gdscs),
-> +};
-
-[Severity: Medium]
-Should se_gcc_seca_desc set .use_rpm =3D true?
-
-Documentation/devicetree/bindings/clock/qcom,seca-segcc.yaml requires the
-RPMHPD_CX power domain, which genpd powers on at probe.  Without .use_rpm =
-=3D
-true, qcom_cc_really_probe() leaves runtime PM disabled on this device, so
-pm_runtime_suspended() stays false and RPMHPD_CX can never power off.
-
-This also leaves core->rpm_enabled false in clk_pm_runtime_init() for all
-clocks registered by this driver.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-seca-gcc-s=
-egcc-v1-0-005852d6ae90@oss.qualcomm.com?part=3D4
+Thanks,
+Ramesh
