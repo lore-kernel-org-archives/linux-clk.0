@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383576;
-	b=iVBBmF66CO6gN1ePDdVTgEMQVWX8iIwfbvsYNo2YQr+xQKwhERoBZE2vmZNyPlECSGkY
-	 3/qnIuFendbJCBHtjzW7sRt0qF3fPryP4IUSCgmYR+z97BfmWFDRc7R/8BmPho0vGaVRd
-	 i0/ezF5ZvSpWFX8zy4qohNSBzR2KZZknhg/i9izfUu5PW7iGKNF75pYeaZxxk8OEzGYwc
-	 rStKVU+RPttv47pTogXCEeONH4qtQ/UflCQBZxhb3E7QaoCLCzcVid7G8Cg5Au5yZ6TUP
-	 2JfbNCmGnEj8HtEZUG/uWaZAU28ihGljFzG8Cin97YPVdlt+hafijmzmLeuvBZ3OtDQ==
+	t=1797383579;
+	b=PiiDsn1T6gfl3WLA0UijbXadkAEztwh8M3KU4LBb3ZoC7v4Y6S53U0VCTho9UCO/jBjx
+	 jyF3IjyhXEFq3O69cNb5320I/OanQqEhgdt9y3727T3SuZldiRwwpBjaof+xsT4MSycr1
+	 ntiZXN1h8hzJ/uyWLT6aje2s22U8i196eGJLUZOrykKCbmrOOb4HRSx5MCstF1JKQSvQv
+	 irncCU5EexmQNGLFb9xl3F+3saC23tAIcxTb2eo/4JmdMi6MKDylljr3goZunMnhBra0P
+	 cIC8W8dqVSlRTb69DN95xLvXYmBhca3MqPQbdYfTfZfVVD1xSWtBV+klpVEh/w3KKCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=3GyLW84ZNcRjZeMYyNrpjUp4MYU5KZ770wdsQwb5X/0=;
-	b=5nhfRyylos2HsL4/kBoaPj+c/TUDvl/cSbu9U/bFJOhl55VGROvDeGxLO1YvkaZySUAk
-	 SUhr+i7riEfwaV/0IKe9ki687wppNGCkEQEwf0mqcjHkgR2apmOoXAmmeNmjn1MIGVNaf
-	 a9hJW82S3n86TTqTvd+PWZXvgbsx9qsANB3Q9IQNhqR/2deOK2dKeeSGtGyqGTGG5r1Qx
-	 eGgmfySoMOEYSqrQkPMMXJAFBrYNWOglhV0tYs85l7w0S6ysXmTPZLD17I5JiXI2K0OT+
-	 mTmXGYZT33l+bP4sWOY8QA1tfrKY1Ff5rYu0mre3rC16G1DwgPhSgCVAffpmFDLRQAQ==
+	bh=OoWRnJ92gg6aETYuibEtszEzfceanY3lzXz4+6mwyC0=;
+	b=DhnQyCdPcGGTHQRpwIr4ZCWkLLMXCReGKZUPrhh16T2hGkrKA6Y07/I4Fy26GhHPCpmp
+	 ttMfFNFEocWMVkbnggdPNXrLMPeZ1mQ/bUR5kcPm0RxTYNduHuj4Kt1DVBTA9X5EqXqZj
+	 dfHtDr3SsbCNPMduDB7HrHzyIcEgWyfqXdFz73A1ssYZNqX6ku+SaJPtvIljbh6DZkB6e
+	 DfyOMuGquDV41qh6HwFndzk4Wb4slLeAHmDENGZIfMYOUMAm/K9ICr9nmSreafHABBv7T
+	 5FrK57diHVaYDTCHtuEOtwdB6pSDO3/2SH+Y5lpcUyEVexfnjs3sC2rQXTiNAiIUfNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T4bOwb6Y;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zf1+xTgG;
+	arc=none smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8F4606A321
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 01:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE8F4606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36D6606A698
+	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 01:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B36D6606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T4bOwb6Y
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8643d4fae53so587740a34.2
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 17:12:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zf1+xTgG
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-475920b9ca2so509304fac.1
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 17:12:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797383575; x=1797988375; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797383577; x=1797988377; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3GyLW84ZNcRjZeMYyNrpjUp4MYU5KZ770wdsQwb5X/0=;
-        b=T4bOwb6YJU2nDHtIls0+NFOdtga6jcBpj8q1pu/nUrinZfuZ0kLDPXuNJuQnD5engj
-         4fFVmcG36Ii1uBDpgcT9nIQ2knu9W0b70m6tOB39X0XYp1+5XYjXLAqzCmuRFfkZGobQ
-         dmExf0+sQ9P7WHEgytfpOcU/8ACG9z6rKhcmPlOfoj2+79IXiEpw+9U4PIZX2c4jAPzB
-         iy9wa7hRCADwKc+fHUiCz8Xwj0ABF86ZG8Oem7qM9R++bBxyxadtTaQURvP105tuSM+H
-         YZlEWWN86lK0w6ou8eSY5pdbLSQJH85yy3MK/HtZgbOlr1aXQ+EfOOj3KNnAlmxImDWX
-         tjeA==
+        bh=OoWRnJ92gg6aETYuibEtszEzfceanY3lzXz4+6mwyC0=;
+        b=zf1+xTgGAisPOwMuxjMUwJErnaVeFzql4BpgCJh11uN12bQHCbKYXri2OwhGA4qInK
+         98DMT3hiOoq7ZCc7QayaT5w1ZO0KD/ALd9iiPL89Gy85gFKGl/uXKFN0iVNel8esksvA
+         u7h+fJVRktCtmcRlu+AHxBriEOvplJ32ABZw8G5In2UI/SLw2MXUaAGU+hqbXwWmNBf+
+         CHFI2zq/wvbhHIwdg1Ofsfhx5c4VUpP0CIcVDrnKEhj4eUzQJ865n+lXa6OLrhjzWJxq
+         Or78SxnmJZuWqHGLU1GNbEJs5oDS+kwbk0DJKviyyJnrEYS/iLgS8m593t1icypR4VcN
+         e3uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797383575; x=1797988375;
+        d=1e100.net; s=20260707; t=1797383577; x=1797988377;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3GyLW84ZNcRjZeMYyNrpjUp4MYU5KZ770wdsQwb5X/0=;
-        b=bPBHnW+B2H0BGsa0p5s/3wEADgPS+Y5EgycTTIU6mdrcc6At116wjDn4ljpnio8LzN
-         n6geVcucgvXLpS26w3WsmXMfiGVJ8uufcHsXZQ9gnbv0eyMUJj007sDt5uZ0R3Ipseim
-         YV4vUD644j2svVFCMiAubabSn0hDmxRSSUZ+32j31UxkByY+DIMqFB9iLceUWIVBvVjB
-         bq48B+bO484zbj1e5EmQm1Ii8gEwzpJ2wP4rx+4C+TiOgoOGEqk+1fVqZGJVgpehducA
-         6089tMIOY8LCQKzSZf1CeMkh1M77ZUoRB4KF/KppXSdHCEFnWG0CUO8REaKRRX9hCL+O
-         5rYA==
-X-Gm-Message-State: AB4q+uHEAZLDJ/3kFDO0vZMeYZpWGx+3b8Vn2DrRmqhGHzEZY1k1Qy/d
-	PR1JJUUEyyMhEuAetPkLsr8BbydqeJNRBWwn7wRfVdckMu48T/rRKDCspwxUK4ldOsc=
-X-Gm-Gg: AZFdTZecgC6SpW6IOBWZfcWnK+FeXtSTYLPaWTZfILJ3vSKrfCVcwtWZsoqzX+xhlR7
-	4FBrcS5FrSyRhmorqV4FNH1DW7zC6s4TEo5UvnPhBYibO+iUeC8bfPB87Pxijpl/RuLHoso/pit
-	4M/6mIxyQDjmHJDyBwt4sKRAHZdf0m5fcmAyAvwWl9q6BK2QGYr1W1wLE5zfdtR9BsxSkgHP4H7
-	fKRKmgLnWQ+ZLh/FeGgcPzMEwr9LfRJADannESlGaGfHoShU1610PW0PXJFkAk7YIvjXMsbTH/U
-	BvJ37FYrrp53URC3cZKRRVGexwF+TFb/dc1IVU7X4bg08BO8rsoNAxcockjwKptEZzE3WTL2aqB
-	2mhSjLYxUgdrlebeV3IOMD9mT/2rQ4DmaOkO6IyYJpRQhZdgLbs4PySJGtNAlaZFvr8mYgR687D
-	GSPsylFfgZOmMXkxKPFAFCptrxGOLhMTZWrIzEhmrIXe4MymhTyoQDqVuhq/I9dB5GFBdlSF2c9
-	FNV2Fk2D7ZBcyoMLTxnoJ8wMCrhhGqkO/cFsy89HgulfJDq7L7BRS1aAm8PtsAGUzTcL8qPhyVn
-	V6+w9gey7u6Yx9mFTI49NuVhcWTHj6GgkeZeLOBdbY+MHxvN7oBeiIn3KtdNv1b2ihU1cjrexsc
-	pnYI946HKlAi9UYBeCS7AdnwK0ZLsGTY23gy5HiGXQwiz1kHpWYO29VTbzdJafQ8U3xuc6XkiP7
-	RNgxClGNspqSLlhDqSDHsLMqM8D5gPNwgADTayivzL2XKv1/jUoj6fNBSvLkNyf3VhiAVFKRg7+
-	fRa89TsBhvOw15PEORnjYhv
-X-Received: by 2002:a4a:ee10:0:b0:71b:1d8c:af83 with SMTP id 006d021491bc7-71fd93fe469mr591946eaf.0.1797383574730;
-        Tue, 15 Dec 2026 17:12:54 -0800 (PST)
+        bh=OoWRnJ92gg6aETYuibEtszEzfceanY3lzXz4+6mwyC0=;
+        b=DAFI2Kf7WqqrO5pc4i+EEGeiCZkYYUvJhA8Pga4e2K4wJ2fH4Ro9mtsG3+fPcQUGTv
+         hVcWcSmdNiMYX019pSPb9wVivGaj8ICUKP6jrPYQWc1c90T6sBfMvCz50gSIzV+1LfjN
+         2H5wDJcZO8I1/Bn7McbKPsPH8YNwg6IlZByci8vGy9pU4lA/e49Ffqe7YARkpA76rE60
+         vdCB0PvQL36UjGw+Wu7jT3FxSHX5pQoO0F9ocXIfoZpYI/RV9rtrBnzhSozH1oXaNMHN
+         H9FzAX0OYT6YLdvJMtpOfw5TWQTunQjswBZ0OVEh6K++rPLDz86Km/dSTrs6/MLnuLgb
+         WZHA==
+X-Gm-Message-State: AB4q+uG7UNnmCXy5X2ysv2eiC6WlH1Q69zhZvMvct698Q/Rg07hbNkGq
+	ePd5ns31TBd8fJQwsqkaOrm0r+x0OLzj0CE3ORPsBtyKrvsPAJSNZ0T3
+X-Gm-Gg: AZFdTZe0CO6cD4XGRUxznYZ4LnX6GVUjOkK5Y7E4ckakm4eU4Mom8IWwr4nZeu0razg
+	vTa7JQTGXkxYzGWh8h8hTuiiqIwrpnji37194ibC1OstVbSjA8PcFkypTKwHasq6m1YlLR2bwRc
+	//hmEnkAJMU+jmHfSwoPeqE6iNLsc2Dr4Buvg8Yy7MXz9If4G93mRw1VINbaVK7x/RQkjtP5+E8
+	wSTJ96aB/u2LMtABKjzMy1Vfb/N+eOFbaQqhJk1cv3iWiF5z/y+Pq29yqR304qlEqDrW0RCEC6r
+	wcfIq8X5r+4buldafB2hhW0Pa2HjM0pXizR2DsRtNIf5qEd9502XKLR/BNJeeitAVmqHN5JHFK2
+	XrUBu72P0wC6z/3mPpuD3n2o9blEckjAiHYXUtWv7V+hSB1gj8FTefdeJO/t+cs+XmVE5BydwXa
+	9k8oFhJku9IH3HkxjMwqu0OAkvAozjjtDSRNTWkFMBLWudfvlCux+vMdMPww+7DM2B1eUeM90pd
+	6rK73uhsaj5Cd9F8XEOw/U5z/xKALk90hQKZi3OehxNXa6Eq3e8wcm3Cwovz/T8ompEUIlGMl2r
+	O0lFIb14UorIJtvHYRjk47Knqq0Sl+nIjPoDryX3CrkYIjHL1pdwgvgnPh5NryZbblZVaYqDHUI
+	nFW6HJ5VcicTugCjOxtjzmNrTiKxCKgU+ptUUdoWN4jUZ8kC/PtKIavLQ8cFbu6Q7r8zcsxnZqm
+	LE5wpqPrC+OS1vYRQn/5iMe3KDcVra6iTM+pwgL/PzOOiPsV0k0YfKGNv4RdqlB0M6Rv30PJIae
+	dg=
+X-Received: by 2002:a05:6871:154:b0:493:bd68:526b with SMTP id 586e51a60fabf-508c7009a3amr1669482fac.51.1797383577306;
+        Tue, 15 Dec 2026 17:12:57 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm3074160fac.2.2026.12.15.17.12.53
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm3074160fac.2.2026.12.15.17.12.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:12:53 -0800 (PST)
+        Tue, 15 Dec 2026 17:12:55 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 18:12:26 -0700
-Subject: [PATCH v4 15/20] notifier: Add an SRCU call for events that cannot
- be vetoed
+Date: Tue, 15 Dec 2026 18:12:27 -0700
+Subject: [PATCH v4 16/20] clk: Deliver completion notifications even after
+ a callback error
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,122 +96,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-clk-parent-abort-v1-v4-15-fbef37de800e@gmail.com>
+Message-Id: <20261215-submit-clk-parent-abort-v1-v4-16-fbef37de800e@gmail.com>
 References: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
 In-Reply-To: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Thomas Gleixner <tglx@kernel.org>, Arnd Bergmann <arnd@arndb.de>
 X-Mailer: b4 0.17-dev
 
-If a clock notifier returns an error on completion, the SRCU walk
-stops before later subscribers can release locks or restore their
-hardware. Only the preparation phase of a clock change can be vetoed.
+When one POST callback fails, later subscribers on that clock can
+miss the notification and keep a lock held or a temporary divider
+installed. For example, adf4377_freq_change() can return a stopping
+result when reinitialization fails.
 
-Add srcu_notifier_call_chain_all() for events where the caller must
-ignore callback return values. Share the existing notifier traversal
-so both forms use the same locking, callback checks and tracepoints.
-Keep the stopping rule for all existing interfaces.
+A callback can veto PRE, but the result of the change is already
+decided by the time POST or ABORT runs. Deliver those events to all
+callbacks on every handle, even if one returns a stopping result.
 
+Completion remains synchronous under the clock prepare lock so that
+all subscribers finish their cleanup before the change returns. This
+can increase the lock hold time when a failing callback is followed
+by slow hardware callbacks. For example, each ADF4377 reset poll has
+a nominal 20 ms timeout, so several failing devices on one clock can
+accumulate those waits. Skipping later completions would leave their
+state out of sync with the clock; each callback must bound its own
+waits.
+
+Fixes: b2476490ef11 ("clk: introduce the common clock framework")
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- include/linux/notifier.h |  2 ++
- kernel/notifier.c        | 38 +++++++++++++++++++++++++++++++++-----
- 2 files changed, 35 insertions(+), 5 deletions(-)
+ drivers/clk/clk.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/notifier.h b/include/linux/notifier.h
-index 4eeae9741a6e..638bdba01bcb 100644
---- a/include/linux/notifier.h
-+++ b/include/linux/notifier.h
-@@ -181,6 +181,8 @@ extern int raw_notifier_call_chain(struct raw_notifier_head *nh,
- 		unsigned long val, void *v);
- extern int srcu_notifier_call_chain(struct srcu_notifier_head *nh,
- 		unsigned long val, void *v);
-+void srcu_notifier_call_chain_all(struct srcu_notifier_head *nh,
-+				  unsigned long val, void *v);
- 
- extern int blocking_notifier_call_chain_robust(struct blocking_notifier_head *nh,
- 		unsigned long val_up, unsigned long val_down, void *v);
-diff --git a/kernel/notifier.c b/kernel/notifier.c
-index 55fbd2be7407..f9a908116e2c 100644
---- a/kernel/notifier.c
-+++ b/kernel/notifier.c
-@@ -52,7 +52,7 @@ static int notifier_chain_unregister(struct notifier_block **nl,
- }
- 
- /**
-- * notifier_call_chain - Informs the registered notifiers about an event.
-+ * __notifier_call_chain - Informs the registered notifiers about an event.
-  *	@nl:		Pointer to head of the blocking notifier chain
-  *	@val:		Value passed unmodified to notifier function
-  *	@v:		Pointer passed unmodified to notifier function
-@@ -60,12 +60,13 @@ static int notifier_chain_unregister(struct notifier_block **nl,
-  *			value of this parameter is -1.
-  *	@nr_calls:	Records the number of notifications sent. Don't care
-  *			value of this field is NULL.
-+ *	@stop_on_veto:	Stop the walk when a notifier sets NOTIFY_STOP_MASK.
-  *	Return:		notifier_call_chain returns the value returned by the
-  *			last notifier function called.
-  */
--static int notifier_call_chain(struct notifier_block **nl,
--			       unsigned long val, void *v,
--			       int nr_to_call, int *nr_calls)
-+static int __notifier_call_chain(struct notifier_block **nl,
-+				 unsigned long val, void *v,
-+				 int nr_to_call, int *nr_calls, bool stop_on_veto)
- {
- 	int ret = NOTIFY_DONE;
- 	struct notifier_block *nb, *next_nb;
-@@ -88,13 +89,21 @@ static int notifier_call_chain(struct notifier_block **nl,
- 		if (nr_calls)
- 			(*nr_calls)++;
- 
--		if (ret & NOTIFY_STOP_MASK)
-+		if (stop_on_veto && (ret & NOTIFY_STOP_MASK))
- 			break;
- 		nb = next_nb;
- 		nr_to_call--;
- 	}
- 	return ret;
- }
-+NOKPROBE_SYMBOL(__notifier_call_chain);
-+
-+static int notifier_call_chain(struct notifier_block **nl,
-+			       unsigned long val, void *v,
-+			       int nr_to_call, int *nr_calls)
-+{
-+	return __notifier_call_chain(nl, val, v, nr_to_call, nr_calls, true);
-+}
- NOKPROBE_SYMBOL(notifier_call_chain);
- 
- /**
-@@ -654,6 +663,25 @@ int srcu_notifier_call_chain(struct srcu_notifier_head *nh,
- }
- EXPORT_SYMBOL_GPL(srcu_notifier_call_chain);
- 
-+/**
-+ * srcu_notifier_call_chain_all - Deliver an event to the entire SRCU chain
-+ * @nh: notifier chain
-+ * @val: event passed to each callback
-+ * @v: data passed to each callback
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 305119655933..69872f2f9bf3 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -1951,9 +1951,10 @@ EXPORT_SYMBOL_GPL(clk_notifier_complete);
+  * Triggers a notifier call chain on the clk rate-change notification
+  * for 'clk'.  Passes a pointer to the struct clk and the previous
+  * and current rates to the notifier callback.  Intended to be called by
+- * internal clock code only.  Returns NOTIFY_DONE from the last driver
+- * called if all went well, or NOTIFY_STOP or NOTIFY_BAD immediately if
+- * a driver returns that.
++ * internal clock code only. Only PRE can be vetoed. On completion every
++ * callback must have the opportunity to release its preparation.
 + *
-+ * Use for completion events that cannot be vetoed. Ignore all return
-+ * values, including NOTIFY_STOP_MASK, so every callback can clean up.
-+ */
-+void srcu_notifier_call_chain_all(struct srcu_notifier_head *nh,
-+				  unsigned long val, void *v)
-+{
-+	int idx;
++ * Return: The last PRE result, or NOTIFY_DONE for completion events.
+  */
+ static int __clk_notify(struct clk_core *core, unsigned long msg,
+ 		unsigned long old_rate, unsigned long new_rate)
+@@ -1969,6 +1970,11 @@ static int __clk_notify(struct clk_core *core, unsigned long msg,
+ 	list_for_each_entry(cn, &clk_notifier_list, node) {
+ 		if (cn->clk->core == core) {
+ 			cnd.clk = cn->clk;
++			if (msg != PRE_RATE_CHANGE) {
++				srcu_notifier_call_chain_all(&cn->notifier_head, msg, &cnd);
++				continue;
++			}
 +
-+	idx = srcu_read_lock(&nh->srcu);
-+	__notifier_call_chain(&nh->head, val, v, -1, NULL, false);
-+	srcu_read_unlock(&nh->srcu, idx);
-+}
-+
- /**
-  *	srcu_init_notifier_head - Initialize an SRCU notifier head
-  *	@nh: Pointer to head of the srcu notifier chain
+ 			ret = srcu_notifier_call_chain(&cn->notifier_head, msg,
+ 					&cnd);
+ 			if (ret & NOTIFY_STOP_MASK)
 
 -- 
 2.53.0
