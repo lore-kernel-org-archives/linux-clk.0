@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797425355;
-	b=j1n6xtU/r7skI6E3tR6mrzmJzY1KGPRxXNDRmPCmqyWaHM5wQDtTbTDz/FP3wkmzmG8O
-	 ZkzF/mI1IDwznzGe1WNsGsr9RUYTmcv7Nr0yq50Ndo/f2YbRANRA8Hu4+fFq0JNavWpkg
-	 vuw+fC1WZHmnJnGWutj7fl9LpI+z5tK616UVG/4YQ/PEO8WoyNBgZFgIeDUtC1ySVQL57
-	 JacaSEoQXpo/Eau8DHpIUZDHENtWfgRK9uUkjP15I2rH7NWklQXHsGVebV3vPIoxliDaz
-	 Ev7+yR5rZNSKx94SKNEXz90EP89W7Tr9Uze+vbIwlcowFKB7EvMOVHPaXWtaH1f5QJQ==
+	t=1797425356;
+	b=2zM5V1sk0cLqz2mLfJE/aoGV7ETv61cOHZpb/tLWKfmXZ9XZUMqa1m4ioPKf5NMwNSXA
+	 E8MR/t3pUYG+Ey+V6MxkhIxtIhklHPNDVOvlWmES08As51klskY+VAr3JIfvsyTjKo0ZS
+	 dUB8QumJjrAZ4Y1vdnoPMxaMIyalYHJgEm9MGFDGI0sHZ+7bCbaZQuIQQp01WTLOBwnJ2
+	 PIGoMEaq6A5wQZhz188EXIYlAuzslcxCEcw1tjLp5XEn1952SgQHHscttyfF3azjuPfeT
+	 fwsF5BwqO2bLupB53hLguT8IRp2HyvmEVNYidOQUkRP5wl5p00hxlObvhddcpSbGAMg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425356;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5URN7oN/uU6Z0xjcYhcRHZfI8txkzJd5mRONsTMhjAU=;
-	b=tJxXTE4CmtbBtw5BE91ahQG5HFSgfeHE9KVRt1361oZMrGeRACqcJl/cgoi56oObiLI2
-	 qauMO7eS+KR9iI8+Lzu+EC4tnysh9JxfYrW4klgEnSRn9SUpYNn03Yixn4xEdb82pV8xd
-	 mT6DS6j9vzoiUjGd0JtZuuMdjTMtW8wIFluqW4j7GZxINGjsKCksFk152FYP91cONDBQd
-	 xIbeB982N7aud3ab8UgPGtLLNmwx8YiHO7OVaPTMtSUo5CHM1ZEk5eXu59UGsA9uxIy96
-	 iwChjMzsaBq5TUbrYMvgAQkXENh75mkWUSY5zncnj7Bs4N0OhyjlbRh+8Ed+8HUQCWQ==
+	bh=9UWu9nUjy07ofv5yKo5Eh7V/DGRS7ov8gHQYltJjXg4=;
+	b=ydHuaqzLjjvZPI38Ndisz2CINAu+bay5xpeNSCZ2C5Nnb3qVQUUpAdCWgOUTbflwHEYe
+	 GJAPV2tFcsM3+pz5cFtkzE3I+YOYppSXLq7GXuu72aK+K7/Ug0taMaTVSLvcihpGMjigw
+	 McA9Hge1oT4KQDwZaOtc0i8JKRzWyXlupkLt5CjjIr10aRN2zZSmeS0lg2d0ozC037Vct
+	 DaGMbYfOAeHwCgrcwnRKlojdfjniEJYuyjkUnxPk3U6dwTTWMpTUlBrY4YKvwAlYPo4lf
+	 4dyVxpT/tFEjwfoGBGuHOkC9yQobp7RMbcX1vo1JEwmmjXKP2hzmSFeVDmYbF1/kGjg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0lAvhH3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLfnyMNO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E69B606A687;
-	Wed, 16 Dec 2026 12:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B63D606A337;
+	Wed, 16 Dec 2026 12:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0lAvhH3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLfnyMNO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797425355;
-	b=QSKdj0EyV9ff/mIIk/T3vGmx5MWsNK9xl/YGKxsEEiuQbqnvj+CSxc4p/ydi7RbdgEwY
-	 I08FmY0pAHLOB96PFk+MkPIyEroCnsBOwlNX4vR2TMoQ0suT0pbziMqtv69a5QMBMGa84
-	 5efoUDd3utVHbY7XrWhKx2jx7IStx0D2A34Xshp5+KFqEMn4/R8dK853OupHZtyIeH7yN
-	 8iCTz637Tu5a+eKGe04Ga0elGPpOo5y/j3wVfpxUv4HXTPyDtwDpcBvWz1WYn7BWImR5J
-	 6r93eIZDmvXfRfYuys7NRW0HNIxc/C/QAXHpy2Ev8HNOyU3wwhusAsmiDw5pcxkOx6Q==
+	t=1797425356;
+	b=2sjrK40zBCpRJXHdEG9R9OPuK/utf7UEPYCx+xhMUaRr9TipSgXXoPfUX2mYQ8qhib2W
+	 Wj/veUq3F5xXLXrac0dV0Vzm/dXLcVqGpUxT7BJDjHMD4hJQvE/bSDALBhSJom4FAJ7rp
+	 JyxjkjMOU7968IttPotuIeTF9ZYaP51qTRrl0Pq4ChPBRZ1d+eMqrdniWVyGynwuwHMw1
+	 xyENca/JbPXAr+eW07GRGKBLVS46F1VE7pXmsF0etTfOj+3SKxFdYglL82michcRWZVld
+	 8Uu6VTRbQL7qh5QQsBhQsi1BbBi4jX/3BKlyCk3qaSRbQkVWS8XMeetD+8AxovKDOww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797425355;
+	c=relaxed/relaxed; t=1797425356;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5URN7oN/uU6Z0xjcYhcRHZfI8txkzJd5mRONsTMhjAU=;
-	b=XBkyXSpPnQYEqWdSf/kzCYPPjZZFq7ZfXSFfSyxyy9wRYNLt209x7XBEcXQg8kLVvN4S
-	 JVX2KP+N5QYRizF5r/3NnY2q0uTkzpHsadI74QZSDlhdVz+ohk+nKHgjBwdHnFp7WFJW1
-	 SEjy0mESboSvfXNjICjcnk4NIbP1CPKWCzWqJW2A9NHm8xusH0KiJXJG4yY3XvDRXAGph
-	 jxrJ9cYIvEusxrqKWYR07qZKQ3AOoc7mdCYP267RE5V4Dqz3HeLsX+LLO6Ypr7SPA5vgF
-	 DxENaiAA0b765gSicoierUZ2uEZDOeDunY1TPp1/1NAJHKMsw0Hj7ku93Rsc6gNKq2A==
+	bh=9UWu9nUjy07ofv5yKo5Eh7V/DGRS7ov8gHQYltJjXg4=;
+	b=YIwzRmcDdEMJ5UZeO9kMhzTVeujgS4h/IwjFXO3u7PT5PIM2/i18tHaQuSUhKY0kOO6Y
+	 46CLj64P2JEVLhruNnI7pihCj2/XPOt+/6yXERc5/+wHmIlhZa7I+axRWqcgxsPCl29AT
+	 54GF7lrkOLGvURhYk4lPslP6QqkVx0XDm265C5UeGhP/G6kR2M+UGOt9BWgllMX3hwOkl
+	 ReKLdF/DBPZbjZzICklPn7ExZjq2oV13N5apf5uqgFsK0FiIJi/WcMnugw+efDHu8xBYN
+	 bODTfvYF3iX3u85YPMNvvhCTw5kbITw/kHMLm+LlhPPyC6xfoIYppzWnLVlBFtscf9g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 263921F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5D97D1F0156C;
 	Wed, 16 Dec 2026 12:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797425355;
-	bh=5URN7oN/uU6Z0xjcYhcRHZfI8txkzJd5mRONsTMhjAU=;
+	bh=9UWu9nUjy07ofv5yKo5Eh7V/DGRS7ov8gHQYltJjXg4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Q0lAvhH3j3XcOBWCiWacBqe2+VWZCV/u0nEE6XYXCXcjahIk0GitW/4N6EffWWDCx
-	 BrUcFLW8YXNO7vDv45xztScnJINQBIybigcQlUEA8Aw3ycS+lrDxvDZF4/OQ702UnR
-	 VAMBWtijticcCPq+tQV2u2V2/e9gTqibYJ65cl3Xz3cbKdbniz+O8m8k/cCT+VglXE
-	 gcuThQINf7dwO879li2NeQWsPrVMT9yvYJ+cVYZrNRIwb+/B1gDnGERrQcYWwmGRR+
-	 EwQyH+mWLjI25SCU7jVkKVyYPfViiF85dQRi7kq/4pp6K3CVE6Vwe5ug5ycJMcFnK8
-	 Cisn6KSbfpMww==
+	b=GLfnyMNOkIktKnK63NZi38rJpY60Zd3rn5wW7I5nK5qqZhLUyd8ceKiPzXeZ8O0wq
+	 sk4spw66Iy3i8t8YmmmlcokI1LBsXM28cGPM6Ekqw/AMirAv4xDSSg1DWE1HaYB3oz
+	 X6UIqOURvMX86f+kEopUE5WK88l/iKOonpNbnC4Vi/raDoJ+v1ies6OhXWQUo7rEtJ
+	 NiKj33f0OY7qrcGQADUINvvD8FCPZRUw1eWalZBuWfi7j4W1g/hlUNM2PQywoU2sga
+	 BHe9FBYU/ZBsnSVKcEoeLlYS7Y4xcnCXl1Pc9YGejaLoBApXY7p/r9vukcRhKBYIui
+	 7BamjUVI0U7zg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A2944546B1;
+	by lkml.kernel.org (Postfix) with ESMTP id D8D74546B5;
 	Wed, 16 Dec 2026 12:49:13 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Wed, 16 Dec 2026 20:45:36 +0800
-Subject: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
+Date: Wed, 16 Dec 2026 20:45:37 +0800
+Subject: [PATCH 04/12] clk: sophgo: sg2042: Watch the input divider for
+ rate changes
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
+Message-Id: <20261216-sg2042-pisces-v1-4-f0466c2bda53@iscas.ac.cn>
 References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 In-Reply-To: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -107,11 +107,11 @@ Cc: Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
  Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, 
  netdev@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=5205;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=5660;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=pw2rGHp0h/lkjY9K0YEeNMMzq+HAP4OZAh6u6yCEi8g=;
- b=E3emuEbFKVdxgWo9icjbPkb9JfobWhyQETTeCRztifkONt5ROItTGY+vPwnevQbGPQc43iMt2
- jp49BFz8t3CCvmrYPy0RXeSUQ0fTo0ajLKyvJU39z8XCdmC+qB5Syqt
+ bh=aHkKafCddZzvFp8xNy8zmDRda5Llwma8M9qipIEub9A=;
+ b=743PRzKWYkrJ8pMh87NftkFXNAiKpHHkIBbQxxvTFzbL+vch44rHxtEBzTJB1whiKdfAzdFNx
+ ev35SBYSr9+BMIWF5PKzyMHzVwYCOsxJTT9qIz1RNzzlHeUTOiphhGR
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -122,156 +122,160 @@ Content-Transfer-Encoding: 7bit
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-Each socket on a dual-socket SG2042 system has its own ACLINT MTIMER.
-Register the shared DesignWare APB timer as a clocksource and as
-sched_clock. Give it a higher rating than the RISC-V timer so both
-sockets use the same counter for timekeeping.
+A rate notifier on the mux also runs when the caller changes its
+parent. Restoring the previous input then undoes the requested switch.
 
-The APB clocksource has no vDSO clock mode. High-resolution
-clock_gettime() calls fall back to a system call. Coarse clocks
-remain available through the vDSO.
+Watch the main PLL divider instead. Switch to the fixed input while
+the divider rate changes and restore the input on completion or abort
+only if this notifier switched it. Pass CLK_MUX_READ_ONLY to the mux
+helper for the two read-only muxes.
 
+Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- drivers/clocksource/Kconfig        | 12 +++++
- drivers/clocksource/Makefile       |  1 +
- drivers/clocksource/timer-sg2042.c | 93 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 106 insertions(+)
+ drivers/clk/sophgo/clk-sg2042-clkgen.c | 61 ++++++++++++++++++----------------
+ 1 file changed, 32 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-index da83483296d5a0aacb9b857b0cb02626f0e1bd0b..cb921f0b3318ce0fde076e55d8ce1a89f569202b 100644
---- a/drivers/clocksource/Kconfig
-+++ b/drivers/clocksource/Kconfig
-@@ -73,6 +73,18 @@ config DW_APB_TIMER_OF
- 	select DW_APB_TIMER
- 	select TIMER_OF
+diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+index 6abc2c973c4907463d4422753e340f4927bf655b..8a381dca24eadcf88c4d933e51967d9e13815249 100644
+--- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
++++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+@@ -136,8 +136,6 @@ struct sg2042_gate_clock {
+  *			**NOTE**: MUX registers are ALL in CLOCK!
+  * @shift:		shift of "Clock Select" in mux selection register
+  * @width:		width of "Clock Select" in mux selection register
+- * @clk_nb:		used for notification
+- * @original_index:	set by notifier callback
+  */
+ struct sg2042_mux_clock {
+ 	struct clk_hw hw;
+@@ -147,12 +145,13 @@ struct sg2042_mux_clock {
+ 	u32 offset_select;
+ 	u8 shift;
+ 	u8 width;
+-
+-	struct notifier_block clk_nb;
+-	u8 original_index;
+ };
  
-+config SG2042_TIMER
-+	bool "Sophgo SG2042 shared timer" if COMPILE_TEST
-+	depends on (ARCH_SOPHGO && RISCV) || COMPILE_TEST
-+	depends on OF && COMMON_CLK && HAS_IOMEM
-+	select DW_APB_TIMER
-+	default ARCH_SOPHGO && RISCV
-+	help
-+	  Use the DesignWare APB timer of the Sophgo SG2042 as clocksource
-+	  and sched_clock. On a dual-socket SG2042 system, the harts of both
-+	  sockets then use one counter for timekeeping, instead of the
-+	  MTIMER of each socket.
-+
- config ECONET_EN751221_TIMER
- 	bool "EcoNet EN751221 High Precision Timer" if COMPILE_TEST
- 	depends on HAS_IOMEM
-diff --git a/drivers/clocksource/Makefile b/drivers/clocksource/Makefile
-index 464ec6690ab6630437656495b4928f6e050c36d9..85c291634dc77a43302eca28d3235bd3fc65d614 100644
---- a/drivers/clocksource/Makefile
-+++ b/drivers/clocksource/Makefile
-@@ -22,6 +22,7 @@ obj-$(CONFIG_OMAP_DM_TIMER)	+= timer-ti-dm.o
- obj-$(CONFIG_OMAP_DM_SYSTIMER)	+= timer-ti-dm-systimer.o
- obj-$(CONFIG_DW_APB_TIMER)	+= dw_apb_timer.o
- obj-$(CONFIG_DW_APB_TIMER_OF)	+= dw_apb_timer_of.o
-+obj-$(CONFIG_SG2042_TIMER)	+= timer-sg2042.o
- obj-$(CONFIG_FTTMR010_TIMER)	+= timer-fttmr010.o
- obj-$(CONFIG_IXP4XX_TIMER)	+= timer-ixp4xx.o
- obj-$(CONFIG_ROCKCHIP_TIMER)      += timer-rockchip.o
-diff --git a/drivers/clocksource/timer-sg2042.c b/drivers/clocksource/timer-sg2042.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..8a3324916761fd99537601c62c56176c3fcb7942
---- /dev/null
-+++ b/drivers/clocksource/timer-sg2042.c
-@@ -0,0 +1,93 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Sophgo SG2042 shared timer
-+ *
-+ * On a dual-socket SG2042 system, each socket has its own CLINT timer that
-+ * provides the TIME counter of its harts. The SoC also has a DesignWare APB
-+ * timer that all harts of both sockets read at the same address. Use it as
-+ * the clocksource and sched_clock, so that timekeeping uses one counter.
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/clocksource.h>
-+#include <linux/dw_apb_timer.h>
-+#include <linux/io.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/platform_device.h>
-+#include <linux/sched_clock.h>
-+#include <linux/slab.h>
-+
-+/* Higher than the rating of the RISC-V timer clocksource */
-+#define SG2042_TIMER_RATING	450
-+
-+#define SG2042_TIMER_CURRENT_VALUE	0x04
-+
-+static void __iomem *sg2042_timer_base;
-+
-+/* The counter counts down. */
-+static u64 notrace sg2042_timer_sched_clock(void)
-+{
-+	return ~readl_relaxed(sg2042_timer_base + SG2042_TIMER_CURRENT_VALUE);
-+}
-+
-+static int sg2042_timer_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct dw_apb_clocksource *cs;
-+	void __iomem *base;
-+	unsigned long rate;
-+	struct clk *clk;
-+	int ret;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	clk = devm_clk_get_enabled(dev, "pclk");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable the APB clock\n");
-+
-+	clk = devm_clk_get_enabled(dev, "timer");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable the timer clock\n");
-+
-+	ret = devm_clk_rate_exclusive_get(dev, clk);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to lock the timer clock rate\n");
-+
-+	rate = clk_get_rate(clk);
-+	if (!rate)
-+		return dev_err_probe(dev, -EINVAL, "the timer clock has no rate\n");
-+
-+	cs = dw_apb_clocksource_init(SG2042_TIMER_RATING, "sg2042-timer", base, rate);
-+	if (!cs)
-+		return -ENOMEM;
-+
-+	dw_apb_clocksource_start(cs);
-+
-+	ret = clocksource_register_hz(&cs->cs, rate);
-+	if (ret) {
-+		kfree(cs);
-+		return ret;
-+	}
-+
-+	sg2042_timer_base = base;
-+	sched_clock_register(sg2042_timer_sched_clock, 32, rate);
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id sg2042_timer_of_match[] = {
-+	{ .compatible = "sophgo,sg2042-timer" },
-+	{ }
+-#define to_sg2042_mux_nb(_nb) container_of(_nb, struct sg2042_mux_clock, clk_nb)
++struct sg2042_mux_notifier {
++	struct notifier_block nb;
++	struct clk_hw *hw;
++	bool switched;
 +};
+ 
+ static unsigned long sg2042_clk_divider_recalc_rate(struct clk_hw *hw,
+ 						    unsigned long parent_rate)
+@@ -550,7 +549,7 @@ static const struct clk_hw *clk_mux_ddr23[] = { NULL };
+ static const struct clk_hw *clk_mux_rp_cpu_normal[] = { NULL };
+ static const struct clk_hw *clk_mux_axi_ddr[] = { NULL };
+ 
+-static struct sg2042_mux_clock sg2042_mux_clks[] = {
++static const struct sg2042_mux_clock sg2042_mux_clks[] = {
+ 	SG2042_MUX(MUX_CLK_DDR01, "clk_mux_ddr01", clk_mux_ddr01_p,
+ 		   CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT | CLK_MUX_READ_ONLY,
+ 		   R_CLKSELREG0, 2, 1),
+@@ -949,18 +948,13 @@ static int sg2042_mux_notifier_cb(struct notifier_block *nb,
+ 				  unsigned long event,
+ 				  void *data)
+ {
+-	struct sg2042_mux_clock *mux = to_sg2042_mux_nb(nb);
++	struct sg2042_mux_notifier *mux = container_of(nb, struct sg2042_mux_notifier, nb);
+ 	const struct clk_ops *ops = &clk_mux_ops;
+-	struct clk_notifier_data *ndata = data;
+-	struct clk_hw *hw;
++	struct clk_hw *hw = mux->hw;
+ 	int ret = 0;
+ 
+-	hw = __clk_get_hw(ndata->clk);
+-
+ 	/* To switch to fpll before changing rate and restore after that */
+ 	if (event == PRE_RATE_CHANGE) {
+-		mux->original_index = ops->get_parent(hw);
+-
+ 		/*
+ 		 * "1" is the array index of the second parent input source of
+ 		 * mux. For SG2042, it's fpll for all mux clocks.
+@@ -968,10 +962,13 @@ static int sg2042_mux_notifier_cb(struct notifier_block *nb,
+ 		 * mux, For SG2042, it's mpll.
+ 		 * FIXME, any good idea to avoid magic number?
+ 		 */
+-		if (mux->original_index == 0)
++		if (!ops->get_parent(hw)) {
+ 			ret = ops->set_parent(hw, 1);
+-	} else if (event == POST_RATE_CHANGE) {
+-		ret = ops->set_parent(hw, mux->original_index);
++			mux->switched = !ret;
++		}
++	} else if (mux->switched && (event == POST_RATE_CHANGE || event == ABORT_RATE_CHANGE)) {
++		ret = ops->set_parent(hw, 0);
++		mux->switched = false;
+ 	}
+ 
+ 	return notifier_from_errno(ret);
+@@ -979,15 +976,18 @@ static int sg2042_mux_notifier_cb(struct notifier_block *nb,
+ 
+ static int sg2042_clk_register_muxs(struct device *dev,
+ 				    struct sg2042_clk_data *clk_data,
+-				    struct sg2042_mux_clock mux_clks[],
++				    const struct sg2042_mux_clock mux_clks[],
+ 				    int num_mux_clks)
+ {
+-	struct sg2042_mux_clock *mux;
++	const struct sg2042_mux_clock *mux;
+ 	struct clk_hw *hw;
+ 	int i, ret = 0;
+ 
+ 	for (i = 0; i < num_mux_clks; i++) {
++		unsigned long flags;
 +
-+static struct platform_driver sg2042_timer_driver = {
-+	.probe = sg2042_timer_probe,
-+	.driver = {
-+		.name = "sg2042-timer",
-+		.of_match_table = sg2042_timer_of_match,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+builtin_platform_driver(sg2042_timer_driver);
+ 		mux = &mux_clks[i];
++		flags = mux->hw.init->flags;
+ 
+ 		hw = __devm_clk_hw_register_mux
+ 			(dev,
+@@ -997,11 +997,11 @@ static int sg2042_clk_register_muxs(struct device *dev,
+ 			 NULL,
+ 			 mux->hw.init->parent_hws,
+ 			 NULL,
+-			 mux->hw.init->flags,
++			 flags & ~CLK_MUX_READ_ONLY,
+ 			 clk_data->iobase + mux->offset_select,
+ 			 mux->shift,
+ 			 BIT(mux->width) - 1,
+-			 0,
++			 flags & CLK_MUX_READ_ONLY,
+ 			 sg2042_mux_table,
+ 			 &sg2042_clk_lock);
+ 		if (IS_ERR(hw)) {
+@@ -1028,15 +1028,18 @@ static int sg2042_clk_register_muxs(struct device *dev,
+ 			break;
+ 		}
+ 
+-		/*
+-		 * FIXME: Theoretically, we should set parent for the
+-		 * mux, but seems hardware has done this for us with
+-		 * default value, so we don't set parent again here.
+-		 */
++		if (!(flags & CLK_MUX_READ_ONLY)) {
++			struct sg2042_mux_notifier *notifier;
++
++			notifier = devm_kzalloc(dev, sizeof(*notifier), GFP_KERNEL);
++			if (!notifier)
++				return -ENOMEM;
+ 
+-		if (!(mux->hw.init->flags & CLK_MUX_READ_ONLY)) {
+-			mux->clk_nb.notifier_call = sg2042_mux_notifier_cb;
+-			ret = devm_clk_notifier_register(dev, hw->clk, &mux->clk_nb);
++			/* Watch the divider so changing the mux parent stays independent. */
++			notifier->hw = hw;
++			notifier->nb.notifier_call = sg2042_mux_notifier_cb;
++			ret = devm_clk_notifier_register(dev, mux->hw.init->parent_hws[0]->clk,
++							 &notifier->nb);
+ 			if (ret) {
+ 				pr_err("failed to register clock notifier for %s\n",
+ 				       mux->hw.init->name);
 
 -- 
 2.47.3
