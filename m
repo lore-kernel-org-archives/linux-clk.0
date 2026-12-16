@@ -1,112 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386997;
-	b=hyB0b8FVTXXo3ib9jZu2nslvATCLq+pzIOR/u2rka55iskFoTvklVxV12wYhIbiZEok8
-	 53Y71hk+jqZxVFleQh8Sqj8ZLm3UXd7VOAaBvlyvzYAt0SWibBzEV3JeLGcLGy/DuXRJ4
-	 u+7Z7w4eyDsdvWTrZ9LglLwy7WPVnLDwssSgl9NPaHdEg52lDZCY6f6ivsoKyZMbnUvt6
-	 xijC3/QMR6dJBNrBHq+args++pV/qkXiBDEE14obSC0SW0lNG59Ea55XT7BqVcEHQLQ/7
-	 t1BqQaO8LX+DHZBzCR7dnYGcCYU7tlQq2S5Nm1jps22Kled+v57xekyIg8ozbrzLGnw==
+	t=1797389255;
+	b=206Xai71XWnB15brc1/ZoaP+3htJRQaym6LM0bF+DdP4XVhYluy/L78LCAewKmgLtF/n
+	 HDALwd9Ktpg6aFCwwhYweSKEuB8WelUShRgBfaRrTOH9NyuKUxa+/yt9ojvH3elWe/BVq
+	 m9ID7cgNMattAPqb7QL4kLlFCy+sdUh1bLl8HC/7txF70eUyRnvgSgyQWlW5n/VBbuC56
+	 iWB8PEXDv3QY8yfYfSCEV/UjGCaENxxuoX5ZswGnC6RhH42jDceTGoV8pmkruVaMsIzuo
+	 8ej0Pt5M0boKRup0Lb1V5Td6QcAx22Anl21Wlbw/vx/7AbgMFhM4vOp4zOQz0MYfVxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386997;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=s+2PCtq3mIucWLX3R4Rx6qKgZdGUVuBs5Hx0e/ecgDM=;
-	b=YtcynqzcWjGiahkZoBxQ1561M3yiZy0fsC1A2CEd+DHGWai/U6bgHa0lyoY8bpxBmAV7
-	 urdCGMDWPPxmaolyYCFY5GSSIER06veAWJWxCLu+BqvWnCDFLwsPdSzi9NbbbqLLHeZcW
-	 Z7dfENdE4LESoHL842wmNIpstotZ53NS7Kge68j/LfHkTUGNEdJoXcxAULv35neUSM4Cn
-	 tQawSj5hPF5oRQ9GZsxn+m79wh1+AOEm2heJ12l/GYQ5I/0UhT2TiarYc6ei2u/P3K8iB
-	 Qga0OtOzeUCzjblmds7h9LKvFCz+rOjETfXmtQUxsy+snOzSfTuWyJVsLvkcyTvyz/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389255;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=W0coVcuDAz92FClaPCeONnNELRO6a+EkTDMZCNqTSN0=;
+	b=QIB4m2+NkSamMUweW1zLMendhzn1fW95brUyPl0XXniztG6+KpR+6NQCuvK6/pgXf44x
+	 7VoAbllRkma5j8jWj/N6e0Ufn/aqFuX99clAFrGKK5aepRYKLlnpdt+arxSDg+eOvuRkh
+	 VlR+uQzNVkrWzdEBH8TVAFzsGUV01A31UnXq+0Hm56D/OocD52VOZejxnRxZZV2rW9T2U
+	 Erwi8fXqmOY1rX3yqb/RJ61xYv4f1lcgAJypQI/5HTlEkNz/ucao+GL4iY27xNtmiFrz9
+	 q+ERSZ9hEsP76b7Uqmhp/8qdlqjVm3o9XyTve79XCLUhPysl2QzP5HkUcRddoKOF65A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AGMgdzeA;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AdvNq36x;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LJvPMUGC;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B5D606A31F
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 02:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B5D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E813606A31D;
+	Wed, 16 Dec 2026 02:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E813606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AGMgdzeA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AdvNq36x
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG244Ng733543
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 02:09:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	s+2PCtq3mIucWLX3R4Rx6qKgZdGUVuBs5Hx0e/ecgDM=; b=AGMgdzeADFqaWSzk
-	kRui5DwVumaFHvLoGj6B1Cad1CY6jjBEzcVjpDzhTPkPE/3P8HuC4QDqjwvE/TWL
-	/HOOI2RlpZplU1Kc++8eKJJS/LvWdAMwT29c5pt71sJ+7vytm4pfS2TfdL88gGHb
-	fUF/XRXPhxwaA90QUOaiKgOQ0NKpXuoT4DWxrDFSkjxQgGt/jsJVhcYCg5tdII1Z
-	CGifK0jWv9YVbMuez9zgd8areP9uFBjTEY7ftoRzBFmZQ3ZrMQCSz77kaVUZhX5m
-	dpcJ6Y4RQELtl+UAENCkptAf6U+h4B1PGSz7eMn1K2I2ddZ/NdUiazrPqnYdPKAz
-	Yl0Kjg==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjg0jb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 02:09:56 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so1025403a12.3
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 18:09:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797386995; x=1797991795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s+2PCtq3mIucWLX3R4Rx6qKgZdGUVuBs5Hx0e/ecgDM=;
-        b=AdvNq36xrxsess8kb0LeF3IllH9ZNN2nEjXGVGZFeE3IpilzrGyl/BOjPY6sumhRr0
-         NLFlRKCpnsdi8lRap/BgT+GuQ2OKAdBRmQT9rl8FC6DyW5QhUjZCOcFCQav35Z3aR1ww
-         c17OGlbFw3Ps5ydB71dEd9544W6KHcyGOSvKZK1A2ogbQxOL0k05outoYHoYMaCMaX1R
-         M5UFR5VmLJgrD9/mcZrvsb6Fa6ou9pqnBztbZOJbQos0Guq7RAHb3r8E5K6qZZqC0lDU
-         sWQ6M+KoKlUzNil++OySZPDy8PQW6qoSd5lMW+i8TI7ZmtcyA0VQSC6aAKwrwK+SZXHA
-         Etnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386995; x=1797991795;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s+2PCtq3mIucWLX3R4Rx6qKgZdGUVuBs5Hx0e/ecgDM=;
-        b=1KhLLaW1I0eoi5VOgs7LWCUD6KayuB/2Whm0apUf+qqdvdjl/0BKSp+b19YONEzMZo
-         2Jwy+cxldUIpssOuHqBeknJq1tWALiT/h1Gq3P+FK6too7X/ZMQaTukh7sdROG67Q4Zx
-         zfNznfig9vGB8ynIiRSEZ2eh0O4+fUKKopFXOpngecm3XxIoEBzqMcw2V8xj0japOsXH
-         6ioqJp2suKy14Bit87c114G5wnN3j+iavR8Nka6HBWZf3PtclG9jTW7roPsv/GdARI9d
-         8ZRIMs0pWPxGZvvNsqdg0fRtUsJzYuIKMgFlWmD0rJQOCLqLsN5tXyf2JG8anAd6lCxl
-         2N/g==
-X-Forwarded-Encrypted: i=1; AL+hErG5tslP5+SbgY6D5z0Sj9iTAdccf0ljd8XkU+XXHs6jYPw48qu6HJydFMboDVAHut1DLEqMBlvt5GY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAJaH356kwvnY3J7aLJYgD5zNxjazITz4ndsuU5vDXhPa+k+TZ
-	MMBPQTum7byWnGQElLhV1nZUCAbm/sIPFtdwS7LcW/LYr4i0l/nbKPQuVQ1sEPzrNXSwa0VGlx+
-	DleY9JPghTLBcu4/EzEOs2GiQMy9z35z3w28jWboVh4JovTSukCU0g/6pgMtN/w6a1rpMg6Y=
-X-Gm-Gg: AZFdTZddpmyNFLzjxn+P4XZWl387hGy8qieJ84NiWqwaB3LN9ySTquIKZ1DsJceetgI
-	Qehsvt7sXR01gSNSDThMnzCm1XqASRyW+uoiKxeqx48E7KcyV/D0L4HogE2LB8LWbJhBZv0YCgl
-	L4WHCjTittwGruI6jlH3VgMzrYWIr77bAaPVw/OQzJAxG+Rji3rIOPYcum3c+Ib1zFDixmC9axO
-	RM7GKdcAay7EiSEovHV5pZOfMQYaLh7voMjPtarHIIdZ6p+yAu6sfh7QTtje8Eg7frHEzVVVqdL
-	jBGRMgmvzG5tnqwp7D22SGd8IQ6OR3jGJ97/27eGtWuGCvBrexGOjBlhIzJNdioxh0UJPcmM/nz
-	xhPgpt/qxS4COnwhfL7zvEemZPb32VeWUAyRYcro1Er9VbH/uUqp8TUnXY7QLi+hiQKnevr7Z5g
-	VvcxWnxKI5Jo71
-X-Received: by 2002:a17:90b:41:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b94c73a07cmr422970a91.4.1797386995262;
-        Tue, 15 Dec 2026 18:09:55 -0800 (PST)
-X-Received: by 2002:a17:90b:41:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b94c73a07cmr422951a91.4.1797386994753;
-        Tue, 15 Dec 2026 18:09:54 -0800 (PST)
-Received: from [192.168.29.32] ([49.43.231.14])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbbedfsm7061839a91.12.2026.12.15.18.09.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 18:09:54 -0800 (PST)
-Message-ID: <7e9d128a-c0db-4078-aeb1-78d1b288df6e@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 07:39:46 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LJvPMUGC
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2keqhF414603, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797389200; bh=W0coVcuDAz92FClaPCeONnNELRO6a+EkTDMZCNqTSN0=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	b=LJvPMUGCufUaRu4dCseKLY1VeQnBaW4DMs46bPY6NYQmBDQ5kKx92VS/yh3oeijGL
+	 DzEGwXPMqrVZeV+WGgENCF08B59890uGAh0Sum49tC5kxO5iq5cwmNULQPutYSRDwR
+	 1zHb/hEEY+rXn8UwYyPc+VPouqtKbIuP/8FPs4AQPG7suaE1YTL1XxkIP3qNP3/zB9
+	 uoQHiCWDN5wCBCjnMZT79EOmgPvcemSrKU+Uu4ZARF3wofmUItRdLDAZl63QizMRTC
+	 srsJ2krBEMpnBUFDbE8tvag5zMQ273p3qChKObKoiSf8YMACuV8lOEK1WrQr7Y3QUD
+	 0mleafWIgNiug==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2keqhF414603
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 16 Dec 2026 10:46:40 +0800
+Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 10:46:39 +0800
+Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS04.realtek.com.tw
+ (10.21.1.54) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
+ Transport; Wed, 16 Dec 2026 10:46:39 +0800
+From: Yu-Chun Lin <eleanor.lin@realtek.com>
+To: <sboyd@kernel.org>, <bmasney+clk@redhat.com>, <jbrunet+clk@baylibre.com>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<cylee12@realtek.com>, <afaerber@suse.com>, <jyanchou@realtek.com>
+CC: <linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-realtek-soc@lists.infradead.org>, <james.tai@realtek.com>,
+	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
+	<eleanor.lin@realtek.com>
+Subject: [PATCH v18 2/9] clk: realtek: Introduce common probe()
+Date: Wed, 16 Dec 2026 10:46:32 +0800
+Message-ID: <20261216024639.3411373-3-eleanor.lin@realtek.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261216024639.3411373-1-eleanor.lin@realtek.com>
+References: <20261216024639.3411373-1-eleanor.lin@realtek.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -116,73 +79,246 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] clk: qcom: gcc-shikra: Mark DISP HF AXI clk as
- CLK_IGNORE_UNUSED
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
-References: <20261215-shikra-splash-clk-support-v1-1-fa343661a749@oss.qualcomm.com>
- <41cc19c5-2055-4386-83ac-55f3bb290b2a@oss.qualcomm.com>
-Content-Language: en-US
-From: Imran Shaik <imran.shaik@oss.qualcomm.com>
-In-Reply-To: <41cc19c5-2055-4386-83ac-55f3bb290b2a@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 2qvWH9iqJ9z-nc_xyyXFjPujmtD5Uj6d
-X-Proofpoint-ORIG-GUID: 2qvWH9iqJ9z-nc_xyyXFjPujmtD5Uj6d
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAwNyBTYWx0ZWRfXxDKZad/M3j+N
- MAqeFi2iz3VfTzwagqXyZtB9o8svSFYOlULgVgS1ao8xFt50ym7Xs5rY54jUPUQinob+ZxbLDgi
- Fi7zk2HEouSvrdP/5pzyMRkWzsjCPNo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAwNyBTYWx0ZWRfX5FPYySrYdbmS
- CP/qJ0NJQW7ELJ22CeUdACa99wAklgAUET3FegeCcr6JU/zz+KjCEVJAZm686uzL0cQFW4xx2wa
- d7gmFLjAThgmTUT9yQhTQQABwIQie6xDnR0rUm9XVmNyU2ZK41mllLA8YxGsrH2J/KHXybE1An3
- MUaC5JJ1omI7HFWoOHaIW5V0A++oR6SKrqRsedpsZhAsfDD4wtvbvnW5ngr4sbV3CFpPUVfMgrS
- SPRm9Vd8qwHqpthIRcQ8lyaFc6WchJN4PGWmtbAR3Wz1hk0yoWGsSi9Td7pqGtbqrtGt+GMOeUl
- Xaxet9mCBvRX/G7YaJgPrLv5fQ08G7w4Xe8nMdDTIfvsmNcHUmSjNWh3gD4Qj8OoXh1uNvq7B8w
- vHaiUqGvKGoc6KpDTXEcsvRdc8O7wkehHlSt+wKaSGTN/qvBqWq+1Wq9oqn0a2zc2g79TldGHvC
- cv5M4l8d0iU00P14qSg==
-X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b21f2f4 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=PqePdxWfRigZv6JK1aOqrA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=pGDqv94-vlZJb1X-GGYA:9 a=QEXdDO2ut3YA:10
- a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
- suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160007
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
+From: Cheng-Yu Lee <cylee12@realtek.com>
 
+Add rtk_clk_probe() to set up the shared regmap, register clock hardware,
+and add the clock provider.
 
-On 15-12-2026 06:56 pm, Konrad Dybcio wrote:
-> On 12/15/26 2:25 PM, Imran Shaik wrote:
->> The bootloader enables the DISP HF AXI clock to drive the splash screen,
->> and it must remain enabled until the display driver takes over display
->> management. Mark it CLK_IGNORE_UNUSED so it survives unused clock
->> disablement.
->>
->> Signed-off-by: Imran Shaik <imran.shaik@oss.qualcomm.com>
->> ---
-> 
-> This is a band-aid solution. MDSS already takes a reference to
-> this clock and some form of sync_state should handle it
-> 
+Additionally, if the "#reset-cells" property is present in the device tree,
+it creates and registers an auxiliary device using the provided aux_name.
+This allows the dedicated reset driver to bind to this device, enabling
+both clock and reset drivers to share the same regmap.
 
-I agree, since clocks sync_state support is not present on the 
-linux-next kernel yet, added this to support the Shikra display splash 
-screen
-requirements.
+Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
+Co-developed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+---
+Changes in v18:
+- None.
+---
+ MAINTAINERS                          |  1 +
+ drivers/clk/Kconfig                  |  1 +
+ drivers/clk/Makefile                 |  1 +
+ drivers/clk/realtek/Kconfig          | 22 ++++++++
+ drivers/clk/realtek/Makefile         |  4 ++
+ drivers/clk/realtek/clk-rtk-common.c | 84 ++++++++++++++++++++++++++++
+ drivers/clk/realtek/clk-rtk-common.h | 37 ++++++++++++
+ 7 files changed, 150 insertions(+)
+ create mode 100644 drivers/clk/realtek/Kconfig
+ create mode 100644 drivers/clk/realtek/Makefile
+ create mode 100644 drivers/clk/realtek/clk-rtk-common.c
+ create mode 100644 drivers/clk/realtek/clk-rtk-common.h
 
-Thanks,
-Imran
+diff --git a/MAINTAINERS b/MAINTAINERS
+index c51f9fc157c8..54873a33038b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23541,6 +23541,7 @@ REALTEK CLOCK DRIVERS
+ M:	Cheng-Yu Lee <cylee12@realtek.com>
+ M:	Yu-Chun Lin <eleanor.lin@realtek.com>
+ S:	Supported
++F:	drivers/clk/realtek/*
+ F:	include/dt-bindings/clock/realtek*
+ 
+ REALTEK OTTO WATCHDOG
+diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+index 37a8e35d4178..eb9256459251 100644
+--- a/drivers/clk/Kconfig
++++ b/drivers/clk/Kconfig
+@@ -532,6 +532,7 @@ source "drivers/clk/nuvoton/Kconfig"
+ source "drivers/clk/pistachio/Kconfig"
+ source "drivers/clk/qcom/Kconfig"
+ source "drivers/clk/ralink/Kconfig"
++source "drivers/clk/realtek/Kconfig"
+ source "drivers/clk/renesas/Kconfig"
+ source "drivers/clk/rockchip/Kconfig"
+ source "drivers/clk/samsung/Kconfig"
+diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+index 52d138d4ffc8..3930bf20667b 100644
+--- a/drivers/clk/Makefile
++++ b/drivers/clk/Makefile
+@@ -156,6 +156,7 @@ obj-$(CONFIG_COMMON_CLK_PISTACHIO)	+= pistachio/
+ obj-$(CONFIG_COMMON_CLK_PXA)		+= pxa/
+ obj-$(CONFIG_COMMON_CLK_QCOM)		+= qcom/
+ obj-y					+= ralink/
++obj-$(CONFIG_COMMON_CLK_REALTEK)	+= realtek/
+ obj-y					+= renesas/
+ obj-$(CONFIG_COMMON_CLK_ROCKCHIP)	+= rockchip/
+ obj-$(CONFIG_COMMON_CLK_SAMSUNG)	+= samsung/
+diff --git a/drivers/clk/realtek/Kconfig b/drivers/clk/realtek/Kconfig
+new file mode 100644
+index 000000000000..fc16fd71c50b
+--- /dev/null
++++ b/drivers/clk/realtek/Kconfig
+@@ -0,0 +1,22 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config COMMON_CLK_REALTEK
++	tristate "Clock driver for Realtek SoCs"
++	depends on ARCH_REALTEK || COMPILE_TEST
++	default ARCH_REALTEK
++	help
++	  Enable the common clock framework infrastructure for Realtek
++	  system-on-chip platforms.
++
++	  This provides the base support required by individual Realtek
++	  clock controller drivers to expose clocks to peripheral devices.
++
++	  If you have a Realtek-based platform, say Y.
++
++if COMMON_CLK_REALTEK
++
++config RTK_CLK_COMMON
++	tristate
++	select AUXILIARY_BUS
++	select REGMAP_MMIO
++
++endif
+diff --git a/drivers/clk/realtek/Makefile b/drivers/clk/realtek/Makefile
+new file mode 100644
+index 000000000000..13000ed4ba11
+--- /dev/null
++++ b/drivers/clk/realtek/Makefile
+@@ -0,0 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_RTK_CLK_COMMON) += clk-rtk.o
++
++clk-rtk-y += clk-rtk-common.o
+diff --git a/drivers/clk/realtek/clk-rtk-common.c b/drivers/clk/realtek/clk-rtk-common.c
+new file mode 100644
+index 000000000000..7df6d04bb95a
+--- /dev/null
++++ b/drivers/clk/realtek/clk-rtk-common.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2019-2026 Realtek Semiconductor Corporation
++ * Author: Cheng-Yu Lee <cylee12@realtek.com>
++ */
++
++#include <linux/auxiliary_bus.h>
++#include <linux/device.h>
++#include <linux/export.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include "clk-rtk-common.h"
++
++static int rtk_reset_controller_register(struct device *dev, const char *aux_name,
++					 struct regmap *map)
++{
++	struct auxiliary_device *adev;
++
++	if (!of_property_present(dev->of_node, "#reset-cells"))
++		return 0;
++
++	if (!aux_name) {
++		dev_err(dev, "DTS requires reset controller, but aux_name is missing\n");
++		return -EINVAL;
++	}
++
++	adev = devm_auxiliary_device_create(dev, aux_name, (void *)map);
++	if (!adev)
++		return -ENOMEM;
++
++	return 0;
++}
++
++static const struct regmap_config rtk_clk_regmap_config = {
++	.reg_bits = 32,
++	.reg_stride = 4,
++	.val_bits = 32,
++};
++
++int rtk_clk_probe(struct platform_device *pdev, const struct rtk_clk_desc *desc)
++{
++	struct device *dev = &pdev->dev;
++	struct regmap *regmap;
++	void __iomem *base;
++	struct clk_hw *hw;
++	int i, ret;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	regmap = devm_regmap_init_mmio(dev, base, &rtk_clk_regmap_config);
++	if (IS_ERR(regmap))
++		return PTR_ERR(regmap);
++
++	for (i = 0; i < desc->num_clks; i++)
++		desc->clks[i]->regmap = regmap;
++
++	for (i = 0; i < desc->clk_data->num; i++) {
++		hw = desc->clk_data->hws[i];
++		if (!hw)
++			continue;
++
++		ret = devm_clk_hw_register(dev, hw);
++		if (ret)
++			return dev_err_probe(dev, ret, "failed to register hw of clk%d\n", i);
++	}
++
++	ret = rtk_reset_controller_register(dev, desc->aux_name, regmap);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to register reset controller\n");
++
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
++					  desc->clk_data);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to add clock provider\n");
++
++	return 0;
++}
++EXPORT_SYMBOL_NS_GPL(rtk_clk_probe, "CLK_REALTEK");
++
++MODULE_DESCRIPTION("Realtek clock infrastructure");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/realtek/clk-rtk-common.h b/drivers/clk/realtek/clk-rtk-common.h
+new file mode 100644
+index 000000000000..ff9eb7bfff7b
+--- /dev/null
++++ b/drivers/clk/realtek/clk-rtk-common.h
+@@ -0,0 +1,37 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2016-2026 Realtek Semiconductor Corporation
++ * Author: Cheng-Yu Lee <cylee12@realtek.com>
++ */
++
++#ifndef __CLK_REALTEK_COMMON_H
++#define __CLK_REALTEK_COMMON_H
++
++#include <linux/clk-provider.h>
++
++#define __rtk_clk_regmap_hw(_p) ((_p)->hw)
++
++struct device;
++struct platform_device;
++struct regmap;
++
++struct rtk_clk_regmap {
++	struct clk_hw hw;
++	struct regmap *regmap;
++};
++
++struct rtk_clk_desc {
++	struct clk_hw_onecell_data *clk_data;
++	struct rtk_clk_regmap **clks;
++	size_t num_clks;
++	const char *aux_name;
++};
++
++static inline struct rtk_clk_regmap *to_rtk_clk_regmap(struct clk_hw *hw)
++{
++	return container_of(hw, struct rtk_clk_regmap, hw);
++}
++
++int rtk_clk_probe(struct platform_device *pdev, const struct rtk_clk_desc *desc);
++
++#endif /* __CLK_REALTEK_COMMON_H */
+-- 
+2.43.0
+
