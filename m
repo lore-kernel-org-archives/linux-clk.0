@@ -1,88 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393845;
-	b=Wt1X8+3zeP6fyQPxthn3SXXhNS+nrg98CfE+qh9313Eq1V3k0T198ehebd379HKPutB1
-	 5QT6Mtwvqxu7NkFMPrlQGKEWJV+Ag9JYDw9kovPUWa7Kwc8toc4ylfTM61FNl7WcD2gGx
-	 TBDWFwqq5JgTpPSZ2k8o/0TaeqbYkuD+3koUG1EEi6pNSv1/EhciSTwq/xPHahd1X94HQ
-	 7VIeOdVRAxt8DUGv1s1ChxOgzv9xLMZmHV7Qu/TMps801RSEX3eXM8O/dbA3xIpk6navC
-	 6JTC+17JJPw002CN0ImLIGDJVnrsrG5NWzt4ZAPHOaNHr/IkY7vj5R95vVBqY4Yjq1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393845;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797399898;
+	b=rcYGoboBsZFOec6H4PABFbvIN9B+GhbsQT4Y9NY2pb6ZL2ZG/43lRpKC/bMQVi7Kt+Sw
+	 7RgSU1QuzGSWxyx8BU/TPZjXNnnIJXhKh0TPoCqoa8tNiAn9sIEIzKThiH4+Q/4wL5Uuv
+	 RfXia6KZyE8KGZee3t65y6RerlUEPdRSOqrmBEOS/1NeRMgx+vHPTwxcrzi91jRDvPU9i
+	 +k0jqZkviN2ZartXOkwTGCj2YzAcYk5LJC4vorqHAPc+vOxVK8KJzBHGkfTLiJsxGkO7m
+	 SJ5SH2TlndrFZCa/MYid2Uw4U6+U9/DUqCW3DNxJutG5snn3LXyjbgmA44ZloFXhm0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399898;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=z+3oME6QpGULjWJr2gAYKF+aIsPyJKpDYEE5Jv9FKuQ=;
-	b=X0tVieRHWd4IFhXcuN7fZGffLaXnuoG3elfdsDzuiKwengfBJ1t2tvh86mk74pTQqdWV
-	 LXxn27H1b2JHX36EcahiiqcWDRdZRQf433ru8Jr7EugtPJbqAEaR24tBRHTcF3i2NspHV
-	 hYJPUlexNEPozA9KSaiQSMWdzuXxsn4/rPnm1E0BG4YGgNcP+hZZoJtfxArvNJA1RP9LM
-	 +rpD7w823ZiBPXaFrZ2qBzubYREqPf+8FpZK++bZVniA81zbBNeKZ+te4n97ejdoxfUhg
-	 +fZ380WeX1ama83HjK1+Sw94K+3jF0poouZG3TjTTMP8qPwnjvfmOhPHvSJG792/v+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJciBczI;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hv2zu9VZXIvL0aYVB0WjAMYSpR2U6VNgdI1zjrssTPU=;
+	b=Np2fPQbovZNbc70/vZ05rPOFrcisc7qC0yRNSYSEeR1dOLfDQ9GkQf3gFLMpxz4x9vHK
+	 zkKGJzeVE+eWQHVVuApimSa12DPIkv4UDWVPDk7Pq2QxEp4kKLkIuCdjtnfi4I6pKx9oU
+	 UlBsAGKqVhD23WMws4ftcicxiFazeKpIfpQtAKFbyqZr5vnOQ2/Zqo+4PT4rOYlwzt0yF
+	 dczxOKK0/E0jooybkBUS3pwpytQtWwLiqemReMDfb2DKlw4+WUX6NzJPwgUmnSW3oIZmp
+	 a6ozz7aTBfx9Rz9th0ZT30Vc61lZRkL1lJOf0dnUGJnTMS92AcyeFO9QC+H4siPTKvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=nnIfQWhs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D189606A31F
-	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 04:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D189606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4DF606A326
+	for <linux-clk@vger.kernel.org>; Wed, 16 Dec 2026 05:44:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4DF606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJciBczI
-Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-863208c7496so496521a34.0
-        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 20:04:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=nnIfQWhs
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd84544573so10995665e9.0
+        for <linux-clk@vger.kernel.org>; Tue, 15 Dec 2026 21:44:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797399897; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HCs0tDDF+FRBOqNv0lAj5pPCeBFerrcuC5mbB6ubiHNuuWWD/txkk39ge6ZenPjxFB
+         WWOtMQqVPxxtn6vPtFv2jer8WW/HqTbrfgA8rAuITw4vnd0kvkCA6rpZwTuDc7/RcG1G
+         a6PQ+2Fcg7eg7VzdARXj++r0ivj/jSQeYNEfMUUymiXvUddzAlZQbGGTw9jMkoJ9WNkh
+         Z6pY0HEVx+i5PONv24FuVxFKoiNcDzOnd2WTSGw5PmQLkwdU+SnUKoK+NiGPnJDbMB6p
+         H+q/FKULnrhzEoaBZS3q0oGUT3ENwYNRYmmFT/F36wsL92MTNAFzOEOXBEu0dEnti4kf
+         GSCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hv2zu9VZXIvL0aYVB0WjAMYSpR2U6VNgdI1zjrssTPU=;
+        fh=fqzWVOodQ4MGbtRYt341l/rHTpJG7Z9p+Pi+lqlB+xU=;
+        b=nmbq9ZRzupRP5bx++4mHsGR4KjZoUyx0vXZz53+Z7v3U9OmemwN9pmUBaDFp+2z2j7
+         oF7sl2fPDx1lw4LZu178TTKIA5Sy12/OirPaI+Nqx/9ley9LuroBKyPkU00QBXlY3IiZ
+         2SErZj4LD6pxpenseZGiJobpLBj02g89Vx5ORvXQ8yQToAex6BMiLUdAkc3PtEPmzq9R
+         yga7Q9TXfqDNMh06vBNYULwkhH0oUv0mpBB2zOeNUz7aZPl6f7s8a1uV7bTvs6IZThTv
+         svb1SwGgMi3SOVzjG5vO9wkH85oHyo4l9HUHF8T2Gk0ZqqRuDlrkyWlqmqlPfb2oH0JQ
+         j7UA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393844; x=1797998644; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z+3oME6QpGULjWJr2gAYKF+aIsPyJKpDYEE5Jv9FKuQ=;
-        b=GJciBczIfoWFcJYa+8wQHsjzskumGzXj0UTaiw+AxmvYwAAtRPNGtKyUwy5h9z8FDa
-         iwHhqbh6l7KVryfOUGJqNlDJ3rYj/KZwBeN7eb/lxNlUd54xcODIwJXz3crC2rMi07xY
-         ysRpv68qCctEKcxT/K9i2WZnj+29YQ3VA4C9jnRnXOONsDvTvwNhSwYbB2yGpyjWbhuT
-         Z9hF2zpaoAK9Bi7uHrvIdrl348mOxeJs/88WlD7w4LymTC4fiCn0DlyW8F3nkOJRoRhH
-         Q2FArlIaiexIKxmCHq1CGfZdNsYQh95Xh1V0ZrBX8UIOshVGTmeeMxq4OmRMIfb144pQ
-         z5kg==
+        d=brainfault.org; s=google; t=1797399897; x=1798004697; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hv2zu9VZXIvL0aYVB0WjAMYSpR2U6VNgdI1zjrssTPU=;
+        b=nnIfQWhse6KDPwdQtYaAIzJup3srN3OHNij7iNTEQccOyHsDLLDJb7TDITm8OdJnCR
+         HtUILS/CAxwvhqn2wXhzGQ8YWNZgIySJX1fkJV3ag1IHRlS+47+5U9bwZt2x4k80pUoN
+         qe/8cv+xNtuowNaCYrQj+O7TO0xSlMpmRW8kwu+LFpmT8iZJ7+G0YmiI7cTSkdVNk8q1
+         HjzbjqZY/QADDvtE4UBwPltyV3L9Nax/AhWVjuRnNQLgIO69YtYAefd4P8ua1EJV/tTG
+         MnDWae1cS9bisCfW1ErOkESUHhedJjhjN5G/vmnCrCmUz2tRjIDe9tbetE13XyLcu8J2
+         dsEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393844; x=1797998644;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z+3oME6QpGULjWJr2gAYKF+aIsPyJKpDYEE5Jv9FKuQ=;
-        b=TKZ6idlEJZpAnuMEC4whSuFW0/DKfW4dIGCx4OkeaAIRF2q+2KdInavn5bcRxeGPLF
-         eNNby3eJJR0ZcIQkPpKidVZjm1TMR4So8axE2Vv7FHEz38PU8snTWxIvarQmjm0w7sOE
-         98Nr8YkJe4AmGQOePTO6dUxtiHw1tY3OzVq6GIJbueFoHKuIcFAjecPz7UE8IYsqD8Ab
-         vOvFeRGDzW3Q+P+LL7zZT/iotwJGhLfeEGgrHF7oJo64pg80g3eeyXZs2YHYbtTOX7Ak
-         k3Dv/qQ5PJz/22rSA7fjuO7zBqQM3CjvlKVyuOY/K5GMt12qZtg/w6k7fnupnJqyvWEo
-         FLLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGk9dGBjt/mBabuzXbWS4me4Pt3TwOP9Vjkwww856jiJ9Bib5+lDEqizdzXaBYrgrvnFIZ+XVm3YYg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGz2NiXYKIxY1OCC733Dtscjr5U6e2djzSQLxJi2YKbY19evPWI
-	Bdf3oY8tGtCfMnW57aHEG+Q8FGocnnACaUjVYKxM31cbh/VzgSk86xEQ
-X-Gm-Gg: AZFdTZfBKdgfe9iKVhyyJf3EPNyFtSTUghVcddDA++Q72Jb1Z+f0Mop2iV5cAhBa56D
-	6IyVjawYBr/47sr+sMn1CgiqVRzx6sLLESGKonf+ngwfPYRD6LMqPGaiaQGsO3VYgfbtgVm7zjL
-	VgKeswXRhDfm2W6wXoHHeYpilDN1hUPvsE0xVDKuerpcY3osuyEs8kY2+ISIujHfgJU7/Q80nSh
-	QiqtCNyuhnP17HIp0mi3WkbNRn7W3azOomjv6InUcojd+Z4o8+DB8G+v+2q7HCs93qjg9YnHVC3
-	p/JRbdn8knWKxxbfXDvxvvNUpn3/9zrVmY2aa/Yb3OYMWRzPkvvZL0eSkglxBT9jTqhyw7/PtIf
-	G5ZrFfL6dx8Qo8/SLNWhkd64paTKi8F5ZPuvGrVL45cfNMFO0O7NGKO8avUAO1pP8nhdMfVEtQp
-	cdpgbJMcDZogMY+Rf18hn4mHADrpeB6ZiEpcTOCs3SwvvZ0S5H5Pj/TuEEiehMI2QTU2PPudj9J
-	q1xDbMzkpz/ACCx/vc7MuvZmYE/iwcOaKrYu6jvexarnYpEETLDQvkoIFwW9WQsCxLb2+w/joaA
-	mekED6C4fGG5wDvDmngoAY3FQA8/0oEsykR6br+snHpOR8YKnKSfUdN91EnBigP7s1s=
-X-Received: by 2002:a4a:d84e:0:b0:6e5:5dc5:14e8 with SMTP id 006d021491bc7-71ff80b15bdmr647174eaf.86.1797393844434;
-        Tue, 15 Dec 2026 20:04:04 -0800 (PST)
-Received: from ?IPV6:2600:8804:5716:d800::d500? ([2600:8804:5716:d800::d500])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc012308sm3571453fac.13.2026.12.15.20.04.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 20:04:03 -0800 (PST)
-Message-ID: <42f6417c-112a-441c-bf78-bbdd91393b90@gmail.com>
-Date: Tue, 15 Dec 2026 22:04:00 -0600
+        d=1e100.net; s=20260707; t=1797399897; x=1798004697;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hv2zu9VZXIvL0aYVB0WjAMYSpR2U6VNgdI1zjrssTPU=;
+        b=Ggs6WtlGASb5wgqRI2gslLFihxlh8d10ZhOoUabaT1Xw/watP1MISmtD595cGn8L7l
+         iKQVBEIOj+k8dUsoyEWUnSV0GhcvQCFRgtEJREkBqEtCO9XHQfK5gKYlJiSmiBRoPVdd
+         PRWQY+fpWsdKRQpR00L4PPg3EuW/9zb7WkPENVoJCbtqKO4Mom9yN4Erx8dIzzV7IjxW
+         /6J6U5cqtyHijsmuWGGuPpdQuwuQdhcwkA9Xay1FdO9sBiENHly1YZKPbuFszi7yLakK
+         /Nm3i3iAyf1dlvj+KZZNb9kQoVPe2focLczXS+9SqcLZsHRICGYmXe8bJj16AgSWjtbB
+         O07A==
+X-Forwarded-Encrypted: i=1; AL+hErFtQCiG9m6U97I2geYHTm4B1gsSvJx3cyoTfnGLQmaqm0OfpScZQckr/K8Xbliy7EJohWJDygsUows=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTtIAvP3Tjbr2LGttDOknFTHK7tMYkhavBmPqyi7VErI2jFjpu
+	TjjzCINUOU8WARgC790twUG69C3274dfrnI3B5XE5MV0tq0Ds6ctmaIS2mynqqm8ree5GnEBZiC
+	dhv5xNvM9HPGVk0oRNydfmFDXJXzjmtzFwVmzQRyxZw==
+X-Gm-Gg: AZFdTZfhpHpXGLu48SI6nvx6+JfAfdUSL8EwTAq/YuGUhzuqdZYcofXG8xim0L9T/Mz
+	mNqeBnQZYB+YllyvAPAi5ss3bQjzznYipqgaSE1g2oGuEFY7BqjuuJD83N3KNKOh51S1o8PTiCO
+	alpPV7co12RL9Z02MXaOvaOukOZSZnFr9X18KQuTgf9AiyydkSruPxkYrJaDd2s0TEL1uM5k8tE
+	PWTDlz63WQ0xG4k4nnHmcSjDFcz/3RmmVGox/bRcnzoIrVm4rrFNN+5Nn2b0P/WlrXfmgxPwq/3
+	drodrrNmzGzRW/iIQ9Zu2Xl4B2MIHGkap+Z6jk6etrQTdwiX9rnJuy7/6g5kAouICybOH/scuDT
+	puOp2p7nKec4K6eGtT8uuMPfhoUv3UAZ9MhhCCjdLh6RmjA3i/752qn6Qwd3WWIIAUbFELF1mPM
+	4AJr1BnazetlliORYg//L00ru3joifzzUHlprkWaxh0N5/gi9xyIclXGBT2w/PfAGhuszuuOLl1
+	rD7
+X-Received: by 2002:a05:600c:3496:b0:4bc:1347:f92d with SMTP id
+ 5b1f17b1804b1-4bd92d0cb95mr24018955e9.8.1797399896605; Tue, 15 Dec 2026
+ 21:44:56 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -92,50 +106,103 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs
- after common probe migration
-To: Akari Tsuyukusa <akkun11.open@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: bmasney+clk@redhat.com, conor+dt@kernel.org, devicetree@vger.kernel.org,
- jbrunet+clk@baylibre.com, krzk+dt@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
- matthias.bgg@gmail.com, miles.chen@mediatek.com, robh@kernel.org,
- sboyd@kernel.org, wenst@chromium.org
-References: <20261129014745.3375923-15-akkun11.open@gmail.com>
- <f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com>
- <CAKr_iV67e_dtOh3KG4XWSKCPqoqyE3bWqaq0PyvZgEOsBf3KGg@mail.gmail.com>
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <CAKr_iV67e_dtOh3KG4XWSKCPqoqyE3bWqaq0PyvZgEOsBf3KGg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
+ <CAAhSdy2je4-1+9dyv3CtUjURFXxJbNDmBZAA9j+PkztGDmZ+nw@mail.gmail.com> <CABb+yY3z4EcZn8vf5aDNtoOUH-8xmNgg4dhFktDdxdGB99+2UA@mail.gmail.com>
+In-Reply-To: <CABb+yY3z4EcZn8vf5aDNtoOUH-8xmNgg4dhFktDdxdGB99+2UA@mail.gmail.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Wed, 16 Dec 2026 11:14:45 +0530
+X-Gm-Features: Aa3M54pEqR_TpYlNenSmnrexVzgjQ4HU0XFBEG0reGhbdk303HT_Doe8VoGKbhc
+Message-ID: <CAAhSdy0-KB=YigZtZE-sQpiOr5RDeVa7PeeF4W2E=MToxke2vw@mail.gmail.com>
+Subject: Re: [PATCH v3 0/5] Parallel message send using SBI MPXY
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Sunil V L <sunilvl@oss.qualcomm.com>, 
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, Atish Patra <atish.patra@linux.dev>, 
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Anup Patel <anup.patel@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 12:10 PM, Akari Tsuyukusa wrote:
-> Thank you very much!
-> I've added your Tested-by tag to my tree for v2.
+Hi Jassi,
+
+On Wed, Dec 16, 2026 at 1:57=E2=80=AFAM Jassi Brar <jassisinghbrar@gmail.co=
+m> wrote:
 >
-> Best regards,
-> Akari
+> On Tue, Dec 15, 2026 at 8:16=E2=80=AFAM Anup Patel <anup@brainfault.org> =
+wrote:
+> >
+> > Hi Jassi,
+> >
+> > On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Anup Patel <anup.patel@oss.qualc=
+omm.com> wrote:
+> > >
+> > > This series primarily extends mailbox framework and SBI MPXY mailbox
+> > > driver to allow sending messages in-parallel from multiple CPUs. It
+> > > also serves as perparatory series for the upcoming RISC-V ACPI EINJ
+> > > support and RISC-V TEE support.
+> > >
+> > > These patches can also be found in the riscv_mpxy_imp_v3 branch at:
+> > > https://github.com/avpatel/linux.git
+> > >
+> > > Changes since v2:
+> > >  - Rebase on Linux-7.4-rc5
+> > >  - Added tx_len checks in sbi_mpxy_send_message_with_resp() and
+> > >    sbi_mpxy_send_message_without_resp() for PATCH1
+> > >  - Dropped last paragraph in Documentation/driver-api/mailbox.rst
+> > >    added by PATCH4 since it was citing a non-existent source file.
+> > >
+> > > Changes since v1:
+> > >  - Rebase on Linux-7.4-rc2
+> > >  - Replace PATCH2 to factor-out per-hart MPXY shared-memory acquisiti=
+on
+> > >    with a new patch to Use irqsave to prevent interrupt when accessin=
+g
+> > >    MPXY shared memory
+> > >  - Adopt Jassi's implementation of mbox_send_message_sync() from:
+> > >    https://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.=
+git/log/?h=3Djsb/rfc-synch-xfer
+> > >
+> > > Anup Patel (2):
+> > >   RISC-V: Move common MPXY helper routines to arch/riscv
+> > >   RISC-V: Prevent interrupt when accessing MPXY shared memory
+> > >
+> > > Jassi Brar (3):
+> > >   mailbox: add direct synchronous transmit API
+> > >   mailbox: document direct synchronous transmit
+> > >   mailbox: convert RISC-V SBI MPXY to direct transmit
+> > >
+> > >  Documentation/driver-api/mailbox.rst          | 346 ++++++++++++++-
+> > >  arch/riscv/include/asm/sbi.h                  |  86 +++-
+> > >  arch/riscv/kernel/Makefile                    |   2 +-
+> > >  arch/riscv/kernel/sbi_mpxy.c                  | 344 +++++++++++++++
+> > >  drivers/clk/clk-rpmi.c                        |   3 -
+> > >  drivers/irqchip/irq-riscv-rpmi-sysmsi.c       |   3 -
+> > >  drivers/mailbox/mailbox.c                     | 144 +++++-
+> > >  drivers/mailbox/riscv-sbi-mpxy-mbox.c         | 415 +++-------------=
+--
+> > >  .../pmdomain/riscv/riscv-rpmi-device-power.c  |   3 -
+> > >  include/linux/mailbox/riscv-rpmi-message.h    |  17 +-
+> > >  include/linux/mailbox_client.h                |   9 +-
+> > >  include/linux/mailbox_controller.h            |  38 ++
+> > >  12 files changed, 1006 insertions(+), 404 deletions(-)
+> > >  create mode 100644 arch/riscv/kernel/sbi_mpxy.c
+> > >
+> >
+> > Can this series be considered for Linux-7.5 ?
+> >
+> I will pick p3 and p4, while the p5 goes via risc-v.  ok?
+>
 
-Thank you Akari. If you're not planning on changing this patch in your 
-v2, I'd like to ask Angelo if they could take this [1] with the rest of 
-the 7.5 clk changes, or as an early fix for -rc1.
+I think you can pick p3, p4, and p5 since all three are in
+mailbox controller and mailbox client space. The p1 and p2
+have a good amount of changes in arch/riscv space so I will
+sync-up with Paul.
 
-The infracfg conversion it fixes is in clk-next through 
-mtk-clk-for-v7.5-v2, but without this patch, every MT8173 board writes 
-one entry past the clock array at boot (KASAN crashes it), and loses 
-cpufreq entirely, on the A53s as well as the A72s, as in my test earlier 
-in the thread [2].
+Separately, I did test p3, p4 and p5 independently (without
+p1 and p2 applied) which worked fine for me.
 
-(Link below for easier discovery, since I'm replying to a reply of a 
-reply :p)
-
-[1] 
-https://lore.kernel.org/all/20261129014745.3375923-15-akkun11.open@gmail.com/
-[2] 
-https://lore.kernel.org/all/f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com/
-
-Best regards,
-Ryan Brue
+Regards,
+Anup
