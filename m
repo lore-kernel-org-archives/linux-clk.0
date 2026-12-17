@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519068;
-	b=3EP3CK0G9VrEspzCg6FdZQygpRWTK9WCMf3CZopqAS1dvuondZUGU85ei5cIUhzdkX6W
-	 RLVwaBGvLch824mLtvdqBrNyqZ7qmD7GDnGQEgjw9KslHgfPXm8hY/K6Th7oyTgWgZPjQ
-	 Vx+/MHigVVZNPpwOKvSQ2PNu+Ov6UTD00hPN80bkI6Mh0mByXr2t95ipeZRjw72aunrjq
-	 t7nI+cwREDA6coDCB2Y41QtHKRs+sYRWrEzVPo34FYAxUrbl8hhTp/n9kD0lkLQMx+XyJ
-	 8lt0wbWEj0a5sLAltusp9OyMw+3DZWa9efj5pr0MIrSbR4aPN+qzw6eJalDwNTqi/iA==
+	t=1797520459;
+	b=J6+ZPrpFlFxZDbnSF2Ic6TfEHkH0ITgSCO6CQV+ggOZf6VwzmIBDOhHWlVAaRJM0ht7I
+	 znJM8Sv0kOftEtonZ8/b8Mo5gFSXfMrb/SgugASPFxbEr6lAgsDSpU8wzxgKvsHMVoATh
+	 5fwv9ecXbC/XF7x23kO7r3+npkjreE1m/fIDoWkru31VlQqVyrfClwZsYZdUnZGFpBP7m
+	 LVOV58eCNWhsn9k98SmXsOfTFiWmI3V7ZU0Kl1GncXnfyvlKJ1GTE36Y88trMwmoANJ+k
+	 rTP5B4jgNGEhmplTun6bh6S7a0eSVCsARToTzen6IKjHGCKS+sV/9pn/4tOstqPS/jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519068;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:Message-ID:
-	 References:X-Pmail-ID:From:To:Cc:Subject:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=Scw1WHCOY8nlH+cdWl4laQrQwMeY1x87sP+GMYRrleo=;
-	b=DguFMid5FMtz5X4/Ak4cc4WaBkmkzztP2MP6cUH4IBQ69VY8xBRnyYBCPo2pgUavL6kQ
-	 LqJWEdOt3+BvCoHdvRqh4qCrkilhMozr4mJuTSuKiOYsAeDfS5oVuLigY9glX51K27mem
-	 XqacRPSm1h4U3n7+Y0+/2sbt6vsmUT17nKnTutsT5kntr7Uj8ZKEUJJT1KiFpOjVbyLTl
-	 nk3vW4qiTBhHvJSym1NFCdttln4YpBgIWK9SWGphPjNlrySjuVAbGMusdjWYni1a4UBqh
-	 ONNpn2/Yr2pD/wGUwUj4i7440TimToxfxIWPjRO6MWRp8CRjUNebCVpehEAYh0WE+Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520459;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=qLvfDp6HRJi0elw0WuJojFXOzBGkAv06ZmZX+COzM18=;
+	b=1OyuWtbbuaPZ/cSnPOdTmOzCNiCiV5yKWyArjtwGFIodxFbGBy75XnVVVj4FBMwpN2+n
+	 QFi8KcmC2J7lt1fB1+EppJP4IrXncg7cGjPIgWRt2KTlLsHCKa2v2qfpyTDSKkDjDg4/o
+	 HMkovyLDCXEQY+7eG58VcJqKlY8Oo+2y7yRX7naGfVJYob/nBUAiik3MNgGeJjsNCFVES
+	 VO7GP45x997VEVydYaH/Y+ISdUV/6lvchJYt8pmpSrn0UcG4p1W/8i5Q4WSjo7zkG/qHK
+	 gh1ab4eCOruIM9Oou+MpbQY1qrCmAjOwsHDriLX2dqjDXrcNmLWOgBTuJR8jXIjjF3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=brar.si;
-	spf=pass smtp.mailfrom=rsend.brar.si;
-	dkim=pass header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=NEZD7dck;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=CZtHp8AI;
-	arc=none smtp.remote-ip=23.251.234.52
-Received: from e234-52.smtp-out.ap-northeast-1.amazonses.com (e234-52.smtp-out.ap-northeast-1.amazonses.com [23.251.234.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RcnWXLie;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB627606A31D;
-	Thu, 17 Dec 2026 14:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB627606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=brar.si
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.brar.si
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D68606A31D
+	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 15:14:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D68606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=NEZD7dck;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=CZtHp8AI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=brar.si; t=1797519066;
-	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=JmyABWfhAfHsS2T5BcZPhrHeORFIX66cAP79QmL2pac=;
-	b=NEZD7dckC8fnjgsilnQBsNTp7EfzHGvxAhT9hsb0b3EU8FcdA81dAQtBqe9nm9A6
-	sZH390tiBixrWrBQqGhGAkhHojWaou1xyCwctcSKWQCIjil+p8Etj3EJ9KiXvDVUWPw
-	8kQl7dXclOFU5MHc38QOtrPxIE2Fhum3cAiWgwNI=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797519066;
-	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=JmyABWfhAfHsS2T5BcZPhrHeORFIX66cAP79QmL2pac=;
-	b=CZtHp8AIL0RqtJvih1Wcsw7D1PdG8WyZ6IONVott7rVxbxU0rir25uY2602j8oox
-	+cwOnmDxPkksgGaPZ5cLt2ldSIgv5g9Dzy27+mAtEipapdY1Gi37J2rk1N0C5R0HjFu
-	THRdvNtoT+WCdyE5KcWNYfJOPMwYzDy8cnwbJlSU=
-In-Reply-To: <179748988753.16237.6395546553084742552.b4-reply@b4>
-Message-ID: <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
-References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
- <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
- <179748988753.16237.6395546553084742552.b4-reply@b4>
-X-Pmail-ID: <1797519065794.2513333d816b@brar.si>
-From: Ishu Brar <patches@brar.si>
-To: krzk@kernel.org
-Cc: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	david@mainlining.org, adrian@travitia.xyz, 
-	taniya.das@oss.qualcomm.com, danila@mainlining.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add
- SM7250
-Content-Transfer-Encoding: 7bit
-Date: Thu, 17 Dec 2026 14:51:06 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RcnWXLie
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5CA2D1A1AF9;
+	Thu, 17 Dec 2026 15:14:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 280CF604ED;
+	Thu, 17 Dec 2026 15:14:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5A242103C1F35;
+	Thu, 17 Dec 2026 16:14:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797520452; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=qLvfDp6HRJi0elw0WuJojFXOzBGkAv06ZmZX+COzM18=;
+	b=RcnWXLieKM9GKmlD6y/z7hB/89bNe20la7hmHZalYxNn2PySpwubbI+eK6AOLMPr3FqbdJ
+	mDFia2yX26uyZZPmkNNuz3EzDioOkeOaQVZ14CZ4ANuEj6PH/wM3kcVIpp5gLmVpf+Zi//
+	aonm3i2xXEdPMyt0wrlZ9oBaXv/dv7tOcXwICpiXeUgmZTEskUGTqjDGv9aUnRVh93pYCR
+	tWynDE3X+ryGkYSE9XLxCTG4mq+dW98E26V5gvFyoa898rAGoFraeOYsvXzaT0rmS3pXsn
+	Zj6rTdkDJjlAyp/0gG0z7n8pvxIYXx/so8muse2/uGVFBKKVr1011Y89LD89SA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+Cc: Frank Li <Frank.li@oss.nxp.com>,  Abel Vesa <abelvesa@kernel.org>,  Peng
+ Fan <peng.fan@nxp.com>,  Stephen Boyd <sboyd@kernel.org>,  Brian Masney
+ <bmasney+clk@redhat.com>,  Jerome Brunet <jbrunet+clk@baylibre.com>,
+  Frank Li <Frank.Li@nxp.com>,  Sascha Hauer <s.hauer@pengutronix.de>,
+  Pengutronix Kernel Team <kernel@pengutronix.de>,  Fabio Estevam
+ <festevam@gmail.com>,  stable@vger.kernel.org,  linux-clk@vger.kernel.org,
+  imx@lists.linux.dev,  linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock
+ handling on probe errors
+In-Reply-To: <ayPvw2ko3P6E4Ud5@vm> (Laurentiu Palcu's message of "Thu, 17 Dec
+	2026 16:46:40 +0200")
+References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
+	<20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
+	<ayLeYpNjaq0Qu3Zy@SMW015318> <ayPvw2ko3P6E4Ud5@vm>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 16:14:06 +0100
+Message-ID: <87a4m4djnl.fsf@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -78,33 +80,17 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.5YL5VvZ+qZ0e19wo5UdMspzrKjMAjMWs/SlfuwHJq77JVCQWpVGwyETo7FaXf+sztO4bYMxF6WHssrYHSY+K7X2T1EZhOskwm44pQQStdKG0Jdj3d5ybzIXFkMTcPBXllY63oWIrFhJN26LFqLzTuHiXuqj9UCHxIuFhxi7IM0GCfceBHtKocmWdFsR9dK9X:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
-X-SES-Outgoing: 2026.12.17-23.251.234.52
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 17 Dec 2026 07:44:47 +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-16 21:38 +0530, Ishu Brar wrote:
->> Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
->> (Snapdragon 765/765G/768G) to the SM7150 schema. It has the same register
->> layout, input clocks, power domain and clock, reset and GDSC indices as
->> SM7150, so the existing header is reused.
->
-> If it has the same register layout, then the same clocks, no? Why
-> devices are not compatible then? There must be some differences.
->
-> Best regards,
-> Krzysztof
->
-> -- 
-> Krzysztof Kozlowski <krzk@kernel.org>
+Hello Laurentiu,
 
+> But, provided Miguel's reply on v1 2/2, it appears the deadlock issue
+> will be fixed in the clock core.
 
-Clock, reset and GDSC ids are same, RCG and branch offsets too, but
-PLL is not. SM7150 has Fabia PLL, SM7250 has Lucid PLL, these have
-different register layout and config, so SM7150 driver can not program
-it. PLL also runs at different rate (1035 MHz, not 860 MHz), so MDP and
-rotator frequency tables differ.
+Indeed, but not yet. I don't foresee this being fixed in the next weeks,
+it's gonna take months. So up to you & the clock maintainers to continue
+down this path.
 
-"same register layout" in commit message is wrong, Sorry for that. 
-
-Thanks,
-Ishu Brar
+Cheers,
+Miqu=C3=A8l
