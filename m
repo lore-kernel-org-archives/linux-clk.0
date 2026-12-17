@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532552;
-	b=K/zL+u55uRPCw/Fo1gDKwLLTeaKRe2BHaMljT7FHKQbGCrMN+tpJwSwI/jzloenQIhxH
-	 EPSmRLtI59lsf9jY3DmAoJL0oAtmfDQwNu6WBbMS5+mEIvpPJoNHpec4k9GxbsKaLZxle
-	 B9VN7sUNhEGhB8jgSJCnCqfZIUPFY2gJ0oLcrXsZc0Ml2wd+TSmvH2u+2v/dWeqWDnH6+
-	 kcZyNRpgkto+RBtyp8lqzejXoNHXKVaiecSJUXI5X5WhYxY2CMxqt+lGvAM0k+FXE0Qk8
-	 CRdKwSqqWDbjEy8kZHI4+Ud9wHJr3IWO5jcJhjbP7sGktY1w1PYxTJQqhyHesb6z9ew==
+	t=1797532626;
+	b=38KZXVfbFOw3DJIhJO9HOuTmy08ce7jYFoKbrDQm9Xbu5SrfLrE08trag6P6GdSbXl9f
+	 o7pRh/kigROyqIksFGAU1YarrsQ6pPrEEprr4XBVoFivycfHihdg2ugvS12Bj6ZKAXNS6
+	 Y6TqrDA1UMq6SylIMiMGqQZuTbQ+in6rEWSRAOPB3WBedeWnzmd9bCARiG5vnBgrWZlHt
+	 BlC/oN27IG5oxcULqcIMYT/0VfgjOJeqFtX+5Dv79Dbj6dRfM1ZaQgQDF6pA7WXAv1PVz
+	 Bk4tnDefmR7vNuM80dSj1f8M95Kf4wdpcF5FdDhJFxjiXImrns9faAFSwlc6H4iqgSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532626;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RRvbVFEjY2RraNkuKGEaDwbU7/BaiYJtLPX30D1VCxg=;
-	b=DObZXshLBi/f1NQygkV+7DAwfAqiuQtd+7KtwTk7y4Ihb6i0lYQxxcQCisE1PzUSoINA
-	 8CAZ7t76+2BJ/IhSC6rXXRy4Y18utNXFg/Yj4eJX81lj+JRjB7Ic93+ifwlLj6dnHtwn7
-	 Vtt6dV/9TRidH3Bd2QY/O2CxkzWanjnlYd207GfZdSHvC1o2JJdL0MYpJZZ6BOlcypLEx
-	 IMXshTMvHlfNJnE1wDVJ3R4cxudNFDU6/lVHd6F9MRNqFli7XtIcxA9uu3vG8oXXyPD/E
-	 j4GL6BqMX6r6ywEY74bX1LVB1BEWpRhAUkzM5W1H7hgvK5hTyOn4X6gnv/DYJx97wMQ==
+	bh=iVz5CvSQ/5oALqAe37kqlWwrqmxIKlDRT1No3A1W5JI=;
+	b=XJ0H2UIDpkuzC1l3R5euzqD760sSEXqRO5Fxm24LWthOEZHRUbDr6xDWW6UVi1JStwKT
+	 HXk5lZsvjCm9ymso7RJUOddTYXvvL4CWpio7SKaTaNNXE0Jx3vJy9zvVK/7MPaZp21SGv
+	 b18mUyBbhTCJhLl+HHu3nR7KPQM+SluMNo9YD5PDS7XmhU866vPahJsmMa1fdTaIbFmjx
+	 G0JA0US0j+GojguLGcaKY98B8v1WG+xl1j0Irg5JQEoHcdv6QHSkDJ6iQZEdHtxN1M2Da
+	 g4ea+k56loNhxpVbcnU6u45JwOvJlJPh1f0A7aQ8kPA1W1YIy7RLlRs0Q+4Ua1MuM0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gToM7KZs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSsFpG83;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05EE606A329
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 18:35:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BC6606A31D
+	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 18:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gToM7KZs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781281F000D9;
-	Thu, 17 Dec 2026 18:35:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSsFpG83
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568261F000D9;
+	Thu, 17 Dec 2026 18:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532552;
-	bh=RRvbVFEjY2RraNkuKGEaDwbU7/BaiYJtLPX30D1VCxg=;
+	s=k20260515; t=1797532626;
+	bh=iVz5CvSQ/5oALqAe37kqlWwrqmxIKlDRT1No3A1W5JI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gToM7KZs0nrbmiMMSbyyck3rGvlIJJLFkEUR+71zbdxbPlAKk92DljLjMNsJ8uxNA
-	 UjkWkUKQySWbzpZOlAeUkwLTHesINRNVwfztlcJsdnxVnsMwILPm85pzwC4JNsOI6k
-	 9Jecro8IYbnwJ2IT5de/HAIYb7EZGJMA3a/dFg/3g5v8ShLwWuZOiYE1Ut0r9a9gUu
-	 UY8fzN8IpdMqlreeAAYRroiH+LBFu2zo4MGjOrNoYS6JM/SJVMvnHgvqE+sfO4ItZc
-	 D0NHN4aPjJFYTHNNMMON4zEBsHYlbBeVbveKeJdkKUv7+lDmoYc2BvXjkUzT/etqSw
-	 RU4RwZRaUkvSA==
-Message-ID: <sashiko-outbox-275928@kernel.org>
+	b=bSsFpG83gFFiMPAuA/KWfoAdVa3sITi08EvvhijGjG6oOEfL4uFvDRGAwhcKxLXIF
+	 BsGSpFbWI089hXT7fKY/hNlggTBWV4LEdrgJK82dGYqa11Btl2FFEz1fKdJRcfLYFZ
+	 s6MjS6KKv9WiPtV8g0wasem9G+vfOTmGKN4UipcsFurALEwC4uaVLA4Agh4FpZ/c7i
+	 Z4TDlRSWuamIjh4GZ6y53k8+wE0NOZeUY540/jMQyZC2oVBtms/9CiIDhV6idNxVDe
+	 NS6bhRogdKeD8z/PXb98rAzI2skL9yKTKVKSBe49sZruzMLAPCzbjtGvPfbh0VsKdw
+	 J6CuZPeMLHANw==
+Message-ID: <sashiko-outbox-275929@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v3 08/11] clk: meson: gxbb: only expose vid_pll
- input 4 for vclk2_sel
+Subject: Re: [PATCH RFT v3 05/11] clk: meson: gxbb: enable rate setting for
+ GXL HDMI PLL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
 Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261217-aml_pll_clock-v3-8-a4a73d5a8d9a@aliel.fr>
+In-Reply-To: <20261217-aml_pll_clock-v3-5-a4a73d5a8d9a@aliel.fr>
 References: <20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr>
- <20261217-aml_pll_clock-v3-8-a4a73d5a8d9a@aliel.fr>
+ <20261217-aml_pll_clock-v3-5-a4a73d5a8d9a@aliel.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,81 +61,131 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:35:51 +0000
+Date: Thu, 17 Dec 2026 18:37:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: meson: gxbb: omitting mux value 0 orphans vclk2_sel at
-  probe
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] clk: meson: gxl_hdmi_pll_init_regs omits HHI_HDMI_PLL_CNTL2
+  control bits
+- [High] clk: meson: gxl_hdmi_prediv stays read-only preventing N=3D1
+  setup
+- [High] clk: meson: gxbb_hdmi_prediv stays read-only and misses CNTL
+  bit 27
+- [Medium] clk: meson: NOINIT_ENABLED retains incompatible GXL HDMI PLL
+  analog state
 --
 
-commit 09825895987e0110b76bb00a090edf0388b49486
+commit 850abdd0a572c6b28407300a3afaab9decbe2a8b
 Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-clk: meson: gxbb: only expose vid_pll input 4 for vclk2_sel
+clk: meson: gxbb: enable rate setting for GXL HDMI PLL
 
-This commit gives gxbb_vclk2_sel its own parent array and mux value table
-omitting hardware input 0, so that clk_set_parent() selects input 4 for
-gxbb_vid_pll instead of input 0.
+This commit switches the GXL HDMI PLL DCO and its three output dividers
+from read-only to writable clock ops, configures the DCO multiplier
+range and init register sequence with CLK_MESON_PLL_NOINIT_ENABLED, and
+drops CLK_SET_RATE_PARENT from the output dividers.
 
 > diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index cd3bc460e042c..ae459a0badae1 100644
+> index 243505f9900b0..10ffcbb72b2b1 100644
 > --- a/drivers/clk/meson/gxbb.c
 > +++ b/drivers/clk/meson/gxbb.c
-> @@ -2077,11 +2077,24 @@ static struct clk_regmap gxbb_vclk_sel =3D {
+> @@ -324,6 +324,18 @@ static struct clk_regmap gxl_hdmi_prediv =3D {
 >  	},
 >  };
 > =20
-> +static const struct clk_hw *gxbb_vclk2_parents[] =3D {
-> +	&gxbb_fclk_div4.hw,	/* hw value 1 */
-> +	&gxbb_fclk_div3.hw,	/* 2 */
-> +	&gxbb_fclk_div5.hw,	/* 3 */
-> +	&gxbb_vid_pll.hw,	/* 4 */
-> +	&gxbb_fclk_div7.hw,	/* 5 */
-> +	&gxbb_mpll1.hw,		/* 6 */
+> +static const struct pll_mult_range gxl_hdmi_pll_mult_range =3D {
+> +	.min =3D 106,
+> +	.max =3D 247,
 > +};
 > +
-> +/* Input 0 is a duplicate of vid_pll (input 4), leave it out */
-> +static u32 gxbb_vclk2_parents_val_table[] =3D { 1, 2, 3, 4, 5, 6 };
-> +
->  static struct clk_regmap gxbb_vclk2_sel =3D {
->  	.data =3D &(struct clk_regmap_mux_data){
->  		.offset =3D HHI_VIID_CLK_CNTL,
->  		.mask =3D 0x7,
->  		.shift =3D 16,
-> +		.table =3D gxbb_vclk2_parents_val_table,
+> +static const struct reg_sequence gxl_hdmi_pll_init_regs[] =3D {
+> +	{ .reg =3D HHI_HDMI_PLL_CNTL3, .def =3D 0x860f30c4 },
+> +	{ .reg =3D HHI_HDMI_PLL_CNTL4, .def =3D 0x0c8e0000 },
+> +	{ .reg =3D HHI_HDMI_PLL_CNTL5, .def =3D 0x001fa729 },
+> +	{ .reg =3D HHI_HDMI_PLL_CNTL6, .def =3D 0x01a31500 },
+> +};
+
+[Severity: High]
+Does gxl_hdmi_pll_init_regs also need to initialize HHI_HDMI_PLL_CNTL2
+with 0x800cb000?
+
+On GXL and GXM, HHI_HDMI_PLL_CNTL2 holds the 10-bit frac field in bits
+[9:0] and analog/SDM control bits 0x800cb000 in bits [31:12], as written
+in drivers/gpu/drm/meson/meson_vclk.c:meson_hdmi_pll_set_params().
+Because meson_clk_pll_set_rate() only updates bits [9:0] via
+meson_parm_write(), bits [31:10] remain 0 after a cold boot where the
+bootloader did not configure the PLL, breaking fractional synthesis and
+PLL locking.  gxl_gp0_pll_init_regs handles the same layout by
+initializing HHI_GP0_PLL_CNTL1 in init_regs.
+
+[ ... ]
+
+> @@ -357,10 +369,15 @@ static struct clk_regmap gxl_hdmi_pll_dco =3D {
+>  			.shift   =3D 28,
+>  			.width   =3D 1,
+>  		},
+> +		.range =3D &gxl_hdmi_pll_mult_range,
+> +		.init_regs =3D gxl_hdmi_pll_init_regs,
+> +		.init_count =3D ARRAY_SIZE(gxl_hdmi_pll_init_regs),
+> +		.flags =3D CLK_MESON_PLL_ROUND_CLOSEST |
+> +			 CLK_MESON_PLL_NOINIT_ENABLED,
 >  	},
+
+[Severity: Medium]
+Can setting CLK_MESON_PLL_NOINIT_ENABLED leave incompatible analog
+parameters in HHI_HDMI_PLL_CNTL3 and HHI_HDMI_PLL_CNTL4 when switching
+modes?
+
+meson_clk_pll_init() only runs once at probe time, and neither
+meson_clk_pll_set_rate() nor meson_clk_pll_enable() writes init_regs
+later.  Unlike GXBB, GXL and GXM use different analog bits for CVBS
+(0xa6212844 and 0x0c4d000c in meson_venci_cvbs_clock_config()) than for
+HDMI (0x860f30c4 and 0x0c8e0000).  If the bootloader leaves the PLL
+enabled in CVBS mode, later HDMI rate changes through CCF will retain
+the CVBS analog bits and can fail to lock or run out of spec.
+
 >  	.hw.init =3D &(struct clk_init_data){
->  		.name =3D "vclk2_sel",
-> @@ -2091,8 +2104,8 @@ static struct clk_regmap gxbb_vclk2_sel =3D {
->  		 * vid_pll, fclk_div4, fclk_div3, fclk_div5,
->  		 * vid_pll, fclk_div7, mp1
+>  		.name =3D "hdmi_pll_dco",
+> -		.ops =3D &meson_clk_pll_ro_ops,
+> +		.ops =3D &meson_clk_pll_ops,
+>  		.parent_hws =3D (const struct clk_hw *[]) {
+>  			&gxl_hdmi_prediv.hw
+>  		},
+> @@ -369,7 +386,7 @@ static struct clk_regmap gxl_hdmi_pll_dco =3D {
+>  		 * Display directly handle hdmi pll registers ATM, we need
+>  		 * NOCACHE to keep our view of the clock as accurate as possible
 >  		 */
-> -		.parent_hws =3D gxbb_vclk_parents,
-> -		.num_parents =3D ARRAY_SIZE(gxbb_vclk_parents),
-> +		.parent_hws =3D gxbb_vclk2_parents,
-> +		.num_parents =3D ARRAY_SIZE(gxbb_vclk2_parents),
->  		.flags =3D CLK_SET_RATE_NO_REPARENT | CLK_GET_RATE_NOCACHE,
+> -		.flags =3D CLK_GET_RATE_NOCACHE,
+> +		.flags =3D CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED,
 >  	},
 >  };
 
-[Severity: Medium]
-Can omitting hardware value 0 from gxbb_vclk2_parents_val_table orphan
-vclk2_sel at probe?
+[Severity: High]
+Can gxl_hdmi_pll_dco lock from cold boot while gxl_hdmi_prediv remains
+read-only?
 
-At reset, HHI_VIID_CLK_CNTL[18:16] is 0 and nothing reprograms it before
-registration.  __clk_core_init() -> clk_regmap_mux_get_parent() ->
-clk_mux_val_to_index() then returns -EINVAL (truncated to u8), leaving
-vclk2_sel and its downstream subtree orphaned with a NULL parent and 0 Hz.
+Neither meson_clk_pll_init() nor meson_clk_pll_set_rate() writes the
+pre-divider N in HHI_HDMI_PLL_CNTL[13:9].  When N is 0 at power-on reset,
+CLK_DIVIDER_ALLOW_ZERO on gxl_hdmi_prediv makes _get_div() report a
+divisor of 1 (24 MHz), so CCF computes M and frac and tries to lock the
+PLL while hardware N is still 0, failing with -EIO in
+meson_clk_pll_wait_lock().  Switching gxl_hdmi_prediv to
+clk_regmap_divider_ops with a val=3D1/div=3D1 table and
+CLK_DIVIDER_INVALID_ZERO, and adding CLK_SET_RATE_PARENT to
+gxl_hdmi_pll_dco (as done for gxl_gp0_prediv and gxl_gp0_pll_dco), would
+ensure N=3D1 is programmed.
 
-With CLK_SET_RATE_NO_REPARENT, clk_round_rate() or clk_set_rate() before
-an explicit clk_set_parent() returns 0 instead of reparenting.  Even after
-meson_venci_cvbs_clock_config() writes 4 directly, CLK_GET_RATE_NOCACHE
-recalculates from the cached NULL parent, keeping clk_get_rate() at 0 Hz.
+[Severity: High]
+Similarly, do gxbb_hdmi_prediv and gxbb_hdmi_pll_dco from commit "clk:
+meson: gxbb: enable rate setting for HDMI PLL" have the same cold-boot
+problem on GXBB?
 
-Migrating HHI_VIID_CLK_CNTL[18:16] from 0 to 4 in init_regs or a clock
-init callback would avoid orphaning vclk2_sel at probe.
+gxbb_hdmi_prediv is also left with clk_regmap_divider_ro_ops and
+CLK_DIVIDER_ALLOW_ZERO while gxbb_hdmi_pll_dco lacks CLK_SET_RATE_PARENT,
+so hardware pre-divider N stays 0 on cold boot.  In addition,
+meson_hdmi_pll_set_params() sets bit 27 (0x08000000) in
+HHI_HDMI_PLL_CNTL on GXBB, which nothing in the clock driver initializes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-aml_pll_cl=
-ock-v3-0-a4a73d5a8d9a@aliel.fr?part=3D8
+ock-v3-0-a4a73d5a8d9a@aliel.fr?part=3D5
