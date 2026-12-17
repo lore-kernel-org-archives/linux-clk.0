@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511796;
-	b=hyxu83xi9opwnDyk4BRqqA16vQtCHKpCIGZJ+sMW3LU+C0RU7Qy4Byr/cAU0obqH3yMD
-	 pTxM8j6VuePOhrnieFOiXce1Ec5+vxAv74C6qvjRLcvxviIRpJmDyGLKvQcS5pwTKUJrR
-	 8PdmiwwvvgVdQYpnWsS9qvPsMZIPEl5+yeJUnIZtgCYs2PvmcIdW4qHXR9Sd9c8nhN04b
-	 vcWDpkFUDH+9NR3x39DBw/qMwevBWrjtRHP3DIMqCduJd3o3xwF+jgUFyW+ePwkccrI0X
-	 zMwQjo4RqKwUEnfHCzw+KAH/piFz/MWiY+3B8tUIKRD2VzsqFwqQvhVCUwyhQIm7joA==
+	t=1797511799;
+	b=g/UgFAHp7Pjg07cyR5xOU4PQmfm7FhTPcPEwNzgRyPI7OEEwrV6vhoj1DmGmm9joYPcm
+	 kfmcIeAJNrh0QlgGZmnD+Qy3rNA611cyCFr2k/Zd8AZKposVJeRr/PWdUTPj3pqI8GIcs
+	 oOOZLUXqmqQ8ZFx8noZ6k2mXuDbQP914w0/eNJy96ZbDSgJ7oQPfP4tVTCPDjyJDjrJ7J
+	 kiZJYw9qApxp0rux1byNxQhcxlnVudOUEvjvqpc95FGFjzV3zmmTDbZ8Y4ypi8Cz1TFCc
+	 Xu+hPMKtblDZfk4Ls4v7bwwu3RAVIbTBd6o1fXlrmUYG+07AjXikH8gUEg7TOwC2A3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511799;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kn+G7MYs/d9ksf1PI7M+u+DmcvdWufgMcpEqnLFgrFo=;
-	b=FRYgFn5UvTthF4jZga5RSIZGtgOCVFQ1+WEIeT/E7cBxxKwSIuh/74c+QKkv+bK9nH7E
-	 lAEFN17Uh3++NOz4GZH8lpMN4LnLCDA2XWPnTf88PGMrGQ6sQvlduFtWHiSAvo7ujK2Wy
-	 6GmB5/i6Bex7r5sGOM7bA7OxIZdIc7yxLRUyJCp9S3pNUjwlqQpdXX/CuoIvnXRgoH6a4
-	 /+6hz15DK5f3MIDMTdEyTXG3J8X/iMxLBCWf2qqqwPVlPVFx7iG6ToQDilX39zZzXYsW3
-	 R0bEuICH1jIJM9KdYC2oZdxq1c75fTQ7jkfzI/yd0WcJISRt1oPDZO2A5S5uZcmT5+g==
+	bh=I3BDjJ6OZgnlSu+S6x7Tp78kBfiRzxGirbPoH310lkw=;
+	b=nj9sRy42vr7Fd9eBw606I9AkZWIgMs6t2J/IWJjkAp4jRQ6QVTntmA9LW5u0eQ4hjtod
+	 wmqSyZP8pEcHW+77p7PHtpbcWVzC3YVUYW0/j/y7s7o63t388GNALE1+v1dytq/K4unfV
+	 AUj1ftl+e/ENIA/q+dGx1RBpa4TV46T0+l4TIZebwqAQ+KEZmSygzpvcsMjt86Rq1fUK1
+	 ayJE2y5EOlvOjTIJLXt5UqFGC8fOUv96s4mPFhN5f5uizkyMb6IeytByqUEAoD/+Yhhjb
+	 WMnUD8UkE2vIquN6JHfHwR+wuFX0hB2H6Uf6FvUQXDOcqNDouivuuja1T0kQ023WXUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7vw1X8V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIh1Cpcn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E704606A336;
-	Thu, 17 Dec 2026 12:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172BD606A32D;
+	Thu, 17 Dec 2026 12:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7vw1X8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BA11F01577;
-	Thu, 17 Dec 2026 12:49:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIh1Cpcn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D821F0156D;
+	Thu, 17 Dec 2026 12:49:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511796;
-	bh=kn+G7MYs/d9ksf1PI7M+u+DmcvdWufgMcpEqnLFgrFo=;
+	s=k20260515; t=1797511798;
+	bh=I3BDjJ6OZgnlSu+S6x7Tp78kBfiRzxGirbPoH310lkw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z7vw1X8VDqzE6EZya6aUNr7Gefpqy+fBNsP+d0hd7RcxCNZT7gajha/0XSZOyudzL
-	 Q140WGyCXBOHxLjefS/Ye0TN8LsSu4KAaRMyzviwBOqc00ZQitf4G1kA2Fiu6cdf6i
-	 HZBdTv8VpXqv3UGYkYLpKd+cgIKOhq7cpe1mTiLvRMAQauJ5XFpUVbstotQeP0TYRg
-	 yyW4g/gfNJAM9GGQrEnE/t2MXVJoS3442axyI0jCjHLbQGXAcpsRghbfw0iYsTEZkJ
-	 FyWYhpM2Nit1cRBKIEG6xYFyKHYTaF3G3igDTwYmXJeK+kmBVQZ31MqBLPFlEgJMrj
-	 64nB7Vicivjzg==
-Message-ID: <sashiko-outbox-275263@kernel.org>
+	b=HIh1CpcnKN5VQDDI635QgN8bwV91P/Ijc1gvn15XA/uA589/mJ9qi4m7KdgGpKsOa
+	 BLGG0ZvVdEk0thoCn89l0h9FrQtD9kkU1veJO1fS8F1+jBpaEm/IFnlzH71DMQIc//
+	 JFWXlxBLQFrokiKOtkPLe64arZp5C+xOMlYuyD3ZboU1XjRMV2EuhhQgb2vVjAZhFQ
+	 HO5y4kFm8Ip7gYMxiNxzCjOwxc9Nf1Z+wjJ8E8APFs16pjK4GY9VrtvnlC78d0L/+7
+	 Czlmcnh4lG4BO5DgwIVaK+rjUZhxlaGddMZzCk38Gw+OngYiD/xTCEsmM+ZLjc3+lY
+	 oBuIy4DV4XMRw==
+Message-ID: <sashiko-outbox-275265@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow
- numa-node-id
+Subject: Re: [PATCH 11/12] riscv: dts: sophgo: Add the Sophgo SG2042 Pisces
+ board
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Han Gao" <gaohan@iscas.ac.cn>
 Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+In-Reply-To: <20261216-sg2042-pisces-v1-11-f0466c2bda53@iscas.ac.cn>
 References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-11-f0466c2bda53@iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,56 +61,62 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:49:55 +0000
+Date: Thu, 17 Dec 2026 12:49:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: pci: local numa-node-id type definition in SG2042
-  leaf schema
+- [Medium] riscv: dts: sophgo: pisces: sd and sd1 omit wp-inverted or
+  disable-wp
 --
 
-commit f6af2a68f7c34b2651eb2a251106ee534c5e217c
+commit d6bb0532a892954449cd38dd0487443aac66a6cd
 Author: Han Gao <gaohan@iscas.ac.cn>
 
-dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+riscv: dts: sophgo: Add the Sophgo SG2042 Pisces board
 
-This commit adds the numa-node-id property to the Sophgo SG2042 PCIe host
-controller binding schema so each controller can specify its local NUMA
-node.
+This commit adds the device tree for the dual-socket Sophgo SG2042 Pisces
+board, enabling the eMMC, SD, PCIe root ports, SPI NOR flash, UART, and
+GPIO power/restart controls across both sockets.
 
-> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-hos=
-t.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> index ab482488b0475..8259d46e836eb 100644
-> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> @@ -34,6 +34,10 @@ properties:
-> =20
->    msi-parent: true
-> =20
-> +  numa-node-id:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: NUMA node local to the PCIe host controller.
+> diff --git a/arch/riscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts b/arch/r=
+iscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts
+> new file mode 100644
+> index 0000000000000..2b61526849568
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts
+
+[ ... ]
+
+> +&sd {
+> +	pinctrl-0 =3D <&sd_cfg>;
+> +	pinctrl-names =3D "default";
+> +	bus-width =3D <4>;
+> +	no-sdio;
+> +	no-mmc;
+> +	status =3D "okay";
+> +};
 > +
->  allOf:
->    - $ref: cdns-pcie-host.yaml#
+> +&sd1 {
+> +	pinctrl-0 =3D <&sd1_cfg>;
+> +	pinctrl-names =3D "default";
+> +	bus-width =3D <4>;
+> +	no-sdio;
+> +	no-mmc;
+> +	status =3D "okay";
+> +};
 
-[Severity: Low]
-Should numa-node-id be defined with a local $ref and description in this
-single-SoC binding rather than in a common schema?
+[Severity: Medium]
+Should &sd and &sd1 specify wp-inverted or disable-wp?
 
-numa-node-id is a generic OF property parsed by of_node_to_nid() for any
-device node.  Per Documentation/devicetree/bindings/writing-schema.rst,
-common properties belong in common schemas, while type $refs and custom
-descriptions in leaf bindings are for vendor-specific properties.
+Both nodes enable PIN_SDIO_WP with bias-pull-up via sd_cfg and sd1_cfg,
+matching the other SG2042 boards (sg2042-milkv-pioneer.dts,
+sg2042-evb-v1.dts, and sg2042-evb-v2.dts), all of which set wp-inverted.
 
-Defining it here forces other NUMA-capable PCIe host bindings to
-duplicate the definition and risks conflicting type checks once upstream
-dtschema adds it globally or to /schemas/pci/pci-host-bridge.yaml#
-(inherited via cdns-pcie-host.yaml#).
-
-Once defined in the common schema, this binding can just list
-"numa-node-id: true" like dma-coherent and msi-parent if needed.
+Because sdhci_dwcmshc_sg2042_pdata does not set
+SDHCI_QUIRK_INVERTED_WRITE_PROTECT, sdhci_get_ro() reads the write-protect
+state without inversion unless wp-inverted is present in DT.  If Pisces
+shares that polarity, SD cards on both sockets will appear read-only.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sg2042-pis=
-ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D9
+ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D11
