@@ -1,92 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.0
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504686;
-	b=BAujWvEq7DGiH9VxQPLBrL1A3dr2nD9LfkmksXsB+C/me2y5ynmbtfzWtgJQChy4qpiy
-	 HGR9d12I0+NGC7DPYBRniLT6X8cnfleCNrehXuwTjt/NsUUCigLFFPgF7WT3jKKCPogpj
-	 lHCGZPsiio3wmmmzdYFmonqdGXZ3HY5roQgKqS5DVras05NnOBa2FeeVDe+wrgkLdkqv2
-	 m+pv273AZvE0et7NWz2MFkZNaPh5nm5PSHp0FVmyiKU3RbZ8lBtEdQ3tXN40YHiNWKIVE
-	 dbYG3E5A5pfGV0s1aEMHlghtTAwNv/UxLM451pyPWWalBE8foc+tr4RgOh6rgnAn4iQ==
+	t=1797505215;
+	b=teKV/djJr89Sn2BNUQiiSdAdOn6tn6aeyyXLYerSP25dEtisSHF9xODvxSjk1QoDAIcF
+	 shQ5QVwVQHXWn+/SK27XiB0bN7pLclsqt6Wu0nn7Vji8s0eOEzdXChb8GU0eWywoxxndS
+	 Ou0Py2zkhoPFW6ChhOq/k2Jmvny5AcS3V+SA58qHYZ0PnQ8JqyKvVJ/wXTTCF9haKrKpU
+	 apwN8iEFGs1TqToVT9gYiLXSXJ/1qJm20bkVk6t/HUfIEsDHfq0EHljvKNQdjs5zGrBnZ
+	 I9pZ6M+XbZ0/h1TRuw5cKHTaA8hoYAr0X5wKcECwovLbccTwwxztuvwKeZzyc5RCmoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504686;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=w+dyC3owr+UMk+Q47ede1rtOIKs9aroPXeUxdgyXZnc=;
-	b=jsXu9uMngsvPwspSR+FVG7jk7bzsqlm08iN3lRmI7uFRAi45Ym1R8izfW7C/PqCNFfLB
-	 Ai9+IW3TOO8JMTQxXrjUv0RuAmEAGBxUqvuEPsWmixwB9hXVkm13OdK8GkrHHvD5Y/21n
-	 VtwhdErTP9a++Qu1lyuPG613GILBVeo2MaWUSJsVcE8yW3mMZH80rzf/1XIfh/kKIx5LH
-	 0asAPE9NvH3H0/cA4UHq8pbG3a9PMhRcw28JqoBBOU+0i6wa1/itVE0KKvTvyTcslzMEm
-	 T/DIoKJHAT6gA6/LhfmAURDh1mwYBo8WWkDDKKbg/VtKLAIj0O5fRRjGPlpG8kuMSDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505215;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FzOrBzQs4v1kNOjmTxKRImhZQa8d76ddR0wPoAnd+DI=;
+	b=oj5RwrcGxRZjQzkdREBykVm89iiuXJ6ZLF+l3wXldieRS/NAmbZl2tL6M3fYXiL16St4
+	 GWM8+qMwyCmslwpnXGBDrOItB85ycl/gcSB5qaeVZf0OzDUeG1m4I3vhsHxrRvuwHOarO
+	 7kSLhjXsXDZCPBEu3sKihn0HT2QknrCWADF2wqrC8TAImnS3uMEAc1HxWZXGjlkFaLT51
+	 kGXCSsZqLGU4gOATEzQw1D7IQmKgl8zZAepwC+JC7cHp3HN2wXIfYsdnSoOP3trbYTNAq
+	 VD1pKa0qaiUM5sJ8qoYlVXh4oubkmHE5rf9YY5Tmy3tNhj1DeA08KBJbu2yJOj0SSeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sLaw076X;
-	arc=none smtp.remote-ip=74.125.229.0
-Received: from mail-dy2-f0.google.com (mail-dy2-f0.google.com [74.125.229.0])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzEmqDWo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A882F606A31D
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 10:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A882F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AB1606A32D;
+	Thu, 17 Dec 2026 11:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sLaw076X
-Received: by mail-dy2-f0.google.com with SMTP id 5a478bee46e88-33e5ae86ff2so110390eec.0
-        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 02:51:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797504685; x=1798109485; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w+dyC3owr+UMk+Q47ede1rtOIKs9aroPXeUxdgyXZnc=;
-        b=sLaw076X1B7Ap4rVnUHPMjtXFD/Lse9FfHrOgJ7yS6GADAAzER41+4Tddj5aPxteAC
-         7X/Otrk6BqeUR+76AFH4jm61J0TCVJIjQumDMImL2mbBNDavIGhvD7dQAYiULMW2uFc/
-         PX+5ZLrm9Cq1z1CwhBLq2b0pnUwuQWT6FvjxzrvfFUZMLreXQu0SvRnUuMEqvGthObQo
-         ndyF0Se6dK7m6ZD916jT/LAf/zhLsZRztNaTHEFRoB6YIo2xLW2BdwzZhXxa1fULIFuC
-         4mhc/YrOumSbpYNBIJf5OEW+G27lBOBNL0mTvpMRaaUEz5wgZeNV33DWMvd3CeGVPwAX
-         O5+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504685; x=1798109485;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w+dyC3owr+UMk+Q47ede1rtOIKs9aroPXeUxdgyXZnc=;
-        b=nfkiMUfxPMtTIBVRAveE3M3MwBirfmbVPD/zE3nd8sAaUaKrP5QbgnIWFV4GF+Batw
-         rInCb5KuSJtYs4T4BhRxTjHEnuYMLJcdGTviMGW7l6XXNL8ECbzXa1196lWC/aLMKa8A
-         5AZs0o8wsG7aOmJpKjpeB2UWNCecoskXcgwqaHK7ICitfJhoR445/b+V2ik/dZrlAp5f
-         4tNk3x3sTW3ZeoKsMeJXT0VQ9MiQKwwgFV35gwQREuEpcO8ujuvgHD5h7WFuqXD/ib7s
-         pM7tkd9PcSew40R9J2pi5Qm30MZexhT3lDdG6TpAqNfhmh52I9K9/68DP8BstKCMtWJB
-         iEyw==
-X-Gm-Message-State: AB4q+uGc9tT4qDsV0JKZT0xH9v3jSgAHRtmBlPm88k9fjuSzueJ0yq39
-	lcvG/yNOfR+68bnIciUKhfwj/FwdB+bCSziHV5B5ELwHp/kZ052aHHE2
-X-Gm-Gg: AZFdTZe8N0VsjzIS8o7JUbT+dYL2+PWKfLIgqFYZJ0b0s8kK5cm89nKH68P7EFD7RqQ
-	pOnX+Ek4AOlA+3M5soJYKAKRSFNH5GSCLHmSgkV5w2IUqARoxNCa+Pp3C6IYAQq5gpszdIecGlx
-	5I4FkWmPGGsDnTgq4AGnB1dTQHh4PH697B/S60SnqId2Fb9NpQhiJhOUQYgaYa67bzcAg7iSxS+
-	EEBKfV9JdM5y9+jZ/zZNAfL3b2tA/gYbhj0W+XrfRoRMHAHjXKcZKl7PGTauvylAQUvu7yS7oW9
-	aBkkBYYDj4sP5Ee3bqa2A4YDF9DMJUyDzQ97a62zabeS30sGJ5KrSrXErmgRMtBC+H6b+j/esWB
-	59ZhsmgumS7E9HMqf08wpyBUDlQswnyZa581uHsOmxasxak7N/w65oOU/LJo77HV7RPBH6o76vB
-	6ACYnhLukEXYcvkfPx1E50Bh65NxV3JcZg2Sss43OyELDqtSGPR7+o5TTKkJ4R0cMamlCpTDn2f
-	sRTcyQ67e6I2l1/Pk0r7HeOvJ79hXEtf0Kdai5A3KKI7BUp0xonuV992b+ZuGUF1/pUisz6eyfb
-	d4NTkm9P3h2SwhYQNZUx46gUKMBKAj5WSRpBPh6Y5XqBug==
-X-Received: by 2002:a05:7300:b213:b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-38a7262c847mr2116174eec.15.1797504684551;
-        Thu, 17 Dec 2026 02:51:24 -0800 (PST)
-Received: from MS-A2.. ([38.71.27.225])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm21567259eec.9.2026.12.17.02.51.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:51:24 -0800 (PST)
-From: Li Ruijian <li.richking@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzEmqDWo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63BC1F01564;
+	Thu, 17 Dec 2026 11:00:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797505215;
+	bh=FzOrBzQs4v1kNOjmTxKRImhZQa8d76ddR0wPoAnd+DI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OzEmqDWoj25mHEKL2VztfaD49LmwCSVeNT+S2Vk8fGYh6UnQGkHHGy06H9VnrqO1F
+	 tJUurih+CFhb+HWG8oIgHRJqzVsBjBo8z7L8SRzObC7reHqJfTvCiRh95w6NcqQd3i
+	 tAo6NjebqbhawEEPIMGSI2rKGL5Qdx5dwBLSZ6DXuJnS+wSIH3yJM2aqcNhx0DCgA8
+	 IYWzZUdho80GzqC6LmKgnmwAwGslJIGd+oVLxOiA8cvCWJoDyxoyv1sT+ARHr0pcu0
+	 2yZ0i7UbdBxCHWJtfE2YCwZj4xq7tXBaXhENa4QoYSAUP5+KuhnhD5FcwDOfGaw+84
+	 LswFZmCAbMB0g==
+Date: Thu, 17 Dec 2026 11:00:09 +0000
+From: Lee Jones <lee@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org,
-	theo.lebrun@bootlin.com,
-	benoit.monin@bootlin.com,
-	ccaione@baylibre.com
-Subject: [PATCH] clk: divider: Skip odd divisors for CLK_DIVIDER_EVEN_INTEGERS
-Date: Thu, 17 Dec 2026 18:51:17 +0800
-Message-ID: <20261217105119.1325815-1-li.richking@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+	mfd@lists.linux.dev, Richard GENOUD <richard.genoud@posteo.net>
+Subject: Re: [PATCH v4 06/13] mfd: synaptics: add SL2610 system controller
+ support
+Message-ID: <179689856507.50849.15386300431487629680@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-7-jszhang@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,139 +69,177 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204140732.31223-7-jszhang@kernel.org>
 
-With a 1 GHz parent, clk_round_rate() reports 200 MHz for a 200 MHz
-request even though the divider cannot divide by five. clk_set_rate()
-then writes 1 to the register, selecting /4 and running the clock at
-250 MHz, 25% above the requested rate.
+--- checkpatch.pl (4 issues) ---
+Line 125: WARNING: DT compatible string "syna,sl2610-soc-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+Line 126: WARNING: DT compatible string "syna,sl2610-mcu-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+Line 127: WARNING: DT compatible string "syna,sl2610-avio-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+Line 128: WARNING: DT compatible string "syna,sl2610-cpu-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+----------------------------------
 
-Treat the fixed factor of two separately when rounding with a fixed
-parent. Rounding the halved parent rate up preserves the result of
-rounding the final rate up, even for odd parent rates. When searching
-parent rates, step through the even divisors starting at two.
+On Fri, 04 Dec 2026, Jisheng Zhang wrote:
 
-Encoding the rounded rate can still yield an odd divisor. For example,
-32768 Hz divided by 254 rounds up to 130 Hz, but dividing 32768 by 130
-and rounding up gives 253. Subtract one before halving the divisor so
-that both 253 and 254 select /254.
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
 
-OpenAI Codex found the mismatch while checking clock rounding, wrote
-the fix, test and commit message, and ran KUnit under QEMU.
+> Create the clock, reset and pin controller platform devices implemented
+> by each SL2610 system control block. Select the appropriate MFD cells
+> from per-block compatible data while keeping register access available
+> through the shared syscon.
+>
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>  drivers/mfd/Kconfig         | 16 +++++++
+>  drivers/mfd/Makefile        |  1 +
+>  drivers/mfd/sl2610-syscon.c | 84 +++++++++++++++++++++++++++++++++++++
+>  3 files changed, 101 insertions(+)
+>  create mode 100644 drivers/mfd/sl2610-syscon.c
+>
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f0..687012727bb5 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -1656,6 +1656,22 @@ config MFD_SUN6I_PRCM
+>  	  in the A31, A23, and A33 SoCs. Other Allwinner SoCs contain similar
+>  	  hardware, but they do not use this driver.
+>
+> +config MFD_SL2610_SYSCON
+> +	tristate "Synaptics SL2610 system controller"
+> +	depends on ARCH_BERLIN || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+> +	select MFD_CORE
+> +	select MFD_SYSCON
+> +	help
+> +	  Support the global and control register blocks on Synaptics SL2610
+> +	  SoCs. This creates devices for the clock, reset and pin controllers
+> +	  provided by each register block.
+> +
+> +	  Say Y here to enable access to these functions on SL2610 systems.
+> +
+> +	  To compile this driver as a module, choose M here: the module will be
+> +	  called sl2610-syscon.
+> +
+>  config MFD_SYSCON
+>  	bool "System Controller Register R/W Based on Regmap"
+>  	select REGMAP_MMIO
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index f8101d2a9ce9..7807d98c169f 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -239,6 +239,7 @@ sec-core-objs			:= sec-common.o sec-irq.o
+>  obj-$(CONFIG_MFD_SEC_CORE)	+= sec-core.o
+>  obj-$(CONFIG_MFD_SEC_ACPM)	+= sec-acpm.o
+>  obj-$(CONFIG_MFD_SEC_I2C)	+= sec-i2c.o
+> +obj-$(CONFIG_MFD_SL2610_SYSCON)	+= sl2610-syscon.o
+>  obj-$(CONFIG_MFD_SYSCON)	+= syscon.o
+>  obj-$(CONFIG_MFD_LM3533)	+= lm3533-core.o lm3533-ctrlbank.o
+>  obj-$(CONFIG_MFD_VEXPRESS_SYSREG)	+= vexpress-sysreg.o
+> diff --git a/drivers/mfd/sl2610-syscon.c b/drivers/mfd/sl2610-syscon.c
+> new file mode 100644
+> index 000000000000..c6fc2955ac0d
+> --- /dev/null
+> +++ b/drivers/mfd/sl2610-syscon.c
+> @@ -0,0 +1,84 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (C) 2026 Synaptics Incorporated
+> + */
+> +
+> +#include <linux/mfd/core.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+> +
+> +struct sl2610_syscon_data {
+> +	const struct mfd_cell *cells;
+> +	unsigned int num_cells;
+> +};
+> +
+> +static const struct mfd_cell sl2610_soc_cells[] = {
+> +	MFD_CELL_NAME("sl2610-soc-clk"),
+> +	MFD_CELL_NAME("sl2610-soc-reset"),
+> +	MFD_CELL_NAME("sl2610-soc-pinctrl"),
+> +};
+> +
+> +static const struct mfd_cell sl2610_mcu_cells[] = {
+> +	MFD_CELL_NAME("sl2610-mcu-clk"),
+> +	MFD_CELL_NAME("sl2610-mcu-reset"),
+> +	MFD_CELL_NAME("sl2610-mcu-pinctrl"),
+> +};
+> +
+> +static const struct mfd_cell sl2610_avio_cells[] = {
+> +	MFD_CELL_NAME("sl2610-avio-clk"),
+> +};
+> +
+> +static const struct mfd_cell sl2610_cpu_cells[] = {
+> +	MFD_CELL_NAME("sl2610-cpu-clk"),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_soc_data = {
+> +	.cells = sl2610_soc_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_soc_cells),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_mcu_data = {
+> +	.cells = sl2610_mcu_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_mcu_cells),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_avio_data = {
+> +	.cells = sl2610_avio_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_avio_cells),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_cpu_data = {
+> +	.cells = sl2610_cpu_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_cpu_cells),
+> +};
+> +
+> +static int sl2610_syscon_probe(struct platform_device *pdev)
+> +{
+> +	const struct sl2610_syscon_data *data = device_get_match_data(&pdev->dev);
+> +
+> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
+> +				    data->cells, data->num_cells, NULL, 0, NULL);
 
-Fixes: 6a136805e3c1 ("clk: divider: Introduce CLK_DIVIDER_EVEN_INTEGERS flag")
-Link: https://lore.kernel.org/r/20250903-clk-eyeq7-v1-8-3f5024b5d6e2@bootlin.com
-Link: https://lore.kernel.org/r/sashiko-outbox-167746@kernel.org
-Cc: <stable@vger.kernel.org> # 6.13+, needs adaptation for older trees
-Signed-off-by: Li Ruijian <li.richking@gmail.com>
----
-On next-20261216, booting the clock KUnit suites with QEMU 8.2.2
-(TCG) on x86-64 and i386 exercises the public round/set/get path
-using the existing in-memory register. The test reproduces the
-200 MHz prediction and 250 MHz readback on the unmodified divider.
-Both are 166666667 Hz with the fix.
+This driver does essentially nothing.  Have you considered simple-mfd or
+devm_of_platform_populate() from somewhere more appropriate?
 
-For backports, older trees lack _get_div_round_up() and the KUnit
-fixture. Round the parent up as parent_rate / 2 + parent_rate % 2
-and omit the test where the fixture is unavailable.
+> +}
+> +
+> +static const struct of_device_id sl2610_syscon_of_match[] = {
+> +	{ .compatible = "syna,sl2610-soc-syscon", .data = &sl2610_soc_data },
+> +	{ .compatible = "syna,sl2610-mcu-syscon", .data = &sl2610_mcu_data },
+> +	{ .compatible = "syna,sl2610-avio-syscon", .data = &sl2610_avio_data },
+> +	{ .compatible = "syna,sl2610-cpu-syscon", .data = &sl2610_cpu_data },
+> +	{ }
 
- drivers/clk/clk-divider.c      | 11 ++++++++++-
- drivers/clk/clk-divider_test.c | 26 ++++++++++++++++++++++----
- 2 files changed, 32 insertions(+), 5 deletions(-)
+As Sashiko said, we do not allow data from one registration mechanism
+(MFD) to be piped through another (OF).  Could we pass through enum
+identifiers and match on those in a switch() statement in probe()
+instead?
 
-diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
-index 6b092ad9a26d..c020474e17f1 100644
---- a/drivers/clk/clk-divider.c
-+++ b/drivers/clk/clk-divider.c
-@@ -128,7 +128,7 @@ static unsigned long _get_val(const struct clk_div_table *table,
- 	if (flags & CLK_DIVIDER_MAX_AT_ZERO)
- 		return (div == clk_div_mask(width) + 1) ? 0 : div;
- 	if (flags & CLK_DIVIDER_EVEN_INTEGERS)
--		return (div >> 1) - 1;
-+		return (div - 1) / 2;
- 	if (table)
- 		return  _get_table_val(table, div);
- 	return div - 1;
-@@ -300,6 +300,9 @@ static bool _is_best_div(unsigned long rate, unsigned long now,
- static unsigned long _next_div(const struct clk_div_table *table,
- 			       unsigned long div, unsigned long flags)
- {
-+	if (flags & CLK_DIVIDER_EVEN_INTEGERS)
-+		return div + 2;
-+
- 	div++;
- 
- 	if (flags & CLK_DIVIDER_POWER_OF_TWO)
-@@ -332,8 +335,14 @@ static unsigned long clk_divider_bestdiv(struct clk_hw *hw, struct clk_hw *paren
- 		if (parent_rate / rate >= maxdiv)
- 			return maxdiv;
- 
-+		/* Model an even divisor as a fixed /2 followed by a divider. */
-+		if (flags & CLK_DIVIDER_EVEN_INTEGERS)
-+			parent_rate = _get_div_round_up(parent_rate, 2);
-+
- 		bestdiv = _div_round(table, parent_rate, rate, flags);
- 		bestdiv = bestdiv == 0 ? 1 : bestdiv;
-+		if (flags & CLK_DIVIDER_EVEN_INTEGERS)
-+			bestdiv *= 2;
- 		bestdiv = bestdiv > maxdiv ? maxdiv : bestdiv;
- 		return bestdiv;
- 	}
-diff --git a/drivers/clk/clk-divider_test.c b/drivers/clk/clk-divider_test.c
-index 2322b92b7f53..56cea75bfb25 100644
---- a/drivers/clk/clk-divider_test.c
-+++ b/drivers/clk/clk-divider_test.c
-@@ -152,15 +152,14 @@ static struct kunit_suite clk_divider_bestdiv_test_suite = {
- };
- 
- /*
-- * Register a fixed-rate parent at @parent_rate and a 3-bit divider (/1 to
-- * /8) using @fake_reg as its register, and return a consumer clk for the
-- * divider.
-+ * Register a fixed-rate parent at @parent_rate and a 3-bit divider using
-+ * @fake_reg as its register, and return a consumer clk for the divider.
-  */
- static struct clk *clk_divider_large_rate_init(struct kunit *test,
- 					       u32 *fake_reg,
- 					       unsigned long parent_rate,
- 					       unsigned long flags,
--					       u8 div_flags)
-+					       unsigned long div_flags)
- {
- 	struct clk_hw *parent_hw, *div_hw;
- 	struct clk *clk;
-@@ -311,6 +310,24 @@ static void clk_divider_large_rate_round_max_pow2(struct kunit *test)
- 					 CLK_DIVIDER_POWER_OF_TWO);
- }
- 
-+static void clk_divider_even_round_and_set_rate(struct kunit *test)
-+{
-+	struct clk *clk;
-+	u32 *fake_reg;
-+
-+	fake_reg = kunit_kzalloc(test, sizeof(*fake_reg), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, fake_reg);
-+
-+	clk = clk_divider_large_rate_init(test, fake_reg, PARENT_RATE_1GHZ,
-+					  0, CLK_DIVIDER_EVEN_INTEGERS);
-+
-+	/* /5 is unavailable, so use /6 to stay below 200 MHz. */
-+	KUNIT_EXPECT_EQ(test, clk_round_rate(clk, 200 * MEGA), 166666667);
-+	KUNIT_ASSERT_EQ(test, clk_set_rate(clk, 200 * MEGA), 0);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(clk), 166666667);
-+	KUNIT_EXPECT_EQ(test, readl((void __iomem __force *)fake_reg), 2);
-+}
-+
- static struct kunit_case clk_divider_large_rate_test_cases[] = {
- 	KUNIT_CASE(clk_divider_large_rate_round_up),
- 	KUNIT_CASE(clk_divider_large_rate_round_closest),
-@@ -319,6 +336,7 @@ static struct kunit_case clk_divider_large_rate_test_cases[] = {
- 	KUNIT_CASE(clk_divider_large_rate_round_max_10ghz),
- 	KUNIT_CASE(clk_divider_large_rate_round_max_closest),
- 	KUNIT_CASE(clk_divider_large_rate_round_max_pow2),
-+	KUNIT_CASE(clk_divider_even_round_and_set_rate),
- 	{}
- };
- 
+> +};
+> +MODULE_DEVICE_TABLE(of, sl2610_syscon_of_match);
+> +
+> +static struct platform_driver sl2610_syscon_driver = {
+> +	.probe = sl2610_syscon_probe,
+> +	.driver = {
+> +		.name = "sl2610-syscon",
+> +		.of_match_table = sl2610_syscon_of_match,
+> +	},
+> +};
+> +module_platform_driver(sl2610_syscon_driver);
+> +
+> +MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
+> +MODULE_DESCRIPTION("Synaptics SL2610 system controller");
+> +MODULE_LICENSE("GPL");
+> -- 
+> 2.55.0
+>
 
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+-- 
+Lee Jones
