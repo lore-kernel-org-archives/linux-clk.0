@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535957;
-	b=3jYdCyQHmer6rsN4aJaSOih06f3CK7Lbz3Eo5LctP5DOmahgkyO1GeICSWz0zVUmChPm
-	 acO9JqFLTBB5I9Tq2ZJLQgB7e4Lt5pLnh7kbu3+bSWgW8UagogZ/GYPcPVw7ggLcabQ85
-	 X70sitr+CaapkzYoteOZMEDAFAcXVwPTSfwQ+uq0XqpmTAOfXTQ6A0kT2WYq+MbnuxQ9I
-	 enjZbBh/1eb0xQB5IvSlm86RT68r+oDsPqY/zBCTqvuoNOyuUBxx6QaUI61KHxyFXo/Wd
-	 XlNz2OXBxh1oIE0uTWoXTXgZ0VTEonYlGW48+sKrcjLGgvnDTKaHXrOwsrOUkV+NZLg==
+	t=1797538226;
+	b=aHhOdaLksivdmFyKBwBhZ85XRJgIrPJydPdJKu5NKO53OKENnkNruJVUUCb9w7vrpzET
+	 hztfDAs9dEqbGyl2NtNaeN1jJOS3uVqSc4o2dAUhXQY4dypgX5ToZ7O6hNW+jpUEnDA7j
+	 ZYYKY+MQ2pV+Lztr1VvZI3s74vC58CRMRlRwyBtE4Wm8paztg9OnP7vQEtdSYvw+PvLnX
+	 RDjbn8Ly5++xBLciH2QZ5zbsleEx2dVQBR2EJ+OUDHeCDRBs3Ut0JgQqon9EzdCMx03jh
+	 X7nIcIRoOPrbk2OsY7t81f9oscwvJp/bVQ/9SkRbOKiMUNCiHn5h6YjLnsz2fDkwpLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535957;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=jIMQcN7amSdJUa6sWKKZeG2Cv0kxqoGsVIeb5kC0s00=;
-	b=HM8sJuYHt/BAbqmEHNclQTUBeLxDPE1URx675y+Gvh4+vo+o240ikYHNMwF30nRTw9Iw
-	 OUrPmeJKEYPcIUxtaveOuIs+CegKZJgp9NbuVXsCVJ58haS0Kr2/RCpHKyoMWw2fVjjrn
-	 +66yBZjzF1N6G7nECxAV/bnaQ27I/LyrxK1zhHUabdseVss5guopnRyoBRjUSeWOGUsOW
-	 BAg4BQJ78j7U3iiowL9lwYUlyxEU1qxCoGaoNKR6ELCC/htGKTJB0KMXfJUduihMC8Xk7
-	 3L/MTiK0kvj3meBYCJQoUd9ZRQVSstOJ/k6LivWJwe5S+FSjNEnWvYURA4qOEXZHp0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538226;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7exL87kJ7rVnTt82frWtRU+0X37lzQ0pichh1wuzokc=;
+	b=CeiC1uHOSe1rhWw8VbkW43wKEmUiMvyXKS84wLdTQBJ0avtTwdL1vjSXxaYLEV90DGUJ
+	 FYqVWXrRJEqcda1UgSaZxoj4QROSYKdLmkEX0+OkrzD1NS5OfyfoqsdRzp2RwTumcvhiW
+	 A/fv9XVwk6vK/LQCzwYCUV60/fpR3/a1d3dGQxaUvVnI/eEkm9E46oVhzc45RFBUhmkuX
+	 Vs49cKH7Ed1BTgNJpS9O1qnUKLCrGR3b4mZjKisnARMN8luptBlBTVOJrTHC3k24VBX9V
+	 WhvUn631XjNtcQJyLmAjsbPI81LJLasLtgj3haE68r/z3tmt3L5YHI4E7OxZ2qhMtow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HYv2rZ3I;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dA0ZNGEF;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDqCUROz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EC5606A329
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 19:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52EC5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6BA606A31D;
+	Thu, 17 Dec 2026 20:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HYv2rZ3I;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dA0ZNGEF
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 55299138042A
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 14:32:36 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 14:32:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797535950;
-	 x=1797539550; bh=jIMQcN7amSdJUa6sWKKZeG2Cv0kxqoGsVIeb5kC0s00=; b=
-	HYv2rZ3IxGyb4YUSy4JwSYl9VwVPcW8UGGnQ2rmZE0H80D9l5YNGCTPShlFyTZm2
-	Gc+lOSzVokG6UuQEEsKJc0F7BYvJQaHy6x2ExONqMOhVXtJaodBzIBiLPBBLco0t
-	Itim5wntsams4c5ymfYE0ceMYaWxSaPmgD6Tf0Zyv9rCno481fRFLERIC3y/HAvZ
-	bRC7HoNiK/SYjO/B/mn4jTIsrqUA/ajcqAeAqLZ3LiwQbT1mhygaqTdBUilBkoF0
-	+JkkwyeT/liGfHiaLDEOKESMbmFbSiyNHFj93DvTrvDf8pELhaYwn1GGQKdqDa8v
-	RAuNWIgMVIOy+B44qvdSWg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797535950; x=
-	1797539550; bh=jIMQcN7amSdJUa6sWKKZeG2Cv0kxqoGsVIeb5kC0s00=; b=d
-	A0ZNGEFAU0Km77SZX82UiUNo4f1eynPkKAPjaMjTJLlt6v/EIVtvEkVoaO4MGzjj
-	BTfXqU6g/sHyiOLYBwXeMbftkeTKOgnj49lRoLe9xmp8Bxl/lxD+nAI1yn9494/u
-	XIXFIiwyIJSS9L0jZ7SgXJzbl7OmZUhX0BnVM1eD+kWiSwr4hspGu9+7NIwUzOo9
-	HnUXcSKJRQ3v5Q2kGThx/RQNRtsnXy1qldNRhk9NbxuDzOls4L5XwFs5fhiHr8PF
-	o1HU86xvyZFok170ghyCTR67Sq8mPYP+Oa8l0L/7mVGmeQtwirr0lK7siud5Uvxw
-	dwQpe5MRYBDca6GwrcScQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797535950; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:VIDVC2fJIO3zWUfb1801DdhfhuN0/sAc0JtQeb9v9R/CueM
-	c62uV31aQoUADPQ98x0a5ZNx3FweJMU+Xob+eG+P52q2rIItj7jAPVEgZRgtABT2
-	9SSQNVqnqiAfaqaX2cbG9j32YD4gSXl6oJzq5He1nptZJh27DnhNCvIji3GZ9b46
-	dmsnCINKbW9y+gXjH9+zastiZ6ahlfCkRFx+0pAgeY36J/h5VY2XkCp2rv8Cq1IC
-	sE2xxMg7pSVmKHmziaK0JtLvoDLyjnxaSDugvisRSrIdix3Rz9PuoKhm0KNGiy6k
-	CbBRU/kd5DTpWQCThDyqUHPeQn9i6GoNdOnVdzg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZB7zr+pxszIzL/DHRPkn9OVQtPPW7ckj/y93Vy6Mx7U=:uZIy03XbTcF5Rh52rV/QQWTUo6066fQVhh0jhzlRzDs=;
-X-ME-Sender: <xms:yjgkaxbPy9Dm8ZpF_mFejxfTLGomVAgoIwL8zq9whvRnE9a_GmiQIA>
-    <xme:yjgkazPEq9o-tNq-V1zvVsQmqEQSLZnGoCBCyyjwDshhF402-b3ZZV9t_P8CEeS4v
-    gsA0jJwGCrxc6LI13AQfze622aCcw0KyPtS8rGTSuaCP9mhxCJNCxZQ>
-X-ME-Proxy-Cause: dmFkZTGT48BJOjOpTu9UwIU40gXIN6nGEkg+b3C3Ne/reFTWE65RsZkag/su1WCXkYkjB3
-    hfVnx2NPTSl+7oGNZyTNTvlYW39jPlbFUwmGQfsGauWEcBw5mN88WKvA2tMXJq6RM9sOAl
-    hH624Fng6FkPCRbNtSm4OV5XMfXD+s0ugG+6u6cckGFtSczp7p7lxYi6NNU49csaMT+/C7
-    Z80Rsclq6RiqfIFveEikrpkjmaFIw/40duBxvptRtqXOCNuBQlTYftqdjQy3vc8GYISUKL
-    OnRafc1mwvK6eCejZogYjOsAfdpNJOCbdP6KSSj26KzyGIANPhDUn1LxtKuKoyBrBrCBBg
-    XItm6/81EvgS8HUpzgfDhxjpLosccC7dzwE844PujuCqFnPzIocOREK3kijYbLSUobtHo/
-    LYhnA/po9cIs080iEWG0Ff9taMd2pvUEPtv+AZ1SFVs4YmaME98gHsaQYpiWiXJZIE3rEe
-    hyavsuWkGY86L/5+hWUkQcp285EocUYOeELBEd4sR9fEPzFr0KIghP2XYVjas491I6rvGP
-    iTlixX37/qeTRNlJhMAxmn2f+EgOJa9olUOL6eD7fVGEX8sxHxrioEq+r1BNecE7lXckOS
-    ZqVpcGnl9ZHhnXaF3b20rmXsEnW/b9+PlsYuIEdvZUFxjUa7ztiif4woD+fg
-X-ME-Proxy: <xmx:zDgka5ZLtVayDOQXsN7E8wQW2y9YZ7vG0_ulVrnxh-EBeZ5PZFGevw>
-    <xmx:zDgka8u84zwA5djQ9k7AmEkSN3rQ7BmSiof-4IuhGX-MdTC9D5d7dg>
-    <xmx:zDgka9lmr1dq4tfi0mLpaW-hNZzseEiO9AnnH4PgE9CxZEldz1gL6w>
-    <xmx:zDgka0x_ZjOA7ZGP0I898r5AXqU2F1hQHWrce9KfPU3GyIaSsmKbhQ>
-    <xmx:zjgkazxUsnFGfxG0ams4opt6Ds0LHN9rfyA9PXhCryg7SKCo2Qp8YBnd>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 09D19F8009C; Thu, 17 Dec 2026 14:32:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDqCUROz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FDE11F000D9;
+	Thu, 17 Dec 2026 20:10:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797538226;
+	bh=7exL87kJ7rVnTt82frWtRU+0X37lzQ0pichh1wuzokc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QDqCUROzioPtUcuDKu5hVJwAjCfVJmnN9oI5tPsg/TLKn8lJrjwCGXqgvZQaPdfPN
+	 RHbVco+tL3GM6Aa2qHBHoluiDpNYXLmCqbSf5gstumxlOwhFL4dJjWQJV4UZzHk2Ms
+	 RpfQJFMOhOYRq0blj4Hode6EsDWOGhaFIhn8dbVVFNBJ3E//GIPkG8EOfq7yhpUfbH
+	 Mfmpe11s3rc3zHy2D/zubpLBKqBsvi6FDirszmqgedUGJbOapTbm5tn+nGZwio1wQ/
+	 1ffF/MiKnLMVKHnEAciPeZcCSphTPQ4RTwYPzIBbFGw0RLKT2rK4LW9Xm/+muROKp6
+	 4NYlHvHgnz+vA==
+Date: Thu, 17 Dec 2026 20:10:22 +0000
+From: Conor Dooley <conor@kernel.org>
+To: lyf98405@gmail.com
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: clock: hisilicon: Add Hi3516CV610 CRG
+Message-ID: <20261217-carbon-chokehold-f3fb8d2b1840@spud>
+References: <20261217-b4-hi3516cv610-clk-v2-0-f51053c3d8b1@gmail.com>
+ <20261217-b4-hi3516cv610-clk-v2-1-f51053c3d8b1@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -115,56 +62,222 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARod8RlPbObc
-Date: Thu, 17 Dec 2026 20:32:05 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Message-Id: <f423ced7-24fc-48d7-97cd-de0ae8bb2fa6@app.fastmail.com>
-In-Reply-To: <20261207-t2n_bringup-v1-5-16d01baa330a@bp.renesas.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-5-16d01baa330a@bp.renesas.com>
-Subject: Re: [PATCH 5/8] clk: renesas: rzt2h: Move common CGC/CLMA code to a shared
- file
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="oqEQwpMoNBzKXO+r"
+Content-Disposition: inline
+In-Reply-To: <20261217-b4-hi3516cv610-clk-v2-1-f51053c3d8b1@gmail.com>
 
-On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> The RZ/T2H CPG driver (r9a09g077-cpg.c) contains the register
-> configuration encoding macros (RZT2H_REG_CONF(), CONF_PACK(), etc.) and
-> the divider/mux clock registration helpers. The same code is needed by
-> the RZ/T2N clock driver, which uses the same CGC/CLMA register scheme.
->
-> Move these into a new rzt2h-cgc-clma.{c,h}, built under the new
-> CLK_RZT2H family symbol, and rename the helpers to
-> rzt2h_div_clk_register() and rzt2h_mux_clk_register(). Select CLK_RZT2H
-> from the RZ/T2H and RZ/N2H clock configs.
->
-> This is a preparatory change for RZ/T2N support, with no functional
-> change.
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+--oqEQwpMoNBzKXO+r
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+On Thu, Dec 17, 2026 at 10:00:01PM +0800, Liu Yufei via B4 Relay wrote:
+> From: Liu Yufei <lyf98405@gmail.com>
+>=20
+> Add Devicetree binding schema and clock/reset ID definitions for the
+> HiSilicon Hi3516CV610 Clock and Reset Generator (CRG).
+>=20
+> Signed-off-by: Liu Yufei <lyf98405@gmail.com>
+> ---
+>  .../clock/hisilicon,hi3516cv610-clock.yaml         | 65 +++++++++++++++++
+>  include/dt-bindings/clock/hi3516cv610-clock.h      | 84 ++++++++++++++++=
+++++++
+>  2 files changed, 149 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv61=
+0-clock.yaml b/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv61=
+0-clock.yaml
+> new file mode 100644
+> index 000000000..e9648cb8b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv610-clock=
+=2Eyaml
+> @@ -0,0 +1,65 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/clock/hisilicon,hi3516cv610-clock.yam=
+l#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: HiSilicon Hi3516CV610 Clock and Reset Generator (CRG)
+> +
+> +maintainers:
+> +  - Liu Yufei <lyf98405@gmail.com>
+> +
+> +description: |
+> +  The HiSilicon Hi3516CV610 Clock and Reset Generator (CRG) provides clo=
+ck
+> +  muxing, gating, and software reset control for the SoC peripherals.
+> +
+> +  See also:
+> +    dt-bindings/clock/hi3516cv610-clock.h
+> +
+> +properties:
+> +  compatible:
+> +    const: hisilicon,hi3516cv610-clock
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +    description: External 24 MHz reference oscillator
+> +
+> +  '#clock-cells':
+> +    const: 1
+> +
+> +  '#reset-cells':
+> +    const: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - '#clock-cells'
+> +  - '#reset-cells'
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    osc24m: oscillator {
+> +        compatible =3D "fixed-clock";
+> +        #clock-cells =3D <0>;
+> +        clock-frequency =3D <24000000>;
+> +    };
 
-Gr{oetje,eeting}s,
+Get rid of this, we don't put providers in examples. The tooling will
+insert one during testing.
 
-                                                Geert
+Otherwise, this looks okay.
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+pw-bot: changes-requested
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Thanks,
+Conor.
+
+> +
+> +    soc {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <1>;
+> +
+> +        clock-controller@11010000 {
+> +            compatible =3D "hisilicon,hi3516cv610-clock";
+> +            reg =3D <0x11010000 0x5000>;
+> +            clocks =3D <&osc24m>;
+> +            #clock-cells =3D <1>;
+> +            #reset-cells =3D <1>;
+> +        };
+> +    };
+> +...
+> diff --git a/include/dt-bindings/clock/hi3516cv610-clock.h b/include/dt-b=
+indings/clock/hi3516cv610-clock.h
+> new file mode 100644
+> index 000000000..f88a5906e
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/hi3516cv610-clock.h
+> @@ -0,0 +1,84 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +/*
+> + * Copyright (c) 2026 Liu Yufei <lyf98405@gmail.com>
+> + */
+> +
+> +#ifndef __DT_BINDINGS_CLOCK_HI3516CV610_H
+> +#define __DT_BINDINGS_CLOCK_HI3516CV610_H
+> +
+> +/* Mux clocks */
+> +#define HI3516CV610_CPU_MUX		0
+> +#define HI3516CV610_FMC_MUX		1
+> +#define HI3516CV610_MMC0_MUX		2
+> +#define HI3516CV610_MMC1_MUX		3
+> +#define HI3516CV610_UART0_MUX		4
+> +#define HI3516CV610_UART1_MUX		5
+> +#define HI3516CV610_UART2_MUX		6
+> +#define HI3516CV610_I2C0_MUX		7
+> +#define HI3516CV610_I2C1_MUX		8
+> +#define HI3516CV610_I2C2_MUX		9
+> +#define HI3516CV610_ETH_MUX		10
+> +#define HI3516CV610_PWM1_MUX		11
+> +
+> +/* Gate clocks */
+> +#define HI3516CV610_FMC_CLK		12
+> +#define HI3516CV610_MMC0_CLK		13
+> +#define HI3516CV610_MMC0_HCLK		14
+> +#define HI3516CV610_MMC1_CLK		15
+> +#define HI3516CV610_MMC1_HCLK		16
+> +#define HI3516CV610_UART0_CLK		17
+> +#define HI3516CV610_UART1_CLK		18
+> +#define HI3516CV610_UART2_CLK		19
+> +#define HI3516CV610_SPI0_CLK		20
+> +#define HI3516CV610_SPI1_CLK		21
+> +#define HI3516CV610_I2C0_CLK		22
+> +#define HI3516CV610_I2C1_CLK		23
+> +#define HI3516CV610_I2C2_CLK		24
+> +#define HI3516CV610_ETH0_CLK		25
+> +#define HI3516CV610_FEPHY_CLK		26
+> +#define HI3516CV610_EDMAC_AXICLK	27
+> +#define HI3516CV610_EDMAC_APBCLK	28
+> +#define HI3516CV610_GPIO0_CLK		29
+> +#define HI3516CV610_GPIO1_CLK		30
+> +#define HI3516CV610_GPIO2_CLK		31
+> +#define HI3516CV610_GPIO3_CLK		32
+> +#define HI3516CV610_GPIO4_CLK		33
+> +#define HI3516CV610_GPIO5_CLK		34
+> +#define HI3516CV610_GPIO6_CLK		35
+> +#define HI3516CV610_GPIO7_CLK		36
+> +#define HI3516CV610_GPIO8_CLK		37
+> +#define HI3516CV610_GPIO9_CLK		38
+> +#define HI3516CV610_GPIO10_CLK		39
+> +#define HI3516CV610_LSADC_CLK		40
+> +#define HI3516CV610_PWM1_CLK		41
+> +#define HI3516CV610_TIMER01_APBCLK	42
+> +#define HI3516CV610_TIMER01_CLK		43
+> +#define HI3516CV610_TIMER23_APBCLK	44
+> +#define HI3516CV610_TIMER23_CLK		45
+> +
+> +/* Resets */
+> +#define HI3516CV610_RST_CPU0_CORE	0
+> +#define HI3516CV610_RST_CPU1_CORE	1
+> +#define HI3516CV610_RST_EDMAC		2
+> +#define HI3516CV610_RST_MMC0_CRG	3
+> +#define HI3516CV610_RST_MMC0_DLL	4
+> +#define HI3516CV610_RST_MMC0_SAMPLE	5
+> +#define HI3516CV610_RST_MMC0_CARD	6
+> +#define HI3516CV610_RST_MMC1_CRG	7
+> +#define HI3516CV610_RST_MMC1_DLL	8
+> +#define HI3516CV610_RST_MMC1_SAMPLE	9
+> +#define HI3516CV610_RST_MMC1_CARD	10
+> +#define HI3516CV610_RST_ETH0		11
+> +#define HI3516CV610_RST_FEPHY		12
+> +#define HI3516CV610_RST_UART0		13
+> +#define HI3516CV610_RST_UART1		14
+> +#define HI3516CV610_RST_UART2		15
+> +#define HI3516CV610_RST_I2C0		16
+> +#define HI3516CV610_RST_I2C1		17
+> +#define HI3516CV610_RST_I2C2		18
+> +#define HI3516CV610_RST_SPI0		19
+> +#define HI3516CV610_RST_SPI1		20
+> +#define HI3516CV610_RST_PWM1		21
+> +#define HI3516CV610_RST_LSADC		22
+> +
+> +#endif /* __DT_BINDINGS_CLOCK_HI3516CV610_H */
+>=20
+> --=20
+> 2.53.0
+>=20
+>=20
+
+--oqEQwpMoNBzKXO+r
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRBrgAKCRB4tDGHoIJi
+0kl7AQDfiZ9z/vBpWIPrgXbXH8wjSEQ7zyoX5j67m+wOgyvIEwEA2izBdscUx+wQ
+LRRSu5kNZi5C5+sjoArSjjlPkhc43Qk=
+=qpj1
+-----END PGP SIGNATURE-----
+
+--oqEQwpMoNBzKXO+r--
