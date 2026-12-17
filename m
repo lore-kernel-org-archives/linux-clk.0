@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501955;
-	b=TlTMZ3H2u2RZGTUXi+l+Ech3ZKgU9svUtreJNa7S5jWPM4S/W3DjWcdHn6gI2jnxhj3z
-	 l6K0Uh3GjoKLWGZzbhR5ayXroaDcx5mwV7CUora3pKegM/RoJQV3LaBphOTltvb3UKbuZ
-	 XVqBurH4KNeElY/8Z3Dlwsw88lOZwTQcCFb+s22dOtrX3SOUJIIZv6ZLBoYeG0TKRoe3K
-	 ndh/graru+5sqHFBkR/mUJjQ9gR2krw7Jn0SeVkrEODmvY/YgTWGKWohzRYcMSShmo5FS
-	 erxWUxUl2b+IVMLCEma3Fq+vEcG/RR76L86fvX5XvDrOITlZeuQinZQ3Tp/SxMHSn+A==
+	t=1797502325;
+	b=hyYdjTKW8oKKsCo3diBROy3o8HXTZnIQgilvGAhdpwhADejHUbJK/dXZoNdDcuH8k3k/
+	 E1xNJcHeh5gdHrM0MFy4mZYK/IMq/NW+5wcFyyyeFqvmuRdU8zQ7Yqg0oDQu0Tgq8auhW
+	 m9MkKWjA+8pJCHXoy58dsGGJ6Pq1aG/VVEO+EDv0yuAe+sC117GlDM+GDVELDNAsf4Ndc
+	 RDTO9HsflTRyPOrbvRo1PlkFyQMpJ31nDchkTIFeZvQK36BgyfeO/0Y+wm9U6Jic2uOgP
+	 uy2E5NMPzUxQT+RRWaJZBny9DqEPWH2OmzEZ4q2JmHjv2XAu2PMxw9d20RGjP1YiAQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501955;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=yNavdC/TL2bEqpCwwAfgFQucvdAgD78ZFi6P7p2tjnE=;
-	b=DTCtfXdcs+fhezis9JRt6z8dtZKC4cL3pBa8vrlxEgnf+KMyn7m6OnWHRMW2k81laaYa
-	 dlkSgifmxJIQ93TPYeV12PuloamRQOVtnclgGBh++RVmcCe/8IUEioKgUwGZsK0u7+t5M
-	 Yb3wCD3TipNprc/tMZ+pCUN/u9dmmZMCrLFo8XFu80WodiuC7d6/mkhDDKmOf6f0tk19T
-	 2ZO508lkPKllHPx/qM3qeGDnIELXzpVQU3JkydUXYklrhM5S/7O7p4PAr49p6QPvUbrqz
-	 ctKv4s8BnY80Wpech4Xu6ekGJwkFaauOme6yKRqxZleHkPocpaXPGYKYqiS2KACqpnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502325;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XDcnTpzkFl9rmi8XzXhqBg/pfSVM87VukZV1EbUxMtQ=;
+	b=uhb5sJqjqWFfOlmxvyTDnYbD8zo26PTwi2s1CiuSO+h/fHDcSHmaRu+ZqurkfziqMJgf
+	 kcPn1ScCDby5ud0zbXaimwfopfqK6de2qs3HenxI8WBwaAwNvsU60jDzMnGCmofFf0S/x
+	 Z4q3UuiSXTThTr5gs0xzk/JBmy5zMiwLQ6R9gHSF/YqmLpNvZbQ5yJ5Dz+aCec4ft0k+8
+	 XMxRYfDzXK2oDBhy+ZJzfpz0Me1QeuAJz+rfT3+flIzcI6DUEAoHJb810qIl6EeI2cGAX
+	 Hpvb8lKnVrlAEmsqKsfWbJ8jv13ni0mEIQsS3JcGzfm2rLgBvpdb/DMcbL8HMIwFlbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vB2bUBVI;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ik349z4+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CE8606A31D
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 10:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79CE8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791AD606A31D;
+	Thu, 17 Dec 2026 10:12:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vB2bUBVI
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C74031A19CF;
-	Thu, 17 Dec 2026 10:05:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9314F604ED;
-	Thu, 17 Dec 2026 10:05:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DB173103C1B7C;
-	Thu, 17 Dec 2026 11:05:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797501951; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=yNavdC/TL2bEqpCwwAfgFQucvdAgD78ZFi6P7p2tjnE=;
-	b=vB2bUBVIC1C7GoHaPMBSSVvLes3TP/4YLgib9JOwDLJAIc/kJk6XySUh1B3X4UukMvnhJw
-	TrM4Dr7CrM6ZDrb6q0lv0OHU17QyBfVLwfQ7gMbBxhTXLUFrsysABosCJRqnx52KptcLN9
-	Y2sctJfL6EPsZiT/u4O6NZnLFCx5M9Cjno+6QNbWD9Wp+pFG59vBk4vXccVuG+Ma42eE5i
-	z4Te0yOClokA8z+86KqlxtlFWHduNMp/l1H0/nLKOvh4Lqw8drgJOPPv92VA0jKOEHSkHx
-	2o2K6lNJtNQBY+w0DwKTgMgypfyIeWw+OiH2lxNyus9QeJ1EwIoJKQiHdfMeHQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Brian Masney <bmasney@redhat.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,  Stephen Boyd <sboyd@kernel.org>,
-  Abel Vesa <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Frank Li
- <Frank.Li@nxp.com>,  Sascha Hauer <s.hauer@pengutronix.de>,  Pengutronix
- Kernel Team <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
-  Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>,  Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>,  Ian Ray <ian.ray@gehealthcare.com>,
-  =?utf-8?Q?Herv=C3=A9?= Codina <herve.codina@bootlin.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  linux-clk@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  imx@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/5] clk: Use v2 rate calculation on i.MX8MP
-In-Reply-To: <ayLXaz2iejHT8wZy@redhat.com> (Brian Masney's message of "Wed, 16
-	Dec 2026 13:24:43 -0500")
-References: <20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com>
-	<atjIIHkoNwBVDO5b@redhat.com>
-	<1jtsmch5id.fsf@starbuckisacylon.baylibre.com>
-	<87h5icnzs9.fsf@bootlin.com>
-	<1j8q3kkd8t.fsf@starbuckisacylon.baylibre.com>
-	<87cxsvh6po.fsf@bootlin.com> <87sdzxbaeu.fsf@bootlin.com>
-	<ayLXaz2iejHT8wZy@redhat.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 11:05:45 +0100
-Message-ID: <87v74sfchy.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ik349z4+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38801F00936;
+	Thu, 17 Dec 2026 10:12:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797502325;
+	bh=XDcnTpzkFl9rmi8XzXhqBg/pfSVM87VukZV1EbUxMtQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ik349z4+cmvoKjLJ+8fcSrd3HFEHimYGpfS77zClg/vq5xRiFI7NVbQHcTn7ODyRG
+	 R1qik30vLKpfiH8hmWffrBr5Uq7RrFHYK+udmcTMti6WNBvCU9CdGWjkQJHMRXc8Fh
+	 wWcUzkeg6CHdAWghwy8YZ28w6+4wDhx1bzAgqszQTeHNUU06SWOfGUc7SMjliAZDyF
+	 0uHZ5Fivsw6XOfU8D5d1sZx8+6xiATsb9pbh7tOeDkT0B6JeaqN3Jkf6vpt+DWw1tj
+	 98VojK6xx9PSf7Dd33RU+CAYxVJnwXn9r1c2onA/q/Z1ngz8bKw1tPHqyBJWIVlUi8
+	 enhcIE21kV66g==
+Message-ID: <sashiko-outbox-274960@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core
+ & audio clock controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-topic-sm8650-el2-clks-v6-1-1007373cf031@linaro.org>
+References: <20261217-topic-sm8650-el2-clks-v6-0-1007373cf031@linaro.org>
+ <20261217-topic-sm8650-el2-clks-v6-1-1007373cf031@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -86,39 +61,54 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 17 Dec 2026 10:12:04 +0000
 
-Hello Brian,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: clock: missing per-entry items descriptions for
+  clocks
+--
 
->> At least this is my current understanding, don't hesitate to correct me
->> if I'm wrong, but I'd definitely like to see this moving so we can then
->> tackle the other "big" problem, the prepare lock.
->
-> I'm currently in the process of cleaning up a sync_state series that I
-> posted that Sashiko ripped apart (as it does):
+commit 68311d2522706c7d926344d2535dfe074d895db1
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-:'-)
+dt-bindings: clock: qcom: add SM8650 LPASS core & audio clock controllers
 
-> https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ec=
-c6@redhat.com/
->
-> I'm focusing on getting this cleaned up, and to get a new version
-> posted. I'm taking some time off at the end of the year, so I know
-> we'll
+This commit adds the Device Tree binding schema and clock and power-domain
+ID headers for the SM8650 LPASS HM, core, audio, and AON clock controllers.
 
-Of course. End of year should be peaceful for everyone, Torvalds said ;)
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscor=
+ecc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.=
+yaml
+> new file mode 100644
+> index 0000000000000..deb51ba4c7e8f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
 
-> probably come back to a large backlog of patches to review.
->
-> Once I get caught back up on reviews, I want to spend some time to see
-> what can be done to address Jerome's concerns on this series.
+[ ... ]
 
-Great. either solution (J=C3=A9r=C3=B4me's or yours) work for me, I'll be g=
-lad to
-see this moving. I might be focusing again on the prepare_lock issue once
-this first step will be sorted out. Keep us posted!
+> +  clocks:
+> +    minItems: 1
+> +    maxItems: 3
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    items:
+> +      - const: bi_tcxo
+> +      - const: iface
+> +      - const: tx_mclk
 
-Thanks and happy end of year celebrations,
-Miqu=C3=A8l
+[Severity: Low]
+As reported by Rob Herring on v2 [1], should clocks define an items list wi=
+th
+per-entry descriptions instead of only minItems and maxItems?
+
+clock-names already fixes the three positional inputs (bi_tcxo, iface,
+tx_mclk), and the allOf branches only narrow minItems and maxItems, so the
+role of each clock entry is left undocumented in the schema.
+
+[1] https://lore.kernel.org/r/20261207151122.GA4062722-robh@kernel.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
+50-el2-clks-v6-0-1007373cf031@linaro.org?part=3D1
