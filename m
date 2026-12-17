@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480886;
-	b=K31qm8KfZ30wBKuGYmBai7Dlj6wrOC35cKHh6RoH9BwT94Bol1sYhusjX+ux435IgpIq
-	 +FfZV8KpWxG7SFTTumNAjnrupmrgOu0HL6htP0NBgWi35+n8DBKGpgT+2za63dV/+hJlK
-	 cdC0lkNid+gfftak032DD3LMjyj7JxGL2oOXhOJUyzgmDApuAwl3ctlTv8HiF0+ryImpD
-	 V9r0Bj+iTNQ+HyK3jdxTjPK+89/y0ZamDlpnBuemux15CTWRtkN2CNsPu2ss4fD2r48I2
-	 Jh55Oyornm/VIxijXr/skSfwVmnNFIAGHcIapm1Sotk5Gdqkti/rlE60y9fSrpwa1bA==
+	t=1797483397;
+	b=Hgn50jnLaU167Bw+o+tEk/da8eSXCeezd3YhYFWvltPCIBknLC18C0Ko5ENvSb4D6UX7
+	 wGe5N/U/nThsQMHleeOz+yfSX/KZo56HkUgv1Utxy1AjVddLb407dwX2ejVs9cEhT8VaU
+	 uFbi2RXdRMdDfdvals0i7XEKIFFMu+N0ZnyVpE1yfNmi6Ci5LO8TsnbdpRwxw240cUBZi
+	 uJKI172oYYF6oFuitn18ZR15gdeF4dZhdsqDHjmi7OEAgElEtHFlxuvA1lp8oJH6+EGU/
+	 6jU5bflmbOeYKyJJuGZGQ1DcpWSyKYgSWapwDubQM3d7tUcbVBPArzFyWgA42RJrVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480886;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=i7SDrbjAQjoyPg6d6Y7a17wBLiZFl5IUrcaUpc/j18U=;
-	b=3KRFn9jiM1pJbAxcM9iapxEANvJ7T45gtZ2BeA3R8Gxms1Y8W7DUSOO7mQceyKuoxZVf
-	 5EpHpSbELeZgUkqJFTdbjIjkNlJcUkljO8HjTz3rcq99mo8EX6NNLd5B6jIaJuJekP/wW
-	 C3zyd7usPmW3G7FQ4S7j5m1kk2scAUWfVTLpuEoZsmZgy6i3NVVGETRHTem8DroeTUo4u
-	 sJ7FXml0R33ZaPiJPMqdKr0hgKq/44B3glTlh71YEqCWwWN9fT85rk4K4AlC41SL5p7My
-	 sQON4J7A8u50dCD/0wdJFVWFUE1TbGB+1EjMOZmWE0X39+bQjSK7GLjxXE3DvJX6wcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483397;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Eq3ZYb9D+u1bLS0c3zmoRipBNp/OtkVUp1HB8aqciws=;
+	b=YybFC2+oWcSYImWVDF7zQw2z8o6T+OLYCvlJmwSkAuO+kESHMhDxrVZTEetd092d/Ge8
+	 +m2IeBoIRUeJH8w7wcW+uvHLQEr/l2+ITgA5n4lHknKRkmvEP5TvnbZwRQXKxPwCP7w2r
+	 ALYRp2LTXL/VpIvaRyWglWsKAJ5IjdQ2bdLgDsVNW2+/YfbXiPYivnB6K+d/B+exEezsQ
+	 zPHBkCQrImci3nL0V8iDOhMQORMgla8mRx1i9cEkI4NyI2eMf7UgfT9Bcv1whD2wpVAP1
+	 lTJ3kRtr5Rm15+cqHJoqwBToxI1AQ2/kRcmOfqZnhjIkWbFeUWWa4/nBThF8PbTLGfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyFpZBWH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CGX7Q6mw;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62D5606A31D;
-	Thu, 17 Dec 2026 04:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63ADA606A320;
+	Thu, 17 Dec 2026 04:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63ADA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyFpZBWH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B71F1F00936;
-	Thu, 17 Dec 2026 04:14:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797480886;
-	bh=i7SDrbjAQjoyPg6d6Y7a17wBLiZFl5IUrcaUpc/j18U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YyFpZBWHYNrQkqUtONsrLMgqPFUve0lyCH4PpGBS3xWkDtlTKhnMoZFRtC27nyjEN
-	 vbxpmE/1k6cM/u2vPPm+0O3TjKGo1HxrGNcHPutbudW1QV+59rTa99loAhu/Zy9ZQ/
-	 WqNCWWJr5beSvPQQQVvmGLfiwaC8ANmUhPbELXKjV8NiSUbw3zmsNLE148ABkVN6al
-	 hlNx8JGZp6YpBcwPKwm1l4FrQ/6qZYaru1Ll+h4xHczt53DxYk+DoowugY3tabsmS6
-	 2M0Y3U9oKqTwTwBTuOz3bg3JIOjYXApLhacum9V/rMWNCXrxQF7MvXcYGxmR64aQn/
-	 a/dLxGeefOXOQ==
-Message-ID: <sashiko-outbox-274457@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/12] clk: qcom: camcc-seca: Add Seca camera clock
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Taniya Das" <taniya.das@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-seca_clocks-v1-12-9ecfc2684fc9@oss.qualcomm.com>
-References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-12-9ecfc2684fc9@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CGX7Q6mw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797483394;
+	bh=HoR7JkDy02cWSYSw1mCykR4np3mZK5W16KIYHghZXug=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=CGX7Q6mwvsgksB8Wkpsqxvc7bLrYONp1tDBRfVHOziAwxywP8sk4GJfKwXERmQ8o0
+	 lnPO55A73jBYDhNmooE0wz5D4kKiEidGwOS0+jDadkvQct5RO7jw9ZS5h7cLXtIB63
+	 O5GRubhpQBe7ElOYd1oiz9P5wDpcAAs1TW83vceXuKflm3Zwlw4Jo0BuIUQASRGULI
+	 1TQCUC9QN6euDfX5rbDlnTRvlLn+LEgmSPt0K4dKC5Cl3YeNkgh8cwKzTeQbvTLebN
+	 OLFJatwrMerrPfJGQBC5/qtSDh4bZ0nXkOKKuMwR1MhAK5hGk0i/89lmxHbSzq3yjp
+	 8UN3fJstvn2bw==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id AFCD817E0549;
+	Thu, 17 Dec 2026 05:56:33 +0100 (CET)
+Message-ID: <aec74d0f-86a8-440c-a087-4d972f9e5b47@collabora.com>
+Date: Thu, 17 Dec 2026 05:56:33 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,97 +61,159 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 04:14:45 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] soc: mediatek: add MMDVFS support for MT8196
+To: Echo Zhang <echo.zhang@mediatek.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ MMDVFS Team <linux-mediatek@lists.infradead.org>, kyrie.wu@mediatek.com,
+ ming-fan.chen@mediatek.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-clk@vger.kernel.org, llvm@lists.linux.dev
+References: <20261125060037.649659-1-echo.zhang@mediatek.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261125060037.649659-1-echo.zhang@mediatek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: qcom: camcc-seca: parent GDSC index breaks
-  gdsc_pm_subdomain_remove()
-- [Medium] clk: qcom: camcc-seca: postdiv num_post_div counts sentinel,
-  dividing by zero
---
+On 11/25/26 07:00, Echo Zhang wrote:
+> This series adds support for the MediaTek Multimedia Dynamic Voltage and
+> Frequency Scaling (MMDVFS) controller on MT8196.
 
-commit 52574d5c4da1f3332fb7b55d137778d64134208a
-Author: Taniya Das <taniya.das@oss.qualcomm.com>
+Nice - but this is not anything special in MediaTek SoCs (even though it's handled
+internally in a different way compared to Qualcomm and the others), so this does
+not belong to a SoC vendor specific driver folder :-)
 
-clk: qcom: camcc-seca: Add Seca camera clock controller
+> The controller provides
+> virtual clocks
 
-This commit adds the camera clock controller driver for the Qualcomm Seca
-platform, registering its PLLs, clocks, resets, and GDSCs.
+Are those clocks for real, though?
 
-> diff --git a/drivers/clk/qcom/camcc-seca.c b/drivers/clk/qcom/camcc-seca.c
-> new file mode 100644
-> index 0000000000000..d1e9566700ef8
-> --- /dev/null
-> +++ b/drivers/clk/qcom/camcc-seca.c
+> for multimedia hardware blocks and coordinates their
+> performance requests
 
-[ ... ]
+Coordinates the performance requests to a firmware that is responsible for then
+managing QoS internally, so that the platform provides a stable throughput for
+those IPs, like the CAM, VCP, DISP (right?) and the others.
 
-> +static const struct clk_div_table post_div_table_cam_cc_pll0_out_even[] =
-=3D {
-> +	{ 0x1, 2 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv cam_cc_pll0_out_even =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 10,
-> +	.post_div_table =3D post_div_table_cam_cc_pll0_out_even,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_cam_cc_pll0_out_even),
+See the keywords here: "QoS", "throughput" -> that's measured in Kbps usually.
 
-[Severity: Medium]
-Can counting the trailing { } sentinel in num_post_div cause a division by
-zero in clk_alpha_pll_postdiv_fabia_recalc_rate()?
+> with platform voltage resources.
 
-All six clk_alpha_pll_postdiv definitions (cam_cc_pll0_out_even,
-cam_cc_pll0_out_odd, and cam_cc_pll2..5_out_even) set num_post_div to
-ARRAY_SIZE() of a table ending in { 0, 0 }.  Their recalc_rate callback
-checks all num_post_div entries without skipping div =3D=3D 0:
+Okay, that's the "V" part, but it's still a voting mechanism that is managed by FW.
 
-drivers/clk/qcom/clk-alpha-pll.c:clk_alpha_pll_postdiv_fabia_recalc_rate() {
-	...
-	for (i =3D 0; i < pll->num_post_div; i++) {
-		if (pll->post_div_table[i].val =3D=3D val) {
-			div =3D pll->post_div_table[i].div;
-			break;
-		}
-	}
+> The driver
+> aggregates consumer rate requests
 
-	return (parent_rate / div);
-}
+Still, the driver is setting maximum/expected throughput for certain IPs.
 
-If firmware leaves a PLL enabled with a post-divider field of 0 in
-PLL_USER_CTL, clk_lucid_ole_pll_configure() skips programming it, so
-recalc_rate matches the sentinel and divides parent_rate by zero.  Using
-ARRAY_SIZE(...) - 1 for num_post_div excludes the sentinel.
+> and programs the MT8196 hardware clock
+> control fabric (HWCCF) voter.
 
-[ ... ]
+HWCCF, which is a bit broken in some occasions (not for you, Echo, but a reminder
+for other maintainers).
 
-> +static struct gdsc *cam_cc_seca_gdscs[] =3D {
-> +	[CAM_CC_IFE_0_GDSC] =3D &cam_cc_ife_0_gdsc,
-> +	[CAM_CC_IFE_1_GDSC] =3D &cam_cc_ife_1_gdsc,
-> +	[CAM_CC_IPE_0_GDSC] =3D &cam_cc_ipe_0_gdsc,
-> +	[CAM_CC_IPE_1_GDSC] =3D &cam_cc_ipe_1_gdsc,
-> +	[CAM_CC_TITAN_TOP_GDSC] =3D &cam_cc_titan_top_gdsc,
-> +};
+> Its VCP/MMUP backend coordinates shared
+> memory and IPI communication with firmware.
 
-[Severity: Medium]
-Does placing cam_cc_titan_top_gdsc after its four child GDSCs break
-gdsc_pm_subdomain_remove() on teardown?
+This is the definition of a glorified mailbox, is it?
 
-The four IFE and IPE GDSCs all set .parent =3D &cam_cc_titan_top_gdsc.pd.
-On unbind or probe rollback, gdsc_pm_subdomain_remove() iterates backwards
-from num - 1 down to 0 and tries to detach cam_cc_titan_top_gdsc from its
-parent power domains while those children are still in parent_links.
+> 
+> The series introduces the clock IDs and device tree bindings, followed by
+> the common clock provider, VCP backend and MT8196 topology and voting
+> data. It also adds a read-only debugfs status view and a MAINTAINERS entry.
 
-pm_genpd_remove_subdomain() fails with -EBUSY, skipping link removal and
-genpd_sd_counter_dec().  genpd_remove() then unlinks the leftover
-child_links from live parent power domains without holding their genpd
-locks or decrementing sd_count, risking list corruption or leaking sd_count.
+The series, then, should introduce a way to manage IP-to-IP and IP-to-AP
+bandwidth requests, so that the HWCCF - an *interconnection* fabric - does
+its job in firmware to both save power and ensure stable throughput of the
+SoC internal interconnections.
 
-Either CAM_CC_TITAN_TOP_GDSC should precede its children or
-gdsc_pm_subdomain_remove() should detach child GDSCs before root GDSCs.
+See the keyword here: interconnection.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-seca_clock=
-s-v1-0-9ecfc2684fc9@oss.qualcomm.com?part=3D12
+Hey! This smells a lot like drivers/interconnect !!!
+
+This also smells a lot like using generic interconnect properties in devicetree
+so that all clients can set Kbps votes on the bus fabric, all in a generic
+fashion: no vendor specific properties, no obscure APIs and nothing excessively
+complicated - along with no vendor specific code in vendor drivers, because the
+interconnect API .. well, exists, just for this ;-)
+
+So this should introduce multiple drivers in at least two different subsystems.
+
+I think that's enough hints for now, and should allow you to take a good
+direction on how the MMDVFS support should be shaped for upstream? :-)
+
+Cheers,
+Angelo
+
+> 
+> This series depends on Xiangzhi Tang's MediaTek VCP remoteproc series,
+> which provides the public VCP API used by MMDVFS:
+> https://lore.kernel.org/r/20260427111446.22955-1-xiangzhi.tang@mediatek.com
+> 
+> Patch layout:
+>    1/7: Define the MT8196 MMDVFS clock IDs used by DT consumers.
+>    2/7: Document the common MMDVFS and MT8196 DT bindings.
+>    3/7: Add the common driver, virtual clock provider and vote handling.
+>    4/7: Add the VCP/MMUP shared-memory and IPI backend.
+>    5/7: Add MT8196 topology data and HWCCF voting operations.
+>    6/7: Add a read-only debugfs status view.
+>    7/7: Add the MMDVFS files and contacts to MAINTAINERS.
+> 
+> Validation: the two MMDVFS bindings passed dt_binding_check. Each driver
+> commit built cumulatively with arm64 Clang on top of the VCP dependency.
+> The production changes were also ported to the MT8196 sapphire validation
+> tree, retaining its older VCP API compatibility and separate internal test
+> hooks. Its full package build and board boot passed. The status interface
+> reported initialization with three resource controllers, seven muxes. The
+> user, vote_step and force_step test completed with zero functional failures;
+> 
+> Echo Zhang (7):
+>    dt-bindings: clock: mediatek: add MT8196 MMDVFS clock IDs
+>    dt-bindings: soc: mediatek: add MMDVFS binding
+>    soc: mediatek: add MMDVFS core driver
+>    soc: mediatek: mmdvfs: add VCP backend
+>    soc: mediatek: mmdvfs: add MT8196 support
+>    soc: mediatek: mmdvfs: add read-only status debug
+>    MAINTAINERS: add MediaTek MMDVFS entry
+> 
+>   .../soc/mediatek/mediatek,mmdvfs.yaml         |   60 +
+>   .../soc/mediatek/mediatek,mt8196-mmdvfs.yaml  |   87 ++
+>   MAINTAINERS                                   |   11 +
+>   drivers/soc/mediatek/Kconfig                  |   19 +
+>   drivers/soc/mediatek/Makefile                 |    1 +
+>   drivers/soc/mediatek/mmdvfs/Makefile          |   10 +
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-clk.c      |  447 +++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-core.c     |  651 ++++++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-debug.c    |  200 +++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-internal.h |  361 ++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-mt8196.c   |  637 ++++++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-up-priv.h  |   57 +
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-up.c       |  275 +++++
+>   .../soc/mediatek/mmdvfs/mmdvfs-vcp-memory.h   |  104 ++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-vcp.c      | 1075 +++++++++++++++++
+>   .../clock/mediatek,mt8196-mmdvfs.h            |   74 ++
+>   include/soc/mediatek/mmdvfs.h                 |   90 ++
+>   17 files changed, 4159 insertions(+)
+>   create mode 100644 Documentation/devicetree/bindings/soc/mediatek/mediatek,mmdvfs.yaml
+>   create mode 100644 Documentation/devicetree/bindings/soc/mediatek/mediatek,mt8196-mmdvfs.yaml
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/Makefile
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-clk.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-core.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-debug.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-internal.h
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-mt8196.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-up-priv.h
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-up.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-vcp-memory.h
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-vcp.c
+>   create mode 100644 include/dt-bindings/clock/mediatek,mt8196-mmdvfs.h
+>   create mode 100644 include/soc/mediatek/mmdvfs.h
+> 
+
