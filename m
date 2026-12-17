@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.0
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502731;
-	b=lzt5xfXhDPtskqt39wrIOVKTfoHuaMroXMXMj2VSlt13XEfs7J6FobHKEl2oLyPnmsBY
-	 3b705quhYAIOsBZqH1L8Lz+MbK7aN+7+Pq8FEey4Y6Ojr+vKa0iJDynQ6hGuaq6TuE+x/
-	 iBFgsX6iOzAokL5fxPG78Iorb8pIgCVY7Cy7KIM8Yq8aZGNZmCpAqU3OH0m1ELUZuIXtQ
-	 nO2i8fx2zzei9ZljSpBz35nvo1eZRcS0EvPfft49y2foirtShthfJuB+O6szJ2ki5OqNz
-	 ZdRyjoP2HDv/vbPPczyEODXQBIuMg0Tlr6V9ow8RntdamZT3Q8q7iFXRdxGSBuzZpeg==
+	t=1797504686;
+	b=BAujWvEq7DGiH9VxQPLBrL1A3dr2nD9LfkmksXsB+C/me2y5ynmbtfzWtgJQChy4qpiy
+	 HGR9d12I0+NGC7DPYBRniLT6X8cnfleCNrehXuwTjt/NsUUCigLFFPgF7WT3jKKCPogpj
+	 lHCGZPsiio3wmmmzdYFmonqdGXZ3HY5roQgKqS5DVras05NnOBa2FeeVDe+wrgkLdkqv2
+	 m+pv273AZvE0et7NWz2MFkZNaPh5nm5PSHp0FVmyiKU3RbZ8lBtEdQ3tXN40YHiNWKIVE
+	 dbYG3E5A5pfGV0s1aEMHlghtTAwNv/UxLM451pyPWWalBE8foc+tr4RgOh6rgnAn4iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502731;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6afb9+x9zI8LzFwniBTRluJg0ZOon3ZUR1bzum7gv+o=;
-	b=KAWBn3bK0I5bLjLBo5ohQPZcnysQqDI2eNdiR58ZvRFCBMYkn6CXHvhtOrCjX/YTVAa2
-	 HHFyLNUzxyLr7YEMJtV+yFCRcFDL0EfGuGS3rlht3iNLTB45NGcnUmqia6XNMZHYJKxKM
-	 UN1M7OzdDlzyoMu+JJhGohexWUl7MDT49QTDuPA1CRFzupqGE3bvCenLSHs5uTVOqzsFv
-	 AJZG0IHoBiE5QpOPIOBiHvSlX2FmasseUOl+aeT6fqPh9A2pcwhofpexOyxnzZM9ZReQj
-	 IaCn1HwaBoiYWJo4q5QjlMaquuvTUqP6cP7qNYmVePW+vzohNqhZpxhIUBkydYBduSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504686;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=w+dyC3owr+UMk+Q47ede1rtOIKs9aroPXeUxdgyXZnc=;
+	b=jsXu9uMngsvPwspSR+FVG7jk7bzsqlm08iN3lRmI7uFRAi45Ym1R8izfW7C/PqCNFfLB
+	 Ai9+IW3TOO8JMTQxXrjUv0RuAmEAGBxUqvuEPsWmixwB9hXVkm13OdK8GkrHHvD5Y/21n
+	 VtwhdErTP9a++Qu1lyuPG613GILBVeo2MaWUSJsVcE8yW3mMZH80rzf/1XIfh/kKIx5LH
+	 0asAPE9NvH3H0/cA4UHq8pbG3a9PMhRcw28JqoBBOU+0i6wa1/itVE0KKvTvyTcslzMEm
+	 T/DIoKJHAT6gA6/LhfmAURDh1mwYBo8WWkDDKKbg/VtKLAIj0O5fRRjGPlpG8kuMSDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUuHRTSk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sLaw076X;
+	arc=none smtp.remote-ip=74.125.229.0
+Received: from mail-dy2-f0.google.com (mail-dy2-f0.google.com [74.125.229.0])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93503606A31D;
-	Thu, 17 Dec 2026 10:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A882F606A31D
+	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 10:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A882F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUuHRTSk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D811F00936;
-	Thu, 17 Dec 2026 10:18:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502731;
-	bh=6afb9+x9zI8LzFwniBTRluJg0ZOon3ZUR1bzum7gv+o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BUuHRTSkmRTdjaZMu3VZ2lEsLefacKE12m/quRymUwNBd/NskDPWSEWYNfMgyRJ3H
-	 IRq0aINZyzUWoK2PZmMI1tjd/xeyQqfs3LMrb5abfA6xgkMYOnktRRiWI0zuITyaBh
-	 /h8wgBiQ4jBi5EJgVmrfHiAFS3EAYnUnNtFk30IJxT0EaKOjiTTYdHthvI1TmZ8lBc
-	 te2v4eiHLG9PaoyC82oGFSUc6+MuzyJwlR4XAQZM0Von8tBcItTZnaJ7oM85IELax2
-	 bTvstZg8a1angJzEq04+QWpfbEmEZsoyqPMjAPogsXbuRH3hmCAKdj02BGf63o+kR4
-	 JqJJZow/95FGQ==
-Message-ID: <sashiko-outbox-274971@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] clk: qcom: add SM8650 LPASS core & audio clock
- controllers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-topic-sm8650-el2-clks-v6-2-1007373cf031@linaro.org>
-References: <20261217-topic-sm8650-el2-clks-v6-0-1007373cf031@linaro.org>
- <20261217-topic-sm8650-el2-clks-v6-2-1007373cf031@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sLaw076X
+Received: by mail-dy2-f0.google.com with SMTP id 5a478bee46e88-33e5ae86ff2so110390eec.0
+        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 02:51:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797504685; x=1798109485; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w+dyC3owr+UMk+Q47ede1rtOIKs9aroPXeUxdgyXZnc=;
+        b=sLaw076X1B7Ap4rVnUHPMjtXFD/Lse9FfHrOgJ7yS6GADAAzER41+4Tddj5aPxteAC
+         7X/Otrk6BqeUR+76AFH4jm61J0TCVJIjQumDMImL2mbBNDavIGhvD7dQAYiULMW2uFc/
+         PX+5ZLrm9Cq1z1CwhBLq2b0pnUwuQWT6FvjxzrvfFUZMLreXQu0SvRnUuMEqvGthObQo
+         ndyF0Se6dK7m6ZD916jT/LAf/zhLsZRztNaTHEFRoB6YIo2xLW2BdwzZhXxa1fULIFuC
+         4mhc/YrOumSbpYNBIJf5OEW+G27lBOBNL0mTvpMRaaUEz5wgZeNV33DWMvd3CeGVPwAX
+         O5+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797504685; x=1798109485;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w+dyC3owr+UMk+Q47ede1rtOIKs9aroPXeUxdgyXZnc=;
+        b=nfkiMUfxPMtTIBVRAveE3M3MwBirfmbVPD/zE3nd8sAaUaKrP5QbgnIWFV4GF+Batw
+         rInCb5KuSJtYs4T4BhRxTjHEnuYMLJcdGTviMGW7l6XXNL8ECbzXa1196lWC/aLMKa8A
+         5AZs0o8wsG7aOmJpKjpeB2UWNCecoskXcgwqaHK7ICitfJhoR445/b+V2ik/dZrlAp5f
+         4tNk3x3sTW3ZeoKsMeJXT0VQ9MiQKwwgFV35gwQREuEpcO8ujuvgHD5h7WFuqXD/ib7s
+         pM7tkd9PcSew40R9J2pi5Qm30MZexhT3lDdG6TpAqNfhmh52I9K9/68DP8BstKCMtWJB
+         iEyw==
+X-Gm-Message-State: AB4q+uGc9tT4qDsV0JKZT0xH9v3jSgAHRtmBlPm88k9fjuSzueJ0yq39
+	lcvG/yNOfR+68bnIciUKhfwj/FwdB+bCSziHV5B5ELwHp/kZ052aHHE2
+X-Gm-Gg: AZFdTZe8N0VsjzIS8o7JUbT+dYL2+PWKfLIgqFYZJ0b0s8kK5cm89nKH68P7EFD7RqQ
+	pOnX+Ek4AOlA+3M5soJYKAKRSFNH5GSCLHmSgkV5w2IUqARoxNCa+Pp3C6IYAQq5gpszdIecGlx
+	5I4FkWmPGGsDnTgq4AGnB1dTQHh4PH697B/S60SnqId2Fb9NpQhiJhOUQYgaYa67bzcAg7iSxS+
+	EEBKfV9JdM5y9+jZ/zZNAfL3b2tA/gYbhj0W+XrfRoRMHAHjXKcZKl7PGTauvylAQUvu7yS7oW9
+	aBkkBYYDj4sP5Ee3bqa2A4YDF9DMJUyDzQ97a62zabeS30sGJ5KrSrXErmgRMtBC+H6b+j/esWB
+	59ZhsmgumS7E9HMqf08wpyBUDlQswnyZa581uHsOmxasxak7N/w65oOU/LJo77HV7RPBH6o76vB
+	6ACYnhLukEXYcvkfPx1E50Bh65NxV3JcZg2Sss43OyELDqtSGPR7+o5TTKkJ4R0cMamlCpTDn2f
+	sRTcyQ67e6I2l1/Pk0r7HeOvJ79hXEtf0Kdai5A3KKI7BUp0xonuV992b+ZuGUF1/pUisz6eyfb
+	d4NTkm9P3h2SwhYQNZUx46gUKMBKAj5WSRpBPh6Y5XqBug==
+X-Received: by 2002:a05:7300:b213:b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-38a7262c847mr2116174eec.15.1797504684551;
+        Thu, 17 Dec 2026 02:51:24 -0800 (PST)
+Received: from MS-A2.. ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm21567259eec.9.2026.12.17.02.51.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:51:24 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org,
+	theo.lebrun@bootlin.com,
+	benoit.monin@bootlin.com,
+	ccaione@baylibre.com
+Subject: [PATCH] clk: divider: Skip odd divisors for CLK_DIVIDER_EVEN_INTEGERS
+Date: Thu, 17 Dec 2026 18:51:17 +0800
+Message-ID: <20261217105119.1325815-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,204 +96,139 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:18:49 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] clk: qcom: AB-BA deadlock between prepare_lock and pm_clk in
-  lpassaudiocc
-- [Medium] clk: qcom: unclocked MMIO access to lpass_aon_cc GDSC while
-  suspended
-- [Medium] clk: qcom: divide by zero from sentinel in
-  lpass_core_cc_dig_pll_out_odd
-- [Low] clk: qcom: lockdep recursive clock_mutex in nested lpassaudiocc
-  pm_clk
---
+With a 1 GHz parent, clk_round_rate() reports 200 MHz for a 200 MHz
+request even though the divider cannot divide by five. clk_set_rate()
+then writes 1 to the register, selecting /4 and running the clock at
+250 MHz, 25% above the requested rate.
 
-commit 98998781df612d518afe3e65de60bf2d0bd16cfb
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Treat the fixed factor of two separately when rounding with a fixed
+parent. Rounding the halved parent rate up preserves the result of
+rounding the final rate up, even for odd parent rates. When searching
+parent rates, step through the even divisors starting at two.
 
-clk: qcom: add SM8650 LPASS core & audio clock controllers
+Encoding the rounded rate can still yield an odd divisor. For example,
+32768 Hz divided by 254 rounds up to 130 Hz, but dividing 32768 by 130
+and rounding up gives 253. Subtract one before halving the divisor so
+that both 253 and 254 select /254.
 
-This commit adds clock and GDSC drivers for the SM8650 LPASS HM, core,
-audio, and AON clock controllers so Linux can manage LPASS clocks without
-ADSP firmware.  The audio and AON drivers use pm_clk and runtime PM to keep
-their iface clocks enabled while in use.
+OpenAI Codex found the mismatch while checking clock rounding, wrote
+the fix, test and commit message, and ran KUnit under QEMU.
 
-> diff --git a/drivers/clk/qcom/lpassaudiocc-sm8650.c b/drivers/clk/qcom/lp=
-assaudiocc-sm8650.c
-> new file mode 100644
-> index 0000000000000..194ca16350ae4
-> --- /dev/null
-> +++ b/drivers/clk/qcom/lpassaudiocc-sm8650.c
+Fixes: 6a136805e3c1 ("clk: divider: Introduce CLK_DIVIDER_EVEN_INTEGERS flag")
+Link: https://lore.kernel.org/r/20250903-clk-eyeq7-v1-8-3f5024b5d6e2@bootlin.com
+Link: https://lore.kernel.org/r/sashiko-outbox-167746@kernel.org
+Cc: <stable@vger.kernel.org> # 6.13+, needs adaptation for older trees
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
+---
+On next-20261216, booting the clock KUnit suites with QEMU 8.2.2
+(TCG) on x86-64 and i386 exercises the public round/set/get path
+using the existing in-memory register. The test reproduces the
+200 MHz prediction and 250 MHz readback on the unmodified divider.
+Both are 166666667 Hz with the fix.
 
-[ ... ]
+For backports, older trees lack _get_div_round_up() and the KUnit
+fixture. Round the parent up as parent_rate / 2 + parent_rate % 2
+and omit the test where the fixture is unavailable.
 
-> +static struct gdsc lpass_aon_cc_lpass_audio_hm_gdsc =3D {
-> +	.gdscr =3D 0x11090,
-> +	.pd =3D {
-> +		.name =3D "lpass_aon_cc_lpass_audio_hm_gdsc",
-> +	},
-> +	.pwrsts =3D PWRSTS_OFF_ON,
-> +	.flags =3D RETAIN_FF_ENABLE,
-> +};
+ drivers/clk/clk-divider.c      | 11 ++++++++++-
+ drivers/clk/clk-divider_test.c | 26 ++++++++++++++++++++++----
+ 2 files changed, 32 insertions(+), 5 deletions(-)
 
-[Severity: Medium]
-Can lpass_aon_cc_lpass_audio_hm_gdsc access register 0x11090 while
-lpass_aon_cc is runtime-suspended?
+diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+index 6b092ad9a26d..c020474e17f1 100644
+--- a/drivers/clk/clk-divider.c
++++ b/drivers/clk/clk-divider.c
+@@ -128,7 +128,7 @@ static unsigned long _get_val(const struct clk_div_table *table,
+ 	if (flags & CLK_DIVIDER_MAX_AT_ZERO)
+ 		return (div == clk_div_mask(width) + 1) ? 0 : div;
+ 	if (flags & CLK_DIVIDER_EVEN_INTEGERS)
+-		return (div >> 1) - 1;
++		return (div - 1) / 2;
+ 	if (table)
+ 		return  _get_table_val(table, div);
+ 	return div - 1;
+@@ -300,6 +300,9 @@ static bool _is_best_div(unsigned long rate, unsigned long now,
+ static unsigned long _next_div(const struct clk_div_table *table,
+ 			       unsigned long div, unsigned long flags)
+ {
++	if (flags & CLK_DIVIDER_EVEN_INTEGERS)
++		return div + 2;
++
+ 	div++;
+ 
+ 	if (flags & CLK_DIVIDER_POWER_OF_TWO)
+@@ -332,8 +335,14 @@ static unsigned long clk_divider_bestdiv(struct clk_hw *hw, struct clk_hw *paren
+ 		if (parent_rate / rate >= maxdiv)
+ 			return maxdiv;
+ 
++		/* Model an even divisor as a fixed /2 followed by a divider. */
++		if (flags & CLK_DIVIDER_EVEN_INTEGERS)
++			parent_rate = _get_div_round_up(parent_rate, 2);
++
+ 		bestdiv = _div_round(table, parent_rate, rate, flags);
+ 		bestdiv = bestdiv == 0 ? 1 : bestdiv;
++		if (flags & CLK_DIVIDER_EVEN_INTEGERS)
++			bestdiv *= 2;
+ 		bestdiv = bestdiv > maxdiv ? maxdiv : bestdiv;
+ 		return bestdiv;
+ 	}
+diff --git a/drivers/clk/clk-divider_test.c b/drivers/clk/clk-divider_test.c
+index 2322b92b7f53..56cea75bfb25 100644
+--- a/drivers/clk/clk-divider_test.c
++++ b/drivers/clk/clk-divider_test.c
+@@ -152,15 +152,14 @@ static struct kunit_suite clk_divider_bestdiv_test_suite = {
+ };
+ 
+ /*
+- * Register a fixed-rate parent at @parent_rate and a 3-bit divider (/1 to
+- * /8) using @fake_reg as its register, and return a consumer clk for the
+- * divider.
++ * Register a fixed-rate parent at @parent_rate and a 3-bit divider using
++ * @fake_reg as its register, and return a consumer clk for the divider.
+  */
+ static struct clk *clk_divider_large_rate_init(struct kunit *test,
+ 					       u32 *fake_reg,
+ 					       unsigned long parent_rate,
+ 					       unsigned long flags,
+-					       u8 div_flags)
++					       unsigned long div_flags)
+ {
+ 	struct clk_hw *parent_hw, *div_hw;
+ 	struct clk *clk;
+@@ -311,6 +310,24 @@ static void clk_divider_large_rate_round_max_pow2(struct kunit *test)
+ 					 CLK_DIVIDER_POWER_OF_TWO);
+ }
+ 
++static void clk_divider_even_round_and_set_rate(struct kunit *test)
++{
++	struct clk *clk;
++	u32 *fake_reg;
++
++	fake_reg = kunit_kzalloc(test, sizeof(*fake_reg), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, fake_reg);
++
++	clk = clk_divider_large_rate_init(test, fake_reg, PARENT_RATE_1GHZ,
++					  0, CLK_DIVIDER_EVEN_INTEGERS);
++
++	/* /5 is unavailable, so use /6 to stay below 200 MHz. */
++	KUNIT_EXPECT_EQ(test, clk_round_rate(clk, 200 * MEGA), 166666667);
++	KUNIT_ASSERT_EQ(test, clk_set_rate(clk, 200 * MEGA), 0);
++	KUNIT_EXPECT_EQ(test, clk_get_rate(clk), 166666667);
++	KUNIT_EXPECT_EQ(test, readl((void __iomem __force *)fake_reg), 2);
++}
++
+ static struct kunit_case clk_divider_large_rate_test_cases[] = {
+ 	KUNIT_CASE(clk_divider_large_rate_round_up),
+ 	KUNIT_CASE(clk_divider_large_rate_round_closest),
+@@ -319,6 +336,7 @@ static struct kunit_case clk_divider_large_rate_test_cases[] = {
+ 	KUNIT_CASE(clk_divider_large_rate_round_max_10ghz),
+ 	KUNIT_CASE(clk_divider_large_rate_round_max_closest),
+ 	KUNIT_CASE(clk_divider_large_rate_round_max_pow2),
++	KUNIT_CASE(clk_divider_even_round_and_set_rate),
+ 	{}
+ };
+ 
 
-lpass_cc_sm8650_probe() runtime-suspends lpass_aon_cc via
-pm_runtime_put_sync() as soon as probe finishes, disabling its iface clock
-in pm_clk_suspend().  gdsc_register() only links the GDSC as a subdomain of
-lpass_aon_cc's parent power domain, and the default gdsc_enable() and
-gdsc_disable() callbacks do not runtime-resume lpass_aon_cc before
-accessing sc->gdscr.
-
-When a consumer such as lpass_audio_cc attaches during platform_probe(),
-__genpd_dev_pm_attach() calls genpd_power_on() -> gdsc_enable() while
-lpass_aon_cc is suspended.  Accessing 0x11090 with the iface clock disabled
-or parked risks an AHB bus hang, SError, or GDSC poll timeout.
-
-[ ... ]
-
-> +static int lpass_cc_sm8650_probe(struct platform_device *pdev,
-> +				 const struct qcom_cc_desc *desc)
-> +{
-> +	struct clk *iface;
-> +	int ret;
-> +
-> +	ret =3D devm_pm_clk_create(&pdev->dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	iface =3D clk_get(&pdev->dev, "iface");
-> +	if (IS_ERR(iface))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(iface),
-> +				     "failed to get iface clock\n");
-> +
-> +	ret =3D pm_clk_add_clk(&pdev->dev, iface);
-> +	if (ret) {
-> +		clk_put(iface);
-> +		return ret;
-> +	}
-> +
-> +	/*
-> +	 * TOFIX: the clk core calls clk_pm_runtime_get() with prepare_lock
-> +	 * held, while pm_clk_suspend() takes prepare_lock to unprepare the
-> +	 * iface clock, which can deadlock against a concurrent runtime
-> +	 * suspend. Same issue as the other pm_clk based clock controllers.
-> +	 */
-> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-As reported by Abel Vesa on v5 [1], does this pm_clk setup still allow an
-ABBA deadlock between CCF prepare_lock and runtime PM on both suspend and
-resume?
-
-Both iface clocks (lpass_core_cc_core_clk with clk_branch2_aon_ops and
-lpass_aon_cc_main_rcg_clk_src with clk_rcg2_ops) lack .disable, so
-clk_is_enabled_when_prepared() returns true and pm_clk_suspend() /
-pm_clk_resume() call clk_disable_unprepare() / clk_prepare_enable(), taking
-prepare_lock.  Because devm_pm_runtime_enable() runs before
-qcom_cc_probe(), CCF enables runtime PM on all registered clocks and calls
-rpm_resume() while holding prepare_lock:
-
-CPU0                                CPU1
-lpass_cc_sm8650_probe()             clk_prepare()
-  qcom_cc_probe()                     clk_prepare_lock()
-  pm_runtime_put_sync()               clk_core_prepare()
-    rpm_suspend()                       clk_pm_runtime_get()
-      runtime_status =3D                    rpm_resume()
-        RPM_SUSPENDING                      wait on dev->power.wait_queue
-      pm_clk_suspend()                      <-- blocks forever
-        clk_disable_unprepare()
-          clk_prepare_lock()
-          <-- blocks forever
-
-This permanently wedges both threads and stalls all subsequent clock
-prepare, unprepare, and rate operations system-wide.
-
-> +	ret =3D pm_runtime_resume_and_get(&pdev->dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D qcom_cc_probe(pdev, desc);
-> +
-> +	pm_runtime_put_sync(&pdev->dev);
-> +
-> +	return ret;
-> +}
-
-[Severity: Low]
-Can pm_runtime_resume_and_get() on lpass_audio_cc trigger a lockdep
-recursive-locking warning on psd->clock_mutex when booted without runtime
-PM device links (such as fw_devlink=3Don)?
-
-Because both lpass_audio_cc and lpass_aon_cc have enabled_when_prepared
-iface clocks, pm_clk_op_lock() takes plain mutex_lock(&psd->clock_mutex)
-for both devices, and pm_clk_init() gives every device's clock_mutex the
-same lockdep class.  Without DL_FLAG_PM_RUNTIME links, resuming
-lpass_audio_cc holds its clock_mutex while preparing
-lpass_aon_cc_main_rcg_clk_src, which calls pm_runtime_resume_and_get() ->
-pm_clk_resume() on lpass_aon_cc and nests a second clock_mutex acquisition,
-tripping lockdep and disabling it for the rest of the boot.
-
-[ ... ]
-
-> diff --git a/drivers/clk/qcom/lpasscorecc-sm8650.c b/drivers/clk/qcom/lpa=
-sscorecc-sm8650.c
-> new file mode 100644
-> index 0000000000000..20258d05f1fb5
-> --- /dev/null
-> +++ b/drivers/clk/qcom/lpasscorecc-sm8650.c
-
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_lpass_core_cc_dig_pll_o=
-ut_odd[] =3D {
-> +	{ 0x4, 5 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv lpass_core_cc_dig_pll_out_odd =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 14,
-> +	.post_div_table =3D post_div_table_lpass_core_cc_dig_pll_out_odd,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_o=
-dd),
-> +	.width =3D 4,
-> +	.regs =3D clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-> +	.clkr.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "lpass_core_cc_dig_pll_out_odd",
-> +		.parent_hws =3D (const struct clk_hw*[]){
-> +			&lpass_core_cc_dig_pll.clkr.hw,
-> +		},
-> +		.num_parents =3D 1,
-> +		.flags =3D CLK_SET_RATE_PARENT,
-> +		.ops =3D &clk_alpha_pll_postdiv_lucid_ole_ops,
-> +	},
-> +};
-
-[Severity: Medium]
-Can setting num_post_div to ARRAY_SIZE() here cause a divide by zero in
-clk_alpha_pll_postdiv_fabia_recalc_rate()?
-
-ARRAY_SIZE() includes the trailing { 0, 0 } sentinel, and
-clk_alpha_pll_postdiv_fabia_recalc_rate() loops up to pll->num_post_div
-matching post_div_table[i].val without checking div !=3D 0.  If firmware
-leaves lpass_core_cc_dig_pll already enabled with PLL_USER_CTL[17:14] equal
-to 0, clk_lucid_ole_pll_configure() skips writing user_ctl_val, so
-recalc_rate() matches the sentinel and divides parent_rate by zero,
-triggering UBSAN and reporting a 0 Hz rate on arm64.
-
-Using ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_odd) - 1 avoids
-matching the sentinel.
-
-[1] https://lore.kernel.org/r/p7uly5cyijuc4qv7hebai2mfkntjzxfpaaexwuf73nv7s=
-afpwf@o5d2zuelxetu
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
-50-el2-clks-v6-0-1007373cf031@linaro.org?part=3D2
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
