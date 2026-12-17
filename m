@@ -1,114 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522778;
-	b=FqjXxb/aJzIViVfGJEWMki5CEJoiBZ1KkVWqeaeLzzwCnZxcbjkq6J9l/vxiqEyqkeB2
-	 Dz+vusBcZYn+qKTxm2rDghsPOO7u/3avonhzhfb2Nx0pWlglT02gaTsTZyGChYwUlbYzk
-	 2tjufhVc4d/lKytsRCkw1N00MIG6rB8zzwNW1oJJDgQd0qh1AN3+Tw1dFvKwuBQzSOCwN
-	 EPn6xfLqgE5Uxkh6zima6uo8soqED+q5Jvi2luFUBJvbadg5uUvF1KicCAAWRG9TLEqze
-	 K+zDxSEuguK80NEkpIdjRrWZmgzTkXbhz/O4MAQtK9Q6DwxzB78nElcEyLigQYNcksA==
+	t=1797522780;
+	b=eTuXGohsqT6ZXCJZVZVkjfzrM4VILEIVjcYkPnEVvjlwFv75th9K76eLMKReXqJPl+r+
+	 X6rWWOSQyOkWCnTFVE7PDIKWLYx2qWLt+qty++4pR8gAXMfxzhBPqzX1KTRd8Fahzta3v
+	 8xF40aLfNqFWTta4EQAKUUOvZSEZ1HgWYa9h6Zsc8iSGD3gGquBfd8N6Uo/didU+GqyXE
+	 wmHeubnq/fyXmhBLGaM1mxsPG2QZi/1FI2fl28ozEVMD2QCQxg5oDbLj95S2y8SfVqpVp
+	 ZL/9VHQZ2ughkqToR6f4IBORyIuZKypcGW4wvUxT0scMaQ93Yq1xfYLeNscehqtA6NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522780;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=hBce/Zx3tjh7MK1Cg7oLKabuIze+/6ejujRxN8zaubc=;
-	b=3YNK3cAgfYcs6UQxn5Pxy1U7z0VFVWY6AX9+2CmiMhTTXxfKwuEapXPf2vhxMrRHePg8
-	 pEKnFxxejFuzH527S0gGMFDHxddimfE+8N9tB6E1bBLZvhXIQpO1GKX+eKv6sYiovI42O
-	 XlWJ3/wZQaSD+vgtsqB1Y8tyaDuZAOmCMFwm1/6MO5JLLYlueAzA+o6hnpR+FsU6XaPJp
-	 TncmlG8gZtYoyjRt6et4QQfE7+qoQ600wAW+QX1TzTyjKr3o5KkeN1WuyxNWtN3+6XQ35
-	 Wfa6A0k3gCNIuiAZdijZwiUk5b6ucDceyX3vw54StCoEw3coCBwQ/dPjgaKbyx54bBw==
+	bh=L68ZwZ7CMITIvbrRYNFhPEfYmMAyEizUBkQk/XLsTgw=;
+	b=ybNs3ChRIxOZZ1GDfslR6Luf6YZJtyUGCUw6+KLQO2C8YPou0ifnRufTYt538MVZQgb2
+	 jOqEVDDS7JfJMp3Vk4SI1p/6qLOJZ45IpbBJsfetDCdBLJ02TphEREc1lphBeBMZZTSFR
+	 QhpHkN5jfCQsjK98XalvK0sdLJ/30wth4duCdma9Caco25l1bLmjK0F6d+ylsVjHo7z7e
+	 U3uDqkxCWd7ionn8s4881xv9NnlPuRtr0Uyy/EhTp+hWu2MrzpBqTXMgfNmfPCCU4F6ii
+	 VMjgVoB0m7IPrMhJSAMCDEwgSq7COJQUV3ruXLUefuaHkkMpcGYvasduqWUwSbtAYEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pOcyUcIU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cdyxLGa8;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D7cP0IL1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZJAuK14p;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C2F6606A687
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 15:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C2F6606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B48606A6A2
+	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 15:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B48606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pOcyUcIU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cdyxLGa8
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFcidg463769
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 15:52:56 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D7cP0IL1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZJAuK14p
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFccrj2503778
+	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 15:52:59 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	hBce/Zx3tjh7MK1Cg7oLKabuIze+/6ejujRxN8zaubc=; b=pOcyUcIU651MIXJW
-	BOPYQ88aa7x0KP+kI5FIn+9FIqYxGsfe86nWTbdNoQh0rHl/gBI/K7EJvouH3PYC
-	4gSk+zZbf3rrqrSvNwBrusiaUo10EnizHqCAsuX5GyfFDuGUCVa2ypTiVg3peOy0
-	zHJstj/2z0F9VK33k5adloTaF0K3TJEPNSbn9cXaLwXabqrdYUyKqsmQXkcysUeO
-	2yGXZ6BmXi4ftQVZYGdUXtE4HP1vA4uXN93jH8unAsam1SUzVhFwgemqjJHzaiOT
-	LNyaDnFYqf+oWMIAgOfWNRwvvXjhJ6rw28mdf2VtMEuLWXdIIfjJZE1D8C8zcPqP
-	+4F8rw==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce9eaw-1
+	L68ZwZ7CMITIvbrRYNFhPEfYmMAyEizUBkQk/XLsTgw=; b=D7cP0IL1VJxzLFur
+	BCCZs7SrGIBTJd21BHpHYPgdwwhU1qWluTT39PeJ5unou2P/tfm+FagPpBN8Euy/
+	U4D68dCpKb4bLCdKJPkjhvFF1relmriWC5OBOyHznWdOAcSNJfYhHjdJlbEt8jrF
+	jLpEtp2ymSKTFCvRekZj6jebv/SvTme7iLDQKwH4ddVz5KeZHbKeSacOi/YwV1/A
+	jzPiHEbgKcXWcOcxlO6ig3+V25gv6IWYgc6Yrw0p3fwzsqF5o3aF+kDeMlduf0vZ
+	l+uHom5IMaCTyg03YZKYX/gtHah1aJgnhyN5QXk6V/mPkHTrQpYlnM7MMmJOcdqd
+	1sW/+g==
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxtd3p-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 15:52:56 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9a193165e70so500026241.2
-        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 07:52:56 -0800 (PST)
+	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 15:52:58 +0000 (GMT)
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f02470d521so574197e0c.2
+        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 07:52:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797522776; x=1798127576; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797522778; x=1798127578; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hBce/Zx3tjh7MK1Cg7oLKabuIze+/6ejujRxN8zaubc=;
-        b=cdyxLGa8lXSKiRz/PqLWrX70zs2uJpjKyE+CTxMXBfZPVsyWiVsgfrZjqvdZS9MYNZ
-         SFbZSNNbftjuqo2tS3C1b1pOTPqzZfJNqsQCFS8zY8BT9YqLHQp3iO4U7ebVhW1x+WQp
-         +BRTOAGF78/5re8d5OHfZSTj9sdwDjeloUIG+6WNIv7V3Ta/LHtqI2D2UiWyMqh9xvw0
-         xzJENUjWuKJuSr18W+NUqfPyMYcpM/G4jiqeQevZ5nkBtPs+3wVnLBhv8yk7GUXPhTMr
-         PratSPoV5hrwx39YgiQUGAlUlzlOoRYSf81dT4E08sfqmjjg74bXk3nXOZ3KYZf1r76p
-         KzkA==
+        bh=L68ZwZ7CMITIvbrRYNFhPEfYmMAyEizUBkQk/XLsTgw=;
+        b=ZJAuK14pGVSpkJtkbINzCexBTC0T3yO9hnRGBJlEUJJuzFHnmb7hQLGo+PnDpYhIEG
+         KoU/lBxv1ZgWd91z8xK5Cs4RjSX2UEqQBhjGBz1cQjP34Qk7B6ncWEGZanvuhCluae5l
+         VAp5GZHRzN9YjTIgP82aNgU1Jioy9/yc5/9hE+RNhEr8PZtVGcWkpTwL+lLH8SSXE3Nn
+         w6tzU6JECaVeN3yIA32HM/5wkYERaAiu04Y5OKTn8d3vmIEM0hBKHxOHMmPlzMJM2ndo
+         Sq8AYudTRFUpqBpMKIAX313ZmrxhIjM/OGSXN+/ofhqGf/cw4S8Tw33YNAomTCDFSLTy
+         xEqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522776; x=1798127576;
+        d=1e100.net; s=20260707; t=1797522778; x=1798127578;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hBce/Zx3tjh7MK1Cg7oLKabuIze+/6ejujRxN8zaubc=;
-        b=d6Y8jAGyF6u5Q3AHKD6gAx88CRofFQf7mVp3OFfdcInLvhL6nUCLli0S8QN6crOqOB
-         3sJaHFIWxoydBrRgI4r9UU0oqnhiqCvsb2b4S8ufI89Y8UP5uTZngPSUPueO2Xbqexbh
-         G3b8oN9R92gXiYDhAZ4lt/W++K8NKJ61KIVTzpZeYVrWOu/n5aYdQVjE3bNkJ5B9ruaM
-         M6cBw8Dr7EUh8BQigJkmWdxLZ+VNRKDFfJzoeNkunBeJEEMzf3toNpp3ON5cY9wlnx0C
-         2qe3tMoo/Vl/KIuk0Y56u4kndpNZ1HPfi1NDy+Qjhcj3BG1evcCQ9MBfFG1bg0j2ZrV8
-         DHDw==
-X-Forwarded-Encrypted: i=1; AL+hErHfCn1Lt0M1P3s1LjIToLTXgjxnMN01LL4HZN3CCqcgOCAB7BrhIZ4+jlSVa2NsjGX+FtuIVnQ2TJA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgqvzY5G24CUBsGbUcMOh3R39z9VcAF2iSdnyAJ6jnm2RkqumA
-	y6HzStdvyNeO+Pkxtjr3MBHmY5tOh3FsHnylNyvyKyFOvz9dnSc7v4UzmE4iXVYiIWXVTFW3vrE
-	hn8wR15obQlacDaCrMt2XXBWIH7hTDJtRdf8LcORM49c4dHiQWAWWoreTin042Ug=
-X-Gm-Gg: AZFdTZdA54ZIUGFQGNtAP5RJZlCEcPIVWK/NR0JN/omXQOmyS1SMdDy3hpHpkLmXCQ3
-	pBzaOQPtYZydUshSkw85+nyjfufK2wnUObaBSjgD83LC6FGaThnpFbsXItH2NkGQBpb17EoxEEx
-	xIHFww4s8n8hFju2px9ZElCCQ/UuvfOUX5UO1S2QrEuKw8mpjF0GKIm7aM4H+NkAUzTEkObjwtt
-	sNnj/+zxL8WG8CArpznI/iGnFxIOc6z33ScPExsjnY7iylOCCTQH4e8rhvTm5uNtocDAKfuXbUl
-	GnrbzXTDRQIizN2F1/g/qOaRvj4DkglSk7hBM5dSZ0FXMh488pQV4w3rCP/+JokXdXehqZALy8i
-	kVsvJjxw04NxPKZz8j7WCGcSyrFNGFx74G7jmLuo4syI5cjCjIr/ibKGUX/zDpqskYIGstmay0R
-	ntDd6HU+9vzwzu6Twe+G2GASF+CmBQuWUYgEKsQZr0/tOJlaqTNz36c5kHLhrg/83gQnaNV1R4f
+        bh=L68ZwZ7CMITIvbrRYNFhPEfYmMAyEizUBkQk/XLsTgw=;
+        b=PoNW9cqxX7bJ7BynGecY5FBtjEpMDb7U6BPYdx8EN1KLKMIwjMBcBOCpTtnIE3Uls6
+         DKdcf10cWEiuFuCVei9hpJYA9j5qURXVRDtpNLk9Ro0SldiQIY3DQeWNYHTKdS4edHwP
+         i5pmfgqW5guD0hg5YRNF1/GnZSbTI2yCmF7fnfxRmimv5r60ZaJletc3gRn649/QqEYq
+         agGyF6sXekjXFRHO0SPi977Mh3qBH/ir3wuJOZy8602Blyjbd3LPmCQytuyw+Tv4ej3i
+         Z/lOKei/uT21KerTFHxUXux3nBYxJt8XmO+b8jwu+Kb6t7ImqXBZ7Q9BBDCWrQLOIow/
+         cXrA==
+X-Forwarded-Encrypted: i=1; AL+hErEOdQCg+QYKKD3XnU0rwfQp6x5/YoEWnGpZ0gXnCBB2i43koOAoy3PJ/UJxI8aqxPkXmKIwqma5hGg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHD46HwZc5feZTOZwQ4Tov9v15vq6xRbsxqxhL7Q/BEPb9lHG9+
+	CjzKIpojYOcy6SBl5Fvt8iCcHhB+anOPZARaqI9beLQikrSfFVVloAhtnoQ1zI0XHaIuiSXJQvr
+	thn44sBtS9gIN1wGAMXKriiUK4uSH2/szhxBnHv6V5JZUCZ6y30r6sJpBHZ0gVCk=
+X-Gm-Gg: AZFdTZfMFl1db3bazrFLeNS+YhgQysL8N4H87dXHwn6NBcm/mX9VPduCjXjLFVYQBEY
+	fgdmLj7kBReaFzqN9PyS6TTMB94D4foG7Ue0q93BvJyDHAbMDgGyZ7MlenfNcIjaiXNkuaTHolN
+	kigesVKj/GGFfCeRwKAjMNQK3p47dDWQJaK3rcJ8+8SKyn7sBpGtFqVQooxiFWwisiRd+tDqBvU
+	n+WoNPpceqDkD+wZYeIuyW5M1qXrc+WOrtucSyYPUpstaJy78LjQvuGPQSMW0YTW4ZZ3OOcyDWb
+	pa5cb0pOO1DK64BWDM5zOQdhAuOJm/O43Ok2JypwheJyXO14Dm0fm45awgG7udGYNCH0KHLyPM8
+	kZmvzo2nyP3jmYyY9+PqYxeU4G1lS2Ik99UIQguM53pH22vT+Q3E9q+cv+94DYXyp+RZXL3gN//
+	YYpRWIx0kR/bgHvXRE6Bh/3NrJZpdmh0lPWcpSrqJtrIBiPVNP7/bXF/v0wyFOdz3r6jDbp1st0
 	g==
-X-Received: by 2002:a05:6102:808e:b0:7d2:d9c0:2e96 with SMTP id ada2fe7eead31-7dd6c393c1fmr1195304137.31.1797522775737;
-        Thu, 17 Dec 2026 07:52:55 -0800 (PST)
-X-Received: by 2002:a05:6102:808e:b0:7d2:d9c0:2e96 with SMTP id ada2fe7eead31-7dd6c393c1fmr1195279137.31.1797522775287;
-        Thu, 17 Dec 2026 07:52:55 -0800 (PST)
+X-Received: by 2002:a05:6122:7d3:b0:5f0:4596:8a3f with SMTP id 71dfb90a1353d-5f1bfb417fbmr1175961e0c.5.1797522777712;
+        Thu, 17 Dec 2026 07:52:57 -0800 (PST)
+X-Received: by 2002:a05:6122:7d3:b0:5f0:4596:8a3f with SMTP id 71dfb90a1353d-5f1bfb417fbmr1175921e0c.5.1797522777137;
+        Thu, 17 Dec 2026 07:52:57 -0800 (PST)
 Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm16432468f8f.44.2026.12.17.07.52.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm16432468f8f.44.2026.12.17.07.52.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:52:54 -0800 (PST)
+        Thu, 17 Dec 2026 07:52:56 -0800 (PST)
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 16:52:44 +0100
-Subject: [PATCH v2 4/5] dt-bindings: clock: qcom: document the Seca
- South-East Global Clock Controller
+Date: Thu, 17 Dec 2026 16:52:45 +0100
+Subject: [PATCH v2 5/5] clk: qcom: add the South-East Global Clock
+ Controller driver for Seca
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -120,7 +120,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-seca-gcc-segcc-v2-4-09f0e80870ed@oss.qualcomm.com>
+Message-Id: <20261217-seca-gcc-segcc-v2-5-09f0e80870ed@oss.qualcomm.com>
 References: <20261217-seca-gcc-segcc-v2-0-09f0e80870ed@oss.qualcomm.com>
 In-Reply-To: <20261217-seca-gcc-segcc-v2-0-09f0e80870ed@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -135,203 +135,1104 @@ To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         netdev@vger.kernel.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4890;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=30432;
  i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=hLol+HYE6vlI9bYvwS8R8o0Xm3K2LBy3DV+wnzHmqws=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrJAVLwaFSJeQJzY7Lk3ApBPNbxy+c6exrqwnDq
- Z9IKq/myGCJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayQFSwAKCRAFnS7L/zaE
- wzNrD/9ePTFRqTjgPs9z+PegknxevTmFggYE61LhY/k16LsIJ5NrsSLuVEXEj83T+BrFVJsvUT0
- /66IqxHe9Vg56X4YjqESvDfDkzJSRP9/naECBC45abCgjtinbp9rh3xGKkGlWBJN5TX2qY6YUaf
- Waq9KcG/yFqL8Hd9n2dI2icu+EEmEi1XnfXXOrOBmZp8j8H1A+hh3GF8v4VO5D234rk0kDJy4w4
- IbHyYRwpPMoJpJhBsj5kxU3T0Xq08nuhhJcAVvSCYNIJfZCJuFvzi5WTuznMW+CP7KoOL4gAjAf
- Jq6CT/Eor2lkcKLszU93ram/NRLXf0torD91o7qwyKs7TIlxiEYe0w9zaPG0BY2g5IlvJoVRnLP
- Cv02KdCf00ts8nbpbLN0f0k1wfDKvNZ0RqElrXauYmDLMXLrbj62fF5Z71mmULl8m38+EidqVmo
- dWh3s65UV7Ue6Cg4DwQ0+ojGgJmAHRWsHThhiJBVn1G1p+78QpRSFp4mjYBtsn0bSE+Kr0c34G5
- YL4qUozrTZQEN5l8PYrPtQ8J5+13pLniohiLcN9ignvAOXFtizia2qHcelcSEyGXxwIYkrwaHyu
- IoxkjJtlbIil6fGQh9oIDxJCk3KmpOnRIw7wFiLg0TmxLjwPxW5w4NN8NB7VJ3dRUI1JAkRqPgq
- eV77nkH6dc7xCYg==
+ bh=5DFnAOAzaaDA4W1BuxrmxvCfqqHw3rKcECeQG6stVEQ=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrJAVMYI+NNJGn/P9+zsTCnCGmBj7/feZU6XlRz
+ yBOXBi1hs2JAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayQFTAAKCRAFnS7L/zaE
+ w7SnEACH+pVAyXJl9d06T1riYiTxeqrmAQXQEpiDjrrEEFs0AGTu2fza+HE0bwwMDRPrL41pA5z
+ k0tKj8PMxmJoUjD4RblFRD6AMjdvJBJ711M1NjgxRg/d9NKW3b95dgFSV44xS4W7iLGE/hjS83O
+ sRmFE1avdbUOnIIKekJkHhvqKwoeTAbSy2LN5tPKgmKm4RXJufp0bvgWFRnhyV7GVs5ELGT7V5b
+ 3L8iY+ASVn6viCKSwOdMNPuZKlRG/NYQtnRlcResFxDXK2vJtg9rsFlTQg4pshAlZqiTJL71Kwg
+ +oiNQfhCSGIpI3VK9V1Zt5u/rXvlhxuzffA7MvKLXnvyzcNe3CaYyWJGEYozBVc67t1HHS6wmiX
+ 8mqE1gJCPxXnPnEQiHr+/r/ZUH/Y9k4tuwUYYTSSzf3RO52bEJ7GsyX/t9GPJQ6N5bilXkKvdxp
+ X9hq2UK78Eq7tlZOHgwKVnzkbZ7ZYlD3i6AT7ulJ1rDfpZLNwfEnmn14Pqks+ljoETki9QvY+jO
+ I+xBdSX34r+Ghd5myEVZhOa4QodgLNMUMX2Gl8bLnBsBQO+/RFMae1h53XZHSf85nuY1D592rfz
+ 7aqHLlkPnMf3ye409kc0G8snrbTewHKyUrQtQjTGgjmHG6vBp4PTE/c6S2iAnJ186QNNjK/EY22
+ oYBb0x2ngTuyTDw==
 X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
  fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b240558 cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b24055a cx=c_pps
+ a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=gEfo2CItAAAA:8
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=S4IR1ZvLYy77qMVlJDIA:9 a=QEXdDO2ut3YA:10
- a=TD8TdBvy0hsOASGTdmB-:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-ORIG-GUID: lcAJ_HNKrNp0xidIhnWwCTOg0tQ_xnIE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MyBTYWx0ZWRfXzlPSwIOfHoGt
- 4Nt9/jg3CZG9e2Fy24ZjWkG3+jbIlvZXSZj17n+2V5CP8PlaHfWa3YiP3JL7cfiwwHkIxozgun1
- 15RvC32letILZrEkumYsRkX27VX+2gA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MyBTYWx0ZWRfX40oTPXt5myhK
- WsHKYJ138xotUn+yUy/NEg1WLdp5m32qY0A0uW2fABt/dLy/b8w+J+Sc3wWgMbq/LR+2J8QHE+8
- 3o10D5jy+aWTueT295SxYrBFKubyupgEkolgmwUuZUhWqT4MqPbRYpzeB57oWc2DJ1znhGtc/Op
- JbUqHOqlibbf0hg3A2C82azAoaEepa7BBUD5sF15Cz2oIPTBLTPTZtfFdqtRper62Vk+AaN9TUn
- v9DYqyHLtxaQjSedoaWbFtBoFq/HGkzMWwe24PG6fwE3aT9NdOXd+6y5OKuMkIyT+yyVU/nM1CS
- nuaUWm894XphLYZn5+3dt7LiQT01c9/gItWptsjvTH2FidbkHbkpspJOpMe5K4krRpWjj6HQc6Q
- 2rHd52SxDZGj4v552KSCwRY8t2ZaQikfL9oMGsPBmryIufRbh+NRxQncUkKUi6in+Ny54Tfm3Po
- /ND6hWItBtGrGeeFF3Q==
-X-Proofpoint-GUID: lcAJ_HNKrNp0xidIhnWwCTOg0tQ_xnIE
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
+ a=MXwgvnHSuwOWubJWUGIA:9 a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22
+X-Proofpoint-ORIG-GUID: qey4f6tB2HRKE3YrkkUGwZjNbW32A2Nl
+X-Proofpoint-GUID: qey4f6tB2HRKE3YrkkUGwZjNbW32A2Nl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MyBTYWx0ZWRfXwliVzUrNwaRF
+ ou/4vhn4YBUZrPca882UIIFjOB6C3Nvd768uEClWPcSBIJ2FbhcU+HHInYQohDIEgwFj2yzBMl5
+ /argIDBoHVACnICBQewmY6fMELYnRUdm/P9IWN/aqjAoMbkxQX7lg2Anh8gfjdD9I/yzsf6dCH1
+ xkaaHzzEKU+02H0gA99wirleUu40Ausn5HO7g8mSDe0Y4+oUps/nmhy2VXWwAxVkt717jDXvIW7
+ Z1reLfATOYcCs0JF/ihWwKUijDXEYS/SC5nusaCmsSWhriSYiyRarKql2zE0zGitYTm6ijZhczF
+ TQ1tl6EtV8blOU4TWzLrMJsLEbjKBWvoQpkyFoN2kvRr7a53ocTOykGt6roLKPG7kLkzc5IpEQ9
+ Rs3fBTH3TnFeNj4cQiuJaIWVc17AsIoSxshUHxXp2W4tA/ORnmgDtmPZEBOzbeIPcE+WydUpWkN
+ mCj5tX1ovNPhoOtnvyQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MyBTYWx0ZWRfXwDEEkH9bPfZS
+ FA/uxQGRC3FuoqvDmIkVOZIOy8yL9RMpg55dYSCMvVyJUMK11dvzFScKRGgILd/YY+sSGY3SUo5
+ dbyxNhYEgt5DSbVp5UyWjlVEvzm1C0I=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015 phishscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612170063
 
-The South-East module of the Global Clock Controller on Qualcomm Seca
-provides the EMAC, GP and TSCSS clocks, power domains and resets. Add a
-devicetree binding describing it.
+Add the driver for the South-East module of the Global Clock Controller
+on the Qualcomm Seca SoC. It is similar to the Nord one, but it has no
+QUPv3 wrappers and no I2C slave clocks and its PLL vote register is at a
+different offset.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- .../devicetree/bindings/clock/qcom,seca-segcc.yaml | 57 ++++++++++++++++++
- include/dt-bindings/clock/qcom,seca-segcc.h        | 68 ++++++++++++++++++++++
- 2 files changed, 125 insertions(+)
+ drivers/clk/qcom/Kconfig      |    2 +-
+ drivers/clk/qcom/Makefile     |    2 +-
+ drivers/clk/qcom/segcc-seca.c | 1007 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 1009 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,seca-segcc.yaml b/Documentation/devicetree/bindings/clock/qcom,seca-segcc.yaml
+diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+index 677e0edccda2b..266c77e180a65 100644
+--- a/drivers/clk/qcom/Kconfig
++++ b/drivers/clk/qcom/Kconfig
+@@ -349,7 +349,7 @@ config CLK_SECA_GCC
+ 	  Support for the global clock controller on Seca devices.
+ 	  Say Y if you want to use peripheral devices such as UART, SPI, I2C,
+ 	  USB, SD/UFS, PCIe etc. The clock controller is a combination of
+-	  NE_GCC and NW_GCC.
++	  SE_GCC, NE_GCC and NW_GCC.
+ 
+ config CLK_SECA_TCSRCC
+ 	tristate "Seca TCSR Clock Controller"
+diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
+index c20a9817974b2..2a1458b659740 100644
+--- a/drivers/clk/qcom/Makefile
++++ b/drivers/clk/qcom/Makefile
+@@ -57,7 +57,7 @@ obj-$(CONFIG_CLK_NORD_GCC) += gcc-nord.o negcc-nord.o nwgcc-nord.o segcc-nord.o
+ obj-$(CONFIG_CLK_NORD_GPUCC) += gpucc-nord.o gpu2cc-nord.o
+ obj-$(CONFIG_CLK_NORD_TCSRCC) += tcsrcc-nord.o
+ obj-$(CONFIG_CLK_NORD_VIDEOCC) += videocc-glymur.o
+-obj-$(CONFIG_CLK_SECA_GCC) += negcc-seca.o nwgcc-seca.o
++obj-$(CONFIG_CLK_SECA_GCC) += negcc-seca.o nwgcc-seca.o segcc-seca.o
+ obj-$(CONFIG_CLK_SECA_TCSRCC) += tcsrcc-seca.o
+ obj-$(CONFIG_CLK_SHIKRA_AUDIOCORECC) += audiocorecc-shikra.o
+ obj-$(CONFIG_CLK_SHIKRA_GCC) += gcc-shikra.o
+diff --git a/drivers/clk/qcom/segcc-seca.c b/drivers/clk/qcom/segcc-seca.c
 new file mode 100644
-index 0000000000000..37ce4fdbeb4db
+index 0000000000000..87fd650e099c4
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/qcom,seca-segcc.yaml
-@@ -0,0 +1,57 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/qcom,seca-segcc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: South East Global Clock & Reset Controller on Qualcomm Seca SoC
-+
-+maintainers:
-+  - Bartosz Golaszewski <brgl@kernel.org>
-+
-+description: |
-+  Qualcomm South East Global Clock Control (SE) module provides the clocks,
-+  resets and power domains on Seca SoC.
-+
-+  See also: include/dt-bindings/clock/qcom,seca-segcc.h
-+
-+properties:
-+  compatible:
-+    const: qcom,seca-segcc
-+
-+  clocks:
-+    items:
-+      - description: Board XO source
-+      - description: Sleep clock source
-+
-+  power-domains:
-+    items:
-+      - description: CX power domain
-+
-+required:
-+  - compatible
-+  - clocks
-+  - power-domains
-+  - '#power-domain-cells'
-+
-+allOf:
-+  - $ref: qcom,gcc.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,rpmh.h>
-+    #include <dt-bindings/power/qcom,rpmhpd.h>
-+    clock-controller@8a00000 {
-+      compatible = "qcom,seca-segcc";
-+      reg = <0x08a00000 0xf4200>;
-+      clocks = <&rpmhcc RPMH_CXO_CLK>,
-+               <&sleep_clk>;
-+      power-domains = <&rpmhpd RPMHPD_CX>;
-+      #clock-cells = <1>;
-+      #reset-cells = <1>;
-+      #power-domain-cells = <1>;
-+    };
-+
-+...
-diff --git a/include/dt-bindings/clock/qcom,seca-segcc.h b/include/dt-bindings/clock/qcom,seca-segcc.h
-new file mode 100644
-index 0000000000000..fd796dfb23363
---- /dev/null
-+++ b/include/dt-bindings/clock/qcom,seca-segcc.h
-@@ -0,0 +1,68 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++++ b/drivers/clk/qcom/segcc-seca.c
+@@ -0,0 +1,1007 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#ifndef _DT_BINDINGS_CLK_QCOM_SE_GCC_SECA_H
-+#define _DT_BINDINGS_CLK_QCOM_SE_GCC_SECA_H
++#include <linux/clk-provider.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
 +
-+/* SE_GCC clocks */
-+#define SE_GCC_EEE_EMAC0_CLK					0
-+#define SE_GCC_EEE_EMAC0_CLK_SRC				1
-+#define SE_GCC_EEE_EMAC1_CLK					2
-+#define SE_GCC_EEE_EMAC1_CLK_SRC				3
-+#define SE_GCC_EMAC0_AXI_CLK					4
-+#define SE_GCC_EMAC0_CC_SGMIIPHY_RX_CLK				5
-+#define SE_GCC_EMAC0_CC_SGMIIPHY_TX_CLK				6
-+#define SE_GCC_EMAC0_PHY_AUX_CLK				7
-+#define SE_GCC_EMAC0_PHY_AUX_CLK_SRC				8
-+#define SE_GCC_EMAC0_PTP_CLK					9
-+#define SE_GCC_EMAC0_PTP_CLK_SRC				10
-+#define SE_GCC_EMAC0_RGMII_CLK					11
-+#define SE_GCC_EMAC0_RGMII_CLK_SRC				12
-+#define SE_GCC_EMAC0_RPCS_RX_CLK				13
-+#define SE_GCC_EMAC0_RPCS_TX_CLK				14
-+#define SE_GCC_EMAC0_XGXS_RX_CLK				15
-+#define SE_GCC_EMAC0_XGXS_TX_CLK				16
-+#define SE_GCC_EMAC1_AXI_CLK					17
-+#define SE_GCC_EMAC1_CC_SGMIIPHY_RX_CLK				18
-+#define SE_GCC_EMAC1_CC_SGMIIPHY_TX_CLK				19
-+#define SE_GCC_EMAC1_PHY_AUX_CLK				20
-+#define SE_GCC_EMAC1_PHY_AUX_CLK_SRC				21
-+#define SE_GCC_EMAC1_PTP_CLK					22
-+#define SE_GCC_EMAC1_PTP_CLK_SRC				23
-+#define SE_GCC_EMAC1_RGMII_CLK					24
-+#define SE_GCC_EMAC1_RGMII_CLK_SRC				25
-+#define SE_GCC_EMAC1_RPCS_RX_CLK				26
-+#define SE_GCC_EMAC1_RPCS_TX_CLK				27
-+#define SE_GCC_EMAC1_XGXS_RX_CLK				28
-+#define SE_GCC_EMAC1_XGXS_TX_CLK				29
-+#define SE_GCC_FRQ_MEASURE_REF_CLK				30
-+#define SE_GCC_GP1_CLK						31
-+#define SE_GCC_GP1_CLK_SRC					32
-+#define SE_GCC_GP2_CLK						33
-+#define SE_GCC_GP2_CLK_SRC					34
-+#define SE_GCC_GPLL0						35
-+#define SE_GCC_GPLL0_OUT_EVEN					36
-+#define SE_GCC_GPLL2						37
-+#define SE_GCC_GPLL4						38
-+#define SE_GCC_GPLL5						39
-+#define SE_GCC_MMU_2_TCU_VOTE_CLK				40
-+#define SE_GCC_EMAC0_CNOC_APB_CLK				41
-+#define SE_GCC_EMAC1_CNOC_APB_CLK				42
-+#define SE_GCC_GPLL1						43
-+#define SE_GCC_TSCSS_AHB_CLK					44
-+#define SE_GCC_TSCSS_CLK_SRC					45
-+#define SE_GCC_TSCSS_CNTR_CLK					46
-+#define SE_GCC_TSCSS_ETU_CLK					47
++#include <dt-bindings/clock/qcom,seca-segcc.h>
 +
-+/* SE_GCC power domains */
-+#define SE_GCC_EMAC0_GDSC					0
-+#define SE_GCC_EMAC1_GDSC					1
++#include "clk-alpha-pll.h"
++#include "clk-branch.h"
++#include "clk-rcg.h"
++#include "clk-regmap.h"
++#include "common.h"
++#include "gdsc.h"
++#include "reset.h"
 +
-+/* SE_GCC resets */
-+#define SE_GCC_EMAC0_BCR					0
-+#define SE_GCC_EMAC1_BCR					1
-+#define SE_GCC_TSCSS_BCR					2
++enum {
++	DT_BI_TCXO,
++	DT_SLEEP_CLK,
++};
 +
-+#endif
++enum {
++	P_BI_TCXO,
++	P_SE_GCC_GPLL0_OUT_EVEN,
++	P_SE_GCC_GPLL0_OUT_MAIN,
++	P_SE_GCC_GPLL1_OUT_MAIN,
++	P_SE_GCC_GPLL2_OUT_MAIN,
++	P_SE_GCC_GPLL4_OUT_MAIN,
++	P_SE_GCC_GPLL5_OUT_MAIN,
++	P_SLEEP_CLK,
++};
++
++static struct clk_alpha_pll se_gcc_gpll0 = {
++	.offset = 0x0,
++	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
++	.clkr = {
++		.enable_reg = 0x57008,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_gpll0",
++			.parent_data = &(const struct clk_parent_data) {
++				.index = DT_BI_TCXO,
++			},
++			.num_parents = 1,
++			.ops = &clk_alpha_pll_fixed_lucid_ole_ops,
++		},
++	},
++};
++
++static const struct clk_div_table post_div_table_se_gcc_gpll0_out_even[] = {
++	{ 0x1, 2 },
++	{ }
++};
++
++static struct clk_alpha_pll_postdiv se_gcc_gpll0_out_even = {
++	.offset = 0x0,
++	.post_div_shift = 10,
++	.post_div_table = post_div_table_se_gcc_gpll0_out_even,
++	.num_post_div = ARRAY_SIZE(post_div_table_se_gcc_gpll0_out_even),
++	.width = 4,
++	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_gpll0_out_even",
++		.parent_hws = (const struct clk_hw*[]) {
++			&se_gcc_gpll0.clkr.hw,
++		},
++		.num_parents = 1,
++		.ops = &clk_alpha_pll_postdiv_lucid_ole_ops,
++	},
++};
++
++static struct clk_alpha_pll se_gcc_gpll1 = {
++	.offset = 0x1000,
++	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
++	.clkr = {
++		.enable_reg = 0x57008,
++		.enable_mask = BIT(1),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_gpll1",
++			.parent_data = &(const struct clk_parent_data) {
++				.index = DT_BI_TCXO,
++			},
++			.num_parents = 1,
++			.ops = &clk_alpha_pll_fixed_lucid_ole_ops,
++		},
++	},
++};
++
++static struct clk_alpha_pll se_gcc_gpll2 = {
++	.offset = 0x2000,
++	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
++	.clkr = {
++		.enable_reg = 0x57008,
++		.enable_mask = BIT(2),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_gpll2",
++			.parent_data = &(const struct clk_parent_data) {
++				.index = DT_BI_TCXO,
++			},
++			.num_parents = 1,
++			.ops = &clk_alpha_pll_fixed_lucid_ole_ops,
++		},
++	},
++};
++
++static struct clk_alpha_pll se_gcc_gpll4 = {
++	.offset = 0x4000,
++	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
++	.clkr = {
++		.enable_reg = 0x57008,
++		.enable_mask = BIT(4),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_gpll4",
++			.parent_data = &(const struct clk_parent_data) {
++				.index = DT_BI_TCXO,
++			},
++			.num_parents = 1,
++			.ops = &clk_alpha_pll_fixed_lucid_ole_ops,
++		},
++	},
++};
++
++static struct clk_alpha_pll se_gcc_gpll5 = {
++	.offset = 0x5000,
++	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
++	.clkr = {
++		.enable_reg = 0x57008,
++		.enable_mask = BIT(5),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_gpll5",
++			.parent_data = &(const struct clk_parent_data) {
++				.index = DT_BI_TCXO,
++			},
++			.num_parents = 1,
++			.ops = &clk_alpha_pll_fixed_lucid_ole_ops,
++		},
++	},
++};
++
++static const struct parent_map se_gcc_parent_map_0[] = {
++	{ P_BI_TCXO, 0 },
++	{ P_SE_GCC_GPLL0_OUT_MAIN, 1 },
++	{ P_SLEEP_CLK, 5 },
++};
++
++static const struct clk_parent_data se_gcc_parent_data_0[] = {
++	{ .index = DT_BI_TCXO },
++	{ .hw = &se_gcc_gpll0.clkr.hw },
++	{ .index = DT_SLEEP_CLK },
++};
++
++static const struct parent_map se_gcc_parent_map_1[] = {
++	{ P_BI_TCXO, 0 },
++	{ P_SE_GCC_GPLL0_OUT_MAIN, 1 },
++	{ P_SE_GCC_GPLL5_OUT_MAIN, 3 },
++	{ P_SE_GCC_GPLL4_OUT_MAIN, 5 },
++	{ P_SE_GCC_GPLL2_OUT_MAIN, 6 },
++};
++
++static const struct clk_parent_data se_gcc_parent_data_1[] = {
++	{ .index = DT_BI_TCXO },
++	{ .hw = &se_gcc_gpll0.clkr.hw },
++	{ .hw = &se_gcc_gpll5.clkr.hw },
++	{ .hw = &se_gcc_gpll4.clkr.hw },
++	{ .hw = &se_gcc_gpll2.clkr.hw },
++};
++
++static const struct parent_map se_gcc_parent_map_2[] = {
++	{ P_BI_TCXO, 0 },
++	{ P_SE_GCC_GPLL0_OUT_MAIN, 1 },
++	{ P_SE_GCC_GPLL0_OUT_EVEN, 2 },
++	{ P_SLEEP_CLK, 5 },
++};
++
++static const struct clk_parent_data se_gcc_parent_data_2[] = {
++	{ .index = DT_BI_TCXO },
++	{ .hw = &se_gcc_gpll0.clkr.hw },
++	{ .hw = &se_gcc_gpll0_out_even.clkr.hw },
++	{ .index = DT_SLEEP_CLK },
++};
++
++static const struct parent_map se_gcc_parent_map_3[] = {
++	{ P_BI_TCXO, 0 },
++	{ P_SE_GCC_GPLL0_OUT_MAIN, 1 },
++	{ P_SE_GCC_GPLL5_OUT_MAIN, 3 },
++	{ P_SE_GCC_GPLL1_OUT_MAIN, 4 },
++};
++
++static const struct clk_parent_data se_gcc_parent_data_3[] = {
++	{ .index = DT_BI_TCXO },
++	{ .hw = &se_gcc_gpll0.clkr.hw },
++	{ .hw = &se_gcc_gpll5.clkr.hw },
++	{ .hw = &se_gcc_gpll1.clkr.hw },
++};
++
++static const struct freq_tbl ftbl_se_gcc_eee_emac0_clk_src[] = {
++	F(66666667, P_SE_GCC_GPLL0_OUT_MAIN, 9, 0, 0),
++	F(100000000, P_SE_GCC_GPLL0_OUT_MAIN, 6, 0, 0),
++	{ }
++};
++
++static struct clk_rcg2 se_gcc_eee_emac0_clk_src = {
++	.cmd_rcgr = 0x240b8,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_0,
++	.freq_tbl = ftbl_se_gcc_eee_emac0_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_eee_emac0_clk_src",
++		.parent_data = se_gcc_parent_data_0,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_0),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static struct clk_rcg2 se_gcc_eee_emac1_clk_src = {
++	.cmd_rcgr = 0x250b8,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_0,
++	.freq_tbl = ftbl_se_gcc_eee_emac0_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_eee_emac1_clk_src",
++		.parent_data = se_gcc_parent_data_0,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_0),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static const struct freq_tbl ftbl_se_gcc_emac0_phy_aux_clk_src[] = {
++	F(19200000, P_BI_TCXO, 1, 0, 0),
++	{ }
++};
++
++static struct clk_rcg2 se_gcc_emac0_phy_aux_clk_src = {
++	.cmd_rcgr = 0x24030,
++	.mnd_width = 0,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_0,
++	.freq_tbl = ftbl_se_gcc_emac0_phy_aux_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_emac0_phy_aux_clk_src",
++		.parent_data = se_gcc_parent_data_0,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_0),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static const struct freq_tbl ftbl_se_gcc_emac0_ptp_clk_src[] = {
++	F(150000000, P_SE_GCC_GPLL0_OUT_MAIN, 4, 0, 0),
++	F(250000000, P_SE_GCC_GPLL5_OUT_MAIN, 4, 0, 0),
++	{ }
++};
++
++static struct clk_rcg2 se_gcc_emac0_ptp_clk_src = {
++	.cmd_rcgr = 0x24084,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_1,
++	.freq_tbl = ftbl_se_gcc_emac0_ptp_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_emac0_ptp_clk_src",
++		.parent_data = se_gcc_parent_data_1,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_1),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static const struct freq_tbl ftbl_se_gcc_emac0_rgmii_clk_src[] = {
++	F(75000000, P_SE_GCC_GPLL0_OUT_MAIN, 8, 0, 0),
++	F(120000000, P_SE_GCC_GPLL0_OUT_MAIN, 5, 0, 0),
++	F(250000000, P_SE_GCC_GPLL5_OUT_MAIN, 4, 0, 0),
++	{ }
++};
++
++static struct clk_rcg2 se_gcc_emac0_rgmii_clk_src = {
++	.cmd_rcgr = 0x2406c,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_1,
++	.freq_tbl = ftbl_se_gcc_emac0_rgmii_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_emac0_rgmii_clk_src",
++		.parent_data = se_gcc_parent_data_1,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_1),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static struct clk_rcg2 se_gcc_emac1_phy_aux_clk_src = {
++	.cmd_rcgr = 0x25030,
++	.mnd_width = 0,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_0,
++	.freq_tbl = ftbl_se_gcc_emac0_phy_aux_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_emac1_phy_aux_clk_src",
++		.parent_data = se_gcc_parent_data_0,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_0),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static struct clk_rcg2 se_gcc_emac1_ptp_clk_src = {
++	.cmd_rcgr = 0x25084,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_1,
++	.freq_tbl = ftbl_se_gcc_emac0_ptp_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_emac1_ptp_clk_src",
++		.parent_data = se_gcc_parent_data_1,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_1),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static struct clk_rcg2 se_gcc_emac1_rgmii_clk_src = {
++	.cmd_rcgr = 0x2506c,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_1,
++	.freq_tbl = ftbl_se_gcc_emac0_rgmii_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_emac1_rgmii_clk_src",
++		.parent_data = se_gcc_parent_data_1,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_1),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static const struct freq_tbl ftbl_se_gcc_gp1_clk_src[] = {
++	F(66666667, P_SE_GCC_GPLL0_OUT_MAIN, 9, 0, 0),
++	F(100000000, P_SE_GCC_GPLL0_OUT_MAIN, 6, 0, 0),
++	F(200000000, P_SE_GCC_GPLL0_OUT_MAIN, 3, 0, 0),
++	{ }
++};
++
++static struct clk_rcg2 se_gcc_gp1_clk_src = {
++	.cmd_rcgr = 0x19004,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_2,
++	.freq_tbl = ftbl_se_gcc_gp1_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_gp1_clk_src",
++		.parent_data = se_gcc_parent_data_2,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_2),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static struct clk_rcg2 se_gcc_gp2_clk_src = {
++	.cmd_rcgr = 0x1a004,
++	.mnd_width = 16,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_2,
++	.freq_tbl = ftbl_se_gcc_gp1_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_gp2_clk_src",
++		.parent_data = se_gcc_parent_data_2,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_2),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static struct clk_rcg2 se_gcc_tscss_clk_src = {
++	.cmd_rcgr = 0x2a010,
++	.mnd_width = 0,
++	.hid_width = 5,
++	.parent_map = se_gcc_parent_map_3,
++	.freq_tbl = ftbl_se_gcc_emac0_ptp_clk_src,
++	.hw_clk_ctrl = true,
++	.clkr.hw.init = &(const struct clk_init_data) {
++		.name = "se_gcc_tscss_clk_src",
++		.parent_data = se_gcc_parent_data_3,
++		.num_parents = ARRAY_SIZE(se_gcc_parent_data_3),
++		.flags = CLK_SET_RATE_PARENT,
++		.ops = &clk_rcg2_shared_ops,
++	},
++};
++
++static struct clk_branch se_gcc_eee_emac0_clk = {
++	.halt_reg = 0x240b4,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x240b4,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_eee_emac0_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_eee_emac0_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_eee_emac1_clk = {
++	.halt_reg = 0x250b4,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x250b4,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_eee_emac1_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_eee_emac1_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_axi_clk = {
++	.halt_reg = 0x2401c,
++	.halt_check = BRANCH_HALT_VOTED,
++	.hwcg_reg = 0x2401c,
++	.hwcg_bit = 1,
++	.clkr = {
++		.enable_reg = 0x2401c,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_axi_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_cc_sgmiiphy_rx_clk = {
++	.halt_reg = 0x24064,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x24064,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_cc_sgmiiphy_rx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_cc_sgmiiphy_tx_clk = {
++	.halt_reg = 0x2405c,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x2405c,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_cc_sgmiiphy_tx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_cnoc_apb_clk = {
++	.halt_reg = 0x24018,
++	.halt_check = BRANCH_HALT_VOTED,
++	.hwcg_reg = 0x24018,
++	.hwcg_bit = 1,
++	.clkr = {
++		.enable_reg = 0x24018,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_cnoc_apb_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_phy_aux_clk = {
++	.halt_reg = 0x2402c,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x2402c,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_phy_aux_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_emac0_phy_aux_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_ptp_clk = {
++	.halt_reg = 0x24048,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x24048,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_ptp_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_emac0_ptp_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_rgmii_clk = {
++	.halt_reg = 0x24058,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x24058,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_rgmii_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_emac0_rgmii_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_rpcs_rx_clk = {
++	.halt_reg = 0x240a8,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x240a8,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_rpcs_rx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_rpcs_tx_clk = {
++	.halt_reg = 0x240a4,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x240a4,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_rpcs_tx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_xgxs_rx_clk = {
++	.halt_reg = 0x240b0,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x240b0,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_xgxs_rx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac0_xgxs_tx_clk = {
++	.halt_reg = 0x240ac,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x240ac,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac0_xgxs_tx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_axi_clk = {
++	.halt_reg = 0x2501c,
++	.halt_check = BRANCH_HALT_VOTED,
++	.hwcg_reg = 0x2501c,
++	.hwcg_bit = 1,
++	.clkr = {
++		.enable_reg = 0x2501c,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_axi_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_cc_sgmiiphy_rx_clk = {
++	.halt_reg = 0x25064,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x25064,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_cc_sgmiiphy_rx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_cc_sgmiiphy_tx_clk = {
++	.halt_reg = 0x2505c,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x2505c,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_cc_sgmiiphy_tx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_cnoc_apb_clk = {
++	.halt_reg = 0x25018,
++	.halt_check = BRANCH_HALT_VOTED,
++	.hwcg_reg = 0x25018,
++	.hwcg_bit = 1,
++	.clkr = {
++		.enable_reg = 0x25018,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_cnoc_apb_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_phy_aux_clk = {
++	.halt_reg = 0x2502c,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x2502c,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_phy_aux_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_emac1_phy_aux_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_ptp_clk = {
++	.halt_reg = 0x25048,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x25048,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_ptp_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_emac1_ptp_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_rgmii_clk = {
++	.halt_reg = 0x25058,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x25058,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_rgmii_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_emac1_rgmii_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_rpcs_rx_clk = {
++	.halt_reg = 0x250a8,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x250a8,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_rpcs_rx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_rpcs_tx_clk = {
++	.halt_reg = 0x250a4,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x250a4,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_rpcs_tx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_xgxs_rx_clk = {
++	.halt_reg = 0x250b0,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x250b0,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_xgxs_rx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_emac1_xgxs_tx_clk = {
++	.halt_reg = 0x250ac,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x250ac,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_emac1_xgxs_tx_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_frq_measure_ref_clk = {
++	.halt_reg = 0x18008,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x18008,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_frq_measure_ref_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_gp1_clk = {
++	.halt_reg = 0x19000,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x19000,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_gp1_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_gp1_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_gp2_clk = {
++	.halt_reg = 0x1a000,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x1a000,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_gp2_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_gp2_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_mmu_2_tcu_vote_clk = {
++	.halt_reg = 0x57040,
++	.halt_check = BRANCH_HALT_VOTED,
++	.clkr = {
++		.enable_reg = 0x57040,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_mmu_2_tcu_vote_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_tscss_ahb_clk = {
++	.halt_reg = 0x2a00c,
++	.halt_check = BRANCH_HALT_VOTED,
++	.hwcg_reg = 0x2a00c,
++	.hwcg_bit = 1,
++	.clkr = {
++		.enable_reg = 0x2a00c,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_tscss_ahb_clk",
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_tscss_cntr_clk = {
++	.halt_reg = 0x2a008,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x2a008,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_tscss_cntr_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_tscss_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct clk_branch se_gcc_tscss_etu_clk = {
++	.halt_reg = 0x2a004,
++	.halt_check = BRANCH_HALT,
++	.clkr = {
++		.enable_reg = 0x2a004,
++		.enable_mask = BIT(0),
++		.hw.init = &(const struct clk_init_data) {
++			.name = "se_gcc_tscss_etu_clk",
++			.parent_hws = (const struct clk_hw*[]) {
++				&se_gcc_tscss_clk_src.clkr.hw,
++			},
++			.num_parents = 1,
++			.flags = CLK_SET_RATE_PARENT,
++			.ops = &clk_branch2_ops,
++		},
++	},
++};
++
++static struct gdsc se_gcc_emac0_gdsc = {
++	.gdscr = 0x24004,
++	.en_rest_wait_val = 0x2,
++	.en_few_wait_val = 0x2,
++	.clk_dis_wait_val = 0xf,
++	.pd = {
++		.name = "se_gcc_emac0_gdsc",
++	},
++	.pwrsts = PWRSTS_OFF_ON,
++	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
++};
++
++static struct gdsc se_gcc_emac1_gdsc = {
++	.gdscr = 0x25004,
++	.en_rest_wait_val = 0x2,
++	.en_few_wait_val = 0x2,
++	.clk_dis_wait_val = 0xf,
++	.pd = {
++		.name = "se_gcc_emac1_gdsc",
++	},
++	.pwrsts = PWRSTS_OFF_ON,
++	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
++};
++
++static struct clk_regmap *se_gcc_seca_clocks[] = {
++	[SE_GCC_EEE_EMAC0_CLK] = &se_gcc_eee_emac0_clk.clkr,
++	[SE_GCC_EEE_EMAC0_CLK_SRC] = &se_gcc_eee_emac0_clk_src.clkr,
++	[SE_GCC_EEE_EMAC1_CLK] = &se_gcc_eee_emac1_clk.clkr,
++	[SE_GCC_EEE_EMAC1_CLK_SRC] = &se_gcc_eee_emac1_clk_src.clkr,
++	[SE_GCC_EMAC0_AXI_CLK] = &se_gcc_emac0_axi_clk.clkr,
++	[SE_GCC_EMAC0_CC_SGMIIPHY_RX_CLK] = &se_gcc_emac0_cc_sgmiiphy_rx_clk.clkr,
++	[SE_GCC_EMAC0_CC_SGMIIPHY_TX_CLK] = &se_gcc_emac0_cc_sgmiiphy_tx_clk.clkr,
++	[SE_GCC_EMAC0_CNOC_APB_CLK] = &se_gcc_emac0_cnoc_apb_clk.clkr,
++	[SE_GCC_EMAC0_PHY_AUX_CLK] = &se_gcc_emac0_phy_aux_clk.clkr,
++	[SE_GCC_EMAC0_PHY_AUX_CLK_SRC] = &se_gcc_emac0_phy_aux_clk_src.clkr,
++	[SE_GCC_EMAC0_PTP_CLK] = &se_gcc_emac0_ptp_clk.clkr,
++	[SE_GCC_EMAC0_PTP_CLK_SRC] = &se_gcc_emac0_ptp_clk_src.clkr,
++	[SE_GCC_EMAC0_RGMII_CLK] = &se_gcc_emac0_rgmii_clk.clkr,
++	[SE_GCC_EMAC0_RGMII_CLK_SRC] = &se_gcc_emac0_rgmii_clk_src.clkr,
++	[SE_GCC_EMAC0_RPCS_RX_CLK] = &se_gcc_emac0_rpcs_rx_clk.clkr,
++	[SE_GCC_EMAC0_RPCS_TX_CLK] = &se_gcc_emac0_rpcs_tx_clk.clkr,
++	[SE_GCC_EMAC0_XGXS_RX_CLK] = &se_gcc_emac0_xgxs_rx_clk.clkr,
++	[SE_GCC_EMAC0_XGXS_TX_CLK] = &se_gcc_emac0_xgxs_tx_clk.clkr,
++	[SE_GCC_EMAC1_AXI_CLK] = &se_gcc_emac1_axi_clk.clkr,
++	[SE_GCC_EMAC1_CC_SGMIIPHY_RX_CLK] = &se_gcc_emac1_cc_sgmiiphy_rx_clk.clkr,
++	[SE_GCC_EMAC1_CC_SGMIIPHY_TX_CLK] = &se_gcc_emac1_cc_sgmiiphy_tx_clk.clkr,
++	[SE_GCC_EMAC1_CNOC_APB_CLK] = &se_gcc_emac1_cnoc_apb_clk.clkr,
++	[SE_GCC_EMAC1_PHY_AUX_CLK] = &se_gcc_emac1_phy_aux_clk.clkr,
++	[SE_GCC_EMAC1_PHY_AUX_CLK_SRC] = &se_gcc_emac1_phy_aux_clk_src.clkr,
++	[SE_GCC_EMAC1_PTP_CLK] = &se_gcc_emac1_ptp_clk.clkr,
++	[SE_GCC_EMAC1_PTP_CLK_SRC] = &se_gcc_emac1_ptp_clk_src.clkr,
++	[SE_GCC_EMAC1_RGMII_CLK] = &se_gcc_emac1_rgmii_clk.clkr,
++	[SE_GCC_EMAC1_RGMII_CLK_SRC] = &se_gcc_emac1_rgmii_clk_src.clkr,
++	[SE_GCC_EMAC1_RPCS_RX_CLK] = &se_gcc_emac1_rpcs_rx_clk.clkr,
++	[SE_GCC_EMAC1_RPCS_TX_CLK] = &se_gcc_emac1_rpcs_tx_clk.clkr,
++	[SE_GCC_EMAC1_XGXS_RX_CLK] = &se_gcc_emac1_xgxs_rx_clk.clkr,
++	[SE_GCC_EMAC1_XGXS_TX_CLK] = &se_gcc_emac1_xgxs_tx_clk.clkr,
++	[SE_GCC_FRQ_MEASURE_REF_CLK] = &se_gcc_frq_measure_ref_clk.clkr,
++	[SE_GCC_GP1_CLK] = &se_gcc_gp1_clk.clkr,
++	[SE_GCC_GP1_CLK_SRC] = &se_gcc_gp1_clk_src.clkr,
++	[SE_GCC_GP2_CLK] = &se_gcc_gp2_clk.clkr,
++	[SE_GCC_GP2_CLK_SRC] = &se_gcc_gp2_clk_src.clkr,
++	[SE_GCC_GPLL0] = &se_gcc_gpll0.clkr,
++	[SE_GCC_GPLL0_OUT_EVEN] = &se_gcc_gpll0_out_even.clkr,
++	[SE_GCC_GPLL1] = &se_gcc_gpll1.clkr,
++	[SE_GCC_GPLL2] = &se_gcc_gpll2.clkr,
++	[SE_GCC_GPLL4] = &se_gcc_gpll4.clkr,
++	[SE_GCC_GPLL5] = &se_gcc_gpll5.clkr,
++	[SE_GCC_MMU_2_TCU_VOTE_CLK] = &se_gcc_mmu_2_tcu_vote_clk.clkr,
++	[SE_GCC_TSCSS_AHB_CLK] = &se_gcc_tscss_ahb_clk.clkr,
++	[SE_GCC_TSCSS_CLK_SRC] = &se_gcc_tscss_clk_src.clkr,
++	[SE_GCC_TSCSS_CNTR_CLK] = &se_gcc_tscss_cntr_clk.clkr,
++	[SE_GCC_TSCSS_ETU_CLK] = &se_gcc_tscss_etu_clk.clkr,
++};
++
++static struct gdsc *se_gcc_seca_gdscs[] = {
++	[SE_GCC_EMAC0_GDSC] = &se_gcc_emac0_gdsc,
++	[SE_GCC_EMAC1_GDSC] = &se_gcc_emac1_gdsc,
++};
++
++static const struct qcom_reset_map se_gcc_seca_resets[] = {
++	[SE_GCC_EMAC0_BCR] = { 0x24000 },
++	[SE_GCC_EMAC1_BCR] = { 0x25000 },
++	[SE_GCC_TSCSS_BCR] = { 0x2a000 },
++};
++
++static const struct regmap_config se_gcc_seca_regmap_config = {
++	.reg_bits = 32,
++	.reg_stride = 4,
++	.val_bits = 32,
++	.max_register = 0xf41f0,
++	.fast_io = true,
++};
++
++static const struct qcom_cc_desc se_gcc_seca_desc = {
++	.config = &se_gcc_seca_regmap_config,
++	.clks = se_gcc_seca_clocks,
++	.num_clks = ARRAY_SIZE(se_gcc_seca_clocks),
++	.resets = se_gcc_seca_resets,
++	.num_resets = ARRAY_SIZE(se_gcc_seca_resets),
++	.gdscs = se_gcc_seca_gdscs,
++	.num_gdscs = ARRAY_SIZE(se_gcc_seca_gdscs),
++	.use_rpm = true,
++};
++
++static const struct of_device_id se_gcc_seca_match_table[] = {
++	{ .compatible = "qcom,seca-segcc" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, se_gcc_seca_match_table);
++
++static int se_gcc_seca_probe(struct platform_device *pdev)
++{
++	return qcom_cc_probe(pdev, &se_gcc_seca_desc);
++}
++
++static struct platform_driver se_gcc_seca_driver = {
++	.probe = se_gcc_seca_probe,
++	.driver = {
++		.name = "segcc-seca",
++		.of_match_table = se_gcc_seca_match_table,
++	},
++};
++
++module_platform_driver(se_gcc_seca_driver);
++
++MODULE_DESCRIPTION("QTI SEGCC Seca driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.47.3
