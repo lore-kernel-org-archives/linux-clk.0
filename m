@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637161;
-	b=recSa5GJZnnTvvj1TCG/9wSFD3wT52mvNwTbjL38knnqOMQdsVN8fCFaN43rh5E8bJbD
-	 4z2NbNhK1e1gAwVa0+QO9MlhcnCs84m92UXzX47ytCq7qWUwNrZtWi1jlauQEQ2GdtpVR
-	 Cw5T2eWFyy3srN0fHo8BVTECxbEYd2IYODVb7dN0YpUEIFB6siQf0VEfwv0FzP0/BdnHO
-	 EKl0dMitB1B/2cz7M3MyV5bGAEMFDQfN3Iw5cYFNsRzkcRZfTIHAKbPDY0Y0DGq9QwvCt
-	 dO/h06H/D/XZYbH26OeT9RiFQVY3FJU5B1gXUjtMDq0QH7bezWvsU79aXzT8zZTiPYA==
+	t=1797637208;
+	b=Jv2vAZsfbXU1c0D6BzL/mWZxspNMiDLfYA/XbwTO2IKYIS/QhKaMjByZIGDW2CYfnAuX
+	 C0k4deI+UDFwAV4i+MNc20fjW3OgYfWYuk91t/GFFbSAu6yylI24FHsSk+VyOEeQUan+f
+	 kwp61YTNr+kencRh0IRb3lspS6nCwPOGfM5EkOa33JeVxiEc6pJ6yYkxinUh65vlzFkuJ
+	 FYUnEaHJgBl1tUFwdPEuskGi5XqC2fJgPuZtLCoRWot2xC7OLHb/JpzGKnVZMCxyA7qnX
+	 GgBReTZY5svRkxaD4PJPLjuz1Kg9d9WsIMyxH22OG7rT8tBTi36CCSvVaEYzkEv91VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637208;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KZnggtRv4YiLW38WwNEzZ30s3gQL2zYOqqvR5UroDDY=;
-	b=PBLLuvrb1r/0r+CnasIs86CFQaGUdt9AE5fWXXYBjH/ddoaphSTvOyS+9mjdE1eey7qa
-	 ND2CcqQnftse3O0wb9h5KcFxpSi4+1Cb9FGpWYuEbxqs54LpWFa+m+1d1z4Wm9h1X3jZ/
-	 Toak+wsMYVj37hjB8GU/L/j822pyIsTxyEg8xxYNeYE+y40NfM5t4R4+XBEf9PvFKejeh
-	 hqb80nMyk9Cmarf995L6U0EeNBUIzcEBTpgTmN9HQWUm3N0yckhA8186skS1/LK27tjVT
-	 Eb0CtGF/wUwZepqXGdBeBths6T5Ub1vBCoC8exj5iNNydwrN5dSAQOYkW5JFaEMsmIQ==
+	bh=O4cX8GJbCpipDpU+vgCihpyRl4Vnjiw0gpx/Xl5sHfs=;
+	b=1asHcd6BQ+b0lL8r/41zXItDL1McZ755HZ76ScRiGR6EQAn37UhPCLGzkpe2VoE43z55
+	 0blICO363RDI9nTyz23MhGSYHRG7XAiRpU5g+XIh01cCIcPSG8CwGxF1+YmyR2PT/Godx
+	 y5MWoRenjNWCFgXlHJqZmgk1vPyUuuGNMWmH+kq8ysWY0QFkHQmZEFlk4FmO7Hat2iylt
+	 i/GQUBx4WZKnaPQXOaQRjUXCDAusvutuyEO3Hg48XBfAvlhqZUt16qNh6m6nso/eQrg6t
+	 3KFoctTRbg9WJ+VwhdzmGjZnrPMpOT2mXKwVB9jm8tOAnHf14NqcIqlDxzeMJ5HF5yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC5uJjSl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brbpSdow;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F627606A32D;
-	Fri, 18 Dec 2026 23:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B535606A32D;
+	Fri, 18 Dec 2026 23:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC5uJjSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99C351F000D9;
-	Fri, 18 Dec 2026 23:39:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brbpSdow
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827151F000D9;
+	Fri, 18 Dec 2026 23:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637161;
-	bh=KZnggtRv4YiLW38WwNEzZ30s3gQL2zYOqqvR5UroDDY=;
+	s=k20260515; t=1797637207;
+	bh=O4cX8GJbCpipDpU+vgCihpyRl4Vnjiw0gpx/Xl5sHfs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OC5uJjSlKFj/tJsUX1qr2X6ccmmZBkzh7jlsYGRuZJAyidjrDVeoQnCYhFYKG+Ujx
-	 TiQzeucEA3FcmK2A6hA8eFfDtRC4+sx9DFjWbyd1PHuhIssXRB5TVcdsm0UkQKJ2Bh
-	 tpqjFZMaVu2TERC8oDvsig6RIFDcoMemMbgZc4Yew2KazSElZUSHNd6dGavWy3+UeH
-	 M3XdTSuWLQP+Q4qEaCShNNtjQ7b2d7XBjH+oQe/drd5TzwmsVVwM2FltQ+SuTU6hB4
-	 3MazgZmIqxxsmLie3HsTqB63A/T5pWJ8ZezBOxO67JbcRWcZzleOvseX64Dze+1/g+
-	 AP8urqjdTQYQQ==
-Message-ID: <sashiko-outbox-278817@kernel.org>
+	b=brbpSdowZ1y0FommUkazrDBfCI7aLaQfe0A0nnOf7wJVTHA4x3qSuDHihCwQhiieG
+	 ufS/KwFa/o7QvMbNHeRObxlMpGE04IcfDn8jUZTxKVcv/E0aqKuk3TkN3eXXg4n27t
+	 Ov8rMSpms9O2qucLv+4Ke+ioz9YFeWi/gMxhyfgXNmzY+KNuGoP8aC5ux2KuALMEar
+	 RzbLbudiIa0k67129oMKWNLQ4Vd1fhAdIa/XW5jtcY1RNt0JtA6DTLKyVvTX3PnG9s
+	 XlJ5oTZpfMK1sLgElEM3cA9+zumvpL+GKYpc2ERrAYQbH/qJMxLvYrcUkeYjZ5Tsrh
+	 tbJEAtmAO1Zig==
+Message-ID: <sashiko-outbox-278818@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 42/70] pmdomain: qcom: add the MSM8996 CPU CPR3
- driver
+Subject: Re: [PATCH v16 43/70] pmdomain: qcom: cpr3-cpu: run the CPU
+ clusters from their LDOs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-42-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-43-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-42-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-43-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,432 +61,405 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:39:20 +0000
+Date: Fri, 18 Dec 2026 23:40:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [Medium] pmdomain: qcom: cpr3_cpu_corner_quots() corrupts LowSVS/SVS
-  RO quotients
-- [Medium] pmdomain: qcom: cpr3_cpu_scale_vdd() skips stale APM/mem-acc
-  sync on equal uV
-- [Medium] pmdomain: qcom: cpr3_cpu_update() omits
-  cpr3_cpu_dynamic_floor() enforcement
-- [Medium] pmdomain: qcom: incomplete rollback on cpr3_cpu_scale_vdd()
-  failure
-- [Medium] pmdomain: qcom: dangling dom->consumer pointer without
-  detach_dev()
-- [Medium] pmdomain: qcom: unsynchronized suspend/resume state in
-  cpr3_cpu_update()
-- [Medium] pmdomain: qcom: IRQ retry storm and log flood on scaling
-  failure
-- [Medium] pmdomain: qcom: ignored TZ clock assert failure in
-  cpr3_cpu_switch_apm()
-- [Low] pmdomain: qcom: QCOM_CPR3_CPU selects PM_GENERIC_DOMAINS without
-  PM/OF deps
-- [Low] pmdomain: qcom: redundant cpr3_cpu_set_vdd() calls at threshold
-  voltages
+- [High] pmdomain: qcom: cpr3_cpu_scale_vdd() exceeds LDO max headroom
+  on ramp-up
+- [High] pmdomain: qcom: cpr3-cpu: cache parent rail voltage in
+  dom->ldo_uV
+- [High] pmdomain: qcom: cpr3-cpu: cpuhp UAF and leak on supplier unbind
+- [Medium] pmdomain: qcom: CPR3 closed loop does not exclude LDO-powered
+  clusters
+- [Medium] pmdomain: qcom: cpr3_cpu_ldo_update() returns 0 early on
+  enter failure
+- [Medium] pmdomain: qcom: cpr3_cpu_ldo_set_mode() assumes bypass
+  changed on 0 return
+- [Medium] pmdomain: qcom: cpr3_cpu_ldo_write() discards
+  regulator_set_voltage() errors
+- [Medium] pmdomain: qcom: cpr3-cpu: drop LDO exit errors in
+  cpr3_cpu_ldo_block()
+- [Medium] pmdomain: qcom: cpr3-cpu: leave CPU cleared in drv->online on
+  offline fail
+- [Medium] pmdomain: qcom: cpr3-cpu: skip LDO exit in cpr3_cpu_update()
+  when !valid
+- [Medium] pmdomain: qcom: cpr3-cpu: leak regulator bypass_count on
+  probe error
+- [Medium] pmdomain: qcom: cpr3-cpu: LDO step rounding violates
+  ldo_min_headroom_uV
 --
 
-commit 844f277e8930476d98ced50a88cabe1c006d6fd9
+commit 887fe01539af658a644c4d6907f937a5613f9450
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-pmdomain: qcom: add the MSM8996 CPU CPR3 driver
+pmdomain: qcom: cpr3-cpu: run the CPU clusters from their LDOs
 
-This commit adds the MSM8996 CPU CPR3 performance domain driver, managing
-the shared VDD_APCC rail across both CPU clusters and the CPU bus fabric
-with open-loop fuse interpolation, software closed-loop scaling, and APM
-and memory accelerator switching.
-
-> diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
-> index da1669f05725c..10d1fbf453224 100644
-> --- a/drivers/pmdomain/qcom/Kconfig
-> +++ b/drivers/pmdomain/qcom/Kconfig
-> @@ -39,6 +39,24 @@ config QCOM_CPR3_GFX
->  	  in step with it, and lowers it further in closed loop when the
->  	  controller clocks and interrupt are described.
-> =20
-> +config QCOM_CPR3_CPU
-> +	tristate "Qualcomm Core Power Reduction v3 (CPU) driver"
-> +	depends on ARCH_QCOM || COMPILE_TEST
-> +	depends on HAS_IOMEM
-> +	depends on QCOM_SMEM
-> +	default MSM_GCC_8996
-> +	select MFD_SYSCON
-> +	select PM_GENERIC_DOMAINS
-> +	select PM_GENERIC_DOMAINS_OF
-> +	select PM_OPP
-> +	select QCOM_CPR_COMMON
-
-[Severity: Low]
-Can QCOM_CPR3_CPU select PM_GENERIC_DOMAINS and PM_GENERIC_DOMAINS_OF witho=
-ut
-depending on PM and OF?
-
-Under COMPILE_TEST=3Dy with CONFIG_PM=3Dn, forcing PM_GENERIC_DOMAINS=3Dy t=
-riggers
-unmet dependency warnings and breaks the build in drivers/pmdomain/core.c,
-which accesses dev->power fields compiled out when CONFIG_PM is disabled.
-Adding "depends on PM && OF" (as QCOM_RPMPD does) avoids both.
+This commit adds support for powering MSM8996 CPU clusters from their
+dedicated LDOs when VDD_APCC is at or above the APM threshold and has
+enough headroom above a cluster's open-loop corner voltage.  It switches
+clusters back to the CPU rail before cluster collapse on CPU offline,
+system suspend, and shutdown.
 
 > diff --git a/drivers/pmdomain/qcom/cpr3-cpu.c b/drivers/pmdomain/qcom/cpr=
 3-cpu.c
-> new file mode 100644
-> index 0000000000000..2ad96e9e4b5de
-> --- /dev/null
+> index 2ad96e9e4b5de..af7799d58047f 100644
+> --- a/drivers/pmdomain/qcom/cpr3-cpu.c
 > +++ b/drivers/pmdomain/qcom/cpr3-cpu.c
-> @@ -0,0 +1,1663 @@
 
 [ ... ]
 
-> +static void cpr3_cpu_tz_clk(struct cpr3_cpu_drv *drv, unsigned long op)
+> @@ -338,15 +378,158 @@ static int cpr3_cpu_switch_apm(struct cpr3_cpu_drv=
+ *drv, bool apcc)
+
+[ ... ]
+
+> +static void cpr3_cpu_ldo_write(struct cpr3_cpu_drv *drv,
+> +			       struct cpr3_cpu_domain *dom, int uV)
 > +{
-> +	struct arm_smccc_res res;
+> +	int ret;
 > +
-> +	if (!drv->desc->tz_clk_ctrl)
+> +	if (uV =3D=3D dom->ldo_uV)
 > +		return;
 > +
-> +	arm_smccc_smc(QCOM_APCC_CLK_SMC, GENMASK(1, 0), op, 0, 0, 0, 0, 0,
-> +		      &res);
-> +	if (res.a0)
-> +		dev_err_ratelimited(drv->dev, "TZ clock request %lu failed: %ld\n",
-> +				    op, (long)res.a0);
+> +	ret =3D regulator_set_voltage(dom->ldo, uV, INT_MAX);
+> +	if (ret) {
+> +		dev_err_ratelimited(drv->dev, "%s: failed to set the LDO to %d uV: %d\=
+n",
+> +				    dom->pd.name, uV, ret);
+> +		return;
+> +	}
+> +
+> +	dom->ldo_uV =3D uV;
 > +}
 
-[ ... ]
-
-> +static int cpr3_cpu_switch_apm(struct cpr3_cpu_drv *drv, bool apcc)
-> +{
-> +	u32 sts;
-> +	int ret;
-> +
-> +	cpr3_cpu_tz_clk(drv, QCOM_APCC_CLK_ASSERT);
-> +
-> +	regmap_write(drv->apcc, APCC_APM_MODE,
-> +		     apcc ? APCC_APM_MODE_APCC : APCC_APM_MODE_MX);
-> +	ret =3D regmap_read_poll_timeout_atomic(drv->apcc, APCC_APM_CTL_STS, st=
-s,
-> +					      FIELD_GET(APCC_APM_CTL_STS_MASK, sts) =3D=3D
-> +					      (apcc ? APCC_APM_CTL_STS_APCC :
-> +						      APCC_APM_CTL_STS_MX),
-> +					      1, APCC_APM_SWITCH_TIMEOUT_US);
-> +
-> +	cpr3_cpu_tz_clk(drv, QCOM_APCC_CLK_DEASSERT);
-
 [Severity: Medium]
-Should cpr3_cpu_switch_apm() abort if QCOM_APCC_CLK_ASSERT fails?
+Should cpr3_cpu_ldo_write() propagate regulator_set_voltage() errors
+instead of returning void?
 
-cpr3_cpu_tz_clk() logs a non-zero res.a0 but returns void, so
-cpr3_cpu_switch_apm() proceeds to write APCC_APM_MODE without the CPU clocks
-parked and then sends an unpaired QCOM_APCC_CLK_DEASSERT.  Returning an err=
-or
-from cpr3_cpu_tz_clk() would let cpr3_cpu_switch_apm() bail out before
-touching the APM.
+If programming the LDO voltage fails, cpr3_cpu_ldo_enter() still switches
+the live cluster onto whatever voltage the LDO holds, cpr3_cpu_ldo_move()
+still flips APCC_MEM_ACC and reports success to cpufreq, and
+cpr3_cpu_ldo_exit() still closes BHS with mismatched voltage and memory
+accelerator settings.
 
 [ ... ]
 
-> +static int cpr3_cpu_scale_vdd(struct cpr3_cpu_drv *drv, int new_uV)
+> +static int cpr3_cpu_ldo_set_mode(struct cpr3_cpu_drv *drv,
+> +				 struct cpr3_cpu_domain *dom, bool ldo)
 > +{
-> +	const struct cpr3_cpu_desc *desc =3D drv->desc;
-> +	int acc =3D roundup(desc->mem_acc_threshold_uV, desc->vreg_step);
-> +	int apm =3D roundup(desc->apm_threshold_uV, desc->vreg_step);
-> +	int lo =3D min(new_uV, drv->last_uV), hi =3D max(new_uV, drv->last_uV);
-> +	bool up =3D new_uV > drv->last_uV;
-> +	unsigned int i;
 > +	int ret;
 > +
-> +	if (new_uV =3D=3D drv->last_uV)
-> +		return 0;
+> +	ret =3D regulator_allow_bypass(dom->ldo, !ldo);
+> +	if (ret) {
+> +		dev_err(drv->dev, "%s: failed to switch to %s: %d\n",
+> +			dom->pd.name, ldo ? "LDO" : "BHS", ret);
+> +		return ret;
+> +	}
+> +
+> +	dom->ldo_on =3D ldo;
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Does this early return skip syncing a stale APM or mem-acc state when
-new_uV already matches drv->last_uV?
+Does cpr3_cpu_ldo_set_mode() wrongly set dom->ldo_on =3D true when
+REGULATOR_CHANGE_BYPASS is not set?
 
-When stepping up to the APM threshold, cpr3_cpu_set_vdd() updates
-drv->last_uV before cpr3_cpu_switch_apm() runs.  If the APM switch times ou=
-t,
-drv->last_uV stays at the threshold while drv->apm_apcc remains false, and a
-later cpr3_cpu_scale_vdd() for that voltage returns 0 without retrying the
-switch, letting cpr3_cpu_update() re-arm the closed loop with mismatched APM
-state.
+regulator_allow_bypass() returns 0 without calling ops->set_bypass() when
+REGULATOR_CHANGE_BYPASS is absent, which kryo_ldo_probe() explicitly
+permits as a fallback that keeps the cluster on VDD_APCC.  Marking
+dom->ldo_on =3D true in that case causes cpr3_cpu_ldo_move() to program
+low-voltage APCC_MEM_ACC settings while the cluster is actually running on
+the CPU rail at 850 mV or higher, and cpr3_cpu_set_mem_acc() will skip
+updating that cluster's bits.
 
-> +	for (i =3D 0; i < 2; i++) {
-> +		bool acc_first =3D up =3D=3D (acc <=3D apm);
+> +/*
+> + * The LDO output starts from the rail minus the headroom, which is abov=
+e the
+> + * memory accelerator threshold, and the cluster memories keep the setti=
+ngs
+> + * of the rail until the output moves.
+> + */
+> +static int cpr3_cpu_ldo_enter(struct cpr3_cpu_drv *drv,
+> +			      struct cpr3_cpu_domain *dom, int rail_uV)
+> +{
+> +	const struct cpr3_cpu_ldo_desc *ldo =3D &drv->desc->ldo;
 > +
-> +		if (acc_first =3D=3D !i) {
-> +			if (!acc || drv->mem_acc_low =3D=3D (new_uV < acc))
-> +				continue;
+> +	dom->ldo_acc_low =3D drv->mem_acc_low;
+> +	cpr3_cpu_ldo_write(drv, dom, min(rail_uV - dom->desc->ldo_min_headroom_=
+uV,
+> +					 ldo->max_uV));
 > +
-> +			ret =3D cpr3_cpu_set_vdd(drv, clamp(acc, lo, hi));
-> +			if (ret)
-> +				return ret;
-> +			cpr3_cpu_set_mem_acc(drv, new_uV < acc);
-> +		} else {
-> +			if (!apm || drv->apm_apcc =3D=3D (new_uV >=3D apm))
-> +				continue;
-> +
-> +			ret =3D cpr3_cpu_set_vdd(drv, clamp(apm, lo, hi));
-> +			if (ret)
-> +				return ret;
-> +			ret =3D cpr3_cpu_switch_apm(drv, new_uV >=3D apm);
-> +			if (ret)
-> +				return ret;
+> +	return cpr3_cpu_ldo_set_mode(drv, dom, true);
+> +}
+
+[Severity: Medium]
+Can the upward rounding in cpr3_cpu_ldo_write() violate
+ldo_min_headroom_uV?
+
+cpr3_cpu_ldo_write() passes (uV, INT_MAX) to regulator_set_voltage(),
+which rounds every even 5000 uV target up onto the Kryo LDO grid
+(325285 + sel * 4466 uV) by up to 4465 uV.  In cpr3_cpu_ldo_enter() and
+cpr3_cpu_ldo_exit(), min(rail_uV - ldo_min_headroom_uV, ldo->max_uV) is an
+upper bound, so at rail_uV =3D 855000 uV the 705000 uV target rounds up to
+709361 uV and leaves only 145639 uV of headroom instead of 150000 uV.  The
+same rounding applies to the headroom check on c->open_uV in
+cpr3_cpu_ldo_update() and pushes an 890000 uV target to 892467 uV, above
+ldo->max_uV.
+
+[ ... ]
+
+> +		if (!dom->ldo_on) {
+> +			ret =3D cpr3_cpu_ldo_enter(drv, dom, now_uV);
+> +			if (ret) {
+> +				dom->ldo_failed =3D true;
+> +				return cpr3_cpu_ldo_exit(drv, dom, now_uV);
+> +			}
 > +		}
-> +	}
-> +
-> +	return cpr3_cpu_set_vdd(drv, new_uV);
-> +}
 
-[Severity: Low]
-Is the redundant cpr3_cpu_set_vdd() call at threshold voltages intentional?
+[Severity: Medium]
+Does returning cpr3_cpu_ldo_exit() on an enter failure abort the loop with
+0 and skip the remaining domains?
 
-When stepping up to acc or apm, clamp() equals new_uV, so the loop sets
-drv->last_uV =3D new_uV and the final cpr3_cpu_set_vdd(drv, new_uV) calls i=
-t a
-second time; stepping down from a threshold similarly passes drv->last_uV in
-the loop.  Because cpr3_cpu_set_vdd() has no uV =3D=3D drv->last_uV check, =
-each
-redundant call performs an uncached SPMI readback and a QCOM_APCC_CLK_TOGGLE
-SMC under drv->lock.
+When regulator_allow_bypass(dom->ldo, false) fails inside
+cpr3_cpu_ldo_enter(), regulator_allow_bypass() leaves regulator->bypass
+set to 1, so the follow-up regulator_allow_bypass(dom->ldo, true) in
+cpr3_cpu_ldo_exit() is a no-op that returns 0.  If domain 0 fails to enter
+LDO mode during a rail decrease or CPU offline, returning 0 exits the loop
+before domain 1 can exit LDO mode, letting VDD_APCC drop below headroom or
+letting domain 1's last CPU go offline while still on its LDO.  Continuing
+the loop unless cpr3_cpu_ldo_exit() returns a non-zero error would avoid
+skipping later domains.
 
 [ ... ]
 
-> +static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
-> +{
-> +	const struct cpr3_cpu_desc *desc =3D drv->desc;
-> +	int floor =3D 0, ceiling =3D 0, last =3D 0, ret;
-> +	bool valid =3D false;
-> +	unsigned int i;
-> +
-> +	if (drv->cloop)
-> +		cpr3_loop_enable(&drv->loop, false);
-> +
-> +	for (i =3D 0; i < desc->num_domains; i++) {
-> +		struct cpr3_cpu_corner *corner =3D drv->domains[i].corner;
-> +
-> +		if (!corner)
-> +			continue;
-> +
-> +		floor =3D max(floor, corner->floor_uV);
-> +		ceiling =3D max(ceiling, corner->ceiling_uV);
-> +		last =3D max(last, corner->last_uV);
-> +		valid =3D true;
+> @@ -362,8 +545,14 @@ static int cpr3_cpu_scale_vdd(struct cpr3_cpu_drv *d=
+rv, int new_uV)
+>  	unsigned int i;
+>  	int ret;
+>
+> +	if (new_uV < drv->last_uV) {
+> +		ret =3D cpr3_cpu_ldo_update(drv, new_uV, drv->last_uV);
+> +		if (ret)
+> +			return ret;
 > +	}
 > +
-> +	if (!valid)
-> +		return 0;
-> +
-> +	if (!cpr3_cpu_all_voted(drv))
-> +		floor =3D max(floor, drv->boot_uV);
-> +	ceiling =3D max(ceiling, floor);
-> +	last =3D clamp(last, floor, ceiling);
-> +
-> +	ret =3D cpr3_cpu_scale_vdd(drv, last);
+>  	if (new_uV =3D=3D drv->last_uV)
+> -		return 0;
+> +		return cpr3_cpu_ldo_update(drv, new_uV, new_uV);
+
+[ ... ]
+
+> @@ -389,7 +578,11 @@ static int cpr3_cpu_scale_vdd(struct cpr3_cpu_drv *d=
+rv, int new_uV)
+>  		}
+>  	}
+>
+> -	return cpr3_cpu_set_vdd(drv, new_uV);
+> +	ret =3D cpr3_cpu_set_vdd(drv, new_uV);
 > +	if (ret)
 > +		return ret;
 > +
+> +	return cpr3_cpu_ldo_update(drv, new_uV, new_uV);
+>  }
+
+[Severity: High]
+Can cpr3_cpu_scale_vdd() exceed ldo.max_headroom_uV while ramping VDD_APCC
+up?
+
+When new_uV > drv->last_uV, cpr3_cpu_set_vdd() raises VDD_APCC and runs
+the TZ clock toggle before cpr3_cpu_ldo_update() raises or exits active
+LDOs.  If an idle cluster is on its LDO at 545000 uV while VDD_APCC ramps
+to a 1140000 uV turbo corner, the dropout transiently reaches 595000 uV
+against the 470000 uV max_headroom_uV limit, and stays there if
+cpr3_cpu_set_vdd() fails partway through the ramp.  Updating active LDOs
+to the new headroom floor (or exiting them) before raising VDD_APCC would
+keep the dropout within bounds.
+
+> @@ -462,13 +655,13 @@ static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
+>  	ceiling =3D max(ceiling, floor);
+>  	last =3D clamp(last, floor, ceiling);
+>
 > +	drv->floor_uV =3D floor;
 > +	drv->ceiling_uV =3D ceiling;
 > +
-> +	if (!drv->cloop)
-> +		return 0;
-> +
-> +	cpr3_cpu_program_quots(drv);
-> +	cpr3_loop_arm(&drv->loop, last < ceiling, last > floor);
+>  	ret =3D cpr3_cpu_scale_vdd(drv, last);
+>  	if (ret)
+>  		return ret;
+>
+> -	drv->floor_uV =3D floor;
+> -	drv->ceiling_uV =3D ceiling;
+> -
+>  	if (!drv->cloop)
+>  		return 0;
 
 [Severity: Medium]
-Can cpr3_cpu_update() drop the rail below a collapsed domain's
-dynamic_floor_level voltage?
+Does the early return on !valid in cpr3_cpu_update() leave a cluster
+stranded on its LDO when all domains drop their votes?
 
-cpr3_cpu_irq_handler() enforces cpr3_cpu_dynamic_floor(), but
-cpr3_cpu_update() only aggregates active dom->corner entries.  If the
-performance cluster is collapsed with dom->corner =3D=3D NULL, or at a high=
-er
-corner that settled below corners[0].last_uV, a vote from another domain can
-scale VDD_APCC below the voltage the cluster needs to come back up.
-cpr3_loop_arm() also arms CPR3_IRQ_DOWN against this unadjusted floor.
+cpr3_cpu_set_performance_state() allows state =3D=3D 0, setting dom->corner=
+ to
+NULL.  If the last active domain clears its performance state while
+running on its LDO, cpr3_cpu_update() returns 0 at if (!valid) without
+calling cpr3_cpu_ldo_update(), so the cluster never switches back to
+VDD_APCC.
+
+[Severity: Medium]
+Should closed-loop CPR3 exclude clusters that are running on their LDOs
+and pause the loop across LDO transitions?
+
+cpr3_cpu_program_quots() unmasks ROs and aggregates target quotients for
+every domain with a corner regardless of dom->ldo_on.  On MSM8996, the
+power cluster and the CPU bus fabric share thread 0, so unmasking the
+power cluster's RO measures the fabric's VDD_APCC sensors against the
+power cluster's target whenever their fused ROs differ; if hardware does
+not automatically bypass LDO-powered cluster sensors, low-voltage LDO
+sensors can also drive VDD_APCC to ceiling_uV.  In addition,
+cpr3_cpu_track_voltage() does not skip domains with dom->ldo_on when
+updating c->last_uV, cpr3_cpu_irq_handler() can change LDO mode via
+cpr3_cpu_scale_vdd() without reprogramming quotients, and
+cpr3_cpu_ldo_block(), cpr3_cpu_cpu_online(), cpr3_cpu_cpu_offline(), and
+cpr3_cpu_suspend()/cpr3_cpu_resume() switch LDO mode while drv->loop.on is
+true.
 
 [ ... ]
 
-> +	ret =3D cpr3_cpu_update(drv);
-> +	if (ret) {
-> +		dom->corner =3D old;
-> +		dom->voted =3D voted;
-> +		if (cpr3_cpu_update(drv))
-> +			dev_err(drv->dev, "%s: cannot restore the previous corner\n",
-> +				pd->name);
-> +	}
-
-[Severity: Medium]
-Will this rollback always restore the rail, mem-acc, and APM state when
-cpr3_cpu_update() fails partway through a threshold crossing?
-
-If old is NULL and no other domain has a non-NULL corner (for example on the
-first vote after probe), the second cpr3_cpu_update() sees !valid and retur=
-ns
-0 without reverting partial voltage, mem-acc, or APM changes.  Even with a
-non-NULL old corner, if the prior voltage sits at a threshold and a downward
-transition toggled mem-acc or APM before failing, cpr3_cpu_scale_vdd() hits
-its new_uV =3D=3D drv->last_uV early return and leaves hardware out of sync=
- while
-re-enabling the closed loop.
-
-[ ... ]
-
-> +	quot_high[CPR3_CPU_FC_LOWSVS] =3D f->quot[CPR3_CPU_FC_SVS] -
-> +		f->quot_offset[CPR3_CPU_FC_SVS];
-> +	quot_low[CPR3_CPU_FC_LOWSVS] =3D f->quot[CPR3_CPU_FC_MINSVS];
-> +	quot_high[CPR3_CPU_FC_LOWSVS] =3D max(quot_high[CPR3_CPU_FC_LOWSVS],
-> +					    quot_low[CPR3_CPU_FC_LOWSVS]);
-> +	if (f->ro_sel[CPR3_CPU_FC_MINSVS] !=3D f->ro_sel[CPR3_CPU_FC_SVS])
-> +		quot_low[CPR3_CPU_FC_LOWSVS] =3D quot_high[CPR3_CPU_FC_LOWSVS];
-> +
-> +	for (i =3D CPR3_CPU_FC_SVS; i < CPR3_CPU_NUM_FUSE_CORNERS; i++) {
-> +		quot_high[i] =3D f->quot[i];
-> +		if (f->ro_sel[i] =3D=3D f->ro_sel[i - 1])
-> +			quot_low[i] =3D quot_high[i - 1];
-> +		else
-> +			quot_low[i] =3D quot_high[i] - f->quot_offset[i];
-> +		quot_high[i] =3D max(quot_high[i], quot_low[i]);
-> +	}
-> +
-> +	for (i =3D 1; i < CPR3_CPU_NUM_FUSE_CORNERS; i++) {
-> +		quot_high[i] +=3D cpr_quot_adjustment(scale[i], adj[i]);
-> +		if (f->ro_sel[i] =3D=3D f->ro_sel[i - 1])
-> +			quot_low[i] =3D quot_high[i - 1];
-> +		else
-> +			quot_low[i] +=3D cpr_quot_adjustment(scale[i], adj[i - 1]);
-> +		quot_high[i] =3D max(quot_high[i], quot_low[i]);
-> +	}
-
-[Severity: Medium]
-Can cpr3_cpu_corner_quots() corrupt the LowSVS and SVS target quotients when
-MinSVS uses a different ring oscillator from LowSVS/SVS?
-
-On redundant-fused MSM8996 parts, MinSVS has its own RO fuse separate from
-LowSVS and SVS, and different ROs have different baseline counts.  Clamping
-quot_high[CPR3_CPU_FC_LOWSVS] against f->quot[CPR3_CPU_FC_MINSVS] before
-checking ro_sel can overwrite LowSVS (and, via SVS inheritance, SVS) with an
-incompatible RO count.
-
-In the adjustment loop below, when ro_sel[LOWSVS] !=3D ro_sel[MINSVS], the =
-else
-branch adds adj[MINSVS] to quot_low[LOWSVS] while quot_high[LOWSVS] gets
-adj[LOWSVS].  On MSM8996 power cluster rev 1..7 (20000 uV vs 10000 uV),
-max() then overwrites quot_high[LOWSVS] with the MinSVS-adjusted value.
-
-Also, the check compares ro_sel[CPR3_CPU_FC_MINSVS] against
-ro_sel[CPR3_CPU_FC_SVS] rather than ro_sel[CPR3_CPU_FC_LOWSVS], unlike the
-rest of the function.
-
-[ ... ]
-
-> +static int cpr3_cpu_attach_dev(struct generic_pm_domain *pd,
-> +			       struct device *dev,
-> +			       const struct of_phandle_args *genpdspec)
+> @@ -997,6 +1193,118 @@ static irqreturn_t cpr3_cpu_irq_handler(int irq, v=
+oid *data)
+>  	return IRQ_HANDLED;
+>  }
+>
+> +static void cpr3_cpu_ldo_block(struct cpr3_cpu_drv *drv, bool block)
 > +{
-> +	struct cpr3_cpu_domain *dom =3D container_of(pd, struct cpr3_cpu_domain=
-, pd);
-> +	struct cpr3_cpu_drv *drv =3D dom->drv;
-> +	int cpu;
-> +
 > +	guard(mutex)(&drv->lock);
 > +
-> +	if (dom->consumer)
-> +		return 0;
-> +
-> +	cpu =3D of_cpu_node_to_id(dev->of_node);
-> +	dom->consumer =3D cpu >=3D 0 ? get_cpu_device(cpu) : dev;
-> +	if (!dom->consumer)
-> +		return -ENODEV;
-> +
-> +	return 0;
+> +	drv->ldo_blocked =3D block;
+> +	cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
 > +}
 
 [Severity: Medium]
-Can dom->consumer become a dangling pointer if a non-CPU consumer detaches?
+Should cpr3_cpu_ldo_block() return the error from cpr3_cpu_ldo_update() so
+cpr3_cpu_suspend() can abort suspend if switching back to BHS fails?
 
-cpr3_cpu_attach_dev() stores dev directly without taking a reference, and
-cpr3_cpu_domains_init() does not set dom->pd.detach_dev.  If a non-CPU
-consumer or virtual genpd device is detached and freed (genpd_dev_pm_detach=
-()
-calls device_unregister() on virtual devices) before the first vote, a later
-attach returns early and cpr3_cpu_corner_init() -> cpr_get_opp_hz_for_req()
-will use-after-free dom->consumer.
-
-[ ... ]
-
-> +	if (new_uV !=3D last_uV && !cpr3_cpu_scale_vdd(drv, new_uV)) {
-> +		cpr3_cpu_track_voltage(drv, meas);
-> +		stepped =3D true;
-> +	}
-> +
-> +	can_up =3D drv->last_uV < drv->ceiling_uV;
-> +	can_down =3D can_down && drv->last_uV > drv->floor_uV;
-> +
-> +	if (desc->clock_throttle)
-> +		cpr_write(drv, CPR3_REG_PD_THROTTLE,
-> +			  drv->last_uV < drv->ceiling_uV ?
-> +			  desc->clock_throttle : 0);
-> +
-> +	cpr3_loop_ack(&drv->loop, up, stepped, can_up, can_down);
-
-[Severity: Medium]
-Can a persistent failure in cpr3_cpu_scale_vdd() cause an IRQ retry storm?
-
-When cpr3_cpu_scale_vdd() fails, stepped remains false while drv->last_uV
-stays between floor_uV and ceiling_uV, so cpr3_loop_ack() keeps the failing
-direction enabled and NACKs.  With up_down_delay set to 3000 ns, the
-controller re-fires the IRQ every 3 us while holding drv->lock, starving
-CPUfreq and CBF transitions.
-
-In addition, cpr3_cpu_switch_apm() uses un-ratelimited dev_err(), which will
-flood the kernel log on repeated APM timeout retries.
+Right now cpr3_cpu_ldo_block() drops the return value and
+cpr3_cpu_suspend() returns 0 even if a cluster stays on its LDO.  Also,
+when cpr3_cpu_ldo_exit() fails on domain 0 inside cpr3_cpu_ldo_update(),
+the immediate return skips attempting to exit LDO mode on domain 1 during
+suspend, shutdown, and teardown.
 
 [ ... ]
 
-> +static int cpr3_cpu_suspend(struct device *dev)
+> +static int cpr3_cpu_cpu_offline(unsigned int cpu, struct hlist_node *nod=
+e)
 > +{
-> +	struct cpr3_cpu_drv *drv =3D dev_get_drvdata(dev);
+> +	struct cpr3_cpu_drv *drv =3D hlist_entry(node, struct cpr3_cpu_drv,
+> +					       cpuhp_node);
 > +
 > +	guard(mutex)(&drv->lock);
 > +
-> +	drv->resume_loop =3D drv->loop.on;
-> +	if (drv->loop.on)
-> +		cpr3_loop_enable(&drv->loop, false);
+> +	cpumask_clear_cpu(cpu, &drv->online);
 > +
-> +	return 0;
-> +}
-> +
-> +static int cpr3_cpu_resume(struct device *dev)
-> +{
-> +	struct cpr3_cpu_drv *drv =3D dev_get_drvdata(dev);
-> +
-> +	guard(mutex)(&drv->lock);
-> +
-> +	if (drv->resume_loop)
-> +		cpr3_loop_enable(&drv->loop, true);
-> +
-> +	return 0;
+> +	return cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
 > +}
 
 [Severity: Medium]
-Can a performance-state update between cpr3_cpu_suspend() and
-cpr3_cpu_resume() re-enable the closed loop while suspended or leave
-drv->resume_loop stale?
+If cpr3_cpu_ldo_update() fails in cpr3_cpu_cpu_offline(), does drv->online
+stay out of sync with the CPU's online state?
 
-During resume, suspend_enter() calls pm_sleep_enable_secondary_cpus() before
-dpm_resume().  Re-onlining the secondary cluster enters
-cpufreq_policy_online() -> __cpufreq_driver_target() ->
-cpr3_cpu_set_performance_state() -> cpr3_cpu_update() under cpufreq-dt's
-CPUFREQ_NEED_INITIAL_FREQ_CHECK before cpr3_cpu_resume() runs.
+When a multi-instance cpuhp teardown callback returns an error,
+cpuhp_invoke_callback() stops rollback at the failing instance and does
+not re-invoke cpr3_cpu_cpu_online() for it.  The CPU remains online while
+its bit stays cleared in drv->online, keeping LDO mode disabled for that
+cluster until a later offline/online cycle.  Restoring the bit with
+cpumask_set_cpu() on error would keep drv->online accurate.
 
-Because cpr3_cpu_update() does not know the controller is suspended, it
-re-enables the loop whenever ceiling > floor; conversely, if the update mov=
-es
-to ceiling =3D=3D floor, drv->resume_loop stays true and cpr3_cpu_resume() =
-later
-enables the loop with ceiling =3D=3D floor.
+[ ... ]
+
+> +		ret =3D regulator_allow_bypass(ldo, true);
+> +		if (ret)
+> +			return dev_err_probe(drv->dev, ret,
+> +					     "failed to bypass the %s supply\n",
+> +					     ddesc->ldo_supply);
+
+[Severity: Medium]
+Can calling regulator_allow_bypass(ldo, true) before all supplies and
+probe steps succeed leak rdev->bypass_count on probe error or deferral?
+
+If a later domain returns -EPROBE_DEFER (qcom-kryo-ldo probes
+asynchronously) or a later step in cpr3_cpu_probe() fails, devres frees
+the regulator through destroy_regulator(), which decrements
+rdev->open_count without decrementing rdev->bypass_count.  On reprobe,
+rdev->bypass_count is inflated by 1, so regulator_allow_bypass(dom->ldo,
+false) decrements bypass_count to equal open_count, skips
+ops->set_bypass(), and returns 0 while hardware stays in BHS mode, leading
+to low-voltage APCC_MEM_ACC settings on a high-voltage rail.  The loop
+also writes APCC_PWR_CTL_OVERRIDE before all deferrable acquisitions
+complete.
+
+> +		ret =3D regulator_get_voltage(ldo);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		dom->ldo =3D ldo;
+> +		dom->ldo_uV =3D ret;
+
+[Severity: High]
+Does calling regulator_get_voltage() while the LDO is bypassed cache the
+parent VDD_APCC voltage in dom->ldo_uV instead of the LDO VREF?
+
+Because kryo_ldo_ops implements .get_bypass and reports bypassed =3D=3D true
+here, regulator_get_voltage_rdev() returns the parent vin-supply (boot
+VDD_APCC) voltage without reading APC_LDO_VREF_SET.  If the first
+cpr3_cpu_ldo_enter() target matches that cached boot voltage (for example
+890000 uV when rail_uV >=3D 1040000 uV), cpr3_cpu_ldo_write() elides
+regulator_set_voltage() and switches the live cluster onto an unprogrammed
+LDO, risking an immediate brownout.  Leaving dom->ldo_uV at 0 so the first
+write always programs APC_LDO_VREF_SET would avoid this.
+
+[ ... ]
+
+> @@ -1372,24 +1685,37 @@ static int cpr3_cpu_probe(struct platform_device =
+*pdev)
+>  	if (ret)
+>  		goto err_remove;
+>
+> -	ret =3D of_genpd_add_provider_onecell(dev->of_node, &drv->cell_data);
+> +	ret =3D cpr3_cpu_ldo_init(drv);
+>  	if (ret)
+>  		goto err_remove;
+>
+> +	ret =3D of_genpd_add_provider_onecell(dev->of_node, &drv->cell_data);
+> +	if (ret)
+> +		goto err_ldo;
+> +
+>  	platform_set_drvdata(pdev, drv);
+>  	cpr3_cpu_debugfs_init(drv);
+>
+>  	return 0;
+>
+> +err_ldo:
+> +	cpr3_cpu_ldo_remove(drv);
+>  err_remove:
+>  	cpr3_cpu_domains_remove(drv);
+>  	return ret;
+>  }
+
+[Severity: High]
+Can unbinding the qcom-kryo-ldo supplier cause a use-after-free on
+drv->cpuhp_node and leak the CPUHP_AP_ONLINE_DYN slot?
+
+cpr3_cpu_ldo_remove() is only called on the err_ldo probe error path, and
+cpr3_cpu_driver has no .remove callback.  Setting suppress_bind_attrs =3D
+true does not prevent device_links_unbind_consumers() from unbinding
+qcom-cpr3-cpu when qcom-kryo-ldo is unbound or unloaded, so
+devres_release_all() frees drv while drv->cpuhp_node stays registered in
+the cpuhp callback list and active clusters remain on their LDOs.  The
+next CPU hotplug event or system suspend then invokes
+cpr3_cpu_cpu_online() or cpr3_cpu_cpu_offline() on the freed drv.
+Registering cpr3_cpu_ldo_remove() via devm_add_action_or_reset() would
+cover both probe error and unbind.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D42
+16-0-34de6f321794@oss.qualcomm.com?part=3D43
