@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797636602;
-	b=LcWKwUleYb+sgB6TMJbEUEw9C1GnZxHhYnqAlipBtaQJ/ri3AVuTigqG92nW6uxL2n9S
-	 4w7eg+BPM5HIhflhxyBGGbqoePMRaZGr9YNPszWMowjOOw969bKmTdhFeGuaClYpXBVEo
-	 ffjCO/xeLuUebrA0pf5GmIFc3dHZwXcg7iANDsZGP+ENpDr297ML+QeL1XvaZUjQbxLau
-	 WvzaGku+2MClxINgpdEY0mJHGzRW/RLng9J42ImSZ8z1Ll3zM11J2Jv+epy1BzWZLb7G/
-	 If0tpzw1+dfFqyQie0qH4PeKLm/9MeJMOkMIsnkA4pabPg35he+67uGkm07zbXfHnew==
+	t=1797636642;
+	b=weccW6415e9vXbIHfbgl36z8sNOiRJy+YnFvcjLKsql8ZEkby2TyQ3JD5lSarqybJsND
+	 DtL/VeP9VKMX5854cepwbjtMU+t1ncJKOGowuMqyI3x5vUpgckcw+VwXEfypF6NKzPsCQ
+	 /H2nItOV+PuiVFoPL2FZx1RVaoWhXKSki/Y4FS5t8yDRea0hWfywZsUKbvvp94Xa5RZsE
+	 CNl1AhpMU2iGbTshklWitRtO9PEsLjULqda3U/ZUTTSRMay9b3qYtb1KDkENKPHavA/yS
+	 2y2b99EIU35PKcYb7gy8KC70tFpEqLVJFQZXNZKV1nigVxxDI7rq3Qza7BDZhL+c9bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797636602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636642;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l9cBXJWihPDiEqMOIQcU9tJQj9uC571oW6H/gUOx9Ys=;
-	b=yE1sHGZPrldMnrgFFz2bKzJrOT+dheFA5KExaklClSx7I0LEdpOESKkHlJ0dxLetsymI
-	 Gi7rj4ae25hddDGf+XInxInWOWWM9Njo482Dtib1STycU7hcn8O5z5QPEJ0bnNp5YiqZ/
-	 R2vCIOI/c6KqE1VV4URjr5HfwKAcZ7R/YSVHVtk/DlAdK5AgcDgVNshm0BLBR8UZZDFHe
-	 zncF2+Ak9ZJSRXhc8vEP36R4CTiFnDZf+WUkTFR6+0EmT7LCawKhsX1wtTSIkPvaWywA2
-	 30ozlSGBgHV6U9FsGkeY6DaDXx3Z+W9Dwitb1qRlBeqZal5MDWSvVpn1DS98C5xNX1Q==
+	bh=XTU+OWljpxa/97Bah8ocdGxnS57UHD3O2MK2oDebxOo=;
+	b=3wTdKqf4d8nmVzaLweGwyQif7PZfOR79VUraVfCiKMZy05fvl+Q1DVZNopmK72f9ShMQ
+	 45OYC8ULd3g2A/tr3B1X6wmLzWFxOtuJAAEOLmbRdFc+wrTLX+yCqqGvr599lrFNlBKMv
+	 sZK/yREH1X5RSEnUICbAZw756zLTLHEAOV2UoXalBP3flraaV/lGyzyT3fsH/qpOeqnQ9
+	 t5nx0opN7m+yZ84jgCH7LliezSQrXfLclVPmUgKp30Q929OpeYnD662m07bJwtRISLOza
+	 FLjMPCZ9spm39TWX0K51MtuyiHRk1vNgpbxCIeBTGVnTJtq4pkuX6oLouy82enfliTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hpdl4D1t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBNvmSlJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B262F606A32D;
-	Fri, 18 Dec 2026 23:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041BB606A32D;
+	Fri, 18 Dec 2026 23:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hpdl4D1t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D031C1F000D9;
-	Fri, 18 Dec 2026 23:30:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBNvmSlJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C011F000D9;
+	Fri, 18 Dec 2026 23:30:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636602;
-	bh=l9cBXJWihPDiEqMOIQcU9tJQj9uC571oW6H/gUOx9Ys=;
+	s=k20260515; t=1797636641;
+	bh=XTU+OWljpxa/97Bah8ocdGxnS57UHD3O2MK2oDebxOo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hpdl4D1tQ56yb4WEEDu+54dZbwJXoO5tCuk3m/xBzdyp4o/L+A5/rEjSYUbH5p8ze
-	 tbhsDCyXYe4JbIeZzv510Ugno9paCzr/MvwGEZBN31t3WvXg/vGlk80KfXvf2WmFL7
-	 H3xOaeofdqKChqtf2SQMOJoADSbPQbmiIJA6gHc8vKrLQUKRiN1ETPT/HRx1zXQmLJ
-	 6YadXalCdWLDnwsjIEiOjTb3kJXPQ8/QlXquwIYukUkwk55CwBY+5aY5kCbJzUSNQT
-	 CVkB20C2c9BaBo53S8O4rTBDQFjAn0LL1mI8+bFioAhuNfRkmU3IesaDy/UBEnGJ9W
-	 +8kByNMfZlJkg==
-Message-ID: <sashiko-outbox-278788@kernel.org>
+	b=NBNvmSlJzoO4X6iu90H7tKJ0CJ/kHSIQvLmJ8zAW95GkcWQtjGws+G3WwZ57rj+rm
+	 Bjep3V9uNzokj4X7jhmRmMDrJBBPWE/qlWldVR6ou0vF0+4oWY3L2eegzW/pyWKaLS
+	 lN6eotY9aF1vo5HumUMzKgp8UdgILMXa02FqNc+JyJa0SHWT7RY4/yj4T7Xeqa68ZL
+	 NF1HXfUbpk25yoPDlnqNy/H3Cgbj7rsXMBc3wkgahO/kpuL8Z8ao40j3pTfPvEQN00
+	 xJMFDX55Omq3z8Fcc9ftQ3IdznW9p8lZMDQPIJ5C3YO6ipd04x9yfU7KcWKVJiflvR
+	 VnDL0ARdpybQQ==
+Message-ID: <sashiko-outbox-278789@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4
- driver
+Subject: Re: [PATCH v16 06/70] regulator: core: don't fail the last step of
+ a stepped voltage change
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-6-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-6-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,58 +61,83 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:30:01 +0000
+Date: Fri, 18 Dec 2026 23:30:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pmdomain: qcom: QCOM_CPR4_GFX selects genpd options without
-  PM && OF
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] regulator: no-progress loop exit causes wasted balance pass
+  and extra notifier
+- [Low] regulator: redundant regulator_get_voltage_rdev() read on
+  stepping loop exit
 --
 
-commit f8840c701b46e08c969bc33a9b4436de91fe7bb1
+commit b85838e38350d4879b489c7495b83ee059d7193a
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-pmdomain: qcom: add the SDM630 GFX CPR4 driver
+regulator: core: don't fail the last step of a stepped voltage change
 
-This commit adds a power domain driver for the GFX CPR4 controller on
-SDM630/SDM660 SoCs, which sits under VDD_CX and switches the GFX memory
-accelerator selector bit in the TCSR around performance state changes.
+This commit changes the convergence check in
+regulator_set_voltage_unlocked() to keep stepping as long as the voltage
+moves closer to min_uV, and to accept any settled voltage within
+[min_uV, max_uV] once a step makes no progress.
 
-> diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
-> index a2b6d8ba24d53..da1669f05725c 100644
-> --- a/drivers/pmdomain/qcom/Kconfig
-> +++ b/drivers/pmdomain/qcom/Kconfig
-> @@ -39,6 +39,22 @@ config QCOM_CPR3_GFX
->  	  in step with it, and lowers it further in closed loop when the
->  	  controller clocks and interrupt are described.
+> diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+> index d65b75c48006c..4b030aa127d55 100644
+> --- a/drivers/regulator/core.c
+> +++ b/drivers/regulator/core.c
+> @@ -4222,9 +4222,16 @@ static int regulator_set_voltage_unlocked(struct r=
+egulator *regulator,
 > =20
-> +config QCOM_CPR4_GFX
-> +	tristate "Qualcomm Core Power Reduction v4 (GFX) driver"
-> +	depends on ARCH_QCOM || COMPILE_TEST
-> +	depends on HAS_IOMEM
-> +	default SDM_GPUCC_660
-> +	select MFD_SYSCON
-> +	select PM_GENERIC_DOMAINS
-> +	select PM_GENERIC_DOMAINS_OF
-> +	select PM_OPP
+>  			new_delta =3D ret;
+> =20
+> -			/* check that voltage is converging quickly enough */
+> -			if (delta - new_delta < rdev->constraints->max_uV_step) {
+> -				ret =3D -EWOULDBLOCK;
+> +			/*
+> +			 * A step that brings no progress means the regulator
+> +			 * has settled, possibly above min_uV, held there by its
+> +			 * selectors or by another consumer.
+> +			 */
+> +			if (new_delta >=3D delta) {
 
 [Severity: Medium]
-Should QCOM_CPR4_GFX depend on PM and OF before selecting
-PM_GENERIC_DOMAINS and PM_GENERIC_DOMAINS_OF?
+Does checking only for new_delta >=3D delta force an extra wasted iteration
+of regulator_balance_voltage() whenever a stepped change settles above
+min_uV?
 
-Enabling QCOM_CPR4_GFX under COMPILE_TEST with CONFIG_PM=3Dn or
-CONFIG_OF=3Dn triggers unmet direct dependency warnings because
-PM_GENERIC_DOMAINS depends on PM and PM_GENERIC_DOMAINS_OF depends on
-OF.
+When selector rounding or another consumer holds the rail above min_uV,
+the final step still reduces delta (0 < new_delta < delta), so the loop
+runs one more pass just to observe new_delta =3D=3D delta.
 
-With CONFIG_PM=3Dn, forcing PM_GENERIC_DOMAINS=3Dy also breaks compilation
-and linking in drivers/pmdomain/core.c (for example,
-genpd_dev_pm_qos_notifier() accesses dev->power.ignore_children, which
-is guarded by CONFIG_PM).
+That extra pass repeats the hardware voltage reads (up to ten uncached
+SPMI reads on MSM8996 VDD_APCC) and emits a duplicate
+REGULATOR_EVENT_VOLTAGE_CHANGE notification from
+_regulator_do_set_voltage() even though the selector did not change.
 
-Adding "depends on PM && OF", matching QCOM_RPMPD, avoids these invalid
-configurations.
+regulator_limit_voltage_step() already tracks whether a step was clamped;
+propagating that state from regulator_get_optimal_voltage() and
+regulator_balance_voltage() would let the loop exit right after the final
+step.
+
+> +				ret =3D regulator_get_voltage_rdev(rdev);
+> +				if (ret >=3D 0)
+> +					ret =3D ret >=3D min_uV && ret <=3D max_uV ?
+> +					      0 : -EWOULDBLOCK;
+>  				goto out;
+>  			}
+
+[Severity: Low]
+Can this second regulator_get_voltage_rdev() call be avoided?
+
+regulator_get_voltage_delta() just called regulator_get_voltage_rdev()
+under the same lock and discarded current_uV, so this adds a redundant
+hardware read (two uncached SPMI reads on MSM8996 VDD_APCC) on every
+no-progress exit.
+
+Since regulator_get_voltage_delta() has no other callers and current_uV is
+already declared in regulator_set_voltage_unlocked(), calling
+regulator_get_voltage_rdev() directly avoids the extra bus I/O.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D41
+16-0-34de6f321794@oss.qualcomm.com?part=3D6
