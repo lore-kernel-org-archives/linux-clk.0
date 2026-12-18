@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635568;
-	b=BvJtIQoweoQojgY6KE3B3B8khHyE+UOMjpGVJmo5YbirI8PaHszDqTRLOEnUoLWhf/ZR
-	 HOH2APmf2KYaoq48cWXDE62FUXPvs0PUbqlHoQ9AiC7eyEOXQUIVgYLr8OeMmDdhxg4Jt
-	 4DgJrZpV+4AGvaqeUTIqgnphpJ6dRXKCGy3+v+u4Ds2JnNtxubp8wU1WMc7yErzBc/dCO
-	 sSCfWmhMigKUq5TEjssEa+GzsSrNUs3xDU6HH0Uai+matZpoIXfm/y4EoG4XZ2aRlubSa
-	 TtxKxwiIP4SbeoPinO+b9WdWsDX03K8vAfSAYJqniEPw5Ua/8m/uj4VcDwLiB0hz7Qw==
+	t=1797635574;
+	b=EFmpZEdNuF5ujfaoWJfLQDPVgf6WmIHcToNIIw6TGrCWdVRO/p4JeMYyizBycBNXIQXu
+	 qIhYlXlRgcNP+jgj0f0jjIDfmM3PRlRvil4y6iccJSR1K7ejhFEWZOJTb+cIjwmend5y+
+	 PW7atFRmLHI8lFGbH+WVZesyhf2xdr5bre7MKBKdgy4kRAsCb9+JkHsYfAEeqc19USRqs
+	 UVYXMFmv6gm5dBoUe4ZTcdxQZm6oWQWBJ2zIUiKHZX59ZXBkaClrLZXxzZoi9uWLDHD/G
+	 9DeQ/2VxHcChB4kkiVnQ2/unglWAG7MtKA3V+xODLLJX7ydVXX7NZ9XYqAF3TpFAliQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635574;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zdSKREof0V4ckw4axUME5UVmZOZQ4yjGbl8kaqxK8JQ=;
-	b=ls3dpw8haHRab/OR1WdGIR5nMsalqElNYJt24V0BAfOPhVnrE3TYZoz74vAVXM5Y+CxT
-	 2OoYNEaMI5HMy5M/8eYHoGu5UqW8xZERmDfY10CCAjMlWUNMG5b1U22q4YbuRxOuDRGmO
-	 +x6IssNqcx1BeZp+GcBh687gSOAgLzga656jGvNq5pqnR3KEJArVSkzzPauCgNY+u1gG3
-	 uEFiOL2osvv5U2mxhsYS8W93Er9eeGR6mA94g4CRqY5WGT+dFrWIMjJPR8LyVwovVxjv/
-	 /riJ8psYvj1LHGJ8GuBJ753FJ2OChIEZHt+qm3fV/xR5rwkpi4kOzT+wwLdYTtYFQEw==
+	bh=GVESLK5kfXF10dl2TFMwZ5ZE3qyYk9qeDhwZcwfPqE0=;
+	b=VeRfmwuQ32mSUsXl+NqPa4eXrLUNPJCi0hUafBZ5cdfdJfsAo1SbM28piYKApRhOjkjt
+	 isbI4uVTbuOQ/zJI/90BL6LG/acv2pdz0tiY9AUYptN2+BxyUByks1sVXT4yOBntF/WsT
+	 4QQao6DlOqoHrgXvUrCv76Y5oSx+QoeccyfhoCqtW34KeubY6Y3ojYkcM8f8ybMizIho8
+	 G3UldTgBj2xOSHzGTUCtYfVF53gsFmHbO/CZQaZfHrZyGSOSn6ObPIjLKzIdBlXtX0gSz
+	 nqqbKdI/MbJgPCwZ4Q0BKKHbEREMnd0iV0+XeYCm63lK6sBGuiWNHFDXK8anb0E9I6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt5l+x1H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="njF/Iqvy";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927FC606B405;
-	Fri, 18 Dec 2026 23:12:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32346070674;
+	Fri, 18 Dec 2026 23:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt5l+x1H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njF/Iqvy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635568;
-	b=nWV3J4kTelNV55oee0W98uXqVbCRoex7Prm8e2/8+9JH5pMl25ZTcF6vUYFFkr8WyTRm
-	 pQh/q5NkRXyCi/nGpvs9ohA97/syvQMZR+ETL5H0j3geQHPvaGy2ZCABjjEWRbARgVepZ
-	 ucaB1ENW9IOyhXj+eE/j5okNlSXuNQ4jYe5+qHoAam4WQos8QBAcnz4+EAXqy2WLcctfv
-	 Dk4F8Zb3H/EDAXpzOA3FgIhSQD3tdXT7uQ54hI8DiauakBEKmtchH/H7ejp5zNUSmIa4g
-	 YRL6yErGPo0MKy7QBNB+5pVdR7HXV0eYMUJkurhezOC6ImvPc+efqRntU60tD6TX6AQ==
+	t=1797635574;
+	b=3Vp/+FgpLMk18IeFfN76/Uqj1IHWtpJ9q67QgFkY9GrRdBFYuDDd/2YOImiD8hHD7pvr
+	 rt2SuvQQkZEVSTOU0L3Mdc1THQEiglxZBJJ+GQxcgB7eSYp39INcMiHjIMCLQw4NEY6iV
+	 tHGLz7EpBbJuQedb+uXdqc2G4LPcFQH06LcMVwKv0fjAvWKtNR/sLvf9OgM6rnIzuT0cW
+	 DVSNAMyuDmgzY2DS9kElWzHFUJZzzLwAIRw6YBNynIm1Q8MEZ9ZwFxo0LGsyV0mX1Ksl7
+	 xMbUgMsYBV0VRvSDbc9E5jFVN0IH+PqUisNefI5VTIpFnThxTbiK2+YLT5CgudAVvoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635568;
+	c=relaxed/relaxed; t=1797635574;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zdSKREof0V4ckw4axUME5UVmZOZQ4yjGbl8kaqxK8JQ=;
-	b=H4G9k259fccX1WXqP4jDLNRDnNTE9T5xjgH903J7+nbZ9xWl8IO6CdSICvIlfToT6QiA
-	 W1LZsMeKU+OYfZiH/4j3Xq/H5HzbfFz/yqtRxaHJjAAzuqUQB0ySoHNbAQNIcTAqmIVfm
-	 6/KBaJ4wZIpJ0ICrhdgmLWsXoTabMEiDm4Grb1Uqr+F6axUGM/9Cgdo9MokIQ1tDh/MrV
-	 idsTH3sEqFGcapWjnW0rVoVOLUrvFoowHokW6B5x6sh8mVIKuYpCZjhGKZJWn9ZFRMvCT
-	 q2GUaBi47I/GI5+MU+BhfZvCbwGEdENh3Ld38uNzSc8xRNJrSZeHmyoqpH8G0MYJ1fw==
+	bh=GVESLK5kfXF10dl2TFMwZ5ZE3qyYk9qeDhwZcwfPqE0=;
+	b=DKKkX1O4P9jeeCUBhdRxO30m7gkhi4daEN9kwOpccEReEVOLfTimUPOqflG0jE/5qgiE
+	 ZvOZiJinll6cMbBBpYWaj0YQRiyxVEVniH5gmCuGhLrGL4TRebKQ3qsFjeCjaqiCb2Bey
+	 1ZNnBXN7vBitkstNvFMU13KVjddA9Dx48vqXAsY5daYappuUP7UCvjDXtSapnchckc3KD
+	 4wNCuO8kJw/9aWUUTGJW+aCwdYsUhK9pRZ1OeVgyAkFeXeHyxGLz1mE9QDAGTFtNtxCYv
+	 v095RcWEAhjQmGipXFUVGAMEkj+AQ+YHmr/5g4uHpWcuKkq6b2GRcZmoUGVMQVRx9fw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 557BA1F011CF;
-	Fri, 18 Dec 2026 23:12:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BA2311F011C9;
+	Fri, 18 Dec 2026 23:12:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635568;
-	bh=zdSKREof0V4ckw4axUME5UVmZOZQ4yjGbl8kaqxK8JQ=;
+	s=k20260515; t=1797635574;
+	bh=GVESLK5kfXF10dl2TFMwZ5ZE3qyYk9qeDhwZcwfPqE0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nt5l+x1HclUCN6JkZExbFM3gY8dAgy1D5CYzDtK6/HB8yvC54S9WMxkXXoyjTv7XO
-	 IqHsjdcRTLvmFzwBHDWRTnl5kNa1LpQ8NDdy57SHjA4mGwDYYvv8Z6TuAV2neVRPqp
-	 H/gbSZIYibmwlfMbRh9WMXB4uw0GKM524lcwOcjhZeA7cUupc29TsINmrsp/MuYs1B
-	 D47XOsNpPGvAdHdPB3HB4LRC9VtX83QIQ6+2D/IFqUZua0Nmp9OD6Pz/UgpTFDLzbU
-	 sBjQmKnUViizLC+azDNYxxalJ+HMLHtt1cC8UBb3/p2ymhmoozqDuqYjJ2nHqmb7kY
-	 zjPryQL4wCOrA==
+	b=njF/Iqvy/WPZppKgk2SYSiB8eCC73T8+REfHb53DgdvY1p+8SP2WR6Rg/a+rBDe28
+	 EoXqbERedMpgyGYQyL3607N5k8ixCyMIPPsLYlnu8/RXAouZsL3PBJ+z2y1LJ+Ffzb
+	 qeOlDHFs2nzkG0GbS158UajJf72jfXd3BLoJqH9kz5xW1W5z3XTamme8KzZ/cvgQ2h
+	 /SdW1WfI68pgrNj6JmfDXiJBjzrAsEHtBSTK3VgXxlldBv4BbzZaMXHxzBIt/j+gF6
+	 Nj1SHoBqj22nHCx9qjNZYDGinI4/G7bL+NYYyLdBTVDDCnxldx9QCwt79KVtSeR+0P
+	 CJSaKvbA48hgQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9ECF555F2;
-	Fri, 18 Dec 2026 23:12:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4F84D555F9;
+	Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:16 +0200
-Subject: [PATCH v16 50/70] cpufreq: qcom-osm: add SDM630 and SDM660 support
+Date: Sat, 19 Dec 2026 01:12:18 +0200
+Subject: [PATCH v16 52/70] cpufreq: qcom-nvmem: attach the MSM8996 CPUs to
+ their CPR domain
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-50-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-52-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -116,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9152;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3167;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=tx2bG39R/IuCDMkcdW8njf8aYWfXlItSU+CVKPKnVLE=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2+0WytuJdIGA0bf/ldZnsxLcnTs9+FBRWom
- i3aocgjpTuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9vgAKCRCLPIo+Aiko
- 1VL9B/4vT0ZI5589Z5RspwWqo1EioSzDfeEAyHBAK98A7WV60FXYpREN9hE16XWvKQvPg4OWx/U
- bV9QxP/aJuHimQnVbzXpxt5W9juR+YLHgaM2TL2ljz5aiJ/f/U1/zctYkqUMuM2DWU3QH22HFzp
- 16XzKUxJ9bpx23b7ES6+tUhXmnGIV2kRm9f77gAgZ4XvgSUIzBwlD8dhVtg8ZuwvcUHCdlUHoOP
- uEeFP/bO/UHWLsnw8waNlm72NIkkWDmPgQPACuK92S7KC2g60oa2GRxCwYMOHGLWYP1s+bLFHcA
- IblhVW93LGSQimTmNLUUzWHcr1zlLfFwlKxjhBPTQk32Ef+U
+ bh=rFAWTRBZ/q9tiIg/Mc4cgjMoJg3eTZ4rfRQPAqWJvbY=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2/JJQvcc4ISNpFOx6KTa/YEXq9X8LUYR8w8
+ ymqauetDgCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9vwAKCRCLPIo+Aiko
+ 1Ye4CACYutO1h0oZ4JZFGsV6KrlAmtaScjpCFQwgGw+qj9zL59X3i6Zw1T30ekMrpyay1QUdh92
+ TcAW/0NGvYf+IK1WXuRAASKRiCLUKyX1PynNe+FR7dKPVsE1nqOqypewBGfXuoXmmTP0YMuVQ+x
+ Tq0kWJUMpK7DxoKmH7cGUZyX1EHJwVEEpleBuqzqx4Q/Z/17IG8M2qnswp60sy0iO6QFtRiEHVW
+ pFtP+leq6DvXe+wV3i73b/x+4+r9bLuKGh1bjjvDH7+tRB8Y4ooF2VH3wmRUKzBXUHz7Fq1zw/g
+ Sv8WX6Lb1qFJBbALtO75yFD5a/KF1Zfa50J10yarPU2PSlDJ
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -136,254 +137,81 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-SDM630 and SDM660 have the same OSM as MSM8998, but the PLL override
-values of their LUT rows don't follow the MSM8998 formula (neither the L
-value rounding nor the band boundaries are consistent between
-frequencies), their MEM-ACC steps are at other frequencies, some speed
-bins never reach the third MEM-ACC level, and they have no ACD.
+The MSM8996 CPUs have to vote the CPR level of their frequency, but the
+driver never attaches them to their CPR domain, so the levels required
+by their OPPs are not voted.
 
-Take the PLL override values from a table when the SoC has one, program
-the second MEM-ACC pair as the vendor driver does when only one
-crossover exists, skip the ACD on SoCs without one, and add the SDM630
-and SDM660 data. Enable the driver by default with the SDM660 GCC too.
+Attach the "cpr" power domain on MSM8996 and APQ8096, as on QCS404.
+Existing device trees don't describe it, and attaching it by name would
+fail there and take cpufreq down with it, so skip the attach when the
+CPU nodes don't name their power domains.
+
+With the CPU operating points requiring the CPR levels, setting up the
+OPP table defers until the CPR driver has probed; don't log that as an
+error.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/Kconfig.arm        |  13 ++--
- drivers/cpufreq/qcom-cpufreq-osm.c | 121 ++++++++++++++++++++++++++++++++-----
- 2 files changed, 114 insertions(+), 20 deletions(-)
+ drivers/cpufreq/qcom-cpufreq-nvmem.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/cpufreq/Kconfig.arm b/drivers/cpufreq/Kconfig.arm
-index a5ee8ddc7476..dc9e788d2840 100644
---- a/drivers/cpufreq/Kconfig.arm
-+++ b/drivers/cpufreq/Kconfig.arm
-@@ -169,15 +169,16 @@ config ARM_QCOM_CPUFREQ_OSM
- 	depends on ARCH_QCOM || COMPILE_TEST
- 	depends on COMMON_CLK
- 	depends on QCOM_CPRH
--	default MSM_GCC_8998
-+	default MSM_GCC_8998 || SDM_GCC_660
- 	select PM_OPP
- 	select QCOM_SCM
- 	help
--	  Support for the Operating State Manager (OSM) of MSM8998. Unlike on
--	  later SoCs, the boot firmware does not program it, so the driver
--	  builds its lookup table from the CPU OPP tables and the CPRh corners
--	  and sets up its sequencer, PLL overrides and Adaptive Clock
--	  Distribution before using it for CPU DVFS.
-+	  Support for the Operating State Manager (OSM) of MSM8998, SDM630
-+	  and SDM660. Unlike on later SoCs, the boot firmware does not
-+	  program it, so the driver builds its lookup table from the CPU OPP
-+	  tables and the CPRh corners and sets up its sequencer, PLL
-+	  overrides and Adaptive Clock Distribution before using it for CPU
-+	  DVFS.
- 
- config ARM_RASPBERRYPI_CPUFREQ
- 	tristate "Raspberry Pi cpufreq support"
-diff --git a/drivers/cpufreq/qcom-cpufreq-osm.c b/drivers/cpufreq/qcom-cpufreq-osm.c
-index 13741d242b44..4176cb893ea7 100644
---- a/drivers/cpufreq/qcom-cpufreq-osm.c
-+++ b/drivers/cpufreq/qcom-cpufreq-osm.c
-@@ -7,8 +7,8 @@
-  * Copyright (C) 2020, AngeloGioacchino Del Regno
-  *                     <angelogioacchino.delregno@somainline.org>
-  *
-- * The Operating State Manager (OSM) of MSM8998 is not programmed by the
-- * boot firmware: build its lookup table from the CPU OPP
-+ * The Operating State Manager (OSM) of MSM8998, SDM630 and SDM660 is not
-+ * programmed by the boot firmware: build its lookup table from the CPU OPP
-  * tables and the CPRh corners, and program its sequencer, PLL overrides and
-  * the Adaptive Clock Distribution before using it for CPU DVFS.
-  */
-@@ -216,14 +216,59 @@ static const unsigned long msm8998_osm_pll_bands[] = {
- 	1478400000, 1670400000, 1881600000, 2112000000,
+diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-cpufreq-nvmem.c
+index 3f933a434526..809fb2565017 100644
+--- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
++++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
+@@ -55,6 +55,7 @@ struct qcom_cpufreq_match_data {
+ 			   struct qcom_cpufreq_drv *drv);
+ 	const char **pd_names;
+ 	unsigned int num_pd_names;
++	bool pd_optional;
  };
  
-+/**
-+ * struct qcom_osm_freq - OSM PLL override of one frequency
-+ * @freq:     CPU frequency in Hz
-+ * @override: OSM PLL override value
-+ */
-+struct qcom_osm_freq {
-+	unsigned long freq;
-+	u32 override;
-+};
-+
-+/* The SDM630/SDM660 override values follow no rule */
-+static const struct qcom_osm_freq sdm660_osm_freqs[] = {
-+	{  300000000, 0x01200020 },
-+	{  614400000, 0x03200020 },
-+	{  633600000, 0x03200020 },
-+	{  787200000, 0x04200020 },
-+	{  883200000, 0x04250025 },
-+	{  902400000, 0x04260026 },
-+	{ 1094400000, 0x052e002e },
-+	{ 1113600000, 0x052e002e },
-+	{ 1344000000, 0x07380038 },
-+	{ 1382400000, 0x07390039 },
-+	{ 1401600000, 0x073a003a },
-+	{ 1516800000, 0x073f003f },
-+	{ 1536000000, 0x08400040 },
-+	{ 1612800000, 0x09430043 },
-+	{ 1670400000, 0x08450045 },
-+	{ 1728000000, 0x09480048 },
-+	{ 1747200000, 0x09480048 },
-+	{ 1804800000, 0x094b004b },
-+	{ 1843200000, 0x094c004c },
-+	{ 1881600000, 0x094e004e },
-+	{ 1958400000, 0x0a510051 },
-+	{ 2016000000, 0x0a540054 },
-+	{ 2150400000, 0x0b590059 },
-+	{ 2208000000, 0x0b5c005c },
-+	{ 2380800000, 0x0c630063 },
-+	{ 2457600000, 0x0c660066 },
-+	{ 2515200000, 0x0d680068 },
-+};
-+
- /**
-  * struct qcom_osm_soc_data - SoC specific OSM data
-+ * @osm_freqs:     OSM PLL programming per frequency, computed if NULL
-+ * @num_osm_freqs: Number of entries in @osm_freqs
-  * @memacc:        The two frequencies of each domain at which the memory
-  *                 accelerator level steps up, the same for every speed bin
-- * @acd:           Adaptive Clock Distribution configuration
-+ * @acd:           Adaptive Clock Distribution configuration, if used
-  * @pc_override:   Run frequency index 0 while a cluster is power collapsed
-  */
- struct qcom_osm_soc_data {
-+	const struct qcom_osm_freq *osm_freqs;
-+	size_t num_osm_freqs;
- 	unsigned long memacc[OSM_NUM_DOMAINS][2];
- 	const struct qcom_osm_acd_cfg *acd;
- 	bool pc_override;
-@@ -245,14 +290,29 @@ static const char * const cprh_genpd_names[] = { "perf" };
- static unsigned long cpu_hw_rate, xo_rate;
- 
- /**
-- * qcom_osm_pll() - Compute the OSM PLL override of a frequency
-- * @freq: CPU frequency in Hz
-+ * qcom_osm_pll() - Get the OSM PLL override of a frequency
-+ * @freq:     CPU frequency in Hz
-+ * @override: Returns the value the OSM applies to the PLL for this frequency
-  *
-- * Returns: The value the OSM applies to the PLL for this frequency.
-+ * Returns: Zero for success, -EINVAL if the frequency is not supported.
-  */
--static u32 qcom_osm_pll(unsigned long freq)
-+static int qcom_osm_pll(unsigned long freq, u32 *override)
- {
-+	const struct qcom_osm_soc_data *soc_data = qcom_osm.soc_data;
- 	u32 pll_lval, band;
-+	size_t i;
-+
-+	if (soc_data->osm_freqs) {
-+		for (i = 0; i < soc_data->num_osm_freqs; i++) {
-+			if (soc_data->osm_freqs[i].freq != freq)
-+				continue;
-+
-+			*override = soc_data->osm_freqs[i].override;
-+			return 0;
-+		}
-+
-+		return -EINVAL;
-+	}
- 
- 	pll_lval = max_t(u32, OSM_PLL_OVERRIDE_MIN_LVAL,
- 			 DIV_ROUND_CLOSEST(freq, OSM_PLL_OVERRIDE_REF));
-@@ -261,7 +321,9 @@ static u32 qcom_osm_pll(unsigned long freq)
- 		if (freq < msm8998_osm_pll_bands[band])
- 			break;
- 
--	return ((band + 1) << 24) | (pll_lval << 16) | pll_lval;
-+	*override = ((band + 1) << 24) | (pll_lval << 16) | pll_lval;
-+
-+	return 0;
- }
- 
- /**
-@@ -526,7 +588,7 @@ static int qcom_osm_gen_params(struct device *cpu_dev,
- 	int acc_uV = cpr_data->mem_acc_threshold_uV;
- 	struct device *dev = &qcom_osm.pdev->dev;
- 	unsigned long rate = 0;
--	int count, i;
-+	int count, i, ret;
- 
- 	count = dev_pm_opp_get_opp_count(cpu_dev);
- 	if (count < 2 || count > LUT_MAX_ENTRIES)
-@@ -552,7 +614,10 @@ static int qcom_osm_gen_params(struct device *cpu_dev,
- 		uV = dev_pm_opp_get_voltage(opp);
- 		dev_pm_opp_put(opp);
- 
--		row->override_val = qcom_osm_pll(rate);
-+		ret = qcom_osm_pll(rate, &row->override_val);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "No OSM PLL setting for %lu Hz\n", rate);
-+
- 		row->spare_val = qcom_osm_spare(index, rate);
- 
- 		if (lut->apm_vc < 0 && uV >= apm_uV)
-@@ -656,7 +721,7 @@ static int qcom_osm_acd_init(struct device *cpu_dev,
- 
- 	snprintf(acd_resname, sizeof(acd_resname), "osm-acd%d", index);
- 
--	if (!platform_get_resource_byname(pdev, IORESOURCE_MEM, acd_resname)) {
-+	if (!acd || !platform_get_resource_byname(pdev, IORESOURCE_MEM, acd_resname)) {
- 		dev_vdbg(cpu_dev, "Skipping ACD initialization.\n");
- 		return 0;
- 	}
-@@ -794,12 +859,20 @@ static int qcom_osm_write_lut(struct device *cpu_dev,
- 		acc_val[acc_idx++] = i;
- 	}
- 
--	if (acc_idx < SEQ_MEM_ACC_MAX_LEVELS) {
--		dev_err(&pdev->dev, "Only found %d of the two mem-acc crossovers\n",
--			acc_idx / 2);
-+	if (acc_idx < 2) {
-+		dev_err(&pdev->dev, "No mem-acc crossover found\n");
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * Some speed bins never reach MEM-ACC level 3. Program the second
-+	 * pair the way the vendor driver does in that case.
-+	 */
-+	if (acc_idx < SEQ_MEM_ACC_MAX_LEVELS) {
-+		acc_val[2] = 0;
-+		acc_val[3] = 1;
-+	}
-+
- 	/* Some MSM8998 parts need MEM-ACC switched one corner early */
- 	if (lut->acc_vc >= 0) {
- 		int acc_vc = lut->acc_vc;
-@@ -1000,8 +1073,28 @@ static const struct qcom_osm_soc_data msm8998_soc_data = {
- 	.pc_override = true,
+ struct qcom_cpufreq_drv_cpu {
+@@ -446,6 +447,13 @@ static const struct qcom_cpufreq_match_data match_data_kryo = {
+ 	.get_version = qcom_cpufreq_kryo_name_version,
  };
  
-+static const struct qcom_osm_soc_data sdm630_soc_data = {
-+	.osm_freqs = sdm660_osm_freqs,
-+	.num_osm_freqs = ARRAY_SIZE(sdm660_osm_freqs),
-+	.memacc = {
-+		{ 1094400000, 1843200000 },
-+		{ 1344000000, 2208000000 },
-+	},
++static const struct qcom_cpufreq_match_data match_data_msm8996 = {
++	.get_version = qcom_cpufreq_kryo_name_version,
++	.pd_names = (const char *[]) { "cpr" },
++	.num_pd_names = 1,
++	.pd_optional = true,
 +};
 +
-+static const struct qcom_osm_soc_data sdm660_soc_data = {
-+	.osm_freqs = sdm660_osm_freqs,
-+	.num_osm_freqs = ARRAY_SIZE(sdm660_osm_freqs),
-+	.memacc = {
-+		{ 1113600000, 1843200000 },
-+		{ 1401600000, 2208000000 },
-+	},
-+};
-+
- static const struct of_device_id qcom_osm_match[] = {
- 	{ .compatible = "qcom,msm8998-cpufreq-hw", .data = &msm8998_soc_data },
-+	{ .compatible = "qcom,sdm630-cpufreq-hw", .data = &sdm630_soc_data },
-+	{ .compatible = "qcom,sdm660-cpufreq-hw", .data = &sdm660_soc_data },
- 	{}
+ static const struct qcom_cpufreq_match_data match_data_krait = {
+ 	.get_version = qcom_cpufreq_krait_name_version,
  };
- MODULE_DEVICE_TABLE(of, qcom_osm_match);
+@@ -556,13 +564,15 @@ static int qcom_cpufreq_probe(struct platform_device *pdev)
+ 		if (config.supported_hw) {
+ 			drv->cpus[cpu].opp_token = dev_pm_opp_set_config(cpu_dev, &config);
+ 			if (drv->cpus[cpu].opp_token < 0) {
+-				ret = drv->cpus[cpu].opp_token;
+-				dev_err(cpu_dev, "Failed to set OPP config\n");
++				ret = dev_err_probe(cpu_dev, drv->cpus[cpu].opp_token,
++						    "Failed to set OPP config\n");
+ 				goto free_opp;
+ 			}
+ 		}
+ 
+-		if (drv->data->pd_names) {
++		if (drv->data->pd_names &&
++		    (!drv->data->pd_optional ||
++		     of_property_present(cpu_dev->of_node, "power-domain-names"))) {
+ 			struct dev_pm_domain_attach_data attach_data = {
+ 				.pd_names = drv->data->pd_names,
+ 				.num_pd_names = drv->data->num_pd_names,
+@@ -631,9 +641,9 @@ static struct platform_driver qcom_cpufreq_driver = {
+ };
+ 
+ static const struct of_device_id qcom_cpufreq_match_list[] __initconst __maybe_unused = {
+-	{ .compatible = "qcom,apq8096", .data = &match_data_kryo },
++	{ .compatible = "qcom,apq8096", .data = &match_data_msm8996 },
+ 	{ .compatible = "qcom,msm8909", .data = &match_data_msm8909 },
+-	{ .compatible = "qcom,msm8996", .data = &match_data_kryo },
++	{ .compatible = "qcom,msm8996", .data = &match_data_msm8996 },
+ 	{ .compatible = "qcom,qcs404", .data = &match_data_qcs404 },
+ 	{ .compatible = "qcom,ipq5210", .data = &match_data_kryo },
+ 	{ .compatible = "qcom,ipq5332", .data = &match_data_kryo },
 
 -- 
 2.47.3
