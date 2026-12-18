@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635542;
-	b=4nOSqw6QeTgmAjm175AlJyGtHbrbCKsQDTp6y/mxfYv6RohANH7iLIFB6H3VuG/UcOwz
-	 elcMlAtiDSSu6h1cQxZRLrGFA11/iETeppxpJSoFaUrxWVUflELGYygRqaB2ogJQDJMtL
-	 FfFB4ROOI++2tQx1lfYjX74uHK+4V5j/usJn8YXx9g1piFSnaMtSbAilRNLZVkO4o5oq4
-	 Q+S0sRNHMGoEUWNB0Vib479w1+hXLIx8y1T9dCWQlCw1L6vBFGKSZBnXpdBugUpat8Od7
-	 t7O5hag8JiIHJf4zoTxNvRyyweX843MwwsrZKeV46tI1idlMjAItljNBqJqB2zYbgqg==
+	t=1797635546;
+	b=yWZ4Q7JOaFgkjsD52yU/O1XSBE8gorJDhnIu4tTRW+RAhUOhZfDuKdYCFroehxfbg480
+	 3t7qywS/qLLVUsGuBAOV5ebQRVkrao2LAMy2BgLOtmJ/Emnx6RJSG+aKc4x2pd2sz62Li
+	 be2ak2iBd3QvStS18V0xCm/86JKTWlxKJh42tKuuaqZDKtMT/Wtxb0YdXjjmOLd1rhxyH
+	 NdkWUAk/Ky7EDi1bTcJWtYpREhQ+PjFYBMZtJo8jvRmrNKzsXfiHCDQUKjDtmHuXL1Sl7
+	 Tf72fId6UveWYm18KNGqH1FEVIUdZs4VGLdC+B6b1r1nAMqz88NgUa01QotTOPIKbYA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635546;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
-	b=aLoCNpPiFGR6Au70FS4ComNH9XWmUsp2yD2RW2rG6yCU+tX9Zu0h8XXBltn9lQMRTEpY
-	 Vm5Jnp4qa/GIRinKiW7W1ZKcv7oYHD8Bobc+gqvc0WRVlqsXf/6k658LcL8Fqf0MU5jCa
-	 TAB1IHczz98Q8oETGU0EW4Cyqx9XQmyfoSOnplZE9M3hncAdf6sun8NjCOHZxEUfrEQM/
-	 XV+iepQGE+Fa10gOF1iQZ91rLbQwcC13GdKMoAWYRVYshxQlPPTvA0y8EfPHDIjFYp32O
-	 tIjItsfuxI5ASctLPdgScO7EMCWVxZprpm49GLuK0lyXz7x98HjUjaQ/bWgmvAhdEFw==
+	bh=S5MJIcyJLcpA+2Bw/AraDl+p/w6071iBnues8kepYMo=;
+	b=Odf/yXUES/YqU97/nTXl8Ao7QFYXSX2Xb1luuLKNXghMHdwrL1Vui/02aNwM9ACqq5gT
+	 SjgdDek26Nk3TlQ4jkK+/4nZ4rbqn4xd2Lrt/xUj0fPZk23KQXE8Y2IE2pgFb00pS6Cli
+	 yGq4YWWhWruRxYcu3jvf4RRnO/cKyrmUDN96BYU56KFkWvNfrL6DWJtQEfl2/9TJxF2MP
+	 4bXcwLLOhLS29wsMm++jlOC5P3a/0ynzlYqlRAM5tbSkjBvpf4i6T+aJ5R7nAPBGCllSA
+	 zt8qoJRLV5SQt9XLU3bpiSaLxnDZcuqQEBYEKPzPKYa5Wwteu6hLTRltiZCj4JL0tkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJt6O3Bw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBzUpxzb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0A160A3815;
-	Fri, 18 Dec 2026 23:12:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C61B606A33E;
+	Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJt6O3Bw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBzUpxzb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635541;
-	b=A5RKlIzLjfDpfKzwD0SjGqLjTd/NOjByxGp2m1zbf49JpAjaCfyvZSRAXiPH4wbRNUJd
-	 MHbvA2NKyznyRnxh1+2nT8wpu1+PMVO6EaVU9cmR1S6HRRlbrmiGqtD8nGQPydYH64uv2
-	 ahV+ZqHsSyDCAsdwodGLP+bYyTV+IMITnnLJEq5pDFUvnD3dPp+mpsJify57xeSwIMkku
-	 RyBKVVhUSnY7PisleF1Pt/vny2dz4d3JvfjyzRYyB+HsArAKrNe3mJsHbU1vu1pzIUtoH
-	 UXf3NXrWN2kKfp4i9DGy2aZFOni9QDlbShf6htbH0u7kzTGfBnCRhy68NctY5PQ2ktQ==
+	t=1797635546;
+	b=PcrYSgc0YjfZsXvFTUhyjOfNPtC/CAaI3IVM/gNJ5Km974fzsMv2UwlwUvX/SMngIIA4
+	 BI/sR3jEr4InxO5LmKTxk/X4kGpb4VpAjM8SB0Gush/WrM7lWtmS19FeWaDvttaHR6jSc
+	 9Vr42KitaRpt9QAgVmELNHdN/UnQ/v2aY0h9zAisvO3eaLxcA0ll+STSCVcr0lXXMz+FN
+	 TbXTiu9oIWTG2nyzzdz6asY3u08xUM3rCKCKOSoRMb0gwP8Qxv9Hl4glz3anZSfY1iZea
+	 wsoSH5I/F3tMmxSHdJyv/VU+TCZx//dW/E6xfcUl/tP3wqqhMDPnbfAmvOVBRFG79cg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635541;
+	c=relaxed/relaxed; t=1797635546;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
-	b=N/kRdIgsWCyXMWL79WxT50X9TrMgX5vajjtKm2/KwSigfU+Fj/xikn3iRrEdcU3RAUEb
-	 6Tlsf0GQwsZgmwQRx1pTti9VYYaefUe8JMzbI7Ac48xRHSUrKOPeltM3XbraCY3rL7Yn2
-	 olErIDtlQ3D8ISWtyjpTM0xd1mFJNmAVTCBRhAV+fDoz8dh8WaBL/TQZgufJYy7P0lKx7
-	 quIbmfe3JO4FjD21jKCcjaLCIuV6E2nsWRuzDHrTPIEsy9srGuf15ZIeCsj786MqjTXZ5
-	 9WlCsvD+y2hgHUUkc4aF5Y4iIo5BKh5oBzRlmXD5xm3vp5roc/n6WbGTtRnMtc3yc+Q==
+	bh=S5MJIcyJLcpA+2Bw/AraDl+p/w6071iBnues8kepYMo=;
+	b=FMnHuvFfp3cIdC0qrm+oxPu72Zi9mcZZ+mIclmnlH15MSv/6IZuOIk13reDkmSHgAy0t
+	 OjpV870voVU96V7+Mj/0b/wT+hFkLLUEhpejQHcfKwYmqZL9q29To1LNlIVzxLviJqSNB
+	 MpTSB6tYXfrV3gze2YxMF9IIcBNFnTs8WBy6cUhvhaOZGDZ52Y1hnRIYublmdBG6mwza5
+	 LPa1VsNBxntjIiDY29/U3giBMMEzrsErIB02jbrAw7WMwHqGuCqUEO8ToJpQnYbHITmSW
+	 vZgOm8slbUIUp25Xpvigs0RqwWhlfbmZa3ueypsFNkg4byzzYN3m8p3GU+f2RITIbjw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 146BA1F000DD;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A0BE11F00AE9;
+	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635541;
-	bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
+	s=k20260515; t=1797635545;
+	bh=S5MJIcyJLcpA+2Bw/AraDl+p/w6071iBnues8kepYMo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fJt6O3BwyefNSY+seM19EdDmxfjr1jyU2VntXsCXaq1cnLKQY0nxiPJLBO3gpi38T
-	 yf+xUJFYVLbGKssSMI+F/WptCO3HeG1QaO9XW/d6oWuCwaSMsRgF1ymTWem1msJSI8
-	 DniF05NAndIZ4qlgBrPCVyJybegenAR2pak66E7OxSkBCAzq4NbO5eaTvyXABNCXcX
-	 WwS3fCKdoXxuSML9uYSRHJFPOromJmT2MEEkToZRtrK2MxlW2L6ldqRVpPjrTAUP8M
-	 pwgOfhYyTFF5igJqMrpqxRTsad8j1PuUuzcZAaivI2UwXe7nlQWDQubfFsME8h3cbz
-	 SabvpKLwtQt/w==
+	b=VBzUpxzbIEe7PMgIXN3Fri188vmLO8j+ZO9HklVBZmA8lkEU1t/8dLCVhY9L6v2Ka
+	 71GCP5aS3Saow2THmnP9sNW/I8bF2rhw3YMshLdKy+M0xTN4fAFoHQ9GPaJQic/Is6
+	 UZPTqaXva5UZRrY+dlZ4T/FpFiQdwy3+RkcbPTSysnDx2dBOrTXScS9OKR100mR7ZS
+	 c2H8SSlLvkQ4NMNuF3RkSUFiX1eTTpq09Ulw7MkOyusmNUOxR859HPsTRL6j1eOrZl
+	 z9+4ZwO/PqoFF4RKkAQtTxgGcSkjyc9Nm6FhxQnnpeYTS4+CLvL2k9sfGJN0wBIIIJ
+	 OsMDFCnLagufg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E67D55547;
-	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2D64255559;
+	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:30 +0200
-Subject: [PATCH v16 04/70] drm/msm/a5xx: map the A508, A509 and A512 speed
- bin fuses
+Date: Sat, 19 Dec 2026 01:11:35 +0200
+Subject: [PATCH v16 09/70] regulator: add a driver for the MSM8996 Kryo CPU
+ cluster LDO
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-4-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-9-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4950;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9425;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=bC/qaTtzzQqDGN5kgv7v3k9FThyzt6SRc/gUoqhgVjc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2lAENfXmOFgA47Co/KAJ083Px6r2Xci9WjC
- l+RnEfzGbyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pQAKCRCLPIo+Aiko
- 1RqSB/0bwz5ESOr209Ypc7xDnVqnBMdlv3RQ3sagarR02O9ZEMaKRq+mDqLLL4I2K+VmI7P0whr
- xuwm809dhLlyaFIJxOj6mo7aNaQtS+AOzxYOyImmx2TNAc4WU7HxZZEp7C16XZYTprHz/DC0Lny
- Pm21jHsSSM+Kmr1LqGcQufpYoMQmLy7BLnII4ShklNLKIyhjCAh21iYRofpb8awzzkBwrcTLfPK
- n8Y7R2M780tyEqzWMjbqnryYZ1cb036ggvu0/GeOsw0NiKc0WoIAEIDMAqwGNR7LjQlCdXsDlCg
- D+S4vwoGrhJLrKeSHK6Z7t+pJ0OT9t4lCjKwfacNJChmtpqR
+ bh=qksz77Da2HG0MgF7BwgqfZJnqAuNzLFcIqSVJ16T2gA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2o/NvFvn69YDsG5yrdeNZH4RonsB3CP7ayT
+ MfUhPNeHSaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qAAKCRCLPIo+Aiko
+ 1cIAB/0SfJg3ZQ0W8jpMubePG5+qxfVA5lgwGveI0AHapB+6hHCDCb24reizDzfc68tVL+HrC77
+ qmJy6w48WoGhZd0xykxX6noHnmV18UGSpl2JpskAmdt5cAevdq2YsFZXKNrNDOburq2Yli18YsH
+ nQh+yB6DQeEk2GbQN+IEL/24KqyPNvADZwx2Jil5kQu+5u8C+ggzjgSIWkc9OX5sWB5OtUZW+2a
+ JocLNTY3SBlX7KZJ8niEbYW8esx7A+/E7qgnJfrrjxJpE7V6fB/QX7zq+Scn+a9qbF8M6lAsBXR
+ s/979gXYs2W9ww1wAdxjplD0VItaxERgoZuVWd53uHXYyaW6
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,153 +137,294 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The A508, A509 and A512 GPU OPP tables are filtered by speed bin, but
-there is no mapping from the fuse value to the bin: check_speed_bin()
-uses the raw fuse value as a bit index. Most fuse values are well beyond
-31; on arm64 the shift wraps and picks an unrelated bit. SDM660 fuse
-135 lands on bit 7, which the SDM630-derived table enables for 775 MHz,
-above the 647 MHz that bin runs, while fuses 157, 146, 122, 90 and 78
-select no OPP and the GPU fails to probe.
+The LDOs which can supply the MSM8996 CPU clusters have no driver, so the
+CPU rail always has to be at the voltage of the most demanding cluster.
 
-Add the fuse to bin tables of the vendor kernel to the catalog and use
-them when present, and defer the probe while the fuse cannot be read
-yet. Leave bin 0 for an unknown fuse, so that such a part only gets the
-OPPs every bin runs, and put fuse 0, the vendor default, in the top bin.
-
-Pick the bin numbers so that the existing device trees stay safe. The
-SDM630 775 MHz OPP is masked with 0xa2, so the A508 bins are numbered
-from 1: the top bin gets it, bins 2 and 3 do not. The SDM660 and SDM636
-device trees merge the same table into theirs, with the other OPPs
-masked 0xff. The A509 and A512 bins running 647 MHz or faster use bits
-2 to 4, outside 0xa2, and get at most 647 MHz from such a table. The
-bins topping out at 585, 430 and 370 MHz use bits 8 to 10 and still get
-no OPP from it, rather than frequencies they cannot run.
+Add one. The output follows a 7-bit reference, and bypassing it closes
+the block head switch to the rail once the power gate sequencer is idle;
+the bypass state is read back from the power gate mode. Probe programs
+the LDO, array power mux and power gate delay settings of the vendor
+kernel, and drops a cluster the bootloader left on its LDO back to the
+rail, as nothing knows the voltage it runs at. When a cluster may use
+its LDO is left to the CPU CPR, which knows the rail, the array power
+mux and the memory accelerator state. Without the bypass permission
+the CPR's requests are no-ops, so warn about a DT lacking it.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a5xx_catalog.c | 24 +++++++++++++++++++++
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c     | 36 ++++++++++++++++++++++++++++---
- 2 files changed, 57 insertions(+), 3 deletions(-)
+ MAINTAINERS                       |   1 +
+ drivers/regulator/Kconfig         |  13 +++
+ drivers/regulator/Makefile        |   1 +
+ drivers/regulator/qcom-kryo-ldo.c | 213 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 228 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
-index babd320f3b73..92c284317164 100644
---- a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
-@@ -58,6 +58,12 @@ static const struct adreno_info a5xx_gpus[] = {
- 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
- 		.funcs = &a5xx_gpu_funcs,
- 		.zapfw = "a508_zap.mdt",
-+		.speedbins = ADRENO_SPEEDBINS(
-+			{ 0,   1 },
-+			{ 162, 1 },
-+			{ 146, 2 },
-+			{ 135, 3 },
-+		),
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x05000900),
- 		.family = ADRENO_5XX,
-@@ -76,6 +82,15 @@ static const struct adreno_info a5xx_gpus[] = {
- 		.funcs = &a5xx_gpu_funcs,
- 		/* Adreno 509 uses the same ZAP as 512 */
- 		.zapfw = "a512_zap.mdt",
-+		.speedbins = ADRENO_SPEEDBINS(
-+			{ 0,   2 },
-+			{ 157, 2 },
-+			{ 146, 3 },
-+			{ 135, 4 },
-+			{ 122, 8 },
-+			{ 90,  9 },
-+			{ 78,  10 },
-+		),
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x05010000),
- 		.family = ADRENO_5XX,
-@@ -108,6 +123,15 @@ static const struct adreno_info a5xx_gpus[] = {
- 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
- 		.funcs = &a5xx_gpu_funcs,
- 		.zapfw = "a512_zap.mdt",
-+		.speedbins = ADRENO_SPEEDBINS(
-+			{ 0,   2 },
-+			{ 157, 2 },
-+			{ 146, 3 },
-+			{ 135, 4 },
-+			{ 122, 8 },
-+			{ 90,  9 },
-+			{ 78,  10 },
-+		),
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(
- 			0x05030002,
-diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-index d31d11ddd34a..db6d5a7e522b 100644
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -1806,10 +1806,11 @@ static bool a5xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
- 	return progress;
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ee5275471994..fa56305fd424 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23453,6 +23453,7 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/power/avs/qcom,cpr.yaml
+ F:	Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
+ F:	drivers/pmdomain/qcom/cpr.c
++F:	drivers/regulator/qcom-kryo-ldo.c
  
--static void check_speed_bin(struct device *dev)
-+static int check_speed_bin(struct device *dev, const struct adreno_info *info)
- {
- 	struct nvmem_cell *cell;
--	u32 val;
-+	u32 val, fuse;
-+	int i, ret;
+ QUALCOMM CPUCP MAILBOX DRIVER
+ M:	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
+diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+index aba6a81aedd1..90fee78c1cab 100644
+--- a/drivers/regulator/Kconfig
++++ b/drivers/regulator/Kconfig
+@@ -1172,6 +1172,19 @@ config REGULATOR_QCOM_PM8008
+ 	  Select this option to enable support for the voltage regulators in
+ 	  Qualcomm PM8008 PMICs.
  
- 	/*
- 	 * If the OPP table specifies a opp-supported-hw property then we have
-@@ -1820,6 +1821,29 @@ static void check_speed_bin(struct device *dev)
- 	 */
- 	val = 0x80;
- 
-+	if (info->speedbins) {
-+		ret = adreno_read_speedbin(dev, &fuse);
-+		if (ret == -ENOENT)
-+			fuse = 0;
-+		else if (ret)
-+			return dev_err_probe(dev, ret, "failed to read the speed bin\n");
++config REGULATOR_QCOM_KRYO_LDO
++	tristate "Qualcomm Kryo CPU cluster LDO driver"
++	depends on ARCH_QCOM || COMPILE_TEST
++	depends on HAS_IOMEM
++	select REGMAP_MMIO
++	default MSM_GCC_8996
++	help
++	  This driver supports the LDOs which can supply a Kryo CPU cluster
++	  from the CPU rail on MSM8996, under the control of the CPU CPR.
 +
-+		val = BIT(0);
-+		for (i = 0; info->speedbins[i].fuse != SHRT_MAX; i++) {
-+			if (info->speedbins[i].fuse == fuse) {
-+				val = BIT(info->speedbins[i].speedbin);
-+				break;
-+			}
-+		}
++	  Say M here if you want to include support for this regulator as
++	  a module. The module will be named "qcom-kryo-ldo".
 +
-+		if (info->speedbins[i].fuse == SHRT_MAX)
-+			DRM_DEV_ERROR(dev, "missing support for speed-bin: %u\n",
-+				      fuse);
+ config REGULATOR_QCOM_REFGEN
+ 	tristate "Qualcomm REFGEN regulator driver"
+ 	depends on ARCH_QCOM || COMPILE_TEST
+diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+index dbde398ebe46..9f87ca5ddca8 100644
+--- a/drivers/regulator/Makefile
++++ b/drivers/regulator/Makefile
+@@ -125,6 +125,7 @@ obj-$(CONFIG_REGULATOR_NEX10000UB) += nex10000ub-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_LABIBB) += qcom-labibb-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_LCDB) += qcom-lcdb-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_PM8008) += qcom-pm8008-regulator.o
++obj-$(CONFIG_REGULATOR_QCOM_KRYO_LDO) += qcom-kryo-ldo.o
+ obj-$(CONFIG_REGULATOR_QCOM_REFGEN) += qcom-refgen-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_RPM) += qcom_rpm-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_RPMH) += qcom-rpmh-regulator.o
+diff --git a/drivers/regulator/qcom-kryo-ldo.c b/drivers/regulator/qcom-kryo-ldo.c
+new file mode 100644
+index 000000000000..bc6ce45e203a
+--- /dev/null
++++ b/drivers/regulator/qcom-kryo-ldo.c
+@@ -0,0 +1,213 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+		devm_pm_opp_set_supported_hw(dev, &val, 1);
-+		return 0;
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/io.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/regulator/driver.h>
++#include <linux/regulator/machine.h>
++#include <linux/regulator/of_regulator.h>
++
++#define APC_LDO_VREF_SET		0x08
++#define APC_LDO_VREF			GENMASK(6, 0)
++#define APC_PWR_GATE_MODE		0x18
++#define APC_PWR_GATE_MODE_BHS		BIT(0)
++#define APC_PWR_GATE_DLY		0x28
++#define APC_PWR_GATE_DLY_MASK		GENMASK(11, 0)
++#define APC_LDO_CFG			0x40
++#define APC_APM_CFG			0x50
++#define APC_APM_CFG_MASK		GENMASK(7, 0)
++#define APC_PGSCTL_STS			0x60
++#define APC_PGSCTL_STS_FSM		GENMASK(5, 4)
++
++#define APC_PGS_SWITCH_TIMEOUT_US	10
++
++/**
++ * struct kryo_ldo_data - SoC specific LDO settings
++ * @min_uV:       output at the lowest reference setting
++ * @uV_step:      output change per reference step
++ * @ldo_cfg:      LDO configuration
++ * @apm_cfg:      cluster array power mux configuration
++ * @pwr_gate_dly: power gate sequencer delays
++ */
++struct kryo_ldo_data {
++	unsigned int min_uV;
++	unsigned int uV_step;
++	u32 ldo_cfg;
++	u32 apm_cfg;
++	u32 pwr_gate_dly;
++};
++
++/* Bypassing the LDO closes the block head switch (BHS) to the CPU rail */
++static int kryo_ldo_switch(struct regmap *map, bool bhs)
++{
++	u32 sts;
++	int ret;
++
++	ret = regmap_update_bits(map, APC_PWR_GATE_MODE, APC_PWR_GATE_MODE_BHS,
++				 bhs ? APC_PWR_GATE_MODE_BHS : 0);
++	if (ret)
++		return ret;
++
++	return regmap_read_poll_timeout_atomic(map, APC_PGSCTL_STS, sts,
++					       !(sts & APC_PGSCTL_STS_FSM), 1,
++					       APC_PGS_SWITCH_TIMEOUT_US);
++}
++
++static int kryo_ldo_set_bypass(struct regulator_dev *rdev, bool enable)
++{
++	struct regmap *map = rdev_get_regmap(rdev);
++	int ret;
++
++	ret = kryo_ldo_switch(map, enable);
++	if (ret) {
++		dev_err(&rdev->dev, "switch to %s failed: %d\n",
++			enable ? "BHS" : "LDO", ret);
++		kryo_ldo_switch(map, !enable);
 +	}
 +
- 	cell = nvmem_cell_get(dev, "speed_bin");
- 
- 	if (!IS_ERR(cell)) {
-@@ -1836,6 +1860,8 @@ static void check_speed_bin(struct device *dev)
- 	}
- 
- 	devm_pm_opp_set_supported_hw(dev, &val, 1);
++	return ret;
++}
++
++static int kryo_ldo_get_bypass(struct regulator_dev *rdev, bool *enable)
++{
++	u32 val;
++	int ret;
++
++	ret = regmap_read(rdev_get_regmap(rdev), APC_PWR_GATE_MODE, &val);
++	if (ret)
++		return ret;
++
++	*enable = val & APC_PWR_GATE_MODE_BHS;
 +
 +	return 0;
- }
- 
- static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
-@@ -1861,7 +1887,11 @@ static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
- 
- 	a5xx_gpu->lm_leakage = 0x4E001A;
- 
--	check_speed_bin(&pdev->dev);
-+	ret = check_speed_bin(&pdev->dev, config->info);
-+	if (ret) {
-+		kfree(a5xx_gpu);
-+		return ERR_PTR(ret);
++}
++
++static const struct regulator_ops kryo_ldo_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.set_bypass = kryo_ldo_set_bypass,
++	.get_bypass = kryo_ldo_get_bypass,
++};
++
++static const struct regmap_config kryo_ldo_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = APC_PGSCTL_STS,
++	.fast_io = true,
++};
++
++static int kryo_ldo_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	const struct kryo_ldo_data *data;
++	struct regulator_config config = { };
++	struct regulator_desc *desc;
++	struct regulator_dev *rdev;
++	void __iomem *base;
++	struct regmap *map;
++	u32 val;
++	int ret;
++
++	data = of_device_get_match_data(dev);
++	if (!data)
++		return -EINVAL;
++
++	desc = devm_kzalloc(dev, sizeof(*desc), GFP_KERNEL);
++	if (!desc)
++		return -ENOMEM;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	map = devm_regmap_init_mmio(dev, base, &kryo_ldo_regmap_config);
++	if (IS_ERR(map))
++		return PTR_ERR(map);
++
++	desc->name = dev_name(dev);
++	desc->supply_name = "vin";
++	desc->ops = &kryo_ldo_ops;
++	desc->type = REGULATOR_VOLTAGE;
++	desc->owner = THIS_MODULE;
++	desc->min_uV = data->min_uV;
++	desc->uV_step = data->uV_step;
++	desc->n_voltages = FIELD_MAX(APC_LDO_VREF) + 1;
++	desc->vsel_reg = APC_LDO_VREF_SET;
++	desc->vsel_mask = APC_LDO_VREF;
++
++	/*
++	 * Nothing knows the voltage a bootloader left the cluster at, so
++	 * start from the CPU rail.
++	 */
++	ret = regmap_read(map, APC_PWR_GATE_MODE, &val);
++	if (ret)
++		return ret;
++
++	if (!(val & APC_PWR_GATE_MODE_BHS)) {
++		dev_info(dev, "switching the cluster to the CPU rail\n");
++		ret = kryo_ldo_switch(map, true);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to switch to the CPU rail\n");
 +	}
- 
- 	nr_rings = 4;
- 
++
++	regmap_write(map, APC_LDO_CFG, data->ldo_cfg);
++	regmap_update_bits(map, APC_APM_CFG, APC_APM_CFG_MASK, data->apm_cfg);
++	regmap_update_bits(map, APC_PWR_GATE_DLY, APC_PWR_GATE_DLY_MASK,
++			   data->pwr_gate_dly);
++
++	config.dev = dev;
++	config.regmap = map;
++	config.of_node = dev->of_node;
++	config.init_data = of_get_regulator_init_data(dev, dev->of_node, desc);
++	if (!config.init_data)
++		return -ENOMEM;
++
++	if (!(config.init_data->constraints.valid_ops_mask &
++	      REGULATOR_CHANGE_BYPASS))
++		dev_warn(dev, "no regulator-allow-bypass, the cluster stays on the CPU rail\n");
++
++	rdev = devm_regulator_register(dev, desc, &config);
++	if (IS_ERR(rdev))
++		return dev_err_probe(dev, PTR_ERR(rdev),
++				     "failed to register the LDO\n");
++
++	return 0;
++}
++
++static const struct kryo_ldo_data msm8996_kryo_ldo_data = {
++	.min_uV = 325285,
++	.uV_step = 4466,
++	.ldo_cfg = 0xf1f0e471,
++	.apm_cfg = 0,
++	.pwr_gate_dly = 0x101,
++};
++
++static const struct of_device_id kryo_ldo_match_table[] = {
++	{ .compatible = "qcom,msm8996-kryo-ldo", .data = &msm8996_kryo_ldo_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, kryo_ldo_match_table);
++
++static struct platform_driver kryo_ldo_driver = {
++	.probe = kryo_ldo_probe,
++	.driver = {
++		.name = "qcom-kryo-ldo",
++		.of_match_table = kryo_ldo_match_table,
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++	},
++};
++module_platform_driver(kryo_ldo_driver);
++
++MODULE_DESCRIPTION("Qualcomm Kryo CPU cluster LDO driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.47.3
