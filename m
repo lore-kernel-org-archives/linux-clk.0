@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797636405;
-	b=iQz243kumrtlkYpige7dmeqmDrakfwDwYGv+XTWU55fcyAIUrpTzDkB3zWocc6KiGdgT
-	 SiQfJ8VSE3hDiDcrh857snNts9mZnILNY/WEG0nNmaa+el8aILbKeH0wkFKOdDp+YNA1K
-	 aInmI0ygWSYixGB0uaggqJOZBgZJbI8NumtJRe91bXEHUsCUPjTXbS3+W70qMrWRP+5iu
-	 rUlWZo52FhRiUh59XHwtgrl7RyxFNLFuDUKGDItcETX99TKReMKzP8liBrLXBaOPW7Zzn
-	 SvmfpNHr6Y1v8EhOvDHMtPgX9ZZGI40sunPYpJ78n+rrdvwEogyYH88ySFiERT5Y7xw==
+	b=36YjL4aTe+o5bbz8pEtNUrqpwtgsGD+0G7enZt9uyqIIkihUd5386EbSLI9Iisfq+F/3
+	 xSQR249GaBrKHYHaa0/h9EZgSD6xSFYCxd70yweuY6EUNASt7K6DsRtDwn2f3D8dF3h3E
+	 tziiOg5YV/8ecp/BRTgeVDAOfLZym54deXMvIhDoWJpNZeL5Fl+b1dzXDxY8kd0nSrizG
+	 ewD/8RD1vhk8CaHxLDQTTlxFuSHJCwFX89EmFnRvoTfKdEXvQbRWIRNw/CAVpFJMbjzBF
+	 euOIVmr5jEpvG3+iUGPI8w1DCbiS1JbsOy2ESUNNRSzIr9NA+BrWfglN+sdQaFRojnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797636405;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3DvLa3fLoh716nwJvbTWGQAQ003Ad+l5v9Rlr/Oef+o=;
-	b=sYBNNJihAPGbKIDiqluI8EoHInJthVuljaU0xF+w+RWkYBcgcS9X6CUohCaTndOoDyJ0
-	 9rOT7BsVX6HB8/5brTYn2ctuYsMSbrr+VVu08Havbn/KBvB0DeVgF9kqmmKHggCqebiUV
-	 47ntNr3r+m9MoI1QWkoUkDh70YXdg7fV3PD8uMoXaTd5mXInmCPf/ucHGNiBa7g1bMB1p
-	 TS81xSLs6RbZZMO49QUE+ghc3am2KTOIZgZNBOOvuakxniYPHKdWv1BEy7hyAWho/0DFj
-	 9TS0eOhT+oa5ZmJXuc/E5iY9JxVsg2HQpnqub/VGuNgGIt1shpxZVGc0P/kL3AfDOvw==
+	bh=z52oCxj6YJMr/6BFXwjEXtmNr+nXSUY8iKqRpHgl8Ws=;
+	b=h0206dpxsHbNleAXQ0q9tX0QkcG1Lxd7IUOkj8Ep7lyCDuptUlqcqmqom0T6ENJU4XLB
+	 F0tR8Fv/sfCgHA/8vExtgDes9QQFjQzwAEOOG6bVW3g9XK/hR2MnRXa1ebCJ7YidDiquG
+	 jXcYevfc6ht46GSUnC8bfhARKNsToiDicPKzzvmE+h0U9wJUyX+m5efkJyxJXcf5s0mre
+	 N23PDhfeL1sYhTpqU+DYZhxRDXTaNXBCu4APmRCFT0lWr9gf4zka59sgUHdusmBCWk6xo
+	 8yJ6UQxOB+MSNGYwlQGI8Lg4zcmG+11O3/DIbFiK/D7U8RjxKK6b0oF1+eYaG5S/eNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5orfaoo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAxgraq7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 096F3606A32D;
-	Fri, 18 Dec 2026 23:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE960606A32D;
+	Fri, 18 Dec 2026 23:26:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5orfaoo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EC21F000D9;
-	Fri, 18 Dec 2026 23:26:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAxgraq7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21ADF1F000DA;
+	Fri, 18 Dec 2026 23:26:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636404;
-	bh=3DvLa3fLoh716nwJvbTWGQAQ003Ad+l5v9Rlr/Oef+o=;
+	s=k20260515; t=1797636405;
+	bh=z52oCxj6YJMr/6BFXwjEXtmNr+nXSUY8iKqRpHgl8Ws=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N5orfaooaEx4wM2uT2rWa+LgLwNudz1ax9M+W39TAyiN7Z6A9FEMVSOfitquuLA2h
-	 ckLsPJy2M0z2R19hwU71x8uAhggtDIqWvfcMfVBmCEr5wBPo0a5cgyQL0u4iJ8AcxX
-	 +coVgeKV4ny5r/vH47C4MFNMUF5FfCP/9WZXX/rPxZkHvq+8uUEPZeE+8qO6aFyEOf
-	 Nl9U6PcZyIcAJzKoHAjquXw6bz5zxSe7jJ9ftrfDFU8B3nVvUJBTNVXMgaKudc9L7R
-	 zk+gQPmKfW6/SSlq+nvk8gpPYdoZ7/+fCTEQVc47cpkDOO2YJsc8AzMWE/nqLM11Ne
-	 vOvqr4Vs31bJQ==
-Message-ID: <sashiko-outbox-278777@kernel.org>
+	b=PAxgraq7R32w0L4zlK6VMut3mO82MdjCxxPaHe/SDvfNHA50XmjPnZQN9Y4uVVmAU
+	 dL3L5klm+emFtPwaUULrQTodXscPxhVsnCkz6fnScfhEpnE7T0mYsmsXP+Rcwd3MAC
+	 u2B+OBFvAxWSOSvsxx+XDUoR1R7BGP9wGoKsHhx/sEGU1RLsg8+MKukw4CoEojXQ2w
+	 wJNaQ1YFWNjTVP4ayUarKjBA7XqDIQhnKpjocIEuZ6MTMYbJivZwDQxj1wlADHwwHe
+	 cWP9QF6LRtq+U5MvtagVV5YqIIv5P1ZiqgS+tbz4TYIeZeqecfAIvkSrerUW1VskKQ
+	 ukitpmnzkKoqA==
+Message-ID: <sashiko-outbox-278778@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 02/70] dt-bindings: display: msm: gpu: describe the
- A5xx GX and rail power domains
+Subject: Re: [PATCH v16 09/70] regulator: add a driver for the MSM8996 Kryo
+ CPU cluster LDO
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-2-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-9-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-2-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-9-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,78 +61,119 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:26:43 +0000
+Date: Fri, 18 Dec 2026 23:26:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: gpu.yaml nested if/then omits power-domain-names
-  minItems
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] regulator: qcom-kryo-ldo: kryo_ldo_set_bypass() inverts mode
+  on error
+- [Low] regulator: qcom-kryo-ldo: duplicate
+  regulator_get_bypass_regmap() helper
 --
 
-commit 549173104e11c0d122ad9470eb45d9ddcf14fdf1
+commit 4092cbaaed93b10ca287ce814b23b8ed297d9964
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-dt-bindings: display: msm: gpu: describe the A5xx GX and rail power domains
+regulator: add a driver for the MSM8996 Kryo CPU cluster LDO
 
-This commit updates the Adreno GPU binding to allow A508, A509, A512, A530
-and A540 nodes to list up to three power domains (gx, cpr, mx) and requires
-power-domain-names when more than one domain is specified.
+This commit adds a regulator driver for the Qualcomm MSM8996 Kryo CPU
+cluster LDOs, supporting linear voltage selection and switching between
+the LDO and the block head switch (BHS) bypass path to the CPU rail.
 
-> diff --git a/Documentation/devicetree/bindings/display/msm/gpu.yaml b/Doc=
-umentation/devicetree/bindings/display/msm/gpu.yaml
-> index 3c90a09febe70..4142c78d5160e 100644
-> --- a/Documentation/devicetree/bindings/display/msm/gpu.yaml
-> +++ b/Documentation/devicetree/bindings/display/msm/gpu.yaml
+> diff --git a/drivers/regulator/qcom-kryo-ldo.c b/drivers/regulator/qcom-k=
+ryo-ldo.c
+> new file mode 100644
+> index 0000000000000..bc6ce45e203a6
+> --- /dev/null
+> +++ b/drivers/regulator/qcom-kryo-ldo.c
+> @@ -0,0 +1,213 @@
 
 [ ... ]
 
-> @@ -297,6 +302,40 @@ allOf:
->              - const: core
->                description: GPU Core clock
->=20
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            pattern: '^qcom,adreno-5(08|09|12|30|40)\.[0-9]+$'
-> +    then:
-> +      properties:
-> +        power-domains:
-> +          minItems: 1
-> +          items:
-> +            - description: GX power domain
-> +            - description: CPR performance domain of the GPU rail
-> +            - description: MX performance domain
-> +        power-domain-names:
-> +          minItems: 1
-> +          items:
-> +            - const: gx
-> +            - const: cpr
-> +            - const: mx
-> +      if:
-> +        properties:
-> +          power-domains:
-> +            minItems: 2
-> +        required:
-> +          - power-domains
-> +      then:
-> +        required:
-> +          - power-domain-names
+> +/* Bypassing the LDO closes the block head switch (BHS) to the CPU rail =
+*/
+> +static int kryo_ldo_switch(struct regmap *map, bool bhs)
+> +{
+> +	u32 sts;
+> +	int ret;
+> +
+> +	ret =3D regmap_update_bits(map, APC_PWR_GATE_MODE, APC_PWR_GATE_MODE_BH=
+S,
+> +				 bhs ? APC_PWR_GATE_MODE_BHS : 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_read_poll_timeout_atomic(map, APC_PGSCTL_STS, sts,
+> +					       !(sts & APC_PGSCTL_STS_FSM), 1,
+> +					       APC_PGS_SWITCH_TIMEOUT_US);
+> +}
+> +
+> +static int kryo_ldo_set_bypass(struct regulator_dev *rdev, bool enable)
+> +{
+> +	struct regmap *map =3D rdev_get_regmap(rdev);
+> +	int ret;
+> +
+> +	ret =3D kryo_ldo_switch(map, enable);
+> +	if (ret) {
+> +		dev_err(&rdev->dev, "switch to %s failed: %d\n",
+> +			enable ? "BHS" : "LDO", ret);
+> +		kryo_ldo_switch(map, !enable);
+> +	}
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can kryo_ldo_set_bypass() switch a live cluster off the CPU rail onto an
+unconfigured LDO when an already-matching bypass request fails?
+
+kryo_ldo_probe() leaves the cluster in BHS bypass mode with
+APC_PWR_GATE_MODE_BHS set.  When the first consumer calls
+regulator_allow_bypass(ldo, true), regulator core still invokes
+kryo_ldo_set_bypass(rdev, true) because bypass_count starts at zero.
+
+In kryo_ldo_switch(), regmap_update_bits() skips the write when the bit
+is already set, yet it still polls APC_PGSCTL_STS_FSM.  If that times
+out, the error path calls kryo_ldo_switch(map, false), switching the
+cluster onto the LDO and risking undervolting or hanging it.
+
+Using regmap_update_bits_check() to check whether APC_PWR_GATE_MODE_BHS
+changed would avoid polling or rolling back when the mode already
+matches.
+
+> +
+> +static int kryo_ldo_get_bypass(struct regulator_dev *rdev, bool *enable)
+> +{
+> +	u32 val;
+> +	int ret;
+> +
+> +	ret =3D regmap_read(rdev_get_regmap(rdev), APC_PWR_GATE_MODE, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*enable =3D val & APC_PWR_GATE_MODE_BHS;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct regulator_ops kryo_ldo_ops =3D {
+> +	.list_voltage =3D regulator_list_voltage_linear,
+> +	.map_voltage =3D regulator_map_voltage_linear,
+> +	.set_voltage_sel =3D regulator_set_voltage_sel_regmap,
+> +	.get_voltage_sel =3D regulator_get_voltage_sel_regmap,
+> +	.set_bypass =3D kryo_ldo_set_bypass,
+> +	.get_bypass =3D kryo_ldo_get_bypass,
+> +};
 
 [Severity: Low]
-Should this nested then branch also raise minItems on power-domain-names?
+Can this use regulator_get_bypass_regmap() instead of open-coding
+kryo_ldo_get_bypass()?
 
-Because power-domain-names keeps minItems: 1 and dtschema validates array
-lengths independently, a node with three power-domains entries and only
-power-domain-names =3D "gx" still passes validation.  Any unnamed performan=
-ce
-domains beyond the length of power-domain-names would then be silently skip=
-ped
-by a driver that looks them up by name.
-
-Pairing matching minItems constraints for two and three domains (for example
-via separate conditionals or oneOf) would reject truncated name lists.
+Setting desc->bypass_reg to APC_PWR_GATE_MODE and desc->bypass_mask to
+APC_PWR_GATE_MODE_BHS lets kryo_ldo_ops reuse
+regulator_get_bypass_regmap() directly, matching the regmap voltage
+helpers already used here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D2
+16-0-34de6f321794@oss.qualcomm.com?part=3D9
