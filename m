@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591623;
-	b=GGfLjExh9mkRSGu9wRgkQCWiDJf8//JzSB5xdNOsSrR7oCpOg/L4+kYRkewVpfqx6kEJ
-	 SpG0e/B71XbtNxn2L9RYGwOAclKW6BncDz0Ww6qjTOmXs5rQqsLDFz3YRMbtFA82ghPql
-	 RV+fLQc/QuDwWwFo2KB03p1yAj2AyRBktZ9V8j3huq4HuxTsDv2Ivy2JA7059sBRS1P7R
-	 EXLWolPya/M5DxeBLb8dOxKSXRK4IfWM2Ido39Gd+SohUehjUdJCfNeK6XtGhccHp+j6B
-	 j7Q/8pzY26W8Ju3ZFKWBj2pj5s+dvUjqx85nZ6RBaOcgzocWbLiFx7CI0feFm2ll7Qw==
+	t=1797591634;
+	b=KYsc6h/rCliYYefSd6oT/4DOp3uZesFlW9eE+HJDVHry7uwep3xx/cOqLarxYfZFAcXq
+	 4xR3jkpyxbZojEzDfXI6Nvrnq/qsEVQvkCEAt1TJ+sh9sN8+MceMwhfc8/u6nzMn7oUj1
+	 Ow1jKydtehUYq+tWLp9b+f6Fc50DKgaGsi3DQFXc+6T7j1FjiHlspytqtSTFax+DCPbhe
+	 HW5w3uDlT/43U99i9+sUOJ1R6pE2XUU8w4Q/U7h5euKUqokq1QDhO+lNoX76Pt4CVriKt
+	 Au0yl0x/JiYUw0RjFCTDM0EH2GN4qCXc7EZGBjsxCnVq8Ma26QzlaV/zGeYyxwf0dfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591634;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=S6RrCn0pSFcUHMUQsBMS+LXyFeCdjrmRvQM2mCHkC18=;
-	b=JNTDjg3VImkQp8bT5R/Zo7zyKiAdxZeWkS46Ie6/SCh5mIL3dqJQYsdLlxakc+Ta062G
-	 NUVtQWs1GNlRnPmpnL5urDW9Ch8tUTxxj3d27ALEE1fZEJdkbdD4EKoahKpQsdQvLHQSN
-	 t3NEDf7hBeNpsqyz42cpub1A0tQ4VHv2uh6JVcRnx/mcCitTnArhe2nHiKouvQXaprTVr
-	 /1tfcFX/yulhKrlFJgIX+FOajkTXhhoXib+E90xIJSBGcYCD3X9dei+Y1p6woGapREdSk
-	 5qRuatS3VgGklWh6daBGPHSnTJDiiijhulXInZ/9Q2XtX8SIvibgPeghuomI66S86iA==
+	bh=Pmjqdo3IxVkBQtkHab50yVZjEKuC/3HvhUj8rGKi6lw=;
+	b=z3oeSo2fC9yzy9QSqV2uXrW2WsfkHsCd1EaSMbQ/zbwj2Wk+xPmRd0jkw8l836QFdQUi
+	 LqYjIBOa2wf4YTuL/F8cegwRioe1ZjlVUWect6x1NigIHIjCdCH1RfcTKWXdmpeZAJnuJ
+	 1k5G4z/PSPHkdKi8wXlBJBoZiVQobZ7n1LhRFIZNz/cj3RyMtsZoUsGMfBU3eVbLJRHZ4
+	 odZFFh+hEm4Jv2g1bXoSfTjA5LkpEaJloRsgTxXVfQLyK/i1hVS59tM26ia9s6GhrIh0p
+	 xgPaikVF2QUzAEEn240D8lGCe7wUTFYLIyrjpB1Ll6f8VSzNUsfOAi6k3AJtO6wov9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZwR0uyH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhT3kxZQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F70606A32D;
-	Fri, 18 Dec 2026 11:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A524606A339;
+	Fri, 18 Dec 2026 11:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZwR0uyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4391F000D9;
-	Fri, 18 Dec 2026 11:00:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhT3kxZQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AA341F000D9;
+	Fri, 18 Dec 2026 11:00:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591622;
-	bh=S6RrCn0pSFcUHMUQsBMS+LXyFeCdjrmRvQM2mCHkC18=;
+	s=k20260515; t=1797591633;
+	bh=Pmjqdo3IxVkBQtkHab50yVZjEKuC/3HvhUj8rGKi6lw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hZwR0uyHoCUrET3czeIC1+14Y2NLVu+kHo4kfxXtx77V4z1CY1+lWf8u3TcKvGxyC
-	 d9RZUheGxjUoC5GnIl6tpnOAZvtglPRsQbJawDP5NM47s3FhnnoEZWQS+qxO9gkzbW
-	 dBeKmJCA0f/ZumFgVR3HDaasqqmaClN4ktFKHoItm1Bo/3mftbfWl2K+dP1WdaEj/V
-	 gD08xDD7ruGmXR7xQ4rpNQGp7TcovNnU0gfuX3/Uxk6qKRUYjUf4ed3VyNF7KUMKE/
-	 U6OY8PYNJxKbiXTOvD20wX4oPD2QN4WedepSFYA6a/YM73rdCyKP5iBh1Ed1hqzQIT
-	 SmoYr/nuYSF7Q==
-Message-ID: <sashiko-outbox-277389@kernel.org>
+	b=MhT3kxZQ1hWhWAQsWbJV6JaQJLlRvs6ciDU3o/hZ5QaofKjkhsNwEttL4Ks7mXLpv
+	 BmKEyl2wlVQrAZ6BvAkFmDnQOdNEl3gKspGpLGXTY9TgkJcnSDvxUrG0VVKzdhDRLo
+	 DXDt6XGvbEJQcnEUnmmrtXPouNWb6Ar3tQQEn8g3wIwZnBXCcKdDIjRPcNOT78XyXg
+	 yo6R0ffCSrH5Le3XN/zi+sypIAaggxz3IwCcEvmt8uQWsnknxg/53yDHzHkNs69Vq3
+	 p2RL0r6TEgAMrhlBA5GgNYMOQRFIY//yGwY+REwAGuFiYaVQ3SrvPxGncjaoM0fRa6
+	 IN3JphBOEkMfg==
+Message-ID: <sashiko-outbox-277395@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/8] clk: qcom: camcc-sm8550: Add MMNoC voting for
+Subject: Re: [PATCH 1/8] clk: qcom: camcc-kaanapali: Add MMNoC voting for
  camera titan top GDSC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-2-b4865dc93199@oss.qualcomm.com>
+In-Reply-To: <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-1-b4865dc93199@oss.qualcomm.com>
 References: <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-0-b4865dc93199@oss.qualcomm.com>
- <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-2-b4865dc93199@oss.qualcomm.com>
+ <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-1-b4865dc93199@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,17 +61,18 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:00:22 +0000
+Date: Fri, 18 Dec 2026 11:00:33 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] clk: qcom: camcc-sm8550: missing Fixes trailer on MMNoC hang fix
+- [Low] clk: qcom: camcc-kaanapali: missing Fixes trailer for bug-fix
+  commit
 --
 
-commit 3c17c45d5473185b74f44935dd07b79e12ffc2ea
+commit 184a25c751f9a1020d6e4d1a6212b85048d63c71
 Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-> clk: qcom: camcc-sm8550: Add MMNoC voting for camera titan top GDSC
+> clk: qcom: camcc-kaanapali: Add MMNoC voting for camera titan top GDSC
 >
 > If MMNoC collapses while the camera titan top GDSC is still enabled,
 > MMNoC can get stuck, causing subsequent bandwidth requests also to fail.
@@ -81,13 +82,13 @@ Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 > Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
 [Severity: Low]
-This looks like a bug fix for an MMNoC hang when cam_cc_titan_top_gdsc is
-enabled.  Should this include a Fixes tag so stable trees and regression
-tracking can pick it up?
+This fixes a bug where MMNoC can get stuck if it collapses while
+cam_cc_titan_top_gdsc is enabled.  Should this include a Fixes tag for the
+commit that introduced cam_cc_titan_top_gdsc?
 
-  Fixes: ccc4e6a061a2 ("clk: qcom: camcc-sm8550: Add camera clock controlle=
-r driver for SM8550")
+  Fixes: 92aae35f667c ("clk: qcom: camcc: Add support for camera clock cont=
+roller for Kaanapali")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-camcc-tita=
-n-top-gdsc-mmnoc-voting-v1-0-b4865dc93199@oss.qualcomm.com?part=3D2
+n-top-gdsc-mmnoc-voting-v1-0-b4865dc93199@oss.qualcomm.com?part=3D1
