@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612450;
-	b=YevKVnaEi4mCD48gOlt8lQ8b515ZscBjjTK9Jpk0VMFjw1Au8GmvhDjyw7M25MV88Gc/
-	 uPs3KZuEATiOBD/gaDMv6Q+mF6eBVM4uSEpkiPpuOlXz2T0gJwt6sYGEW2Vsl4a4XA24p
-	 +QBHLxxtJSbWaYSBJyFUBA6kAHaxtv6MRpqDaHGc++R9cqde09i8HaGhBZu5od/vC/9/2
-	 ITkfVpey5A5+jhUje53fNeUYOosynC2PS6fzbvII7j09CebHe7mLVcZb11ZGi8ISJkT2Y
-	 pGO/D6Y88DbjM/dxnXK/PBa7V5eECCcuYyHTpchIz90Y14DL/0Eo+SX5BpDaeLDcz6g==
+	t=1797612647;
+	b=oYpZePoOQxNKHTRlXuqPIXxNcJPIb4xPaQtYV5irlSLPjSfo2VNU19r2hCFSIvighsmK
+	 XYR/r3WG3RoiBKT6INVIz8iWL4JvTbolWQdMEMwqNinQ51d0YBNrsbCEMr7bDSGEZfBY0
+	 kriCaWHbdDlozXQ+mNlm2S3d0B7kTsPeEktQErCP7pIvHz8AxlRXsZaTtiG3vW3TTW4BJ
+	 ZP8uhS4mBw1MtF4mypzxaCSMoqbVvNoP5raXUyjMgZIzsQN7HYKefiuPLhMOvbZgWab9o
+	 ccN6HY3zvZaLZw297Cesr8z3QUt1hX8PQa9jCBaOIlbiAaaUA7Z7sISjIlP5+vurclg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612450;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=qu180HfuAbpD8XS71rOaT1Bl4hBs05+QExYd+fiCTWI=;
-	b=hgPBPByUdSNWphHOpikRPZbbalyHkkCP9vChHmpqyYHvUZDatImfJFfHleho1MJP6mBg
-	 JMjbZ5TKgMD7qaQ94WrOnWSKDqhYQM8uVI9byqql22M3oNE7mVD1IfK3X+ookB0vhlOf5
-	 SSQwy66oNisd+NSQ/mkNV2+ject7SfIDA+15QwRcpoIFNKcc8n9afhT0iomABYrgI/bCt
-	 BwkEOcVYPRZRumrI9iBU99ypUkpIoy0hOZ0OFfkI0RBI3F969Pd68mgwk8k48NdkEIJ9w
-	 8EcJXaasdmairJe9g8VS1ffBEr2kTMtvbGt9J1rwZ7ifAzEkR/UMR1dtvtVvvwVi0oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612647;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Vm5X6cwjlVSnWO9tyNyT4mak7lAlkkeUmIuwtA9tAK0=;
+	b=eGOc6Ip/0G7UKGqd3D0LV4A9+JojfMEMO92WVMwpx0xGnadsG3lrSVhP2uNlwiqc4jYP
+	 sWTcdx4adGNM47vjQXEXbWvlIA3Q7G43rQbEvAfvV0XRZOJIgFoAbb/hGBL3effkKve5P
+	 SWSNg/EgcAMCKQmj4AlW0C5ymVAHUa1WKdaX7GSuO6d+Do5yjjOS6ytWjP9wyICfGkJQe
+	 vT+yrn4heCPVG5eXTep0CQZ59Ssf8HS9p9fo8vZ/xP8iLziC0lWbRwP0nPubw2x+EXDKp
+	 Fooq184KLQWIj4v8LWr3mCo6QOb60JFMN8ChR5LjKIJ7fxA53xM49zi1g48sOEBi24A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=gQbEMclE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OMZFZroD;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X7ioRV1q;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35BD606A333
-	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A35BD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B600B606A699
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 16:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B600B606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=gQbEMclE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OMZFZroD
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id C47CE1380660
-	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 11:47:27 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:47:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797612441;
-	 x=1797616041; bh=qu180HfuAbpD8XS71rOaT1Bl4hBs05+QExYd+fiCTWI=; b=
-	gQbEMclEyQ6aJUImE/AMiBXqwMAd5BDyTara1p1giFbZqGgl7b+T1rz+jUOroWEk
-	bIRfje15xOdvLQ1FHW0BFMu6YzvCdhnegbsDP8r0ViKeyk0DDeqKchNnQ9RJBDhw
-	9FzZ+wHG0V8Y9jmImFjLk6VJTCybbzqot74XiHOKrbFSPNukm5tS7EXKqx285mu9
-	qLqKsBGSEpz25tcL6FqpQSkspF+UZ4kPglBicKfjuuhu9NYDy24YHIv20oCNUOyL
-	c9Vv80sjSC1yhjAjZCfZE4z+ORL2aUq3ACZBuOhTqWzRtjpD2cRx7By+y1ijnvbQ
-	K/N8Hvk49vJtTYi7IFwkmw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797612441; x=
-	1797616041; bh=qu180HfuAbpD8XS71rOaT1Bl4hBs05+QExYd+fiCTWI=; b=O
-	MZFZroDR5lIJMfJHsMGzeWHvlvqtQ7+pudWuaTQh+OwuIErywsnbSMd3Np+orrCc
-	BlMuRC84oYLt8eoEbEwhUBn3MhinMQay5E0pIeEqraVvmiYctBJZetJJoDRbxqjW
-	zwDK4TXWsFuMgdkPGj0tc3if0RobscMJMWC1fRJKOK8X7rVohMHLBOF4b+ur9ER2
-	PkfQUScnVJpbjxAJZP8pJWYmbPJsuhyCfRbiH+AUTnTfsxdYvAuQO8wJxRd0YjR4
-	UzsI4JY5uplgX7y7YNqbOpcmYZmYE00tUx8C3KlJ9usshxYGSFTnwiQ+iNK9GZJa
-	D+1ZTxHVME9BkIFxScrEQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797612441; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:dZ4kVbZg4rRA+5WzWkU7yTajWjQOxdfsxkN6HYgcFJfNN/J
-	DZj3YHsOW7xEwLREh2ay4DjpyHMLl/H5noUpDVjUYVuYJoegR3q4PSMPowMRO1Np
-	7Inf1w58EDt/DSzUK7nrXJQ/QUeBPJ7Pxm9nfFaN8RtckFx0pUOZVunw+viCkBrk
-	lIXNOd3u2oP70w2WpLyWXUnUYvuQ4sntuYiwBkxMYjmjIpORzUmJ8n5ZSNbRu7rS
-	hcw9FpcF82Sd3/6tYbC7dUe1LI+6r8SJEVB9VWLpj/37psF9mzjhJZ62BhgYEYNQ
-	IQBwVpYU+rqk1g6mRwxtTNFsFvBXkcbFtmB8TFw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:3FaRW5V5hgu42mFEWA6JfqNTg/M5gowPxj50IOBYGeE=:Zjp5c3PRbLFrcUxgexvR9cqYoXnAsHeLc4IAg/D39+Q=;
-X-ME-Sender: <xms:lGMla2An0LZFmcEPyJwpjMTGF6PPVw-bVOMYV-4OB7IH1S4hUQJgfg>
-    <xme:lGMla7XXD0L_839ZMaR4SL4rGeQTRsnGDE-7_jaY5Xaz4dTWblqX_a2_7kenkiI0s
-    Rgp--Nb_MtulowLwT5IFQbD_ZNA2oT9zdz3HHDdycYzBAqDsI2K6mE>
-X-ME-Proxy-Cause: dmFkZTGKYeFd53u0vbKBMuaPIZxO9IBaZ+vZSBf/fd/i9MuREtBxoeOXatk1J7brN7xwUT
-    uUfyZsVS7QPmvvWAxKtmcdOvdXxIFwCrtjRzV2477FN9pDp3RWc+RJTleQ+ycXnuaDghn5
-    6FyL8NxcdNwSFKBdWj4veYCWP+/NrTSY2OTzR6HTWjTY2gtOt4wqMae8lDrSy4DvIVi9QZ
-    0lOcnKuStLC/4RBet1ddlUXpksIF9m1UlGG4Cn87YFR80hdvyKvTElDZaq/P/02M+w0Kc0
-    OnxIbvGqP9pLk9Wfbvk8J/J//rres9nQ4eQHwC0iQYodSIWAzs82pnb/FTRG47sMaD9xSe
-    wNlpjkUf8IpAkcGTczi6bx4w71WKMuA6krvbMJorRMHe1FjmFnqtJcT6DXlHUnwsQlTlSK
-    DfcwS5pNLH3To1afziQNd6WtgsduDrlB01McsBuALaV5px1I1AyQolGmhbdR4O0ubxJr7r
-    6S3Fuhvh4TvzApLvgRdu4khIveNDBwKyIpMCk+T6mJUDAGI/c6ioPrwqROXyZtfEaw8voT
-    bvI7mCYtxas+1kOWhR16CPcu8lOWdkqGA6AS2XN8rJYBFmqIiVv0Ocy2YuLLgm/TE46A0c
-    s/hfXVyLmXucc+zgYGeYIlnPtm1QKA+64IaK2Lophudm20+IhgW2I4RR+PNA
-X-ME-Proxy: <xmx:lmMlawm2FLFsTH4UkjEd-xWoLvp4dvmMZXGzRNoNKCb1xxc4mPCf8A>
-    <xmx:lmMla4kz0jyA2C3qJ1ThJWS95vnauRL4XH5y6vsRzd4Gv_czidEeTw>
-    <xmx:lmMla9UmuFrN2_iZaxLnCCKiiL9K5niHKxnZQ_hZORe_F4AT1IHEfw>
-    <xmx:lmMla-99wvcYuIRoM_t4sQDv0Z_6VjROEDDwfhIZaanvjnlsEPey3Q>
-    <xmx:mWMla7xZt1BPQE3x6F2YMGqj-eBc16PzEHgMRaeEyMdjwBy2lGSoOR3t>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7F120F8009E; Fri, 18 Dec 2026 11:47:16 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X7ioRV1q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797612647; x=1829148647;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Vm5X6cwjlVSnWO9tyNyT4mak7lAlkkeUmIuwtA9tAK0=;
+  b=X7ioRV1qG6A1jBqYhPO6RrTBrfrCZBkrHhArf50bebGcrI7bRcOACxht
+   F/kPRvCRcIjLeoifcB1miR42rky5ieLbTFkuNIzq81jqKt6jiL4h81KKf
+   +3Gr0VQOCSLRfSKq5Hd5LWas3Nd63GzwW7bdIDL+SAhnwALHc8a5JwG7T
+   3TJbBSAzjz06qqBLOai7CixGrjxOEc28XD43jjHue4RqYw2uMIR3EFf9E
+   ed6MkRPuN20AyjmrtEmqXM0XWuiGcNlEJ73upZFGnO5SJbV05jc7Khh23
+   oUvGsNZsbZHUOZlSbZpHe3dO8WJSU6R9REZqEYbxgsyGf7NAgSDd9Q1wa
+   w==;
+X-CSE-ConnectionGUID: NY7nvNcaRuOJHtKLVMWG9Q==
+X-CSE-MsgGUID: 474uWTCBSFCGK+Psi306PQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6715727"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6715727"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:50:46 -0800
+X-CSE-ConnectionGUID: pFVzZWk0TwGgPvqo7PK3fQ==
+X-CSE-MsgGUID: wTmYwH0mTMaNl5aNcdKRpg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18550429"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:50:45 -0800
+Date: Fri, 18 Dec 2026 18:50:42 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Li Ruijian <li.richking@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
+	Frank Oltmanns <frank@oltmanns.dev>
+Subject: Re: [PATCH] clk: fractional-divider: Clamp low rates to the smallest
+ fraction
+Message-ID: <ayVkYgFzIdvmYvjz@ashevche-desk.local>
+References: <20261218030719.2620958-1-li.richking@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -115,47 +80,102 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A2OWhJIdbyU3
-Date: Fri, 18 Dec 2026 17:46:55 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>, tglx@kernel.org,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>
-Message-Id: <7c0f8d2d-1705-4e00-bc37-c351ba04a796@app.fastmail.com>
-In-Reply-To: <20261216143034.135345-4-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-4-ramesh.shanmugasundaram.vt@renesas.com>
-Subject: Re: [PATCH 3/4] arm64: dts: renesas: r9a08g046: Add MTU3a node
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218030719.2620958-1-li.richking@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026, at 15:30, Ramesh Shanmugasundaram wrote:
-> Add the MTU3a node to the RZ/G3L SoC DTSI.
->
-> On RZ/G3L the ICU INTPMSEL{0,1} registers control the routes of
-> all 43 MTU3a interrupts to the GIC, and 29 of these SPIs are
-> shared with GPT. None of the MTU3a interrupts reach the GIC at
-> reset. The PWM and counter drivers do not use interrupts, so the
-> reset selection is kept.
->
-> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+On Fri, Dec 18, 2026 at 11:05:00AM +0800, Li Ruijian wrote:
+> With a 24 MHz parent and the zero-based 1-bit numerator and 3-bit
+> denominator used by i.MX ULP clocks, a request for 1 MHz rounds to
+> 0 Hz. The closest fraction returned by rational_best_approximation()
+> is 0/1, but the smallest fraction the clock can encode is 1/8.
+> 
+> Subtracting one from the zero numerator in clk_fd_set_rate() sets
+> bits outside its field. The resulting fields read back as 2/1, or
+> 48 MHz. Without CLK_FRAC_DIVIDER_ZERO_BASED, a zero numerator would
+> instead bypass the divider.
+> 
+> Use 1/max_n when the approximation gives a zero numerator. Share the
+> calculation between rate selection and programming so both respect
+> the same limits. Keep optional prescaling in rate selection only.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Do you have a HW to confirm the issue?
 
-Gr{oetje,eeting}s,
+> Codex found the mismatch, wrote the fix and regression test, ran the
+> tests and drafted this message.
 
-                                                Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Move this to the comment block.
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+> Fixes: 82f53f9ee577 ("clk: fractional-divider: Introduce POWER_OF_TWO_PS flag")
+
+How? You need to be sure that HW wants what you described. What I see is
+a potential regression with this patch.
+
+...
+
+> +static void clk_fd_best_ratio(const struct clk_fractional_divider *fd,
+> +			      unsigned long rate, unsigned long parent_rate,
+> +			      unsigned long *m, unsigned long *n)
+> +{
+> +	unsigned long max_m, max_n;
+> +
+> +	if (fd->flags & CLK_FRAC_DIVIDER_ZERO_BASED) {
+> +		max_m = BIT(fd->mwidth);
+> +		max_n = BIT(fd->nwidth);
+> +	} else {
+> +		max_m = GENMASK(fd->mwidth - 1, 0);
+> +		max_n = GENMASK(fd->nwidth - 1, 0);
+> +	}
+> +
+> +	rational_best_approximation(rate, parent_rate, max_m, max_n, m, n);
+> +
+> +	/* A zero numerator means bypass or cannot be encoded at all. */
+
+Would it work on all the spectre of the HW this driver supports?
+
+> +	if (!*m) {
+> +		*m = 1;
+> +		*n = max_n;
+> +	}
+> +}
+
+...
+
+Having a common function makes sense as a separate refactoring, though.
+
+...
+
+
+> +/* Even when 0/1 is closer, the smallest zero-based fraction is 1/8. */
+
+Why? What HW is this for?
+
+> +static void clk_fd_test_approximation_below_minimum(struct kunit *test)
+> +{
+> +	struct clk_fractional_divider fd = {
+> +		.mwidth = 1,
+> +		.nwidth = 3,
+> +		.flags = CLK_FRAC_DIVIDER_ZERO_BASED,
+> +	};
+> +	unsigned long parent_rate = 24000000;
+> +	unsigned long m, n;
+> +
+> +	clk_fractional_divider_general_approximation(&fd.hw, 1000000,
+> +						     &parent_rate, &m, &n);
+> +
+> +	KUNIT_EXPECT_EQ(test, m, 1);
+> +	KUNIT_EXPECT_EQ(test, n, 8);
+> +}
+
+...
+
+TL;DR: Without an evidence in the field, this patch is quite questionable.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
