@@ -1,113 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635285;
-	b=PSzpujT9Q+g/9LS3YzXvSim6Az7eTMnd0Zf0yVucCOpq/D+l3B/xBYa067mOcC2sNd9o
-	 NESmbeGgHSBSap2byCrQ0+jpnAtkK/vC0otUxY+2V80StpwBPhq3u+DefYTSL0k6Aabn3
-	 vTMUPD0TyeFpE3OW+lB8D60v7dgdGZrCNh1VYu3iMn9GPfyA/vtIdx8q8YBny8dLYamBD
-	 xU74EaVc+gnpRT14ecayOunEo/sS6PSXi8vsY634FmgqoJ8m66qHLf7PR1h+Gm2iRrUkL
-	 Vq65679vYTYoFtscnefYLRx+mnQ/do7db87gD3V87o51hD14Lbz0uz/KdE5zspfJVKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635285;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
-	b=ogtfi2puRCQelGeNoDOqaJRiFS1DE9xkjYR2rz4dweW1hU8UreWOoPvZ12A4JnNC+Epx
-	 vyeaxfYzkjOJJ0sDEGWJfAm83fz85Dh3TVBeNPpuCU+k8vDvZcMDXxqX7fBWFxeoPdOt1
-	 qJC6efMhRHWr70PufBxwaCI6JY9NXy6PwJ2tBdMQYC4139ChBK51EIEacA4nZxsKFrSgC
-	 x1STWyxZOO2dZAAu9Q7Q4FInXV+TAw+5MTpwJT51mgF0VkiqPLdQ3/gmZHZsUSRf5UKsR
-	 sEu3nnbPpXhdaSBNtpSTVltLxWsmLMlp9onKfiv0zsv5Bt/j4ovqmwyoJ8eIw2duHqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZHksgHBY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N8+cSvaH;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797635535;
+	b=goQ3Tm8G13RMZSN734kn9xX1v6CYn3x14UZeCidpodMtaqzxa5bXSfJhrr+WuhUqK7U7
+	 HMtx+QGaosOprZgo47u3kwajJtLQzs4AX1aYbO5hNIEn//i2ILjgPLTQKUNaMtCtfYlgi
+	 w1TY/iN9/1brGYC4oz3ILdjeHq/BGfvJE8mbQILNt3gHFqbuIw24Jkg+2/4/KNWna9JBx
+	 Jm40NR/YFnKqKPsc1+2WiSe0vQZEVxBt8wtIRzgtKQRMMaOdX3/6NnYBsE+2uSwmvJ00c
+	 csH3MK6OiztHFIL8MWN7JbzuMuyCiSYERrCq6p0qNUP1yJs5F4w0VHlSk7IFOC/Sp+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635535;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=bT7ES1MmkJ0g9g/vh+N6rKFZf8cn+qIg6vlfxbvFfHI=;
+	b=L+NjgPFEyvd/9uklzT3CzNm7jQeTv0k+pS5ANxnuSwxrZGXIjk2hZlfVjuM2EJeBdz42
+	 byLRbuhWkt+mU5NKvqo1GSm3d3aH21Z8wtrlb53331SZWWUT2mDwB01byBFciu7FMIguy
+	 M2AjVHP5pum/xaCiAIFNiHPAWX9HN5e+z1xxIvx7AP/DcetutO6XRdZyuXxGg6/TY6SzQ
+	 W9thClaG+nhFtO5sQfbsTvhsASurgQKGfuKTdL0s0DBZ+0S3E8NgjYu/fDGeboRiZ/JGP
+	 edrkHOxQqpk1TrV2KmMTeyiTnXspkBPTqlH/6kJQx8OU0cEbQM+P07ljSwaU2IlDu9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFh2Kb36;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C88ED606A338;
+	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFh2Kb36
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797635535;
+	b=DZAqCrwuZNSF9Ejg8oTfYbbBiLi4ktWxcqoeBMdSqR5cirJ2Uyowp9ywJ5Mm/diQLPxy
+	 OXhHLQrwcbUwA8/9VRgRfs04tgjgdTtHL1rtSinj5riB2eLIF9B5PGdSMNLSBlJ4hq4uO
+	 dZzCEiF5iWkEJsI8HDXCEvO+z/Jggt81IRP7z8gK4WyqCB2w2loowhz2VbjXri41WPcwY
+	 CfOKbckC6aBwCDFnG7hEMNhQYHhn1UHsEeuJ64uSKD8ItsT0sr6XXM+WUqjKV/wErOn/6
+	 Hz8jruy3F3TC734B+8Ouyf2TiqI0MoziaSitj73fX6A8HcJANusSMImO/jaHMn8zUHw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797635535;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bT7ES1MmkJ0g9g/vh+N6rKFZf8cn+qIg6vlfxbvFfHI=;
+	b=uP0VX5/9Dqnor2X3e1NHvIO+tLc9BQuZXWLyumkpFIcIPUv1T39sYrrk71Si2wdW/y6B
+	 niquQ+5R9kJH5wpqYrlY7l6jBaLa6YWKgQrXo6SSk8EyrUDvaM+139NpvwVDVCXun4tIT
+	 kEdDOXII+Va7NeGCCXVsf5D4Gu0JznbVtCGfx7w0eJebdZppJKxkt6+wpKDaeL30W5RyG
+	 0XaUqTOoEV7VoO+yTgsGjKn9N6UfOuv5giwcLtuT5m7G9SO6HuVTPYwoym54PYb6brgTm
+	 HaMc6VeAZI0ca5GhljQnApW+jyx5Faa9v8nmifb1vv2npKlzUNSSbX8M2X8uLF+PG0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D27160875EA
-	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 23:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D27160875EA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZHksgHBY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N8+cSvaH
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQXPQ331598
-	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 23:08:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=; b=ZHksgHBYXTqfhiiE
-	KsyGhYpPUBdbqjDGABEBvBKVYlKsL58llpiJNNDTNvLgIvIpkl+SXKb1bscFTOu6
-	FYW7vZUXztBEgNtdVFuYIrrahCAP1JvQH1dcz5fghbiZqXKIwW6ZdbqwPL/oiAoE
-	HeLIA40YP8MmcgXAVMFOfqNsxouia9KUtAJOv3xzKvajqGkYr0Vvn8TGom9qyvzt
-	I8hAQuzR9bll9AZNxC6iX6dw2wCHKPPrugqR9GMD5Fi4hKbctLDCQAyc+xeggqfk
-	lhh0jiIKE/EOzHWnaHAuDEjYTz4qI8jGQ6Ow4AMWlI1x5WzwakHxcmgywvCNMST0
-	JAjc5A==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfbbrys-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 23:08:04 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94b075c37d7so584389385a.2
-        for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 15:08:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797635284; x=1798240084; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
-        b=N8+cSvaHOhn9uw0alTWblvLzyo1B/J8k19JjWhAkpZObQWUHUK12nLjjNpP7u8+xC+
-         EsMqB74dKYtHSawcMVwrEEjkMIHp7Hm1amwOn9jD9q84JnY1KtO3MNG8HBVoJMSml93+
-         QcSXUhrGjojm4Psthlu5f4yH1+LsWRHVQTnPpfjl3ztwp55oJvvy8lgvYN8zfs8kgRBU
-         ofC3Ky10KcR0F93LkwcxU8I/doipZmsdNR4x/Zv0mzH4vrqOgTHU1WeRBAhEtFNam6jm
-         M2VqaB+jsj8ubPl4fNq9VFVCmqxWUPucdLg9Yxi2SVAbZw+/nWOolitRSHFWP0+2nktc
-         ZAIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635284; x=1798240084;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
-        b=Me/RMU3TUetVyYHYPkPb7gOvYE/styyqsNCZrYx60U8C7rkiTZvXzWs1CdBlcMbjgF
-         pzyg7UNbJXiHHyb5L/jRFCJ4imO7OsynkWm9Pz7zENVggHCw3TBvXkW86cEx9KJC3f9N
-         YaikX74zXhtHztzuRLkNV+4oMqPXILwurB+jL+Um8isD3U4MtE8aaNlNUjV37Brjk7H/
-         PcBxSSRzkrywVGBgHXbZiUxvamdhUpA4jQpoF83bQfC9Jt+7xvC4jdxC5n0gcKr4Xt0C
-         PUPRUGauMnRA+sarLAFXymyV2Xr2CAjNYyl4mnVpA9Ft1BXEAAI5g/6FOSjZeHkqK30P
-         YJUg==
-X-Forwarded-Encrypted: i=1; AL+hErFMpenkwhlCEQdnmOb6EL5i/mF28s7pS3tNO4oMMcSCnglwpCo97Vk8YY+M8kz97qmI3UgKqWJLtLY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyArNE/ANd+zfifDySYlNRfLL7CCtwl2pyCbBbi22HJYL7hVN8
-	ic2oxVvIFHuynjinEFML/ShC8DUVxHo4RgSqILQN8AGx/TSMkfCF7OuG5ChBD3Z6dMyBcRXOW9R
-	y1yZUdvnSmBm0AftwVOA/3oVAhkevRjhQ4MkllHwnH+rPCY+4RLnO0r6+K4tz4YY=
-X-Gm-Gg: AZFdTZcLEC3XgKMPq6pLeY9vOCVjdFHKvoU/2O+ouF5SAdKv10+FuX+8H7QmKabZrag
-	4e3yXbsqSI2m1BE8DJqaeNKB6XTRwGBGiRtarZhe5Ia2DB16QrDN0LDTBWiO+xb4zwlz+/ckyNB
-	VPY9PtSYx+kPB3w+i6dbqQ+tE/f93Avx69RIGFQtuN0dWje9QqnBHdpZ6V3d4t+OQDw2pToSNq1
-	VrhHlO5H8Z7ALt0aSgLQV11ucgTFa2o1i0VbefN28WFkhJriuO1ghzQdi5mzwD0TnC60N/iNDEM
-	IV9xtt2XSjp4OCutKtDKwKbhJYbHsCU1qD0cDg99UbyEvqpmobfRZbRTmvnLQL98VTtZdpU//s9
-	Swk+1nAnyFSYhMVTHTP5t/pM+2uORvzPKCupL7X5/ZhgucM/bpUYUsXSayTDl45Cleu2mNOQ1PE
-	aygBz1OAxdwqQH7Ei654elQ1WLOxJ72tUihhe+Pq3+Xj78X+38zD/HlV+TM/c9JPi36t9uJY8B
-X-Received: by 2002:a05:620a:c42:b0:94a:7cd6:a0cf with SMTP id af79cd13be357-951de5824e8mr8389085a.81.1797635283654;
-        Fri, 18 Dec 2026 15:08:03 -0800 (PST)
-X-Received: by 2002:a05:620a:c42:b0:94a:7cd6:a0cf with SMTP id af79cd13be357-951de5824e8mr8383485a.81.1797635283035;
-        Fri, 18 Dec 2026 15:08:03 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.08.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:08:01 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:05:32 +0200
-Subject: [PATCH v16 48/70] cpufreq: qcom-hw: Add kerneldoc to some
- functions
+	by smtp.kernel.org (Postfix) with ESMTPS id 2FB411F000D9;
+	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797635535;
+	bh=bT7ES1MmkJ0g9g/vh+N6rKFZf8cn+qIg6vlfxbvFfHI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=CFh2Kb36Ahpoq6i6GaGO7sGdHmvkzA3Kn6vMd6i87ow5lZZGL4UnkA0tLBgrpz1MV
+	 K4b7/nv7RtWwrV8ee96JwRFyMqCOLYbTQ/n81Xr0Osw/yVfdnTzWlSRWzHmL9O+zn6
+	 SrMSHKJ8ldVkS533F8SMAUkciOLr/cDXHKG0YeThrIUM//IsWUZ2KSl2OwM/LkFypp
+	 FVH7D7eJSfZpOJbx7UE5F/AhXH4L2jWfdUu9jOBUURIs3t40AbhICEpCPStUdMLsSe
+	 I+h8rh/u+p7yQSBRu1Yp7xueK9MT2FVzrvDdHWG+pH39Djs449QRMKAE6VevkbapP7
+	 wGjwqxE9U6EvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 828455553B;
+	Fri, 18 Dec 2026 23:12:13 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Subject: [PATCH v16 00/70] Qualcomm CPR3/CPR4/CPRh support for MSM8996,
+ MSM8998 and SDM630/660
+Date: Sat, 19 Dec 2026 01:11:26 +0200
+Message-Id: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -119,200 +86,312 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-48-1c47a84870e3@oss.qualcomm.com>
-References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
-In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Oleksij Rempel <o.rempel@pengutronix.de>,
-        Jon Hunter <jonathanh@nvidia.com>,
-        Romain Gantois <romain.gantois@bootlin.com>,
-        Robert Marko <robimarko@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-        Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>,
-        Yassine Oudjana <y.oudjana@protonmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        mfd@lists.linux.dev, linux-clk@vger.kernel.org,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+X-B4-Tracking: v=1; b=H4sIAJ69JWsC/y2N2w6CMBBEf4Xss03a0gL6K4aH7rLFmnCxBUNC+
+ Her+HgmZ2Z2SBwDJ7gVO0R+hxSmMYOqLgXQw409i9DlALTUlWy0ETTHUvR+E4xMaG3n0VjI+hz
+ Zh+23dW9PTis+mZZv/29Efq35ZDk1QJdY0DQMYbkVhqlCaiQRK1saz1K7TkkvS+VMfbUaa+e9q
+ 6E9jg+WtDTTuQAAAA==
+X-Change-ID: 20260824-cpr3-gfx-ebecb55dfb45
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jordan Crouse <jordan@cosmicpenguin.net>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Jon Hunter <jonathanh@nvidia.com>, 
+ Romain Gantois <romain.gantois@bootlin.com>, 
+ Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
+ Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
+ Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
+ Yassine Oudjana <y.oudjana@protonmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4124;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14574;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=wQ9rb64se82SWAFVEyZiojJvCj9UtZwNs0ZwnfJCnys=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbw4LdRBhn6svQ8npa+k2qkqGKhmoj7kL1/o2
- rLKL6GXTAiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8OAAKCRCLPIo+Aiko
- 1daXB/9SfCcpvO3mWkw5srfNHnwtciHttcMWfRDtjYnWdp0i2w8Q5JCdvno/yVz7ajnvxjRTxen
- RsaOxbdIdNEyCY/uHHVttqx8F2/yVMhQtacO+7P1ivT/wXCDYPBjV9qbPipmVRjD33u5kCqrHvG
- mXRir0jvd8XQNfNwstDoIdr0dDWYKJyYGZRmhZNpI9wdJkTwD9+VTjM2U0cU0kvzPJujfJcVQTE
- nIeXDOF6otkuio+yc6gZ8O1X2rLCW1H6+pB4+oZFMuoRYg/1wHPCPfMHrIp4xlnYXATQRcSK5d1
- kDZlx8KQrJ1YzmkPdy29WXzGqAc/jo9Z2fVIkbqtM5e2vji7
+ bh=E5lrQ9vnFjY/skziJM3ZdxDMrWbNqBw8/B5FLmnrr9E=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2j9r/N0It//1uWWYCzJeDu6D7woSeTwjtVM
+ qHvKq3utJaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9owAKCRCLPIo+Aiko
+ 1QTwB/4nQhzg0EfpBozXMphJoE24Fx7JQz6t7v2tFz8WAZFVqlxHwYp2jIFmwpiJI5OgI/KxyOR
+ wkD1nKr5utjAAL+XLZVleif4balee0pnxaZiSvFOB8KLxGzYegjIburS/6PVl211+WFbHilXKw0
+ VYh1Tb2on6plrSfiKeayhFUMx7IwEYWb/hHj0S9BzK/3I4yn0Gz9tHnK3Mr7ZcRs5XJj8hZeyLN
+ vdcGN4Bhx51dTzGxC4M/lIWEePouMvhLbV2Sx9ZvaLKAgBp/0QSU/rNVdR+SMSZLsx8YGKhC7af
+ fiSQjHn/lDWHSro9DmjKuIrxIkzxLR1W3Yx+Y+MEMDXofvZY
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: I4tDTL-KRpMmPr97lWeH1mLtuHLsuEeG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfXxsYyrU5faXza
- 5qqt9asGII0Vgu2wy7JhWCoiW3Uda4mtkaiVnMAB1fieTxnkgC1mK4bpbKyiq4pacZFLWcuXAkf
- beOKSgMplF/rHll7hAa/WOQoDEWy2JA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX8Su+QDk9ul0w
- Fa+uC/Zeph2I6Jre71itbF9gz+UJhUoBiPBSySVondtfWbzl3bCBtPfFQ7tsaonPyTcAy7cnFur
- kB22VHHBzf3ts6VXVE4jyGP6YpIer9JEPf23SL6692o7B62G0moQdL/Bsx+T8Tu9O5gEM4oQMbu
- RpIo2VPMm9qqC28O7t0C3CytppXeay4NID+UTpJRoHIKSzdgZxpr6bCwYuL9+SKvVWl7g702Md7
- teTeuYJqcpYxUusZpblzcCPqB4fW+yBPLNSfgBu/FL3bGoeKGujxDFPf39ZDM1GPejXI5gy1xhG
- 14GHx2pAviPh9JIUu3vpEJ01MuctItgL9FMKBU+5a1cM4lnvQ51D6LMr8LeNizhDdJEgdGMC7F4
- +L0WdqUrF4eugRzK7B6j77MoKr7guWDahzfoq3ZZniFvioiMmW/w2b6rm6uGJ4M/MX+fHaxusvO
- hMifIpGymun/Oo/IHyg==
-X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b25bcd4 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=tVI0ZWmoAAAA:8
- a=EUspDBNiAAAA:8 a=FVDAJTKge8yKgaQ3V54A:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22 a=-BPWgnxRz2uhmvdm1NTO:22
-X-Proofpoint-ORIG-GUID: I4tDTL-KRpMmPr97lWeH1mLtuHLsuEeG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180092
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
 
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+The CPU and GPU rails of MSM8996, MSM8998 and SDM630/660 are factory
+characterised, but upstream ignores those fuses. The rails run at
+board-fixed voltages chosen to be safe for the worst part, or, on
+MSM8998 and SDM630/660, the CPUs never leave the frequency the
+bootloader left, because nothing programs the OSM and the CPRh it
+depends on. Boards cope on their own: db820c pins VDD_APCC at 980 mV,
+Sony Tone pins VDD_GFX at 1015 mV "to avoid random crashes", and the
+SDM660 GPU OPPs above 266 MHz are commented out to keep it from hanging
+under load.
 
-Some functions may not be very straightforward to understand:
-add kerneldoc to some ones in order to improve readability.
+This is a continuation of the CPR3/CPR4/CPRh series last posted by
+Konrad as v15 [1]. The review there asked for less in one driver, so
+instead of a single CPR3+ driver covering every generation, there is a
+driver per controller, all built on cpr-common:
 
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-[db: document the cpu_dev parameter of qcom_cpufreq_update_opp()]
+- cprh: the CPR-Hardened controller of MSM8998 and SDM630/660, which
+  runs its closed loop in hardware for the OSM. The OSM programming is
+  split out of qcom-cpufreq-hw into qcom-cpufreq-osm, which builds the
+  lookup table from the OPPs and the CPRh corners instead of DT tables.
+- cpr3-gfx: the GPU rail of MSM8996, MSM8996Pro and MSM8998, open loop
+  first, then the software closed loop, aging compensation and the fused
+  closed-loop offsets.
+- cpr4-gfx: on SDM630/660 the GPU runs from CX through a head switch,
+  so the GFX CPR only switches the memory accelerator around the CX
+  levels.
+- cpr3-cpu: the shared CPU and CBF rail of MSM8996 and MSM8996Pro, with
+  the cluster LDOs and aging compensation.
+
+The corner voltages, quotients and adjustments follow the vendor
+drivers and their per-SoC tables. Per-OPP DT properties can only
+describe one speed bin, so those tables live in the drivers and the DT
+only carries the corners and the fuses.
+
+The A5xx GPU gets the GX, rail and MX power domains, with the corner
+and MX votes in its OPP table, and the MSM8996 CPUs and CBF vote their
+CPR corners. The drivers keep working with existing device trees: the
+GPU keeps its single power domain and fixed rail, and the MSM8996 CPUs
+keep cpufreq without a CPR domain. The GFX CPR requires a vdd supply,
+so the DT patch adding it wires the rail on every board at once.
+
+A few core fixes came out of this work: a regulator that fails to
+register leaves its supply notifier behind, stepped voltage changes
+fail their last step, and genpd cannot drop a vote translated through
+required-opps. The SAW and SPM fixes found along the way are sent
+separately.
+
+Tested on db820c (APQ8096 v3.1), Open-Q 835 HDK (APQ8098) and IFC6560
+(SDA660): CPU frequency scaling across the CPR corners, GPU rendering
+with kmscube and glmark2, and boots at every intermediate DT state of
+the series as well as with the unmodified device trees. MSM8996Pro CPU
+scaling has only run on the APQ8096SG db820c of the drm/ci farm, and
+the MSM8996Pro GFX closed loop has not been tested on hardware.
+
+The patches are grouped by the tree that takes them, fixes first and
+bindings before the code: drm/msm (1-4), regulator (5-9), mfd (10), qcom
+soc (11), clk (12-13), pmdomain (14-46), cpufreq (47-52) and qcom DT
+(53-70).
+
+The drm/msm, regulator, mfd, qcom soc and clk groups have no
+dependencies and can be applied on their own. Three groups need patches
+from another tree:
+- pmdomain: the CPR drivers call qcom_smem_get_soc_version(), added by
+  patch 11. It could go through the pmdomain tree with an ack, or come
+  from an immutable branch.
+- cpufreq: the OSM driver (49-50) includes <soc/qcom/cpr.h>, added by
+  the CPRh driver (32), so it needs the pmdomain group first, through an
+  ack or a later release. Patches 47, 48, 51 and 52 do not depend on it.
+- qcom DT: the MSM8996 boards use the regulator mode constants added by
+  patch 7, and the GPU, CPU and CBF nodes need the CPR drivers at
+  runtime: without them the GPU, and with it the display, never probes
+  and the MSM8996 cpufreq never binds. The DT should land with the
+  drivers or after them.
+The drivers themselves work with the existing device trees, so the
+driver groups can land in any order.
+
+[1] https://lore.kernel.org/lkml/20240708-topic-cpr3h-v15-0-5bc8b8936489@linaro.org/
+
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/qcom-cpufreq-hw.c | 55 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
+Changes in v16:
+- Split the CPR3+ driver: CPRh only in cprh.c, new cpr3-gfx, cpr4-gfx
+  and cpr3-cpu drivers, with the software closed loop, the corner
+  arithmetic and the aging measurement shared in cpr-common.
+- Moved the MSM8998/SDM630/660 OSM programming to qcom-cpufreq-osm,
+  programmed once at probe, LUT derived from the OPPs and CPRh corners,
+  filtered by speed bin.
+- Added SDM630 and SDM660 CPRh and OSM support.
+- Added the GFX CPR for MSM8996, MSM8996Pro, MSM8998 and SDM630/660 and
+  the MSM8996/MSM8996Pro CPU CPR3 with the cluster LDO driver.
+- Followed the vendor corner calculations and tables; dropped
+  qcom,opp-fuse-level and the DT OSM parameters, and with it the
+  opp-v2-qcom-level binding changes.
+- One binding patch per device, covering all SoCs.
+- Added the A5xx GPU power domains and speed bin maps, the MSM8996 CPU
+  and CBF CPR votes and the DT for all boards.
+- Added the regulator and genpd fixes.
+- Added the A5xx resume power-down fix, the cpufreq-dt blocklist for
+  SDM630/660, the MSM8998 CPU cooling maps and the MSM8996Pro GPU speed
+  bin fuse; grouped the patches by tree.
+- CPRh: per-corner voltage limits and per-speed-bin fmax and reference
+  voltages, as in the vendor tables.
+- Bindings: SoC compatibles only, SDM660 GFX falls back to SDM630;
+  dropped the bare qcom,cpr3 and qcom,cpr4 and the qcom,cprh fallback.
+- The CPR drivers are not removable; OSM gets the CPRh data from
+  cprh_init_corners() instead of the genpd device drvdata.
+- Link to v15: https://lore.kernel.org/lkml/20240708-topic-cpr3h-v15-0-5bc8b8936489@linaro.org/
 
-diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-index 2f731ec31774..3f420677f5c2 100644
---- a/drivers/cpufreq/qcom-cpufreq-hw.c
-+++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-@@ -71,6 +71,13 @@ static struct {
- static unsigned long cpu_hw_rate, xo_rate;
- static bool icc_scaling_enabled;
- 
-+/**
-+ * qcom_cpufreq_set_bw() - Set interconnect bandwidth
-+ * @policy:   CPUFreq policy structure
-+ * @freq_khz: CPU Frequency in KHz
-+ *
-+ * Returns: Zero for success, otherwise negative value on errors
-+ */
- static int qcom_cpufreq_set_bw(struct cpufreq_policy *policy,
- 			       unsigned long freq_khz)
- {
-@@ -92,6 +99,20 @@ static int qcom_cpufreq_set_bw(struct cpufreq_policy *policy,
- 	return ret;
- }
- 
-+/**
-+ * qcom_cpufreq_update_opp() - Update CPU OPP tables
-+ * @cpu_dev:  CPU device
-+ * @freq_khz: CPU Frequency for OPP entry in KHz
-+ * @volt:     CPU Voltage for OPP entry in microvolts
-+ *
-+ * The CPU frequencies and voltages are being read from the Operating
-+ * State Manager (OSM) and the related OPPs, read from DT, need to be
-+ * updated to reflect what the hardware will set for each p-state.
-+ * If there is no OPP table specified in DT, then this function will
-+ * add dynamic ones.
-+ *
-+ * Returns: Zero for success, otherwise negative value on errors
-+ */
- static int qcom_cpufreq_update_opp(struct device *cpu_dev,
- 				   unsigned long freq_khz,
- 				   unsigned long volt)
-@@ -112,6 +133,17 @@ static int qcom_cpufreq_update_opp(struct device *cpu_dev,
- 	return dev_pm_opp_enable(cpu_dev, freq_hz);
- }
- 
-+/**
-+ * qcom_cpufreq_hw_target_index() - Set frequency/voltage
-+ * @policy:   CPUFreq policy structure
-+ * @index:    Performance state index to be set
-+ *
-+ * This function sends a request to the Operating State Manager
-+ * to set a Performance State index, so, to set frequency and
-+ * voltage for the target CPU/cluster.
-+ *
-+ * Returns: Always zero
-+ */
- static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
- 					unsigned int index)
- {
-@@ -163,6 +195,13 @@ static unsigned int qcom_cpufreq_get_freq(struct cpufreq_policy *policy)
- 	return policy->freq_table[index].frequency;
- }
- 
-+/**
-+ * __qcom_cpufreq_hw_get() - Get current Performance State from OSM
-+ *                           (after throttling, if supported)
-+ * @policy:   cpufreq policy of the CPU/cluster to query
-+ *
-+ * Returns: Current CPU/Cluster frequency or zero
-+ */
- static unsigned int __qcom_cpufreq_hw_get(struct cpufreq_policy *policy)
- {
- 	struct qcom_cpufreq_data *data;
-@@ -201,6 +240,17 @@ static unsigned int qcom_cpufreq_hw_fast_switch(struct cpufreq_policy *policy,
- 	return policy->freq_table[index].frequency;
- }
- 
-+/**
-+ * qcom_cpufreq_hw_read_lut() - Read Lookup Table from the OSM
-+ * @cpu_dev:   CPU device
-+ * @policy:    CPUFreq policy structure
-+ *
-+ * The Operating State Manager Lookup Table can always be read, even
-+ * in case it was pre-programmed by the bootloader or by TrustZone.
-+ * Read the LUT from it in order to build OPPs containing DVFS info.
-+ *
-+ * Returns: Zero for success, otherwise negative number on errors.
-+ */
- static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
- 				    struct cpufreq_policy *policy)
- {
-@@ -302,6 +352,11 @@ static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
- 	return 0;
- }
- 
-+/*
-+ * qcom_get_related_cpus - Get mask of CPUs in the same frequency domain
-+ * @index: CPU number
-+ * @m:     Returned CPU mask
-+ */
- static void qcom_get_related_cpus(int index, struct cpumask *m)
- {
- 	struct device_node *cpu_np;
+---
+AngeloGioacchino Del Regno (9):
+      dt-bindings: soc: qcom: cpr3: add the CPRh controllers
+      pmdomain: qcom: cpr: Move common functions to new file
+      pmdomain: qcom: cpr-common: Add support for flat fuse adjustment
+      pmdomain: qcom: cpr-common: Add threads support
+      pmdomain: qcom: Add a driver for CPR-Hardened
+      cpufreq: qcom-hw: Add kerneldoc to some functions
+      cpufreq: qcom: Add CPRh aware OSM driver for MSM8998
+      arm64: dts: qcom: msm8998: Configure CPRh
+      arm64: dts: qcom: msm8998: Configure SAWs and cpufreq_hw
 
--- 
-2.47.3
+Dmitry Baryshkov (58):
+      drm/msm/a5xx: power the GPU down again when its resume fails
+      dt-bindings: display: msm: gpu: describe the A5xx GX and rail power domains
+      drm/msm/a5xx: support the GX and rail power domains
+      drm/msm/a5xx: map the A508, A509 and A512 speed bin fuses
+      regulator: core: drop the supply event forwarding when registration fails
+      regulator: core: don't fail the last step of a stepped voltage change
+      regulator: dt-bindings: qcom,spmi: document the regulator modes
+      regulator: dt-bindings: add the MSM8996 Kryo CPU cluster LDO
+      regulator: add a driver for the MSM8996 Kryo CPU cluster LDO
+      dt-bindings: mfd: syscon: add the MSM8996 APCC global block
+      soc: qcom: smem: add a helper to read the SoC version
+      dt-bindings: clock: qcom,msm8996-cbf: describe the CPR power domain
+      clk: qcom: clk-cbf-8996: vote the CPU rail level of the fabric rate
+      pmdomain: core: don't translate a dropped vote to the parent
+      dt-bindings: soc: qcom: cpr3: add the GFX CPR controllers
+      dt-bindings: soc: qcom: cpr3: add the MSM8996 CPU CPR3 controller
+      pmdomain: qcom: cpr: Constify the ACC register sequences
+      pmdomain: qcom: cpr-common: Make the quotient fuse optional
+      pmdomain: qcom: cpr-common: look the frequency up in the consumer's speed bin
+      pmdomain: qcom: cpr-common: read quotient offsets split across two cells
+      pmdomain: qcom: cpr-common: keep the fused voltage before rounding
+      pmdomain: qcom: add the CPR3 register map
+      pmdomain: qcom: cpr-common: add the corner arithmetic helpers
+      pmdomain: qcom: cpr-common: add the CPR3 software closed loop
+      pmdomain: qcom: cpr-common: add the corner threshold restriction
+      pmdomain: qcom: cpr-common: add the CPR3 aging measurement
+      pmdomain: qcom: cprh: add SDM660 support
+      pmdomain: qcom: cpr3-gfx: Add MSM8996 GFX CPR3 driver
+      pmdomain: qcom: cpr3-gfx: Implement closed-loop voltage control
+      pmdomain: qcom: cpr3-gfx: compensate for silicon aging
+      pmdomain: qcom: cpr3-gfx: apply the MSM8996 fused closed-loop offsets
+      pmdomain: qcom: cpr3-gfx: run the closed loop on MSM8996Pro
+      pmdomain: qcom: cpr3-gfx: add MSM8998 support
+      pmdomain: qcom: cpr3-gfx: interpolate the MSM8996 open-loop voltages
+      pmdomain: qcom: add the SDM630 GFX CPR4 driver
+      pmdomain: qcom: add the MSM8996 CPU CPR3 driver
+      pmdomain: qcom: cpr3-cpu: run the CPU clusters from their LDOs
+      pmdomain: qcom: cpr3-cpu: add MSM8996Pro support
+      pmdomain: qcom: cpr3-cpu: compensate for silicon aging
+      cpufreq: qcom-osm: add SDM630 and SDM660 support
+      cpufreq: blocklist SDM630 and SDM660 in cpufreq-dt-platdev
+      cpufreq: qcom-nvmem: attach the MSM8996 CPUs to their CPR domain
+      dt-bindings: arm: qcom: move the OnePlus 3T to the MSM8996 Pro list
+      arm64: dts: qcom: msm8996-oneplus3t: use the MSM8996 Pro SoC description
+      arm64: dts: qcom: msm8996pro: read the GPU speed bin from its own fuse
+      arm64: dts: qcom: sdm660: don't merge the SDM630 GPU OPPs into the SDM660 table
+      arm64: dts: qcom: sdm660: use the SDM660 GPU bandwidth
+      arm64: dts: qcom: apq8096sg-db820c: raise the GPU rail limit
+      arm64: dts: qcom: msm8996: Add and wire the GFX CPR3 node
+      arm64: dts: qcom: msm8996: scale the CPU rail through the CPR3
+      arm64: dts: qcom: msm8996: add CPU cooling maps
+      arm64: dts: qcom: msm8996pro: scale the CPU rail through the CPR3
+      arm64: dts: qcom: msm8998: add CPU cooling maps
+      arm64: dts: qcom: msm8998: wire up the GFX CPR
+      arm64: dts: qcom: sdm630: add the L2 SAWs
+      arm64: dts: qcom: sdm630/660: enable CPU frequency scaling
+      arm64: dts: qcom: sdm630: add CPU cooling maps
+      arm64: dts: qcom: sdm630: scale the GPU rail through the GFX CPR
+
+Konrad Dybcio (3):
+      pmdomain: qcom: cpr: Use u64 for frequency
+      MAINTAINERS: Include new Qualcomm CPR drivers in the file list
+      dt-bindings: cpufreq: Add MSM8998 and SDM630/SDM660 CPUFREQ HW
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    2 +-
+ .../bindings/clock/qcom,msm8996-cbf.yaml           |   13 +
+ .../bindings/cpufreq/qcom,msm8998-cpufreq-hw.yaml  |  149 ++
+ .../devicetree/bindings/display/msm/gpu.yaml       |   41 +-
+ Documentation/devicetree/bindings/mfd/syscon.yaml  |    1 +
+ .../bindings/regulator/qcom,msm8996-kryo-ldo.yaml  |   50 +
+ .../bindings/regulator/qcom,spmi-regulator.yaml    |   13 +
+ .../devicetree/bindings/soc/qcom/qcom,cpr3.yaml    |  694 ++++++
+ MAINTAINERS                                        |   10 +-
+ arch/arm64/boot/dts/qcom/apq8096-db820c.dtsi       |   32 +-
+ arch/arm64/boot/dts/qcom/apq8096-ifc6640.dts       |   49 +
+ arch/arm64/boot/dts/qcom/apq8096sg-db820c.dts      |    4 +
+ arch/arm64/boot/dts/qcom/msm8996-mtp.dts           |   44 +
+ .../boot/dts/qcom/msm8996-oneplus-common.dtsi      |   28 +-
+ arch/arm64/boot/dts/qcom/msm8996-oneplus3.dts      |    1 +
+ arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts     |    3 +-
+ .../boot/dts/qcom/msm8996-sony-xperia-tone.dtsi    |   26 +-
+ .../arm64/boot/dts/qcom/msm8996-xiaomi-common.dtsi |   21 +
+ arch/arm64/boot/dts/qcom/msm8996.dtsi              |  939 +++++++-
+ .../boot/dts/qcom/msm8996pro-xiaomi-natrium.dts    |    4 +
+ arch/arm64/boot/dts/qcom/msm8996pro.dtsi           |  431 ++++
+ arch/arm64/boot/dts/qcom/msm8998-clamshell.dtsi    |    4 +
+ arch/arm64/boot/dts/qcom/msm8998-fxtec-pro1.dts    |    4 +
+ arch/arm64/boot/dts/qcom/msm8998-mtp.dts           |    4 +
+ .../boot/dts/qcom/msm8998-oneplus-common.dtsi      |    5 +
+ .../boot/dts/qcom/msm8998-sony-xperia-yoshino.dtsi |    4 +
+ arch/arm64/boot/dts/qcom/msm8998-xiaomi-sagit.dts  |    4 +
+ arch/arm64/boot/dts/qcom/msm8998.dtsi              | 1052 +++++++-
+ arch/arm64/boot/dts/qcom/sdm630.dtsi               |  795 +++++-
+ arch/arm64/boot/dts/qcom/sdm660.dtsi               |  358 ++-
+ drivers/clk/qcom/clk-cbf-8996.c                    |  127 +
+ drivers/cpufreq/Kconfig.arm                        |   16 +
+ drivers/cpufreq/Makefile                           |    1 +
+ drivers/cpufreq/cpufreq-dt-platdev.c               |    4 +
+ drivers/cpufreq/qcom-cpufreq-hw.c                  |   55 +
+ drivers/cpufreq/qcom-cpufreq-nvmem.c               |   20 +-
+ drivers/cpufreq/qcom-cpufreq-osm.c                 | 1509 ++++++++++++
+ drivers/gpu/drm/msm/adreno/a5xx_catalog.c          |   24 +
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c              |  107 +-
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.h              |    2 +
+ drivers/pmdomain/core.c                            |    9 +
+ drivers/pmdomain/qcom/Kconfig                      |   76 +
+ drivers/pmdomain/qcom/Makefile                     |    5 +
+ drivers/pmdomain/qcom/cpr-common.c                 |  823 +++++++
+ drivers/pmdomain/qcom/cpr-common.h                 |  254 ++
+ drivers/pmdomain/qcom/cpr.c                        |  409 +---
+ drivers/pmdomain/qcom/cpr3-cpu.c                   | 2531 ++++++++++++++++++++
+ drivers/pmdomain/qcom/cpr3-gfx.c                   | 1903 +++++++++++++++
+ drivers/pmdomain/qcom/cpr3-regs.h                  |  100 +
+ drivers/pmdomain/qcom/cpr4-gfx.c                   |  136 ++
+ drivers/pmdomain/qcom/cprh.c                       | 2364 ++++++++++++++++++
+ drivers/regulator/Kconfig                          |   13 +
+ drivers/regulator/Makefile                         |    1 +
+ drivers/regulator/core.c                           |   14 +-
+ drivers/regulator/qcom-kryo-ldo.c                  |  213 ++
+ drivers/soc/qcom/smem.c                            |   23 +
+ .../dt-bindings/regulator/qcom,spmi-regulator.h    |   13 +
+ include/linux/soc/qcom/smem.h                      |    1 +
+ include/soc/qcom/cpr.h                             |   33 +
+ 59 files changed, 15096 insertions(+), 475 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20260824-cpr3-gfx-ebecb55dfb45
+
+Best regards,
+--  
+With best wishes
+Dmitry
+
 
