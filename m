@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797637299;
-	b=c2MC8L+Ny94sfn1odUtNE/f2nJfCDsJ+GaZTkR/VbOkr9ZmE5nYMoXV9jZcxalzF1E/6
-	 yASKuxEMgxzwS683hZ85b2eXAYLi23ri8A85kPon+h9rpdELw3tyqwM3yCYBLb/h3vqYb
-	 45jVvDcf6GjUrwmHVuSIDyCMo2JUSc1ilHUoGm/VrcoRTTDb+5NahHkvY2Mp+G/yD84SF
-	 a1JVeVE8JgTZVMhjNnW5C0YJyVIvD33sz2F6uS2GQH0EYRRnb14PqTqyN6rr2KVtPyO2W
-	 ua0Wf6Luy8HXa459a0zrnFpQoQnRMRMypOWZX96/o1wudHT4AEkOnbWk+uEmimyOgFw==
+	b=sg2XVI91FdFNNbIlbEM7n9q15216Jmffzd5hJBW4Bt/m5gLiXbUkzbegWzFIYlPbffuV
+	 Rofb94vGHei8DkO0QM7UEDeFBr8za8oQcv2FUxqJK9mrfnhx+XbAxiCwSNTPml2qJ0saL
+	 VjbkyJWl8ujoHX9ABY+rpv/h7KlEh5xjKlKJJSOd9iQAZnHTVRmiDICuCt57f/Hsfwa8M
+	 FOYd5sWikRWnWIxiFM/2iaHWx5367uS+ciAS2gam5fevwg9MZnhiR02UtWMQRP35F6Ra8
+	 t/YOl7886f0Q8FFxY1w2834OrtbZTQ6o/CPigesLnj1zCUqz0sRrUBNE0t9XIJgmEnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797637299;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AE0pi3c1xYBm5/frNKcGuVUTxtqmUKQWzsc1tKumA4Y=;
-	b=4zGneRHkginJHXxVs+P17J67jYAUribykH2MPZlHPbipY7uwaeyV88aBw/QVkQ0W8Xci
-	 Sbm+mb8gKncHKeUGigf5dEt4EDL2N32YulHmlOO3o7FPTMDgwpDpsMBqassehO9NUnR+1
-	 85HDlD5ER0C2MBQLkVehwomfLe72bMKuZfMFS+RSygsc/e+eq403crzyb2ZBpMJm/aFJz
-	 UFXccA/WoR1Pi6n8Dx10prPWsb03fsH2WImhT4HcStRKpGGMZF9rTuN0iVlIRLXy9S/X5
-	 FHxvaN7aI7P4vshGD+9NMIiZtt3KC7L9JSzdfnDaflp15CY/V8BQe51RH59IyAr7Ucw==
+	bh=dU3yC2Y0eN00uanXo4xt5EzdFikU+WKrPcWpxpphvT8=;
+	b=19U5BG4PWalFpYV+qtVXWZNetzzj4NwzWyRilT5xSvuT6q1uI7ZPYL9TaSvo8bfqsPOt
+	 JH8nBWXtXBLWPt4DIbTKSI167uz7XIW3tLE1zLh17QUk0f3XKlQw2HnXbOV2uq7J2f2GR
+	 Ga54Q/VEH5jBdwT6rhkc9bvwViNZoZuBDH6882lHLBCyb4/sCO302I3JqbqJUf5sCT4XH
+	 w/W0k3nHSXsN5LriRqT9yZlFSQq68MkHL0Bd+Rmm3TXHlWlyYTPI52E3jj04MdoF2T/w+
+	 RVOIOeT0cpTW7wZLYa3ip2877O7TvGGt8KgcMbzLblUDF+iMaQa0B5mRuoCw22H4mjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NNOY/0bw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPdXu0I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDE8606A32D;
-	Fri, 18 Dec 2026 23:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F87606A338;
+	Fri, 18 Dec 2026 23:41:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNOY/0bw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 467341F000D9;
-	Fri, 18 Dec 2026 23:41:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPdXu0I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1D21F000DB;
+	Fri, 18 Dec 2026 23:41:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637298;
-	bh=AE0pi3c1xYBm5/frNKcGuVUTxtqmUKQWzsc1tKumA4Y=;
+	s=k20260515; t=1797637299;
+	bh=dU3yC2Y0eN00uanXo4xt5EzdFikU+WKrPcWpxpphvT8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NNOY/0bwSI6wiz2d2ifFEc6gdEOGQBJUl81foiCjndLEfM577/MLED3NSyXGfaEXp
-	 s/Db/o7GzczN3ZZOl/GzLMN6n5hzwX38LvJBR12+aTOUiUa9cRczpxWjZdNzU/Dkga
-	 +9BJmRdHyKg+nBnrEJVEjGmTrh3hf9FZbNyaS8K1dLOXSXxE3R9IC8Uu5KDUBHJ050
-	 ZrewY/dk/fIritPJdbvAKAyO35epSCg91wthA7wECsiDKJb0tV5fK1SfRXCACGK1/i
-	 fcLfq36VuYs5bvZnVf8E50w0YxutwOK/xEOyrObNsTFxtu5mLN1V/B+VxVetlgE9Eb
-	 cJza219TTDqMQ==
-Message-ID: <sashiko-outbox-278821@kernel.org>
+	b=cNPdXu0IZjZ3Qeu3mefNPAnAN8ZGE/mZwd/0cOO0nrX/ht6rVLstiOIRsimXDpbPT
+	 7OGVpS874DjQTU4rLWJLfv7tnc2/1RdmouuZxZ1SSMmtbkcH8HRue8p+WJ4ejK5y66
+	 xy6v4iGJotRLbuDg4wSn9k2qzXkGA4rIZYoAxvssAiFdDLCEDmHiNOOmDvRkj3+b5Q
+	 hRKFz0p2sCLIxI15NbL3AgHedM7sB7xr44VUd3Dk4JkDy+sK7oxhhPWQOXvvdh1uI7
+	 NWj2QGrjwYA25voya1A7f85duJ8ImhJrP08cyR36+KgjDsVh2xclzolmeqlFiv2q2e
+	 TVhP3tlcGRXPg==
+Message-ID: <sashiko-outbox-278822@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 70/70] arm64: dts: qcom: sdm630: scale the GPU rail
- through the GFX CPR
+Subject: Re: [PATCH v16 60/70] arm64: dts: qcom: msm8996: scale the CPU rail
+ through the CPR3
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-70-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-60-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-70-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-60-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,128 +61,162 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:41:37 +0000
+Date: Fri, 18 Dec 2026 23:41:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: sdm630: duplicate unit-addresses in QFPROM
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: overlapping QFPROM bits for
+  cpr_hmss_qoff3_pwrcl_redun
+- [Medium] arm64: dts: qcom: missing qcom,saw-slave s9/s10 nodes on
+  IFC6640 and MTP
+- [Medium] arm64: dts: qcom: maxcpus=3D2 blocks apcc_cpr voting on Sony
+  Xperia Tone
+- [Medium] arm64: dts: qcom: apcc_cpr failure breaks CBF and cpufreq
+  probe on msm8996
+- [Low] arm64: dts: qcom: duplicate unit-addresses on msm8996 qfprom
   cells
 --
 
-commit 9f1257056a907de360b05ffefff978cb06ef8379
+commit 785045ab2d1ad6eefb9a41a179a0b6bdd49588c7
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-arm64: dts: qcom: sdm630: scale the GPU rail through the GFX CPR
+arm64: dts: qcom: msm8996: scale the CPU rail through the CPR3
 
-This commit adds the GFX CPR4 controller, its QFPROM fuses, and the
-accelerator TCSR to SDM630, and wires the SDM630 and SDM660 GPU OPPs to
-scale through the CPR and MX power domains with speed-bin masks.
+This commit adds the MSM8996 CPU CPR3 controller, its QFPROM fuses, the
+cluster LDOs, and the CPU and CBF OPP and power-domain wiring, while keeping
+them disabled on MSM8996Pro.  It also wires VDD_APCC (PM8994 S11) across the
+MSM8996 and APQ8096 board devicetrees.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/q=
-com/sdm630.dtsi
-> index 90ff3753b6f05..a1cddff7c218b 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-> @@ -821,6 +821,41 @@ gpu_speed_bin: gpu-speed-bin@41a0 {
->  				bits =3D <5 8>;
->  			};
-> =20
-> +			cpr_gfx_init_voltage5: ivolt5-gfx@420b {
-> +				reg =3D <0x420b 0x2>;
-> +				bits =3D <5 5>;
-> +			};
-> +
-> +			cpr_gfx_init_voltage6: ivolt6-gfx@420b {
-> +				reg =3D <0x420b 0x1>;
-> +				bits =3D <0 5>;
-> +			};
-> +
-> +			cpr_gfx_init_voltage1: ivolt1-gfx@420c {
-> +				reg =3D <0x420c 0x2>;
-> +				bits =3D <7 5>;
-> +			};
-> +
-> +			cpr_gfx_init_voltage3: ivolt3-gfx@420c {
-> +				reg =3D <0x420c 0x1>;
-> +				bits =3D <2 5>;
-> +			};
-> +
-> +			cpr_gfx_offset_voltage6: voff6-gfx@420d {
-> +				reg =3D <0x420d 0x1>;
-> +				bits =3D <4 4>;
-> +			};
-> +
-> +			cpr_gfx_offset_voltage4: voff4-gfx@420e {
-> +				reg =3D <0x420e 0x1>;
-> +				bits =3D <4 4>;
-> +			};
-> +
-> +			cpr_gfx_offset_voltage5: voff5-gfx@420e {
-> +				reg =3D <0x420e 0x1>;
-> +				bits =3D <0 4>;
-> +			};
+> diff --git a/arch/arm64/boot/dts/qcom/apq8096-ifc6640.dts b/arch/arm64/bo=
+ot/dts/qcom/apq8096-ifc6640.dts
+> index 970177a3d8eb6..a40984d26f9a5 100644
+> --- a/arch/arm64/boot/dts/qcom/apq8096-ifc6640.dts
+> +++ b/arch/arm64/boot/dts/qcom/apq8096-ifc6640.dts
 
 [ ... ]
 
-> @@ -1015,6 +1050,46 @@ cpr_fuse_revision: cpr-fusing-rev@423b {
->  				reg =3D <0x423b 0x1>;
->  				bits =3D <4 3>;
+> @@ -132,6 +144,22 @@ cd-pins {
+>  	};
+>  };
+> =20
+> +&pm8994_spmi_regulators {
+> +	qcom,saw-reg =3D <&saw3>;
+> +	vdd_s11-supply =3D <&vph_pwr>;
+> +
+> +	vdd_apcc: s11 {
+> +		qcom,saw-leader;
+> +		regulator-name =3D "VDD_APCC";
+
+[Severity: Medium]
+Should s9 and s10 also be declared with qcom,saw-slave here and in
+msm8996-mtp.dts?
+
+In qcom_spmi_regulator_probe(), PM8994 gang-slave phases are skipped only
+when their DT child nodes carry qcom,saw-slave.  Without those nodes, s9
+and s10 are probed and registered as standalone SPMI regulators instead of
+being skipped as SAW-controlled slave phases of s11.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi b/arc=
+h/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi
+> index 0a78f45034ceb..dcd9afb53568b 100644
+> --- a/arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/msm8996-sony-xperia-tone.dtsi
+> @@ -187,6 +187,10 @@ &hsusb_phy1 {
+>  	status =3D "okay";
+>  };
+> =20
+> +&apcc_cpr {
+> +	vdd-supply =3D <&pm8994_s11>;
+> +};
+
+[Severity: Medium]
+Will apcc_cpr ever scale VDD_APCC below the boot voltage or run aging
+calibration on Sony Xperia Tone boards while chosen keeps bootargs =3D
+"maxcpus=3D2"?
+
+With maxcpus=3D2, cpu2 and cpu3 remain offline so cpufreq_add_dev() never
+onlines cluster 1 and domain 1 never votes.  In cpr3_cpu_update(),
+cpr3_cpu_all_voted() then stays false, pinning the floor at drv->boot_uV,
+keeping closed-loop CPR disabled at or below boot_uV, and preventing
+cpr3_cpu_aging_ready() from ever returning true.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/=
+qcom/msm8996.dtsi
+> index 161056122fc94..23aedd4f237d1 100644
+> --- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
+
+[ ... ]
+
+> @@ -816,6 +869,316 @@ cpr_gfx_offset_voltage4: gfx-offset-voltage4@207 {
+>  				reg =3D <0x207 0x1>;
+>  				bits =3D <2 4>;
 >  			};
 > +
-> +			cpr_gfx_fuse_revision: fusing-rev-gfx@423c {
-> +				reg =3D <0x423c 0x1>;
-> +				bits =3D <2 3>;
+> +			cpr_hmss_fuse_revision: hmss-fuse-revision@13e {
+> +				reg =3D <0x13e 0x1>;
+> +				bits =3D <3 3>;
 > +			};
 > +
-> +			cpr_gfx_ldo_cl_enable: ldo-cl-gfx@423c {
-> +				reg =3D <0x423c 0x1>;
-> +				bits =3D <6 1>;
+> +			cpr_hmss_partial_binning: hmss-partial-binning@13e {
+> +				reg =3D <0x13e 0x2>;
+> +				bits =3D <7 5>;
 > +			};
-> +
-> +			cpr_gfx_ldo_enable1: ldo-en1-gfx@424f {
-> +				reg =3D <0x424f 0x1>;
-> +				bits =3D <6 1>;
-> +			};
-> +
-> +			cpr_gfx_ldo_enable2: ldo-en2-gfx@424f {
-> +				reg =3D <0x424f 0x1>;
-> +				bits =3D <5 1>;
-> +			};
-> +
-> +			cpr_gfx_ldo_enable3: ldo-en3-gfx@424f {
-> +				reg =3D <0x424f 0x1>;
-> +				bits =3D <4 1>;
-> +			};
-> +
-> +			cpr_gfx_ldo_enable4: ldo-en4-gfx@424f {
-> +				reg =3D <0x424f 0x1>;
-> +				bits =3D <3 1>;
-> +			};
-> +
-> +			cpr_gfx_ldo_enable5: ldo-en5-gfx@424f {
-> +				reg =3D <0x424f 0x1>;
-> +				bits =3D <2 1>;
-> +			};
-> +
-> +			cpr_gfx_ldo_enable6: ldo-en6-gfx@424f {
-> +				reg =3D <0x424f 0x1>;
-> +				bits =3D <1 1>;
-> +			};
->  		};
 
 [Severity: Low]
-Will these shared QFPROM unit-addresses (@420b, @420c, @420e, @423c, and
-@424f) trigger dtc W=3D1 build warnings?
+Will these byte-only unit-addresses trigger dtc
+unique_unit_address_if_enabled warnings on W=3D1 DTB builds?
 
-With make W=3D1 dtbs, dtc enables -Wunique_unit_address_if_enabled and
-flags every pair of enabled sibling nodes with the same unit-address,
-producing 19 new warnings per compiled SDM630/SDM636/SDM660 DTB (15 of
-them from the six ldo-en*-gfx@424f cells).
+Fifteen newly added qfprom cells share unit-addresses with existing or
+sibling cells (@13e, @24f, @221, @218, @215, @214, @20a, @207, @206, @265,
+@264, @263, @257, @256, and @255).  Appending the ,bit suffix permitted by
+nvmem-deprecated-cells.yaml (such as @13e,3 and @13e,7) avoids the warning.
 
-Could these cells append the starting bit offset (for example @420b,5
-and @420b,0, or @424f,6 through @424f,1), as allowed by
-Documentation/devicetree/bindings/nvmem/nvmem-deprecated-cells.yaml?
+[ ... ]
+
+> +			cpr_hmss_qoff3_pwrcl_redun: hmss-qoff3-pwrcl-redun@221 {
+> +				reg =3D <0x221 0x2>;
+> +				bits =3D <3 8>;
+> +			};
+
+[Severity: Medium]
+Is reg =3D <0x221 0x2> with bits =3D <3 8> the right fuse location for
+cpr_hmss_qoff3_pwrcl_redun?
+
+That range (0x221[7:3] and 0x222[2:0]) overlaps both cpr_hmss_qoff3_pwrcl
+(0x220[7:6] and 0x221[5:0]) and cpr_hmss_aging_quot_diff (0x221[7:6] and
+0x222[3:0]), whereas all other pwrcl_redun cells sit contiguously at
+0x263..0x26f.  Since cpr3_cpu_probe() reads both
+cpr0_quotient_offset3_redun and cpr_aging_quot_diff on redundant-fused
+parts (cpr_redundant =3D=3D 1), this corrupts the SVS quotient offset and
+closed-loop target quotients for thread 0 (power cluster and CBF).
+
+[ ... ]
+
+> @@ -3934,6 +4595,127 @@ cbf: clock-controller@9a11000 {
+>  			clocks =3D <&rpmcc RPM_SMD_XO_A_CLK_SRC>, <&apcs_glb>;
+>  			#clock-cells =3D <0>;
+>  			#interconnect-cells =3D <1>;
+> +			power-domains =3D <&apcc_cpr 2>;
+> +			nvmem-cells =3D <&speedbin_efuse>;
+> +			operating-points-v2 =3D <&cbf_opp_table>;
+
+[Severity: Medium]
+Can wiring power-domains to apcc_cpr here and on cpu0..cpu3 break CBF and
+cpufreq probe on older MSM8996 silicon?
+
+In cpr3_cpu_check_soc_version(), msm8996_cpu_desc rejects silicon older
+than v3.0 with -ENODEV before registering the apcc_cpr genpd provider (and
+the same happens if CONFIG_QCOM_CPR3_CPU is disabled).  Without a provider,
+platform_probe() fails dev_pm_domain_attach() for cbf after the deferred
+probe timeout, and the presence of power-domain-names on cpu0..cpu3 causes
+qcom_cpufreq_probe() to fail attaching despite pd_optional, leaving both
+CBF and CPU frequency scaling unavailable.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D70
+16-0-34de6f321794@oss.qualcomm.com?part=3D60
