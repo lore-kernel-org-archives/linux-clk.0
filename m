@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635576;
-	b=3LDR0av8lTAzhkAAWdGk3c3Iaq1gBmay4R+dknZLQ8R9ihl8iTxGJdA+p43PFLu/n2Fp
-	 OF7GMu8AK+YUN8nP8vsL23bsC8k7QdLXI+HOQ937f7wsnLIRtA5IbhRCHla+MO5DXF+y+
-	 XVdPUI395nFKMj0o5rZiovQSfTl73diz39f1uIgKfDD5XaEa2cxHHjGNZyi64kDaB8SNL
-	 Z28Ic4TLXZzv0i8gL6vw85TlH6ufPpRiUjo3EZEEG1EAZ75o/k2swld5ZZxhThzl8JRjL
-	 ptsXh+Nd6SlMB+SAvAMhWZR8o9gvqTjnyYfIUJolG3oTfUndqRBOAT/fzvkyIxy+zXA==
+	t=1797635581;
+	b=LFGwcOYdE5/HYpOCKF/Wxq+LfsXilSEVnP/t+fNfVHvT1FvUAEHEd6nJRf8L6OqFSDX+
+	 /cbTRrFwYE/G+Z8Km9y62EHar8xpcv9YiStxYzbP9CFQ4PbbbQcgIC92Hz9n46Ed5CsLn
+	 vUesZpaydnRlTvb7buPxOsMDLOd0+xtcQyqAoX7IKpMiS1GOcpLzsWxfKFC8swSIkx8MF
+	 nW4DauA49r5b4H956q0byoctVkUonYnK5QvHYL6cbuUk9e4Ow2qJGdQI5H26o7+KaQeqt
+	 SaukLTCXY2TYS9NwQGetIsoFzLABJJQdPU9mDDLbhrIjky9dTYVddO6h7aIi+sF0cPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635581;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ENS8sNQWoQ0IsVLIg8ZsYEwt2KYWDcIoATrtWRQ7OtE=;
-	b=busuTQNTlfjva3TEQYha6No/sWCJ9N6e7KtxuQMJVv9vDPDnKUMqnpOSOaZEOLXvN9/o
-	 oVIVLrT/lu8l92TAO8m8MmE7Q3pXMHdUtYwHrRw+MEQIhfZN5Z1tXCBOLsoxs1sO8PdiX
-	 F2Fs65YI+3w12n09KhRBMVx4vYahhowFVGFJ4+tBemIik9AUG92ZWWMaMkbR4kIoelCMo
-	 0hmT3U88ZM7di/R/aXVUtlsN4YEG/9m9xASTAB//paQvuzs/EAewzB9RJax/CyykxNSHY
-	 okp+t7+ApsHk+UJFwvkxZbbT31CQ51Mwu1oF92E7kzBjV2CM4qlSIIaj762Ful7HeSA==
+	bh=H2M1wL9jLsZD7oCM3XgDNQWT9XHvNtNGrZUTSzmjO0M=;
+	b=PYMpgQjQHkX+tOl6msn3YVkL/bkcpTZ9Epmj7yaApzVPM94meB+02hN9XNSVxgIJSR6p
+	 tyKt+kTQKWkGqZdMCFmMKrM1e4sdV6sdfFbNvrE4+CY+CDGtS6+mq846FkUTqVtRBAS1G
+	 lpnVOGIgU+YhrneZbQAr2q55R6QdeUycK0SCOA5P5Kst2wZBy0UKWNxCsWsR8DHAhcnus
+	 LI8df1bkaLNkqP1BfLY4p25AgjB4ylSqpHLuuZbhZnORCZ9pz5SRf73sVVV/ZAySB77qE
+	 P8gahLosXoHgyi8Ao9RQ0fklZoysVXstkqHkO8DvJ7QRTb2liH4LdoZbgk927DXuqwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adk7ebHH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me15Zasx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF326607147A;
-	Fri, 18 Dec 2026 23:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7AC606B1E4;
+	Fri, 18 Dec 2026 23:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adk7ebHH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me15Zasx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635576;
-	b=W/XdnU1KcZlY9OsRX0pvjrSSbHQFJZoAjxbqZy4VqCDv0gp6FyPbcA8C00RbViCA8OEi
-	 JRgg5LW8vWg+L6XiTEHXSETWiGj6euR3PtAZd3u8iWQVfcTpFP9vq6p0DFGojx3PQfpx1
-	 KEpQcxK0TXMjiEw2D2TieoPHOkpFAbGsLKsRaUbVL8UeprGfKTpBJTRAY1VRzYeS1xWiV
-	 XyWPy7pZuqDCT8bV9kzkKpR/YJzONBqynYvcUmDfmmUOTs3C4qSaJa2/XjrvUtJcSya6k
-	 7E7xXr+j71Ft/Z12wi5jkc6Ud4pPYMymkCRpm44fj+yD7VMi3HHXdXJa+e5Vb/F0GLg==
+	t=1797635581;
+	b=NPR0maKhqVlKZ5RIg5NoSVs1ROoTmdDR996vEZDHCPJgRBr0F1UHzbBl2k9wDNFgg9A3
+	 LUYzrPDwFF95joeQINsIlwAVQq7cUZuu0dwlqkaciHKc0/cBDVVc99HGYjKhkHBhck7rB
+	 8BmzzdMS5yLgN2xOcnM/O+jTbPKoWY7mXVo9EEhcO0LHoYHLMR6PahY0vamyjR56kCGOr
+	 WoJmy97wUEa6jjBbi3MTSppkkTte6eRLmLAUbhwdzmIsuvTnXYP6vF0nHCX2i75k0QWZs
+	 2cWFeRQOIZr+Dtd7T9JoZm56c5FJtra7Ut94cy/E4t5H11pNAXZZWigSGCxge7qyvJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635576;
+	c=relaxed/relaxed; t=1797635581;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ENS8sNQWoQ0IsVLIg8ZsYEwt2KYWDcIoATrtWRQ7OtE=;
-	b=bsINYpBd9SSrIDmRRzWignEPxnPMyF1ovckTM/9HQ1vAjjOrCR2rTPxCfzB6hi75IA2U
-	 MbX8F5Cpxrl1XxmIR5GGgRokw4sUdvFW2PFd9uFfMJgSNTj6/4vjanF18cEHEUyvf6NKg
-	 UXkQLD4VkAAovPC5pf+deST9lyFaWMs1yA3HOmCm/TLrm3ZwZ+xawZ0L5pqlKbP+9gjFZ
-	 vR3r0hGux5rgATVZndiNUYoG19SduDLrRrWm2ri3RjCmfTV3Ptn1VDxrSwTrP2mkYrb5P
-	 DxHGBWE36h2eNyuxXGWIg5S1l4ladkATCy8Ops5mFCtLQFTWksWaR/2FpNmO/p5K2RA==
+	bh=H2M1wL9jLsZD7oCM3XgDNQWT9XHvNtNGrZUTSzmjO0M=;
+	b=Cs8DAyeSnxnRyJH1aiHLlyENBhr621cBs1T9gddKOypycVZsv7thr6/ntoIn5bgA0wDh
+	 yg+XQhOeFRqBW57oJ5rrTF2BS0P3pjp0a807SSuaRHMLbBs/nkYPFzAstBrrU91+Yr5sP
+	 9/zewSBivtwzhzMT3kksaJvBZsqsM0JNDveaTCSEo5MTME2VdhpE/XhH1elqZvZDyApzY
+	 PuQZZbS6ugnrHt2sikOzcphDgXqrOg5RCsER9Rj0hk/6D9RPhb4TtwHB/pGVlv1O3v2PK
+	 pe1mo0mnnxBorAbF0eH1RGV7eyW46isSPmEO7zL0Y+53ZEShY9vgTHc6KE4ri/eW2FA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 69A3D1F000E7;
-	Fri, 18 Dec 2026 23:12:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DA3F41F00AEC;
+	Fri, 18 Dec 2026 23:12:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635576;
-	bh=ENS8sNQWoQ0IsVLIg8ZsYEwt2KYWDcIoATrtWRQ7OtE=;
+	s=k20260515; t=1797635581;
+	bh=H2M1wL9jLsZD7oCM3XgDNQWT9XHvNtNGrZUTSzmjO0M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=adk7ebHHMS1h5uQ/avy7pEX2sP2N5lqrgVaFoSoMfR5JDLiuFMx6C+/fC7qJFQUtO
-	 wccaB4NhEOGyS3DIrbaB6DxF3M7nkzbj9ppfBvAhlUYchjT+ZdpNCmR8DypfeAKIA3
-	 p0ORZDgiDwHmlW2kZ4og8WFViJ9v/oUJ6aowY960nywXe0qnofMKVrMHk6GwU3D45H
-	 YmFirb5/lV7fZCy9h6GAwt2Tq/OoA62Uvf+nLhsPFOIjUJeDIjCF1V7m1W2Srqv3cQ
-	 2FKyPFeAKthh++2F+l1bhuA2YHvPn07aO+05wHBXqZhjCTVlBk3sJMShx7kYQBegFs
-	 8/SSfbbdkJZ1w==
+	b=Me15ZasxlIcEKpR0MIygjq75BYw2rXLKXbQ+xj0Wd1lgVQlhAXFXupwNV4KQGI6SX
+	 zz1fLeGml4GNR9XLsT8zD+asDB52lD2oV26qTVD8vukCa+T9D+43HUNiBeE0aPzOL2
+	 7orp9MvypUvoWRZJqwBKLbKCZ9OGySGJKX2/3DnOTbl5Qs4l6B1N+N9C2009Jd9uYu
+	 Qr74TTxJMGxvRBnboGaR5t5VdsWo7HsMqvvY9q3ZcGPWr18eisa9dBk7srdHBoCNVW
+	 YfUeTgatq4hjKqllF/J887mEYPgSJg5/yHrVIs8EhXqvefHmVX9wr/cMOQl66BK8n6
+	 7973l3raJEZZQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3AFF155609;
-	Fri, 18 Dec 2026 23:12:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 649795561C;
+	Fri, 18 Dec 2026 23:12:28 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:22 +0200
-Subject: [PATCH v16 56/70] arm64: dts: qcom: sdm660: don't merge the SDM630
- GPU OPPs into the SDM660 table
+Date: Sat, 19 Dec 2026 01:12:27 +0200
+Subject: [PATCH v16 61/70] arm64: dts: qcom: msm8996: add CPU cooling maps
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-56-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-61-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +116,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=843;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1986;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=IGLaLUXSN6AbLhBlZx/LmyM4hdsqqY0oX+lXwmN/PDE=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3BfVpl/dqRQXcUFt+gjnGIxgKhl+E+zA/3k
- WDqxuALKhSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9wQAKCRCLPIo+Aiko
- 1dX4B/4risbT5gLNngkDJJ2v3a3afK0l1GNhhLC3uyl8krdTIAsAwhmUs/u+5SGTUL7qpnsjqKQ
- FhRkZlHn+F5KkEd3zSh3gi1S4sPpnYG/fUesAE3QTNJHheoN2zlM2CL1WS2dtEEUKELWl7MDaP0
- DL1cBH+SSwJQmraBeaVMoKiJUnVhigaYk4R4LfLbvazq2YcnglVhkPqJEal8ZqwL3PR1OQ1RbFT
- DphoTkDsIMQBCNqM9BDct7a+jXm2Cv8DVXTuXyyyw6FrmyAveuP9+EPu2erEUXz+V2zK/OyM58Y
- 72MV2kH/K255fRWsiPTzvOuRTl+1YxjsE3kYuq/MjlY62MLu
+ bh=WVqycHwS0/wok1AZ1WfSZtN08dfMgaJY7Y2x5m+zY6I=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3E9XeCWD7ZZznbclm7Gx/WiW4kHbv2rGkme
+ ueds3H43XGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9xAAKCRCLPIo+Aiko
+ 1VvnCACfGi9SASxYbxha2IaagutePhjTG4nkkLa00q7/MlpgVz/IXQnTyCV/eHHJNRagk2ezHmg
+ R0HG5JbwIz3h3iNnHxqVj+B1E7KCuXRFYi3y5qvbePfMi6AmDBh64aWQhX8qzBITC+rZ6tIr6TG
+ x+LaYvJsLBDvXIWIgzAL1IBTlFZhZ/MbrrbcEKtj7DqLWgrdkDnOmBG03kB5y+KIFwt/SGRiQel
+ cxVz/FqeRgrL+WgLTrqIYCC881+sm4avlFVXDNQn2y9lJ9THoo9Xjvz7MV5xcin98mOnGELuFsN
+ elWg8OJm2TYcuWCzOOK+aUOETRmGZtBD+0SwKqCTQeAh8khq
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,30 +136,81 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The SDM660 GPU OPP table is added under the same node name as the SDM630
-one it is meant to replace, so the overlay merges both: the SDM660 GPU
-ends up with the SDM630-only OPPs as well.
+The CPU thermal zones have passive trips but no cooling devices, so
+nothing slows the CPUs down and a sustained load on all cores runs the
+SoC into the critical trip and a thermal shutdown.
 
-Delete the SDM630 table first.
+Add cooling maps throttling the cluster of each zone at its passive trip.
 
-Fixes: 05aa0eb325c9 ("arm64: dts: qcom: sdm660: Make the DTS an overlay on top of 630")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/sdm660.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/msm8996.dtsi | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm660.dtsi b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-index 0fca9662c64a..c171739c3210 100644
---- a/arch/arm64/boot/dts/qcom/sdm660.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-@@ -10,6 +10,7 @@
- #include "sdm630.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/qcom/msm8996.dtsi
+index 23aedd4f237d..a997553f748c 100644
+--- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
+@@ -4753,6 +4753,14 @@ cpu0_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu0_alert0>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
  
- /delete-node/ &buffer_mem;
-+/delete-node/ &gpu_sdm630_opp_table;
+ 		cpu1-thermal {
+@@ -4773,6 +4781,14 @@ cpu1_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu1_alert0>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
  
- / {
- 	smp2p-cdsp {
+ 		cpu2-thermal {
+@@ -4793,6 +4809,14 @@ cpu2_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu2_alert0>;
++					cooling-device = <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		cpu3-thermal {
+@@ -4813,6 +4837,14 @@ cpu3_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu3_alert0>;
++					cooling-device = <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-top-thermal {
 
 -- 
 2.47.3
