@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797553195;
-	b=esi5lWvT7CzVSC2trSQWxzYMjo5VwClt0LS+YlI1vi4jS8QkjvpbLJXXrhLheEwlQMaT
-	 l0+44WJZOakITG18AcZFs9gMLzz0KIUu4eUlkWoMJLpvJjvPjKSWmUUyYehFH6IUkPOrh
-	 tCRownqzKTd3xTZabKvf0PovPcidm3fUe53uaFvxk6xxRihGttaSW+Hv6kG1fYDGFNUFb
-	 XEuzQd/kaU295F1N1Y7JdEiTLBJZvlMao4kW24Lx+CZfnBzY5NffRCazsVZba+MYxqw7H
-	 cq5ClHIO9hTYM7bb+S4q65zQfWKZHyomUQE5U2Yf633CjQlQGxuM747GHkuifKjKrBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
-	b=cz/6qaTwQ9jKTC/vXISZ1eWXTqcez/dCn494SW5nDb6HJqpelMPZ847vtFOpQXCGb9D+
-	 vwl+DygM4oui0FAcUCU6Z0rJU1cOcNe1I03bMzxW6K1ter5dgJTYlWETJNbQjJ52dw4mV
-	 z+bfxjijv9e0mReLzMQ65A4T2MJw0A7wt2/4WyOh7SQwb0fOY9fryKj7kHWhqXvFLbPcR
-	 hhlLOD/LFArHz8h8FAP0xnIOmKOE5NnjCHSBgmCpwIWQC4bQAADyt1bkOIZFlr4/ZmLoZ
-	 AxpGI94kQIF0WBZUud/gn++By+EkaOGlPqMWNmael1ANRT5HYSLNg2S2SjSZwe9MmeA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjBb7OeS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.147
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797554150;
+	b=hc+i9ZoIQ2QaVSGHSVFE/los77b/vmN4SsSZNd3JiYMnP+yPGJdnvkyhAOtBwYuqUXIK
+	 N7QNbs/wF4BwsbObPPyD2tHTT+R5l2D40YlaDSYZLAkX92gR4sh7tplJ9P3o2PLFrs4iN
+	 XodtzGBy4LbgpQ9A4eWb0FTm6jlxnUQ0z60eN+VBDfhSHUtnGO1nYF1JobEBOcEJ6DXg+
+	 unjyIFUhHhwRaOTe/MY1CRvrGh5LdmHjSDX2MT354MpkxyEyGVYAz/jpxnIiKkO4yzqyh
+	 Zr9iP+hAr8SINlc1jX6Jzm4EC541d/7XRXghsnOcRw2pW/ZA4NWfjREgzdugcZN4evA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554150;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ROpByYyPyK6f/OnEM0OgN7YEND5l2njH5030QJ8cwNg=;
+	b=VRMgLMVWXsqHG3sxQFxySifs4ai6d2WWcieFCrS+hlZWwcHJztSf4vcnv6gfptD5P3P4
+	 d/3+k1h4fIp2IwVsJDh9aoj2aOtWVEhMHAfYKWEq4hk0q10UvlOK471pfVct+w61Lba7D
+	 xe3J9XpPTGWUTGHSv4PJxEOQjnFgQ8cd9upxsM0LkIP7nOoe8lGajYers6L2YHLFiAHGV
+	 ToacJZ/qX2auyQEU2AsC/0dXbw0HV7A75GZ8S5iSdMivt7dP/fC6lIO9IYUb57K5I4zV2
+	 GSmyN5qHJGimZvRnFPizT8zjSIIxsAcD3w7e7Fv+a3jfT5xOEkzdzIOVL75qMdKGKpw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iel4GGFc;
+	arc=none smtp.remote-ip=91.218.175.147
+Received: from mta0.migadu.com (out-147.mta0.migadu.com [91.218.175.147])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70965606A323
-	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 00:19:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70965606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF362606A32E
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 00:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF362606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjBb7OeS
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so13870231fa.0
-        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 16:19:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797553193; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Af/v51y6FlpLalkNV6P3CH/bxORkU+EkPFvPJqXJlCjNyVGycu/ZWXf+3qQNVEEG0b
-         VrrBR2Js6QCBDdIqaArb019ZOwXEQz4iBHA8QIdW86F9DehO+58Cdp7VYQfCeyBBretw
-         xYVovV2DLOed9ubvJJR58BES20uD97Zl0jE2TiiB+4ddwjYv4jSr7P28lksY3LYIPj/j
-         NkXEEn/4ry4Ls1zHKlnK9G0y0fTBL2c1yznkyJRZ1qT79oa/wih/XHAElWxgcSrcGNoR
-         7w6cuszRhSfOrBP63s3rs9BK6g/jdiAuEU1q2rZRNpG6t78h4t3TIXSnaBG8ljxX3TuU
-         TaAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
-        fh=+1meIPrX0M1DB50VQdECT7f12rZ4OwF6auE6mR9EUhg=;
-        b=riloo1sPFu9mEkq/bckJ2QMiXUINycMtq39hGAojdOGy5Oh6De0p44NNYmKapt72d9
-         2DUQVuapVQnnITcxlBBLQHjpat1iJN04nM9cAmyEAWnRgnzx30yOtEztWStHDJhGRPNq
-         h7TFjHBu9EEur/O2Ny+G9sBBuKGnU56KuVkEQfGrP1351AT3nG0tJ6EMEASUew4unn0D
-         6YJw3xxArbLC/EWt8YhGlR3F5osjZAkgbtv3rZjO7mXe5olsAr/Hlh0JOonZBV4P3/Sj
-         hI2dx4rA8NbSq4ztmDgczTuOgzbPSxUjcmJFLRwQbRe0JFROvtmPSijqbDyEAkPhXz53
-         +Wag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797553193; x=1798157993; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
-        b=kjBb7OeSY0ONrgsRet6r9IAaj2UeKD4SckhHEWxIz7rNR/n0LYJk+ElElbeSYueb0A
-         0lYNgQiIuQdFYiAhhBL25sr0KOJDIpmvYbIb//uZkKa+YcG20xz58QfFvkMu/Rrl89RG
-         mdwjxgiMWSfmA+GmZwlev12gQHiS3ckQDnNbOq2c2BpxbOiHDJG4cyl9BD/fa0OkGp0a
-         Ghl0WY2bQFg9eJYeHAxT2XQ/nnJWlCbLd+N180qnBhYJVvXZUvQ8k5QscrO5YBiJd6qn
-         OyGei5Ua3qCAcUz5jdvHdOuglomhGinXNcSJQK44g5kKJy5+S3zzZHrnpHcX0Ezs3PHc
-         Te3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797553193; x=1798157993;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
-        b=w601+HpBcwzQhycclX9G6E+ZAkTJ4GkriSdnYPeVzAyxLnHj4TGZEOKq1onxgvH6He
-         7QRrYY2tUSTwYrsvF8t1hHu1ZW84xmS+NHQ17bMzpPoMYZ5ITVTHi7BdkO4AYPET2TTC
-         AxrLPMtzMy6o+GwUKXuhKURceZ3CgO2tV6/a32szZRrj8c+AS1g1F9q2pcflie5U2pcp
-         epT79mTTO4hgO1arxMUQ4oaRhJuzi6PFjh2UORk1obtdANgFlxoxPsHUzF2+Wxx7hQuq
-         sbUfu/+kx2Nvxe3H3sbSwAP41d41Zi23zK44jGOg4+4bvuoCaA0j1449V2R8MhaLbaPU
-         sxVQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWvTUOEtybHRGkUrjN46kTNaifHBwPW9VDkjiUop5FrabaWBDViaky3gSsSRtwiKXWTjDGgX9ZHBU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1bKzLZgyw1A9Bg2I4lzBAjf6CDEniiV25iSPgpE09Cx+BFc16
-	+6GG4+TbmD6TbGs13KQdERstJ7BMI5lV/fiPyQv/XgC08tBQDwExINETxvJYuoNX/tp1Tdr2Nil
-	2MwiqfgC7KRVJ/jKG14UqlFVAkiLbYoI=
-X-Gm-Gg: AZFdTZet8IU7MvK7EaY1Z71GuDNBgRlcF/Uz5z9B00ykeFGMZld0MV/nxURfbiVtpc7
-	byyk9RElSDVPfejSjzVgdh47s4letIaisnmGmIQb8lxU/ZJ72jR/a0abRqP9Njes6u4KQPODOPW
-	5JV6OBIrmo5iFJ7vdzBs0Je7AsGquyJIoadf/4xU9b6IwKgkjiMyUTm1iaD69uJvSPo501YlOt5
-	HMZlAXFJPxJCvu9DplRhvryYyrNWwKOPmYSW2grVxUL9w4xJOrhB5Le9sCusEalyryL58ArYxTZ
-	o3bdIETyHO4AgYYBE4JMZuddSgE39C4AVumr6DxN+98BYpj5XEfrC3mmIs5kNZTvqBUM6Niy4Hz
-	wbvFQYkzy3XsQREhyhmkTe/onuYbBlcLfbuFFms+zhqGqeNt/ems+c97Aj1M7aq6kQcST3y6kUp
-	EljJhTAAi7n9crjrqfRU0Ou3PDCU051rIJpLzeI4D9/fcu/CA=
-X-Received: by 2002:a05:6512:252a:b0:5c0:13f:9b6 with SMTP id
- 2adb3069b0e04-5c55af1e6dfmr951616e87.54.1797553192409; Thu, 17 Dec 2026
- 16:19:52 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iel4GGFc
+X-Envelope-To: linux-clk@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ybn3yuibFTmFmJxIcgCpgPLGZekOxaCHV12CoE7Gpns=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797554146; v=1; x=1798158946;
+ b=iel4GGFcWw5/pbZusnn6NS9weisjY1ueQNBWaKjmgDjzQcVltY1xkW+vld5aqlirR/FNb3Fb
+ nw4TyhKnkjlvTmKgsaN1P9+zL/zneSbxFmz0yL5AP1ig1RXgnz3AA4ZAf0+b/oRhq9Yfs7V9sC6
+ QvZe3EhRlD4NWsy6ox7Tyv7w=
+X-Envelope-To: linux-clk@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id af55eb163a223885;
+	Fri, 18 Dec 2026 00:35:46 +0000
+X-Mizu-Trace-ID: af55eb163a223885
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ad18dc28-2aa1-4984-9714-6907999e26e8@linux.dev>
+Date: Fri, 18 Dec 2026 08:35:36 +0800
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -105,51 +58,58 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260901193720.1066686-1-Frank.Li@oss.nxp.com>
- <20260902-wonderful-tangible-warthog-d927f3@quoll> <apmmRsFTqSIxvfi3@SMW015318>
-In-Reply-To: <apmmRsFTqSIxvfi3@SMW015318>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Thu, 17 Dec 2026 21:19:39 -0300
-X-Gm-Features: Aa3M54rr0d2V78Fidp90di-6MQGhRmTyuoKyOY-xG_fwDZnS8xoSH8u3xeeuhkc
-Message-ID: <CAOMZO5BZjMCGUyxxJ_jbV1Q+FR7MF7VepmxAixLCmszMcDH0-w@mail.gmail.com>
-Subject: Re: [PATCH 1/1] dt-bindings: clock: imx5: add assigned-clock* properties
-To: Frank Li <Frank.li@oss.nxp.com>, Marek Vasut <marek.vasut@mailbox.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	"open list:NXP i.MX CLOCK DRIVERS" <linux-clk@vger.kernel.org>, 
-	"open list:NXP i.MX CLOCK DRIVERS" <imx@lists.linux.dev>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
-	"moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <linux-arm-kernel@lists.infradead.org>, 
-	open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] clk: sophgo: sg2042-clkgen: Keep the SPI flash AHB
+ gate enabled
+To: gaohan@iscas.ac.cn, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Inochi Amaoto <inochiama@gmail.com>
+Cc: Chen Wang <unicorn_wang@outlook.com>, linux-clk@vger.kernel.org,
+ sophgo@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Icenowy Zheng <uwu@icenowy.me>, Yao Zi <me@ziyao.cc>,
+ Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org
+References: <20261216-sg2042-sf-gate-v1-0-da9acd6ad1ad@iscas.ac.cn>
+ <20261216-sg2042-sf-gate-v1-1-da9acd6ad1ad@iscas.ac.cn>
+From: Chen Wang <chen.wang@linux.dev>
+In-Reply-To: <20261216-sg2042-sf-gate-v1-1-da9acd6ad1ad@iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Frank,
 
-[Resurrecting this old thread, as the dtbs_check warning is still present]
-
-On Thu, Sep 3, 2026 at 1:54=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wrot=
-e:
-
-> > > Without explicit declarations this triggers a dtbs_check error:
-> > >   arch/arm/boot/dts/nxp/imx/imx53-m53menlo.dtb: ccm@53fd4000 (fsl,imx=
-53-ccm): 'assigned-clock-parents', 'assigned-clock-rates', 'assigned-clocks=
-' do not match any of the regexes: '^pinctrl-[0-9]+$'
-> > >
-> > > Assisted-by: Claude:claude-sonnet-4.6
-> > > Signed-off-by: Frank Li <Frank.Li@nxp.com>
-> >
-> > Then the DTS is wrong. If this device does not have a parent clock
-> > input, then assigning clock parents is wrong because it is either
-> > contradictory (you said no parents) or misplaced (clock consumer should
-> > set it).
+On 12/16/2026 9:12 PM, Han Gao via B4 Relay wrote:
+> From: Han Gao <gaohan@iscas.ac.cn>
 >
-> Make sense, CLKO may just use for debug to measure one of internal clock.
+> GATE_CLK_AHB_SF clocks both SPI flash controllers. Firmware can still use
+> the boot flash after Linux starts, for example for UEFI runtime
+> variables. If Linux disables the gate, the firmware loses flash access.
 >
-> The boards is too old, not sure if it is really used for some periphal.
+> Mark the gate as critical.
+>
+> Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 
-I'm adding Marek, who has access to this board and knows the hardware detai=
-ls.
+Reviewed-by: Chen Wang <chen.wang@linux.dev>
+
+Thanks,
+
+Chen
+
+> ---
+>   drivers/clk/sophgo/clk-sg2042-clkgen.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> index 6abc2c973c4907463d4422753e340f4927bf655b..4a95a4dfb5a533eb72bc3036ab611ab9fc3ac9be 100644
+> --- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> +++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> @@ -743,7 +743,7 @@ static const struct sg2042_gate_clock sg2042_gate_clks_level_2[] = {
+>   	SG2042_GATE_HW(GATE_CLK_AHB_ROM, "clk_gate_ahb_rom", clk_div_top_axi0,
+>   		       0, R_CLKENREG0, 8),
+>   	SG2042_GATE_HW(GATE_CLK_AHB_SF, "clk_gate_ahb_sf", clk_div_top_axi0,
+> -		       0, R_CLKENREG0, 9),
+> +		       CLK_IS_CRITICAL, R_CLKENREG0, 9),
+>   	SG2042_GATE_HW(GATE_CLK_AXI_SRAM, "clk_gate_axi_sram", clk_div_top_axi0,
+>   		       CLK_IGNORE_UNUSED, R_CLKENREG0, 10),
+>   	SG2042_GATE_HW(GATE_CLK_APB_TIMER, "clk_gate_apb_timer", clk_div_top_axi0,
+>
