@@ -1,108 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540149;
-	b=v5zMuMvLvsrVzge4FojjvE2Lk8h3LODfTLEl9bQeF+k3OVjDrAaNto6JQGY6hrbj/KXI
-	 0wNVf3787jYEnFYO0qjpIAyIXI51K1dQwXPoW1xoTt3aephg/VDyGukMU/jChu9Wg0if9
-	 Jz7vdy9Er/TF7sobtj7Ibo9c3qJEIUgdaUGXF/Xv6RwY23QitBnBIT0pXw2Dn9UoUg4LO
-	 0lXQpybsn9P84tu8ciUX1j7Tx/KeIxA7boV8IEgJXOAcLuBFTxD7wyDva/X2Prr8JRWoX
-	 q1bZbRTgIWyJ8fIJzWfnXON8JYdWopRP259yfXd1Q1vtd5QBaoRbAMM8IcqPNcok1Ug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540149;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797553195;
+	b=esi5lWvT7CzVSC2trSQWxzYMjo5VwClt0LS+YlI1vi4jS8QkjvpbLJXXrhLheEwlQMaT
+	 l0+44WJZOakITG18AcZFs9gMLzz0KIUu4eUlkWoMJLpvJjvPjKSWmUUyYehFH6IUkPOrh
+	 tCRownqzKTd3xTZabKvf0PovPcidm3fUe53uaFvxk6xxRihGttaSW+Hv6kG1fYDGFNUFb
+	 XEuzQd/kaU295F1N1Y7JdEiTLBJZvlMao4kW24Lx+CZfnBzY5NffRCazsVZba+MYxqw7H
+	 cq5ClHIO9hTYM7bb+S4q65zQfWKZHyomUQE5U2Yf633CjQlQGxuM747GHkuifKjKrBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553195;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=K77K8U7mOH1FpapCx/0cxbTAkMJfAdv/amyqxLX0tJk=;
-	b=dcvaZf3DveTWDzqQTJDVwDtccAewwVMqPUirL79+R5O2kROcd0SgpIQ4QKFQF45K+U8j
-	 QMxI5JpUhXmekW1KV6GsXsbZSv9KuLy8Ba455eyirA6VXIGMb95DnwbkcFrQcBndfkSS0
-	 BlnZ+Psf9P8UKzhY8OunkQndZJ9zyVoVVb60eLUN9+foRS6CncUcs3geXPko3Y2P1bz3j
-	 OEPV0iwgfE3w6ncBm5NKIgFlwPfXrCvMVSRR/XphzQJjXkslJnsX6OuotUxg0mWelsuSb
-	 fN4UyV64VehtyNimycjahlGPrjKvrLHJ3HR6EqpjMyNMc7BBY2zdBTk+2k/xL4+WaMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+	b=cz/6qaTwQ9jKTC/vXISZ1eWXTqcez/dCn494SW5nDb6HJqpelMPZ847vtFOpQXCGb9D+
+	 vwl+DygM4oui0FAcUCU6Z0rJU1cOcNe1I03bMzxW6K1ter5dgJTYlWETJNbQjJ52dw4mV
+	 z+bfxjijv9e0mReLzMQ65A4T2MJw0A7wt2/4WyOh7SQwb0fOY9fryKj7kHWhqXvFLbPcR
+	 hhlLOD/LFArHz8h8FAP0xnIOmKOE5NnjCHSBgmCpwIWQC4bQAADyt1bkOIZFlr4/ZmLoZ
+	 AxpGI94kQIF0WBZUud/gn++By+EkaOGlPqMWNmael1ANRT5HYSLNg2S2SjSZwe9MmeA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5SuCK5i;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjBb7OeS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAB3606A687
-	for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 20:42:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BAB3606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70965606A323
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 00:19:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70965606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5SuCK5i
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9495c633eb5so71912785a.1
-        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 12:42:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjBb7OeS
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so13870231fa.0
+        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 16:19:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797553193; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Af/v51y6FlpLalkNV6P3CH/bxORkU+EkPFvPJqXJlCjNyVGycu/ZWXf+3qQNVEEG0b
+         VrrBR2Js6QCBDdIqaArb019ZOwXEQz4iBHA8QIdW86F9DehO+58Cdp7VYQfCeyBBretw
+         xYVovV2DLOed9ubvJJR58BES20uD97Zl0jE2TiiB+4ddwjYv4jSr7P28lksY3LYIPj/j
+         NkXEEn/4ry4Ls1zHKlnK9G0y0fTBL2c1yznkyJRZ1qT79oa/wih/XHAElWxgcSrcGNoR
+         7w6cuszRhSfOrBP63s3rs9BK6g/jdiAuEU1q2rZRNpG6t78h4t3TIXSnaBG8ljxX3TuU
+         TaAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+        fh=+1meIPrX0M1DB50VQdECT7f12rZ4OwF6auE6mR9EUhg=;
+        b=riloo1sPFu9mEkq/bckJ2QMiXUINycMtq39hGAojdOGy5Oh6De0p44NNYmKapt72d9
+         2DUQVuapVQnnITcxlBBLQHjpat1iJN04nM9cAmyEAWnRgnzx30yOtEztWStHDJhGRPNq
+         h7TFjHBu9EEur/O2Ny+G9sBBuKGnU56KuVkEQfGrP1351AT3nG0tJ6EMEASUew4unn0D
+         6YJw3xxArbLC/EWt8YhGlR3F5osjZAkgbtv3rZjO7mXe5olsAr/Hlh0JOonZBV4P3/Sj
+         hI2dx4rA8NbSq4ztmDgczTuOgzbPSxUjcmJFLRwQbRe0JFROvtmPSijqbDyEAkPhXz53
+         +Wag==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540147; x=1798144947; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K77K8U7mOH1FpapCx/0cxbTAkMJfAdv/amyqxLX0tJk=;
-        b=Q5SuCK5irrGRpT13FZ49g7fuSrfWd0rb4cxDx7Y6gIvGQ5v7Fvk+w4OPQIloJPmmCr
-         6MOyI7iZ1wNnbmsNVlGImkrMC5Papshr5ErVeYzcmTmLi5pNgS7iucGj2si6eCk6pGM9
-         opquO555k0z2bNaxtz429DnCckn9j+Bzd3NflnxbZSqUQ2TXnjTa56R7s86AvKzhnENO
-         YirH7ZfQKVy4xCIJAEipiUDxb2f0RqYLUhyA/3+vZfMepmJLFGCMGTaEZiQGdl6SgP5L
-         fFybMQpbx40fOMfUAzTO+B8ymPwG9FByg7h12dacXKob9h3ZxRNzFwVEjMl3IXLgNOpJ
-         uq6g==
+        d=gmail.com; s=20260707; t=1797553193; x=1798157993; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+        b=kjBb7OeSY0ONrgsRet6r9IAaj2UeKD4SckhHEWxIz7rNR/n0LYJk+ElElbeSYueb0A
+         0lYNgQiIuQdFYiAhhBL25sr0KOJDIpmvYbIb//uZkKa+YcG20xz58QfFvkMu/Rrl89RG
+         mdwjxgiMWSfmA+GmZwlev12gQHiS3ckQDnNbOq2c2BpxbOiHDJG4cyl9BD/fa0OkGp0a
+         Ghl0WY2bQFg9eJYeHAxT2XQ/nnJWlCbLd+N180qnBhYJVvXZUvQ8k5QscrO5YBiJd6qn
+         OyGei5Ua3qCAcUz5jdvHdOuglomhGinXNcSJQK44g5kKJy5+S3zzZHrnpHcX0Ezs3PHc
+         Te3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540147; x=1798144947;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K77K8U7mOH1FpapCx/0cxbTAkMJfAdv/amyqxLX0tJk=;
-        b=YtDB69v5l7Au8Et4ylStIsnaUzelRTrFRYyKd0jQdw0mg2zhcoZ/QBTCkuvkRAXoii
-         JDJvkAbwfGcf2YcRST3hj+8ciT5LDn/FsB033hKlaZPvLzgWN6zkKQevke5DhpMprBTf
-         /6o5MDS2IaRi3nj7gK6IOiVn68ydiUfcUKkrJ1M1FlfZErvDe320fYMQchcvQ/YZ+HhK
-         erL2jqU4b4slSpJ38YhSvzyG8hEStNy3ZNgvH8vfWfVlkWoUO7eRPBropQfVxgayre2H
-         2Kf3OWwGRHW/fQ13Hv8g3ETipWOGXqocoUKsjDK7pMW21o4gclYae/+vyEpkNp7nD41B
-         nROA==
-X-Forwarded-Encrypted: i=1; AL+hErEeNeS/b3r4OX4MJ43Rt/Y5zajf+lxjx2gz8WPWXtK8YaBQOVzkb4oM2HR6UH0HdfiTAImKf4aJ9v4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHu7KkcjcRtqSdIxofKYkb6J8D7707ayqdNwXW8GBs5KhMyX86n
-	ni0pivXR/m4+SMhxqSr0eytmb+/bVB9GNKdd1hg1bbbYz8k4ZkRw2xUU
-X-Gm-Gg: AZFdTZf/H/HnayrQ7XR0kNEEo8EqbgxNt9+qagCZXP1bPgqSx6Lx1cnvJ98PthiaATT
-	2Q0CiAFiSlfXCtq5bEHwzVeW8UyXl9K4I64OJgH0Oc1zLIdHwakYgcZXhjchv2IKEnRbX/KlnDI
-	l+c/zPKoq94WuWBGS3MlG+Ba9qyYx0fMl8rkAocJNuAy6BRBlt1SThFo9SHgDTiFW53OVc8HYCg
-	SP+K/WmRCdgSVO+Q6zYhkr734pjaUvzzTo4fTDR3+IEQtg+ylmtuT0jmoTd5SV2lWao0DxZyRcR
-	T9855bPO3+MIwWh9/qvlmpTgkUSh0BVlFXWeB6QjlAKZ6bJ29cua7eG2MHQ/P6p3U8qgtxqlYh9
-	9qjeQBN6KarFUPR3Nmulw13wiKVFmpQ0daMoO90ZCqYGsLSRZDRRePZSMPTgsnqdZHtYP2aptNi
-	rRoQ4dipSuDUEysJ2NMA+dF7bnatKie05AFyn6GKlReB3KE6YzEXduKbilicFRfs5RAif0YmbzB
-	nCh6uI7YkdGa2flNlU+SDQALQn22Tw12r8GVklWj+AR8Bo5jN8GOiF6560VfQGFXnf8hFPb5ar/
-	A6kwEEEyGi+iISCkI82i4yiqH/0uCUOmu4L45v/aEsBgkd2DKT0Y5q+404qj1w+vTPUJHK+Raw0
-	YZwXz08KBmvNFsS2rOBbqd1Ywanm2+LobO49U+vH4vuAEAgRAy7hgHVTZDV/FLPnqtEMKiQzDnk
-	izJsC5RIOOP+9a9G8PecHzzWoqnJR3TnvL1LD9kTnA6YLcbF3lpSGSnhjsF8mXMz6sQzTEdYPuw
-	U0mqQ0p7OKI3lfRDP+W26b2/Cl224067sPFzjTAqvIckl7HUylVj4E/PyqzkkB1FFhAd0GLCEvS
-	5eb9cGI8cEo=
-X-Received: by 2002:a05:620a:410f:b0:94c:99b8:1d4d with SMTP id af79cd13be357-94f11149d39mr591029085a.14.1797540147049;
-        Thu, 17 Dec 2026 12:42:27 -0800 (PST)
-Received: from LRMS.tailf8556c.ts.net ([2600:4041:5051:1300:ccc9:a930:d3d0:1d4])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm448055785a.39.2026.12.17.12.42.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 12:42:26 -0800 (PST)
-From: Jesse Casco <jesse.casco@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Herman van Hazendonk <github.com@herrie.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] clk: qcom: gdsc: Use devm_pm_genpd_init()
-Date: Thu, 17 Dec 2026 15:42:23 -0500
-Message-ID: <20261217204223.54227-3-jesse.casco@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261217204223.54227-1-jesse.casco@gmail.com>
-References: <20261217204223.54227-1-jesse.casco@gmail.com>
+        d=1e100.net; s=20260707; t=1797553193; x=1798157993;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+        b=w601+HpBcwzQhycclX9G6E+ZAkTJ4GkriSdnYPeVzAyxLnHj4TGZEOKq1onxgvH6He
+         7QRrYY2tUSTwYrsvF8t1hHu1ZW84xmS+NHQ17bMzpPoMYZ5ITVTHi7BdkO4AYPET2TTC
+         AxrLPMtzMy6o+GwUKXuhKURceZ3CgO2tV6/a32szZRrj8c+AS1g1F9q2pcflie5U2pcp
+         epT79mTTO4hgO1arxMUQ4oaRhJuzi6PFjh2UORk1obtdANgFlxoxPsHUzF2+Wxx7hQuq
+         sbUfu/+kx2Nvxe3H3sbSwAP41d41Zi23zK44jGOg4+4bvuoCaA0j1449V2R8MhaLbaPU
+         sxVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWvTUOEtybHRGkUrjN46kTNaifHBwPW9VDkjiUop5FrabaWBDViaky3gSsSRtwiKXWTjDGgX9ZHBU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1bKzLZgyw1A9Bg2I4lzBAjf6CDEniiV25iSPgpE09Cx+BFc16
+	+6GG4+TbmD6TbGs13KQdERstJ7BMI5lV/fiPyQv/XgC08tBQDwExINETxvJYuoNX/tp1Tdr2Nil
+	2MwiqfgC7KRVJ/jKG14UqlFVAkiLbYoI=
+X-Gm-Gg: AZFdTZet8IU7MvK7EaY1Z71GuDNBgRlcF/Uz5z9B00ykeFGMZld0MV/nxURfbiVtpc7
+	byyk9RElSDVPfejSjzVgdh47s4letIaisnmGmIQb8lxU/ZJ72jR/a0abRqP9Njes6u4KQPODOPW
+	5JV6OBIrmo5iFJ7vdzBs0Je7AsGquyJIoadf/4xU9b6IwKgkjiMyUTm1iaD69uJvSPo501YlOt5
+	HMZlAXFJPxJCvu9DplRhvryYyrNWwKOPmYSW2grVxUL9w4xJOrhB5Le9sCusEalyryL58ArYxTZ
+	o3bdIETyHO4AgYYBE4JMZuddSgE39C4AVumr6DxN+98BYpj5XEfrC3mmIs5kNZTvqBUM6Niy4Hz
+	wbvFQYkzy3XsQREhyhmkTe/onuYbBlcLfbuFFms+zhqGqeNt/ems+c97Aj1M7aq6kQcST3y6kUp
+	EljJhTAAi7n9crjrqfRU0Ou3PDCU051rIJpLzeI4D9/fcu/CA=
+X-Received: by 2002:a05:6512:252a:b0:5c0:13f:9b6 with SMTP id
+ 2adb3069b0e04-5c55af1e6dfmr951616e87.54.1797553192409; Thu, 17 Dec 2026
+ 16:19:52 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -112,94 +105,51 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20260901193720.1066686-1-Frank.Li@oss.nxp.com>
+ <20260902-wonderful-tangible-warthog-d927f3@quoll> <apmmRsFTqSIxvfi3@SMW015318>
+In-Reply-To: <apmmRsFTqSIxvfi3@SMW015318>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Thu, 17 Dec 2026 21:19:39 -0300
+X-Gm-Features: Aa3M54rr0d2V78Fidp90di-6MQGhRmTyuoKyOY-xG_fwDZnS8xoSH8u3xeeuhkc
+Message-ID: <CAOMZO5BZjMCGUyxxJ_jbV1Q+FR7MF7VepmxAixLCmszMcDH0-w@mail.gmail.com>
+Subject: Re: [PATCH 1/1] dt-bindings: clock: imx5: add assigned-clock* properties
+To: Frank Li <Frank.li@oss.nxp.com>, Marek Vasut <marek.vasut@mailbox.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	"open list:NXP i.MX CLOCK DRIVERS" <linux-clk@vger.kernel.org>, 
+	"open list:NXP i.MX CLOCK DRIVERS" <imx@lists.linux.dev>, 
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
+	"moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <linux-arm-kernel@lists.infradead.org>, 
+	open list <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-If gdsc_register() fails, the power domains it has already initialized stay
-registered with genpd, while devres frees the regmap they use.
-gdsc_unregister() does not help, as it only runs after gdsc_register() has
-succeeded.
+Hi Frank,
 
-Use devm_pm_genpd_init() to remove the domains both on probe failure and on
-unbind. gdsc_unregister() still runs before that, so it only has to remove
-the provider and the subdomain links.
+[Resurrecting this old thread, as the dtbs_check warning is still present]
 
-Also remove the links when adding the provider fails, as genpd does not
-remove a domain that still has subdomains.
+On Thu, Sep 3, 2026 at 1:54=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wrot=
+e:
 
-Fixes: 45dd0e55317c ("clk: qcom: Add support for GDSCs")
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Jesse Casco <jesse.casco@gmail.com>
----
- drivers/clk/qcom/gdsc.c | 27 ++++++++++-----------------
- 1 file changed, 10 insertions(+), 17 deletions(-)
+> > > Without explicit declarations this triggers a dtbs_check error:
+> > >   arch/arm/boot/dts/nxp/imx/imx53-m53menlo.dtb: ccm@53fd4000 (fsl,imx=
+53-ccm): 'assigned-clock-parents', 'assigned-clock-rates', 'assigned-clocks=
+' do not match any of the regexes: '^pinctrl-[0-9]+$'
+> > >
+> > > Assisted-by: Claude:claude-sonnet-4.6
+> > > Signed-off-by: Frank Li <Frank.Li@nxp.com>
+> >
+> > Then the DTS is wrong. If this device does not have a parent clock
+> > input, then assigning clock parents is wrong because it is either
+> > contradictory (you said no parents) or misplaced (clock consumer should
+> > set it).
+>
+> Make sense, CLKO may just use for debug to measure one of internal clock.
+>
+> The boards is too old, not sure if it is really used for some periphal.
 
-diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
-index be9c14eb7..7ccf6fc6f 100644
---- a/drivers/clk/qcom/gdsc.c
-+++ b/drivers/clk/qcom/gdsc.c
-@@ -426,7 +426,7 @@ static bool gdsc_get_hwmode(struct generic_pm_domain *domain, struct device *dev
- 	return !!(val & HW_CONTROL_MASK);
- }
- 
--static int gdsc_init(struct gdsc *sc)
-+static int gdsc_init(struct device *dev, struct gdsc *sc)
- {
- 	u32 mask, val;
- 	int on, ret;
-@@ -522,7 +522,7 @@ static int gdsc_init(struct gdsc *sc)
- 		sc->pd.get_hwmode_dev = gdsc_get_hwmode;
- 	}
- 
--	ret = pm_genpd_init(&sc->pd, NULL, !on);
-+	ret = devm_pm_genpd_init(dev, &sc->pd, NULL, !on);
- 	if (ret)
- 		goto err_disable_supply;
- 
-@@ -645,7 +645,7 @@ int gdsc_register(struct gdsc_desc *desc,
- 			continue;
- 		scs[i]->regmap = regmap;
- 		scs[i]->rcdev = rcdev;
--		ret = gdsc_init(scs[i]);
-+		ret = gdsc_init(dev, scs[i]);
- 		if (ret)
- 			return ret;
- 		data->domains[i] = &scs[i]->pd;
-@@ -666,7 +666,11 @@ int gdsc_register(struct gdsc_desc *desc,
- 			goto err_pm_subdomain_remove;
- 	}
- 
--	return of_genpd_add_provider_onecell(dev->of_node, data);
-+	ret = of_genpd_add_provider_onecell(dev->of_node, data);
-+	if (ret)
-+		goto err_pm_subdomain_remove;
-+
-+	return 0;
- 
- err_pm_subdomain_remove:
- 	gdsc_pm_subdomain_remove(desc, i);
-@@ -676,19 +680,8 @@ err_pm_subdomain_remove:
- 
- void gdsc_unregister(struct gdsc_desc *desc)
- {
--	struct device *dev = desc->dev;
--	struct gdsc **scs = desc->scs;
--	size_t num = desc->num;
--	int i;
--
--	of_genpd_del_provider(dev->of_node);
--	gdsc_pm_subdomain_remove(desc, num);
--
--	for (i = 0; i < num; i++) {
--		if (!scs[i])
--			continue;
--		pm_genpd_remove(&scs[i]->pd);
--	}
-+	of_genpd_del_provider(desc->dev->of_node);
-+	gdsc_pm_subdomain_remove(desc, desc->num);
- }
- 
- /*
--- 
-2.56.0
-
+I'm adding Marek, who has access to this board and knows the hardware detai=
+ls.
