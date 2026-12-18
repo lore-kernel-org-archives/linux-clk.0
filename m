@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635554;
-	b=zpsH4TAgRBo3MIj/B8U6mS/hmo+hij+8hlAb4GAGmWlECxhPZHFHhFaUfoPvNIDQg+ku
-	 7fwJ5jSTESaHnznLeTyIua8be8gSX2SPVSXyOJoF9R+ZalDLWbSOMzrcE3fy76jrgBLt9
-	 smmBNe1ppBw3xwLXINkq63LAHbY2MpspNyfdlb4W5Snd/fpFqYKek0fMEIVLTvho+1aDR
-	 OnpW5jHg5PjrkWSSb1pdbboWW6XdPR5v+pc9O5mk+wKe51nbfgZ1sVkJl4SumvbWPlSoR
-	 WwtKwcsefA97Ea7K1T3wcDNbHowwRIO6oAn/qSXgzU5ul8ymvy+Q+dP6y+Z2JV1QRTA==
+	t=1797635556;
+	b=MFIOBS+b1vKHAtS+kcLwVlBGYgkhjT7dxBfaR6d+BbBd9SUcQcjBTkTNm4d9zDGCjrUY
+	 n71EUDvIz49vbaVVHDXdxclQ/LoKNcLUxL6WEBMWOS2Un4aQjhW3Q6D+wlFPfxEzgWZa9
+	 fFQORzudvfdAd53TDHGuEPTsgLm3xq7JO4nAGI5L8flFpNPjJlpgyKYaqSkVmPIQlO14s
+	 +CyahA8I79j/3GpZOC0cQ+32Y4JF7kAeHpXTwqo5wRARwK2CP65/ot80OxVe1dr7sPq0k
+	 p8CLJTmD+x6xu6Sq1Fx9REbwPLDnl7xZbAD7A9yh/30ZMD+nJxu3eIzeUeSfvB/upEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635556;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=RdCce6yqtNR1RHesTu/+H3bu7iIza39D0x/jkLAGPfE=;
-	b=2I7EoomYYLyA495cuPH2mteYt2XFBLlBN+0NSLORSSAo2rjKsLir+KCI0cKBZ2i64Twy
-	 VpFaWrxxMQwx98JOGN4dikBoNI0d6XSW+eubcrWGO++b9fFkbUGGyR7Sq+ohJtdyMubfx
-	 wOMyOkLd5+5Bj4ugNgXwBrEqybgRiOWWORi0NcSSijBBiofgovfzTfJUQiSDMXB/IN6DC
-	 3Zz27DVmn3g44pM4l3dH8tPPorFdGHn2CMM7a/wVf375o2NE/1O0JekUBXTYo7oEoAIEp
-	 y2sdKoKFmfDiaszNYO5rx3Md2oUuHODoAhVkmLKiYHYwdU0lrwQiGobZ7ID1QuvZRvw==
+	bh=Eg4x5hlh+IpOHnf2lqXyneF/PB18vRFtkQLgnNwpqo8=;
+	b=13bEra93wJm+ZauIA2orTLBpsf8s8S39JA7FmqOKKkm8qDxyjevwzJGnAiogIzDy5eRY
+	 0gyaOCGl2rofYKuIFcjHJQL7oq0IKQw7wzEGafY4qfxAZtzzelrZYCStclZzhDXFMu2da
+	 IhmPPnNLmpmnZ+8GC3z/G7PFWYBWB9j4j4QvhBmLPzkXAXRhcUbgspGczLURie+K/hINs
+	 EbuwTPGrfsYFgyS/h8YtrOtUdJW6OxM/K1qaiL+BRbtHfxLvDV0ZfzUNe835XzPHUVJRv
+	 J3z4BTDiYXQ8O9iSyB4M2P691Qp/V3y5qzK/3jDZk3Z2ecitVbXTBNaOdz9HKDOMi5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFt9Ongb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz2tqBFN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B25F60A3806;
-	Fri, 18 Dec 2026 23:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0667160A2623;
+	Fri, 18 Dec 2026 23:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFt9Ongb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz2tqBFN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635554;
-	b=Gga0TPEgyWDJ/+YHmM8iq7c4keRc/EnvfXSn2ZgDMB95vST0ZXCmYnhn1nhG1Y4VCT2o
-	 1gag5IIZ9V4B7NQJ3qH2pMX3sS8WW+dgXRSOuH1sTlmvYWQlQLnMvJHcyRSgcYh6QAd0e
-	 LJK21ajfRdqyhCU53yE99YcMAEzxWT/m05VnGPu/9ya/5wdOzNqIyp+yly5FUrV5X32B9
-	 3uOGXVUzyWAOLXSxsu14F0RBDTC6hvpvkwtUBzmR6Q9BxVHA+5yX5xi3TBWznffWCKdDd
-	 OaVze22knAiehC74eEehIpdvPBCJaDpTpqYDYRY+zFFzRI8ecU97t6UDovJmJk+pqmQ==
+	t=1797635555;
+	b=U8sGt716OPYPeRYadoYOi82Rsruub8EJHQfnA3Rr40Fic/IERPmndLxpWYn0A2LEaCd+
+	 +gHXvSZvU2g2gYgCPlokG5RlIMFK26qw4M+FJ9Bmy9KhPLdX40YFZqPdpR2ALEpsE9Hwc
+	 DXd/yjTcHWfSGKDFXMdEejAh+5kNqDzbUZEeRylw+jHW++rfTxP4wRf+xzHcHiTtZNHAb
+	 aV13TReaVgHxD+k8XAL9wN7lZ4yxWOPgTBN2QRteNXmtb/TK0itHQVtkK3wiWvLeWSeDG
+	 g9nVoQIc+NyYIcE52HEdmUI2SLaN8ewfEQell424XEZOQ12m/eUNQzeMgB4NewrjVVw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635554;
+	c=relaxed/relaxed; t=1797635555;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=RdCce6yqtNR1RHesTu/+H3bu7iIza39D0x/jkLAGPfE=;
-	b=oYeMKZ5tmlC7Gpl6iHb6bhv6uJhyZce2PmtyxrTmJxLu+M8wa9opPQ54dfS/BTPOuO+V
-	 0NJRNWay6GSc5bBfa45/bcAhD9Ikw3Z+EIyMGmUUjgNMtquvCuVzKOrUW9IbwMgwAErcm
-	 k1K9WNstQYzu/EUU6ENlHE3wFvIZ/N+v51S45d1q6BJO2nXJ/vwsQD2YxNZmtTYL2iFMn
-	 FTmYu1pyad4VjIdDMK7li+94QSobBPXvtfQadwTar9GAeDP+GEpgIpHk3OHE5XCM854hi
-	 Qp1l9BEbwDk96d8iJDWGy5vviZUatxCarr08B9ntXp6GlQkD96Mmji+z9S3jkkSr9BA==
+	bh=Eg4x5hlh+IpOHnf2lqXyneF/PB18vRFtkQLgnNwpqo8=;
+	b=miX3wRvJlGfIpi20NQ4LcgOxqYxee/yAok8hEXAFuyQ8exrfLeyeH4zzKH3vLNrPjUmK
+	 3Fw8maemMxQUxlTlVj5Cbcmcp7BpeM3nalw/qoDKHG8usqZTT90g0rkUAn5bTr2vD1kMd
+	 ql9xTs+f3VTFlD+jHq9a+p6qlwqz4ovE/1mFeLiVbGaZqgGk1wPMAL8YtANTt/uRwY4aY
+	 nXmjfMtK53ijJxPbQ9ieKnXhwm9PKgDSvzDFetw4ufDZcDSSJsQ75p5c+Pnskq8ENpzy5
+	 XPrx1CZDJIkKP5GD5DSSOA805SZq30ZQ/7tZcTL/kh2vAa47HTeK8h5slAsWYMnflaA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F4781F00ACA;
-	Fri, 18 Dec 2026 23:12:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DBA8D1F0154C;
+	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635554;
-	bh=RdCce6yqtNR1RHesTu/+H3bu7iIza39D0x/jkLAGPfE=;
+	s=k20260515; t=1797635555;
+	bh=Eg4x5hlh+IpOHnf2lqXyneF/PB18vRFtkQLgnNwpqo8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LFt9OngbC6qeZYlaOZog1oxi5deqF1oaJOEEDvqPl6XTHzA4n7BGK6wW4lwJiir1A
-	 D68ruxvG3aS10wEYXxLPVjn5yNdeQ91fpjbhazmQQeADKrnXhbxgBWdn4eb8hF278f
-	 VgdOUIV9wuZIgGeTiKy33cMalW10sZxP3T/CX85WS0iUkSo8QYWlFX5KmbuQy6MbVh
-	 slii/AEHOF9VTq0adkNvmeh5TsEU2olfVjOCrksSJGviwQFwuexH2jl6FgrtDmNCrt
-	 H/QS6m3v21BOS/V28JeR05J/YdVZiezF9srQGu9Nmym0F1jjO3aNIjcNEgBSa8j9SM
-	 jsbLLjnHZjygA==
+	b=Mz2tqBFNWLvWQ8Sk4EifgIjj5Vm+rwvpX+kssG73/PPpCYWAe/3uT2ucuygVvshhF
+	 Txcd8a06EV6ko9tVYJ2+c97iErdfrY7Km1q+tiO9+U0OJ4bkTCNEVkRVdbPrRaMoZ0
+	 Oyw7/Ru3sX53cy1gX+HDvMHUYe9RFAeujZxCQPJM/nInpsW9APExaBoXRuUoqA0+e0
+	 u79B5fY0fTIJ/UUAxaFkRG4NfbbJe5OyShQx3p6Dcg+nxleYDFg+Vk0EGGBa5F/6FT
+	 8NFcW9T8HWutE3DQUNPQiNkl3/ZQG2dE4b2LTWjwWNlo79VJeBKoiEDMcyK3r+kGyp
+	 KHfRTnS78ryhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A290055556;
-	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2868E55583;
+	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:41 +0200
-Subject: [PATCH v16 15/70] dt-bindings: soc: qcom: cpr3: add the CPRh
- controllers
+Date: Sat, 19 Dec 2026 01:11:47 +0200
+Subject: [PATCH v16 21/70] pmdomain: qcom: cpr: Use u64 for frequency
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -85,7 +84,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-15-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-21-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,19 +116,19 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
  Konrad Dybcio <konradybcio@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13905;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5665;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=dUJ/PVJd1G1ZCOEJV4/0HFRJDarAw+9q+w3ofXf5llE=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2rNvMfjn3S2L/bOs47EP/FYn6jx+e4Xvwv6
- RU+/cQjMM6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qwAKCRCLPIo+Aiko
- 1YatCACmOo7B6OjXhiTpRKBqSFf6OM5EzZwgphOOHRD7l4mhUiw1kG9wbBF6JdQszV5T62G4T9p
- k135CVWvPcvxfb+d/H3UlnaB6A8VUrydFCSpUdqfUMw99gUW4WeU5FXrWahPfgruXmdzWu3Rwig
- igAzyyJ4rdyK0JvYd4QV0zMVaz0xUY7e2N9jxkbtsC//dg+UEdSY6Krrsqs6fsx/b6TShUyf+BL
- bVB+swr1Vl3ncKKac90rH4P35HjRviPWalWKvKZsmED4NN4q1L/HTQ+CpE9OZY55KMsBcGXf6tZ
- fJSYbMtNo32SS3Wew7eAhG/i0/apPURi45qvf1Vq2xamyPGN
+ bh=lI7Ezjd/xqcY4BWl0rYBZw4XjemxwsNy8UyHjHXd+Tg=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2uCtM8XI1mt+fZ3gS1XR76e17brNMCeCf0X
+ Q84zof+gBuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9rgAKCRCLPIo+Aiko
+ 1cefB/9qbz28wc1BZtNb8thj6iNJpAHTZlHfXTihx5tCVXM9A4Wg2jiwJS4S1IMI+VtubvXlL+/
+ YCu/aAkn9tPvzJkt96++lL1eFbP4r2Xa7BdnbjFVK+2wg1Zq6dfhnyEHqk2NIfXzHmJIBv5/d/P
+ aLnpGrQLqJG/e/s4wAjJtpScKt8zmutRtdc0zd/2Kha9ujtIa9YZLzBc+APM7S4T/WThlUwSPZa
+ /ozg/cZ4KAOYxj2vjuAdme9aIrnZxx0mk0ooLCrFYAV0zwZT/KIWuQCKEGcG5DIDtPhDICJ43Y6
+ G1me0UnRGwKTpWDeDPO/YUsX67yWm1DtTzoauAzNGPuSOjDx
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,410 +136,163 @@ X-Endpoint-Received: by B4 Relay for
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
 
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+From: Konrad Dybcio <konrad.dybcio@linaro.org>
 
-The CPU clusters of MSM8998, SDM630 and SDM660 are supplied through
-CPR-Hardened (CPRh) controllers, which run the voltage closed loop in
-hardware on behalf of the Operating State Manager. Nothing describes
-them yet.
+32 bits is not enough for over-4GHz frequencies. Move all variables
+that operate on Hz to u64 to avoid overflows.
 
-Add a schema for them, with the fuse cells of each SoC. It is named
-after the CPR3 generation, so that the CPR3 and CPR4 controllers of
-MSM8996, MSM8998 and SDM630 can join it.
-
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-[Konrad: Make binding check pass, some other changes]
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-[db: CPRh SoC compatibles only, no qcom,cprh fallback, allow a child
- OPP table, add the SDM630 and SDM660 cells and the MSM8998
- force-highest-corner and split offset cells, drop the unused qcom,acc,
- drop qcom,opp-fuse-level from the example]
+[db: use div64_u64() in cpr_calculate_scaling()]
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../devicetree/bindings/soc/qcom/qcom,cpr3.yaml    | 375 +++++++++++++++++++++
- 1 file changed, 375 insertions(+)
+ drivers/pmdomain/qcom/cpr-common.c | 18 +++++++++---------
+ drivers/pmdomain/qcom/cpr-common.h |  9 ++++-----
+ drivers/pmdomain/qcom/cpr.c        |  8 ++++----
+ 3 files changed, 17 insertions(+), 18 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-new file mode 100644
-index 000000000000..cc26bddd0b01
---- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-@@ -0,0 +1,375 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/qcom/qcom,cpr3.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Core Power Reduction v3+
-+
-+description:
-+  CPR (Core Power Reduction) is a technology to reduce core power of a CPU
-+  (or another device). Each OPP of a device corresponds to a "corner" that
-+  has a range of valid voltages for a particular frequency.
-+  The CPR monitors dynamic factors such as temperature, etc. and suggests
-+  or (in the CPR-hardened case) applies voltage adjustments to save power
-+  and meet silicon characteristic requirements for a given chip unit.
-+
-+maintainers:
-+  - Konrad Dybcio <konradybcio@kernel.org>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - qcom,msm8998-cprh
-+      - qcom,sdm630-cprh
-+      - qcom,sdm660-cprh
-+
-+  reg:
-+    items:
-+      - description: Register space of the CPR controller0
-+      - description: Register space of the CPR controller1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: CPR reference clock
-+
-+  vdd-supply:
-+    description: Autonomous Phase Control (APC) or other power supply
-+
-+  '#power-domain-cells':
-+    const: 1
-+
-+  nvmem-cells:
-+    description: Cells containing the fuse corners and revision data
-+    minItems: 6
-+    maxItems: 40
-+
-+  nvmem-cell-names:
-+    minItems: 6
-+    maxItems: 40
-+
-+  operating-points-v2: true
-+
-+  power-domains:
-+    maxItems: 1
-+
-+patternProperties:
-+  '^opp-table(-[a-z0-9]+)?$':
-+    type: object
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - operating-points-v2
-+  - "#power-domain-cells"
-+  - nvmem-cells
-+  - nvmem-cell-names
-+
-+additionalProperties: false
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,msm8998-cprh
-+    then:
-+      properties:
-+        nvmem-cell-names:
-+          items:
-+            - const: cpr_speed_bin
-+            - const: cpr_fuse_revision
-+            - const: cpr_force_highest_corner
-+            - const: cpr0_quotient1
-+            - const: cpr0_quotient2
-+            - const: cpr0_quotient3
-+            - const: cpr0_quotient4
-+            - const: cpr0_quotient_offset2
-+            - const: cpr0_quotient_offset3
-+            - const: cpr0_quotient_offset4
-+            - const: cpr0_init_voltage1
-+            - const: cpr0_init_voltage2
-+            - const: cpr0_init_voltage3
-+            - const: cpr0_init_voltage4
-+            - const: cpr0_ring_osc1
-+            - const: cpr0_ring_osc2
-+            - const: cpr0_ring_osc3
-+            - const: cpr0_ring_osc4
-+            - const: cpr1_quotient1
-+            - const: cpr1_quotient2
-+            - const: cpr1_quotient3
-+            - const: cpr1_quotient4
-+            - const: cpr1_quotient_offset2
-+            - const: cpr1_quotient_offset2_msb
-+            - const: cpr1_quotient_offset3
-+            - const: cpr1_quotient_offset4
-+            - const: cpr1_init_voltage1
-+            - const: cpr1_init_voltage2
-+            - const: cpr1_init_voltage3
-+            - const: cpr1_init_voltage4
-+            - const: cpr1_ring_osc1
-+            - const: cpr1_ring_osc2
-+            - const: cpr1_ring_osc3
-+            - const: cpr1_ring_osc4
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sdm630-cprh
-+    then:
-+      properties:
-+        nvmem-cell-names:
-+          items:
-+            - const: cpr_speed_bin
-+            - const: cpr_fuse_revision
-+            - const: cpr0_quotient1
-+            - const: cpr0_quotient2
-+            - const: cpr0_quotient3
-+            - const: cpr0_quotient4
-+            - const: cpr0_quotient5
-+            - const: cpr0_quotient_offset2
-+            - const: cpr0_quotient_offset3
-+            - const: cpr0_quotient_offset4
-+            - const: cpr0_quotient_offset5
-+            - const: cpr0_init_voltage1
-+            - const: cpr0_init_voltage2
-+            - const: cpr0_init_voltage3
-+            - const: cpr0_init_voltage4
-+            - const: cpr0_init_voltage5
-+            - const: cpr0_ring_osc1
-+            - const: cpr0_ring_osc2
-+            - const: cpr0_ring_osc3
-+            - const: cpr0_ring_osc4
-+            - const: cpr0_ring_osc5
-+            - const: cpr1_quotient1
-+            - const: cpr1_quotient2
-+            - const: cpr1_quotient3
-+            - const: cpr1_quotient_offset2
-+            - const: cpr1_quotient_offset3
-+            - const: cpr1_init_voltage1
-+            - const: cpr1_init_voltage2
-+            - const: cpr1_init_voltage3
-+            - const: cpr1_ring_osc1
-+            - const: cpr1_ring_osc2
-+            - const: cpr1_ring_osc3
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sdm660-cprh
-+    then:
-+      properties:
-+        nvmem-cell-names:
-+          items:
-+            - const: cpr_speed_bin
-+            - const: cpr_fuse_revision
-+            - const: cpr0_quotient1
-+            - const: cpr0_quotient2
-+            - const: cpr0_quotient3
-+            - const: cpr0_quotient4
-+            - const: cpr0_quotient5
-+            - const: cpr0_quotient_offset2
-+            - const: cpr0_quotient_offset3
-+            - const: cpr0_quotient_offset4
-+            - const: cpr0_quotient_offset5
-+            - const: cpr0_init_voltage1
-+            - const: cpr0_init_voltage2
-+            - const: cpr0_init_voltage3
-+            - const: cpr0_init_voltage4
-+            - const: cpr0_init_voltage5
-+            - const: cpr0_ring_osc1
-+            - const: cpr0_ring_osc2
-+            - const: cpr0_ring_osc3
-+            - const: cpr0_ring_osc4
-+            - const: cpr0_ring_osc5
-+            - const: cpr1_quotient1
-+            - const: cpr1_quotient2
-+            - const: cpr1_quotient3
-+            - const: cpr1_quotient4
-+            - const: cpr1_quotient5
-+            - const: cpr1_quotient_offset2
-+            - const: cpr1_quotient_offset3
-+            - const: cpr1_quotient_offset4
-+            - const: cpr1_quotient_offset5
-+            - const: cpr1_init_voltage1
-+            - const: cpr1_init_voltage2
-+            - const: cpr1_init_voltage3
-+            - const: cpr1_init_voltage4
-+            - const: cpr1_init_voltage5
-+            - const: cpr1_ring_osc1
-+            - const: cpr1_ring_osc2
-+            - const: cpr1_ring_osc3
-+            - const: cpr1_ring_osc4
-+            - const: cpr1_ring_osc5
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,gcc-msm8998.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    cpus {
-+        #address-cells = <2>;
-+        #size-cells = <0>;
-+
-+        cpu@0 {
-+            compatible = "qcom,kryo280";
-+            device_type = "cpu";
-+            reg = <0x0 0x0>;
-+            operating-points-v2 = <&cpu0_opp_table>;
-+            power-domains = <&apc_cprh 0>;
-+            power-domain-names = "perf";
-+        };
-+
-+        cpu@100 {
-+            compatible = "qcom,kryo280";
-+            device_type = "cpu";
-+            reg = <0x0 0x100>;
-+            operating-points-v2 = <&cpu4_opp_table>;
-+            power-domains = <&apc_cprh 1>;
-+            power-domain-names = "perf";
-+        };
-+    };
-+
-+    cpu0_opp_table: opp-table-cpu0 {
-+        compatible = "operating-points-v2";
-+        opp-shared;
-+
-+        opp-1843200000 {
-+            opp-hz = /bits/ 64 <1843200000>;
-+            required-opps = <&cprh_opp3>;
-+        };
-+
-+        opp-1094400000 {
-+            opp-hz = /bits/ 64 <1094400000>;
-+            required-opps = <&cprh_opp2>;
-+        };
-+
-+        opp-300000000 {
-+            opp-hz = /bits/ 64 <300000000>;
-+            required-opps = <&cprh_opp1>;
-+        };
-+    };
-+
-+    cpu4_opp_table: opp-table-cpu4 {
-+        compatible = "operating-points-v2";
-+        opp-shared;
-+
-+        opp-2208000000 {
-+            opp-hz = /bits/ 64 <2208000000>;
-+            required-opps = <&cprh_opp3>;
-+        };
-+
-+        opp-1113600000 {
-+            opp-hz = /bits/ 64 <1113600000>;
-+            required-opps = <&cprh_opp2>;
-+        };
-+
-+        opp-300000000 {
-+            opp-hz = /bits/ 64 <300000000>;
-+            required-opps = <&cprh_opp1>;
-+        };
-+    };
-+
-+    cprh_opp_table: opp-table-cprh {
-+        compatible = "operating-points-v2";
-+
-+        cprh_opp1: opp-1 {
-+            opp-level = <1>;
-+        };
-+
-+        cprh_opp2: opp-2 {
-+            opp-level = <2>;
-+        };
-+
-+        cprh_opp3: opp-3 {
-+            opp-level = <3>;
-+        };
-+    };
-+
-+    apc_cprh: power-controller@179c8000 {
-+        compatible = "qcom,msm8998-cprh";
-+        reg = <0x0179c8000 0x4000>, <0x0179c4000 0x4000>;
-+        clocks = <&gcc GCC_HMSS_RBCPR_CLK>;
-+
-+        operating-points-v2 = <&cprh_opp_table>;
-+        #power-domain-cells = <1>;
-+
-+        nvmem-cells = <&cpr_efuse_speedbin>,
-+                      <&cpr_fuse_revision>,
-+                      <&cpr_force_highest_corner>,
-+                      <&cpr_quot0_pwrcl>,
-+                      <&cpr_quot1_pwrcl>,
-+                      <&cpr_quot2_pwrcl>,
-+                      <&cpr_quot3_pwrcl>,
-+                      <&cpr_quot_offset1_pwrcl>,
-+                      <&cpr_quot_offset2_pwrcl>,
-+                      <&cpr_quot_offset3_pwrcl>,
-+                      <&cpr_init_voltage0_pwrcl>,
-+                      <&cpr_init_voltage1_pwrcl>,
-+                      <&cpr_init_voltage2_pwrcl>,
-+                      <&cpr_init_voltage3_pwrcl>,
-+                      <&cpr_ro_sel0_pwrcl>,
-+                      <&cpr_ro_sel1_pwrcl>,
-+                      <&cpr_ro_sel2_pwrcl>,
-+                      <&cpr_ro_sel3_pwrcl>,
-+                      <&cpr_quot0_perfcl>,
-+                      <&cpr_quot1_perfcl>,
-+                      <&cpr_quot2_perfcl>,
-+                      <&cpr_quot3_perfcl>,
-+                      <&cpr_quot_offset1_perfcl>,
-+                      <&cpr_quot_offset1_perfcl_msb>,
-+                      <&cpr_quot_offset2_perfcl>,
-+                      <&cpr_quot_offset3_perfcl>,
-+                      <&cpr_init_voltage0_perfcl>,
-+                      <&cpr_init_voltage1_perfcl>,
-+                      <&cpr_init_voltage2_perfcl>,
-+                      <&cpr_init_voltage3_perfcl>,
-+                      <&cpr_ro_sel0_perfcl>,
-+                      <&cpr_ro_sel1_perfcl>,
-+                      <&cpr_ro_sel2_perfcl>,
-+                      <&cpr_ro_sel3_perfcl>;
-+        nvmem-cell-names = "cpr_speed_bin",
-+                           "cpr_fuse_revision",
-+                           "cpr_force_highest_corner",
-+                           "cpr0_quotient1",
-+                           "cpr0_quotient2",
-+                           "cpr0_quotient3",
-+                           "cpr0_quotient4",
-+                           "cpr0_quotient_offset2",
-+                           "cpr0_quotient_offset3",
-+                           "cpr0_quotient_offset4",
-+                           "cpr0_init_voltage1",
-+                           "cpr0_init_voltage2",
-+                           "cpr0_init_voltage3",
-+                           "cpr0_init_voltage4",
-+                           "cpr0_ring_osc1",
-+                           "cpr0_ring_osc2",
-+                           "cpr0_ring_osc3",
-+                           "cpr0_ring_osc4",
-+                           "cpr1_quotient1",
-+                           "cpr1_quotient2",
-+                           "cpr1_quotient3",
-+                           "cpr1_quotient4",
-+                           "cpr1_quotient_offset2",
-+                           "cpr1_quotient_offset2_msb",
-+                           "cpr1_quotient_offset3",
-+                           "cpr1_quotient_offset4",
-+                           "cpr1_init_voltage1",
-+                           "cpr1_init_voltage2",
-+                           "cpr1_init_voltage3",
-+                           "cpr1_init_voltage4",
-+                           "cpr1_ring_osc1",
-+                           "cpr1_ring_osc2",
-+                           "cpr1_ring_osc3",
-+                           "cpr1_ring_osc4";
-+    };
-+...
+diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
+index f388263bfb55..50c27d5e14d0 100644
+--- a/drivers/pmdomain/qcom/cpr-common.c
++++ b/drivers/pmdomain/qcom/cpr-common.c
+@@ -218,8 +218,8 @@ unsigned int cpr_get_fuse_corner(struct dev_pm_opp *opp)
+ }
+ EXPORT_SYMBOL_GPL(cpr_get_fuse_corner);
+ 
+-unsigned long cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
+-				     struct device *cpu_dev)
++u64 cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
++			   struct device *cpu_dev)
+ {
+ 	struct device_node *ref_np __free(device_node) = NULL;
+ 	struct device_node *desc_np __free(device_node) =
+@@ -240,7 +240,7 @@ unsigned long cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
+ 			u64 rate = 0;
+ 
+ 			of_property_read_u64(child_np, "opp-hz", &rate);
+-			return (unsigned long) rate;
++			return rate;
+ 		}
+ 	}
+ 
+@@ -254,7 +254,7 @@ int cpr_calculate_scaling(struct device *dev,
+ 			  const struct corner *corner)
+ {
+ 	u32 quot_diff = 0;
+-	unsigned long freq_diff;
++	u64 freq_diff;
+ 	int scaling;
+ 	const struct fuse_corner *fuse, *prev_fuse;
+ 	int ret;
+@@ -274,8 +274,8 @@ int cpr_calculate_scaling(struct device *dev,
+ 	}
+ 
+ 	freq_diff = fuse->max_freq - prev_fuse->max_freq;
+-	freq_diff /= 1000000; /* Convert to MHz */
+-	scaling = 1000 * quot_diff / freq_diff;
++	freq_diff = div_u64(freq_diff, 1000000); /* Convert to MHz */
++	scaling = div64_u64(1000ULL * quot_diff, freq_diff);
+ 	return min(scaling, fdata->max_quot_scale);
+ }
+ EXPORT_SYMBOL_GPL(cpr_calculate_scaling);
+@@ -283,7 +283,7 @@ EXPORT_SYMBOL_GPL(cpr_calculate_scaling);
+ int cpr_interpolate(const struct corner *corner, int step_volt,
+ 		    const struct fuse_corner_data *fdata)
+ {
+-	unsigned long f_high, f_low, f_diff;
++	u64 f_high, f_low, f_diff;
+ 	int uV_high, uV_low, uV;
+ 	u64 temp, temp_limit;
+ 	const struct fuse_corner *fuse, *prev_fuse;
+@@ -305,14 +305,14 @@ int cpr_interpolate(const struct corner *corner, int step_volt,
+ 	if (f_high <= f_low || uV_high <= uV_low || f_high <= corner->freq)
+ 		return corner->uV;
+ 
+-	temp = (u64)f_diff * (uV_high - uV_low);
++	temp = f_diff * (uV_high - uV_low);
+ 	temp = div64_ul(temp, f_high - f_low);
+ 
+ 	/*
+ 	 * max_volt_scale has units of uV/MHz while freq values
+ 	 * have units of Hz.  Divide by 1000000 to convert to.
+ 	 */
+-	temp_limit = (u64)f_diff * fdata->max_volt_scale;
++	temp_limit = f_diff * fdata->max_volt_scale;
+ 	do_div(temp_limit, 1000000);
+ 
+ 	uV = uV_high - min(temp, temp_limit);
+diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
+index f3a297860c2c..e52509e99694 100644
+--- a/drivers/pmdomain/qcom/cpr-common.h
++++ b/drivers/pmdomain/qcom/cpr-common.h
+@@ -42,7 +42,7 @@ struct fuse_corner {
+ 	int step_quot;
+ 	const struct reg_sequence *accs;
+ 	int num_accs;
+-	unsigned long max_freq;
++	u64 max_freq;
+ 	u8 ring_osc_idx;
+ };
+ 
+@@ -54,13 +54,13 @@ struct corner {
+ 	int quot_adjust;
+ 	u32 save_ctl;
+ 	u32 save_irq;
+-	unsigned long freq;
++	u64 freq;
+ 	struct fuse_corner *fuse_corner;
+ };
+ 
+ struct corner_data {
+ 	unsigned int fuse_corner;
+-	unsigned long freq;
++	u64 freq;
+ };
+ 
+ struct acc_desc {
+@@ -92,8 +92,7 @@ int cpr_populate_fuse_common(struct device *dev,
+ struct corner *cpr_find_initial_corner(struct device *dev, struct clk *cpu_clk,
+ 				       struct corner *corners, int num_corners);
+ u32 cpr_get_fuse_corner(struct dev_pm_opp *opp);
+-unsigned long cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
+-				     struct device *cpu_dev);
++u64 cpr_get_opp_hz_for_req(struct dev_pm_opp *ref, struct device *cpu_dev);
+ int cpr_calculate_scaling(struct device *dev,
+ 			  const char *quot_offset,
+ 			  const struct fuse_corner_data *fdata,
+diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
+index 5a679bb16f1c..dae9476efc00 100644
+--- a/drivers/pmdomain/qcom/cpr.c
++++ b/drivers/pmdomain/qcom/cpr.c
+@@ -812,8 +812,8 @@ static int cpr_corner_init(struct cpr_drv *drv)
+ 	struct corner_data *cdata;
+ 	const struct fuse_corner_data *fdata;
+ 	bool apply_scaling;
+-	unsigned long freq_diff, freq_diff_mhz;
+-	unsigned long freq;
++	unsigned long freq_diff_mhz;
++	u64 freq, freq_diff;
+ 	int step_volt = regulator_get_linear_step(drv->vdd_apc);
+ 	struct dev_pm_opp *opp;
+ 
+@@ -851,7 +851,7 @@ static int cpr_corner_init(struct cpr_drv *drv)
+ 		cdata[level - 1].freq = freq;
+ 
+ 		fuse = &drv->fuse_corners[fnum];
+-		dev_dbg(drv->dev, "freq: %lu level: %u fuse level: %u\n",
++		dev_dbg(drv->dev, "freq: %llu level: %u fuse level: %u\n",
+ 			freq, dev_pm_opp_get_level(opp) - 1, fnum);
+ 		if (freq > fuse->max_freq)
+ 			fuse->max_freq = freq;
+@@ -925,7 +925,7 @@ static int cpr_corner_init(struct cpr_drv *drv)
+ 
+ 		if (apply_scaling) {
+ 			freq_diff = fuse->max_freq - corner->freq;
+-			freq_diff_mhz = freq_diff / 1000000;
++			freq_diff_mhz = (u32)div_u64(freq_diff, 1000000);
+ 			corner->quot_adjust = scaling * freq_diff_mhz / 1000;
+ 
+ 			corner->uV = cpr_interpolate(corner, step_volt, fdata);
 
 -- 
 2.47.3
