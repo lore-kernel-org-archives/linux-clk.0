@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563248;
-	b=XVDoinYxjNoWQ6WCYKV0PDM7pFM/xl90OM+7xfY+cepU9iSwo4aR0Y3AnRJsCFzGsOBt
-	 iGkn2Ldq0UqnE2FJjUYnwxCrlGDH4AoejY6dec/zlBQdEMLaOj0Hd3jn1YG6ytcmTYbLn
-	 t2r3ash6eNuD6apTZmq4iWHIz0x+Iy8qobLNZQhEWIjTSeTVzuAbV3YoTMjtJeIV9iQHb
-	 sxjQT4fmX0cfYVfb8Xy+PewaLjdnk523kp1O5tHed2tHIfYjXrPfrclgIdZsa9Ewqp0MJ
-	 7+Ca/FdgzFIwNJv9/i0qzz4lJNTpXkiajI1GZvXAuuJzb+Opy+wc2Y8txSClN7YuUmA==
+	t=1797566986;
+	b=NayDrCHqdn5DVtbjdkH/8aKV613QPmQpsT+HnurZoO8ALqIB6axdVFgjPjPMgMxNnw6G
+	 X5nl5ox3UHdKmTNzA6gD27xVcqwxJKQOCEjxW3ZICBd9K90smfe3suilOTgf70CDwQyVd
+	 MqdD/HU4rcyLHAvUWBaZRUa85R2VRZWUVtYLZjE/gb4RNWYzEtXzLD3i8RFrPOf4GOxyZ
+	 SaPu9RK9vbbpleQK2GWD11g1yKIJKlJLPccV33JL4ufJXnajfU2gDq6EnM5a9oAancBIw
+	 ik1TRVLd/pp8Lu57KjqGhj1U2m1RtVmqel4PUoz3HzpcU5Kyi1zxhvFjUwAiNpRTBnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=I6triw50awwnxai89ywQnXc1guLp8lMrJAjStQ7RP54=;
-	b=tKMeQaItrTsPqtPEHUvt8uI++YBefJ2rb5aah3TIsbUPaxfumo0EHOM+V4SAyfjZ1sOD
-	 aeyCLbWVeomKUzmnTN4O0E8LaQg2UbF7ZumQec7HC574qfJRZBsu2kgHRMgBFacbf5L6e
-	 8Ca4AiZqq7VqZSjYA59FVBXyLffxbpZEjaoXFSqQB5UAh5BIXMYHnUmjSAv0FNCvwXXPw
-	 siJa5KHuqTJk+da4WDpu7TUzNJjLL5u7nr+B+LJ56Rs57btGZNcaJT9miIlwAQCb6BGdt
-	 JEbkgDjRXo/qXYYth5hF5R+TKcIQFEH3UlMgClZREyPuQSu0EExhrPWlsN+vfN5gPwQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tqqMRwKqp82F5cY/WSS8YRdC9LmVkykOis2KJAK9K7w=;
+	b=Ies06+X+F9D5k3X88s7iQ+GECjGjie1VSqBnV4uvG6cbsfE5QsitaUSMqc45wxgREhRY
+	 W5p4Xgptd0nF1zxCM3fHyb1NHlz43ON3BXQ3bavVOSPTa0NZSPMlix2h5zOT9IXljPA5+
+	 w5/0VICGbMabNmt4Pdtfyg9JNUow0ay2AWlRPc4Eoo0qfWYyfXjBWbQsjOsyxafydHLoM
+	 gpBLhG6ZV/ti7LdeJSYaSv8qVC60cVe0ik/FFYYX2Lb8NRKkpR0oayU7psfkJgxLIMwq9
+	 5j55GD5TmhXbcOWsGVN5bCsm8hFCU4VktRiP3Ou44Ph4gZbXdTBwSJOJwbcsul/Q5VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ex4JxbpO;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GViZsvx6;
+	arc=none smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DA5606A681
-	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 03:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DA5606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54277606A32C
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 04:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54277606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ex4JxbpO
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-387362aa672so336567eec.0
-        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 19:07:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GViZsvx6
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-490d838b425so867552fac.3
+        for <linux-clk@vger.kernel.org>; Thu, 17 Dec 2026 20:09:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797563247; x=1798168047; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797566985; x=1798171785; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I6triw50awwnxai89ywQnXc1guLp8lMrJAjStQ7RP54=;
-        b=ex4JxbpOUipyG0OEKDgF6PK0Qp7oD9MCVj6HfnzGV5/ZbI01xfXZeAs/FBpu4CCNJj
-         BgOGXXN4rXx6utyPueWIFe+PGmLGtNMGY6zTIGKYe68+4RHHpzel8u2Qc25TuMEKGMHX
-         Gj2QHYGEPXSfe86WSwAlhSEvCbO1n2SxRA0XRzb4adQoBeTWzK82tNl5K0j3ViRSzl+6
-         XDcU9HSjIAEpaIAa0cEkfnqONNwQPfzBUkzgyigxn0Hn4yqB2uqs3XUmcZkzYGSZdlmB
-         4+t9oGuYPBMdVR8M1ye1f60Baw9EPrDipWTdN1O6JHz0czmkRnU2x3gjB8p5STYCpkxl
-         mGPg==
+        bh=tqqMRwKqp82F5cY/WSS8YRdC9LmVkykOis2KJAK9K7w=;
+        b=GViZsvx6NfywEG9zThrzGW8YF62B2+dxFZHw0/MQrgJD9xoUPiJKGls1g4+vDVT9Gw
+         gJA4O5xsqgfO1Ercq4I0Gi6pJiqRMvETFhSThnTLcdYyzch1aq6NZwlr8DUSu/fQnmZ9
+         EEz5cxawC+7D3Dnwxn7nRkCHNvOZRvcAnf2l8yjoaaTU/oDZeLVymYHN6ST73C2g4euI
+         v2fYaKA8F6v50GnpmKHuoF8UixFeHZXuUX2L9uN8E4bz39oOGkl1WRayQu2Wcdwb1ZB9
+         qSIUIVLrss1dIzr8Fx0AdfBHnfpDk+/9W0UMjSbiIALxnvPEA3I1uE/6JgeXNL/74pyh
+         UTsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797563247; x=1798168047;
+        d=1e100.net; s=20260707; t=1797566985; x=1798171785;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I6triw50awwnxai89ywQnXc1guLp8lMrJAjStQ7RP54=;
-        b=RmaZwlrcF8CiueTgTqy1IIUvRe94fJ0G9wX9c3tTR2dTeoYrtCvmQ3L0wqettKmIrR
-         kMdfRd1RJB+XBy9kiffffZKDddy/kKt/8J0JsliUqI3tmCwhph9ZLTQHLDqTu9qXr5Lv
-         fipySlpRIXSbZ1lkLksWyknjKldpC48KQVHQkuReZlU1zt88Ckp1aGRf1PCXu7AYj35O
-         lELjCvCbqgN5K+bI6TR9Z2kTZkZ1tBoxmaz+umvR1IYahhzLuakQKMj8guCO0nyMZR8E
-         If667nTfoOvv7yAAPkUjfi9ai3j7w8FkUeJSYhBnkiJHlM2MVt+8qyAfmMn579okVOfC
-         igtw==
-X-Gm-Message-State: AB4q+uHTkKuJTOW5jq+fjWnNpCzFAkqEnJrb4Hdes8+MP09gX2DXSmzp
-	Wok+sopOUksPbALtsKy1I3V5/PnFp8c9Uk2CFBj0Zztz4xraIWcGrECR
-X-Gm-Gg: AZFdTZee9jLH4t7yJVwvn4QicoukWDNqcCfcs/SN6SFTj17FqvJEHtpEcgIZy4ZKQNv
-	KHkvEK0x4gBl0vhtvRevDntWfH5G1N6iQHh/V0Gu3B08gTvBekDw9fOdOEWpv/4WlbccQkz4Z2H
-	mUpbtfPsUomespCNnrEadqtyLkcxHA+Dr1tagoikDB40sZ+dTncdRqnbio1me34FCvJ1ZcdCrGr
-	5vC/PyKvdLvoVsxW0PrjclQRT4wBUuEv2EejhLRk/iMBk+gFagyGzIbN4CPX3MYooNNcBscgDTx
-	BWTkNqgBEmK4NlKl3rZ1u4zdm9KK+juW+lGWFSJ1tf5zKvewwiTyIIJZZ+tZJYpFji5UcbOQX1e
-	xKFzIIUMaRDWddZcg3U50iVm1zBu3ocKmfP/Z+IYCbhKldgOFHwT4RII1rK0Jm7kCSU3OaM6bHl
-	brJPcxXIgOK9bP1RyCZsiIF1s4wNNZtBX9GZnfOXSdk3WOqlAX/y2vz8fYXdrucXuRPyuYZJkdH
-	8OW/eSoAoY7ZTuhyVh3KuIfQ1g8iRWBUp10B28NuK5Uq9k0nFg86ajXT07ZwtdRDj26B/ncZFR+
-	5jbBcrNS9GDtuE8nG+c3u/uPl8LowvOLBhmkQDOS2ZG6rQ==
-X-Received: by 2002:a05:7300:434e:b0:384:2662:a7fe with SMTP id 5a478bee46e88-38a72223062mr5571366eec.1.1797563246752;
-        Thu, 17 Dec 2026 19:07:26 -0800 (PST)
-Received: from MS-A2.. ([38.71.27.225])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm22244124c88.1.2026.12.17.19.07.24
+        bh=tqqMRwKqp82F5cY/WSS8YRdC9LmVkykOis2KJAK9K7w=;
+        b=XfEvROLjj1OFqLRD17druaK3fM3Sa9nrpJqYHyPMbcCy3mAnVrDF+Jdg3j6IoW+Sd/
+         2Yk1MPvk4BC54c3EzbIJ+Eqe4Dh550+ttf1oNlAOrDpiA/jEE5ikDd9sIQEnwoZUYbol
+         kIMv0v/QGyM9oNET+AbbE4G9lXxGDidfvRI2Q9JgGF9N4eNnNKW8YAlNLNW28Vv8aY9R
+         Gq2GMs/lgicy420Knp9lMFaw7iYRFOxEMl61TnJUWHVLflUV23uELxnU8h/KIucdTTo0
+         Yr+KsX+UN/9EGIAYIHh/Q85Cq89ktxM92vgJ7cVrbnU/UjNMUKxnSFKNB/dScjQhUI70
+         eu4g==
+X-Forwarded-Encrypted: i=1; AL+hErGZCU/iBvk7XswgToCzvA8oUadwown6agjRmXUEl8i+6GWWRbE0TvVawO9B96B/R3wedWO31lPIMmQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8V40KR6e2ZcnGzBI4ZZ4TeFGOIaWy4Aktj2RRm5tLoI1HhTKC
+	pIYlCJ5iZLSGooSJUbruKKFKIOgl6yBnDphGuutOdOtQ+Fx0tvzRICoi
+X-Gm-Gg: AZFdTZeN4dDlojWoqJksWehOJ0aozMdg1YRYtGKCgVNiOb0QqYeJ2ro2yqidx/mvLn6
+	PPa1IyMFE+PeqYBvSoAIjUVSJbqiTeYIy8BEw6VkBJByqhI+SMoXED8LIIdjfPa0aSceJGRF95A
+	QI1c8M6e9slKSiKwd5DPBAUVOxhRFQE37qeUXFUAI0NnAUNn5Q5t/XnXJ9spz3TXWtEVoXQse95
+	VJgbcAisKOAhkRx13lpBrMY/7vnZFWYEboW1TxRlwq2KLjds3ahlPCkrkRHFrO6lvf2gERGBjJS
+	kIozDAT17VUfx5XiPYkAqwm7RD7Oqjn2Wa0MG6EuZNVulTHYvWHZYq8gM0f5BzP2BzHRnfPhGhj
+	ScWfLBihDb8xFRP1OseWPF9SdF5oksDGpIW3639N62/X2u/Cfzre/AD6NyD66snikjAIqKDBTgg
+	MqSVtCw81ws5aLLf/902nzhUudwWHAyk7zF1PXj8jwmRHcuG30apUz/JjK0VbJQGTJaOnLqcg3B
+	1IGrbKaidbSSpRO08/YzLDoxjVC9GO9f0gPM/e4u/ZePa6tEGkq84Y6MTv+v6cQdnk10N/9ZXD2
+	L+qy1nBO/Aw0VgGQl1UjnobSA8/6WwZgVUrpbsxEmOR5zhlpzNmkHFlLC2wykLCZWFaiAf1mPYj
+	fH5BvuU3HWy6nCAc8v4iznw1PefIhYlAVkmjHazV4XvqmDTpNSN7QZp/vScviBS5OYJem7kwxHn
+	gtG3C9LghhWvUeGQ==
+X-Received: by 2002:a05:6808:c23c:b0:582:4d0a:2538 with SMTP id 5614622812f47-582730c951fmr3112414b6e.37.1797566985220;
+        Thu, 17 Dec 2026 20:09:45 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5824b0dedbdsm4781526b6e.13.2026.12.17.20.09.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:07:26 -0800 (PST)
-From: Li Ruijian <li.richking@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Frank Oltmanns <frank@oltmanns.dev>
-Subject: [PATCH] clk: fractional-divider: Clamp low rates to the smallest fraction
-Date: Fri, 18 Dec 2026 11:05:00 +0800
-Message-ID: <20261218030719.2620958-1-li.richking@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Thu, 17 Dec 2026 20:09:44 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: kristo@kernel.org,
+	sboyd@kernel.org
+Cc: bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	linux-omap@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH v2 0/7] clk: ti: Put the clocks looked up during SoC clock init
+Date: Fri, 18 Dec 2026 04:09:18 +0000
+Message-ID: <20261218040941.1617552-1-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -97,155 +103,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With a 24 MHz parent and the zero-based 1-bit numerator and 3-bit
-denominator used by i.MX ULP clocks, a request for 1 MHz rounds to
-0 Hz. The closest fraction returned by rational_best_approximation()
-is 0/1, but the smallest fraction the clock can encode is 1/8.
+The OMAP2/3/4/5 and AM33xx/AM43xx clock init code looks up clocks with
+clk_get_sys() or clk_get() to set parents and rates, or to print the
+boot clock rates, and never puts them. Each lookup allocates a consumer
+handle, so every boot leaves these handles behind, still listed as
+"deviceless" consumers in debugfs clk_summary. This series puts them,
+one patch per init function. dra7xx_dt_clk_init() looks up clocks the
+same way; it is not covered by this series.
 
-Subtracting one from the zero numerator in clk_fd_set_rate() sets
-bits outside its field. The resulting fields read back as 2/1, or
-48 MHz. Without CLK_FRAC_DIVIDER_ZERO_BASED, a zero numerator would
-instead bypass the divider.
+On OMAP4 and OMAP5 some clocks are only used if the step before them
+worked, so a failed lookup is not caught before the put; those puts
+are skipped for an error pointer, since clk_put() warns about one. The
+other clocks are already passed to clk_set_parent(), clk_set_rate() or
+clk_get_rate() before the put.
 
-Use 1/max_n when the approximation gives a zero numerator. Share the
-calculation between rate selection and programming so both respect
-the same limits. Keep optional prescaling in rate selection only.
+An LLM helped write these patches and the reproduction test, and run
+the test.
 
-Codex found the mismatch, wrote the fix and regression test, ran the
-tests and drafted this message.
+Tested on clk-next b8fd42bc9aa0 (multi_v7_defconfig with KASAN, QEMU
+"virt" with a Cortex-A15). QEMU has none of these SoCs, so a test-only
+initcall called one SoC clock init per boot (AM33xx, OMAP3430, AM43xx,
+OMAP4, OMAP5). For the clocks it looks up, the DT provided fixed-rate
+clocks and fixed-factor clocks with the requested rates and parents
+already configured, so each clk_set_parent() and clk_set_rate()
+succeeds. This checks that no consumer handle is left once those calls
+have succeeded; it does not exercise the real DPLL or mux programming.
+Before the series, clk_summary listed 5, 6, 2, 4 and 7 extra
+"deviceless" consumers on these clocks, named after the clock. With
+the series there are none, and there is no new WARN or KASAN report.
 
-Fixes: 82f53f9ee577 ("clk: fractional-divider: Introduce POWER_OF_TWO_PS flag")
-Cc: stable@vger.kernel.org # 6.7+
-Signed-off-by: Li Ruijian <li.richking@gmail.com>
----
-Tested with GCC 13.3, W=1 and CONFIG_WERROR=y on x86_64 and i386
-under QEMU 8.2.2 TCG. With CONFIG_COMMON_CLK, CONFIG_KUNIT and
-CONFIG_CLK_FD_KUNIT_TEST built in, boot with
-kunit.filter_glob=clk-fd-approximation kunit_shutdown=reboot.
-Only the new case failed before the fix. All five passed afterwards.
+For the OMAP4 and OMAP5 error path, a second DT made the first
+reparenting fail and left out the clocks used after it. The patched
+kernel prints the usual "failed to configure" errors and no WARN; a
+test build without the IS_ERR() checks hits the WARN in __clk_put().
 
-A separate local KUnit test used a RAM-backed register and the public
-clk_round_rate(), clk_set_rate() and clk_get_rate() APIs. The 1 MHz
-request above went from 0 Hz predicted and 48 MHz read back to 3 MHz
-for both. All 14 round-trip cases passed on each architecture. No
-physical peripheral was tested.
+OMAP2 (patch 1) is build-tested only: its init also needs OMAP2 PRCM
+state that the stand-ins cannot provide. W=1 builds of the six files
+show no warnings. Not tested on hardware.
 
-The existing KUnit suite and zero-based limits first appeared in
-v6.7. Earlier trees need an adapted backport.
+Changes in v2:
+- v1 was the OMAP5 patch alone. Patches 1-6 are new and cover the
+  OMAP2, AM33xx, OMAP3, AM43xx and OMAP4 init code.
+- omap5: skip the put for the three clocks that may hold an error
+  pointer there, as an automated review of v1 pointed out.
+- Link to v1: https://lore.kernel.org/all/20261215165546.3025356-1-oss.patchbox@gmail.com/
 
- drivers/clk/clk-fractional-divider.c      | 45 +++++++++++++----------
- drivers/clk/clk-fractional-divider_test.c | 19 ++++++++++
- 2 files changed, 45 insertions(+), 19 deletions(-)
+Yuho Choi (7):
+  clk: ti: omap2: Put the clocks used for the boot rate message
+  clk: ti: am33xx: Put the clocks used to fix up timer and WDT parents
+  clk: ti: omap3: Put the clocks used for the boot rate message
+  clk: ti: omap3: Put the DPLL5 clocks after locking DPLL5
+  clk: ti: am43xx: Put the clocks used to reparent the CPTS clock
+  clk: ti: omap4: Put the clocks used for the DPLL setup
+  clk: ti: omap5: Put the clocks used for the DPLL setup
 
-diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
-index c8e00d75cd14..26bb1e581e08 100644
---- a/drivers/clk/clk-fractional-divider.c
-+++ b/drivers/clk/clk-fractional-divider.c
-@@ -117,13 +117,35 @@ static unsigned long clk_fd_recalc_rate(struct clk_hw *hw, unsigned long parent_
- 	return ret;
- }
- 
-+static void clk_fd_best_ratio(const struct clk_fractional_divider *fd,
-+			      unsigned long rate, unsigned long parent_rate,
-+			      unsigned long *m, unsigned long *n)
-+{
-+	unsigned long max_m, max_n;
-+
-+	if (fd->flags & CLK_FRAC_DIVIDER_ZERO_BASED) {
-+		max_m = BIT(fd->mwidth);
-+		max_n = BIT(fd->nwidth);
-+	} else {
-+		max_m = GENMASK(fd->mwidth - 1, 0);
-+		max_n = GENMASK(fd->nwidth - 1, 0);
-+	}
-+
-+	rational_best_approximation(rate, parent_rate, max_m, max_n, m, n);
-+
-+	/* A zero numerator means bypass or cannot be encoded at all. */
-+	if (!*m) {
-+		*m = 1;
-+		*n = max_n;
-+	}
-+}
-+
- void clk_fractional_divider_general_approximation(struct clk_hw *hw,
- 						  unsigned long rate,
- 						  unsigned long *parent_rate,
- 						  unsigned long *m, unsigned long *n)
- {
- 	struct clk_fractional_divider *fd = to_clk_fd(hw);
--	unsigned long max_m, max_n;
- 
- 	/*
- 	 * Get rate closer to *parent_rate to guarantee there is no overflow
-@@ -139,15 +161,7 @@ void clk_fractional_divider_general_approximation(struct clk_hw *hw,
- 			rate <<= scale - fd->nwidth;
- 	}
- 
--	if (fd->flags & CLK_FRAC_DIVIDER_ZERO_BASED) {
--		max_m = BIT(fd->mwidth);
--		max_n = BIT(fd->nwidth);
--	} else {
--		max_m = GENMASK(fd->mwidth - 1, 0);
--		max_n = GENMASK(fd->nwidth - 1, 0);
--	}
--
--	rational_best_approximation(rate, *parent_rate, max_m, max_n, m, n);
-+	clk_fd_best_ratio(fd, rate, *parent_rate, m, n);
- }
- EXPORT_SYMBOL_GPL(clk_fractional_divider_general_approximation);
- 
-@@ -184,18 +198,11 @@ static int clk_fd_set_rate(struct clk_hw *hw, unsigned long rate,
- {
- 	struct clk_fractional_divider *fd = to_clk_fd(hw);
- 	unsigned long flags = 0;
--	unsigned long m, n, max_m, max_n;
-+	unsigned long m, n;
- 	u32 mmask, nmask;
- 	u32 val;
- 
--	if (fd->flags & CLK_FRAC_DIVIDER_ZERO_BASED) {
--		max_m = BIT(fd->mwidth);
--		max_n = BIT(fd->nwidth);
--	} else {
--		max_m = GENMASK(fd->mwidth - 1, 0);
--		max_n = GENMASK(fd->nwidth - 1, 0);
--	}
--	rational_best_approximation(rate, parent_rate, max_m, max_n, &m, &n);
-+	clk_fd_best_ratio(fd, rate, parent_rate, &m, &n);
- 
- 	if (fd->flags & CLK_FRAC_DIVIDER_ZERO_BASED) {
- 		m--;
-diff --git a/drivers/clk/clk-fractional-divider_test.c b/drivers/clk/clk-fractional-divider_test.c
-index 25fa35d89c1a..a06e826223bd 100644
---- a/drivers/clk/clk-fractional-divider_test.c
-+++ b/drivers/clk/clk-fractional-divider_test.c
-@@ -125,7 +125,26 @@ static void clk_fd_test_approximation_max_numerator_zero_based(struct kunit *tes
- 	KUNIT_EXPECT_EQ(test, n, 1);
- }
- 
-+/* Even when 0/1 is closer, the smallest zero-based fraction is 1/8. */
-+static void clk_fd_test_approximation_below_minimum(struct kunit *test)
-+{
-+	struct clk_fractional_divider fd = {
-+		.mwidth = 1,
-+		.nwidth = 3,
-+		.flags = CLK_FRAC_DIVIDER_ZERO_BASED,
-+	};
-+	unsigned long parent_rate = 24000000;
-+	unsigned long m, n;
-+
-+	clk_fractional_divider_general_approximation(&fd.hw, 1000000,
-+						     &parent_rate, &m, &n);
-+
-+	KUNIT_EXPECT_EQ(test, m, 1);
-+	KUNIT_EXPECT_EQ(test, n, 8);
-+}
-+
- static struct kunit_case clk_fd_approximation_test_cases[] = {
-+	KUNIT_CASE(clk_fd_test_approximation_below_minimum),
- 	KUNIT_CASE(clk_fd_test_approximation_max_denominator),
- 	KUNIT_CASE(clk_fd_test_approximation_max_numerator),
- 	KUNIT_CASE(clk_fd_test_approximation_max_denominator_zero_based),
+ drivers/clk/ti/clk-2xxx.c | 18 ++++++++++++++----
+ drivers/clk/ti/clk-33xx.c |  5 +++++
+ drivers/clk/ti/clk-3xxx.c | 21 +++++++++++++++++----
+ drivers/clk/ti/clk-43xx.c |  2 ++
+ drivers/clk/ti/clk-44xx.c |  5 +++++
+ drivers/clk/ti/clk-54xx.c | 10 ++++++++++
+ 6 files changed, 53 insertions(+), 8 deletions(-)
 
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+-- 
+2.56.1
+
