@@ -1,58 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589917;
-	b=RvMxNtmzOk3I66zHW4/cgGsFj11y2aZHP9NNoy9UxameMMtQxGiCFGcVme27A4C1UaMA
-	 ELf9TUekjgVD+I7XnluqGNu2vtPFqMMSwYomflEFPG7hStsGPhuzmHqGKj3hoICPJfMZy
-	 1rM+ciQOeCLYlxfp6u3Cz62HgzrHTFcZyzjkxPR1EBmOC45B1rCgrXXAE1rQqv5RumeRR
-	 vAX9tbk1d/x0IB4pSwbDmthHmlg3qtLb0RG1Wm6ykGZtLEoY1jQgBT9cDgT+1VwYL35ZW
-	 i1VQtJbXVn2EpyJucjpD+Xrk6ALRJbud7vU4siCHDsICKC+231/TPifter+i4Kd8HjQ==
+	t=1797590165;
+	b=eyiLQDbeLLJfrcKzXWlrdjTGQZshwx8lo3ARe4teMA4/T+f7SnyTQYnKhs3XRaGtjq7r
+	 hfDWwd4FPS1yuvSnYtLCVtvwaKTXXl3XSByY0uZqh9EFFjUL+7N13BWja3nO3/x0uo8+H
+	 yDIOceDLl1jZ1KTM9Bv40Jfhnq5Q7KFRx3vX4tQP8usRJNSSQHCvQeG2kRo9Fzw9kbCh0
+	 mJvpTGT8jIhwQvf9GZnXhLmXGVfw53XPOPvbTjmVAMPr0rnjpH5Mr+T7wyZO8y337+RyV
+	 u5biQeZSr8KrDKNZD5bMpraK/6lPjX/47yjViKdjiAhnxYUW0kUOUKtmys7kW2B+vlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589917;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9o90oThy0Zh5E25B58fCsXIJ3hkVLox9svRaikklF/U=;
-	b=CG6TCITvrC7+eCC8Oi4l7beuIePR0RlVfke10r/+operT2rl/3jOgRoY14X3XhONS+3+
-	 vg4RoXuPscHXZ/LPmS82vLtFnZiwSTCX4aGNg59KYqY6TX51K1mn0GMuvBfE5ZWW7NJQ7
-	 EnHL4Zq1LJn4nMdqsjBrBcVexy8GTBBwmFJlwolYJk/nnb7aiKmS28He2w0JUuH84HRCu
-	 650sz9RiDPWBhE4FzabJNFLMFtiK5QYxSZob4h/bF8/2CnjOSGn99+tKjeYIrXBy9FaUZ
-	 IAXGBPHDnp5svtGSRX9tGXV60ekDNMRYeTKlvHwySv6kxKf6CeYFRDjuxp2L3fFdamw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590165;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=;
+	b=5BkLs0Tu0W8YTJcFIowkWldru0aCYadXgjDuAduEu4zy9cLF5uUxbWQvziqxnyD6IHP8
+	 R2VECE3n9ZFiQ6aoFK9aV9TJ8CSMnwEYNG15IQq7NZDwoZkJEr2AxLv6KkEQn4DU/VHq6
+	 sEev/+G7P5gz0xAxasNmSfCoK5QukHAl8ynx1feSGMvLTc6SrP7BU90Coj9UBpbdu6oSZ
+	 dXqeOzA+BZpmVOqh7eT6JzNPKVnQobElONmX7Jt/Q7DpyPJjlLtswPLH3WoeaBvfgK4zj
+	 1YTZQFjy/CJpx+iALy969pXQkEY2E1BxELc8CnpRqaZHQqsq+wLwwoy4BNJMA6YUA3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYeIZin9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=OUqevKvZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SbmN1ZeJ;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B945606A32D;
-	Fri, 18 Dec 2026 10:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7103E606A32F
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 10:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7103E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYeIZin9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69F71F000D9;
-	Fri, 18 Dec 2026 10:31:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589916;
-	bh=9o90oThy0Zh5E25B58fCsXIJ3hkVLox9svRaikklF/U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XYeIZin9j8Ah72d81jP+Ybk5Kw0uXEiWuavhDjvfqkpogwD/t1tD9cQLdaA0rJxb3
-	 M0mR/1Cf8HUVk5DkIRVe+ItqafmBekQcpT1nZa4m6UjmqclZOd9tbaO4qlOkQ+vCZ9
-	 dKnH504Il4qDRW4At0vB/InZ5KiPHHjVEwh93m8uXaNodsaCCPr/4bg96UDGYT2oBV
-	 1hNZ60mYycMeMMcPEPYnpzIp5T5LO/sFiKLDr/XsoQL1teUS3eA+gjRvgxz0UiR7iR
-	 gpuDs6W9fubP6qIr03kWHYyW8hV+dInKCV1HIBuPJVUFfwXsuAs4k6wrXLyOlO0scn
-	 UA6UCGXWC8Itw==
-Date: Fri, 18 Dec 2026 11:31:53 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ishu Brar <patches@brar.si>
-Cc: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, david@mainlining.org, 
-	adrian@travitia.xyz, taniya.das@oss.qualcomm.com, danila@mainlining.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
-Message-ID: <20261218-realistic-grouse-of-grandeur-678aaa@quoll>
-References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
- <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
- <179748988753.16237.6395546553084742552.b4-reply@b4>
- <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=OUqevKvZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SbmN1ZeJ
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id B90B113008F3
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 05:36:03 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 05:36:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797590155;
+	 x=1797593755; bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=; b=
+	OUqevKvZAdnEvSb8q+9mUdrheJU79fYYTXfXWdFu1Ag5VF1cqBRjxiddpEzh/SYY
+	bb9EpGXLx3BIbtrrhZZHsRMKQHkUm/iPYHz83WHmSzdOeroLZutV7K9OmIqNGEPn
+	guY+i0VaoZJbnu3DzYFMRBm1Z/XJGx2pD0Mgn/LH5WF3RQxT79hXeSUBwsidy3Lq
+	0wSwgVvB23LqxsDbymgKxRuekd8HTFnHxweXSF02rYQJG6txCpbX3bv2NNC4H88a
+	XYM9UFivZd2JFrpxyqhB0ZBPhVew1zNVKdjKwVfXIK5CUI4cqqao4gtCVlyVqSxo
+	CHlK22gg24S/X1J8UdmY5g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797590155; x=
+	1797593755; bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=; b=S
+	bmN1ZeJkKn7w30s2tEKKCYGtvHaDy7BihCHXl9mE5jttedWZ5+4+ch4I6ewWItaT
+	skguc2XuLdkDKQKxqrznj2+DzT0hAth6UwiKZRRDHtK56uI3tttn8dQazQ1NG3Qm
+	jqAkBmkgI4r+i5tYppFIjSDHdsmfmFR0cqFbLPpVGpqjT+YrAUPfo4oy7AAAmpBh
+	DJCZ/KSoiuez4tFoC25Mpc7prA11cDgGHytziG+mEUTXTTt1TwVCQ8vq7dXmP4yN
+	k/y0FWTqgjHuaZDfCAliFyGD2SY/b6BRszgLgCcVuMWQPGFNGS0zC/2T00GfKgEE
+	DpxBXIt1J01Plh6tTC6EQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797590155; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWNsa0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:ne7ej959kgtwVWxAa7mMB8+XTVymWaBokMyl+AVd2B7oPAF
+	lL3lvXp75Apnf/wngUcksbJgI0ZBoPQ8o4XGwCA78fDK1TWJGRpYqUqxG4exoOqE
+	KdWGrQ7i9ZiCmjkZRrmE0BkCxBi8FVoSPWwkADvmrfMpyWQL8nuL/urOkgtnbtQc
+	DsMiJC9nE3CZDkxZc4JgeFmQmgc3NqVx/5x3PgBcq/MT82kaPI3RJ6c68ChcukZD
+	Hmyk+ENPPFoCphHJ/WY5Mb6+IZ2+sLMGNyeP6Sf8dE08pHdEDzC9cyUz+wlEfdpn
+	WRH2e1GSl5S6XCvqsx7doU3QNy8u838Qwf+UeTQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uae9ez4bDpPTSQVW183vK4xCzMLMHdNhX1HZ4/tjKjI=:pHobsPNrD669XrlJPI/pHNkcBBXNXNOBt7wO8OAecAo=;
+X-ME-Sender: <xms:hgwlayWaqLoOgBuji87q7IDWZM4_Q-g1fedJiA7uPOflG6ntDBFXWw>
+    <xme:hgwla5az8f-atPyN2q9M_Dnh2XGcZgelJCwVw4xmmxyQ6gY2eVV4EWa6aVk6X8u54
+    lOe4pMZicSnHjahhJlS3o0Rr3Nrpx_Joo95GTyyomTo-Ra4EscVAEVa>
+X-ME-Proxy-Cause: dmFkZTGPeIZp0qeU2PP50BL6aARre7ybdqQXALeP3SHqIwUcyVXiCIIaOLEwoqcQZqL7GB
+    t1DZJUbA6dO5R7O3CnuEMLSqHjpPLyDMuQSh7xHGvGitb0+A6uqRksJk2VifkzMvry5Viz
+    IO7romENQd6Q9oMpC6B36Va1OxHI7T6bHFRrxPHhm06/z7KDyJ/iBkH3UldmRB86OF9J2H
+    T6kZ7FfGbaKiQxJsuFxmOEz6uC38S9gB8wFbulGFHEgXjZfqDchUnIpmZqKyAJYOErpqFc
+    ghX03R2NPzG+wxELksfYWKzpL356w6tU6KiuK/JKJfGzWvwWtfgN8xZ57jVuF3XsCGQdPJ
+    Zeuw8E+mhjxn3BgDuUj4Sac3eIE2SGOW65NBPZOm1M9FYfyENOcvm2lJCH8xMVeUHmdwKf
+    l0zKo17oIadpiFEIcsu0jcohW5lh2TJyEOP0X2OFwWL7dOAk07Zlsxy47pWKweSImX2EwL
+    tUny6wNQBBy7/cjoi4TDb8PHdhxaBh0qKDDln3bITifB5mSdizemwT6fuJsa6sqeXvAnEx
+    jvleupjhQvOXmKvyYo+gfstp8mwcABOGOdRtGMLoIG1PuNv9jxkw4oMWuUgjIsopc6R8HT
+    MOz9mOfHFEXlmlpJJYb9qhOs0o/nrWNL5IfrJRTwowYIg02FfwnoIfcIjiLA
+X-ME-Proxy: <xmx:iQwla42IUJgmaknFOy8LR09nlUsupO6TqH6tbZtw-Nn5P3gfy1dL-w>
+    <xmx:iQwla_abdgqHoNFkSX78M6_oAUDzplWq7RRKKEo13u0BFEJSE1RhDA>
+    <xmx:iQwlaygOXdkX-ei5zBjxeYNjkh7hHLxTJn7zAW4SzeJg3-NO0Vp1ZQ>
+    <xmx:iQwla--1ey2i5r0fV9aoFYqXz0-6tW2jfie1Gk-72isism5qd9yx5A>
+    <xmx:igwlayNHl0mH0jxCO1gCVnt1MS9QH1fuK7QMxQy0-6SD8wQBfFfX76Nv>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id A217BF8009C; Fri, 18 Dec 2026 05:35:50 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,41 +115,125 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
+X-ThreadId: AlQ_V4jzwJcB
+Date: Fri, 18 Dec 2026 11:35:30 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Message-Id: <a4679d10-e0e8-49a4-8041-3439d46cfcde@app.fastmail.com>
+In-Reply-To: <20261207-t2n_bringup-v1-7-16d01baa330a@bp.renesas.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-7-16d01baa330a@bp.renesas.com>
+Subject: Re: [PATCH 7/8] arm64: dts: renesas: Add initial SoC DTSI for the RZ/T2N SoC
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 02:51:06PM +0000, Ishu Brar wrote:
-> On Thu, 17 Dec 2026 07:44:47 +0100, Krzysztof Kozlowski wrote:
-> > On 2026-12-16 21:38 +0530, Ishu Brar wrote:
-> >> Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
-> >> (Snapdragon 765/765G/768G) to the SM7150 schema. It has the same register
-> >> layout, input clocks, power domain and clock, reset and GDSC indices as
-> >> SM7150, so the existing header is reused.
-> >
-> > If it has the same register layout, then the same clocks, no? Why
-> > devices are not compatible then? There must be some differences.
-> >
-> > Best regards,
-> > Krzysztof
-> >
-> > -- 
-> > Krzysztof Kozlowski <krzk@kernel.org>
-> 
-> 
-> Clock, reset and GDSC ids are same, RCG and branch offsets too, but
-> PLL is not. SM7150 has Fabia PLL, SM7250 has Lucid PLL, these have
-> different register layout and config, so SM7150 driver can not program
-> it. PLL also runs at different rate (1035 MHz, not 860 MHz), so MDP and
-> rotator frequency tables differ.
-> 
-> "same register layout" in commit message is wrong, Sorry for that. 
+Hi Biju,
+
+On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
 >
+> Add the initial SoC DTSI for the Renesas RZ/T2N ("R9A07G076") SoC, below
+> is the list of blocks added:
+>   - EXTAL clk
+>   - SCIEXT clk
+>   - 2x CA55
+>   - RSCI
+>   - CPG
+>   - GIC
+>   - ARMv8 Timer
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-Please rephrase commit msg, with that:
+Thanks for your patch!
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
+> @@ -0,0 +1,117 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +/*
+> + * Device Tree Source for the RZ/T2N SoC
+> + *
+> + * Copyright (C) 2026 Renesas Electronics Corp.
+> + */
+> +
+> +#include <dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h>
+> +#include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +/ {
+> +	compatible = "renesas,r9a07g076";
+> +	#address-cells = <2>;
+> +	#size-cells = <2>;
+> +	interrupt-parent = <&gic>;
+> +
+> +	cpus {
+> +		#address-cells = <1>;
+> +		#size-cells = <0>;
+> +
+> +		cpu0: cpu@0 {
+> +			compatible = "arm,cortex-a55";
+> +			reg = <0>;
+> +			device_type = "cpu";
+> +			next-level-cache = <&L3_CA55>;
+> +			enable-method = "psci";
+> +			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C0>;
+> +		};
+> +
+> +		cpu1: cpu@100 {
+> +			compatible = "arm,cortex-a55";
+> +			reg = <0x100>;
+> +			device_type = "cpu";
+> +			next-level-cache = <&L3_CA55>;
+> +			enable-method = "psci";
+> +			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C1>;
+> +		};
+> +
+> +		L3_CA55: cache-controller-0 {
+> +			compatible = "cache";
+> +			cache-unified;
+> +			cache-size = <0x40000>;
+> +			cache-level = <3>;
+> +		};
+> +	};
+> +
+> +	extal: extal {
 
-Best regards,
-Krzysztof
+extal-clk
 
+> +		compatible = "fixed-clock";
+> +		#clock-cells = <0>;
+> +		/* This value must be overridden by the board */
+> +		clock-frequency = <0>;
+> +	};
+> +
+> +	sciextclk: sciextclk {
+
+sciext-clk
+
+> +		compatible = "fixed-clock";
+> +		#clock-cells = <0>;
+> +		/* This value must be overridden by the board */
+> +		clock-frequency = <0>;
+> +	};
+
+The rest LGTM (ignoring comments to the DT bindings).
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
