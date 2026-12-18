@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557540;
-	b=XL7zBAdAKUndMk5AiViX8aQdDbc6gcO6Q6B/xev1LRqaun2oDM+sl1VIAQp9dqIXthn6
-	 F/713hU6eGN912uTib2w88Sa051jGRhUi0w4AtXv132BiefUI7AG0MIpbbS3jmk1S/w+C
-	 VW9FNFBLSxjJg2hQvrUvDbl+ZjoT3cjvrydQOMLHo7sg7kNJz2phydrjknlqpmy+pZU2e
-	 rz6HCLkRAZYin2+852KQgf5pTTVOFBuKQ4v82EkEJ9I2n35/NL1YjNU5WjQDTePz++mfv
-	 W/sXPfqAhLzpw1XCEZRv8MP1GzjF2JC+StyNuAQrQqwlqzvxb09xy6YNRfW9+MeDI8g==
+	t=1797557759;
+	b=4S8Ys5CenTTIKfZeVeHFJ72HFHUve6KodNsuCovR1Xf3bdtwBjH/mkPe+wlnym7w9yer
+	 5jy8N09wgGtZo/RSmFa8kHJJSzf/KYeZqlXz07TSV9BUSjr4oPRNfhCIge1D/qH7Xj2YE
+	 ZNI0pcw0rcz288DhaPTttZ/THP3Y+KA42SiZfBp1s55SpvX0UwwqfkbWfIMZUheij73Xp
+	 kICIrgIMlsW3rVZP0pL9PNAzfcgaVUMIDWn+TJHexsRjaOofD2uDruHyOEu/OgvJ/Xwtm
+	 pQ5yMM8rNHrGHrCUAGOUra/ntxFTGCYA8m8F4g0hudKiD/q03/Wf3tbY7LaTVdFCsbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557759;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=30z78MIi0mccC1vyeMXy8gDo6JWeiIT0yFevUx4+gAU=;
-	b=Afnty+uBh1HFyKws/mI7GTSD1is2WaDI2tGqanl45imNEjuUdoG0imGF7wfkhI684rpH
-	 KFdcP+gtw7bwleTdNuUt2NY5MTInBjW5lbjrE8ihnHgf+B0Hss/satWmqQLEX2Lkli0Yp
-	 xNluh0GYWM2yPy7WUl8ANeiW3p9X4uQ3133O6mQBESs9khB4dbNmro4iqkj0e+JXwozXw
-	 IMAEJPzJWGcx8JHcsJiH1QJkscD/RWW7tNh4JXhLhQBkfNVu5seVTIhPYC5ENseNnqZ7N
-	 0cUaoSo3Z0fR/2pa2EAywoqr6VyT21cai/ZRnMH1AjZkOJRiCirulVwsaXYlC/LqoBw==
+	bh=iHcfAverVx1LpnkK9jFCsqcS2gxqNuKLur1pEirZWj4=;
+	b=HTdLdym7EphC+j7qsMhRzuFH+3me1priXiAenfqbR9dKQPkNO5xDjwtbDUW1RccdfYDG
+	 qxWtkHL6mRI6ngFjslUchYlbiaYFUXv9BmagRHSFf7a8BL0l+KR0JtYQ0Vp8I1S05B40P
+	 DMXSNSH9m5c4B3heXn3fMmOAbGNyxzKB2Ej7dLeVI/hN6eK9HFf1ButZeuJPyJnPgGokw
+	 PhM8KEq4E2UP5iiXnwtG7IJ5vXC0npTyqJqY0XKN535dXVJPlmZJj4/L2jQEpopPo3VIJ
+	 yW6cr9RA1LwlaNfCMEM68B4m2lqFdsPEJ0fKzd8Pcd5OGETSpwLasXawYIFedVyDJXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyiGXqyn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OZ/JFM9e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21508606A31D;
-	Fri, 18 Dec 2026 01:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77DC606A31D;
+	Fri, 18 Dec 2026 01:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyiGXqyn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4521F000D9;
-	Fri, 18 Dec 2026 01:32:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZ/JFM9e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA131F000D9;
+	Fri, 18 Dec 2026 01:35:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797557540;
-	bh=30z78MIi0mccC1vyeMXy8gDo6JWeiIT0yFevUx4+gAU=;
+	s=k20260515; t=1797557759;
+	bh=iHcfAverVx1LpnkK9jFCsqcS2gxqNuKLur1pEirZWj4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UyiGXqynWMpNmGwNpwSwSNKtt7IxeqPU1KHv0KuDwn4xGD2zNDud/inmeJNunlW07
-	 LZ6pct4g5MYuUI7kVlN1ZQnXVzsXWsYOdm7pm6+D+Sh5u8+EvoLsv5u2Um1ER6auOH
-	 3P46KAJ40ryR7MCdjS0tVYXtk97XXuHxYLuqRrePeiTHndqDWsHBkF9vCDV/j5WlFZ
-	 6SvXVLZrCwcQIFn8y+w/uMpBo0XNVxMByu4aYcXqWIjLNUKpD8gjWG9p/A0JOKGOBn
-	 VJ8V/vZYgrhxwI5vON8Oav3oBXn2DSToPjRe9tG0JY3M3hAOP8cVspq6yRJeqjOZHf
-	 XFUjgmwActHAg==
-Message-ID: <sashiko-outbox-276521@kernel.org>
+	b=OZ/JFM9e5BY5kJtZv9QKpsxX1cPBHRP99pdNqjM/qjair+21ZeZOHLoRBZQ48i0N+
+	 jd34egOZ/85Xwqfdi0rERVzhzVDZpfZD/YWKUHefezbJ+87u5+A8/5ardtRwg52zuQ
+	 SLQGf9HNsqMr99FEqUWyfFVV4wwFOnQyIK9kC5erANEJQNqbqPZrDEmg6KBnu0UnzA
+	 2BORY0WFXC9No634i91P7WSVSIaE4K+j8SqYc5MSZCng7v8yrl7JJ1GMKiBU7Plx7q
+	 GHU8loYDMcwr1jCmrbWYOKRNQl8W+9tn/MDM1qty1mb0JcHI7ipaAFiSbx5JeTlsA3
+	 /lCt16h9PQ09A==
+Message-ID: <sashiko-outbox-276523@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v2 2/2] clk: rk808: Select the clock function of
- CLK32KOUT2 on the RK818
+Subject: Re: [PATCH RESEND v2 1/2] arm64: dts: rockchip: Enable the EG25-G
+ modem on the Pinephone Pro
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rudraksha Gupta" <guptarud@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261217-ppp_connectivity-v2-2-4bcfd79647b2@gmail.com>
+In-Reply-To: <20261217-ppp_connectivity-v2-1-4bcfd79647b2@gmail.com>
 References: <20261217-ppp_connectivity-v2-0-4bcfd79647b2@gmail.com>
- <20261217-ppp_connectivity-v2-2-4bcfd79647b2@gmail.com>
+ <20261217-ppp_connectivity-v2-1-4bcfd79647b2@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,87 +61,56 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 01:32:19 +0000
+Date: Fri, 18 Dec 2026 01:35:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: rk808: rk818_clkout2_enable() clears pin func bit on
-  unprepare
-- [Low] clk: rk808: missing Fixes trailer for RK818 clkout2 fix
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: rockchip: u2phy1_host phy-supply bypasses vcc_4g_5v
 --
 
-commit 9e24d4740f2eeca09fe504a258883a0fe3c0e315
+commit 8e065fe9aa56b89cdbcafcfc277a04114557a08c
 Author: Martijn Braam <martijn@brixit.nl>
 
-> clk: rk808: Select the clock function of CLK32KOUT2 on the RK818
->
-> On the RK818 the CLK32KOUT2 pin is shared between the 32.768 kHz clock
-> output and a recovery function, selected by bit 1 of RK808_CLK32OUT_REG.
-> CLK32KOUT2_EN only takes effect on the clock function, so the output can
-> be enabled and still be silent. The datasheet resets the register to
-> zero, but that cannot be relied on: on the Pine64 PinePhone Pro it reads
-> 0x03 once Linux is up, leaving the wifi and bluetooth without their
-> 32.768 kHz reference.
->
-> Select the clock function when the output is prepared, so that it can
-> also be given back, and report the output as prepared only when it is
-> enabled and on the clock function. The bit is not defined on the other
-> variants, so give the RK818 its own clk_ops. Boards that never take the
-> clock are unaffected.
->
-> Based on an out-of-tree patch by Martijn Braam & Kamil Trzci=C5=84ski,
-> carried by Ondrej Jirman.
->
-> Signed-off-by: Martijn Braam <martijn@brixit.nl>
-> Signed-off-by: Rudraksha Gupta <guptarud@gmail.com>
+arm64: dts: rockchip: Enable the EG25-G modem on the Pinephone Pro
 
-[Severity: Low]
-This looks like a bug fix for RK818 clkout2 support.  Should this
-include:
+This patch enables u2phy1, the USB 2.0 host controller, uart3, the RK818
+DCDC_BOOST supply (vcc5v0_sys), and the two switched modem rails (vcc_4g
+and vcc_4g_5v) for the EG25-G modem on the PinePhone Pro.
 
-  Fixes: 2eedcbfc0612 ("mfd: rk808: Add RK818 support")
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts b/arch=
+/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts
+> index 8d26bd9b75003..8d2b6a46b39df 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts
 
-> diff --git a/drivers/clk/clk-rk808.c b/drivers/clk/clk-rk808.c
-> index 5a75b5c915551..4aabe0234769f 100644
-> --- a/drivers/clk/clk-rk808.c
-> +++ b/drivers/clk/clk-rk808.c
-> @@ -71,6 +71,49 @@ static const struct clk_ops rk808_clkout2_ops =3D {
->  	.recalc_rate =3D rk808_clkout_recalc_rate,
+[ ... ]
+
+> @@ -827,6 +875,15 @@ &tsadc {
+>  	status =3D "okay";
 >  };
 > =20
-> +static int rk818_clkout2_enable(struct clk_hw *hw, bool enable)
-> +{
-> +	struct rk808_clkout *rk808_clkout =3D container_of(hw,
-> +							 struct rk808_clkout,
-> +							 clkout2_hw);
+> +&u2phy1 {
+> +	status =3D "okay";
+> +};
 > +
-> +	return regmap_update_bits(rk808_clkout->regmap, RK808_CLK32OUT_REG,
-> +				  RK818_CLK32KOUT2_FUNC_MASK | CLK32KOUT2_EN,
-> +				  enable ? CLK32KOUT2_EN : 0);
-> +}
-> +
-> +static int rk818_clkout2_prepare(struct clk_hw *hw)
-> +{
-> +	return rk818_clkout2_enable(hw, true);
-> +}
-> +
-> +static void rk818_clkout2_unprepare(struct clk_hw *hw)
-> +{
-> +	rk818_clkout2_enable(hw, false);
-> +}
+> +&u2phy1_host {
+> +	phy-supply =3D <&vcc5v0_sys>;
+> +	status =3D "okay";
+> +};
 
-[Severity: Medium]
-Does rk818_clkout2_unprepare() fail to give the pin function back?
+[Severity: Low]
+Should phy-supply on u2phy1_host reference vcc_4g_5v instead of vcc5v0_sys?
 
-When enable is false, rk818_clkout2_enable() still masks
-RK818_CLK32KOUT2_FUNC_MASK with value 0, keeping bit 1 forced to the
-clock function on unprepare instead of restoring the prior state (such
-as recovery mode on the PinePhone Pro), contradicting the commit message.
+In rockchip,inno-usb2phy.yaml, phy-supply on the host port is the regulator
+that provides VBUS power.  Pointing it at vcc5v0_sys bypasses the switched
+5V modem rail vcc_4g_5v (which already has vin-supply =3D <&vcc5v0_sys>) and
+leaves vcc_4g_5v with no Devicetree consumer.
 
-Either restore the prior function bit on unprepare, or if keeping the
-pin in clock mode is intended, only clear CLK32KOUT2_EN when disabling
-and update the commit message.
+Because both regulators are marked regulator-always-on, there is no
+immediate impact, but u2phy1_host misses its dependency on vcc_4g_5v if
+regulator-always-on is ever removed.  If VBUS is instead fed directly from
+vcc5v0_sys, that contradicts the commit message's supply description.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-ppp_connec=
-tivity-v2-0-4bcfd79647b2@gmail.com?part=3D2
+tivity-v2-0-4bcfd79647b2@gmail.com?part=3D1
