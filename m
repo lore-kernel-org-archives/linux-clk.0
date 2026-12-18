@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578294;
-	b=nUskh8RjF1iqQdZMPgizO4UL+iwKq3ztgMvydvebibv1kpVXhceRMGPIjdVECOGFkJq5
-	 /ldEeVU6CIG9Os47N+AxRK3nkCYtu2mTzkxBA9CNO/gjqWmHRb7G+oe21M0x1IoCjoB7M
-	 bFsrN6W5fiP57I0qcAPe1JUhHEVUKdVxvZlooa/gYQMNLBO17DT3oMvDCBbTl8oo/9C8r
-	 AWqrXywxgjD1N89WLiD+gjWruklu1LlONErFWyu0DHDTwyT+cv9OSObLGdUMmJ7SeTaGN
-	 vwJge7ymIOcHiSXvAxv4eUzD2nDFm29mtv5c8iRF6dDm5o4LSYCa507nSJGPCoT8DQw==
+	t=1797578375;
+	b=XQU7gRZ6TGB0xlTA7jepPi7GGXjsVHAC8MVJ0/g6VSCY9KGkrJXqBAqngoGg8kjpOmGx
+	 dEwrDmYknFW+F1/QysbsZ+45waUpHZE7Xr1P8GViKntjX0Ril+dlWC76a0ewesf25fAfn
+	 xWyAfC/0NkpVo1nnEpV/SvPdjVlyljSMseVIiGi86lkgsCQD9TrNZ6YYaKDHMREOm34qa
+	 np4QKatt01wlI6QLv4+Ar0ZyCu0EAcqVR9JketcixW6uvQ7xLIAWoWWMSl6gziXPKhDg7
+	 Y9TzWTVCDpUPEj3TF8SNv0nQwA5vU7MwOFAvKKaaVhyNj6aywvb1q0jhTD4e80eGspw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578375;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+fwroxw6gtqQ4RZ1jlwXkkg9jrOSYD4GnyFFLCQB0jU=;
-	b=1E+JnwmZVqC7zJ2v7+MfyD9yZTNSOuR2ZhblxQJ8Fvd3PDYRdmh4DmepOH97QcRjuaO6
-	 nGHRFih134ITJ4/WeEpVAwLQnH2BkgBVPA2QeNmekeOmjeY/x/503jYP7JoF61Dyl88Ca
-	 jFDmKAB0PijDDG4X6J8eB9QbHD4Ma8vD31Ce3h9NMU7449d2fbJtqUw5/QZw0e9M7VNZb
-	 V7uoWSMmzjGysjWYZMPlwKhvMxhD0g2p0rgkVCho98M7xpr1PTfStgHmZ+nJZ5EywK68j
-	 rF1emSSxKFuq9QUdInGAOLZkshFXzlrP3HSSn6BycR6ZeFtdzc1CpiRcZlbSokl5aPQ==
+	bh=Lx8GCoKU8jmIuGy9FH4eg9QxFifkJRRCW6nUkrNE9Rs=;
+	b=Zm7rZzxL94oJVwXDQIdtlSXzdPYhzme2PfHBgPnypHfAIxWSOu3D9PBd6tA7fccWugOG
+	 R6deay3h5W/zNkdszx5u4t8WgpTbJxWz5ciKo4JtMg6Gfq+6URrNlG8qoVX7ethDbir73
+	 4TH3i9Al8xXARcYbROZ4xS1w8cuJCCsT6R8enDd+kPZV/CiEm/39GDGIJuOfH7kxYTZnt
+	 MiIjfPazoMSBOGOqpgAtwqT9TA1TJrtuxhZmxeJbx7DGdW7o8SGbQoW2o480ipOQUT8S9
+	 GFdRKqnEfGpb+2luRbxY83lhE8csztINWEiCIV4d1Dco70x7BscBoMyUmYySWqtTkxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhH1g2dR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kROAK6q3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3A6606A32E;
-	Fri, 18 Dec 2026 07:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E67606A32D;
+	Fri, 18 Dec 2026 07:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhH1g2dR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94631F000DA;
-	Fri, 18 Dec 2026 07:18:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kROAK6q3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EFF1F000D9;
+	Fri, 18 Dec 2026 07:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578294;
-	bh=+fwroxw6gtqQ4RZ1jlwXkkg9jrOSYD4GnyFFLCQB0jU=;
+	s=k20260515; t=1797578374;
+	bh=Lx8GCoKU8jmIuGy9FH4eg9QxFifkJRRCW6nUkrNE9Rs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HhH1g2dRpcJdvcCQE+3I16KgzySYSC/RJzG2akWvMxPFUSsvWFVcV0eFeYno2OtUO
-	 TNmaFhwquYrd9p7omzW0p2tKFs2Zctf2VqV0vlbtI77b3a47u2nQ1slHvFsw3YvAcL
-	 ts3YuoetiNqlV7r+haeTFn0hLepfZOvm7zq/fSfDGnEfcSHbKIRVrEhIQyrGTX0eSI
-	 yQ8q5WrOtvjQ4MAlWzNjAfi9P42o/sNv00VnV+RYk4OoQh6cS4VR7UnkKi4frgterx
-	 6ZV85rpEIC0M9exOPM5nfDMY3DHfgrfVD/mTDbqtk2EzcO6yKRhcWQJhdNWyeWXQTx
-	 wVta9pgAn+qpQ==
-Date: Fri, 18 Dec 2026 08:18:11 +0100
+	b=kROAK6q3A1hfixEvvnBgbPSz2nNJ5dE/GAEkw3FT4RBhrapY5CVEMqtmZeaWgvHli
+	 mU8EB47TRmoqZ2aLk+HckqvnNCa0mEM+7lTxktcUVWJLrEnULHEpcSeGTzEjVI3wgj
+	 Bp3HLaZSm6fxlS+hYw9SjVE47qouruDNq482MOVoWcM53bbTVPvcK5aPlodpccKxvi
+	 OlRqyfu3UH0dB20imF5BwvOoTj3BEgYr9+igOTQ/cQvuOBxDQQVb6oWqFrS7gKlNVm
+	 q/d+MZdpm6j6dy3PuM+Lm9XiOK6cisuoz8cT52IVlknvjS/WVJ18ReeH9m+Lu2W4TT
+	 zM2b29K7dIfyQ==
+Date: Fri, 18 Dec 2026 08:19:31 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: "H. Nikolaus Schaller" <hns@goldelico.com>
 Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
 	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, letux-kernel@openphoenux.org, 
-	Paul Boddie <paul@boddie.org.uk>
-Subject: Re: [PATCH v2 1/4] dt-bindings: clock: Add X1600 CGU support
-Message-ID: <20261218-bald-antelope-of-conversion-eb9a8b@quoll>
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, letux-kernel@openphoenux.org
+Subject: Re: [PATCH v2 4/4] dt-bindings: clock: Add JZ4730 CGU support
+Message-ID: <20261218-granite-whippet-of-painting-a446ee@quoll>
 References: <cover.1796976210.git.hns@goldelico.com>
- <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
+ <ae64218f686d47d47f5d0f378e68e112b6dfa2ab.1796976210.git.hns@goldelico.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,105 +61,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
+In-Reply-To: <ae64218f686d47d47f5d0f378e68e112b6dfa2ab.1796976210.git.hns@goldelico.com>
 
-On Fri, Dec 11, 2026 at 09:03:27AM +0100, H. Nikolaus Schaller wrote:
->  .../bindings/clock/ingenic,cgu.yaml           | 52 +++++++++++---
->  include/dt-bindings/clock/ingenic,x1600-cgu.h | 71 +++++++++++++++++++
->  2 files changed, 115 insertions(+), 8 deletions(-)
->  create mode 100644 include/dt-bindings/clock/ingenic,x1600-cgu.h
+On Fri, Dec 11, 2026 at 09:03:30AM +0100, H. Nikolaus Schaller wrote:
+> Document the Ingenic JZ4730 Clock Generation Unit, its input clock
+> requirements and clock identifiers.
+> 
+> The device tree bindings and clock identifiers have been developed
+> and reviewed against the JZ4730 Ingenic SoC programming manual.
+> 
+> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+> ---
+> 
+> Notes:
+>     Changes in V2:
+>     - Remove the synthetic MSC and USB clock inputs. The JZ4730
+>       programming manual, Clock/Reset and Power, sections 1.2.3,
+>       1.2.4 (CFCR) and 1.2.9.1, describes the USB source selector
+>       and the internal MSC /3 and /2 dividers.
+>     - Describe the optional external USB_CLK input separately from
+>       the internal 48 MHz USB clock.
+>     - Order the clock IDs so that the PLL and USB divider precede
+>       the USB mux, and the USB mux precedes the MSC dividers.
+>     - Tighten the common maximum number of clock inputs to three.
+>     - Address the Sashiko review:
+>       https://lore.kernel.org/r/sashiko-outbox-257180@kernel.org
+>     
+>     ChatGPT assisted with review against the programming manual,
+>     the binding and clock ID changes, and editing these notes.
+> 
+>  .../bindings/clock/ingenic,cgu.yaml           | 26 +++++++++-
+>  .../dt-bindings/clock/ingenic,jz4730-cgu.h    | 50 +++++++++++++++++++
+>  2 files changed, 74 insertions(+), 2 deletions(-)
+>  create mode 100644 include/dt-bindings/clock/ingenic,jz4730-cgu.h
 > 
 > diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> index 509df06b9c9d8..4babab0d06321 100644
+> index 76acc1d3c378c..931fd2e6ac58f 100644
 > --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
 > +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> @@ -28,10 +28,49 @@ select:
->            - ingenic,jz4770-cgu
->            - ingenic,jz4780-cgu
->            - ingenic,x1000-cgu
-> +          - ingenic,x1600-cgu
->            - ingenic,x1830-cgu
->    required:
->      - compatible
->  
-> +allOf:
-
-allOf goes to the end, before additionalProps.
-
+> @@ -20,6 +20,7 @@ select:
+>      compatible:
+>        contains:
+>          enum:
+> +          - ingenic,jz4730-cgu
+>            - ingenic,jz4740-cgu
+>            - ingenic,jz4725b-cgu
+>            - ingenic,jz4755-cgu
+> @@ -67,6 +68,25 @@ allOf:
+>          clock-names:
+>            items:
+>              - const: ext
 > +  - if:
 > +      properties:
 > +        compatible:
 > +          contains:
-> +            const: ingenic,x1600-cgu
+> +            const: ingenic,jz4730-cgu
 > +    then:
 > +      properties:
 > +        clocks:
+> +          minItems: 2
 > +          items:
 > +            - description: External oscillator clock
 > +            - description: 32 kHz RTC clock
-> +            - description: 12 MHz USB PHY reference clock
+> +            - description: External 48 MHz USB clock (USB_CLK)
 > +        clock-names:
+> +          minItems: 2
 > +          items:
 > +            - const: ext
 > +            - const: rtc
-> +            - const: clk12m
+> +            - const: usb_ext
 
-"phyref" for example. The frequency does not matter, it's the input
-name.
+So just usb and then it fits the same name as earlier variant?
 
-
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              enum:
-> +                - ingenic,x1600-cgu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: External oscillator clock
-> +            - description: Internal 32 kHz RTC clock
-> +        clock-names:
-> +          items:
-> +            - const: ext
-> +            - enum:
-> +                - rtc
-> +                - osc32k
-> +
->  properties:
->    $nodename:
->      pattern: "^clock-controller@[0-9a-f]+$"
-> @@ -58,6 +97,7 @@ properties:
->            - ingenic,jz4770-cgu
->            - ingenic,jz4780-cgu
->            - ingenic,x1000-cgu
-> +          - ingenic,x1600-cgu
->            - ingenic,x1830-cgu
->        - const: simple-mfd
->      minItems: 1
-> @@ -66,16 +106,12 @@ properties:
->      maxItems: 1
+>    - if:
+>        properties:
+>          compatible:
+> @@ -76,6 +96,7 @@ allOf:
+>                  - ingenic,x1600-cgu
+>                  - ingenic,x2000-cgu
+>                  - ingenic,x2600-cgu
+> +                - ingenic,jz4730-cgu
+>      then:
+>        properties:
+>          clocks:
+> @@ -107,6 +128,7 @@ properties:
+>    compatible:
+>      items:
+>        - enum:
+> +          - ingenic,jz4730-cgu
+>            - ingenic,jz4740-cgu
+>            - ingenic,jz4725b-cgu
+>            - ingenic,jz4755-cgu
+> @@ -127,11 +149,11 @@ properties:
 >  
 >    clocks:
-> -    items:
-> -      - description: External oscillator clock
-> -      - description: Internal 32 kHz RTC clock
-> +    minItems: 1
-> +    maxItems: 5
+>      minItems: 1
+> -    maxItems: 5
+> +    maxItems: 3
 
-I don't get why 5. Your devices have either 2 or 3.
-
->  
->    clock-names:
-> -    items:
-> -      - const: ext
-> -      - enum:
-> -          - rtc
-> -          - osc32k # Different name, same clock
-> +    minItems: 1
-> +    maxItems: 5
+You just made it 5 in earlier patch!
 
 Best regards,
 Krzysztof
