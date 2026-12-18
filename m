@@ -1,116 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797616490;
-	b=lTPqx2bzmPYJkHltw+SPHojy5EBleb2tFaq7tMfW+nVYA2Wq1Z4uTHxBmiOY3WSrnsTC
-	 i5qcl+HoReko1BScPF5JHbJlrxA3DB4Tvnr11tIWFgAoq0X/K+SCFPUhEwEwZ2XZFsPfT
-	 5HSteOFBnD0rwzT+U5AUC4R2Oj9dWPCNTMVNRPo1yE4D6MKwX4kHal+MHK4l3MNZkFi3L
-	 ktZ4HX2Q9cPIqijjXF87ktChxWv3+83BeA43N0riVZc/TxAmFqP9MS3mwwIIPSWLB+tcF
-	 AEAgPD3uJdVvm+cdwrynpUoWVCf9acbRjgsOZOhA8jPQmkoLoCC/Yzgq5dfhiCaVoyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616490;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
-	b=S2uHaO2RIfwKkgG6owH8YIYOEuZpVZZuBrFIybHsGBEhD2kVTGZ0vQfH4gCJydhnPxap
-	 21hler/dM1agXO69ojrWFmWu0PBVkcujhD/kOUPrMGlEPW1+YZf59EJkDtaY0kiih1n9o
-	 JXs2Y3hNJDtn4SoJmAGzP3a9YLwRLbC4eEv3lMzdvVwKKD9V2CY50s/zqtQ/gaHPTzI5B
-	 JacR5kT/1UQCzhUCssKcUUoC958vK43u+d4fEqoaUrZmXsgOBzRJzs+l1poTvNmXOMinK
-	 BKDohmCXkcv9WinyA3REXGL1rB1/+XjVEv78aYfBKcWvgl6VSTbPEfqTydU4BDvsIYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pDpr4x8k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.50
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011050.outbound.protection.outlook.com [40.107.74.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797617043;
+	b=ENwyYCjAQSnNLiKZbitgY4FO5aoSthVgbsgyP6+ZAi9FgQMAYbNUDwa5GFyf+5HIMRA4
+	 1e+aZVo1Z5z2VEIzLPKbdyFqfd2Yh4bv5zOByb58Uau6VbMg5dwByDmeUe2adGKnOnzkN
+	 lFysXJ663Q4IiYTVWRi8imy+9MISCE/5D9kXGeLbSLMDjpwVIKJgcT1sfC3t665QHjayj
+	 ae6ri3/LBd+ifzF4xS1Wint3vI59hxInTOsL9Rm5pdzjTOVKixU6MPgq6thb5PqpzdWHs
+	 jDchIeU7iNSvDyLRsjq76iHSIGfD+kQxTwMaqGshKxll+5yfIkiO6GEPQjZ0i1DP4Dw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=29cqcK/N2UKxlM4U0ZifDabA3khiPrPNs01rQX+BBqw=;
+	b=mV3RM1OYffkRFCezNz6rak5W2IJpBYihErphs20I+G7A/QAJ1fMRsMv2x4xatfL6vmlD
+	 LLvWQqRX4I6zaHUp8Ob9+Ddpo0/AZ+Phdzjk012hkQ7J3mTAAm4EKVIM/X+O3M19UTLwA
+	 BB9qPqvkYsxFsJaDIgZNpEXD3H4852S/0tNjBha0FurieatgKjy3Dz+GWxA3o0m2y3DZn
+	 6z/3/nFVSLKFRSkhyJPalPl25eEAv1eOA575zCpgNM7U3k0qE7ob6pTsRnBtdlzvkL1Ia
+	 FDhdMNS+RlVTNADpRM41IXiifoPXxBaTJ/bD07cVfjHGsPn+yEbcDXY+p5cbTSmIN7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NcDmVozY;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06C0606A32D;
-	Fri, 18 Dec 2026 17:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06C0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D740606A32D
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 18:04:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D740606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pDpr4x8k
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wmjhMTZFu27PqUEr55KIyseKTMm3xpwFWANjN0glf3yFVQPxtW+OEj9BFMT6DMwGXp207BWSk/hQcOoCASZznm/X68IBdgcKc55oBKPPzqzuZ6y9kfk0BpPPnYnacGJsreomeXK+68Ia4CgiTSTAlySao58CNO7A+kP2E+qQm5DD3raJinXLigaY7ygyNINkUWDOKMVyVwt0aPvowgTiyEP/naI5tOz2pn3OywB/mSeH/Mtr+X5jK/l8OInomBYsakdg4u1QiKTC9ixzaKKlNKN8lwfDcSOMNw7rvO4cTQlsyCI/V3sOtDRcwVXy4FyJ5g7KaTsLkev84okSaFD91Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
- b=JCvshDvGF3Qs/JlytnXG02EtXDOlw5YPkv1mngdFWMyq2n6Ft5f9gFBvL2rOB+C0hPGYdfl3BimisFBIqFM2xu16b0qLEeSAGU+FB2Sibo8ke00/L8LKznK+4u0PqcosM+uqcx0nfWIsh2xJ4aoodJwoSwLAzGxdFCmVlDKyOfg4BJ1watmNWcSVBBZ+1ZS+4i//HheATmhF+xaSwGlYfI0Pw8+mDh3tKldUJJruQr/6VDdi9Rbuv2AyjvIsL2ZJEYczQ1A+KQDD9uTJzroPOUKxI+HJFO0k7xw2YLJetIua6Q2YthIaTnmkcowHiXI+UmEGvxuAVZYbjW8qTQo8Ew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
- b=pDpr4x8kLtDRilLVLabRjyWCFdJOTGxLbaxZ1aFxcasiYu9GWolqnlU/BMv6D5nP0SG2u5hizCUgRWgtZa1M/EBd7JPE4YAQsEU9G2BGFp0bi50UNqxEzggjtMat7VEbdKDK47MXpLJ0DtoOX+IZ64QSqJoSIGjuhO52msJgMR0=
-Received: from OS7PR01CA0010.jpnprd01.prod.outlook.com (2603:1096:604:251::13)
- by TYWPR01MB8364.jpnprd01.prod.outlook.com (2603:1096:400:177::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
- 2026 17:54:45 +0000
-Received: from OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:251:cafe::92) by OS7PR01CA0010.outlook.office365.com
- (2603:1096:604:251::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 17:54:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
-Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- OS1PEPF0000D20E.mail.protection.outlook.com (10.167.240.37) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Fri, 18 Dec 2026 17:54:45 +0000
-Received: from ramesh-linux-pc.Home (unknown [10.24.8.149])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id AEC95300028C;
-	Sat, 19 Dec 2026 02:54:40 +0900 (JST)
-From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: cosmin-gabriel.tanislav.xa@renesas.com,
-	linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	biju.das.jz@bp.renesas.com,
-	daniel.lezcano@kernel.org,
-	tglx@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	magnus.damm@gmail.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
-Date: Fri, 18 Dec 2026 17:54:39 +0000
-Message-ID: <20261218175439.113285-1-ramesh.shanmugasundaram.vt@renesas.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com> <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com> <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NcDmVozY
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b6202bd000so4198076c88.0
+        for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 10:04:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797617041; x=1798221841; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=29cqcK/N2UKxlM4U0ZifDabA3khiPrPNs01rQX+BBqw=;
+        b=NcDmVozYFTbW5rc0e5s0YKWE/O7wgtf/DUaqsKUEx7dyQf4pyP6rlsNKPE+iS0kIcW
+         DgytLupAsw2NDpUw9xkH4xLbKdUBbGnnPIS8j9VrZ4Yd7V2wbXJ/LbjVaH5Kbd6/M3Cw
+         CWrjhY52QOYAOFF70JyI/pxpp0IuPQ5kkMkCkv+0zbwtnQ5prN8gcjtK7eIukZFRf17K
+         Burt0OZQwy3QerM+64VCUOkx5fDPagLxNKAhLVhbHoNOZfmyRgPW07dXRohbcEPYS5kW
+         cGexv3ryrpHQXYXBukm/bL5KvwtUkuMJb8msSTgda04P5mfajNNJcKrE534UGIc61m4R
+         Drrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797617041; x=1798221841;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=29cqcK/N2UKxlM4U0ZifDabA3khiPrPNs01rQX+BBqw=;
+        b=TOI5mJZ/pL6/uzCczs9tmAUd4mC5xBUxfXC01qTm4fzStjwqdxO+DSuerndsGzS8OA
+         2EriuNLe+l29ap5hK6pAmCFH0EQT2nhczYRWLuADZ0iY4qRNdcKOoC+S1lRUBv7ZkIvH
+         XZZY5VAD7B/xTjaHz3zRBGm8YHnv/U+Sb9wEoItA1lLd9RUq5lD2hCJCvJmzYlXCcjPs
+         Yjvdwf9XzS4FZxn+c9Vc/n/jLqPxQKolgyPbRscZdQ2Vfng8b03a1wnzyHGif6E8tiuk
+         1VpkrI5Rr1Do0oS+XCAXeM/ouqrCUDRLQnLdPvsuD0kWjv+KRaGQ4EQ+UVK8PHg+/KWW
+         bC5A==
+X-Forwarded-Encrypted: i=1; AL+hErHT6e846RY6ml2CTUAaQj7+irBey2IHmH2idNcHTLmrZH2fRjukVsLRHBXckA5PPXDzxiwvzGwhXIA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGeRVJfzsQ5LriYxQ32tlNV1+KAvJWhoWlVMJlT/HXf1OrsxEia
+	fDC3+d1WkpgNYWAOP9rnxJMg13pwrLkDFCNZpb5/OD0yAcvoCjecQo/figPuTVjtWqj6vrVEFCo
+	TN4tifuFqbXvwZw==
+X-Received: from dlbts5-n1.prod.google.com ([2002:a05:7022:b045:10b0:1ba:54f5:33f7])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7022:1719:b0:1b7:7637:2513 with SMTP id a92af1059eb24-1bc0aeb1f2fmr5422463c88.13.1797617040877;
+ Fri, 18 Dec 2026 10:04:00 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:04:00 GMT
+In-Reply-To: <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -119,60 +77,164 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20E:EE_|TYWPR01MB8364:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 49e165cd-56ad-4b90-978d-08df5d30003d
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|261026121527099003|11063799006|4143699003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	OwfLHK/JIeNbG1JgtTKfqXaKiDaZKgWO5MuxO6Ckz8BPgH3N4Lm6g9n1p1DmoQI3jBM6cTB/HqmtS0FNk/DbRq1eeE/zNC6XVXWZIyk33xU/3pzqmrIFfEBthffyrpMBx9qTZtsv6fL2itNc+cZG815fWAv7krRvG3cFNR9GYu5pX+Pdod4IvyFBzOkz694owEpcnV7yoGlAXTi3Gtk+W6HxzkrkY792fjOl+cxyNU/wom8VQuWDRAoE3loyTkATljFXHhId4OfSe2KtI3UQ3zT7E2nKyT0hK8L0RwtdUOxwUsVfQHXsGfqmLlc+WcRFDYZBu55oIr9MkyknPiMVQWp0lb0DWs1APZmqqSWF+o4hxbR4mPO4HPO+kxbAqH4ZgQpHhZ1hvj+v6x4WCtRHtbfJbRxJmTCOqxo+F82pzrN3XRlzIeCUImk6fxV+/UQdSVgjD8V9rHGd2G3+wEnW8+61OYh5yJ33Qp2Bmf+gML8jSI/PX+/Wi2WoVlIWZzzi5R3sAKmFBa05OS+UEJHDlhVI34qFYaAVvGNoOa4cIw/iFfeEmkrT4rEK0uQb3LynPRqNtB8bUWN+12/bhgxurKPdRQjfXDYbRx1jSS4OKSdTaFPBctMwaFtHwpbndEaEr6cPI6sYdOu6sspzoy7cGifijUD+Ng8szrWxxWunfpq8IPwBy/PXGETASdmQlQ3Iv0NtIotMZ74jdYL3I4JDXw==
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(261026121527099003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	vbpLVjexsn364pYmwlvmvfQuPIBFPRp0+TsuzNURQFq++ajLbVNMlRsDBg6UmxwzCm2BgMJF5tCrXKZB9+TDCHJ6lVI1TlOY66yh0LdvUH8IQv0eJAsC4dXYCgO5njD4tj6/qsVLvojwkwFr429wrfmHwKRaAHotIFqYsVgNl0H8LG5PiKf2ks1c3f2G8J93ZgUpI3dl9ZWJwb6VCqLjT2/ToIE5BqF2+S8lFjecjUlQ6Sa/juG8n9QTgA4qHQlIdSJ5cBrkGyGBQ/7r/KsRC7xPyt5Yamr74lgxGPNHOi4LF7VqXRNU61myO1TVS3p5heSPS1A86kuS4SVOfKim36cITMNPFtbAxwgQ/Q9eyyKNL5m0oD6nT/PnychHTmY/5ZdAz8hixN6dtfydhlwRtWbD4gC6LHKZ1MsGG2F/AwfM7LFkKS6b5okiarIateP6
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 17:54:45.3111
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 49e165cd-56ad-4b90-978d-08df5d30003d
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB8364
+Mime-Version: 1.0
+References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
+ <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com> <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
+ <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
+Message-ID: <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com>
+Subject: [PATCH v3] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
+From: Mo Elbadry <elbadrym@google.com>
+To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Geert,
+In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
+and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
+with parent_id = -1, leaving them as parentless root gates that report
+0 Hz in the Common Clock Framework.
 
-Thanks for the review.
+On AST2700:
+- SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
+  MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
+  gated by SCU0_CLK_STOP[4] (SCU0 0x240).
+- SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
+  (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
+  MAC controllers (MAC0/MAC1/MAC2).
 
-On Fri, Dec 18, 2026 at 05:55:59PM +0100, Geert Uytterhoeven wrote:
->> + *  - GPIO8 (PK0): MTU4_IOC_A, PWM output
->> + *  - GPIO13 (P84): MTU_CLK_C, counter external clock input
->> + *  - GPIO10 (P85): MTU_CLK_D, counter external clock input
->> + */
->> +#define PMOD_MTU3		0
->> +
->> +#if (PMOD_MTU3 && (SW_SD2_EN || SW_DPI_EN || SW_GPIO8_CAN0_STB))
->> +#error "PMOD_MTU3 requires SW_SD2_EN=0, SW_DPI_EN=0, and SW_GPIO8_CAN0_STB=0"
->> +#endif
->
-> GPIO13 routing needs SW_GPIO_PMOD, too.
+Register an internal read-only "bclk" divider using a dedicated
+ast2700_bclk_div_table ((div + 1) * 4) via
+devm_clk_hw_register_divider_table_parent_hw() parented to
+hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
+SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. Keeping "bclk" local
+avoids exposing a new clock ID in the DT binding and preserves the
+__counted_by(num) invariant on struct clk_hw_onecell_data. Since
+ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
+LIFO devres teardown unregisters bclk-gate before bclk, mpll, and
+clk_ctrl.
 
-You are right. SW_GPIO_PMOD (SW_M2_DIS[4]) enables the level shifter
-for GPIO8, GPIO9, GPIO12 and GPIO13 on PMOD1, so GPIO8 (the PWM output)
-needs it too.
+Signed-off-by: Mo Elbadry <elbadrym@google.com>
+---
+Changes in v3:
+- Confirmed both SCU0 0x280[22:20] (P-Bus BCLK divider) and
+  SCU1_CLK_STOP[10:8] (MHCLK gate for MAC0/1/2) with Ryan Chen on the v2
+  thread.
+- Rebased onto clk-next (where ast2700_clk_hw_register_gate() is already
+  devm-managed and devm_clk_hw_register_divider_table_parent_hw() is
+  available), eliminating the v2 devm teardown ordering UAF reported by
+  Sashiko AI.
+- Replaced ast2700_clk_div_table2 (divisors 2..16) with dedicated
+  ast2700_bclk_div_table ((div + 1) * 4, divisors 4..32) and marked the
+  internal "bclk" divider CLK_DIVIDER_READ_ONLY.
+- Rewrote commit message to remove unsupported consumer impact claims and
+  dropped Fixes: tag since this targets clk-next as a clock-tree topology
+  cleanup.
+- v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
+- v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
 
-In v2 I will add an SW_GPIO_PMOD macro, set to 1 by default, require
-it in this check, and document it in renesas-smarc2.dtsi next to the
-other Carrier-II switch macros.
+Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
+both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
+/sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
+exercised yet.
 
-Thanks,
-Ramesh
+Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+compile verification against clk-next; code and register definitions
+were reviewed by the author.
+
+ drivers/clk/aspeed/clk-ast2700.c | 45 +++++++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
+index 963cc271e..5ce817c5a 100644
+--- a/drivers/clk/aspeed/clk-ast2700.c
++++ b/drivers/clk/aspeed/clk-ast2700.c
+@@ -183,6 +183,18 @@ static const struct clk_div_table ast2700_clk_div_table2[] = {
+ 	{ 0 }
+ };
+ 
++static const struct clk_div_table ast2700_bclk_div_table[] = {
++	{ 0x0, 4 },
++	{ 0x1, 8 },
++	{ 0x2, 12 },
++	{ 0x3, 16 },
++	{ 0x4, 20 },
++	{ 0x5, 24 },
++	{ 0x6, 28 },
++	{ 0x7, 32 },
++	{ 0 }
++};
++
+ static const struct clk_div_table ast2700_hclk_div_table[] = {
+ 	{ 0x0, 6 },
+ 	{ 0x1, 5 },
+@@ -413,6 +425,7 @@ static const struct ast2700_clk_info ast2700_scu0_clk_info[] __initconst = {
+ 	GATE_CLK(SCU0_CLK_GATE_ECLK, CLK_GATE_ASPEED, "eclk-gate", -1, SCU0_CLK_STOP, 1, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_2DCLK, CLK_GATE_ASPEED, "gclk-gate", -1, SCU0_CLK_STOP, 2, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_VCLK, CLK_GATE_ASPEED, "vclk-gate", -1, SCU0_CLK_STOP, 3, 0),
++	/* Parent overridden with internal "bclk" divider in ast2700_soc_clk_probe() */
+ 	GATE_CLK(SCU0_CLK_GATE_BCLK, CLK_GATE_ASPEED, "bclk-gate", -1,
+ 		 SCU0_CLK_STOP, 4, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU0_CLK_GATE_VGA0CLK,  CLK_GATE_ASPEED, "vga0clk-gate", -1,
+@@ -540,11 +553,11 @@ static const struct ast2700_clk_info ast2700_scu1_clk_info[] __initconst = {
+ 		 SCU1_CLK_STOP, 6, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_LPCHCLK, CLK_GATE_ASPEED, "lpchclk-gate", -1,
+ 		 SCU1_CLK_STOP, 7, CLK_IS_CRITICAL),
+-	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
++	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", SCU1_CLK_MACHCLK,
+ 		 SCU1_CLK_STOP, 8, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", -1,
++	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", SCU1_CLK_MACHCLK,
+ 		 SCU1_CLK_STOP, 9, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", -1,
++	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", SCU1_CLK_MACHCLK,
+ 		 SCU1_CLK_STOP, 10, 0),
+ 	GATE_CLK(SCU1_CLK_GATE_UART0CLK, CLK_GATE_ASPEED, "uart0clk-gate", SCU1_CLK_UART0,
+ 		 SCU1_CLK_STOP, 11, CLK_IS_CRITICAL),
+@@ -873,6 +886,20 @@ static inline const struct clk_hw *get_parent_hw_or_null(struct clk_hw **hws, in
+ 		return hws[idx];
+ }
+ 
++static struct clk_hw *
++ast2700_soc0_register_bclk_div(struct device *dev,
++			       struct ast2700_clk_ctrl *clk_ctrl,
++			       const struct clk_hw *mpll_hw)
++{
++	return devm_clk_hw_register_divider_table_parent_hw(dev, "bclk",
++							    mpll_hw, 0,
++							    clk_ctrl->base + SCU0_CLK_SEL1,
++							    20, 3,
++							    CLK_DIVIDER_READ_ONLY,
++							    ast2700_bclk_div_table,
++							    &clk_ctrl->lock);
++}
++
+ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ {
+ 	const struct ast2700_clk_data *clk_data;
+@@ -1000,7 +1027,17 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ 		} else if (clk->type == CLK_GATE_ASPEED) {
+ 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
+ 
+-			phw = get_parent_hw_or_null(hws, gate->parent_id);
++			if (!clk_data->scu && id == SCU0_CLK_GATE_BCLK) {
++				struct clk_hw *bclk_hw;
++
++				bclk_hw = ast2700_soc0_register_bclk_div(dev, clk_ctrl,
++									 hws[SCU0_CLK_MPLL]);
++				if (IS_ERR(bclk_hw))
++					return PTR_ERR(bclk_hw);
++				phw = bclk_hw;
++			} else {
++				phw = get_parent_hw_or_null(hws, gate->parent_id);
++			}
+ 			reg = clk_ctrl->base + gate->reg;
+ 			hws[id] = ast2700_clk_hw_register_gate(dev, clk->name, phw, reg, gate->bit,
+ 							       gate->flags, &clk_ctrl->lock);
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
