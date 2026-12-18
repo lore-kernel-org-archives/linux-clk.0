@@ -1,156 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.39
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797586729;
-	b=umSGpQysfmJUvziEMVwRf4flI5UwkZ/Z6SQ7sQpLW/S6VtxgT1fZ43DUf5rrQE1+xcH5
-	 yyrsJsIFpRWB5AggGoYOP36Q/8NJAR9dSyFil89YhiFKKgvyetPY0HD/LqfbpsW6xB/MR
-	 jbFZHPZwxXr5OQ+EOiRtEGw4qZroB83TXF+MouH7K5WCdgWQQD9v9IhWNZmwSp1CfGZKr
-	 /LqnAQA9A7tBuXVkYqwRORazksIzZ1YmfInX4EhnKAEla/YczJk/75WjkQB8TSpk2T8ES
-	 noEZDcTZ2w/3Q9VFFU7tkOV6rU9TGrx1tqq28/c6EXMqGKu/j84cphP+5ZaWMH9Ww6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586729;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iVHbnoiS+kIzTY4oirkNRnRY4Z/bjngMikNRQhva0JA=;
-	b=k83dJxdgW8fhrn05VfbEUh0TH1WkvS8i0DRLcPPDtm0fdwZrVH9IFD4mWq78ja8j8DPP
-	 nWYI8Qe7lQcPdA/rxqve1+1M6NnaaDfyjXJC4CHSPKXO5ObvDpNXrdaafyDGrQTFVhuyR
-	 rLv3YLYJgE3FUPjwIf5qVYvUDgTU3Rrf28VE2pZYCE0Nk7U8Ir44M0O7WFUHJWlxh9h6e
-	 MMJ0EqulCMeya0e9JJ1jZ7qk+LsfExUL7LaIrZ+xsQLAJv2XUFZ3RqslWhwnNzbqXwyPD
-	 vJv0X/yY1FrxRBSw+Lh/nGLBIhDRbV83fPyXmlSH+sLwCstaFytBW7OXgIwAIRTEvsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b="Cl/8zi4p";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.39
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010039.outbound.protection.outlook.com [52.101.229.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797587279;
+	b=KIeKN5X09V9xPgRl6jM2/khUGiyM8cnO+9K5FaA8uJSlZEuAZfI5kR22iadFIG+qLTg0
+	 vJUzLsuP4HRQFSFku57MPguraulj6gsAGyfXgOozP4h/+hPzsdD7zhjCFoIVZsnXzJvzN
+	 rO5zKM6Pyj9CI0oHZRPNNx/1WUVGawjuROMS++jpuDS6xhb3u8Hf7fy8gK72Iq18h29z2
+	 Y78NI8pXHpByryuv3gG+HKLqDqMpia1KSTZsf71Oe6y/0Tw4fCEfaI7stTr1LMyjgxXUq
+	 q7HQivrkQ65hhZbXS6Seo8utZUK6/BHuJqXdFe7uSSHesFqMIUDC3sZmAOpuM1ALsCg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587279;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=2vSlJkCCPPKtC760krbDS+lQTdBJobBw7PKQuymOqXc=;
+	b=WFcHuJWqEcYaP8WgfXiUUjxK/vXChVzK58viKCgFycIOHqyoKUQrXSydYE42Bo9//KOD
+	 jcM9cnCrbCmDm7p11Ji4DL18sB4cATZ/vvjlXe6vinflW0bKI7DyztOhUjNCBudEdEx8y
+	 VgUALCKf3BVEUT3ohCH6+eectZDlZ5qz8HnUq8O8NXbj2f6f8lKA+RFisqaRF8+ZxGEEX
+	 FyXruroId2TCQs8mAJAfAkWcAj7Ps81yZr0Cp4JNcllW94Yii8VfVz2L38P4QQCBROC5t
+	 krI5WUj+6xgrSTdwMxyyt7YQcPKdn67hR5evmFG52LHgicBSdOkQbiprmx37YRilVCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Jrj+npRg;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C89606A32D;
-	Fri, 18 Dec 2026 09:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C89606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DE7606A32D
+	for <linux-clk@vger.kernel.org>; Fri, 18 Dec 2026 09:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74DE7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=Cl/8zi4p
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P8iWOhZy2+l8I9g9xrz8rWJymGjrscutWXipLfHockI7rbhx/Hs93USpD3GKlbPBBfhKwpjP0pYViDG+/mfw43kQ+q9SARj+RwNATwZw1I2/uspNMakagLosp9IyumcCwSy+1B1j+F9qnLOjDXfIyRm7cqsCb8KU1iEJDiZI7SZ1IDboaF6iRlzH023682ycM1WubPjsBdklmglbgN5qGxPlFgIDszdcD7S5AxQ+mGes70ssHN5jYsgsNz53tXjJ250KscPlXh4fSKhXNyyPJ8v6oW6THV78LmLBkMmkNjDAMxrsPWybEOsClaLabHDMo0dvEl5h8no/CWeNN+hRdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iVHbnoiS+kIzTY4oirkNRnRY4Z/bjngMikNRQhva0JA=;
- b=Lpve1vhul9lXoojvyK2/Y8JaDL4wPeTTcLMyg3LPLkJZiiqErOzr9CA87p5rmN9iRpm4YuloTUcRZgT5EAcOKAKC8s14HSRyRQ6x7576jL0t6rw+Gb+5Uy6X9Ad05pt3fMy70nFv+u9QdCOSSbLJVmkICkl7r/qGzQF2de2Uq35X3cJUV7xXBXFo5X48aSheTegIYQnuZaJMq5zDwZj2OOSv3I4XPX2JNN7CnZ+TxLujHf7WKqywkoqY7RhupCeFI6SzHEalZ6OuUsXzYQMazpHWcJq1Nosmgbm1SCbCTyBZYk28C0mZDkyxcbotWx+HD4kg7NAyCj9gWBQ7BQdCrA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iVHbnoiS+kIzTY4oirkNRnRY4Z/bjngMikNRQhva0JA=;
- b=Cl/8zi4p8l3A2W9jLgJimzIHdQuok17rPLbv+eTT8sq1zvx2hZ1NfJcpeagEnR3UHkvty3glRkkCTtlImV6SIhby5Mlpus4dwtJ3LphjhwttAPBXFBcTO7gDcBOqE7ssZMn85L7/UiEpM9MAIjdAZH3iDjtst74+IKyHzBQwj34=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TY7PR01MB18007.jpnprd01.prod.outlook.com (2603:1096:405:39e::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 09:38:46 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
- 09:38:46 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: geert renesas <geert+renesas@glider.be>, "biju.das.au"
-	<biju.das.au@gmail.com>
-CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-serial@vger.kernel.org" <linux-serial@vger.kernel.org>, "magnus.damm"
-	<magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Stephen Boyd
-	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
-	<jbrunet+clk@baylibre.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: RE: [PATCH 4/8] clk: renesas: rzt2h: Add helper to check for
- RZ/T-family MSTP layout
-Thread-Topic: [PATCH 4/8] clk: renesas: rzt2h: Add helper to check for
- RZ/T-family MSTP layout
-Thread-Index: AQHdhnlC1J7KkuqyAUmfqym3UjRgMbdhrW0AgADmNNCAAAVzAIAAANOw
-Date: Fri, 18 Dec 2026 09:38:46 +0000
-Message-ID:
- <TYYPR01MB6603E24347C273EC2E3E8365865C2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-4-16d01baa330a@bp.renesas.com>
- <5f28a4e5-13d6-4c3e-a354-2e2152e43a73@app.fastmail.com>
- <TYYPR01MB660344772E358610296BDB2C865C2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
- <a0bd059d-a1e9-410a-8669-71f76847be8a@app.fastmail.com>
-In-Reply-To: <a0bd059d-a1e9-410a-8669-71f76847be8a@app.fastmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TY7PR01MB18007:EE_
-x-ms-office365-filtering-correlation-id: d0f352f5-fe2d-4e66-0aff-08df5ceab69a
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|56012099006|4143699003|11063799006|38070700021|18002099003|22082099003|261026121527099003|261022075727099003|261021123027099003|10067099003;
-x-microsoft-antispam-message-info:
- Ig0v10fMr3AONu2euyGY+0iDhM33Gw2mIolUsGIuEsXgidcPHbl2rnmdys0fNJGS4EdkNSAa8Ai6lGXJ69A4oAdFqQNywRPzK7SbaDz8uH3tqLBTJPRfbuGj5gzzOPKbl+eQecpj3OGWJBt4rd4un480shrHKlZPTHDDjURJ3ps5df1zKgULp9LzsaYrWJXlhFiEB3dMK3V9yx/Ctu4zDmxRwpRYAfHPzM+ARI7SZcEk4hkCKI5Invec/rqspiI0wMVut0HZdWZEt3q6wiEmqm3ETxF1crCYjg8xqSBKIRwW38qoQQRKdE7YWADTRTT6+rygLroov8bu8d79qdAcVutJH2wilEhDZmFkVdLd/mAPmrFc4km14uNcQryucKkPzp0j/fvvpim2JFw3MGvHApTH6KqPPvAtJMIzfz/6nDFiOk5CdZbWShNyp8iE5uFA4HGkxWPPzC9DbBgI+8femxErUP+XowD9jnkVriQckBPi/+Av14S9LBVEqe9d2+T0g58w+cdO+mALRhCWhAtCO+pv+uhkzJM1vnpsu65hccmo2qyev39Q7X3qTe5YskFcAtmQu7nXq8iTWEHaPjV3q341imakKh5fD/EQtkyxLrRb4WbxrSbrFy4Ip7elqK4OD4TzcSrdyhUyVBeJ8rGLqEQXA7ljYTRLaTCEKirCyRWRCZLjbyPS0LHfEnrkmypjS7Kh5tQd8QWhJF584c4cJgzQxC2qFqrI0TdNzu0OXns=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(56012099006)(4143699003)(11063799006)(38070700021)(18002099003)(22082099003)(261026121527099003)(261022075727099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?ALBOQ3wdlFWHeq5+50VyQUmsFgKUajTFoFSAt9jjAZhUXW+hRY8HuCx/Z8R8?=
- =?us-ascii?Q?qo6TJVguIe1edeaVn+4IX5VObtcbx0V65rsTP7wotJLvO5ga5nl3vkh6nOhJ?=
- =?us-ascii?Q?RJVKtY0jmkB/pHPKtGEwHFfUgDPeIEorfrx4gAnlBM9Ajqwxga8sm+7Ol2fk?=
- =?us-ascii?Q?AR9mejM+opgBpuQah1scdw8DNJ5lwL9/1/DWsQQYzDSQkS/ZQQHQYMR8k2hQ?=
- =?us-ascii?Q?+/ZSKw8cuHvltmYtsUGqVgdXDqycmrsRZ8z6AJJ36Ef4I3mVMyq0df1UjIzz?=
- =?us-ascii?Q?nNO63YXUA34QH4jL0NGQLD2nCxo2UCzwZeuRiNWe0TW2BdT70V8ygsWJELuQ?=
- =?us-ascii?Q?7jvyOg5DldTtNSoWuPN+yKGh2BO2+JhP2OkmpPLAYLUFtReGYS98vnoLlz04?=
- =?us-ascii?Q?lgMwlOQdHAaE0OoK8vv3lShhTtP8j9JDxf+rlEkaHyOwsQI5QNv4bL8HbBt8?=
- =?us-ascii?Q?WNTPygmZO0EWwKO92+gswN7yP81K/p8imdq8eVy3rPh7BZ0iMzM3tpI/nrJY?=
- =?us-ascii?Q?pweewi1vL8PNG1G+zjSn2fW2Qc9jGrKQAlDMlaVCpdkrlbqVnMrYGbBoFz5l?=
- =?us-ascii?Q?zfFAWcvb5DS5R6KjL0ZUgmCG0oiWyItloJ0dKuY7xXl9/bs5jtvR1ZtYYKvE?=
- =?us-ascii?Q?c08z8vr/q5t/F6azNIUeFXs0W770zyou0bybEyHaQhCeX9papeJQ9nnlw4Jk?=
- =?us-ascii?Q?++0iZ+//yVwqY5HUqAv9IO+FW6xQOX+PlhLcut5ZAcDWfJX0ZpDmjFQWmcQ+?=
- =?us-ascii?Q?WZAnRqN1XvfycHgQzc12W0cvsnSqomyHxaBWZ2sPy196xS6C2ltBePBftJ0x?=
- =?us-ascii?Q?YAN8W7HsobmXek2X8E5JN8fLEOAqRROttROi5Tgm6UC8f9oN3Kr/ddgL5YSB?=
- =?us-ascii?Q?eA09W5jukWh9j7r081ZJq0n1EWSVdPiBzoeN5bnYUZMr/fVjX3/gUyuU+6XT?=
- =?us-ascii?Q?s/+ytzkAwWfOMO0hl6Gl/TBkfrOJCZfzSEnk9lm0abqH9tMLJqMfXAbNrnLx?=
- =?us-ascii?Q?RF+nfVVMIZc0pbBJPua/Yu9MeAC0hiXLp6juAAjKjvmoBN9QvTVOo/b2NVBF?=
- =?us-ascii?Q?B+l+5OHGfy0YO21vsFWdgdzi9N8rz2V39w0LHxzAD9migNldnURRPaVWnx7Y?=
- =?us-ascii?Q?zjOZxI808mciZBWDNTQXblNyPd/o+P3fmzIRW5F2x0zxsrZqjA6mMMfLCH4J?=
- =?us-ascii?Q?/gI1VAilxA7yUZPW81YwL4vb0IfMBb2cj9Ysi4H7DpA5kdbdSLP4X72DD55x?=
- =?us-ascii?Q?41xEwQaNBwUqLK7HmA7Utcqwqf9gWn5pwAX9tOMIsWnwCauABUqSqlOirnFs?=
- =?us-ascii?Q?bEVJ3MV79wqPynZuAGCBNhqg6sEEuhvtD5u9KY49tbFmKWm+A+2tcoARXNTd?=
- =?us-ascii?Q?StqD2mvOFewG00TT7MNLOABQ5hiFPghyPA5IH4dkk9NMbs2G8pFMEmS+5OS1?=
- =?us-ascii?Q?UFD5FPUj8kTwmppjPBxFfNbkU4KphInO4kPHROR8AREwYRSjuImlA5e2rDO8?=
- =?us-ascii?Q?zzd0qTLObFncyRTEv6gJFMHt5GcheuEiM5RMJqiwtwNLXenjxoVKtnzJMJQI?=
- =?us-ascii?Q?FJZSYphlvR5hBcVvuOyFvLjGOyXvkq3C55Z3NZFriKRNtQgS9Vl/b/Noo0yy?=
- =?us-ascii?Q?nvBXAwf7fiCzRXdnCe5xNQNJ/1r86yjp3UxnNyuNDQ0SCnX8lXMp1grP1neQ?=
- =?us-ascii?Q?ByWXEVCyay53QbOra+v4Z4UWntttatZanSCSojK9DK2omqBPGy8pXDqQGjNh?=
- =?us-ascii?Q?jUm65I150w=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Jrj+npRg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id BA7FE1A1B1B;
+	Fri, 18 Dec 2026 09:47:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8E4296054E;
+	Fri, 18 Dec 2026 09:47:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 24DF2103C11C5;
+	Fri, 18 Dec 2026 10:47:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797587275; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=2vSlJkCCPPKtC760krbDS+lQTdBJobBw7PKQuymOqXc=;
+	b=Jrj+npRgo9cb6GdyHFM6oiO7hbzXbcNFXADXZF6yNvqHZH0OOJTK4rWhY7jblnz7ub+PXi
+	+3ngmQPnBPYsz77ePxueFN+wPQt1jahUuH1mV+gMv01yHPNooB7e8vK2iO0yq6pYv1xLXT
+	DHLDMsn78yeWHpSrg9HS7udCljAN3eZKQnyXoXZfnQR3adLW0KXKMe18JRIANaMgvrYPiE
+	1l3cAztW0YGwGh/QMFi35o3/X8ntNU2FkOaD+197eoyhlwu5vjl7bwnSddPHkmSLcTVXum
+	z574ok0F3Ky7xJd85E32UPqLcR+t/eU5CbPICOEBISmkEqklQ3ZozpyVJwWRCw==
+From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+Subject: [PATCH v4 0/4] clk: metanoia: add MT2824 clock support
+Date: Fri, 18 Dec 2026 10:47:07 +0100
+Message-Id: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -160,59 +62,113 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d0f352f5-fe2d-4e66-0aff-08df5ceab69a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 09:38:46.4535
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SHcVz+jh7DNHRDyDm7GFvhmJqnHivazH41yapx3Im+tefwWcrQCk1QK6v3/J+kc9s2WwnDsjNhEnEHggHPfi5FAPkGd1H4kOFfztwOQTGG8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB18007
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIABsBJWsC/2XP0Q6CIBiG4VtxHEeDHwTsqPtoHSRCUipNjNWc9
+ x7qia7Db/uflzGiYHpnAjplI+pNdMH5Lg1+yJCub93dYFeljYCAoBQEbgdQwLFunpholTPJBVh
+ qUAKv3lj3WWKX67rDu3wYPcyF+aJ2YfD9d3kt0vluDQMl23CkmGBWFipXBZdUFefS+6Fx3VH7F
+ s3pCFvMdxgSNjZXVU5BEmv/Mdvi3ZciS1hIwSWrrLBE7/E0TT/cX+rtMgEAAA==
+X-Change-ID: 20261126-mt2824-clk-0c8537462f1e
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>, 
+ Lee Jones <lee@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Geert,
+Add the clock controller support for the Metanoia MT2824 SoC as two
+providers:
 
-> -----Original Message-----
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> Sent: 18 December 2026 09:35
-> Subject: Re: [PATCH 4/8] clk: renesas: rzt2h: Add helper to check for RZ/=
-T-family MSTP layout
->=20
-> Hi Biju,
->=20
-> On Fri, Dec 18, 2026, at 10:24, Biju Das wrote:
-> >> From: Geert Uytterhoeven <geert+renesas@glider.be> On Mon, Dec 7,
-> >> 2026, at 19:31, Biju Das wrote:
-> >> > From: Biju Das <biju.das.jz@bp.renesas.com>
-> >> >
-> >> > The RZ/T2H register layout is checked in several places to select
-> >> > the MSTPCR access method (cpg_rzt2h_mstp_read()/write() with the
-> >> > dummy-read delay). RZ/T2N uses the same MSTPCR access scheme, so
-> >> > these checks need to cover more than one layout.
-> >> >
-> >> > Add cpg_is_rzt_layout() and use it instead of open-coding
-> >> > "reg_layout =3D=3D CLK_REG_LAYOUT_RZ_T2H". This is a preparatory cha=
-nge
-> >> > for RZ/T2N support, with no functional change.
-> >> >
-> >> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> >>
-> >> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> >>
-> >> But I doubt you really need this, as mstpcr_for_rzt2h[] and
-> >> mstpcr_for_rzt2n[] are basically the same, with different unused gaps.
-> >
-> > There is a difference in number of mod clock[1] and also there are
-> > difference in entries between [2] and [3].
->=20
-> I know, but does it matter?
-> All of SH/R-Mobile, R-Car [23], and RZ/G[12] share the same register layo=
-ut arrays, although they
-> don't implement the same number of module clocks.
+ - PLL: decodes the platform clock rates from the live PLL
+   registers. It provides pclk, pclk/2, pclk/4 and the PLL out3 clock. The
+   boot firmware programs the PLL and the driver only decodes the rates.
 
-OK, in that case I will merge the tables.
+ - CFG gates: the clock gates are provided directly by the shared CFG
+   system controller ("metanoia,mt2824-cfg", a syscon). They consume
+   pclk/2 and pclk/4 and are controlled by the DEVPWDN0 register.
 
-Cheers,
-Biju
+The rates and gate behaviour were verified on the MT5824 EVB, with pclk
+at 900 MHz and PLL out3 at 180 MHz, from an external reference clock at
+20 MHz.
+
+In the initial series introducing support for the MT2824 [1], the clocks
+were defined as "fixed-clock" and this series sets out to address that,
+by providing a proper clock tree based on the hardware.
+
+The bindings use the "metanoia" vendor prefix and the Kconfig uses
+ARCH_METANOIA, both added by the upcoming SoC DTS series. The drivers
+can be built with COMPILE_TEST until then. A branch holding the vendor
+prefix and Kconfig entry is available at [2].
+
+A branch with the series is available at [3].
+
+This series is based on v7.4-rc1.
+
+[1]: https://lore.kernel.org/all/20261106-mt2824-v1-0-86087eaf5af4@bootlin.com/
+[2]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-prereq
+[3]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-clk
+
+Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
+---
+Changes in v4:
+- move the CFG binding to mfd instead of clock (Conor)
+- Link to v3: https://patch.msgid.link/20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com
+
+Changes in v3:
+- merge the CFG clock gates into the parent metanoia,mt2824-cfg syscon node
+  and replace the separate CFG gate binding with the combined parent binding
+  (Conor, Sashiko)
+- move the clk/metanoia Makefile entry after meson/ (Sashiko)
+- keep the FBDIV remainder before adding the DSM fractional part in
+  mt2824_pll_recalc_rate() (Sashiko)
+- minor wording cleanup in the PLL binding
+- Link to v2: https://patch.msgid.link/20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com
+
+Changes in v2:
+- use devm_clk_hw_register_gate_parent_data() and drop the regmap from the
+  gate driver, which also removes the missing REGMAP_MMIO dependency
+  (Sashiko)
+- drop the unneeded <linux/mod_devicetable.h> includes (Uwe)
+- move the clock count macros out of the DT binding headers (Conor,
+  Sashiko)
+- drop the fixed-clock node from the PLL binding example (Conor, Sashiko)
+- reword the PLL binding description to not claim the rates are read-only
+  (Conor)
+- allow building the gate driver under COMPILE_TEST without the PLL driver
+- Link to v1: https://patch.msgid.link/20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com
+
+---
+Benoît Monin (4):
+      dt-bindings: clock: add Metanoia MT2824 PLL
+      dt-bindings: mfd: add Metanoia MT2824 CFG system controller
+      clk: metanoia: add MT2824 PLL driver
+      clk: metanoia: add MT2824 CFG gate driver
+
+ .../bindings/clock/metanoia,mt2824-pll.yaml        |  51 +++++
+ .../bindings/mfd/metanoia,mt2824-cfg.yaml          |  62 ++++++
+ drivers/clk/Kconfig                                |   1 +
+ drivers/clk/Makefile                               |   1 +
+ drivers/clk/metanoia/Kconfig                       |  22 +++
+ drivers/clk/metanoia/Makefile                      |   3 +
+ drivers/clk/metanoia/clk-mt2824-gate.c             | 137 ++++++++++++++
+ drivers/clk/metanoia/clk-mt2824-pll.c              | 210 +++++++++++++++++++++
+ .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    |  35 ++++
+ include/dt-bindings/clock/metanoia,mt2824-pll.h    |  14 ++
+ 10 files changed, 536 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261126-mt2824-clk-0c8537462f1e
+
+Best regards,
+--  
+Benoît Monin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
