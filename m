@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700220;
-	b=azofuWTO5OmrtL5Cfa6ACScAK8YHSIsdIbIeZdug1uqH9VStxhTod4bAfhoOZU+zQFOd
-	 Q+3RedysY13oTHT2PpYGslK/LPRlrTKswXJf7jK7sA8mTeXiuMPQj0kZ2/fLtJcxlMUO0
-	 /JO14zYoAm0tySc4B7iR5ZZLKjb0tHKApYO0ndIQC9Awwpm0yXycZ9IwLQBh3MSQ/6k1E
-	 S6MorTWbm/ojkgfdTll6BtVtXgQSkAbirHkZYQllOypxmZCVcN9UcFPatFszdIK2YF4m0
-	 eYdTVLH8mz/ABfPNsmECrVlvZCrD9VNa4zjdRJN69QCYr2VgxSRNkr8Oy8dbyGQ7VWA==
+	t=1797700224;
+	b=3CQTBnpQgXfcQyJGDello1LPdFoO2hRa5HbMUNYejhB5PAWzuNXZAgJkKlERF7gYIAHC
+	 /tGFEhaz+ODat6CHX2vs7dws8YEfI7gVQKBC8Pw+s+kdNI0gXq6frIqE+2uqBK/E7pzoi
+	 1H1suUQVlEriL5fx6QeofeEolEILsIrfioeQGJkq3UmykUkcibr/wUmfjAZSw1HLCPoBG
+	 CEAOMG57ZGU7D4oFIvxUr6Ib4ewjajDEDf0zLrf8TZTv9cvhzQX42zCatcLw7xGshawOf
+	 Z1zYXNh1Kbh1IcCaDp0G/iPFJNblw3uPjrPO5TqK5CmN8ZpNwobuUoyyylEq4QOZkNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797700224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4jb9XaUbxIKp3wzzVRVoTqfLe5I61a60bJBtzenjfDE=;
-	b=B77shfz2w5x3fU/4N8lK2mIJsYFAl6QlejldU9w8MADcAQ+EC7wO/3ELHVLKfgtEWaLg
-	 j4uBesGxoZrMa6niUBx6rnwljvO874zBCLnqw8hkpeFY/wUjSVJu95S1R0Ccpt+5hU67S
-	 9OlHDzLlUXvD24IKaG95Oj2i+jFnf8nq72Z4eOKoFeJTin+MDircqz1SFK5qo0pmsSEZx
-	 SXok/Lp8+65MKc5xCJhau0Z1GbbV7JayDfR0j6qLlFTHBfZk2sf4TlT0dO6Le27H0sfvk
-	 djWihUobPdgbI956YPqpaO3LVjtJCYlOc5X4XvwiOVJtbNywAAHwh5IWaQM5MauDMqA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ddfWH9aNGKSWj3DKGa0vr2gouiwKtvj0dgl9C2hG+5c=;
+	b=kd5LCSrGZ/mjM06geQAWTU9gmTwwdJbdf7ZTMK4KGsVZjyByj+YDMXJEld1CL08CIwV+
+	 D8OWmOFe2Qe9d23bGcmJSIZqeREDUBO6ddMkHEel5gO5OS1bxX/KUbtk6fKJBoUH6EODf
+	 tJRATY4Ncka5muad1iBl9G93dC2Jbea3Q7qGPz+LF7Vx801qYV0o/GHqMSmCSGrrGfRfP
+	 qj8M6fe+iG9gQKKL/4XY0dk8zAEJYESTMUe2p/KjjQnxEnLuSmtQgEYUQRWGA4Nn2aE3h
+	 hWgW7/xdGL04KP+6aLz5+FR4UmYsnnwW0FOoh788KRfV7/jWfHbzR81fNyZ63/F32Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+Pmh9VQ;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mEHMkZ9U;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91991606A333
-	for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 17:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91991606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED71B606A682
+	for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 17:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED71B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+Pmh9VQ
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ee2f54783bso877534f8f.3
-        for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 09:10:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mEHMkZ9U
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eeb3dfef6fso506355f8f.2
+        for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 09:10:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797700219; x=1798305019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4jb9XaUbxIKp3wzzVRVoTqfLe5I61a60bJBtzenjfDE=;
-        b=n+Pmh9VQ8d26Ts2nubyxcBa52BmLpcwXAERhUvzVnmncMHr/3vay+PKePI8Tjn58BH
-         98eoz6OTQgQFVUnGLOVuQPGAKoM2m0Pd2l353GTYZqY/LyMUYCq7yYUxkPJNZaOX/XzV
-         zpR4PWLyjUNLiOdRh9AuU+MKzGGtrJLghSlkX/ZDOTZoCuFkhME/r6GJUB3V4J4K83rh
-         ZODBFJESxGWj7YHk/NvCOkzuvJ98fFI3fs1TCt2NZ9St/QKbKA/qoaGf8jE8s/+St+ti
-         vrEfBbOA/R0XWeSxfpWseYvgpnYnnbydoR6Ig31iCLJiDOUzIuAZ3Wzsh55hZJQl0OKe
-         tE9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797700219; x=1798305019;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797700221; x=1798305021; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4jb9XaUbxIKp3wzzVRVoTqfLe5I61a60bJBtzenjfDE=;
-        b=S1Oh0H9N7oqZNxFObUI4aAon6BzkVo2tqGjWJ+cKXaAfBO1ysrzPkZI/LYLGSiAUQo
-         ufx9pJhiKL8AWNe5+l0UlexWc+3b6LOdVFFJgy0q0G8XqZyILC4jPZqk9Odg2wymFKrW
-         Vdc3V3H7CDckiu/3e79MEctDVX5bH+W8QXuezTD0+DlqBKQf3UEmcaY5Vkl/sF1hSAM4
-         fTJn5V11Q8RgJ0+ggUapVb+LAjXXgjA+YTOqNVbFj8q5liWDKGOPmwcM9aqPeoQK1oOb
-         RQmZYi5DZhCfrG6U1CvGDoBDJ7YDEMVq0GW0abPL6JSHcUtJdH6/x2apR5i+3NJuUC2M
-         cf2w==
-X-Forwarded-Encrypted: i=1; AL+hErHYpktrQBfCFQD3DvhkheoU2A/sQI8+Cli/n4NZFXCrqPYNMXurTSh8RETFU263fdOrZ5B98qchQdg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZu9AcN7BxBtDcxTeHsqjQf+AmbJuekWcotoEC8KSgYXlZNmt/
-	M570w/zW/vGL+hT00fpFPSIc0leEXkI2v5MLeUju+RKfBF3omdAh091o
-X-Gm-Gg: AZFdTZf3ZGZTTojyJWlfFhVHIA+CsTTysUE82hY3IcHS48Px6Qqrq9Fex/rUZvuslbZ
-	uBapyT66aDy3Ss6exmPn9FmrNQbOeW7H8UHLqi5y8jZHH+bwBJnWGVtg0hrkmBiCXVaBnRR3skA
-	HRWwsEaVVnj7JZOnSiB+vZabewjl4Qd6OmOHHo73bv43fLMSJfSf/m1WKUoPdu1SCycLC9RVXHU
-	Se07SZD1I+w4YY6XBIIY2obyMM1TcurMQHQVYnTbYoOaN2cT7H5oaypivyyh71Ivf7dNn3jNmEQ
-	HwgQi8FbeNWAUlqHXdzBGPILv8vEORVSfv9hKDnTzjVXnEWFSRckPyNhExO5FRE7Fel2cwNmDyn
-	jxJW8PRPoB+tEj5QTWGynY5TfHDVG0K8i0nRT9MKDKpNHEWMqH7TFWC/52zdsZyNB/tvS/ohk7O
-	b3Op9hzjopIBAfdnc/3BY5GPILw6+0+TGQk6mFo7GqfcBPDRkgLr4WtdWE7T/WskKCpkWAVs24r
-	OMadrqoZ45b2Y5PmcCpdmco/26/nOW4T9i3D7kMyV3JlGL/KIgNigxsJ3GKMwPihF0kINmMhEdY
-	dTJ0EsiCfqdHvcsvQsSf72vBvbFj7qtM/A6kxeTDlrfqE4C5AyUP5dSEDbwyJyD35I7AdFK1vYd
-	E4LDqFBziYEO+Vi6bvQ==
-X-Received: by 2002:a05:6000:604:b0:4ec:a2b6:1211 with SMTP id ffacd0b85a97d-4eee32f1c1bmr3782166f8f.18.1797700218817;
-        Sat, 19 Dec 2026 09:10:18 -0800 (PST)
+        bh=ddfWH9aNGKSWj3DKGa0vr2gouiwKtvj0dgl9C2hG+5c=;
+        b=mEHMkZ9UoUseg0xYetwu1Tj3Mkg1QsK9DPqrTjVbs9ZAiEapOd9ycM6nO1+9RcrltJ
+         7LYW/hOMLfOWUqKy0xlyZ7Po3HVn5sqdDPSPrf1LkzNyJlU4HHbB48Qt3jIZ9FFwBG8e
+         Mv0ARgMStGATazzA3COKimQ0sqWrnSQn9KM1FrXJ4t2L2AqZLjNRzy9yXTvQtoFmPPvk
+         epgJvPkMUbK9V0dgGVN4GaS5cB83QNXouwP1D2qSvrKihh36T2eEl+IJ5tq9817/Mohe
+         onHdEeJRmQAvOMl6owrf6cIWS+Gt8w2AF2Bj2VrzeRmqEB081bfe+wSwR1NcwZq+ttrr
+         b+UA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797700221; x=1798305021;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ddfWH9aNGKSWj3DKGa0vr2gouiwKtvj0dgl9C2hG+5c=;
+        b=KLXHrbdml+GelyJgQI9++hRBw0boNkqfTBT7jQyICSEC3P26oKiDZG/ZYx3T0syYqA
+         DXkyRAdDCxwEUv5++oXWRiq33C8QYy9t4j9ChQ/kVWS4IhwpfzrjL2SobpEZXxgSb3Pz
+         3lCvZsX0xEA6iTzvz/zltRA5CJitPD7CSN8eJKbpSdN3y8ULsyPdp//OnZl9bYXjDMBG
+         nMZH2VvZSqyddTlZD/2sYcj/YBkd8qhXySTiPqvvsELGBN5zJ+JEUWmYg4yM4Gxcgyp6
+         UWmzIaRszVvdyE37faQtLIMuHBovVt17tOj7CPrxTFjhg/fMRmtQLNSRddVnBwl5HfwY
+         WEHw==
+X-Forwarded-Encrypted: i=1; AL+hErGlSWSJKa1xw2WN2h/8+1GTMmIvxYNcNAalYux5Wp3NRgQD3+D6YJBw+BhgcO44nCOBdFXsEvVEnZE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHB3YeIT7in5iy4BXigZuFCjJucBRW7PjAvQp2YjKiYWuXgTK21
+	/9KhsFPeeiH4c6NWxyCDPy7gozC2oqrB9sAdFB1s5zw3jT5rG4jGl2Ap
+X-Gm-Gg: AZFdTZemuIbvHeE5ANq+kZGFMMzRveSxXHoOCIrLLim/yN/NHmYxKK7lwHBxvBenNHt
+	zt23EptLP7twUoOz/0FCa8FlGYEggtLOwX2KgLayXEEix0GdhWFI1F4/eeNTvvljS28eb5zRx2a
+	fplWqPl/TBzf4HAWRcCVt9zA4iME9q7EB28J078wx21WLT0ED0IwTEk1CM1ZkEU2lBpiyLvTPSl
+	R7tL/rrDGGZqR5d4aQ9SDZlV6iOsHGiCfNVHEZnXPU07Bf1DXK9qrZCHpxVl/jzgnBVNEaH3kEA
+	1zwHtOhmbm7qkJaIjo1B8DvQdYb4OeAA/7PqHm8TBVm0xBbxp3V940jj388RVtYBDd2mAJWHQN+
+	I2Jjbj5XDWTL2bjyAJFZZMpiBqwW7E2BYBaCaC2Loprsu0L6GGBvgLVbT2Be2frZmKYNskZe2Qb
+	N5vjOZH466XE2MeK23+qs3MUr8SblxITRH3xZtyYYFzy/UgtqMOIIGmRSNPDXPULAUwYs/4pKjK
+	CKUFzVgT/LCjGGywu91nwiEgoeRqViYRYjVxIvz9mBzF2jwOlvaYqxoXdS2jYscP9KWtXI1kTta
+	5JhUqB0FxPM87HhlkaWf80miIB4Ca5KxxqNkMxax74o6MAio2et+La3cMCKG8+mx+rSKKN/P
+X-Received: by 2002:a5d:59c2:0:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4eee4158328mr3762326f8f.31.1797700221322;
+        Sat, 19 Dec 2026 09:10:21 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm4523365f8f.22.2026.12.19.09.10.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm4523365f8f.22.2026.12.19.09.10.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:10:18 -0800 (PST)
+        Sat, 19 Dec 2026 09:10:20 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -97,10 +97,12 @@ Cc: Brian Masney <bmasney+clk@redhat.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 0/2] ARM: allwinner: t113s: Add CPU frequency scaling
-Date: Sat, 19 Dec 2026 18:10:13 +0100
-Message-ID: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH v2 1/2] clk: sunxi-ng: d1: reparent CPUX during PLL changes
+Date: Sat, 19 Dec 2026 18:10:14 +0100
+Message-ID: <20261219171015.1332043-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
+References: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -112,37 +114,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The T113-S3 dtsi has CPU cooling maps but no OPP table, so cpufreq
-does not run. This series adds the OPP table.
+The cpux clock of the T113 Cortex-A7 cores runs from PLL_CPUX, but
+nothing moves it off the PLL while the PLL changes rate. Only the
+RISC-V clock of the D1 has a mux notifier.
 
-The first patch is new in v2. The D1 CCU driver has no notifiers for
-the Cortex-A7 cpux clock: cpufreq would change PLL_CPUX while the
-CPUs run from it. The patch moves cpux to PLL_PERI(1X) during the
-change and waits for the PLL to lock again, as the T113 user manual
-asks. The OPP table must not be applied without it.
+The T113 user manual (3.3.4.1, "Configuring the Frequency of
+PLL_CPUX") gives these steps to change PLL_CPUX:
+1. Switch the CPU clock to PLL_PERI(1X).
+2. Change N and P.
+3. Write the Lock Enable bit (29) to 0, then to 1.
+4. Wait for the Lock bit (28).
+5. Switch the CPU clock back to PLL_CPUX.
 
-Changes in v2:
-- New patch "clk: sunxi-ng: d1: reparent CPUX during PLL changes".
-  The Sashiko review of v1 found the missing notifiers.
-- "ARM: dts: allwinner: t113s: Add CPU OPP table" is unchanged.
+Add the same notifiers as the other sunxi-ng drivers:
+- a PLL notifier that re-locks PLL_CPUX after a rate change.
+- a mux notifier that moves cpux to PLL_PERI(1X) during the change.
 
-Both patches were tested together on a T113-S3 board at a fixed
-0.9 V: 1 hour with the maximum frequency changed at random every
-5 to 55 ms between the five OPPs (30020 changes), with md5sum and
-gzip checksum loops on both cores. No errors.
+Register the PLL notifier first, so the CPUs only go back to a locked
+PLL, as done for the H616 in commit 0ec5e7572ddc ("clk: sunxi-ng: h616:
+register CPU PLL notifier before mux notifier").
 
-Link to v1: https://lore.kernel.org/all/20261218194924.2943690-1-angelo.compagnucci@gmail.com/
+No device tree has a CPU OPP table for the T113 yet, so cpufreq never
+changes PLL_CPUX today. This is needed before one is added.
 
-Angelo Compagnucci (2):
-  clk: sunxi-ng: d1: reparent CPUX during PLL changes
-  ARM: dts: allwinner: t113s: Add CPU OPP table
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ drivers/clk/sunxi-ng/ccu-sun20i-d1.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
- arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
- drivers/clk/sunxi-ng/ccu-sun20i-d1.c         | 23 +++++++++++-
- 2 files changed, 59 insertions(+), 1 deletion(-)
-
-
-base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
+diff --git a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c b/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
+index e83d4fd40240f..a69eaaba6c3b2 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
++++ b/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
+@@ -1342,6 +1342,19 @@ static struct ccu_mux_nb sun20i_d1_riscv_nb = {
+ 	.bypass_index   = 4, /* index of pll-periph0 */
+ };
+ 
++static struct ccu_mux_nb sun20i_d1_cpux_nb = {
++	.common		= &cpux_clk.common,
++	.cm		= &cpux_clk.mux,
++	.delay_us	= 1, /* manual doesn't really say */
++	.bypass_index	= 4, /* PLL_PERI(1X), as recommended by manual */
++};
++
++static struct ccu_pll_nb sun20i_d1_pll_cpux_nb = {
++	.common		= &pll_cpux_clk.common,
++	.enable		= BIT(29), /* LOCK_ENABLE */
++	.lock		= BIT(28),
++};
++
+ static int sun20i_d1_ccu_probe(struct platform_device *pdev)
+ {
+ 	void __iomem *reg;
+@@ -1389,7 +1402,15 @@ static int sun20i_d1_ccu_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	/* Reparent CPU during PLL CPUX rate changes */
++	/*
++	 * Re-lock PLL CPUX after any rate changes. Must be registered before
++	 * the mux notifiers, so the CPUs go back to a locked PLL.
++	 */
++	ccu_pll_notifier_register(&sun20i_d1_pll_cpux_nb);
++
++	/* Reparent the CPUs during PLL CPUX rate changes */
++	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
++				  &sun20i_d1_cpux_nb);
+ 	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
+ 				  &sun20i_d1_riscv_nb);
+ 
 -- 
 2.53.0
 
