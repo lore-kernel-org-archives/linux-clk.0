@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797678126;
-	b=aP3JApeRGy+uhLjNMNH2ksHUiZoD6r0iXbYAQxPvlZQhtTEadyVZvuG6e+vuBqd59+4k
-	 3PecApwXk5z6jt9BqHxTbQrcknDlkOz2L4XPpRAu6UeOv6lxsQVUMND3ttOi1v7iJzlr9
-	 yju8JNh2gMjFv+AjWA8OHaOPoHil3X27vzgni/5CXbmRPzPKnCTWiHuZYjfC9k7I1+IPY
-	 PaKHnDHijwAT7NulxraUE3jnDPEJAI4G5Ixt1zH9jginyOxUdFNhgjPlBWHtfx6NKmn6P
-	 S6rpy3AQycveKeWgyWUu+LG1IejS0hT0aWeEtA6x8Ta/m2UczNad1myFF7qSus1q86g==
+	t=1797678127;
+	b=OjfYR3TUCBqcj+C16wEkr9qvaAQ1DH9hMVv5xmj7eSIQB5ULmCCRNuMezFc0FUGky7Ue
+	 g/KISELxN+lWXhz/hJfGpTN1CNMn2PTnFdjLZre3DsYTF/tccjL43XDUMJ4VZDS/V8v2d
+	 +xqvpTA/ZOzI0P/x99S2dkPE4MzkqReFI0UeTD3l1GhBQGz1YpYK8LampoZWcilsTuvbV
+	 NAtnttjx6+Uyh+H2XLHVM2gn6+T22XSIPnV7mmapGXZsuNJCKom5PaKukT3wTJlPHbXnO
+	 vlAfNPAwhHzCzDEQzH2A4AwpPP+tMjXi3AevdBPSMkN61iwi1J+vn3LWcEPYZJcSBZg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678126;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=6LuLRb9YJeq+Sz2uGLsLrRwWZXVySuM+R1S4MLrcgC8=;
-	b=p+VntLHIw+VnIPutymDDidHaOHmPqB7xlFwSAgzg03SCK3TVly0v79uwswEr09+oRlUm
-	 shzAAPy8sgv6VQPoiLPERn6XaZRUyh4W6Z9SeWCEtKI9HaLkvghGr3qAriRUbdzmwOjFX
-	 HiBBR1mzpLZXPVMDWvwZWxKSWs03pzaBhnGjfj6RnWu4QDsMeC37eQophBDoUc71srWz4
-	 B8zTUzeiWtoufiUhp1pPik4WyPF+sHT1NcUkM33/bqjJaOXJThW7B6zc9RxEdiOxInsnT
-	 RG3pD93dwy7SYENdhZGRr2iS8JQ6ngdwTjFJpWmBJYJDh62mHBLjp5Ji9qd34VW6zkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678127;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nbfU/QaZRIMFil6EJfrqEr7V2WuKdFVznfH0qEWicBg=;
+	b=pvvTkxyPASlVjegU8YbFp/1+D+WRghLLOeYpkzY2Yjv4vwz17tjObfBN1k0W8cD5vajX
+	 C/P521eWogZiryTRqzviiAp20g7umYkTQEBGoVo7+jMZ3R5JEfmEMGER8nj8Viwj/jNK8
+	 phpHJyMiUoVLC2/uNLS+ucoaUEktxNNxJ3U7ZQ+sPDVOxGhcODUoWtbL3cW5xhm+vJSbu
+	 Dp0Eqbf0YCcfp1dF2l/0ZFaa1gcRmqz78mwScG5wyEfzMRyrqgiwY8cmapXBWeoduUh74
+	 /x3y8nCrVzLqbuegB66jsoqJDIkfuOYyTdXCURqQtuUHjr5nDy18yc6iBXw8tal7ZNg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIHbAy5F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj7w7NHY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2659606A32F;
-	Sat, 19 Dec 2026 11:02:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFB9606A33F;
+	Sat, 19 Dec 2026 11:02:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIHbAy5F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj7w7NHY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797678126;
-	b=qpyT6/+TWaKT6qIZqhZZ7jGgCR6uf589nu23JmtZhnHRe5cWNMGv0Wv0KjAngKU6STdf
-	 SlrL58/6XChN2gSDSjEV652ZfhOnl8bacJH45h21r944+531PPiKWWU312Cw+nQpPRlMM
-	 QU2Dd7T2iCJdJiVZfarDv3sDDLy31y+MTQpFIIXbuKDkQD9Zpvq7enSTHvAU/DidvohFY
-	 WQdoHUVl3CMvPJPlQ15Zx6TxYuLOnfFuiDqRzxnSFxOG8Gk7INF4Q/jjzYLwq/WpBBjqF
-	 EER9ZzIQJNQvelffqALT2RuDQNsGZbKnAsD3VWDcQEyXa+eegf6BHRd2sR/Tz26uctw==
+	t=1797678127;
+	b=E3yxhJY3wHIlPzNQhhOMsUGrh1tqzqdd8HQDLZYJrbdpGZLuTvaWNiMv4Mr4zks/zsr4
+	 zPisXR5XW37iiGQrlu5Sw7KuC3xfXAdTQ8qCRmrZUN5M96GVjojOpjncc1FPUcSm8IMi/
+	 C7gVfARvA1BtUfw6xJDAJ40Bspk3SkVPKSipcM+19DUNO4K+OLg/38UCh3iVejNpXlieK
+	 2NiewH3wZHJwEgn8vmvkZ+qAfDhpoyIPiC+7hPT8RxzmJMVgWLvuQ3nY0qV8X+88J3CHD
+	 kc+HMTHfG+kwPQlU1mB1RRvhVysQxAnRZDmg3rjrQndRk1PvlGHjK+74EnUNg/hRdfw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797678126;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=6LuLRb9YJeq+Sz2uGLsLrRwWZXVySuM+R1S4MLrcgC8=;
-	b=t5dGqW/9wejpC9lTtDz34BzRjdbR9TXzlBhDUn6E3K2dg1gp8bOhS1VKusJ90wLtsNqW
-	 6kfu3iwGMuj4Mr8ENENp4jHWK19LmX2sGZzippHcFV7hSZHPcM1p9h0RKrYcNeDwd16h3
-	 OOmuEs3wwYGlcsYYxLTRMFBlTbkpKfkBvxSsVQokOexiqAK9qwoEw1fJHnp2tPB9Pn1Gr
-	 eRJ6Zy87hef3n5994HgmtIdI9/zDmqBOwvM0deDQDFLtyjJvmYZ+iB4+PhTLp8ZdFuj3o
-	 5/mMxkyEV1ur0gio6CYRh0d1yQS9f8SNuYrxc6dLYeFF+Ox4THiegOdkMRzgb4JHpig==
+	c=relaxed/relaxed; t=1797678127;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nbfU/QaZRIMFil6EJfrqEr7V2WuKdFVznfH0qEWicBg=;
+	b=ZFc3penFGSiM5J7I+GlYdeR+8VJZDdnpFgMVdqTRvgtQWic0Qa7YBYBGGJ/J3p/BrJkJ
+	 21MXr/byx8hWrcfWNtDy1lTwfYLF4zmzqS9zscHcQ9IJ/qxqoCf1+z54ocfKqlPODedRj
+	 WSA99bMF0yKi//oFUNhoVbnMh+K3O0wJSxbX9Lb7CKU2lzZAOyBf4s7pcB5+GURpii7Rz
+	 /FzbCkpqMpmXpq20KVw9RY9ZDE7yBXw8hvh0EJ+oS3ZdZ6EvB8rOwFBDFd2JrvvSxDOBw
+	 N7Wgh/gDid7TVCFPVT86/xBFFvqN7UUSoqV3nC6Zw3MaKFglRSaPxahSpcLvDLSBEIQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F1A9B1F000D9;
-	Sat, 19 Dec 2026 11:02:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5E8651F000DB;
+	Sat, 19 Dec 2026 11:02:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797678126;
-	bh=6LuLRb9YJeq+Sz2uGLsLrRwWZXVySuM+R1S4MLrcgC8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GIHbAy5Fqc0fZGMv8Fxi63pzOkbUqCiM2mrkQeb6uOX+B5xCKkxk3vml2pMzwEES5
-	 0v30HfPFj5uIxOrGUbVwTrqPxJCY4j8VEl47zSiCZ65u/MyBQp5G/MM3+7EzXc7ceR
-	 kvXXb4azukeLLaVFrhH4vjJmKq6Kgch+2Rjx+3qKeCV4nnMlI3bMi4R+n8T/f676uU
-	 psFhm45V1qlLpU4w5+TC3ZVRjybHkxsxLyjWBUoBmddswBJWqoCYbiDe2ETcgg4d0T
-	 0t27GITeL8faQ2bdjGNXldJKUel6BA1/vahReY3CpMBy9nvwIWrQ95rlPLbOQ7x16T
-	 79Hmy2GhqCCgw==
+	s=k20260515; t=1797678127;
+	bh=nbfU/QaZRIMFil6EJfrqEr7V2WuKdFVznfH0qEWicBg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Oj7w7NHYP+FmG733mVKba2RkyIYNUsX7MfAL1u/hiL530RCiiShHy2QbbM7jSEsOD
+	 G/QJWvqErkht8zlc+7U4+9Ir1kATWDrwHjFfqlKqsh3pas/y+eErUQZRUng219MVna
+	 57SeAJh6zw11UR+hlYxRKnbWtTVMjO0UoMU/79pyFbfPp4Dg8f1N8wrrP1W1HS7qgG
+	 mdO9WSuD5VGQhk6c1T67qSRFbwHt4EWvlppx1Wdub/l39LjZihqI9DEVkayqOuyJfj
+	 SMWa6oR4aA744rzCoBUm5cVhsxb0Pql4FTU1Xy62FJ1MVbdoBgljSCJT3UstuGyZNd
+	 GMCRMZisqyNzg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70FA35582E;
+	by lkml.kernel.org (Postfix) with ESMTP id DEB8955836;
 	Sat, 19 Dec 2026 11:02:05 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Subject: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
-Date: Sat, 19 Dec 2026 11:02:04 +0000
-Message-Id: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
+Date: Sat, 19 Dec 2026 11:02:06 +0000
+Subject: [PATCH 2/2] clk: meson: s4: Add SC2 support
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACxkJmsC/y2MQQrCMBBFr1Jm7YCJJUGvIi6S6cSOSpRMlULp3
- U2qy/d5/y2gXIQVTt0ChT+i8swVzK4DGkO+MspQGezeOmPNEZUs0uOOdCDjhuScTx6q/SqcZN5
- K58uP9R1vTFO7NyMGZYwlZBrb1EKxx8zzhP+6h3X9AkoKiqCSAAAA
-X-Change-ID: 20261219-sc2-clk-c3c16df667f7
+Message-Id: <20261219-sc2-clk-v1-2-89127d2e7feb@gmail.com>
+References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
+In-Reply-To: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
  Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
@@ -100,53 +97,319 @@ Cc: Kevin Hilman <khilman@baylibre.com>,
  linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678126; l=1478;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678126; l=12102;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=qDgUqLZY63hRiMpBXr86Z/oxTveOFFjsTi/E48sxVl4=;
- b=AM1mKR8IQJmDoa0s8SaNiaJZRM8N2llSTekEDLnpKqQ2x/6SNJCFX1GK6EnrABXNt1pWOGOSE
- sWN3ZzVb+jkC5EC5ywnkoN8rv14YRm8OtNOneyxcCm5waV6ltDY+htp
+ bh=eQyX9R5Azzlup0m4piKGMi2HEBXUVocaxSMZDPiTF1o=;
+ b=WJpxNzj3sQ4KP4ux0Upje8MfVsyyDnHDne2HaSMqeuJZb3+2u3QDoLvCqigu7fDGBp8o7Rx0N
+ 75DcP9ho/yjB8AJnfNlirTgQrhex08uYyie6UIg3eh+VC8HWplRZ97X
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
  auth_id=1898
 X-Original-From: Mayank Raut <msingh2127@gmail.com>
 Reply-To: msingh2127@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Amlogic SC2 (S905X4) shares the S4 clock register layout, but the
-Amlogic 5.4 vendor register map for SC2 lacks CLKCTRL_DEMOD_CLK_CTRL
-(0x200). Both the demodulator core and the external ADC clock use
-this register on S4.
+From: Mayank Raut <msingh2127@gmail.com>
 
-Reuse the S4 PLL provider and clock IDs. A separate SC2 peripheral
-clock table omits both clock paths and the demodulator bus gate while
-preserving the IDs of the remaining clocks.
+Reuse the S4 PLL and peripheral clock definitions and IDs for SC2.
+The SC2 register map in the Amlogic 5.4 vendor kernel lacks
+CLKCTRL_DEMOD_CLK_CTRL (0x200). Both the demodulator core and the
+external ADC clock use this register, so omit both clock paths and
+the demodulator bus gate from the SC2 provider.
 
-These two patches apply independently of the other SC2 series.
+Keep the IDs of the remaining clocks unchanged, including those
+following the unused CLKID_DEMOD slot.
 
-Testing: Booted next-20261217 with the combined SC2 and thermal patches
-on a Jio JMSC200A (S905X4) into Debian 13.
-eMMC ran at 50 MHz and SDIO enumerated in SDR104 mode. The clock
-list contained neither demodulator nor ADC external clocks.
-
-Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-builds, hardware tests and drafting these notes.
-
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 ---
-Mayank Raut (2):
-      dt-bindings: clock: amlogic: Add SC2 PLL and peripherals clock controllers
-      clk: meson: s4: Add SC2 support
+ drivers/clk/meson/s4-peripherals.c | 243 +++++++++++++++++++++++++++++++++++++
+ drivers/clk/meson/s4-pll.c         |   4 +
+ 2 files changed, 247 insertions(+)
 
- .../clock/amlogic,s4-peripherals-clkc.yaml         |   4 +-
- .../bindings/clock/amlogic,s4-pll-clkc.yaml        |   4 +-
- drivers/clk/meson/s4-peripherals.c                 | 243 +++++++++++++++++++++
- drivers/clk/meson/s4-pll.c                         |   4 +
- 4 files changed, 253 insertions(+), 2 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261219-sc2-clk-c3c16df667f7
+diff --git a/drivers/clk/meson/s4-peripherals.c b/drivers/clk/meson/s4-peripherals.c
+index 0d275628e78f..da460386e0e1 100644
+--- a/drivers/clk/meson/s4-peripherals.c
++++ b/drivers/clk/meson/s4-peripherals.c
+@@ -3238,6 +3238,238 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
+ 	[CLKID_ADC_EXTCLK_IN]		= &s4_adc_extclk_in.hw,
+ };
+ 
++/* SC2 lacks the demodulator gate and CLKCTRL_DEMOD_CLK_CTRL. */
++static struct clk_hw *sc2_peripherals_hw_clks[] = {
++	[CLKID_RTC_32K_CLKIN]		= &s4_rtc_32k_by_oscin_clkin.hw,
++	[CLKID_RTC_32K_DIV]		= &s4_rtc_32k_by_oscin_div.hw,
++	[CLKID_RTC_32K_SEL]		= &s4_rtc_32k_by_oscin_sel.hw,
++	[CLKID_RTC_32K_XATL]		= &s4_rtc_32k_by_oscin.hw,
++	[CLKID_RTC]			= &s4_rtc_clk.hw,
++	[CLKID_SYS_CLK_B_SEL]		= &s4_sysclk_b_sel.hw,
++	[CLKID_SYS_CLK_B_DIV]		= &s4_sysclk_b_div.hw,
++	[CLKID_SYS_CLK_B]		= &s4_sysclk_b.hw,
++	[CLKID_SYS_CLK_A_SEL]		= &s4_sysclk_a_sel.hw,
++	[CLKID_SYS_CLK_A_DIV]		= &s4_sysclk_a_div.hw,
++	[CLKID_SYS_CLK_A]		= &s4_sysclk_a.hw,
++	[CLKID_SYS]			= &s4_sys_clk.hw,
++	[CLKID_CECA_32K_CLKIN]		= &s4_ceca_32k_clkin.hw,
++	[CLKID_CECA_32K_DIV]		= &s4_ceca_32k_div.hw,
++	[CLKID_CECA_32K_SEL_PRE]	= &s4_ceca_32k_sel_pre.hw,
++	[CLKID_CECA_32K_SEL]		= &s4_ceca_32k_sel.hw,
++	[CLKID_CECA_32K_CLKOUT]		= &s4_ceca_32k_clkout.hw,
++	[CLKID_CECB_32K_CLKIN]		= &s4_cecb_32k_clkin.hw,
++	[CLKID_CECB_32K_DIV]		= &s4_cecb_32k_div.hw,
++	[CLKID_CECB_32K_SEL_PRE]	= &s4_cecb_32k_sel_pre.hw,
++	[CLKID_CECB_32K_SEL]		= &s4_cecb_32k_sel.hw,
++	[CLKID_CECB_32K_CLKOUT]		= &s4_cecb_32k_clkout.hw,
++	[CLKID_SC_CLK_SEL]		= &s4_sc_clk_sel.hw,
++	[CLKID_SC_CLK_DIV]		= &s4_sc_clk_div.hw,
++	[CLKID_SC]			= &s4_sc_clk.hw,
++	[CLKID_12_24M]			= &s4_12_24M.hw,
++	[CLKID_12M_CLK_DIV]		= &s4_12M_div.hw,
++	[CLKID_12_24M_CLK_SEL]		= &s4_12_24M_sel.hw,
++	[CLKID_VID_PLL_DIV]		= &s4_vid_pll_div.hw,
++	[CLKID_VID_PLL_SEL]		= &s4_vid_pll_sel.hw,
++	[CLKID_VID_PLL]			= &s4_vid_pll.hw,
++	[CLKID_VCLK_SEL]		= &s4_vclk_sel.hw,
++	[CLKID_VCLK2_SEL]		= &s4_vclk2_sel.hw,
++	[CLKID_VCLK_INPUT]		= &s4_vclk_input.hw,
++	[CLKID_VCLK2_INPUT]		= &s4_vclk2_input.hw,
++	[CLKID_VCLK_DIV]		= &s4_vclk_div.hw,
++	[CLKID_VCLK2_DIV]		= &s4_vclk2_div.hw,
++	[CLKID_VCLK]			= &s4_vclk.hw,
++	[CLKID_VCLK2]			= &s4_vclk2.hw,
++	[CLKID_VCLK_DIV1]		= &s4_vclk_div1.hw,
++	[CLKID_VCLK_DIV2_EN]		= &s4_vclk_div2_en.hw,
++	[CLKID_VCLK_DIV4_EN]		= &s4_vclk_div4_en.hw,
++	[CLKID_VCLK_DIV6_EN]		= &s4_vclk_div6_en.hw,
++	[CLKID_VCLK_DIV12_EN]		= &s4_vclk_div12_en.hw,
++	[CLKID_VCLK2_DIV1]		= &s4_vclk2_div1.hw,
++	[CLKID_VCLK2_DIV2_EN]		= &s4_vclk2_div2_en.hw,
++	[CLKID_VCLK2_DIV4_EN]		= &s4_vclk2_div4_en.hw,
++	[CLKID_VCLK2_DIV6_EN]		= &s4_vclk2_div6_en.hw,
++	[CLKID_VCLK2_DIV12_EN]		= &s4_vclk2_div12_en.hw,
++	[CLKID_VCLK_DIV2]		= &s4_vclk_div2.hw,
++	[CLKID_VCLK_DIV4]		= &s4_vclk_div4.hw,
++	[CLKID_VCLK_DIV6]		= &s4_vclk_div6.hw,
++	[CLKID_VCLK_DIV12]		= &s4_vclk_div12.hw,
++	[CLKID_VCLK2_DIV2]		= &s4_vclk2_div2.hw,
++	[CLKID_VCLK2_DIV4]		= &s4_vclk2_div4.hw,
++	[CLKID_VCLK2_DIV6]		= &s4_vclk2_div6.hw,
++	[CLKID_VCLK2_DIV12]		= &s4_vclk2_div12.hw,
++	[CLKID_CTS_ENCI_SEL]		= &s4_cts_enci_sel.hw,
++	[CLKID_CTS_ENCP_SEL]		= &s4_cts_encp_sel.hw,
++	[CLKID_CTS_VDAC_SEL]		= &s4_cts_vdac_sel.hw,
++	[CLKID_HDMI_TX_SEL]		= &s4_hdmi_tx_sel.hw,
++	[CLKID_CTS_ENCI]		= &s4_cts_enci.hw,
++	[CLKID_CTS_ENCP]		= &s4_cts_encp.hw,
++	[CLKID_CTS_VDAC]		= &s4_cts_vdac.hw,
++	[CLKID_HDMI_TX]			= &s4_hdmi_tx.hw,
++	[CLKID_HDMI_SEL]		= &s4_hdmi_sel.hw,
++	[CLKID_HDMI_DIV]		= &s4_hdmi_div.hw,
++	[CLKID_HDMI]			= &s4_hdmi.hw,
++	[CLKID_TS_CLK_DIV]		= &s4_ts_clk_div.hw,
++	[CLKID_TS]			= &s4_ts_clk.hw,
++	[CLKID_MALI_0_SEL]		= &s4_mali_0_sel.hw,
++	[CLKID_MALI_0_DIV]		= &s4_mali_0_div.hw,
++	[CLKID_MALI_0]			= &s4_mali_0.hw,
++	[CLKID_MALI_1_SEL]		= &s4_mali_1_sel.hw,
++	[CLKID_MALI_1_DIV]		= &s4_mali_1_div.hw,
++	[CLKID_MALI_1]			= &s4_mali_1.hw,
++	[CLKID_MALI_SEL]		= &s4_mali_sel.hw,
++	[CLKID_VDEC_P0_SEL]		= &s4_vdec_p0_sel.hw,
++	[CLKID_VDEC_P0_DIV]		= &s4_vdec_p0_div.hw,
++	[CLKID_VDEC_P0]			= &s4_vdec_p0.hw,
++	[CLKID_VDEC_P1_SEL]		= &s4_vdec_p1_sel.hw,
++	[CLKID_VDEC_P1_DIV]		= &s4_vdec_p1_div.hw,
++	[CLKID_VDEC_P1]			= &s4_vdec_p1.hw,
++	[CLKID_VDEC_SEL]		= &s4_vdec_sel.hw,
++	[CLKID_HEVCF_P0_SEL]		= &s4_hevcf_p0_sel.hw,
++	[CLKID_HEVCF_P0_DIV]		= &s4_hevcf_p0_div.hw,
++	[CLKID_HEVCF_P0]		= &s4_hevcf_p0.hw,
++	[CLKID_HEVCF_P1_SEL]		= &s4_hevcf_p1_sel.hw,
++	[CLKID_HEVCF_P1_DIV]		= &s4_hevcf_p1_div.hw,
++	[CLKID_HEVCF_P1]		= &s4_hevcf_p1.hw,
++	[CLKID_HEVCF_SEL]		= &s4_hevcf_sel.hw,
++	[CLKID_VPU_0_SEL]		= &s4_vpu_0_sel.hw,
++	[CLKID_VPU_0_DIV]		= &s4_vpu_0_div.hw,
++	[CLKID_VPU_0]			= &s4_vpu_0.hw,
++	[CLKID_VPU_1_SEL]		= &s4_vpu_1_sel.hw,
++	[CLKID_VPU_1_DIV]		= &s4_vpu_1_div.hw,
++	[CLKID_VPU_1]			= &s4_vpu_1.hw,
++	[CLKID_VPU]			= &s4_vpu.hw,
++	[CLKID_VPU_CLKB_TMP_SEL]	= &s4_vpu_clkb_tmp_sel.hw,
++	[CLKID_VPU_CLKB_TMP_DIV]	= &s4_vpu_clkb_tmp_div.hw,
++	[CLKID_VPU_CLKB_TMP]		= &s4_vpu_clkb_tmp.hw,
++	[CLKID_VPU_CLKB_DIV]		= &s4_vpu_clkb_div.hw,
++	[CLKID_VPU_CLKB]		= &s4_vpu_clkb.hw,
++	[CLKID_VPU_CLKC_P0_SEL]		= &s4_vpu_clkc_p0_sel.hw,
++	[CLKID_VPU_CLKC_P0_DIV]		= &s4_vpu_clkc_p0_div.hw,
++	[CLKID_VPU_CLKC_P0]		= &s4_vpu_clkc_p0.hw,
++	[CLKID_VPU_CLKC_P1_SEL]		= &s4_vpu_clkc_p1_sel.hw,
++	[CLKID_VPU_CLKC_P1_DIV]		= &s4_vpu_clkc_p1_div.hw,
++	[CLKID_VPU_CLKC_P1]		= &s4_vpu_clkc_p1.hw,
++	[CLKID_VPU_CLKC_SEL]		= &s4_vpu_clkc_sel.hw,
++	[CLKID_VAPB_0_SEL]		= &s4_vapb_0_sel.hw,
++	[CLKID_VAPB_0_DIV]		= &s4_vapb_0_div.hw,
++	[CLKID_VAPB_0]			= &s4_vapb_0.hw,
++	[CLKID_VAPB_1_SEL]		= &s4_vapb_1_sel.hw,
++	[CLKID_VAPB_1_DIV]		= &s4_vapb_1_div.hw,
++	[CLKID_VAPB_1]			= &s4_vapb_1.hw,
++	[CLKID_VAPB]			= &s4_vapb.hw,
++	[CLKID_GE2D]			= &s4_ge2d.hw,
++	[CLKID_VDIN_MEAS_SEL]		= &s4_vdin_meas_sel.hw,
++	[CLKID_VDIN_MEAS_DIV]		= &s4_vdin_meas_div.hw,
++	[CLKID_VDIN_MEAS]		= &s4_vdin_meas.hw,
++	[CLKID_SD_EMMC_C_CLK_SEL]	= &s4_sd_emmc_c_clk0_sel.hw,
++	[CLKID_SD_EMMC_C_CLK_DIV]	= &s4_sd_emmc_c_clk0_div.hw,
++	[CLKID_SD_EMMC_C]		= &s4_sd_emmc_c_clk0.hw,
++	[CLKID_SD_EMMC_A_CLK_SEL]	= &s4_sd_emmc_a_clk0_sel.hw,
++	[CLKID_SD_EMMC_A_CLK_DIV]	= &s4_sd_emmc_a_clk0_div.hw,
++	[CLKID_SD_EMMC_A]		= &s4_sd_emmc_a_clk0.hw,
++	[CLKID_SD_EMMC_B_CLK_SEL]	= &s4_sd_emmc_b_clk0_sel.hw,
++	[CLKID_SD_EMMC_B_CLK_DIV]	= &s4_sd_emmc_b_clk0_div.hw,
++	[CLKID_SD_EMMC_B]		= &s4_sd_emmc_b_clk0.hw,
++	[CLKID_SPICC0_SEL]		= &s4_spicc0_sel.hw,
++	[CLKID_SPICC0_DIV]		= &s4_spicc0_div.hw,
++	[CLKID_SPICC0_EN]		= &s4_spicc0_en.hw,
++	[CLKID_PWM_A_SEL]		= &s4_pwm_a_sel.hw,
++	[CLKID_PWM_A_DIV]		= &s4_pwm_a_div.hw,
++	[CLKID_PWM_A]			= &s4_pwm_a.hw,
++	[CLKID_PWM_B_SEL]		= &s4_pwm_b_sel.hw,
++	[CLKID_PWM_B_DIV]		= &s4_pwm_b_div.hw,
++	[CLKID_PWM_B]			= &s4_pwm_b.hw,
++	[CLKID_PWM_C_SEL]		= &s4_pwm_c_sel.hw,
++	[CLKID_PWM_C_DIV]		= &s4_pwm_c_div.hw,
++	[CLKID_PWM_C]			= &s4_pwm_c.hw,
++	[CLKID_PWM_D_SEL]		= &s4_pwm_d_sel.hw,
++	[CLKID_PWM_D_DIV]		= &s4_pwm_d_div.hw,
++	[CLKID_PWM_D]			= &s4_pwm_d.hw,
++	[CLKID_PWM_E_SEL]		= &s4_pwm_e_sel.hw,
++	[CLKID_PWM_E_DIV]		= &s4_pwm_e_div.hw,
++	[CLKID_PWM_E]			= &s4_pwm_e.hw,
++	[CLKID_PWM_F_SEL]		= &s4_pwm_f_sel.hw,
++	[CLKID_PWM_F_DIV]		= &s4_pwm_f_div.hw,
++	[CLKID_PWM_F]			= &s4_pwm_f.hw,
++	[CLKID_PWM_G_SEL]		= &s4_pwm_g_sel.hw,
++	[CLKID_PWM_G_DIV]		= &s4_pwm_g_div.hw,
++	[CLKID_PWM_G]			= &s4_pwm_g.hw,
++	[CLKID_PWM_H_SEL]		= &s4_pwm_h_sel.hw,
++	[CLKID_PWM_H_DIV]		= &s4_pwm_h_div.hw,
++	[CLKID_PWM_H]			= &s4_pwm_h.hw,
++	[CLKID_PWM_I_SEL]		= &s4_pwm_i_sel.hw,
++	[CLKID_PWM_I_DIV]		= &s4_pwm_i_div.hw,
++	[CLKID_PWM_I]			= &s4_pwm_i.hw,
++	[CLKID_PWM_J_SEL]		= &s4_pwm_j_sel.hw,
++	[CLKID_PWM_J_DIV]		= &s4_pwm_j_div.hw,
++	[CLKID_PWM_J]			= &s4_pwm_j.hw,
++	[CLKID_SARADC_SEL]		= &s4_saradc_sel.hw,
++	[CLKID_SARADC_DIV]		= &s4_saradc_div.hw,
++	[CLKID_SARADC]			= &s4_saradc.hw,
++	[CLKID_GEN_SEL]			= &s4_gen_clk_sel.hw,
++	[CLKID_GEN_DIV]			= &s4_gen_clk_div.hw,
++	[CLKID_GEN]			= &s4_gen_clk.hw,
++	[CLKID_DDR]			= &s4_ddr.hw,
++	[CLKID_DOS]			= &s4_dos.hw,
++	[CLKID_ETHPHY]			= &s4_ethphy.hw,
++	[CLKID_MALI]			= &s4_mali.hw,
++	[CLKID_AOCPU]			= &s4_aocpu.hw,
++	[CLKID_AUCPU]			= &s4_aucpu.hw,
++	[CLKID_CEC]			= &s4_cec.hw,
++	[CLKID_SDEMMC_A]		= &s4_sdemmca.hw,
++	[CLKID_SDEMMC_B]		= &s4_sdemmcb.hw,
++	[CLKID_NAND]			= &s4_nand.hw,
++	[CLKID_SMARTCARD]		= &s4_smartcard.hw,
++	[CLKID_ACODEC]			= &s4_acodec.hw,
++	[CLKID_SPIFC]			= &s4_spifc.hw,
++	[CLKID_MSR]			= &s4_msr_clk.hw,
++	[CLKID_IR_CTRL]			= &s4_ir_ctrl.hw,
++	[CLKID_AUDIO]			= &s4_audio.hw,
++	[CLKID_ETH]			= &s4_eth.hw,
++	[CLKID_UART_A]			= &s4_uart_a.hw,
++	[CLKID_UART_B]			= &s4_uart_b.hw,
++	[CLKID_UART_C]			= &s4_uart_c.hw,
++	[CLKID_UART_D]			= &s4_uart_d.hw,
++	[CLKID_UART_E]			= &s4_uart_e.hw,
++	[CLKID_AIFIFO]			= &s4_aififo.hw,
++	[CLKID_TS_DDR]			= &s4_ts_ddr.hw,
++	[CLKID_TS_PLL]			= &s4_ts_pll.hw,
++	[CLKID_G2D]			= &s4_g2d.hw,
++	[CLKID_SPICC0]			= &s4_spicc0.hw,
++	[CLKID_USB]			= &s4_usb.hw,
++	[CLKID_I2C_M_A]			= &s4_i2c_m_a.hw,
++	[CLKID_I2C_M_B]			= &s4_i2c_m_b.hw,
++	[CLKID_I2C_M_C]			= &s4_i2c_m_c.hw,
++	[CLKID_I2C_M_D]			= &s4_i2c_m_d.hw,
++	[CLKID_I2C_M_E]			= &s4_i2c_m_e.hw,
++	[CLKID_HDMITX_APB]		= &s4_hdmitx_apb.hw,
++	[CLKID_I2C_S_A]			= &s4_i2c_s_a.hw,
++	[CLKID_USB1_TO_DDR]		= &s4_usb1_to_ddr.hw,
++	[CLKID_HDCP22]			= &s4_hdcp22.hw,
++	[CLKID_MMC_APB]			= &s4_mmc_apb.hw,
++	[CLKID_RSA]			= &s4_rsa.hw,
++	[CLKID_CPU_DEBUG]		= &s4_cpu_debug.hw,
++	[CLKID_VPU_INTR]		= &s4_vpu_intr.hw,
++	[CLKID_SAR_ADC]			= &s4_sar_adc.hw,
++	[CLKID_GIC]			= &s4_gic.hw,
++	[CLKID_PWM_AB]			= &s4_pwm_ab.hw,
++	[CLKID_PWM_CD]			= &s4_pwm_cd.hw,
++	[CLKID_PWM_EF]			= &s4_pwm_ef.hw,
++	[CLKID_PWM_GH]			= &s4_pwm_gh.hw,
++	[CLKID_PWM_IJ]			= &s4_pwm_ij.hw,
++	[CLKID_HDCP22_ESMCLK_SEL]	= &s4_hdcp22_esmclk_sel.hw,
++	[CLKID_HDCP22_ESMCLK_DIV]	= &s4_hdcp22_esmclk_div.hw,
++	[CLKID_HDCP22_ESMCLK]		= &s4_hdcp22_esmclk.hw,
++	[CLKID_HDCP22_SKPCLK_SEL]	= &s4_hdcp22_skpclk_sel.hw,
++	[CLKID_HDCP22_SKPCLK_DIV]	= &s4_hdcp22_skpclk_div.hw,
++	[CLKID_HDCP22_SKPCLK]		= &s4_hdcp22_skpclk.hw,
++	[CLKID_CTS_ENCL_SEL]		= &s4_cts_encl_sel.hw,
++	[CLKID_CTS_ENCL]		= &s4_cts_encl.hw,
++	[CLKID_CDAC_SEL]		= &s4_cdac_sel.hw,
++	[CLKID_CDAC_DIV]		= &s4_cdac_div.hw,
++	[CLKID_CDAC]			= &s4_cdac.hw,
++};
++
+ static const struct meson_clkc_data s4_peripherals_clkc_data = {
+ 	.hw_clks = {
+ 		.hws = s4_peripherals_hw_clks,
+@@ -3245,11 +3477,22 @@ static const struct meson_clkc_data s4_peripherals_clkc_data = {
+ 	},
+ };
+ 
++static const struct meson_clkc_data sc2_peripherals_clkc_data = {
++	.hw_clks = {
++		.hws = sc2_peripherals_hw_clks,
++		.num = ARRAY_SIZE(sc2_peripherals_hw_clks),
++	},
++};
++
+ static const struct of_device_id s4_peripherals_clkc_match_table[] = {
+ 	{
+ 		.compatible = "amlogic,s4-peripherals-clkc",
+ 		.data = &s4_peripherals_clkc_data,
+ 	},
++	{
++		.compatible = "amlogic,sc2-peripherals-clkc",
++		.data = &sc2_peripherals_clkc_data,
++	},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, s4_peripherals_clkc_match_table);
+diff --git a/drivers/clk/meson/s4-pll.c b/drivers/clk/meson/s4-pll.c
+index 56ce6f566e53..b48bfd8fc0f1 100644
+--- a/drivers/clk/meson/s4-pll.c
++++ b/drivers/clk/meson/s4-pll.c
+@@ -812,6 +812,10 @@ static const struct of_device_id s4_pll_clkc_match_table[] = {
+ 		.compatible = "amlogic,s4-pll-clkc",
+ 		.data = &s4_pll_clkc_data,
+ 	},
++	{
++		.compatible = "amlogic,sc2-pll-clkc",
++		.data = &s4_pll_clkc_data,
++	},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, s4_pll_clkc_match_table);
 
-Best regards,
---  
-Mayank Raut <msingh2127@gmail.com>
+-- 
+2.43.0
 
 
