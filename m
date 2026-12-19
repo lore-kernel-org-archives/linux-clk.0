@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680008;
-	b=PdD7wg4c6OFxSvdA+zeQNUuy9meVK9eVzs4asyotI3B+lCYm3wZcQGKbaU9TqO7nJVia
-	 YYAWyb1fombrF4rWTlY7LvwJyBeQgy2uROwM0JFQHrM3HFnf6RrkKyCu83HY+8gUwJCY6
-	 TBVlMHcFjjSbO6OROEGthEUEprbZr6KW6uq8bjwj53QhwcmZmf4PhsddRSCSZiv3L1kKZ
-	 xr+48EmEIbnwOuIyCHX8cm6PgyWxBo76LVCKK+3/1iQ2H1GNf37sm/K3HidCPTQPHxJFK
-	 akjvs0DDYYa2Z5gsEaMpCRGrDy3zQVajM3UiIYHsV/64c0edE85GXlPMlsiStSPcoqw==
+	t=1797680018;
+	b=xzTckZXTbeKQHzv15ua/+bgKA4Jrt3b+LtcI0ljvGsvMAI7ic0TJlRgatbcqFY1rI9Or
+	 kuNY7Kz8fUAhVrm4MxX5lPozVlCctEmllMHO7QUp9eEK7rzL5JUQW+bxTgU4wEqQIx+gM
+	 /uxZavp8vfmW/g06nXcWRS/8CgI4+yZ+11Yizbn5MulOG+18VC2QMHigw2F3bgTABt5WP
+	 oY2fxOuPT9LRPiyfAs9mhgAGSA636ahbcU+JHZJgZ36VIbtmK3CuZmjHhgazfXLCB68aN
+	 AYbQB1ZQctw77ZqFxmbOQrvSK9Tlq8AgalKKOAxIc25DVdrfmvkGU5NxwBkVQy9duVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680018;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=T7T/5km8GBK/00Eqqorf8WKGAaR4yz8ycn3oMlcDPw0=;
-	b=fqkN6zBX6khvTJ64WQAqGYBjs5l5qbMaxRnqL1ONMuqaHkG+zY6ogbQ3FgUhjvt+MJHM
-	 dkvbIakMh/w4Ysf6RiX1ByfB+etAwJ6ugcMEFFp1++3cmjyDM1qvP/ZDAPrPeI9HG/W/j
-	 dCJXydIUvh4JBWV13ZgYY1H8+XdZv5ddcII5xth61ODMgRSuy0FkJCfbiwcgnWBIINz+F
-	 FtoHHssCNSvs0qxveLpxMTr0auQYGaRSLddoA2KTKa1reR/5aeH7c9sBZCxz0l7kqxPFf
-	 3UjLMoavRsaXWAV5LxBN2yrvM3OPY2v6mZw8ZXyP5tqApguc4Ddqu3p22jC5nymGL5Q==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bMvqYtfnq6SYmgrKUqST51o6I/5k5lW/tZHZGCfaXSs=;
+	b=sGs8z8p9jANFv0o9mpdUK+TPMRRWN5MyHa4FDtKbxYvFFWoqt2zA7e5lixyjMHDhRvrj
+	 4AQrSpLQ0Vx4ju/zNTqrUpYheDn46uhbxk68hWKLfiWPWNuHi1y4EIFjlaPUWAwlrK/Ih
+	 BmXClHy2I3gr7bhL7PsRQFke0+8GVmlncZCr7A54BP7MLG7tIzkHOZ8idc+a+SfJDITfo
+	 6gsLLLSNAnKRFxnhTd8htn/WqgQphcl9BkohpZ8MKbPyrY6Pu3tchT/3f/N5s4u+rLcWJ
+	 juxtd2OU90RE2TfqOBFDPqv3ifreEWCkbae4Mj4fxOdSkMCGHhNohVkC7Ek6LQ9VEsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iqJdSHSN;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BjYvDzoI;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A791606A32F;
-	Sat, 19 Dec 2026 11:33:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A791606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A098606A32F;
+	Sat, 19 Dec 2026 11:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A098606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iqJdSHSN
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BjYvDzoI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797680124;
-	bh=T7T/5km8GBK/00Eqqorf8WKGAaR4yz8ycn3oMlcDPw0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=iqJdSHSNG69KxkaOrVCRma/Fp18Nv0YmC5jQRH+d48KpO4cKkk0yxLXHi23Wlu/yz
-	 eN5oy2pZCJZFXsEpJq8IeFWcWRG6352dj377PJY5wxEoSBNLYDM39lgNxrJUuyApYJ
-	 wa1u7WTQZLAMKgRTI1ROVY2L647C1E9IBkus9dxB+FqFS46c7O7FJTcyCzsXhIVdk3
-	 UE2/guXhHSOtW1vndWdpmZuoY471sddY2FDPgWOGKRmEyDVWekk6+3TJYiddBmndp1
-	 l+bUIc3peJ8mAXdRVHr/iX2wfqFTO6dzMgfsyB6kYML6/PK4KarteKnpm1xSV6Msjb
-	 hVh+do0rCY6PQ==
+	s=smtp-int; t=1797680132;
+	bh=bMvqYtfnq6SYmgrKUqST51o6I/5k5lW/tZHZGCfaXSs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=BjYvDzoIfVMh/GQc6MyDh5+iViN8cbAHPf8GNneOHNQ6UDQb2GLHpKhDItEaCQtMI
+	 /9wPRO+iJWr9Hl6rm6NoqY7Nis/3gN0fElFS0qWwrEcy/NTAyeENUxEe/bjZegSfRL
+	 /vm8wlaKQ7YhcXx590mTwWmWFEuZxtkHpZ1BEjqgKdXV/eO5PvrBK9VTyrhxpYbPBd
+	 6J1t7kfafdMTKUV+5/GoE9Nfka/F8h2cZ10VIcWHS+VLrzFJd2xo47ILVYUeLRC6o9
+	 JOwkCbEvoqCrj+HB+jU3WDhWWRkXKMRaK3V0uAFCoJotu864sd0zhO9+zbdZdvEjHZ
+	 OrVrhkfFqUf9g==
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -62,10 +63,12 @@ Cc: devicetree@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	joakim.zhang@cixtech.com,
 	radu@rendec.net
-Subject: [PATCH v6 0/6] soc: cix: Add the Sky1 AUDSS DMA-350 interrupt path
-Date: Sat, 19 Dec 2026 19:33:13 +0800
-Message-ID: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
+Subject: [PATCH v6 1/6] dt-bindings: soc: cix: Describe the Sky1 AUDSS DMA IRQ controller
+Date: Sat, 19 Dec 2026 19:33:14 +0800
+Message-ID: <20261219113319.2901444-2-Jelly.Jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
+References: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -77,89 +80,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+The AUDSS CRU contains a separate AP interrupt gate for each of the eight
+DMA-350 channels. The enabled inputs are combined onto one GIC interrupt.
+These gates are part of the CRU register block, not the DMA controller.
 
-This series adds the CIX Sky1 AUDSS DMA-350 interrupt path through the
-audio subsystem CRU and restricts DMA channel registration using the
-optional dma-channel-mask property. No audio client drivers are added.
+Describe the CRU as an interrupt-controller in addition to its clock and
+reset functions. A child interrupt specifier contains the DMA channel
+index, matching the corresponding gate bit; the parent interrupt is the
+combined GIC line.
 
-It depends on the companion v9 series, "dmaengine: arm-dma350: Add slave
-support and Sky1 integration". Apply that series first.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
+---
+ .../bindings/soc/cix/cix,sky1-audss-cru.yaml  | 31 +++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
 
-The CRU gates eight DMA channel inputs onto a shared GIC interrupt.
-Implement the irqchip as an auxiliary driver under drivers/irqchip/,
-following the existing reset auxiliary device pattern. It shares the
-parent regmap and the same CRU DT node; no new hardware node is needed.
-The existing reset driver is unchanged.
-
-INFO_AP_IRQC contains per-channel interrupt enables, not pending status.
-Dispatch enabled children and let their DMA handlers check the actual
-status. Level flow handling with IRQ_IS_POLLED retains masking for
-disabled and oneshot-threaded children without spurious-IRQ accounting
-for the expected IRQ_NONE returns.
-
-The parent interrupt uses a regular non-threaded IRQ handler, allowing
-disable_irq() and free_irq() to synchronize with an in-flight handler.
-The domain's init callback sets the IRQ child as its PM device and
-requests the parent IRQ before publication. Its PM callbacks quiesce the
-parent IRQ around parent CRU power transitions, with noirq ordering for
-system sleep. Shared clock, reset and register context remain with the
-CRU driver. On removal, the domain's exit callback frees the parent IRQ
-before disposing child mappings, then the core removes the domain.
-
-Changes since v5:
-- Replace the removable chained handler with a regular IRQF_NO_THREAD
-  parent action, requested from the domain init callback after the child
-  domain is ready but before it is published. Failed requests never
-  expose the domain to consumers.
-- Use normal IRQ-core handler tracking for suspend and teardown.
-  The domain exit callback completes free_irq() before disposing child
-  mappings, retaining the unpowered teardown protection.
-- Drop chained-handler and IRQ_DISABLE_UNLAZY bookkeeping.
-- Clarify the gate-enable register and retain the requested-child module
-  references without claiming they protect all mapping lifetimes.
-- Apply Thomas's struct alignment and one-line unmask formatting.
-- Collect Brian's Reviewed-by on the unchanged two CLK patches.
-
-Previous version:
-https://lore.kernel.org/all/20261120053529.371923-1-Jelly.Jia@cixtech.com/
-
-Jelly Jia (6):
-  dt-bindings: soc: cix: Describe the Sky1 AUDSS DMA IRQ controller
-  irqchip: Add the Sky1 AUDSS auxiliary interrupt controller
-  clk: cix: Preserve Sky1 AUDSS interrupt and reset context
-  clk: cix: Register the Sky1 AUDSS IRQ auxiliary device
-  dt-bindings: dma: arm,dma-350: Document dma-channel-mask
-  dmaengine: arm-dma350: Honour dma-channel-mask
-
- .../devicetree/bindings/dma/arm,dma-350.yaml  |   3 +
- .../bindings/soc/cix/cix,sky1-audss-cru.yaml  |  31 +-
- MAINTAINERS                                   |   1 +
- drivers/clk/cix/clk-sky1-audss.c              |  49 ++-
- drivers/dma/arm-dma350.c                      |  16 +-
- drivers/irqchip/Kconfig                       |  16 +
- drivers/irqchip/Makefile                      |   1 +
- drivers/irqchip/irq-sky1-audss.c              | 281 ++++++++++++++++++
- 8 files changed, 389 insertions(+), 9 deletions(-)
- create mode 100644 drivers/irqchip/irq-sky1-audss.c
-
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-prerequisite-patch-id: d19a15bf5a6aed8ab078eab07594dbdfd81bbcaf
-prerequisite-patch-id: aad1bc3c30a4825048143a3e0395e696201548e9
-prerequisite-patch-id: 2e9d1a314d10e25bcd4e2285b36471200a9f17e6
-prerequisite-patch-id: cf5b4f0b15f7e217ded422fa78c169653004d70b
-prerequisite-patch-id: 605f858ce360c5ed803d86313418bf51ea1c412a
-prerequisite-patch-id: f9f40872b004a62f7df69607a1e27f0c2400c9f9
-prerequisite-patch-id: 16f5ca5be725c58b33a32c7d79f9620dfbc9fb1b
-prerequisite-patch-id: 35a131120417085bead01cd84fe7ef2830057b63
-prerequisite-patch-id: f966319777627fd51add1c4383b174c472b3c18d
-prerequisite-patch-id: 7fad1a8ed3e6ea6c8d36f87f40ad673838c64900
-prerequisite-patch-id: 573e6337b7f73118f81d5e594d55613331e97e97
-prerequisite-patch-id: a3ef2f6535d9a5bb48895b8568a6c736a1d25efa
-prerequisite-patch-id: dc25252b6e71a166c0e5a802a380bb4edf1bb757
-prerequisite-patch-id: 62385082b538a0f354f44a70c2c251771238e047
-prerequisite-patch-id: 446cb4e8d81df316f1a752fdb34dc1feb5ea7768
+diff --git a/Documentation/devicetree/bindings/soc/cix/cix,sky1-audss-cru.yaml b/Documentation/devicetree/bindings/soc/cix/cix,sky1-audss-cru.yaml
+index 50dd0593e1d9cc70419acd2e0750df684a6880c4..01fa22a5dd722eeccfa4a46b12aeffb7b1d8d816 100644
+--- a/Documentation/devicetree/bindings/soc/cix/cix,sky1-audss-cru.yaml
++++ b/Documentation/devicetree/bindings/soc/cix/cix,sky1-audss-cru.yaml
+@@ -28,6 +28,12 @@ description: |
+   The SoC syscon NoC (or bus) reset is described via resets. The audio
+   subsystem power domain is described via power-domains.
+ 
++  The same register block contains the eight DMA-350 channel interrupt
++  gates at offset 0x54. When the node is an interrupt-controller, the
++  cell is the DMA channel index (0 through 7). The corresponding gate
++  bit is unmasked while that interrupt is requested, and the eight
++  inputs are combined onto the parent GIC interrupt.
++
+ properties:
+   compatible:
+     const: cix,sky1-audss-cru
+@@ -45,6 +51,18 @@ properties:
+     description:
+       Reset indices are defined in include/dt-bindings/reset/cix,sky1-audss-cru.h.
+ 
++  interrupt-controller: true
++
++  '#interrupt-cells':
++    const: 1
++    description:
++      The cell is the DMA-350 channel index, 0 through 7.
++
++  interrupts:
++    maxItems: 1
++    description:
++      Combined DMA-350 channel interrupt after the CRU gates.
++
+   clocks:
+     items:
+       - description: I2S parent clock for sampling rates multiple of 8kHz.
+@@ -75,18 +93,27 @@ required:
+   - power-domains
+   - resets
+ 
++dependentRequired:
++  interrupt-controller: [ interrupts ]
++
+ additionalProperties: false
+ 
+ examples:
+   - |
+-    audss_cru: clock-controller@7110000 {
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    clock-controller@7110000 {
+         compatible = "cix,sky1-audss-cru";
+         reg = <0x7110000 0x10000>;
+         #clock-cells = <1>;
+-        #reset-cells = <1>;
+         clocks = <&scmi_clk 76>, <&scmi_clk 78>,
+                  <&scmi_clk 70>, <&scmi_clk 71>;
+         clock-names = "x8k", "x11k", "sys", "48m";
++        #interrupt-cells = <1>;
++        interrupt-controller;
++        interrupts = <GIC_SPI 230 IRQ_TYPE_LEVEL_HIGH 0>;
+         power-domains = <&smc_devpd 0>;
++        #reset-cells = <1>;
+         resets = <&s5_syscon 31>;
+     };
 -- 
 2.54.0
 
