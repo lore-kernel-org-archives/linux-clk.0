@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720110;
-	b=RhH+iw96Ym4NvS6ozFOhBG2qFxL7OxpTJ0TH+NHXW8qdKBu6c4PM51j+ti57eHnMN2SW
-	 zUrk6A7U3vGu+iv4O2P+RTX00pDD1zIcXw6lk5Tuh2noB/odqwfVBWWuFhrf0It/zer8A
-	 OpzfpZB3W7A9Wi7kRu46OMU6Dv08FI3xTBkKdk7JEfo8+/R/Wk2R5WonrZo7I2zXJd5OM
-	 Gqavtn69fkKWgvAqMLs7iQYRSuNQo8OuroSmkR4itmzYwxdG0HK8XWOytxfZsprZepPma
-	 aNwoIyApfmec7Jz440dW1hMsiKkkYZjrlNvfVy7yLCLk+Ti5i2llpEjjGk5b+ZwSS3g==
+	t=1797720111;
+	b=QZIPKFT/cP3XnOHyLVr6D0mWC67oy/+ccFw3UBcJPN7hVPqUYKYHOnDLmLmKDIhBEAtn
+	 g5NLm4IM2O2b89R4idy98r2qMhWQdeXPuVrzF0ooxlI5VVgZ4pj4v9Sd3NTt5zjOIDaMV
+	 3Rg5h6e6bHkyp1vl8f6GG4e39nP0YTGcmL24AmvM1lE/8KGY0UowDEbjij/TSilqop6xt
+	 u+OTlki595b0JcaQOnCysB5LNywl8KYiccIH0rFYeRliR3bj9CG10SJgCldd6X9ohdVPQ
+	 7ddjd/pTY3t1y4oS2nylvrhDeM4lyyqkHFIxBAojt/BWByIskUQj+7YJW26VLLfwJoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797720111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Z8q52hSXZ6J6qT2PbKoZvd0Z6n3AvNbs1xX2Vc9Nln8=;
-	b=qpdE0n2Byr7GIQY0sTFekQwwfEQX/EitmQJfNYOL3COftHP0ISeOpM3giM1BpGMkQG7b
-	 DXikvsE/7DxkyYMcEi7g+whbpivIIbOBgYbw05TQhn567UaK7ES9Q4TEjSE/PMBS3VG6k
-	 kmkIg4U0jphLrqV0EiqlQMJmhoSsVBd8Ys/qr1Gf9PoXf4ecVwQV64aV+PpbcC7P1MpEl
-	 jYWfkW6ik4B3l4zYCvXLbiCKMgdQxKQFwzdEAqOerirjPuVwQpb+dFTfRUQhsp1hdOLEb
-	 5rajJvSHvk9lSQLwOXXRFHxVzTRaV6JPY4q+KofLdWv+fg/+3X4tsSKFMpzLDwRAEKg==
+	bh=iVQM4x+kBt78s6tInipVRY5O/JpagQr9ae/M6g2V+vs=;
+	b=vUVaki2iVpvMXgv1KYwrYwenmZ7/v1qnBrz0flzys7pdMRdrnOu9wPOsY0LQJYy2xR7B
+	 k1lPgoGsyQgpE7+iyl/UlE1v9Rf4flf5onYeVAChAEiuA0f4Y5c1NATGJEWf7JAcFJNBR
+	 vxuTBa+mxAhExItboK9v7iNlvJHhte0wl4MKzI2yZqn4ON6OjCG4w8WFGFm7tLxi7zi4l
+	 ye6CgGsacLKeOzxIOqnROvzeWkcf18II9c+miceavboTV/aZrjMNbuw10TlSt1KSqAZnU
+	 16btVEkbp4IWX2nzJ49EdQX+5p1LYxCxAHjcxgTDB6bCoe+arfPPfpzq4F4eQ7kU4Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tb74Sssn;
-	arc=none smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfdvvhGS;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00ED3606A680
-	for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 22:41:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00ED3606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC4A606A336
+	for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 22:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DC4A606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tb74Sssn
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-582f369f7fcso1432435b6e.2
-        for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 14:41:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfdvvhGS
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-48eee44b908so1930835fac.1
+        for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 14:41:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797720109; x=1798324909; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797720110; x=1798324910; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Z8q52hSXZ6J6qT2PbKoZvd0Z6n3AvNbs1xX2Vc9Nln8=;
-        b=Tb74SssnMIB37vAOKV9zVYmmqgs07mCzpA9LWcs4o4HGLy+m3Re6V3aZKcBj3LZok9
-         esUUvC4Tj8V+65Yd47TWtlEdlDauNRm9uo9kd/8h9363M2IGaw/RzPvchGclkySDTPp/
-         wd1056IOCiqGOFieTSbMCuXWJDqdkzvXuO64N5NErzAeCvR0WVD/B39Pkn6Q07NbJzSz
-         Azsc/rxOIk0iHEpBjzaSmci3X2yRH96mjHMPtUSiaNRLUbJ+5oxPTMJVSqTdXazg+K+8
-         OyKWmFIbzQD0CnNjpvE4PHOERZ4EIyjY4dGYLmcEzhzzgFg5fxJLR9E57QB5fz4GiH5u
-         9Wcw==
+        bh=iVQM4x+kBt78s6tInipVRY5O/JpagQr9ae/M6g2V+vs=;
+        b=dfdvvhGSHVphNAdFPii6OVQOM5BK1o2k/cCHzJf+zeUFCmlQZrUawmmeGC3fsHbO8X
+         LUxEk7ZNMAo7pzBT5IP626As5HqfEKQqiz4P2rXTlkCimEGnt86qe7vjM32yqnMq58Zg
+         SAVH3XvY6nmdF7d2wU9iZLWPofBDXiM/AlJteJd/fmCqK1xPibDfI64jzkdUJRnVVr6z
+         5y+7Z40F+kAiY3/wQv3y3dH5jr+FgMFXd+xunXs4Xv/McZBsEj+BBQj0MypiTTwfHsP2
+         b2GpEYpfVo3DcVKY8JUSxIOHaVT8h38a8j/QXF43FVQZZD144na6XaaICDr5RwjDVnpn
+         SeMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720109; x=1798324909;
+        d=1e100.net; s=20260707; t=1797720110; x=1798324910;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Z8q52hSXZ6J6qT2PbKoZvd0Z6n3AvNbs1xX2Vc9Nln8=;
-        b=t6dnZUyRrteCUzHJX3iXxppZb9JFj/iL07C5YrmzyNH7F+12L0WvxvkiEJ6IOLWUnU
-         jvcLCXV5INh7qDKO/FAwGwQX7O8IBllW0trdb4o6ob6Z1nZuvnHn1JQmbpj7sstUUOOU
-         RlCWL/L4Qv2vSANtzx7CpdzHVCLrsWbJkOjaJ9DMVom6mAJuLT171gVB4EVMXl/AzIKM
-         Og8Hh/1ractrfPSueYEMqhDJYFUbFX+xd6uMwh7oAmrV3gJa9x6vapFhEtDRYSwdesKA
-         +KzuA5mSyO5g9c1nj4MA12MtCYRuw4YGeAMi+ODvjj5sRk1LKR0y79qOlcAMeyeEQR3h
-         tkvA==
-X-Gm-Message-State: AB4q+uEefs3gBQEEQNs3elIOU7nr9yNcjTYgmyrHdfccBVUDzvSkjCoj
-	+gYWjTSA2imeRygnDLh8jxdF2EiylCRiS7LC9vEu3k78hRDUEWfBoZTk
-X-Gm-Gg: AZFdTZd8w2P5nkXVuo25yk8nJ6fwFJ2r9irjcCqvDB6WmXLFM2oe5S2wOzbrnWr/Zvu
-	hRRLs1z3AncQN8wRm+XGcwgnYMj6YjylA/a4pNBfpg8kGmV5ugju178w3GWtlQxOEwOiFHkgHxk
-	Q8yOAaO7ei4zyw/JQaWyNdu9gJ+hcaw69BdUQNuHdO+kHTbJ/NThGArlbPjALafCvM3xsu5R4x3
-	954uE38MvCBODUCHAUJcwlyLYRDhcBmmbiEn3aQZjPexTkG6OGyPq4QnlQ2jcLYPgDekWkEL+Zj
-	esM4xHez0Ln8w2n71rJcyC/UYBtzjIfDZwcMvSjW3OSbd4wBWi6MARNbQrLutjnqnsjEXQNdch/
-	AjyWKhxW1Ap8DzCv/GBOMWLcIBdD+D6Lx5kfZLfKK2kEUQEtYta+TqND4D1xJliQwoE+ta610Il
-	YSkcR3Y4iiv57iqXBAbWAhz1IvIBJET/ZiN7GlSwLKVLofvXqsNUy4uxR6m49UtcrmTq8tIOdSt
-	YS0aGUkr+MEv75Gov9/XRyycf19WLl3tBgNpwHR7gRWmQLf7GXk8+VWJFAUmcMVz8EYlqQ1zlb2
-	k5jmn/1v3pTFp54LlL0LWyRV+yfOKBbf/SuVqGrJBFhbr99s6LztHT8/t+96cFtzfojFXLHX6du
-	qZeY2IzqsN3EVcIsAU4auoqOURTbP9i7xMsRZgBEOk9BlC/xSvskix443thSMLVOtPMIdnFUZNO
-	jn5acEP1A01nsJHu3U2dLOGF+VZWY+QEUq603n6wXnAeTFa+eXxG+O7JQ1ePaUcV8LPl+RyZZCC
-	dIO
-X-Received: by 2002:a05:6808:680a:b0:53c:8f0e:ee3e with SMTP id 5614622812f47-58542a00ea8mr2536177b6e.36.1797720109016;
+        bh=iVQM4x+kBt78s6tInipVRY5O/JpagQr9ae/M6g2V+vs=;
+        b=nxncomDhTqYoXydQyE+y9oleFIdovKFU5ABMVQ2f/6Sk9ZewmITDQlO0cybmI2GT0y
+         HoJ1OuCtdSHgErwDn9drdhuAVGNy6mdcaqwyCH3Armf0JFD4lZmdHL9JAAzGKpYQSx35
+         E/D/nYKgOi5AZPlW7wZyk1TkiQcEgdI0yNtiVL92NVOnfHGVKC08eL1CwKHWredbAuCX
+         +awRPyh0/fAd9T9gyAnTK0hnZ7SGNkCvRlvG+bfuGzTKVZ759m70ASQ7uRoJ/SNKCVIZ
+         6BvxxPNAo79XsaFDtMDR8Q5AmTzwPuI4wMLa1XZzecyaiyE7CNFHRq9dSMAAK8UMx6Ud
+         UacQ==
+X-Gm-Message-State: AB4q+uFMyB17Nq3iAb9yoiOwAthp6ljpdqIxrREp9s3xt+4fuGN1uXXC
+	ZrI7Rr5Cor4wlqV+b+RUiTa2MrzOlwbWTm1ZGYi0OE7ghQ4ai/l5dcJk
+X-Gm-Gg: AZFdTZcJgFp5CZxmbxIPF/zeu6K8+f9q4ihfsgRw0LNqRsnvRLlAchGfXuwuzoC2IKC
+	CbMnltzGAwXQVd6s/Yl65oq2OcTVUOO+BeLNy9j7m0UbnzYrl2W3p4Vd6LZmG1KF1770ln/wRbO
+	qW9vCKHzpuoWoVAfS3s+0iMQKqViEYsLzy5Fk5FZMIzPtPhXO14aHbGKxWLPbyQEgSVSc5Hjvuu
+	HxvZmosQ7x4RqRG4ByzT8UKOF/kHbM+Z5U0sH2y80wh97w27T+zwa+JIZNsAo8dLzJJ21+oOJtO
+	hAFD7EiX6iiOxnBqvzC4q56iGlYfnbo5V0JAP8tU2McBpbYUHi/InFw9krO9wdYqKbSjsD9j9s6
+	DhnBYPdDnBFc0BwKizl1hGXkPgu/hyifTeAsTRAcznM9Ip7jnJJ+Cbln5FVBtQWFd7MzTMAqIe2
+	3XmS9QmZ+QtWhCsZx8FDy2MOGfBFbk/71uWZDc82f7BUOhTpmmegY9K6qFs29zYXMlg9UjvjCjw
+	lYoAkSHny7wowTTa2V/p9zG5OJRnxvQSUowmQok50hc/qv5bYulDG+WclxI1SEAnNFTxd5GsLOS
+	Z8i4OpQS4YYKGJiLG7CNi7ksCdA96YuJd4s7CNvF+bo59Tvnj+J54l0g6Usz9FxMFKlVZzsRg84
+	WJwT/FQ1C/d46B63w/3liRz+nzdFtB/ClSgOLnmtCLJ4QKbMm/1ib04Skg8gZ+cgZDMj6om94QB
+	HKbPYFZs8o/gHYfumSmKNuTMxFDdJkGInjcsa81yXsjwEsZcSdKrjAqj8mDyxMhknhxUxF+iKrY
+	a0j
+X-Received: by 2002:a05:6870:80c7:b0:4af:e128:18dc with SMTP id 586e51a60fabf-5121c650c04mr2215221fac.42.1797720109919;
         Sat, 19 Dec 2026 14:41:49 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512792fa4dfsm2298937fac.2.2026.12.19.14.41.48
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512792fa4dfsm2298937fac.2.2026.12.19.14.41.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:41:48 -0800 (PST)
+        Sat, 19 Dec 2026 14:41:49 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 15:41:33 -0700
-Subject: [PATCH v5 02/25] memory: tegra: Leave the Tegra30 EMC state
- unchanged on clock abort
+Date: Sat, 19 Dec 2026 15:41:34 -0700
+Subject: [PATCH v5 03/25] clk: let notifiers match completion to their
+ preparation
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,134 +96,288 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-clk-parent-abort-v1-v5-2-7134c0b13e45@gmail.com>
+Message-Id: <20261219-submit-clk-parent-abort-v1-v5-3-7134c0b13e45@gmail.com>
 References: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
 In-Reply-To: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, linux-tegra@vger.kernel.org
+ Russell King <linux@armlinux.org.uk>
 X-Mailer: b4 0.17-dev
 
-If the EMC notifier rejects a clock rate with no matching timing, the
-clock framework sends ABORT even though preparation returned before
-touching the controller. The abort handler then marks a healthy EMC
-unusable: every later timing change is rejected. The same can happen
-if a peer vetoes before the EMC notifier is called.
+A PRE notifier may veto before its peers have run, but ABORT starts
+again at the head of the chain. A driver which has to save hardware
+state or hold a lock across the change cannot infer from ABORT alone
+whether it prepared. A per-driver boolean is also ambiguous: a
+nested change may be aborted while the outer preparation is live.
 
-Set bad_state only after both the EMC and MC timing checks succeed.
-A missing MC timing makes emc_prepare_mc_clk_cfg() fail before it
-changes any state. Leave the flag alone on ABORT so an untouched EMC
-can retry, while a partially prepared one stays protected until a
-successful completion.
+Identify each synchronous clock change under the prepare lock. Let
+interested callbacks reserve a zero-initialized guard after validation
+and release it only on completion of that same change. Reject a second
+reservation while its owner is on the active call stack, including
+nested requests for identical rates. Give an unsolicited reparent POST
+its own context. Document the previous and resulting rates passed to
+POST. Notifier ordering and return values are unchanged.
 
-A handshake or timing update timeout on POST cannot veto a change
-that has already taken place. Returning a stop code can prevent the
-remaining notifiers from completing. Keep the existing error reports
-and bad_state protection, but only return errors from PRE.
-
-Fixes: e34212c75a68 ("memory: tegra: Introduce Tegra30 EMC driver")
-Fixes: 51bb73f93410 ("memory: tegra30-emc: Firm up suspend/resume sequence")
-Cc: Thierry Reding <thierry.reding@kernel.org>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Dmitry Osipenko <digetx@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-tegra@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/memory/tegra/tegra30-emc.c | 36 ++++++++----------------------------
- 1 file changed, 8 insertions(+), 28 deletions(-)
+ drivers/clk/clk.c   | 75 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/clk.h | 68 +++++++++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 139 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/memory/tegra/tegra30-emc.c b/drivers/memory/tegra/tegra30-emc.c
-index cfedaf96d1d8..6a90b9b26cfd 100644
---- a/drivers/memory/tegra/tegra30-emc.c
-+++ b/drivers/memory/tegra/tegra30-emc.c
-@@ -524,14 +524,14 @@ static int emc_prepare_timing_change(struct tegra_emc *emc, unsigned long rate)
- 	dev_dbg(emc->dev, "%s: using timing rate %lu for requested rate %lu\n",
- 		__func__, timing->rate, rate);
- 
--	emc->bad_state = true;
--
- 	err = emc_prepare_mc_clk_cfg(emc, rate);
- 	if (err) {
- 		dev_err(emc->dev, "mc clock preparation failed: %d\n", err);
- 		return err;
- 	}
- 
-+	/* After timing validation, only a completed change makes it safe to retry. */
-+	emc->bad_state = true;
- 	emc->vref_cal_toggle = false;
- 	emc->mc_override = mc_readl(emc->mc, MC_EMEM_ARB_OVERRIDE);
- 	emc->emc_cfg = readl_relaxed(emc->regs + EMC_CFG);
-@@ -772,8 +772,8 @@ static int emc_prepare_timing_change(struct tegra_emc *emc, unsigned long rate)
- 	return 0;
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4f6396725057..305119655933 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -1878,6 +1878,69 @@ long clk_round_rate(struct clk *clk, unsigned long rate)
  }
+ EXPORT_SYMBOL_GPL(clk_round_rate);
  
--static int emc_complete_timing_change(struct tegra_emc *emc,
--				      unsigned long rate)
-+static void emc_complete_timing_change(struct tegra_emc *emc,
-+				       unsigned long rate)
++/* The prepare lock serializes changes, but permits nesting by its owner. */
++struct clk_notifier_context {
++	const struct clk_notifier_context *parent;
++	u64 cookie;
++};
++
++static const struct clk_notifier_context *clk_active_change;
++static u64 clk_change_cookie;
++
++static void clk_notifier_begin_change(struct clk_notifier_context *ctx)
++{
++	lockdep_assert_held(&prepare_lock);
++	ctx->parent = clk_active_change;
++	ctx->cookie = ++clk_change_cookie;
++	if (!ctx->cookie)
++		ctx->cookie = ++clk_change_cookie;
++	clk_active_change = ctx;
++}
++
++static void clk_notifier_end_change(const struct clk_notifier_context *ctx)
++{
++	clk_active_change = ctx->parent;
++}
++
++bool clk_notifier_is_prepared(const struct clk_notifier_guard *guard,
++			      const struct clk_notifier_data *data)
++{
++	const struct clk_notifier_context *ctx;
++
++	lockdep_assert_held(&prepare_lock);
++	if (guard->cookie) {
++		for (ctx = data->context; ctx; ctx = ctx->parent)
++			if (ctx->cookie == guard->cookie)
++				return true;
++	}
++
++	return false;
++}
++EXPORT_SYMBOL_GPL(clk_notifier_is_prepared);
++
++bool clk_notifier_prepare(struct clk_notifier_guard *guard,
++			  const struct clk_notifier_data *data)
++{
++	if (!data->context || clk_notifier_is_prepared(guard, data))
++		return false;
++
++	guard->cookie = data->context->cookie;
++	return true;
++}
++EXPORT_SYMBOL_GPL(clk_notifier_prepare);
++
++bool clk_notifier_complete(struct clk_notifier_guard *guard,
++			   const struct clk_notifier_data *data)
++{
++	lockdep_assert_held(&prepare_lock);
++	if (!data->context || guard->cookie != data->context->cookie)
++		return false;
++
++	guard->cookie = 0;
++	return true;
++}
++EXPORT_SYMBOL_GPL(clk_notifier_complete);
++
+ /**
+  * __clk_notify - call clk notifier chain
+  * @core: clk that is changing rate
+@@ -1901,6 +1964,7 @@ static int __clk_notify(struct clk_core *core, unsigned long msg,
+ 
+ 	cnd.old_rate = old_rate;
+ 	cnd.new_rate = new_rate;
++	cnd.context = clk_active_change;
+ 
+ 	list_for_each_entry(cn, &clk_notifier_list, node) {
+ 		if (cn->clk->core == core) {
+@@ -2575,6 +2639,7 @@ static unsigned long clk_core_req_round_rate_nolock(struct clk_core *core,
+ static int clk_core_set_rate_nolock(struct clk_core *core,
+ 				    unsigned long req_rate)
  {
- 	struct emc_timing *timing = emc_find_timing(emc, rate);
- 	unsigned int dram_num;
-@@ -785,7 +785,7 @@ static int emc_complete_timing_change(struct tegra_emc *emc,
- 						1, 100);
- 	if (err) {
- 		dev_err(emc->dev, "emc-car handshake timeout: %d\n", err);
--		return err;
-+		return;
- 	}
++	struct clk_notifier_context ctx;
+ 	struct clk_core *top, *fail_clk;
+ 	unsigned long rate;
+ 	int ret;
+@@ -2602,6 +2667,7 @@ static int clk_core_set_rate_nolock(struct clk_core *core,
+ 		return ret;
  
- 	/* re-enable auto-refresh */
-@@ -819,20 +819,6 @@ static int emc_complete_timing_change(struct tegra_emc *emc,
+ 	/* notify that we are about to change rates */
++	clk_notifier_begin_change(&ctx);
+ 	fail_clk = clk_propagate_rate_change(top, PRE_RATE_CHANGE);
+ 	if (fail_clk) {
+ 		pr_debug("%s: failed to set %s rate\n", __func__,
+@@ -2616,6 +2682,7 @@ static int clk_core_set_rate_nolock(struct clk_core *core,
  
- 	/* restore early ACK */
- 	mc_writel(emc->mc, emc->mc_override, MC_EMEM_ARB_OVERRIDE);
--
--	return err;
--}
--
--static int emc_unprepare_timing_change(struct tegra_emc *emc,
--				       unsigned long rate)
--{
--	if (!emc->bad_state) {
--		/* shouldn't ever happen in practice */
--		dev_err(emc->dev, "timing configuration can't be reverted\n");
--		emc->bad_state = true;
--	}
--
--	return 0;
+ 	core->req_rate = req_rate;
+ err:
++	clk_notifier_end_change(&ctx);
+ 	clk_pm_runtime_put(core);
+ 
+ 	return ret;
+@@ -2920,9 +2987,14 @@ static struct clk_core *__clk_init_parent(struct clk_core *core)
+ static void clk_core_reparent(struct clk_core *core,
+ 				  struct clk_core *new_parent)
+ {
++	struct clk_notifier_context ctx;
++
+ 	clk_reparent(core, new_parent);
+ 	__clk_recalc_accuracies(core);
++	/* This standalone POST does not complete an enclosing PRE. */
++	clk_notifier_begin_change(&ctx);
+ 	__clk_recalc_rates(core, true, POST_RATE_CHANGE);
++	clk_notifier_end_change(&ctx);
  }
  
- static int emc_clk_change_notify(struct notifier_block *nb,
-@@ -851,21 +837,15 @@ static int emc_clk_change_notify(struct notifier_block *nb,
- 		disable_irq(emc->irq);
- 		err = emc_prepare_timing_change(emc, cnd->new_rate);
- 		enable_irq(emc->irq);
--		break;
--
--	case ABORT_RATE_CHANGE:
--		err = emc_unprepare_timing_change(emc, cnd->old_rate);
--		break;
-+		return notifier_from_errno(err);
+ void clk_hw_reparent(struct clk_hw *hw, struct clk_hw *new_parent)
+@@ -2956,6 +3028,7 @@ EXPORT_SYMBOL_GPL(clk_has_parent);
+ static int clk_core_set_parent_nolock(struct clk_core *core,
+ 				      struct clk_core *parent)
+ {
++	struct clk_notifier_context ctx;
+ 	int ret = 0;
+ 	int p_index = 0;
+ 	unsigned long p_rate = 0;
+@@ -2995,6 +3068,7 @@ static int clk_core_set_parent_nolock(struct clk_core *core,
+ 		return ret;
  
- 	case POST_RATE_CHANGE:
--		err = emc_complete_timing_change(emc, cnd->new_rate);
--		break;
-+		emc_complete_timing_change(emc, cnd->new_rate);
-+		return NOTIFY_OK;
+ 	/* propagate PRE_RATE_CHANGE notifications */
++	clk_notifier_begin_change(&ctx);
+ 	ret = __clk_speculate_rates(core, p_rate);
  
- 	default:
- 		return NOTIFY_DONE;
+ 	/* abort if a driver objects */
+@@ -3013,6 +3087,7 @@ static int clk_core_set_parent_nolock(struct clk_core *core,
  	}
--
--	return notifier_from_errno(err);
- }
  
- static int load_one_timing_from_dt(struct tegra_emc *emc,
+ runtime_put:
++	clk_notifier_end_change(&ctx);
+ 	clk_pm_runtime_put(core);
+ 
+ 	return ret;
+diff --git a/include/linux/clk.h b/include/linux/clk.h
+index c4c55c91cb83..46cd175c8bfa 100644
+--- a/include/linux/clk.h
++++ b/include/linux/clk.h
+@@ -15,6 +15,7 @@
+ 
+ struct device;
+ struct clk;
++struct clk_notifier_context;
+ struct device_node;
+ struct of_phandle_args;
+ 
+@@ -62,16 +63,22 @@ struct clk_notifier {
+  * @clk: struct clk * being changed
+  * @old_rate: previous rate of this clk
+  * @new_rate: new rate of this clk
++ * @context: private to the clock framework
+  *
+- * For a pre-notifier, old_rate is the clk's rate before this rate
+- * change, and new_rate is what the rate will be in the future.  For a
+- * post-notifier, old_rate and new_rate are both set to the clk's
+- * current rate (this was done to optimize the implementation).
++ * For PRE_RATE_CHANGE, @old_rate is the current rate and @new_rate is
++ * the proposed rate. For POST_RATE_CHANGE, @old_rate is the previous
++ * rate and @new_rate is the resulting rate.
+  */
+ struct clk_notifier_data {
+ 	struct clk		*clk;
+ 	unsigned long		old_rate;
+ 	unsigned long		new_rate;
++	const struct clk_notifier_context *context;
++};
++
++/* Zero-initialize one guard per notifier that holds state across a change. */
++struct clk_notifier_guard {
++	u64 cookie;
+ };
+ 
+ /**
+@@ -91,6 +98,41 @@ struct clk_bulk_data {
+ 
+ #ifdef CONFIG_COMMON_CLK
+ 
++/**
++ * clk_notifier_is_prepared - check for an outstanding preparation
++ * @guard: the notifier's guard
++ * @data: current callback data
++ *
++ * Return: true if this notifier owns state for the current change or one
++ * of its enclosing changes. Only use the guard helpers from the callback.
++ */
++bool clk_notifier_is_prepared(const struct clk_notifier_guard *guard,
++			      const struct clk_notifier_data *data);
++
++/**
++ * clk_notifier_prepare - reserve a notifier's state for this change
++ * @guard: the notifier's guard
++ * @data: PRE_RATE_CHANGE callback data
++ *
++ * Call after validation and before changing state.
++ *
++ * Return: true on success, false if a change is already being handled.
++ */
++bool clk_notifier_prepare(struct clk_notifier_guard *guard,
++			  const struct clk_notifier_data *data);
++
++/**
++ * clk_notifier_complete - release a matching PRE_RATE_CHANGE reservation
++ * @guard: the notifier's guard
++ * @data: current callback data
++ *
++ * Call on POST or ABORT, or before vetoing a failed preparation.
++ *
++ * Return: true only for the change for which this notifier prepared.
++ */
++bool clk_notifier_complete(struct clk_notifier_guard *guard,
++			   const struct clk_notifier_data *data);
++
+ /**
+  * clk_notifier_register - register a clock rate-change notifier callback
+  * @clk: clock whose rate we are interested in
+@@ -247,6 +289,24 @@ void clk_restore_context(void);
+ 
+ #else /* !CONFIG_COMMON_CLK */
+ 
++static inline bool clk_notifier_is_prepared(const struct clk_notifier_guard *guard,
++					    const struct clk_notifier_data *data)
++{
++	return false;
++}
++
++static inline bool clk_notifier_prepare(struct clk_notifier_guard *guard,
++					const struct clk_notifier_data *data)
++{
++	return false;
++}
++
++static inline bool clk_notifier_complete(struct clk_notifier_guard *guard,
++					 const struct clk_notifier_data *data)
++{
++	return false;
++}
++
+ static inline int clk_notifier_register(struct clk *clk,
+ 					struct notifier_block *nb)
+ {
 
 -- 
 2.53.0
