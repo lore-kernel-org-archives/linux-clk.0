@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797691880;
-	b=EDTxNEixy8xGMrHaC6W+w0iHbyYAe8wUuFO8oarNnlUM0LOREIKq6OexF80TOD6m6iHC
-	 5TIPY1tkoFIOiPDBlzdXFhb7YfH15RSohNi5+yLCNoTGIm2Nde2ioxy/k0I+nqtCk7ILs
-	 dFg9Z1uST5MWhc7f8shjz9xrb+/uqSlpIz5iLPxhBxT9Nx+lVhAwyurL6sI5SjfsP6Rlm
-	 AA/s/CYV3ZC/rps/apG/uqiuiwBlGQKAU4mQzfpDYAPpRK3d3pbTAc/OAaW5RNyoJMs66
-	 0QHbK5nllnM0KgAZIeTEU+sPI9P0qc5QYKnyDgCIKLb6WhFM133Dk9IGbiSHWv4zEoQ==
+	t=1797691932;
+	b=iaQ/70vyYLmB6bIt94Itid1bTXui4rM8xU3pMybfFzulEzuZ7gwmZuPW7IbvKcFYmPuG
+	 gHknvquRLSqu7tJrC2uR4y/QnhEIRIeuAZGGtcQ7hZS9aQr/n1dld8zZM9valSeptNage
+	 JLVqPIGS48FA23nrwvop/uiC5My0w6Nif93LyPqEw0rZFGe2jjHNwxQH8ZKjjIKpAD+WI
+	 6f50J1rham+TvUKkayw2duUTl411smNftqPUsLeemI15jUpYaQat/KLTs6o8HCOfvslxj
+	 xlfcR0M5VnOi34CbLP0ceXN2Pi4imKc7AJzU++8N0DRKH3g7C5cdUdrjwWWMZXN0D5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797691880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797691932;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/ja3jNfrHDygMWfQHvGG9UCaUBYiuc3m/b5WsCe9Wnc=;
-	b=0PbDZHGRz3HnvMa+KHZ/Rft8JDxlPyPfaGHz7Rpco+QVIsv2Y6G+zRyZYE963CD9Yhot
-	 MbU1Uz89LGH/oWjjoT1Qz+lXCzLG4snt0F3gkbo/I+ODSEbWGiOAzBIBXxEOaeWrcnWmO
-	 37bHLLyFVJIqPx0uWZYU8oDdQ2BOYWYMdufLnTuGy5OkOzKo97iZxps0Ia5q+SsDRZQRA
-	 NZWclMGT6IiVM1+jh/W6CoiVk1Hg7bYQQ3DFhKio7Zl3Kdo5Lb3cN2X0kcx6ULuQYk0ol
-	 6gzUFdO/nAP0AlgpUfnv7WM3QVzxlxN423cnQnkSzAKCHT4xuwAoIKJKcI6kjdRYvOQ==
+	bh=nC40h9tkfKGd9TlxvgIPrE5yKZ3USarepJBGUDHUYrI=;
+	b=YTqo0EGqxNbKMTbGRrGhaIV/Jndu/8SNXE6BZBjxqOoB0P9V0uyZSSYeXQOc7K/bJrOv
+	 R41tDZXRcXrguG7SaR34XZA4N36Qh6Mfbeu0hhsCepRiUiEEdrFSAGq/5L007mgQWxU05
+	 bZki2eZznpWSqbgohMJzX2Qp1/mqVvAwGAsdbBF01hrpHc6dligII/lBx0gXm5yfZ7ese
+	 x58T+m8nMrf+if2oOgS0UKJqFbnLiWkeLJgoWtzzfmBbr/xAv+jO5EHNxk9LjogwLswu/
+	 sJ/61eF6/ZnkGgRiL8VGIZh0F5gOw/F68R4MzTq9uU6PQmijFwTzKuJtkCKKwZYcDpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDxl4NAy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKk4SlqG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAA0606A32F;
-	Sat, 19 Dec 2026 14:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A153B606A32F;
+	Sat, 19 Dec 2026 14:52:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDxl4NAy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E721F000D9;
-	Sat, 19 Dec 2026 14:51:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKk4SlqG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA0D21F000D9;
+	Sat, 19 Dec 2026 14:52:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797691880;
-	bh=/ja3jNfrHDygMWfQHvGG9UCaUBYiuc3m/b5WsCe9Wnc=;
+	s=k20260515; t=1797691932;
+	bh=nC40h9tkfKGd9TlxvgIPrE5yKZ3USarepJBGUDHUYrI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GDxl4NAy3WLG0Bex/U33/IScnxnR2K29LcrIBK+tSJKTe0LE77ijGJ31PbjE562B4
-	 ZAD56vf9DgkwpnvvHFBOLgSQypIUyOgjvbftIzx4eGS18n7qJAijegSTT+B/iPug8L
-	 I/DOhic88S8PKZ8jBq56doPsPsrXFq7VF48SzoP+ssgB14pxgTBnC50zzmqzI+sI9P
-	 beZI+ZrZq9b5KvbdZbRb4mIwgXY1F4u0ClUj0GB9A6t6eiGJsJMFkgEs4xnVYJWELM
-	 F5Sa8XLDKH3LhPICGeSRbqb9631RxmERZ0DOuJRx9drUPNeLW7J+4CX8cMKTVP2Fro
-	 3qNygTqQ+xY2A==
-Message-ID: <sashiko-outbox-279548@kernel.org>
+	b=KKk4SlqGBxrQp7Kl3MG8TSQyV4kmwszfUluEuqEfO6Jd1E621c0en1EBLY8QWCNeQ
+	 k23SFcJsEGbp9cMi7uMnRNnWGnbbHffPUsV93Ut/jEERdKo7/gJ/OSYQPIQKeE0FAY
+	 pO5TsMH9sW7ou0cpeTiBhLCcx9Hxo7kBCeFWUUkZ9CbVAXXk6BrB5NgPhu+3njsUFY
+	 9T49/kX29GdaqxU6883udzfvlpVJ/FGjsp7tWsTHD9k4IYae8C8kgd+4ybhXEwOX/w
+	 XfLbYcICa8f8G9QM9zV6ubHNu9kd4CWVMVbxkwlIdenYYceObHkCKsw7OnQMZH4Op/
+	 iWBCxGhFhZXmw==
+Message-ID: <sashiko-outbox-279549@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 1/4] dt-bindings: clock: Add TI CDCE6214 binding
+Subject: Re: [PATCH v10 4/4] pinctrl: Add TI CDCE6214 pin configuration
+ driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sen Wang" <sen@ti.com>
 Cc: mfd@lists.linux.dev, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219144030.1613133-2-sen@ti.com>
+In-Reply-To: <20261219144030.1613133-5-sen@ti.com>
 References: <20261219144030.1613133-1-sen@ti.com>
- <20261219144030.1613133-2-sen@ti.com>
+ <20261219144030.1613133-5-sen@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -60,163 +61,169 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 14:51:19 +0000
+Date: Sat, 19 Dec 2026 14:52:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] dt-bindings: clock: ti,cdce6214 omits clock-names from
-  required and allows duplicates
-- [Medium] dt-bindings: clock: ti,cdce6214 references pincfg-node under
-  additionalProperties: false
-- [Low] dt-bindings: clock: redundant word binding in commit subject
-- [Low] dt-bindings: clock: ti,cdce6214 omits minimum/maximum bounds on
-  XO properties
-- [Low] dt-bindings: clock: ti,cdce6214 allOf allows XO and CMOS props
-  on invalid pins
-- [Low] dt-bindings: clock: ti,cdce6214 example declares priref clock
-  but configures secref XTAL
+- [High] pinctrl: cdce6214 writes hogs over I2C before clk driver
+  deasserts reset
+- [Medium] pinctrl: cdce6214_pinconf_set_cmos_mode() does not disable
+  LVDS/LP-HCSL
+- [Medium] pinctrl: cdce6214 getters ignore regmap_read() errors and
+  read stack garbage
+- [Medium] pinctrl: cdce6214 setters ignore regmap write errors during
+  pin configuration
 --
 
-commit a9da93d9be8b00e007bb998f2a5b8f23366a7d1b
+commit 7ea37a7bbf1ea6b6b9588b071521236ab55f2b57
 Author: Sascha Hauer <s.hauer@pengutronix.de>
 
-dt-bindings: clock: Add TI CDCE6214 binding
+pinctrl: Add TI CDCE6214 pin configuration driver
 
-This commit adds the devicetree binding schema and header definitions for
-the TI CDCE6214 programmable clock generator.
+This commit adds a pinctrl driver for the TI CDCE6214 clock generator MFD
+child to configure reference inputs, clock output signal standards, CMOS
+output modes, and crystal oscillator load capacitance and bias current via
+pinctrl hogs.
 
-> dt-bindings: clock: Add TI CDCE6214 binding
-
-[Severity: Low]
-This isn't a bug, but the word "binding" in the subject is redundant with
-the dt-bindings: prefix and can be dropped (for example,
-"dt-bindings: clock: Add TI CDCE6214").
-
-> diff --git a/Documentation/devicetree/bindings/clock/ti,cdce6214.yaml b/D=
-ocumentation/devicetree/bindings/clock/ti,cdce6214.yaml
+> diff --git a/drivers/pinctrl/pinctrl-cdce6214.c b/drivers/pinctrl/pinctrl=
+-cdce6214.c
 > new file mode 100644
-> index 0000000000000..395941964367d
+> index 0000000000000..d1bc437106be6
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/ti,cdce6214.yaml
-> @@ -0,0 +1,200 @@
+> +++ b/drivers/pinctrl/pinctrl-cdce6214.c
+> @@ -0,0 +1,599 @@
 
 [ ... ]
 
-> +  clocks:
-> +    minItems: 1
-> +    maxItems: 2
+> +static int cdce6214_pinconf_get_iostd(struct cdce6214 *priv, unsigned in=
+t pin)
+> +{
+> +	struct regmap *reg =3D priv->regmap;
+> +	unsigned int r24, r57, r59, r63, r65, r68, r70, r73, r75;
 > +
-> +  clock-names:
-> +    minItems: 1
-> +    items:
-> +      - enum: [ priref, secref ]
-> +      - const: secref
+> +	switch (pin) {
+> +	case OUT0:
+> +		return cdce6214_iostd_cmos;
+> +	case OUT1:
+> +		regmap_read(reg, R57, &r57);
+> +		regmap_read(reg, R59, &r59);
+> +		if (r59 & R59_CH1_LVDS_EN)
+> +			return cdce6214_iostd_lvds;
 
 [Severity: Medium]
-Should clock-names be listed in required and disallow duplicate entries?
+Can these regmap_read() calls leave the stack variables uninitialized on
+an I2C read failure?
 
-Because clocks accepts 1 or 2 selectable reference inputs (priref and
-secref, which have different hardware capabilities), omitting clock-names
-from required leaves a single-clock node ambiguous and breaks input
-selection in the clock driver.  In addition, without uniqueItems: true (or
-a oneOf separating the 1-item and 2-item forms), an invalid
-clock-names =3D "secref", "secref" passes schema validation.
+The parent MFD regmap has no cache, so regmap_read() performs a live bus
+read and leaves *val untouched when the transfer fails.
+
+Here, as well as in cdce6214_pinconf_get_xo_cload() and
+cdce6214_pinconf_get_xo_bias(), ignoring the return value causes a failed
+read to branch on stack garbage and return bogus pinconf values (such as
+in debugfs pinconf-pins) instead of propagating the error.
 
 [ ... ]
 
-> +    patternProperties:
-> +      '^conf-':
-> +        type: object
-> +        additionalProperties: false
-> +        $ref: /schemas/pinctrl/pincfg-node.yaml#
-> +
-> +        properties:
-> +          pins:
-> +            items:
-> +              enum: [ priref, secref, out0, out1, out2, out3, out4 ]
+> +		case CDCE6214_IOSTD_LVDS:
+> +			regmap_clear_bits(reg, R57, R57_CH1_LPHCSL_EN);
+> +			regmap_clear_bits(reg, R59, R59_CH1_CMOSN_EN | R59_CH1_CMOSP_EN);
+> +			regmap_set_bits(reg, R59, R59_CH1_LVDS_EN);
+> +			break;
+> +		case CDCE6214_IOSTD_LP_HCSL:
+> +			regmap_clear_bits(reg, R59, R59_CH1_LVDS_EN |
+> +					  R59_CH1_CMOSN_EN | R59_CH1_CMOSP_EN);
+> +			regmap_set_bits(reg, R57, R57_CH1_LPHCSL_EN);
+> +			break;
 
 [Severity: Medium]
-Is the $ref to pincfg-node.yaml ineffective here, and does pins lack a
-type definition?
+Should the regmap write calls in cdce6214_pinconf_set_iostd() check their
+return values?
 
-Combining additionalProperties: false with $ref to pincfg-node.yaml without
-listing any pincfg-node properties locally rejects every property from that
-referenced schema.  Meanwhile, pins is defined in pinmux-node.yaml rather
-than pincfg-node.yaml, so without referencing pinmux-node.yaml or giving
-pins a $ref to /schemas/types.yaml#/definitions/string-array, pins has no
-schema type definition.
+If a regmap_clear_bits() fails over I2C, execution still proceeds to
+regmap_set_bits() and can enable a second output buffer while the old one
+is still active, and the function still returns 0 to pinctrl core.
+
+The same applies to the regmap_update_bits() calls in
+cdce6214_pinconf_set_xo_cload() and cdce6214_pinconf_set_xo_bias(), which
+discard the error and unconditionally return 0.
 
 [ ... ]
 
-> +          ti,xo-cload-femtofarads:
-> +            description: Load capacity for XO in Femtofarad. Rounded up =
-to the
-> +              nearest supported setting between 3000 and 9000. Values ab=
-ove
-> +              9000 select 9000.
+> +static int cdce6214_pinconf_set_cmos_mode(struct cdce6214 *priv, unsigne=
+d int pin,
+> +					  bool p, unsigned int param)
+> +{
+> +	unsigned int reg, en, pol, val;
+> +	int ret;
 > +
-> +          ti,xo-bias-microamp:
-> +            description: Bias current setting of the XO. Rounded up to t=
-he
-> +              nearest supported setting between 0 and 1758. Values above=
- 1758
-> +              select 1758.
-
-[Severity: Low]
-Should ti,xo-cload-femtofarads and ti,xo-bias-microamp specify minimum and
-maximum constraints in the schema?
-
-Right now their supported hardware ranges (3000 to 9000 fF and 0 to 1758
-uA) are only described in prose, allowing arbitrary out-of-range uint32
-values to pass dtbs_check.
-
-[ ... ]
-
-> +        allOf:
-> +          - if:
-> +              properties:
-> +                pins:
-> +                  contains:
-> +                    const: priref
-> +            then:
-> +              properties:
-> +                ti,io-standard:
-> +                  enum: [ 1, 5 ]
-
-[Severity: Low]
-Can the per-pin allOf rules also disallow XO and CMOS mode properties on
-incompatible pins?
-
-The hardware only supports ti,xo-cload-femtofarads and ti,xo-bias-microamp
-on secref, and ti,cmosp-mode and ti,cmosn-mode on out1 and out4.  Because
-the allOf blocks only constrain ti,io-standard, configurations setting
-those properties on other pins pass dtbs_check even though the pinctrl
-driver rejects them with -EINVAL.
-
-[ ... ]
-
-> +            clocks =3D <&clock_ref25m>;
-> +            clock-names =3D "priref";
-> +            pinctrl-0 =3D <&cdce6214_pins>;
-> +            pinctrl-names =3D "default";
+> +	ret =3D cdce6214_cmos_fields(pin, p, &reg, &en, &pol);
+> +	if (ret)
+> +		return -EINVAL;
 > +
-> +            cdce6214_pins: cdce6214-pins {
-> +                conf-1 {
-> +                    pins =3D "secref";
-> +                    ti,io-standard =3D <CDCE6214_IOSTD_XTAL>;
-> +                    ti,xo-bias-microamp =3D <100>;
-> +                    ti,xo-cload-femtofarads =3D <8100>;
-> +                };
+> +	switch (param) {
+> +	case CDCE6214_CMOS_MODE_LOW:
+> +		val =3D en;
+> +		break;
+> +	case CDCE6214_CMOS_MODE_HIGH:
+> +		val =3D pol | en;
+> +		break;
+> +	case CDCE6214_CMOS_MODE_DISABLED:
+> +		val =3D 0;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	return regmap_update_bits(priv->regmap, reg, pol | en, val);
+> +}
 
-[Severity: Low]
-Does this example have a mismatch between its clock input and pin
-configuration?
+[Severity: Medium]
+Could enabling a CMOS driver here leave LVDS or LP-HCSL enabled at the
+same time?
 
-The node only declares clock-names =3D "priref", while conf-1 configures the
-secref pin in XTAL mode with no secref input clock declared.  Either
-changing clock-names to "secref" or declaring both inputs would keep the
-example consistent with the clock driver's input selection.
+If a DT node sets ti,cmosn-mode or ti,cmosp-mode without specifying
+ti,io-standard =3D CMOS while the EEPROM defaults to LVDS or LP-HCSL, this
+sets the CMOS enable bit without clearing LVDS_EN or LPHCSL_EN.
+
+That causes output driver contention on OUT1 or OUT4 and makes
+cdce6214_pinconf_get_iostd() report LVDS or LP-HCSL while CMOS is also
+enabled.
+
+[ ... ]
+
+> +	ret =3D devm_pinctrl_register_and_init(dev, &priv->pdesc, priv, &pctl);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "pinctrl register failed");
+> +
+> +	ret =3D pinctrl_enable(pctl);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "pinctrl enable failed");
+
+[Severity: High]
+Does pinctrl_enable() write the pinctrl hogs over I2C before the chip is
+taken out of reset?
+
+The MFD parent does not manage reset-gpios and uses an uncached regmap,
+while the sibling clock driver defers until this pinctrl driver finishes
+pinctrl_enable() and only then deasserts the reset GPIO:
+
+drivers/clk/clk-cdce6214.c:cdce6214_probe() {
+    ...
+	if (IS_ENABLED(CONFIG_PINCTRL_CDCE6214) && !of_pinctrl_get(dev->parent->of=
+_node))
+		return dev_err_probe(dev, -EPROBE_DEFER, "pin controller not ready\n");
+
+	device_set_of_node_from_dev(dev, dev->parent);
+
+	priv->reset_gpio =3D devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
+    ...
+}
+
+On boards where reset-gpios holds the CDCE6214 in reset at boot, the hog
+writes fail over I2C (either failing probe or being silently dropped by
+the unchecked setters), leaving the chip with EEPROM defaults once the
+clock driver later deasserts reset.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219144030.1613=
-133-1-sen@ti.com?part=3D1
+133-1-sen@ti.com?part=3D4
