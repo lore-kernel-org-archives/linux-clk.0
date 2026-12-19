@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680044;
-	b=mIfLlpdnzVMHeQ5jThLaZUFJKZvkzMRwuhYDkhEy5YtIJ9hkQhjbWFAfz7BfwUx9DZUL
-	 VeIXdiX/2DaZDIBUPBMwegQ1OMHPEx7HnKqcf0ZkIh+vkfMU7gc5THQuFZJ66nqorjEJ8
-	 dE5yeePNu0TOfJbPkDoIM4bk0ilrAAjbh+7CB8XTEsSGSyHwZ5B9SPHu01ljMwrTUJzu/
-	 lyzhJmfcf/ws2gJXyiILTLdX7rsJ+YM6DYcEfYj3lh2w3Vlmp2nmG9gkTUw3h5akbEvWV
-	 NlGvqOp1MmjayFO1/D+mob8tHsPlixPsiHlTX2RFNEnVJJjXJ89Ozd3s6r/rbUWzCYw==
+	t=1797680053;
+	b=FHzqLjwOCw6VhZFZfCapO6ErKCBWQs70BdjtT2+fyWvds6rfqDkq01WE2Nu6Q1OT9Ojx
+	 19IqZK/ajfnw8G8ZOqcIdjhAdM7AQX/sQ0LUStaDwhVQtQOp1wxv2VTkF84m1xMT7Uw9H
+	 bzyefXyF6tS3Y9Y2WP5rtY5u1hXDixAqBFThfG+GMMvc5T3XbWCxZKtNMQK1o1DlYbOjC
+	 oK4sUnsYbfwxtQW9wyoWvt6byEPQnssD0fLdXgun8vRnCwsCkYHmSW36RLfySy9DZg4z+
+	 eiB5TpH9WJlC80Z527TKZw/evew9TaQFf4S5bcc49DN9w7uZ59tHwJPBb0PgWt+BLDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680053;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=s8Db0i/oRS8l8fjJOko+k0ONVQDbZ3IxXg5/LltCtu0=;
-	b=PfhjEcPhCbjFe4oI4lDDtvLUtSFj016YGq/FZH9yZoNTgtr/DIcmm2mOoncJwocrmutu
-	 SwdmH27PYlAXaVT+1C5ZnzT5OZY1qcN5GupTZGXvifC3HUZzXZClhKWzNyBZGDI2QnbL6
-	 V6P/V7WlPYpOQGvRPOLS5/JP9HELEF9eUqw9H3cSKIMIGERm8CHA39FnE3klG5qPN5MlX
-	 TA+2kAOkeWtB6SRLashy0B6RlCo+4ANQaa6Hx/SYaGRuMMUdxEvV5L2TfOaBBFgAxdSOs
-	 6388jwveNehQ/CLMACGt7Jc+4p2WgZ6txWWxZmg0Qi4k9WT+nU5jZFa96daJjmsUZMg==
+	bh=HYrLsSIufTknCe6lbde5oKqoF8irm+zzOxIb5UpHB5U=;
+	b=3LJCzm2PijSFX/0peAsVljxyZs9CHSgoNr1j5AonBL4DG9EpYXklW/PZp/mfR6nED3H+
+	 R/QrSOrFLud3TcjOenzNaR4ydDqDLE4ec6FpO8n2omPZkeQWD46RJimTZx/IKtb0pgx05
+	 xmomrpDlqbYzJz9vPzNS1Qbs464r4EpTCWZJDLqi2Ub2e/NMIuj73p2FjcIGWrDe7DKqw
+	 X98wE+CvXKPhIQo+/M7OgGVHYdsVryrrEg2xDew3qnK162KDI3I3ZRA8xaEdNIWs7oZVa
+	 C2VUOitvpvUT0W6CInmuwm4Q3R4nT/THOAqDdro/E9hMe50TbxkxP4FGen42lk9Wmbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b="FrLqrh/e";
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Kph0zzjw;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD791606A32F;
-	Sat, 19 Dec 2026 11:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD791606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5806606A332;
+	Sat, 19 Dec 2026 11:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5806606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=FrLqrh/e
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Kph0zzjw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797680155;
-	bh=s8Db0i/oRS8l8fjJOko+k0ONVQDbZ3IxXg5/LltCtu0=;
+	s=smtp-int; t=1797680165;
+	bh=HYrLsSIufTknCe6lbde5oKqoF8irm+zzOxIb5UpHB5U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FrLqrh/eZ+sk1CagkHjCZB7T+ABrvGnf3K7sHEMypBXaTzv+EjmklYrhPCG48QxTI
-	 4+vu2OPZNRPZBBZ3XWGdp0DKg5FtQnTIQFm8VFW7GRGJg1Jw1M7jAZZOwf04GWfLyn
-	 cVvFKqXJhCfKFHggcJsQmC6YxZ8DjraWH+LfJL5m+u8sxW21ZsbsuTkvytuHchHoF0
-	 OvpIraQXE0H8xs1FCQb0Nm2pwTedtwCK39+jcLFygR4jhNm8OSlgr/SohfKewtIGGt
-	 Ysvo+mgq0PkMwrJHxuIFO6OtmNeMGUiQ2ebVpKATPiNPj3MWDHntF9eo0i6hmsGfIp
-	 Pik//YqvnG78w==
+	b=Kph0zzjw9T+3zhORBKaHWy82kv64PQgJ1G0SZx5D/B7CKnLfJKmT5tyxwNKNmGJ/l
+	 rIEMWP4o5Wougkv1caYZkJ81GDXiQSAChrMJUk43fWOtOqPVtFtrbGm3FkdAxmTJwg
+	 RqIUFasn/Y2dHz5jkpaBURjF9CW/uc5tAN1jm2tOYydhuroZkiEPXhYpgiGsz18BBz
+	 A+ULdjqr4eXs/zezCtDhSc9GWy6E1PNzRDq9MoLsd1aj52sgsyuaofvoFhDiJySNlh
+	 3Q3dp3V70nqp85AZsngAlB6t9yPxsYcoit2RvolwppyMhq+9145Cji//aa3MsHIyow
+	 L0fjv0L9k1DmA==
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -63,9 +63,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	joakim.zhang@cixtech.com,
 	radu@rendec.net
-Subject: [PATCH v6 4/6] clk: cix: Register the Sky1 AUDSS IRQ auxiliary device
-Date: Sat, 19 Dec 2026 19:33:17 +0800
-Message-ID: <20261219113319.2901444-5-Jelly.Jia@cixtech.com>
+Subject: [PATCH v6 5/6] dt-bindings: dma: arm,dma-350: Document dma-channel-mask
+Date: Sat, 19 Dec 2026 19:33:18 +0800
+Message-ID: <20261219113319.2901444-6-Jelly.Jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
 References: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
@@ -80,112 +80,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register an auxiliary IRQ device for CRU nodes declaring an interrupt
-controller, following the existing reset device pattern. Share a raw-lock
-regmap with the IRQ driver so its hard IRQ callbacks can access the CRU.
+Some DMA-350 integrations reserve channels for firmware or another
+processor. Allow the standard dma-channel-mask property so firmware can
+describe which channels Linux may use.
 
-Restore the parent before child IRQ delivery resumes using noirq
-system-sleep ordering. Use the same PM callback macros as the IRQ driver.
-Auxiliary child teardown must run before parent regmap/runtime-PM cleanup.
-The existing reset-sky1-audss.c is unchanged.
+DMA-350 implements at most eight channels, so one 32-bit cell is enough;
+limit the property to a single cell.
 
-Reviewed-by: Brian Masney <masneyb@kernel.org>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/clk/cix/clk-sky1-audss.c | 45 +++++++++++++++++++++++++++-----
- 1 file changed, 39 insertions(+), 6 deletions(-)
+ Documentation/devicetree/bindings/dma/arm,dma-350.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/clk/cix/clk-sky1-audss.c b/drivers/clk/cix/clk-sky1-audss.c
-index 1da86f6def4f71c828b2399117c9edeea95bff5a..34edd19bb95f1aa1d37557e325b34f8e9377089b 100644
---- a/drivers/clk/cix/clk-sky1-audss.c
-+++ b/drivers/clk/cix/clk-sky1-audss.c
-@@ -523,6 +523,7 @@ static const struct regmap_config sky1_audss_regmap_config = {
- 	.reg_bits = 32,
- 	.val_bits = 32,
- 	.reg_stride = 4,
-+	.use_raw_spinlock = true,
- };
+diff --git a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
+index eab3b31aeba7bd7ba62eecde47ddf916d4927d1e..59f3b59b47f5c262b565c6ad376e01e1d7de0527 100644
+--- a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
++++ b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
+@@ -47,6 +47,9 @@ properties:
+     description:
+       Optional reset line, where the integration exposes one.
  
- struct sky1_audss_clks_priv {
-@@ -932,6 +933,31 @@ static int sky1_audss_clks_enable(struct sky1_audss_clks_priv *priv)
- 	return err;
- }
- 
-+#if IS_ENABLED(CONFIG_IRQ_SKY1_AUDSS)
++  dma-channel-mask:
++    maxItems: 1
 +
-+static int sky1_audss_irq_controller_register(struct device *dev)
-+{
-+	struct auxiliary_device *adev;
-+
-+	if (!of_property_present(dev->of_node, "interrupt-controller"))
-+		return 0;
-+
-+	adev = devm_auxiliary_device_create(dev, "irq", NULL);
-+	if (!adev)
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
-+#else
-+
-+static int sky1_audss_irq_controller_register(struct device *dev)
-+{
-+	return 0;
-+}
-+
-+#endif /* CONFIG_IRQ_SKY1_AUDSS */
-+
- static void sky1_audss_clks_disable(struct sky1_audss_clks_priv *priv)
- {
- 	const struct sky1_audss_clks_devtype_data *devtype_data = priv->devtype_data;
-@@ -1114,6 +1140,13 @@ static int sky1_audss_clk_probe(struct platform_device *pdev)
- 		goto fail_pm;
- 	}
- 
-+	/* Remove auxiliary children before the parent runtime-PM cleanup. */
-+	ret = sky1_audss_irq_controller_register(dev);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to set up AUDSS DMA IRQs\n");
-+		goto fail_pm;
-+	}
-+
- 	pm_runtime_put_sync(dev);
- 
- 	return 0;
-@@ -1123,7 +1156,7 @@ static int sky1_audss_clk_probe(struct platform_device *pdev)
- 	return ret;
- }
- 
--static int __maybe_unused sky1_audss_clk_runtime_suspend(struct device *dev)
-+static int sky1_audss_clk_runtime_suspend(struct device *dev)
- {
- 	struct sky1_audss_clks_priv *priv = dev_get_drvdata(dev);
- 	const struct sky1_audss_clks_devtype_data *devtype_data = priv->devtype_data;
-@@ -1143,7 +1176,7 @@ static int __maybe_unused sky1_audss_clk_runtime_suspend(struct device *dev)
- 	return 0;
- }
- 
--static int __maybe_unused sky1_audss_clk_runtime_resume(struct device *dev)
-+static int sky1_audss_clk_runtime_resume(struct device *dev)
- {
- 	struct sky1_audss_clks_priv *priv = dev_get_drvdata(dev);
- 	const struct sky1_audss_clks_devtype_data *devtype_data = priv->devtype_data;
-@@ -1172,10 +1205,10 @@ static int __maybe_unused sky1_audss_clk_runtime_resume(struct device *dev)
- }
- 
- static const struct dev_pm_ops sky1_audss_clk_pm_ops = {
--	SET_RUNTIME_PM_OPS(sky1_audss_clk_runtime_suspend,
--			   sky1_audss_clk_runtime_resume, NULL)
--	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
--				pm_runtime_force_resume)
-+	RUNTIME_PM_OPS(sky1_audss_clk_runtime_suspend,
-+		       sky1_audss_clk_runtime_resume, NULL)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
-+				  pm_runtime_force_resume)
- };
- 
- static const struct sky1_audss_clks_devtype_data sky1_devtype_data = {
+ required:
+   - compatible
+   - reg
 -- 
 2.54.0
 
