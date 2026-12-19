@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679833;
-	b=TkmCjc3Br75QPfHBoXW/j5HZjNNqUy98duzbSpj+MIbIOLpLDgkxW24QDzQZI2OVvI4g
-	 7dLTg7zlWdy8+rBVRYFllIJju3VZS2vBTk2DIBApNdx65ePwB4AnFlfLqK81ZEY+EGVgR
-	 Bczj0kDBuFTfSNWlyxcAUQmhf7B43v7+/GWqK1NF4tDv1Fu04/RYDcKA0cBLi+dGIZ9P0
-	 BhUc8PKnYIrUPp09Gkb0UhHcuQ0kfdPyd+1ZkTuoEpZ2N9qXUHUe1+r7w7W2RC5vr/toH
-	 PMErg0Rph0iBuTyqoSTDsklnUlAMxYHaGwJeOMYKSMGL+rRRpANDx2so5bf4hXoLG0w==
+	t=1797680008;
+	b=PdD7wg4c6OFxSvdA+zeQNUuy9meVK9eVzs4asyotI3B+lCYm3wZcQGKbaU9TqO7nJVia
+	 YYAWyb1fombrF4rWTlY7LvwJyBeQgy2uROwM0JFQHrM3HFnf6RrkKyCu83HY+8gUwJCY6
+	 TBVlMHcFjjSbO6OROEGthEUEprbZr6KW6uq8bjwj53QhwcmZmf4PhsddRSCSZiv3L1kKZ
+	 xr+48EmEIbnwOuIyCHX8cm6PgyWxBo76LVCKK+3/1iQ2H1GNf37sm/K3HidCPTQPHxJFK
+	 akjvs0DDYYa2Z5gsEaMpCRGrDy3zQVajM3UiIYHsV/64c0edE85GXlPMlsiStSPcoqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679833;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7h9ktw00rMzqB4/qdHmObx7rqdwvskOlWtfovFEAqQY=;
-	b=AT+Uwnm3+IxuMAeWsJQ96zuTvnjgBorSCQvdWlyyqjWCmShuWJ85ap61gjEoLLaRXc08
-	 ryFtLBxjOEf7NsNtHstnnHc3/W+UWTfbJ32B9IONFCsBdyAC3ILnglKlMvXbr1zCa3O+B
-	 aL69Mh/N65Gb9U1DmdqtKvYC7Lcck5Rwqi0r0vLFvVEdmSVP9VEwPUKzKRF2DSH4yqGn7
-	 XBh52JPt6oA+0LGoPHDi0Phul0C+fIWBXcIkeYu/2bMPv9bR54l2R8/XIrztoVcR9MyEb
-	 Jj59/gm2Swq72PWg56yDqtQt/n2aBpfsHRWtopXKCKtmf0jZvJbyGJ8Zwxa+p3FLtCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680008;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=T7T/5km8GBK/00Eqqorf8WKGAaR4yz8ycn3oMlcDPw0=;
+	b=fqkN6zBX6khvTJ64WQAqGYBjs5l5qbMaxRnqL1ONMuqaHkG+zY6ogbQ3FgUhjvt+MJHM
+	 dkvbIakMh/w4Ysf6RiX1ByfB+etAwJ6ugcMEFFp1++3cmjyDM1qvP/ZDAPrPeI9HG/W/j
+	 dCJXydIUvh4JBWV13ZgYY1H8+XdZv5ddcII5xth61ODMgRSuy0FkJCfbiwcgnWBIINz+F
+	 FtoHHssCNSvs0qxveLpxMTr0auQYGaRSLddoA2KTKa1reR/5aeH7c9sBZCxz0l7kqxPFf
+	 3UjLMoavRsaXWAV5LxBN2yrvM3OPY2v6mZw8ZXyP5tqApguc4Ddqu3p22jC5nymGL5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZL4KKJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iqJdSHSN;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF20606A33D;
-	Sat, 19 Dec 2026 11:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A791606A32F;
+	Sat, 19 Dec 2026 11:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A791606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZL4KKJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5A51F00AE8;
-	Sat, 19 Dec 2026 11:30:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797679833;
-	bh=7h9ktw00rMzqB4/qdHmObx7rqdwvskOlWtfovFEAqQY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oJZL4KKJZR5pK+yMDxhfHpwuymD1AlxC/HzRVlU0VQAkyyuAgTQG6Xe/xHYjDbTll
-	 ERQOh2mIafNfVVMBkoM4KrGRT3TWhT0qWOfJGlXAlfk9KJUBPtpRCQEanKw4QRxKex
-	 frB3deinw5unc5KK9fS5IMX3XpbfiYysQj6jrVM5e6Eotqn5evyC0GWe81Jo/HJ6uf
-	 CHyPwPHUtj3C6UDVbRl+8j/FpJ/CLa9tUT2NzkCRVdK22OLTC9zWrI1F/fNjttmcYM
-	 tvDONJjRrBP0wIBeTofvdMHmzCs6EMdLRGyiyXy42937297vL9JCJB/tDEeKv/iFXC
-	 FBszA6vtctfVg==
-Message-ID: <sashiko-outbox-279397@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/9] arm64: dts: qcom: msm8996: add CX voting for the
- video codec
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261219-fix-8996-venus-v2-7-ad8a4f82ac14@oss.qualcomm.com>
-References: <20261219-fix-8996-venus-v2-0-ad8a4f82ac14@oss.qualcomm.com>
- <20261219-fix-8996-venus-v2-7-ad8a4f82ac14@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iqJdSHSN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797680124;
+	bh=T7T/5km8GBK/00Eqqorf8WKGAaR4yz8ycn3oMlcDPw0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=iqJdSHSNG69KxkaOrVCRma/Fp18Nv0YmC5jQRH+d48KpO4cKkk0yxLXHi23Wlu/yz
+	 eN5oy2pZCJZFXsEpJq8IeFWcWRG6352dj377PJY5wxEoSBNLYDM39lgNxrJUuyApYJ
+	 wa1u7WTQZLAMKgRTI1ROVY2L647C1E9IBkus9dxB+FqFS46c7O7FJTcyCzsXhIVdk3
+	 UE2/guXhHSOtW1vndWdpmZuoY471sddY2FDPgWOGKRmEyDVWekk6+3TJYiddBmndp1
+	 l+bUIc3peJ8mAXdRVHr/iX2wfqFTO6dzMgfsyB6kYML6/PK4KarteKnpm1xSV6Msjb
+	 hVh+do0rCY6PQ==
+From: Jelly Jia <Jelly.Jia@cixtech.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.murphy@arm.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	tglx@kernel.org
+Cc: devicetree@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jelly.Jia@cixtech.com,
+	linux-clk@vger.kernel.org,
+	joakim.zhang@cixtech.com,
+	radu@rendec.net
+Subject: [PATCH v6 0/6] soc: cix: Add the Sky1 AUDSS DMA-350 interrupt path
+Date: Sat, 19 Dec 2026 19:33:13 +0800
+Message-ID: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,83 +75,91 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 11:30:32 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: msm8996: leaked CX corner vote on venus
-  unbind
---
+Hello,
 
-commit 09b024f6dd9cc9dd7c277876e9f07a7d98acd232
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+This series adds the CIX Sky1 AUDSS DMA-350 interrupt path through the
+audio subsystem CRU and restricts DMA channel registration using the
+optional dma-channel-mask property. No audio client drivers are added.
 
-arm64: dts: qcom: msm8996: add CX voting for the video codec
+It depends on the companion v9 series, "dmaengine: arm-dma350: Add slave
+support and Sky1 integration". Apply that series first.
 
-This commit connects the MSM8996 MMSS clock controller to the VDDCX power
-domain and adds an operating-points-v2 table with required RPM corners to
-the venus video codec node.
+The CRU gates eight DMA channel inputs onto a shared GIC interrupt.
+Implement the irqchip as an auxiliary driver under drivers/irqchip/,
+following the existing reset auxiliary device pattern. It shares the
+parent regmap and the same CRU DT node; no new hardware node is needed.
+The existing reset driver is unchanged.
 
-> diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/=
-qcom/msm8996.dtsi
-> index a75347a2d4f81..2f5d6980c3164 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
+INFO_AP_IRQC contains per-channel interrupt enables, not pending status.
+Dispatch enabled children and let their DMA handlers check the actual
+status. Level flow handling with IRQ_IS_POLLED retains masking for
+disabled and oneshot-threaded children without spurious-IRQ accounting
+for the expected IRQ_NONE returns.
 
-[ ... ]
+The parent interrupt uses a regular non-threaded IRQ handler, allowing
+disable_irq() and free_irq() to synchronize with an in-flight handler.
+The domain's init callback sets the IRQ child as its PM device and
+requests the parent IRQ before publication. Its PM callbacks quiesce the
+parent IRQ around parent CRU power transitions, with noirq ordering for
+system sleep. Shared clock, reset and register context remain with the
+CRU driver. On removal, the domain's exit callback frees the parent IRQ
+before disposing child mappings, then the core removes the domain.
 
-> @@ -2425,8 +2428,33 @@ venus: video-codec@c00000 {
->  				 <&venus_smmu 0x2d>,
->  				 <&venus_smmu 0x31>;
->  			memory-region =3D <&venus_mem>;
-> +			operating-points-v2 =3D <&venus_opp_table>;
->  			status =3D "disabled";
-> =20
-> +			venus_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2";
-> +
-> +				opp-75000000 {
-> +					opp-hz =3D /bits/ 64 <75000000>;
-> +					required-opps =3D <&rpmpd_opp3>;
-> +				};
-> +
-> +				opp-150000000 {
-> +					opp-hz =3D /bits/ 64 <150000000>;
-> +					required-opps =3D <&rpmpd_opp3>;
-> +				};
-> +
-> +				opp-346666667 {
-> +					opp-hz =3D /bits/ 64 <346666667>;
-> +					required-opps =3D <&rpmpd_opp4>;
-> +				};
-> +
-> +				opp-520000000 {
-> +					opp-hz =3D /bits/ 64 <520000000>;
-> +					required-opps =3D <&rpmpd_opp6>;
-> +				};
-> +			};
+Changes since v5:
+- Replace the removable chained handler with a regular IRQF_NO_THREAD
+  parent action, requested from the domain init callback after the child
+  domain is ready but before it is published. Failed requests never
+  expose the domain to consumers.
+- Use normal IRQ-core handler tracking for suspend and teardown.
+  The domain exit callback completes free_irq() before disposing child
+  mappings, retaining the unpowered teardown protection.
+- Drop chained-handler and IRQ_DISABLE_UNLAZY bookkeeping.
+- Clarify the gate-enable register and retain the requested-child module
+  references without claiming they protect all mapping lifetimes.
+- Apply Thomas's struct alignment and one-line unmask formatting.
+- Collect Brian's Reviewed-by on the unchanged two CLK patches.
 
-[Severity: Medium]
-Can enabling OPP-based CX voting here leak the VDDCX performance-state vote
-when the venus driver is unbound?
+Previous version:
+https://lore.kernel.org/all/20261120053529.371923-1-Jelly.Jia@cixtech.com/
 
-MSM8996 uses pm_ops_v3, whose core_power_v1() and core_put_v1() callbacks in
-drivers/media/platform/qcom/venus/pm_helpers.c never call
-dev_pm_opp_set_rate(core->dev, 0) on power-off or teardown, unlike
-core_power_v4().
+Jelly Jia (6):
+  dt-bindings: soc: cix: Describe the Sky1 AUDSS DMA IRQ controller
+  irqchip: Add the Sky1 AUDSS auxiliary interrupt controller
+  clk: cix: Preserve Sky1 AUDSS interrupt and reset context
+  clk: cix: Register the Sky1 AUDSS IRQ auxiliary device
+  dt-bindings: dma: arm,dma-350: Document dma-channel-mask
+  dmaengine: arm-dma350: Honour dma-channel-mask
 
-During venus_remove(), pm_runtime_get_sync() restores the cached performance
-state.  If pm_runtime_put_sync() does not runtime-suspend the device (for
-example when power/control is set to "on"), core_put_v1() is a no-op and
-genpd_dev_pm_detach() unlinks the device without dropping the genpd state.
+ .../devicetree/bindings/dma/arm,dma-350.yaml  |   3 +
+ .../bindings/soc/cix/cix,sky1-audss-cru.yaml  |  31 +-
+ MAINTAINERS                                   |   1 +
+ drivers/clk/cix/clk-sky1-audss.c              |  49 ++-
+ drivers/dma/arm-dma350.c                      |  16 +-
+ drivers/irqchip/Kconfig                       |  16 +
+ drivers/irqchip/Makefile                      |   1 +
+ drivers/irqchip/irq-sky1-audss.c              | 281 ++++++++++++++++++
+ 8 files changed, 389 insertions(+), 9 deletions(-)
+ create mode 100644 drivers/irqchip/irq-sky1-audss.c
 
-That leaves VENUS_GDSC, MMAGIC_VIDEO_GDSC, and MSM8996_VDDCX pinned at the
-last voted CX corner, blocking CX voltage scaling during idle and suspend
-until rebind or reboot.
 
-Calling dev_pm_opp_set_rate(core->dev, 0) in core_power_v1() on power-off
-or in core_put_v1() would release the corner vote on unbind.
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+prerequisite-patch-id: d19a15bf5a6aed8ab078eab07594dbdfd81bbcaf
+prerequisite-patch-id: aad1bc3c30a4825048143a3e0395e696201548e9
+prerequisite-patch-id: 2e9d1a314d10e25bcd4e2285b36471200a9f17e6
+prerequisite-patch-id: cf5b4f0b15f7e217ded422fa78c169653004d70b
+prerequisite-patch-id: 605f858ce360c5ed803d86313418bf51ea1c412a
+prerequisite-patch-id: f9f40872b004a62f7df69607a1e27f0c2400c9f9
+prerequisite-patch-id: 16f5ca5be725c58b33a32c7d79f9620dfbc9fb1b
+prerequisite-patch-id: 35a131120417085bead01cd84fe7ef2830057b63
+prerequisite-patch-id: f966319777627fd51add1c4383b174c472b3c18d
+prerequisite-patch-id: 7fad1a8ed3e6ea6c8d36f87f40ad673838c64900
+prerequisite-patch-id: 573e6337b7f73118f81d5e594d55613331e97e97
+prerequisite-patch-id: a3ef2f6535d9a5bb48895b8568a6c736a1d25efa
+prerequisite-patch-id: dc25252b6e71a166c0e5a802a380bb4edf1bb757
+prerequisite-patch-id: 62385082b538a0f354f44a70c2c251771238e047
+prerequisite-patch-id: 446cb4e8d81df316f1a752fdb34dc1feb5ea7768
+-- 
+2.54.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-fix-8996-v=
-enus-v2-0-ad8a4f82ac14@oss.qualcomm.com?part=3D7
