@@ -1,74 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695622;
-	b=YclG6Ur1Da+3xCS/8zRN3kAVdOfmgTHxQaelADq9nKgLU+AM6eBKo0Ocl3GZGlGnj1gJ
-	 yHoozSg9oFkC3ILZrQkIi7vOx+zqKhXOQYJ7asd8Kgs00lqUsu/X40QsHKqqU+XuMUcpo
-	 8UW4qy5iBwkSknpXFCiV07p5iVHTStabZbgWbmdeeL9XWNFIyLMOkxC/vInqJgHmmU2L4
-	 1DyjgcNFjhpDSqO2y+lErZqyyRZJzxrPwIWak1uAlACfEvy82rVDJO3g6bRBBMPImV73E
-	 KDk4xquXUYgBXLNbiGjB7zgVMMD4nKabqUCMzRDoiToJ6lbOWpvZP0CzmoC9pikc3fQ==
+	t=1797698477;
+	b=IRiGjsoZuvKFbWjbHfSraODVoiqs8i4RggRU3KlhX9yA+f5I+VRzwyhVdS7ynyhNl1Mt
+	 1wczVqkIIYdJAyt9ykE2eJKVaWlcPObmqnf1oC4oMXA+rB+IgarDEt+0sZWGIGeqTkhrj
+	 faUf6QmwM8r0Qe/Pt/8esLkEIOjte+WjY50QljMt3HHQeJ25IxfWVgP0Ix+cgCzF9eH6s
+	 D6vUfRdyhVgMcLA6RHqK+DmIktTZK4lnIiGgdbgltUoeJByLhjC1amsG8yvCX8o34Q+Lm
+	 BSMS+GGFqT8P5ma45dCYfrmvJS57qcG7m5XCscrKLwEUboOGN6sX/8HBKe3Qme2/kEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698477;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3xOELdiZh+5pFjx6Esrc1gjrdiarqs5gXodCSfJ8L2s=;
-	b=pkZi9q73MamIYthYGrBcw6Q26luYjEeW7RBkCrELPGLan3/Yj2eRPAH/nPLhoRiFEHb/
-	 3uuDzm2guOfTNXGvvWsu1Dx89s0UyxL5zFQY3tb5Mjo9SXJXH2JQ6AXRG2q1NERHcm5y4
-	 uI7gmnMzpwBDs7ZENnXJAjdbb8G5mVamMrecZvuDnBSu7l3kVz2/3Sg2ZrW8D4SBtSNAN
-	 5ircNtQ9CIrMzwQfGN7iJpZnRMnnfEkJVs1AsvCHQqiujbsHb6+WUn+bJRgeagJLV/mrr
-	 6lHctIh98o9n23TvLqPwC0aeikdFiZo5kkciYhnjNxzJQP+Rlb5Qe3VbLRCDMzgiXqw==
+	bh=CNJfdFbYFU/IFXCxO2AD37bcEFvsYa1OnybHVmIXbQg=;
+	b=QJAA72Obceg6JAN2DcTtvDX8WYeSOHDd0SVS2LiZERjF+HlPwIBbHtRSosEBkhgDTOHc
+	 qDNZsGGnubgkHcC+U3O+P3UUkRbBBPvHlX/zI01zwsTaQGzfouW11cFB2OAXhVU+l5nCk
+	 p/LNdzVkPRui5F1+ICXEmT+nLGrl1aysPdh1CAYTh4kwEWrmoXz3iSR5V2eYtpa/kilfY
+	 KsIF4Qr/yngwc29dPyNhpkjpWlnNcrQftsaMZh9XG2yHGiUUW0BNdbvQXJWtn/WbySOCE
+	 RXJzNYEPsfQ2PPIHGvmfekowlP9IJeGBg1hDi80EJejG9Cpiij0dJSL7qg1+wNdonFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEf3HKG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K70mTJ45;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F8B606A332;
-	Sat, 19 Dec 2026 15:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03E8606A32F;
+	Sat, 19 Dec 2026 16:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEf3HKG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37C31F000D9;
-	Sat, 19 Dec 2026 15:53:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K70mTJ45
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6A81F000DA;
+	Sat, 19 Dec 2026 16:41:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797695622;
-	bh=3xOELdiZh+5pFjx6Esrc1gjrdiarqs5gXodCSfJ8L2s=;
+	s=k20260515; t=1797698477;
+	bh=CNJfdFbYFU/IFXCxO2AD37bcEFvsYa1OnybHVmIXbQg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KaEf3HKGS1cn85LuAE3/7XtCCEIrSkcWJt96Yd66Z1zAsTSdRsg7EB493lGHReKSx
-	 wFqnTsBywV9Fmwu2IyjjuUp7e4HG0OxXp6jTZOPvPP/PNVefnL7qIOY4W91LpVezbG
-	 8q2EsYKRoEC6ExWcuuRGY6FkgJQKBDnTe4jIlLZesD6J2Yjm8n9l3eBuN3oe4RIG5f
-	 o+oIQkdZD+DHTv3vJPpxFo6ws/F8134NPe5NiX4pnBCo/ANNMIS1/p48I6nMeXp8RD
-	 lcJXzdr4Msh2U5gO2+fTEcVXfhBRz8ME3yh87XahUnKoeGdPf/+jKd/T1dLK7mzqwo
-	 6NeHN6b6nueeg==
-Date: Sat, 19 Dec 2026 16:53:39 +0100
+	b=K70mTJ45yuvnHC2TRkQ5KkKZS3MI0kovQWczNLqWZ/2nngiOa4Cbg14sz15xHX4lC
+	 yeObw+BQ+pbTpyL3BVHZE1XGtizHJda5H98a8C+vCOzgWSIa7YXmzAnPESDf2akJ5W
+	 pXEPYYtAlJOVS5mzaF/iQu9/Do86iPoiy6wnwI8E06zGQ+PFWj5QF7leog78Uja8vy
+	 odPsNQmIol+AHPDYM80X4HagoKoryagbZ79iVQCOR8NLb1pxR17/6V78hgxEGlVTCd
+	 IrUUpmBy22vHdXHk628TCE8XUO6eacJ70besPPojjWFBnPPHDb1ZtiKwYgp6ZjZCWE
+	 MKyaBXhYJ/urQ==
+Date: Sat, 19 Dec 2026 17:41:14 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Rob Herring <robh@kernel.org>, linux-pm@vger.kernel.org, 
-	Jordan Crouse <jordan@cosmicpenguin.net>, Lee Jones <lee@kernel.org>, linux-clk@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Harry Austen <hpausten@protonmail.com>, devicetree@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Viresh Kumar <viresh.kumar@linaro.org>, Jon Hunter <jonathanh@nvidia.com>, 
-	Yassine Oudjana <y.oudjana@protonmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Simona Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Sean Paul <sean@poorly.run>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	linux-arm-msm@vger.kernel.org, Rob Clark <robin.clark@oss.qualcomm.com>, 
-	David Airlie <airlied@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org, 
-	freedreno@lists.freedesktop.org, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, dri-devel@lists.freedesktop.org, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Robert Marko <robimarko@gmail.com>, 
-	Romain Gantois <romain.gantois@bootlin.com>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	Ilia Lin <ilia.lin@kernel.org>, mfd@lists.linux.dev, 
-	Marijn Suijten <marijn.suijten@somainline.org>
-Subject: Re: [PATCH v16 53/70] dt-bindings: arm: qcom: move the OnePlus 3T to
- the MSM8996 Pro list
-Message-ID: <20261219-efficient-ara-of-champagne-8c924f@quoll>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-53-34de6f321794@oss.qualcomm.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
+	Stephen Boyd <sboyd@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	Brian Masney <bmasney+clk@redhat.com>, linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH v7 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
+Message-ID: <20261219-majestic-excellent-koel-706fe8@quoll>
+References: <20261218-topic-sm8650-el2-clks-v7-0-c1dd880dabb6@linaro.org>
+ <20261218-topic-sm8650-el2-clks-v7-1-c1dd880dabb6@linaro.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -80,23 +63,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-53-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261218-topic-sm8650-el2-clks-v7-1-c1dd880dabb6@linaro.org>
 
 
-On Sat, 19 Dec 2026 01:12:19 +0200, Dmitry Baryshkov wrote:
-> The OnePlus 3T is built on the Snapdragon 821, which is MSM8996 Pro
-> (MSM8996SG) silicon, but its compatible is listed with the plain
-> MSM8996 boards, so it cannot carry the qcom,msm8996pro fallback.
+On Fri, 18 Dec 2026 11:02:51 +0100, Neil Armstrong wrote:
+> The SM8650 LPASS HM, core, audio and AON clock controllers need to be
+> described to drive audio from Linux without the ADSP firmware.
 > 
-> List it with the other MSM8996 Pro devices.
+> Document these clock controllers and add their clock & power domain ids.
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 174 +++++++++++++++++++++
+>  .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  45 ++++++
+>  .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  28 ++++
+>  3 files changed, 247 insertions(+)
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
