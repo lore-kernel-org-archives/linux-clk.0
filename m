@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797687898;
-	b=Bj4h0JSywwgqt286WX/bh3ZxFlpsjjW0wGbjNd2S9GZ1csdqTvopsIoqPlf0uLSnTAz0
-	 8rkQbskvBeCP/5hkd5NmkeEo6twtynB12P8mWcVjEpqHRHWqc1axWI4tykjNuKyzCJLLH
-	 8tjBpkNVhOeJaNMwI+vOTdZ+mAeVj9XWQ/d8GwCD4g+Oh51erN/eFd0y8TFC+W44Lctc0
-	 IT4czC4BI4EMFiEuFmSkp5pCO9bs8f9ScF07LcwrAbdcIDl5GUbrk7fPE4kvEYkb+jhan
-	 CF4bLHOtEh32/pgkOU7wECbPIlqvA1hbqfwcSgqLHG6MIPzHjT748U0W1Ty+YyFVgLA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687898;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797687910;
+	b=zXlO6UX5jDA1EFjLKn2I9A2NIsVwgJx0xAd+Nr/L0s2AkXa7KjekKOC3ajZ98ucy4lhX
+	 3kUFaLc7xWttCJjbe34rUmthWNPymGjJVecxriSdPjWw8KbvPGkKiiA7iRSoZtEehjm0H
+	 Rwg54pbf+jO4IDD1P6uG/NxcDmZSVEiygI11DnDmYKCLPfDns+XWDDoBB5mqUxTQKXfaI
+	 o7XhviM0jjN9USVZSUWQHjuzIxNjxH1PD0BKLfUG4sAZ643/rptOnRiOMbxC3dfcZ1JUT
+	 fge0nidv1s6mIKFWiMLbX5+dxOfWYU+VpGIIxzoLoIzT7X0jfy8MtOBQoyrkC56B4rg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687910;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-	b=J3WOZz3vgOxD2sPY0+dZ79EBtk3KCAf4HIMAr5u4gabFiMWdRNE4V7D+hTCgkNSy3c0I
-	 j85VqbWxseNaKPGkt88CqzuhQVoYycuKAvFa6qyU1lmn9vAlRFK5r6hcU3AfiN+5mmPOs
-	 7uI82OG+jI5Ut80B9Y1Xc6hWma2ZJwOoErHW1mq4ssqO6dlX9VC9I5u04ZsAJ5FJzlDa9
-	 xcOBrPqfUE6PwDTV1/yQq9rIQ7CmQP1tRrgo2CPJQ5Yg2R0SLMv9B1oKu/mb5GmBooef6
-	 PFBOhqsUWh18t3spsDmV1tq5atYOVRA0TKMi0Ta3hAuaym/M0t+n5UmfuLHpQzuDKBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cF6PkQqL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=a+lXkdfgjADzjI6bGaCR3tzVjsLQ2r7qtRqctfEUfTM=;
+	b=J7MVm4M5ABYT9m7J3wsrFxpn1VW05zJZ7qUwFOguYD82cEzVBV21KA/5H2ZFru2JdAsg
+	 HXppP7NwwSJLkZCxpOQzr2BP95NmtncvxRJ622DXrctGvBZ4iNY639v+KOcHJd7WbgccF
+	 T/oOWigZV5o08VB4UXwo4QhHRMQC58s4eufHu5LvFMG/z+wKrdJom4Pz2d+s31tS8+SoW
+	 9qowzIGz/Lrn5yS2T7l4D0audan9rZVvw/CmpBZWRLchrOaC+PAwYWOlaqIIfg4Vtyf8/
+	 83SQRyu7hzUKA0oRM4zrIpIsNislXu+v0Q4+gl2MmUL0Tv/Tm3gnD0NrPNOLFmU+ieA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tuxon.dev;
+	spf=pass smtp.mailfrom=tuxon.dev;
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=fnNvdUgC;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F616606A333
-	for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 13:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F616606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EA7606A333
+	for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 13:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3EA7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cF6PkQqL
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a4e434818so1390406eec.0
-        for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 05:44:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797687897; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kQt+BXJra07PMLUp5zLOdPi9jwWWsO1u0cBEbwglUofO0TLSZFiZod3FDjy09fCuFH
-         I6c1zf+pPkM0GkHrou7SdsANx2o3Dk+LpS5vgV7/4A4Gsr75inpMVZ4HnLsRmN69ETDm
-         oC7l3pGvwwOXRZyRtcAI1Re+EY+ybZPTSlbUD5Vfq4WkE6bIE4r5/qg27MUtiorgMoIY
-         u0kQlDzyqeIDJFIo6J0x3DnpS16W3gpTm6/uFuORPEbr/TXmY5gMmdfJs49oLEK5HSCg
-         eoJY0VrhS1LX2a6m8JjL5A+q+CExzUJLeuT7c+29IriKW5Qg5HFQI3XeDj+sE9eIKbtC
-         /wRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-        fh=gvBjV2tPfoPikfNuVODoZwWvq7w1If9cYL0XvxorJk8=;
-        b=bTjjpN/MWxYbft9D92Fk2w8GbdmWshVaY5GcmPfDgXgOIvJ7Krp0LwZJEik19ULvqX
-         GGJD99pMoM64nzRXuZYnfCG7bOCBIKC/SZwRKCwhAy6XKq/3XMr/JgRHgK+y6zRYXAoe
-         TzgvoYAARgX5H+ikr4+aIAnGxn7++u3E6qXWBkx2NezVAiJb2Dd+7SSlT2U2wNOMAM5r
-         jfrUFYcZsf7oQB2Qzq1repBv/W+jXxbnvv/gJYSqTUWu8MKzk33u+PYa/4NfuF2mQnHQ
-         suhSnnmO49aDDxF0DAuj3XX+6qAbdYVeG+C54c27zJcHXH+2C+GDCp+VcNfMMaFFa8Qq
-         56NA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=fnNvdUgC
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so20001855e9.0
+        for <linux-clk@vger.kernel.org>; Sat, 19 Dec 2026 05:45:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687897; x=1798292697; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-        b=cF6PkQqLQipbqacJywsRWtydjy2h39ST2gKZlbISXR53fInq3QNnASxhl6XlgURjzz
-         EXsKhSHRciDXFwNvcWlAHoOotUy6LHqz+cdgKtHPQ9q6N1wGR1PBFfF8x3SmUXTVoht8
-         80LkK7jKFfdFkzOwOg1jsPMlTD09rn69+ZuqiWfT7yUECZv/GT9Ctm+8WuM6OCNqHpfF
-         FZ+O/zRDzPSTeYqYvicGhFiq8NOt04/YxvhBq6HMKiYrjPh1DuCga1EtqWKU3iJ6fAOC
-         NiZbg6o8fwOx5L7ZI5dJNi2kHsGz99lprN2qDhGKKFaV3yKv91wLOZFEjOwrrX08pzJX
-         DvDw==
+        d=tuxon.dev; s=google; t=1797687908; x=1798292708; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a+lXkdfgjADzjI6bGaCR3tzVjsLQ2r7qtRqctfEUfTM=;
+        b=fnNvdUgCxp/gJAirUEpoA3shlPv+HIjofFg4HK2XiDvUAENLaUjyvwgBhkTQZ1D/Wx
+         fgozTh+7tZqdoJzvb1VxL387qD6FuH5wbzF21DkSh4ogneKiBgCZ2Fl2+JieDnEAPoyY
+         PMPTkL0deFPgB1pdvwKpgobh43dhUf3SnnkWCg6hwpltY7QW7kjkYTvHFvvd0MJj5Rh2
+         SFVLcrA7EY99c74F01rEka+YvxUUZK/z6XEkmWEmhmUDCuj2hjIRxaPtbpuqw5BcYKf4
+         zq16a29mifJHXwLjUEc5V7KHhsn1gj+qyh0AKcIeLln7yuL64sZYKJZZpkCf/ItC88mY
+         RRhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687897; x=1798292697;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-        b=Qh3IFboGb0TC/OeWxMjagKnkTkmQxYXn5j/cLd/C75UjuguTcbBLiq4wxHST+bxXGG
-         jzZqFsNayD26/TBdtwRMwtTNOx7bWY8yxHo2NBK+VSyHMOLZXPxkUv7IqgBg97xY9LdV
-         rkH5++iJHDSGBlfWe8kVAAooMYbhh97MyuFMb2mDPtf6rMbFGDxbUr4CasaC/En2uOvy
-         fXIhj1ZLAIX/zcP2VRCpJp8xL3yN71nmohsVoxdqFhU5LzDkdq/trBcIZCPKH83gAAUp
-         /94SeQ77UypPy6gN39qyt5/kmqqPBId7G/FmicLH70I9MbZb350krpxTTGKlHFiJRYTN
-         cqIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEK+ZHTUIIqLpc1+/7WL5kxB2fHE7C1PKhm3U9jZJ5Y5JvTVc95NLFzU8ewZ7rMpK3zPjmSSRh+QGY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvhbWuckfzqM9kyG6RgEQLCG12YBCtBfYgXdAKgpmwAeQO91HO
-	DCRd6m1m1Dr8DinfbGlNxTLi55cOzsk5R2rshJDPvxxL7RBszkkqdc1xiGx4LMa58rmoj99I95J
-	mI+B4qhpFEIO9vBsSF9uKgWwJqKKMzSY=
-X-Gm-Gg: AZFdTZeZmd/AD90GCrgqxnZxwimXRaudIu2lEGTYXxrVvzNryzoAWQEQQkQR/r9XW+e
-	AUX11Sho7TKTf+yT5uaM6pzSRpfz4cOlVg9qUr0NlpZ+gRIfgqxg/Hwy2LZ40ed9ApWC5HCfByd
-	qWjafiqnFHmdIpMai1dQyqT8LFUfFl54NYytcZ+As+MGETI85H3s80dSpr7umHGnX7nDaEY4TFc
-	/WkMqTFjgiupOA5TntWeNjxyTPbzE872Gl/iDfYbmUprkzOoUFVUe7rxgrGZgPmywodqFC48HOM
-	JjBVlXZmx8eNuGPIjsPpzkSnIU4umJX+5Jy1o8f9ur0gtXzZkFU9LaGaLuImZDsdR3HeYqWFrQ+
-	XfyPIwD30n+UdKRL96+1TG9fw9C3NsVyqLhheSUGMzfXen0anevpjg581EjR4eoYiZ0R6vaX2Zs
-	S9T7qTwlswMqlgOEc5YYIZs6SdpMkXLPbMoEuWxYOlHZ3afKxY9aG9f5yQfFYc/D7LtGX7e02E
-X-Received: by 2002:a05:7300:4794:b0:36c:a3ae:936e with SMTP id
- 5a478bee46e88-38a921e394amr4476648eec.5.1797687897091; Sat, 19 Dec 2026
- 05:44:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797687908; x=1798292708;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a+lXkdfgjADzjI6bGaCR3tzVjsLQ2r7qtRqctfEUfTM=;
+        b=i0VwlIp0dMV7dIljhIInnLyNP2/nyt9cq9sAzBJpevjEKXm/l60ZfhPV62AeXRiHqX
+         nbszqomNdb+NKhUJMT5mxYxNNFYnUKvFJq3F5yeHNIJdVVFegD516Pyw+e4GT054utW5
+         a9G2XcLKFGDYw1agTBBtEw2U+LvyRQhM3HZ4YJNWwK1KWyTeSZeoGtvs6Bb18dNzRx5P
+         hwF2hfsZrV4wbbtykgyO4TMSfTLAbUvFxXFGvLdtvW/5NSasuYQgeDqQGaRnNDnQAmc2
+         wy2G2bbt6N7+wxvpu/PhpxsqM7XJphesRyowA3v1goXF9733zjkwUmZN67ZBVAgDreFi
+         K0AQ==
+X-Forwarded-Encrypted: i=1; AL+hErESRF1+8W7qKW3Q5OO4JOH1+toA4nmZkQ6WKozEg02S5IkyhtVjk3M9PfSkbVkCtxjHmrNVqMa0yPQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkLswd/Tt01SjkD2wH3YvzaMJbbrBTewkg/kysUMsf4nzLVAxn
+	gZZgTxwPBwg4+q5IOvMcRpqvJ6WFNheFFJl8DqQekt0Ct9PUVCTwYvDubyeBQjijZX4ijW/UYKy
+	6qAn0
+X-Gm-Gg: AZFdTZemCiBUzXOFrly8K619h/JZ2CnUxGAC7bgg1/Yij/oTWuyGT+kCXyQb2cWpEky
+	7ZKaoh2EM9wfSMPFCe7LeHkxURQg6QgPrayeOFzgeIhfhw+C5BGvrwn0UhYym3bMbTq7Q77jjow
+	EJvyMjjhQn2zs4VyzfIZR2KjrE/ok7TjKZqIdsQAbRRQ6LrlTNlfFp0JhhSHDOYyZQPjMsiCwV1
+	vL6/wSAY2haJ8uVlgo78Mu/TFvkNKePCGNYibwf/ZtlpK0U9LQnj0jEyiTxeh5mneuq3t/tFTjh
+	UrJb6i/hkTZkqfof985hpaJKUmiyaBxP6jKlKuUV1a3g5YrRosKonZ1HObUy4giL21854DX3AWs
+	kFSKtIvb+av/Ytnyn8otHHhN8hMDFiYNNmUonJqO5wWykZTv0I9BBOALqSWE/a+D+Xvem9lTkbZ
+	46lT1eYywx4EGQqZrwLHkLCV6cmFQm9C7sjYIyvjH3LlhD0PFVp1dyX0TX+sbo16xtTCCULVT82
+	uKTLNY1e71H2n+aEacgOnmxfXoxorGoJcPrOClJeobTd3XSoxILLabPq0uSuPd2nE1giGWr/AgA
+	7wH9OkGymvbprBEGB04Pjq90OLSF35HQayS7jgWo7lpxq1rwMW7jSywrVw==
+X-Received: by 2002:a05:600c:3b0e:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bdb2567e7dmr29208075e9.31.1797687907875;
+        Sat, 19 Dec 2026 05:45:07 -0800 (PST)
+Received: from [192.168.50.4] ([82.78.167.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419a33sm3672266f8f.28.2026.12.19.05.45.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 05:45:07 -0800 (PST)
+Message-ID: <e5a96f44-a016-4139-9902-ee4107ccf5a2@tuxon.dev>
+Date: Sat, 19 Dec 2026 15:45:06 +0200
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -105,95 +92,95 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-tegra114-mipi-cal-parent-v1-1-de4abf356c2f@gmail.com>
-In-Reply-To: <20261219-tegra114-mipi-cal-parent-v1-1-de4abf356c2f@gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sat, 19 Dec 2026 15:44:45 +0200
-X-Gm-Features: Aa3M54rtC_vv33zsGNGEfAJfODnvgKJfYgxm-qVXEppmdsxHzB7U2pKi68y1KcM
-Message-ID: <CAPVz0n3+5k8YUq3x83VC7W=LDm=Oe3bb2K9q9nQL_O-BB7Uqyg@mail.gmail.com>
-Subject: Re: [PATCH] clk: tegra114: Parent mipi-cal to pll_p_out3
-To: azkali.limited@gmail.com
-Cc: Prashant Gaikwad <pgaikwad@nvidia.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 03/16] dt-bindings: clock: at91: Allow referencing main
+ rc oscillator in DT
+To: sashiko-reviews@lists.linux.dev,
+ "open list:COMMON CLK FRAMEWORK" <linux-clk@vger.kernel.org>,
+ "open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS"
+ <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
+References: <20261207091603.37152-1-ada@thorsis.com>
+ <20261207091603.37152-4-ada@thorsis.com> <sashiko-outbox-254054@kernel.org>
+ <20261218-penny-tweed-2dbf1b4990e7@thorsis.com>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <20261218-penny-tweed-2dbf1b4990e7@thorsis.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-=D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 13:5=
-9 Alexandre Hamamdjian via B4 Relay
-<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
->
-> The MIPI calibration logic on Tegra114 runs from PLL_P_OUT3. The
-> downstream kernel enables it as "mipi-cal-fixed" next to the mipi-cal
-> gate. Mainline has the gate under clk_m, so nothing turns PLL_P_OUT3 on
-> and the DSI calibration times out unless the bootloader left it running:
->
->   tegra-dsi 54300000.dsi: MIPI calibration failed: -110
->
-> Parent the gate to pll_p_out3, the way Tegra124 has it under clk72mhz.
-> Drop CLK_SET_RATE_PARENT with it, the gate has no business changing the
-> rate of a PLL output that other clocks share.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-> ---
-> Seen on the NVIDIA SHIELD Portable (roth), where the bootloader leaves
-> PLL_P_OUT3 off. With this change the calibration passes at boot and on
-> every panel power up, and PLL_P_OUT3 is on only while it runs.
->
-> This uncovers a clock enable leak in the MIPI calibration driver that
-> keeps PLL_P_OUT3 on after the first panel power down. The fix is at
->
->   https://lore.kernel.org/r/20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c=
-2@gmail.com
->
-> and has no dependency on this patch.
->
-> Tested on top of v7.4-rc7, build tested on linux-next.
->
-> I wrote the change. The Claude AI assistant found the second clock by
-> comparing with the downstream kernel, drafted this commit message and ran
-> the builds and the tests on the device.
-> ---
->  drivers/clk/tegra/clk-tegra114.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/clk/tegra/clk-tegra114.c b/drivers/clk/tegra/clk-teg=
-ra114.c
-> index 392eacf91e35..53899f2b1772 100644
-> --- a/drivers/clk/tegra/clk-tegra114.c
-> +++ b/drivers/clk/tegra/clk-tegra114.c
-> @@ -1061,8 +1061,8 @@ static __init void tegra114_periph_clk_init(void __=
-iomem *clk_base,
->                                     &emc_lock);
->         clks[TEGRA114_CLK_MC] =3D clk;
->
-> -       clk =3D tegra_clk_register_periph_gate("mipi-cal", "clk_m", 0, cl=
-k_base,
-> -                                            CLK_SET_RATE_PARENT, 56,
-> +       clk =3D tegra_clk_register_periph_gate("mipi-cal", "pll_p_out3", =
-0,
-> +                                            clk_base, 0, 56,
->                                              periph_clk_enb_refcnt);
->         clks[TEGRA114_CLK_MIPI_CAL] =3D clk;
->
->
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261219-tegra114-mipi-cal-parent-e00669271c29
->
-> Best regards,
-> --
-> Alexandre Hamamdjian <azkali.limited@gmail.com>
->
->
+Hi, Alexander,
 
-NAK
+On 12/18/26 11:49, Alexander Dahl wrote:
+> Hello Claudiu,
+> 
+> Am Mon, Dec 07, 2026 at 12:51:25PM +0000 schrieb sashiko-bot@kernel.org:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] dt-bindings: clock: at91: SAMA7G5_PMC_MAIN_RC reuses PMC_CPU
+>>    clock ID 12
+>> --
+>>
+>> commit 5446a5867e8ff2cc95472bbe66ba5a36dfef8b3d
+>> Author: Alexander Dahl <ada@thorsis.com>
+>>
+>> dt-bindings: clock: at91: Allow referencing main rc oscillator in DT
+>>
+>> This commit adds DT binding clock IDs for the main RC oscillator on
+>> SAM9X60, SAM9X7, SAMA7D65, and SAMA7G5.
+>>
+>> Link: https://lore.kernel.org/linux-devicetree/20250207-jailbird-circus-bcc04ee90e05@thorsis.com/T/#u
+>>
+>> [ ... ]
+>>
+>>> diff --git a/include/dt-bindings/clock/microchip,sama7g5-pmc.h b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
+>>> index 27668634b0a2b..d0cf7d521bf0a 100644
+>>> --- a/include/dt-bindings/clock/microchip,sama7g5-pmc.h
+>>> +++ b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
+>>> @@ -18,6 +18,7 @@
+>>>   #define SAMA7G5_PMC_AUDIOPMCPLL	9
+>>>   #define SAMA7G5_PMC_AUDIOIOPLL	10
+>>>   #define SAMA7G5_PMC_ETHPLL	11
+>>> +#define SAMA7G5_PMC_MAIN_RC	12
+>>>   #define SAMA7G5_PMC_MCK1	13
+>>>   
+>>>   #endif
+>>
+>> [Severity: Medium]
+>> Does assigning ID 12 to SAMA7G5_PMC_MAIN_RC break DT ABI by reusing the
+>> retired PMC_CPU clock ID?
+>>
+>> The commit message states PMC_CPU was never used in code, but commit
+>> 91f3bf0d5315 ("clk: at91: sama7g5: register cpu clock") defined it as 12
+>> and exported sama7g5_pmc->chws[PMC_CPU] (cpuck) in sama7g5.c until commit
+>> facb87ad7560 ("clk: at91: sama7g5: remove prescaler part of master clock").
+>>
+>> Booting a new SAMA7G5 DTB referencing SAMA7G5_PMC_MAIN_RC on a v5.11-v5.15
+>> kernel resolves index 12 to cpuck instead of failing, and an older DTB
+>> referencing PMC_CPU on a new kernel resolves it to the 12 MHz main_rc_osc.
+>>
+>> Using an unused index such as 14 (and passing SAMA7G5_PMC_MAIN_RC + 1 to
+>> pmc_data_allocate() in sama7g5_pmc_setup()) avoids reusing the retired ID.
+> 
+> Despite discussed otherwise on v4 of the series [1], apparently that
+> value PMC_CPU = 12 was actually used in code, at least between v5.11
+> and v5.15 of the kernel. 
 
-Existing patch sent 30th of Sep 2026:
-https://lore.kernel.org/all/20260930-b4-dalmore-fixes-mipical-clk-v1-1-0518=
-be6c7979@nvidia.com/
+Yes, I failed to remember that, sorry about it.
 
-Yet again, maybe you should consider checking LKML beforehead?
+> If we re-use it now, we would break dt-ABI,
+> but given we break it anyway with the new clock requirement later in
+> the series, what should we do here now?  Use a save value here and
+> document why 12 should be skipped, or re-use 12 because patch series
+> breaks dt-ABI for sama7 anyways?
+> 
+> I'm not sure how much sama7g5 based devices using old kernels are out
+> there at all?  According to [2] the chip series was released to the
+> general public in May 2022, while kernel v5.16 not containing PMC_CPU
+> anymore was already released in January 2022.
+
+I'm OK with this break as long as the the DT maintainers have nothing against.
+
+Thank you,
+Claudiu
+
+
