@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700787;
-	b=LmpsoW874kR4uII+CgQFJ4rNtrYflKvgOqTOIPL4t52wC+4IgTgBKeZW1xTTOEGaJMio
-	 Me9gDoQHXdkcFcYzYdFf0iKbBfX7EZdWm2Zcdcju7Lqx1QK3YtPCi/ndguuUoT1Cv7Nic
-	 Jjyrxu5Fe/diiQkqLVd34Sk+wDOK+v1ECqmTOSgq8USYNJNTKCZHqSs5xM0UN8ajfc0Rw
-	 xBtcoklxso8/g5PeRgpwW085S5F6zDBzYusDuA0Vsn4ok9gskLfWIWH9gHHmgEY1GisIo
-	 z0f0shFzSoEp7TaDU1JOkI8Tyc2Lmilx5j34q1AYMzU4+3ufoe3GBzgokAompWCUASQ==
+	t=1797700914;
+	b=x9H2+D8tqWjCX3od5h6N6TrjQyRy4Lon/pgrGAEYsXMJq/IMMmPtCWs8RtGfMfVGlork
+	 12/Awz9+NlEqXyIn32lc1QwFrBpVkfZWLu2ZtaB50MXn7rlsSvr9p+43xfi5UI8BTyEUF
+	 5XTWZ8pJxdi5KmPwsSk8rSy0BaZh9eyCv1KCOVUlp7ozz5C8+tObzgHBDA6L7FPSXBF2+
+	 1jXYmVaoBQowwcKGOVrXn3O+h1S4Q2BjuUwC45+f7Q04q7XYX5ECQiXfKEwrpqPVg0WBC
+	 ZSgadNr3ye+bhySEZcBt1ErXqM96JdKLoe9cu/p2kWMX8V3r5teMg4X+a00lY84p8Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797700914;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GSH/Hu4d1CDsm+TzhFo7pw05Kyr9QbTrGKYltzXt+Mw=;
-	b=VGj1+AcWkfFyk8iE93xxoFCNwRwvyYkv2Y+2IKIzSvZ6va/txnPYDSMxE6RaoFXa0ElA
-	 lrRmLpxTe2Ayhl4n2EN9kpvjBqzyCdrEfuff/9o72KrKZ1m2I2w6NuPUEQON3WXxz9ba+
-	 2ovMOSayG6Qr1BFIzG9lD1tDtAbEtvz0r7vPoFQMd5hRmgnG1X4mWIlChMCgHutRmgepE
-	 MpuMP027WXIOVHTV3zdGubsOLhuVIbU/78YqdmzzYB6Zqd2S/zhvkJRRr6gwZelTNhMfn
-	 NwaIHNQB7ulca/piTj5VztxD6hVcVht8YbO7iv+Bc2oiY/iv+8OYXBQfdc4h1jiuORQ==
+	bh=YLjut7p6kywR8abEijaG9O7RQefNSAggVySRn7Kgt6Y=;
+	b=jQlUZLAtyTBMD3NP444oV42wmXdOzboPBIXHU+IAo9ApjEg8u+rCJ4TFKhWH92ypk2B7
+	 XlCGlIWnSUquKCtCPHnZZTcaTn3jELgF+q2ZQjx9xg1XkUDuL53xpIeYVJm/JOgJiIUWf
+	 kyW227aA3+OO7iDqsqkgxkyD2slO6SKmALvEeX1IVVtvkn4Xo45S4RdRWF0jWhIVew9lW
+	 2kZZ2q+DsChNKMUxCDWZLjFLmbL0vZZAQ/vfvxZyH+jNQgq20pwsA+5Z60cj/OrShhCpr
+	 70wYDwEu9kEZkKXkXWBROYu0zDnwHSHLOkTicj9ztL2o+fg5ZzR0cL4WHbLyhykry7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKp6nfMx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3STY8Zn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A13606A32F;
-	Sat, 19 Dec 2026 17:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66696606A32F;
+	Sat, 19 Dec 2026 17:21:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKp6nfMx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBAE1F000D9;
-	Sat, 19 Dec 2026 17:19:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3STY8Zn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87131F000D9;
+	Sat, 19 Dec 2026 17:21:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797700787;
-	bh=GSH/Hu4d1CDsm+TzhFo7pw05Kyr9QbTrGKYltzXt+Mw=;
+	s=k20260515; t=1797700914;
+	bh=YLjut7p6kywR8abEijaG9O7RQefNSAggVySRn7Kgt6Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iKp6nfMx42TYSrL+DA0jI1q1FVa54kmPQjM+egNdmA7kDBMngJRM5kt3bow3+JA8u
-	 NfGDQFHdRmZcnFWLGrkiwsGXmIuYPrMfbrC/WpliK1pmgCgJA2UPk1J2FivbzxHHAV
-	 rj/unydVej3BtdRYx6qUC3YD6yNG4ameL5aY2xOOl8tRGsYnvnHlNSsj2ecqVk6e9R
-	 SrdhZ7vpIwiIOs1SJmq6aR3Axw33a5p3AeL4buPEapittIq79Yj7MBrvBI3Kv+0viH
-	 9UdzVYnQ68VC7T6Hp0reF3EeQaBD+x8QbIuiWZBjt2JxrRzUgted+84kaJsYGFDviB
-	 ddgOWe05NGZug==
-Message-ID: <sashiko-outbox-279701@kernel.org>
+	b=o3STY8ZnkE0/WKzRxBom4tho6vXt0nl1va8Ppirw6krh8cyfT05V0lwEUoc+QxOGa
+	 Uv6H+VzlMN0Ljbqwpi03rlby3C2YwHmLu2I1yTv67E+VrWWSMnH+3sLTfitXMnlvi0
+	 9LtlSpi8zp/1UGDDGV7gGKvEzL0V8J0Kz2l2qhyZZsycvXPa/kOAhlKBP+95fxaUaI
+	 2IZgpA8C0mCLmhS3BXMSeJaVLiZC0PF0P5pzP0zrkacnCCx8wiZIidbcyaUdYhi/I0
+	 LnQKS0UdVr6wWkBxSN6/JX5O4tMOGsyAefGLgu5nabOydfcS8KyWv/K8KhbLomokrZ
+	 AevLQcgtecaqg==
+Message-ID: <sashiko-outbox-279702@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ARM: dts: allwinner: t113s: Add CPU OPP table
+Subject: Re: [PATCH v2 1/2] clk: sunxi-ng: d1: reparent CPUX during PLL
+ changes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219171015.1332043-3-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261219171015.1332043-2-angelo.compagnucci@gmail.com>
 References: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
- <20261219171015.1332043-3-angelo.compagnucci@gmail.com>
+ <20261219171015.1332043-2-angelo.compagnucci@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -60,55 +61,131 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 17:19:46 +0000
+Date: Sat, 19 Dec 2026 17:21:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: allwinner: unvalidated 1104 MHz OPP in
-  sun8i-t113s.dtsi
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: sunxi-ng: unchecked notifier registration in
+  sun20i_d1_ccu_probe()
+- [Medium] clk: sunxi-ng: race publishing clocks before CPU notifiers in
+  d1 probe
+- [Low] clk: sunxi-ng: inaccurate commit message and missing Fixes
+  trailer
 --
 
-commit 6843d4167700c30d0bad77946ba2617935c16064
+commit a3d377f5cfa89aeddae63b916c5a85fdd1257cdc
 Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-ARM: dts: allwinner: t113s: Add CPU OPP table
+> clk: sunxi-ng: d1: reparent CPUX during PLL changes
+>
+> The cpux clock of the T113 Cortex-A7 cores runs from PLL_CPUX, but
+> nothing moves it off the PLL while the PLL changes rate. Only the
+> RISC-V clock of the D1 has a mux notifier.
+>
+> The T113 user manual (3.3.4.1, "Configuring the Frequency of
+> PLL_CPUX") gives these steps to change PLL_CPUX:
+> 1. Switch the CPU clock to PLL_PERI(1X).
+> 2. Change N and P.
+> 3. Write the Lock Enable bit (29) to 0, then to 1.
+> 4. Wait for the Lock bit (28).
+> 5. Switch the CPU clock back to PLL_CPUX.
+>
+> Add the same notifiers as the other sunxi-ng drivers:
+> - a PLL notifier that re-locks PLL_CPUX after a rate change.
+> - a mux notifier that moves cpux to PLL_PERI(1X) during the change.
+>
+> Register the PLL notifier first, so the CPUs only go back to a locked
+> PLL, as done for the H616 in commit 0ec5e7572ddc ("clk: sunxi-ng: h616:
+> register CPU PLL notifier before mux notifier").
+>
+> No device tree has a CPU OPP table for the T113 yet, so cpufreq never
+> changes PLL_CPUX today. This is needed before one is added.
+>
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-This commit adds a shared CPU OPP table (480 MHz to 1104 MHz) to
-sun8i-t113s.dtsi and connects both Cortex-A7 cores to it so cpufreq and
-thermal throttling can run.
+[Severity: Low]
+Is the last paragraph accurate about cpufreq never changing PLL_CPUX today?
 
-> diff --git a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi b/arch/arm/boot=
-/dts/allwinner/sun8i-t113s.dtsi
-> index 3ca0897353bec..766c1b4557dd9 100644
-> --- a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-> +++ b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
+ccu-sun20i-d1.c is shared with D1 and D1s, and
+arch/riscv/boot/dts/allwinner/sun20i-d1s.dtsi already binds cpu0 to
+CLK_RISCV and opp_table_cpu, so cpufreq-dt scales PLL_CPUX on existing
+D1/D1s boards today.  This change actively fixes PLL_CPUX re-locking on
+D1/D1s cpufreq transitions and also runs sun20i_d1_cpux_nb during those
+rate changes.
+
+Since this fixes a bug on existing D1/D1s boards, should it carry:
+
+  Fixes: 35b97bb94111 ("clk: sunxi-ng: Add support for the D1 SoC clocks")
+
+> diff --git a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c b/drivers/clk/sunxi-ng/=
+ccu-sun20i-d1.c
+> index e83d4fd40240f..a69eaaba6c3b2 100644
+> --- a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
+> +++ b/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
 
 [ ... ]
 
-> +		opp-1104000000 {
-> +			opp-hz =3D /bits/ 64 <1104000000>;
-> +			opp-microvolt =3D <950000 900000 990000>;
-> +			clock-latency-ns =3D <244144>; /* 8 32k periods */
-> +		};
+> @@ -1389,7 +1402,15 @@ static int sun20i_d1_ccu_probe(struct platform_dev=
+ice *pdev)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	/* Reparent CPU during PLL CPUX rate changes */
+> +	/*
+> +	 * Re-lock PLL CPUX after any rate changes. Must be registered before
+> +	 * the mux notifiers, so the CPUs go back to a locked PLL.
+> +	 */
+> +	ccu_pll_notifier_register(&sun20i_d1_pll_cpux_nb);
+> +
+> +	/* Reparent the CPUs during PLL CPUX rate changes */
+> +	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
+> +				  &sun20i_d1_cpux_nb);
+>  	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
+>  				  &sun20i_d1_riscv_nb);
 
 [Severity: Medium]
-Should the shared SoC OPP table include opp-1104000000?  Without datasheet
-or vendor backing, 1104 MHz rests on a single-board test where the next
-step (1200 MHz) already produced data errors, leaving little margin for
-silicon variation or higher temperatures.
+Should sun20i_d1_ccu_probe() check the return values of
+ccu_pll_notifier_register() and ccu_mux_notifier_register()?
 
-This also affects boards that omit cpu-supply in DT, because
-_opp_supported_by_regulators() returns true when opp_table->regulators is
-NULL, allowing 1104 MHz even on hardware running VDD-CORE below 0.9 V.
+Both helpers forward to clk_notifier_register(), which allocates a struct
+clk_notifier via kzalloc_obj() on the first registration for pll_cpux_clk
+and returns -ENOMEM on failure.
 
-All mainline sun8i-t113s boards (MangoPi MQ-R-T113 and the Nagami boards)
-use a fixed 880 mV reg_vcc_core; 0.9 V is only in sun20i-d1s-mangopi-mq.dts.
-Every mainline T113-S3 board will therefore reject opp-1104000000 at boot
-with warnings from _opp_supported_by_regulators() and _opp_add().
+If ccu_pll_notifier_register() fails and a later mux registration succeeds,
+the CPUs switch back to an unlocked PLL_CPUX during cpufreq changes.
+Checking the return values and unwinding earlier registrations on failure
+avoids silent partial setup.
 
-Capping the shared table at 1008 MHz, matching U-Boot and sun20i-d1s.dtsi,
-would avoid both the unvalidated frequency and the boot warnings.
+[Severity: Medium]
+Can a concurrent clk_set_rate() reprogram PLL_CPUX before the mux bypass
+notifiers are registered?
+
+devm_sunxi_ccu_probe() publishes the CCU clocks via
+of_clk_add_hw_provider() before sun20i_d1_ccu_probe() registers any
+notifiers, and each clk_notifier_register() call drops prepare_lock
+between registrations:
+
+CPU0                              CPU1
+sun20i_d1_ccu_probe()
+  devm_sunxi_ccu_probe()
+    of_clk_add_hw_provider()
+  ccu_pll_notifier_register()
+    clk_prepare_lock()
+    ...
+    clk_prepare_unlock()
+                                  clk_set_rate(cpux_clk, ...)
+                                    clk_prepare_lock()
+                                    ccu_pll_notifier_cb()  <-- no mux bypass
+                                    clk_prepare_unlock()
+  ccu_mux_notifier_register()
+
+On an SMP system such as dual-core T113, a consumer probing on another CPU
+can change PLL_CPUX and toggle LOCK_ENABLE while CPUs are still clocked
+directly from PLL_CPUX, risking a hang.
+
+Any assigned-clock-rates for PLL_CPUX on the CCU node would also run in
+of_clk_set_defaults() before any of the notifiers are registered.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219171015.1332=
-043-1-angelo.compagnucci@gmail.com?part=3D2
+043-1-angelo.compagnucci@gmail.com?part=3D1
