@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779344;
-	b=Y1t3RYo2nCjWopNnAyi0awPFsGM1KJqn/7hSHU7TXf5SsuXJLt00zLOqSADZa49nY3F2
-	 5ijUTq7Lm2zEiJxmpE2PDf7VX07g/cH0uN0dTu1v7WSrPwJXOIlN9Lgr2mWnqeFupItEX
-	 aYOxZIlUsUf7iOxnz+GpEPBIY97VDam6B53wxijZt8gNZlMgvtI7E1lswlFvKujHi97OZ
-	 OwJZ7zNPEyax4C0tcvnLHme2YExVdb6uIyrNNaA089Gvo4a4P09EaLiXe+k/jd3bNISlD
-	 NSFH2KUsw+I/pxUD3AtPQE5hXmxJfzvrXkqgbk4fUU9DakZs/pgHu22WoxUBKjbZm+g==
+	t=1797782941;
+	b=LGJmdLxm1i33mNOlDrALuYZFyQtkBQZK/YXnM2JRoshWElhPOHPfxacnjvmG5DvVLchB
+	 nl6NTyaL5Eqev/b1lO6ZFKY2z7e0yx2SQ0rvl4HnhLasikpbtR6ZwvCmoLFcvWUdzjqX6
+	 hRKV2f4QydkkifkwQ/BQAWWXGfnAXiLI6rCcDW4hkyv4UEp4/IPSDYBu3LTqyyAbm2wRU
+	 NS5j4DexU2LlDCwEBQAI7CQXMXAs62iTn/NsLcrUfbry3G0wVsjFxNumuQs4LJ0E5PNGz
+	 Bd2JssjGQ611RPCc3xpViBTl4L8OtzXvaw5hitSES1+QTBS9K63uGJFx1mjfP5Rynkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779344;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vfh4tBHQYGF4qSXYhtSk//kcVF7VfE6snhaFEbjCFxc=;
-	b=uAbyOa6soge3DpWV+6u/8YVGgXM9SN6KgLfveEmWJmAtrxEkRcxYol0zmyaXSWQskf7A
-	 OL0VTlcBAelkk/x50tckaafbsUQtpyG2wCgDdjuAJp+BLkNyy5z+JegFpsw09d8JNyzsY
-	 xmLFIEkVn+aqfIo5XpCLd8ZGWFmHR6Ah+hxk1192hsQuJ5zAJLdfklbaRtJ+8OV8J3WPV
-	 KpzAqUKYDGzi50BFNZB3wcmW3DU41u7WQYjlNLTThs5CJy8h8iREkCBQMzicFcQV65hBH
-	 VoDq53i1oKUtqYF4Sak76FOqay7Zd3HRVDHa3xugtc85A9CALZVa/OtSVYXHrI/lrOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q8jLSCV4sg4oAyZMvKO/ECmTFRVgJYHcpHMVzRmRAOk=;
+	b=yfytMooTiENd/BbCuacTT0s6L9ds3mmTnPQYrhvIJh75Mc1jmFc+eys5XwUwBW/UmxvL
+	 KGSUFVOUsTeoxaRTfLfwkJGO3++trRdFM8pu9P4ukDrlTVBw8zC15KyHhLBosdTTWTHCZ
+	 Bni2CIgN9NAX40BYhPvJqDFqL0rjaU/VbyUymd5JGxGygsRCjlC+TzJZxxVVjoiYCpZPs
+	 xmTBbCBdM8QJJu/fn1rybWpRRavjFSst+Svpugo67R2ebV4m/Uckghm9d8y1Llt/lLEyi
+	 aLGjCU2NVwjsAZjXiL7GcdmfVBpruhDaFROMO+kj6B9gYdY9K9CbX4iXejqTDkRnKDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hOIXF3r/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=glkzrTF8;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0472606A31A;
-	Sun, 20 Dec 2026 15:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AF0606A31A
+	for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 16:09:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AF0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOIXF3r/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093521F000D9;
-	Sun, 20 Dec 2026 15:09:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779344;
-	bh=vfh4tBHQYGF4qSXYhtSk//kcVF7VfE6snhaFEbjCFxc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hOIXF3r/8mSYbYkEUyBd13J3/mvaGUlztCaCcP//59aDQQ+ca6QZBhpk3XNM0uP2w
-	 GeekcGBz4t/hvXI8Tbcuer5j89luAmOx9/feyXBO27EeM4j6l1u9kJDCoLYAjLhmd3
-	 3ZpSRDDv5vddDM5mJhlAJQBrmiIoDN8EID7CUCj9Q6wnduIuZUzefbV4+E9uH4ZHeF
-	 L/HUx2TlR5V26rP5bhtQjPJHVj8eFhlqNwoM7x6WIYx7LRY7lnOXIxpZI8ldfsDOxI
-	 YHDzGflpzRbFY4X3xtIv+y7gb7PVF4wPw9EGHt1/xR6pK2RoCwMNRKlyQ3ZFgX1ucm
-	 zJB3K37U95Y1w==
-Message-ID: <sashiko-outbox-280481@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] clk: samsung: exynos7: Add the FSYS0 HSIC and
- USB host clocks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-2-54976033741d@gmail.com>
-References: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
- <20261220-phy-samsung-usb2-exynos7420-hsic-v2-2-54976033741d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=glkzrTF8
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efdad4c962so12701f8f.3
+        for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 08:09:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797782939; x=1798387739; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q8jLSCV4sg4oAyZMvKO/ECmTFRVgJYHcpHMVzRmRAOk=;
+        b=glkzrTF8hQjHRf8Z0wNOGC+oudgS/9rSH+VgaZbMFdgaJrEh+TNOhRvWlKJhJ7ggn9
+         tBkBwRN7En9fd7Cr4VQKwyOraUhoYwbiHe7cvy0KoiZbZmRTaXWdTTHU6BNKVzbnKR1l
+         sFdX7ypzrJYLBFlHU6sEoqMyRNw++ZIfJOfr+cfpO2kzMrJKQL/qgGQ5j6Heq8ZbCTKV
+         x2ue0HI0AcZs2JEgydD3Wt/v7LkC2bINw2WuVUIY0Iu0ESD6/0qO+y0rwJhaP5pqO4YK
+         bDuuit1Di/Wb63/+vFKPiOfeZLQeP6WzT68WmH4d9XTT+LU+gdXkxK44zQ1m7AvbJUJ1
+         uMNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797782939; x=1798387739;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q8jLSCV4sg4oAyZMvKO/ECmTFRVgJYHcpHMVzRmRAOk=;
+        b=eMQ68mgI4vfNwLv0Ui8/pOodG+fR1GM3NmbOwOnfY4Wz6QDdRZU0t6fqw7c30Lsf2e
+         Uaytd55RQBrUTZ8b2XXMj6diRothZi3HztvSbXfeQZbYPtNJCe232d1VgfA6zzFc6qah
+         /SnNXNyMDQ3i5QNqwCSLAwwf9ccTwFMxR0OUDAuY7RkSRSWZR/4OnDyuFMKiGL/YUovS
+         ok21aXfrTGqrWKIwOoBCo1UxCLYsVrRaV/PXgPwCqL25T7CrZB1ms8op0xSbyZ15RPdd
+         CG44bTOtqvuhxjoxbyYRIn7F3inTmiUROAJBOzQ7IVTgd4ZKilhNAQw2JrxEKA1XYTTR
+         Decw==
+X-Forwarded-Encrypted: i=1; AL+hErFUaWYkexmVftptRhderFynAG9iFoPn1D69IIxtXdBVpAuhzsno5/YFVO7AuWA3YkReNMi7+iwrd/8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG04jusd0S28oP4tMUif6fcSkNU35xiBnZyaNv4ue7JPNb5drur
+	bwKc0QBSn/R8tD9/+JGuxsZpvY/cc676AjL5RuexatEPLnJysCNLodCu
+X-Gm-Gg: AZFdTZdN1n4j4dbwev4Xpm/y/nG4c97KOru9cTyjedJOQp9OD4c5HqEy60DJQ0IKJ52
+	7vD5foCKApnJ+VVm4ML3mwMYmwgPouPuAt48Zs8TcyYpo2iSAeZ94MdE1sQVA8teCaD9HqPEHiK
+	guyyhhxEGEzopUQrFEFLPMBs7Glq5oA0WESPj4/jgXW/nwIiOvSNXr165iq+PslYwEWGZ4/WzrR
+	N83WtC44wIlmzqYlpp5UZAuyhwwCJp1GrV0UZDAfWH361gfXoDmIJHaSB5qgd0e9Li1RktKhudG
+	VUDGvIy5Wm7IEOBx6s0QXLPmN2wsygsdta9/hgNbpqFM8OLHESheqCtnj8mqdC+aMKRnj8GYaqe
+	aw5IzvRj9ln9wTz8DMkGJGRutjybP3Qm/MChxhwVpt7KR7j4WlKUjVtyXX9U+o3z6jELmyVfgJo
+	TrmB8WnBxpXLrhlUdCnxu82klEgoxqJZvmoJ9O0r6z6iHm5aEgQixKAuHhGrOML6PxCr8aqn5Mf
+	dX59mwfVwj6ZnbweGhKYe250CGcUXMi/eTVhymylO1TJgiC9dsoADAJSW9yr4DmsQ/LPw+741yv
+	HgxtIJNPGvIb7n+fZDxC/t1hG0iOWqDtq1Q0LX+ZmL/mfZo1UMA6Q/fTUm+bcHwkySBGHIiGg19
+	fw59Sxc7PT98ItKgoXzi12OxcIY/iXAGAjTAp
+X-Received: by 2002:a05:6000:454a:b0:4ef:d91d:153e with SMTP id ffacd0b85a97d-4efd91d171bmr643452f8f.6.1797782939017;
+        Sun, 20 Dec 2026 08:08:59 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1ccee78sm11048861f8f.48.2026.12.20.08.08.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:08:58 -0800 (PST)
+Message-ID: <a0435d6b-ac33-44b7-bb39-93cce8bf983c@gmail.com>
+Date: Sun, 20 Dec 2026 18:08:56 +0200
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,53 +93,28 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:09:03 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/5] clk: qcom: Add Camano GCC, RPMh clocks and TCSR
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: samsung: missing pdiv check and rollback in
-  samsung_pll3xxx_enable()
---
+Tested on a Motorola Edge 50 Pro (SM7550): gcc-camano, clk-rpmh and the
+TCSR clock controller probe; UFS (300 MHz AXI), USB 2.0 and the four
+remoteprocs run from these clocks, and the UFS and USB GDSCs switch on.
+Suspend to RAM and resume work.
 
-commit a962b99303927698ae8b31ef9b1ca1955cf99381
-Author: Jiang Tianyou <jiangtianyou189@gmail.com>
-
-clk: samsung: exynos7: Add the FSYS0 HSIC and USB host clocks
-
-This commit adds the HSIC PLL, divider, bridge, and PHY clocks to CMU_FSYS0
-on Exynos7 and returns 0 from samsung_pll35xx_recalc_rate() when pdiv is 0.
-
-> diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
-> index 3d837bd743558..075bad2b45d3d 100644
-> --- a/drivers/clk/samsung/clk-pll.c
-> +++ b/drivers/clk/samsung/clk-pll.c
-> @@ -221,6 +221,10 @@ static unsigned long samsung_pll35xx_recalc_rate(str=
-uct clk_hw *hw,
->  	pdiv =3D (pll_con >> PLL35XX_PDIV_SHIFT) & PLL35XX_PDIV_MASK;
->  	sdiv =3D (pll_con >> PLL35XX_SDIV_SHIFT) & PLL35XX_SDIV_MASK;
-> =20
-> +	/* A powered-down HSIC PLL may not have been programmed yet. */
-> +	if (!pdiv)
-> +		return 0;
-> +
->  	fvco *=3D mdiv;
->  	do_div(fvco, (pdiv << sdiv));
-> =20
-
-[Severity: Medium]
-What happens if a consumer enables FOUT_HSIC_PLL before clk_set_rate()
-programs valid dividers?
-
-samsung_pll3xxx_enable() sets BIT(pll->enable_offs) without checking pdiv
-and leaves that bit set if samsung_pll_lock_wait() returns -ETIMEDOUT.
-clk_core_enable() does not call ops->disable() or increment enable_count
-on error, and samsung_pll35xx_clk_ops has no .is_enabled callback.
-
-That leaves the enable bit stuck in hardware while enable_count stays 0,
-so a later clk_set_rate() preserves it in samsung_pll35xx_set_rate() and
-locks the PLL without the clock framework knowing it is enabled.  Should
-samsung_pll3xxx_enable() reject pdiv =3D=3D 0 and clear the bit on timeout?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-phy-samsun=
-g-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com?part=3D2
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
