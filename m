@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797774297;
-	b=En3uR2+bJ1RGseMQ3rDRT8htrhkCqGJZGJGuxetSodbiYz3AIt7ExgYe4ke8Two+Z6t9
-	 RVMr7T2Lut+PK1wxNsC4qCS5jXanqi9ruQy9Fc7Cs+984wJvKt96j/r/vT9NqPP5echZl
-	 e32NwYXvi7MZyJoFfBnxDj5/D5+98urb6lE6cxZUE7dgSJcU62m6KVcAKgQ8hgcEJ+h5v
-	 MQ9CKgWQGrfG5BxigqLQgkhyuHSLhR/rHbBYqDt07FYholKSUnqFMm7xZA4zEUofJ10Cy
-	 vn1Ixy9VrDF3d/gXvbmqwUIbVwks7frZLkNUWLIMe9A8Tnv65SQBEXSjeY5WysdsmBg==
+	t=1797775520;
+	b=PrpQV7d5+ekSxq7tFryJVLOur6hPn/OV79iHrTgGfR5X1QpALKNyv5WU8Lvagka/Z02z
+	 M/Ox5B/5NP6BS7fayFUnsl7FJ1vFZEh3z6Gp8oWBVcH4w6LWuLCNnwfRbRxnrp8NSBBSw
+	 j4lz/Q/u0qbCTBn3skwVmfEdMqE10MbHputgbwiChYMQQ/WLtx887y3v+u4LkYk7Dw7ui
+	 PEsOdvtgqeik//ZBe8AuO9OFJbKgPiWBSAE/30rlEyinsgjuF8AHanNY+kBYOHyRs8eEg
+	 Ynq8lrRSWYXWJP6VjxcglYDo0ipG+dL4ChO3IhZ14LUdNR5pnN97RKP3JyRGAM22VNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
-	b=qciaK6Zvhuaqxvd7bP4OMRke30BtZGh726NHx9SSSEczlqawQNNgp7wzss5QwFHMyjYG
-	 ySB5zFsn0Ny28rOjc3Bf8ZgNpeHt2LyAC6R9ujH2RD4YXckZMygVV71P6Y/bxk18B7M6N
-	 YhrWOJZSexkLHhZ7PfJawZVuUxuPEpEmpJ+nv2QfE8c959YKio4tIC3BgXN12KzsSnkuF
-	 8EEzS1x31VONA6vNtBHYm+ghpIAIVwIrP3CWFeKqgm4Vaa7x1chRVjaC4S+6H5uZgwnK6
-	 IJ6c+iH8qoKcDYbgRBd+bbg00BLdRSRiDnO51HOsmv69JsKiBbD+rPPLv9ud2/EoLug==
+	bh=EM352N0O3AShdca56X7C/fmrx6nFgY0EE5zzcP3WfAE=;
+	b=3ePgJ8kowEavLrLi68GCo+N1qslGFidQhrmYFLfXCGa1zGRA6u0gE6361rc3PwAo7pZY
+	 ub3JlLOyZ5+tlvmYarazn1cxcy69t06OFuzuLu3yp+nHBJsmiVKHTLNgA86YC+26xc/KX
+	 JlfV6THMZkTwCUhbPbiGpq9i0BKjA8kil9YWYzhABBobQQdQnZ4F5VvYNiNTO7o5JQHYA
+	 iNXh3nzRsnzN+9HHM3dhuE80zq5aS8JN5NX/+erQ7QhaqG1Gg1sGhIWnwyM9MoRmBCx2x
+	 cGJBdQ52Mshpvvlemf26Hx65vFyKNrxXiRbfUnY9oxUS6BwwrJgqPOrwGvJAkrDOGew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bHZvQt//";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jGk/cABt";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B71606A333
-	for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 13:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B71606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84951606A32F
+	for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 14:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84951606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHZvQt//
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-560211b9935so35079711cf.2
-        for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 05:44:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797774296; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGk/cABt
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-56073bddeb9so8514101cf.0
+        for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 06:05:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797775519; cv=none;
         d=google.com; s=arc-20260327;
-        b=BE42zT5RG146XK5sXa3Jq8rZVSLyU305A1HaLPYvdA0u03oggkL783gd6XSoR5a1LV
-         q13fjno7O2tUjatNz+fbZBy8LQwXyee15HmDvsvpIlINJalFmwUiN99CW2p45mKPasI8
-         PKd7qEZ99oHL+3fU4jYAB/eBzA1ursNnhdg49J9rdsBG6KKFmW6ZvblEJ/hOlDuv3qWU
-         +PkWiIXu6ka08EaoJgmpju1DJxWKR2uDLStRlXLMLq3+Q2t3MIlNfHAGN6X+R9ICjPRK
-         JuXlut0n5DJE0BEQZWpuBmXpAbiO57zefCdLY1o+JSP9QvfkkOXVTR5Nj2u1Z7CQT9mf
-         XzMg==
+        b=Pt/cqfaTdOk0t2WqRJkc68kuWgcnm5am3ASRuinaQZR2teaZvLV8vVsiY6MFMUT1it
+         mpcMR+CxL/XgNagZIsmCiZmlJPw7UCLsmVGYJPAau5PGDdgEnf1knoQRlPl5WAa2E6UO
+         8uKKYkNvscNyKN3xxdSxYwDxGxWS63p+vmq3+A5FY16KbVPBL0MIiIZIofslDN+nco9/
+         pJFNHkIBVbmLSXEnXtC48YKT7H0S8ZUuRIbQjUQqs4yMk+kC1SAsd2y0Sy/UP2RlJDRP
+         TZykn+p4ergrZLR0QwdQ53G2G6JEw0KTfeHdYfwEZHugWaESRFsxJ0Asl5p480u+Yzbf
+         ItdQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
-        fh=hS+HiWsvSuYaBnRZ06t7SzNK69RGc6NGLQUw/J4rA6I=;
-        b=RVEDLKGhteRwYWvelr/Dy6omlSrjWMlTgnVEtCLriROg8CFyTCkN1ejSBO6F7Z+Ji2
-         x8GWNGxnpvQ9MdgVkWQs1BRH9Jgb1uWId65RVlmdfLdS4GsNPssVCRvSUVBAeNSJRHK8
-         G6rObrgPzLiuAmAsM+QWkQWTsYInbkGvaydgI6E7Sh3HzRgFOtxpTpJcsGohrHZ/QS+V
-         7/7ZhBFhYXjlz6Dxb3UgXafHybePFcbU/NzDCP4/jbbYoGYdYiDL1oTYhQC290PWLf7I
-         LPKrLVAXrdtq70SrHjuzVazu0wTOR4eWlnWinU6bPLtaPD6QriYG130mF6nu8hCu3BF2
-         I+6Q==;
+        bh=EM352N0O3AShdca56X7C/fmrx6nFgY0EE5zzcP3WfAE=;
+        fh=E1doGJOICRfzmlLtlo7bcdC23Kghx017fFoPbVVqv2k=;
+        b=U9EGO+IWENdELEcB8MngeIm6wUDgnaUDt66TYLjXSu1EVrMan4Z4kih94TZ8qMS8DD
+         J+GI0GWX1FuTCJdZ4YAXktkz8QmpGQK3zphIFdhb+eMwfPeWIslAiqmgrL7/bNl2sfGG
+         eagfAitq7KC7y5FZq6ketCl2uiSu2FKApdXWkorY7y4o03+VKkZjBZUPpOk9GDqt5HDZ
+         hkqb9sunShJ956S5yDeDKU4degcm7Hllk5vpmujIyZ8z36BOrkyyOuDoRhqYkQD7XpMD
+         J2iDUDNv/FdH8EAFaNO/G/RZ7yVZKB4owZYvQqNrYpKKBdU0035Ts+9GenIdl0Pje+vE
+         UCHw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797774296; x=1798379096; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797775519; x=1798380319; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
-        b=bHZvQt//l3fA+1kYPM7ySp9I0oyv4CMnWC7caFVuzp4Pr/fdMFFvapLs/EaPWeMp6V
-         h7XY5Dn0M1EEOUORnaXjzRoBkkdKpCmSlNIyROrag0N3EO960BesIy0W/U0Vujfvz7jr
-         GO5r2AwIN49Q8GKCk9cKnbzoaYCvHJoGxrMEGwcVcfte4HD1oGwsXvSTR+K5G/1JDrFl
-         jioPrVIHBrJh1hNQiammf4/DMp4ll1vCezkg9FUZ3/WpZ/OI9N1skx79Dcz7tD48lYq1
-         u4XFm0utd8ls+9rMo91TULBafTnoqUsxzEVrvzVQ9CZScOYIhlDQHkx1DrfOMWh10EWO
-         CLaw==
+        bh=EM352N0O3AShdca56X7C/fmrx6nFgY0EE5zzcP3WfAE=;
+        b=jGk/cABt007jMuubHSBR4hGwLlVVz3BemMmnWnFbWE3NnlMgrHI8IHOsre9OeawbG3
+         KDGBPgu1d6wUpj4Bj91OZPxYtZTzsb2Jk5SAqintje9LxoxsaN+3Pw9j3T0d6PUOuy4d
+         GgQD3bSTz5oB+VjoUMx52ftEUlvBFFgm9TiPtTPoXK71CRMneW0oOQLLyBE9aMcwuSmj
+         shAZP1arviRUwBHa+ruHi7avue6RJ0AGUHR8qxdSk4mIQCYF2fQB1W6gaSD6U2OvQ3nH
+         MTC8CoiRa4nYsiuANLDzUpuhS99VpLHnZDQDTzCCJExcc7DV/MuCHNo0d7g/4bqmNSzg
+         ENpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797774296; x=1798379096;
+        d=1e100.net; s=20260707; t=1797775519; x=1798380319;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
-        b=0oOOSVZ1qGj0ROY6zts7xONo9wT9oQLSg6TK5TesxE+6Gm/gdJU+mR1j1dIZ2OeYtl
-         BjEFbtSEywFjJV2tgZQNuasA8kwZgjpz0vVYLS8vIDjP7neWRUQ92WStcipmoZIEFLx+
-         3YBZKW8VfLiv5x73rrmkpjjRND1+DJlv+d5cL1MbvhB49mhG2eUHXk1DmMqYrhdsbwSM
-         t/DSF9vdeMkaGKUHLembg57P3fjNu2emJdg+OHe93+1n2N1onpBIaR4obHRNGGw+bH2P
-         XIpvxhVek4dSRAtrfL5uJAJ+Rjg/YYClQABIMwzSRgX2gh+ovUPV40XSfPuZA76inJaW
-         t1eg==
-X-Forwarded-Encrypted: i=1; AL+hErEMW9bI/Qbh/ggFL6KCnEUX4Es706b/Lzi+m8x7yLtLPywqoYNk2MTUfqVvCayI5qpeRXVpWRkl278=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCitN/fBis84SQT/TcFN5WGaUfJmV/0eS/KntT4sMpftlkjfKX
-	pmhR9OTqyGike36MiFthK2BJJhPBJb47gnOk/p7A0iwfTegnqJpUq2VdWtHufOXDOO7BR/LZUUo
-	DS1AfeK+r+Hxb/Da7KttFAYmSqOXgLm0=
-X-Gm-Gg: AZFdTZdMRLXw9iFsRNPNrAjpDo5CT9n/rcEYxwbmno0RKX7gcZpLEgtQvOABBbk5m58
-	23JUXCNn9Hr61vupEtZIE5bAeGz146TEngmcamzRqPX1+OdTskC+BZ4hlQt8JEFSzek4xSvtfrA
-	58li4iq/E4J/s5UGSMQafbk3rNMQgExQl80zvfUpkisObR8bijqbvjxPRNRwMJVDa3XZob3Oqpl
-	0U32q+oYiOvIWcBipIHlllddEDrpo0UkNoQWvdgx/56Ejqs2jtxvLNTUzvo8OqIz//2TJ4rewwi
-	6wj6o3LuWlX/8cCBOwdV9uXd6y09BSOC83ohgegpSOuDnUDkQvF6ZmHqGcpMXYeu7enJSsTiIvF
-	eaT4iHBKdoQ1r/XdTHrIVd8aPAQA2szZ8YJog+XRGUysjhE2StwHYkyT2JYV6JBsuGJYy9pYiaz
-	mD6+d4HE5KXydK4M9fdAinzjRMWCh4xXIx/BGd
-X-Received: by 2002:ac8:5fc4:0:b0:560:7791:8ead with SMTP id
- d75a77b69052e-56077919368mr33905301cf.20.1797774296336; Sun, 20 Dec 2026
- 05:44:56 -0800 (PST)
+        bh=EM352N0O3AShdca56X7C/fmrx6nFgY0EE5zzcP3WfAE=;
+        b=mTYItGGiVEVqnACaxyqB+g7699EGMVa4xkZamEWY5rdhmhdfg9iH0HjQmuuXf+D2pc
+         DOE1ilIbzvAb8NKo2a8jYSQuyyymiLji+3hItDeMb1oiVGWMtKj76idd5BGUdRDjcC3q
+         9sts9EuL59fBHBQBQqQPqb4C9JO3lhcf7j7U3ZcB5SKmMnUZgdFM3EMhvbqC6HxpSlx0
+         Qg9X8SQ1kcQpbouZOfO/vrue/rya8A3uNCTTeTgW7nqDe6SSRf/w2SzvzbonQlHxZhg0
+         8LsbH1BejF0rvopUP1y07Hh/cnD9Tae8vhruNI+ixvrAbSGHjX4irpbKd5X5/L4HFiNw
+         y8IQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhIIhrKvebJFlFH5nGme4ipyntm/pSueFtn2Vx4MJPaBnkMU4LuOD1nwr5gKY578dghOYvbDyiQCw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdbj+fqR5UPWz+yQgTEUIMN7ppAtkvqaRx1pzUE+4yhRcaKBsB
+	6XlP+4achVzg0EzVMmeIc7EdON1Z8S3w/hWpu17kweRDr7gaa8iXKBDAkm0D70U2oaEuvwJTHmE
+	tQ/Ngh9f+td+HN0LNJwuwnAq7t1ikgOw=
+X-Gm-Gg: AZFdTZeK4j1sWDDHtcnSTO0gC9KuFDH2eYoVskJ62BE81a5h8vW0bYE8yJlsQGtO+MT
+	Em0yxVxDpca6bCeE3DhI45BCB674wm34HUGhO8sYeWmAglls+ak99CW2xc/uyoIAzgHk/pb4jKB
+	q7xYUsne8/UaWaJ/iVEq44ZaXiOr+ftmKtdtIsgyk40Jd1/1JYI120EFm2pyDmDawXZ5WWqUFjf
+	zz5muE5sxqJyFgLUk3fOmIOp7kR2aPp28fifuB4Aml6vBN0Z/trrPEbg6OeKCSFNJ93ZHiWx/NI
+	7n0AsHQQ0Qvs0u38Ekou3bxLAmHnpvzxTrzkhAJptfiNHKCF+toxVXkXI/uCQ+SheiCb0bf5E5V
+	tzTtknlzKCUhJtU8lLO3H4AZK+A/Qoh2EFIbej1OBqhGh//RqKfG6D7D0pCceT7HEJwGTpzD7y5
+	aAdhCMEgyb8fhpnVI=
+X-Received: by 2002:a05:622a:4105:b0:560:1f4d:d469 with SMTP id
+ d75a77b69052e-56066a01addmr87287091cf.38.1797775519466; Sun, 20 Dec 2026
+ 06:05:19 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -106,57 +106,90 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
- <20261218-t2n_bringup-v2-2-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278630@kernel.org>
-In-Reply-To: <sashiko-outbox-278630@kernel.org>
+ <20261218-t2n_bringup-v2-7-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278631@kernel.org>
+In-Reply-To: <sashiko-outbox-278631@kernel.org>
 From: Biju Das <biju.das.au@gmail.com>
-Date: Sun, 20 Dec 2026 13:44:44 +0000
-X-Gm-Features: Aa3M54qT-aun_GKCKF2wCsT2KGPbaiFSoZTvIZxnVk9qddVQ40w6fCChagPb1R8
-Message-ID: <CADT+UeDn4=5LC8qcROcLTe8PqPgHwswe4GjJCJUML9gYFhjh7w@mail.gmail.com>
-Subject: Re: [PATCH v2 2/9] soc: renesas: Introduce ARCH_RZT2H helper config symbol
-To: sashiko-reviews@lists.linux.dev, linux-renesas-soc@vger.kernel.org
+Date: Sun, 20 Dec 2026 14:05:08 +0000
+X-Gm-Features: Aa3M54phBK4I13tuXFeoRPUxiKEzeLRYON8y4euEOC9PXQjdmCrRpv2cCDIuLmA
+Message-ID: <CADT+UeCv4Han0AqkSqBbzQ-N+4PmvzDWZK5zOkjv5N=kuvzQAQ@mail.gmail.com>
+Subject: Re: [PATCH v2 7/9] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
+To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
 	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
 	wsa+renesas@sang-engineering.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 8:17=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Fri, Dec 18, 2026 at 8:19=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] soc: renesas: missing Fixes trailers for omitted PM and
->   PM_GENERIC_DOMAINS
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] clk: renesas: r9a07g076: sci1async mux bypasses DT
+>   clock-names for sciextclk
+> - [Medium] clk: renesas: cpg-mssr: unvalidated mrcr_for_rzt2h[] slots
+>   alias SCKCR
 > --
 >
-> commit cfe21b4b28c7e6b7735acab3f0ca01388db26747
+> commit 60b214c7b15de4b99d59fb55c0f869736ed0028c
 > Author: Biju Das <biju.das.jz@bp.renesas.com>
 >
-> > soc: renesas: Introduce ARCH_RZT2H helper config symbol
-> >
-> > The RZ/T2H and RZ/N2H SoCs share a common set of Kconfig dependencies,
-> > but each SoC entry currently selects only RENESAS_RZT2H_ICU. PM and
-> > PM_GENERIC_DOMAINS, which these SoCs also need, were missed and are not
-> > selected.
-> >
-> > Introduce a hidden ARCH_RZT2H symbol that collects the options common
-> > to this SoC family (PM, PM_GENERIC_DOMAINS and RENESAS_RZT2H_ICU), and
-> > select it from the SoC entries. This fixes the missing PM selects and
-> > avoids repeating the same list for each SoC, so that other SoCs sharing
-> > this IP (such as RZ/T2N) can reuse it.
-> >
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
 >
-> [Severity: Low]
-> This fixes the missing PM and PM_GENERIC_DOMAINS selects for RZ/T2H and
-> RZ/N2H (without PM_GENERIC_DOMAINS, cpg_mssr_probe() fails with -ENOSYS
-> in pm_genpd_init()).  Should this include:
+> This commit adds clock and module reset support for the Renesas RZ/T2N
+> (R9A07G076) SoC, reusing the RZ/T2H register layout and adding the extra
+> MSTPCR and MRCTL registers to renesas-cpg-mssr.c.
 >
->   Fixes: b19376dee3da ("soc: renesas: Add RZ/T2H (R9A09G077) config optio=
-n")
->   Fixes: c7968f5e7c7c ("soc: renesas: Add RZ/N2H (R9A09G087) config optio=
-n")
-
-Ok will add fixes tag
+> [ ... ]
+>
+> > diff --git a/drivers/clk/renesas/r9a07g076-cgc-clma.c b/drivers/clk/ren=
+esas/r9a07g076-cgc-clma.c
+> > new file mode 100644
+> > index 0000000000000..ec2d8a11404b0
+> > --- /dev/null
+> > +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
+> > @@ -0,0 +1,153 @@
+>
+> [ ... ]
+>
+> > +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
+> > +static const char * const sel_sciasync[] =3D {
+> > +     ".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
+> > +};
+> > +
+> > +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D=
+ {
+> > +     /* External Clock Inputs */
+> > +     DEF_INPUT("extal", CLK_EXTAL),
+> > +     DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
+> > +     DEF_INPUT("tck", CLK_TCK),
+>
+> [ ... ]
+>
+> > +     DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
+> > +             sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
+>
+> [Severity: Medium]
+> Does the .sci1async mux bypass DT clock-names resolution for sciextclk?
+>
+> DEF_INPUT("sciextclk", CLK_SCIEXTCLK) resolves the DT input into
+> pub->clks[CLK_SCIEXTCLK], but CLK_SCIEXTCLK is never used.  Instead,
+> sel_sciasync[] hardcodes the literal string "sciextclk" and
+> rzt2h_mux_clk_register() registers the mux with legacy parent_names via
+> devm_clk_hw_register_mux(), which leaves parent_data and parent_hws NULL
+> and falls back to global clk_core_lookup("sciextclk").
+>
+> If a board DT supplies sciextclk from a clock provider whose global CCF
+> name is not literally "sciextclk", parent 3 fails to resolve and leaves
+> .sci1async and pclksci1 orphaned at 0 Hz (or silently binds to a 0 Hz
+> placeholder node).  Resolving the parent from pub->clks[CLK_SCIEXTCLK] or
+> registering the mux with clk_parent_data (.fw_name =3D "sciextclk") would
+> honor DT clock-names.
+>
+> [ ... ]
+>
+sciext_clk: sciextclk  is a fixed-clock  node in  r9a07g076*.dtsi .
+Boards only override  clock-frequency .
+So this is not an issue in practice.
 
 Cheers,
 Biju
