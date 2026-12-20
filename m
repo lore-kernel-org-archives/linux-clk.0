@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758128;
-	b=vILayNCjkP/g0YretePMQ46I0WG9d/FN4bNoGtISydFTgdWgrPiFPJ4laiJhiyFY4ruS
-	 i40KtRY/z1i9uKwRIsrj58cd2tdwDDMnnzARSowYKgJx04yBJ5YrUcnzQGA2c2Xsxke7l
-	 aLT81zum/9dvXiaBSgo33DzUIHqXW9G8mN25allVoRrzQAegS69aao0IoyRPTGQHWY2ep
-	 FpY0bx/d58lZJo6H7ARBu8Zze9DfjUUTuC8Ntr+i1PTAMFlDhIRGBdDAK/87jEoc2Kbds
-	 wpi2kvPyv6OgEz/125EDq/1P95NNnqmOfXop7010wacMzus3/sxOjbuOADnYqXYdEeQ==
+	t=1797758162;
+	b=EJNWCGxt7JoO2yPDk9y+OcsM7eO6+K/FniOktAiBFzwbBUAH9Hm+XdwNWvKcND81zFrc
+	 grpuSTnl/V1PUceWTv121O5shx4/QWL3HHoMR5KQOgvofb7237HF+6BIafSVDUkaPC8JV
+	 QgnIbTHMhvZLCZxRNUHQt5H6XNLKnLLf1mtR17irjsdnhCCa++4WpYuWFu11OMJcOHKDK
+	 XQiua17SuzmUIVkZbC59ADgnX5gR7sQHySUeLdUgeyNZ8w2YuXZQB/nkdC9YHxjvqakYc
+	 3lqJur+GGrCUo2W/sDVmxXJzIeXFXe8tuyB0u2GD24I6PYBnJDnXbiPMQTi+kLEPXUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758162;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZCPuTh1VUhnfwD0wLn1zJVJjdjuV4FDt0maahSivnBI=;
-	b=0gRdK63Ffa+bnORt6pX6wAnQojVTHVnasBZ5vP6Wx+N4lYcwmsaiuuS9yexchOznuolr
-	 W/G2mheF8zmlRjjZXUWUkVLjJ4g6i42W+GhBC4JA35LxeKGwd8ge6x5FY3jyx9IkrYIGk
-	 cjFZV2XX/DxLpTEKNuP+NT39cSxTSfT+GHu0wl9zGo2Dl0Mb0CGB1awQiKnvYXECJ26B1
-	 E08x3anlYUqMDil6lOyRYvyVjPsY+1gflazjI49sHPF1LLb54itzRZpBVYhnpvuv/NUy/
-	 a2AzOuTaPDXovqj9pZ7DkAMq8rP9XUInXONnG8jOp04cb1RDF8qNGUxgMDTlJ2ayS7w==
+	bh=CMDfsaqLZUrG+s9rzLqBJ6UOGajD5u0YiXssKS6l9mw=;
+	b=qE4wSrZAIqYOsZDxX+YtnmqTHkafwVYWHtydgV2Q7EvufiwxK3Qb10CPDVibNO7LUe3C
+	 tsFpXthghN/4BMVwm9tPLbMdGuhulSXdtyQ4YwxSGkqApY/xXJLmxweuY6mQFiAtc0guv
+	 xauJxnUcCRpzYGkoeVuk4TThD5MDGgbvQ69jTcP/UjQLFUA7HI3gI8fpPYIoTaxG+qg2x
+	 81ED1ffkqajVv/dMCff8AEP/ZaWfeQN1TjKyD1pl1c+hZnfgF7qVypRraQomPaI6dvjXP
+	 ZQqSgEr6+9ks/BXjB/0rD+lNDwX/psJjLoeh5yftxXaTf+vYFrGRfZ6/yOZJo/QTzCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDge+UMP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qarmkp6x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB7E606A31A;
-	Sun, 20 Dec 2026 09:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4925606A31A;
+	Sun, 20 Dec 2026 09:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDge+UMP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB671F000D9;
-	Sun, 20 Dec 2026 09:15:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qarmkp6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2372B1F000D9;
+	Sun, 20 Dec 2026 09:16:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758128;
-	bh=ZCPuTh1VUhnfwD0wLn1zJVJjdjuV4FDt0maahSivnBI=;
+	s=k20260515; t=1797758162;
+	bh=CMDfsaqLZUrG+s9rzLqBJ6UOGajD5u0YiXssKS6l9mw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BDge+UMPLfbrLEaorGsHZL4QXNmVp5U4V6kOosFLW86eVY9e+Tfw/yY2r4cYablWf
-	 6OXGpCZpHngeKnGoHzio1pdPf2NkIzSR6ckPlV0YTQGj0q+MtbAZt9ixfLs44B9Kuu
-	 fOtV8xjppoXbv5VIYTzr0TXGvckrn2s4fHtH05ByC+J9gJ4gQ2cnJRcpfh8PmTuHag
-	 KY4XacLXAPZI7bnd5ORYA7KP4Hlbna9OS3cmGLzQZWncYdfDOS7KxAr7q6yKlpUZNx
-	 TdSoZgoL0rq8aiSKEIEc5IUSJuOJbXToOq5oyOKH37vafPw5+kG4OqMKntolW+2SdM
-	 QHBkQP3R37JMw==
-Message-ID: <sashiko-outbox-280207@kernel.org>
+	b=Qarmkp6xCMm6ktbNBpRHM7wBEnYo+FwZNZsVkpaHOB/bC4FtNkZ5RYPXXYDMnGHBB
+	 ONNECHEwMVhq8VpEZQiQlEQNYFelO4yDx4jpj6+ToBbScfWX6I8edcCEtYUHoQA2AF
+	 oezslv3RrqcFZZtjStAWIUoAWTpp8hWxKDX00S79nRHNmmoQtFjztj749aiIDspP7W
+	 HZTT7G/2O2ktxu9IfolJoYHH1S4qMWT3PrGd1U2gEA+1Va55Bs+zNoi/QxtAHFWWSF
+	 DXyUpmZYQ9oVaKB4cEoDs7mjS4Iipjpku0CUVWelomebCWQajvv9YRhOPHmTZFFBvU
+	 0UX86kr3vl+kA==
+Message-ID: <sashiko-outbox-280208@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] clk: samsung: exynos7: Keep the PERIC bus clocks
- enabled
+Subject: Re: [PATCH 3/4] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-clk-exynos7-peric-mct-aud-v1-1-a3b2fd8d6c1c@gmail.com>
-References: <20261220-clk-exynos7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com>
- <20261220-clk-exynos7-peric-mct-aud-v1-1-a3b2fd8d6c1c@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v1-3-42e5517ef001@gmail.com>
+References: <20261220-phy-samsung-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com>
+ <20261220-phy-samsung-usb2-exynos7420-hsic-v1-3-42e5517ef001@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,78 +61,92 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:15:27 +0000
+Date: Sun, 20 Dec 2026 09:16:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] clk: samsung: exynos7: misplaced PCLK_MCT gate breaks build and
-  bisection
-- [Medium] clk: samsung: exynos7: pclk_mct CLK_IGNORE_UNUSED allows
-  aclk_peris_66 gating
+- [Medium] dt-bindings: phy: Exynos7420 USB host/bridge clocks placed on
+  PHY node
+- [Low] dt-bindings: phy: redundant clk suffix and ambiguous phyclk in
+  clock-names
 --
 
-commit 6315e6e7d59c3e86bfbaa2c761ad918efa0a1b04
+commit 313f7f1d0e627d4c43427c4272780a6f26cd62b0
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-clk: samsung: exynos7: Keep the PERIC bus clocks enabled
+dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
 
-This commit keeps aclk_peric0_66 and aclk_peric1_66 enabled via
-CLK_IS_CRITICAL, saves ENABLE_ACLK_TOP03 in top0_clk_regs[], and adds the
-pclk_mct gate in peris_gate_clks[].
+This commit adds the samsung,exynos7420-usb2-phy compatible to the Samsung
+USB 2.0 PHY DT binding with nine mandatory clocks and an example node, while
+keeping the two-clock interface for older SoCs.
 
-> diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-=
-exynos7.c
-> index fe0fa5bdbd4bc..527dc8ebae6e2 100644
-> --- a/drivers/clk/samsung/clk-exynos7.c
-> +++ b/drivers/clk/samsung/clk-exynos7.c
+> diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml =
+b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> index 7db7605a82e21..5a6768b1e404c 100644
+> --- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
 
 [ ... ]
 
-> @@ -840,6 +847,9 @@ static const struct samsung_mux_clock peris_mux_clks[=
-] __initconst =3D {
->  };
+> @@ -32,17 +33,34 @@ properties:
+>        - samsung,exynos4x12-usb2-phy
+>        - samsung,exynos5250-usb2-phy
+>        - samsung,exynos5420-usb2-phy
+> +      - samsung,exynos7420-usb2-phy
+>        - samsung,s5pv210-usb2-phy
 > =20
->  static const struct samsung_gate_clock peris_gate_clks[] __initconst =3D=
- {
-> +	/* Older DTs use the architected timer without an MCT consumer. */
-> +	GATE(PCLK_MCT, "pclk_mct", "mout_aclk_peris_66_user",
-> +	     ENABLE_PCLK_PERIS, 5, CLK_IGNORE_UNUSED, 0),
->  	GATE(PCLK_WDT, "pclk_wdt", "mout_aclk_peris_66_user",
->  		ENABLE_PCLK_PERIS, 6, 0, 0),
->  	GATE(PCLK_TMU, "pclk_tmu_apbif", "mout_aclk_peris_66_user",
-
-[Severity: High]
-Does this break compilation and git bisect because PCLK_MCT is not defined
-yet in include/dt-bindings/clock/exynos7-clk.h?
-
-PERIS_NR_CLK is also still 6 at this commit, and samsung_clk_add_lookup()
-indexes ctx->clk_data.hws[id] without bounds checking.  Both PCLK_MCT and
-the bumped PERIS_NR_CLK are only added later in commit "dt-bindings: clock:
-exynos7: Add MCT, AUD UART and SRAM clock IDs".
-
-This CMU_PERIS change is also unmentioned in the commit message and appears
-to belong in commit "clk: samsung: exynos7: Expose MCT, AUD UART and SRAM
-clocks", whose description already mentions registering the MCT APB clock.
+>    clocks:
+> +    minItems: 2
+>      items:
+> -      - description: PHY module gate clock.
+> -      - description: Reference rate clock of PHY module.
+> +      - description: PHY module gate clock
+> +      - description: PHY reference clock (12 MHz on Exynos7420)
+> +      - description: USB high speed AHB bus clock
+> +      - description: USB high speed AHB to AXI bridge clock
+> +      - description: USB high speed AXI upsizer clock
+> +      - description: HSIC PLL output gate at 480 MHz
+> +      - description: USB host clock at 48 MHz
+> +      - description: HSIC free-running clock at 60 MHz
+> +      - description: HSIC PHY clock at 60 MHz
 
 [Severity: Medium]
-Is CLK_IGNORE_UNUSED on pclk_mct enough to keep its parent bus clock
-aclk_peris_66 enabled on older DTs without an MCT consumer?
+Do the AHB bus, AHB-to-AXI bridge, AXI upsizer, and 48 MHz USB host clocks
+belong on the USB host controller or interconnect rather than the PHY node?
 
-CLK_IGNORE_UNUSED only skips disabling pclk_mct itself in
-clk_disable_unused_subtree() without holding an enable count on
-mout_aclk_peris_66_user or aclk_peris_66, and aclk_peris_66 in
-topc_gate_clks[] has flags 0.
+The HSIC PHY is a small MMIO slave without a DMA master, so these bridge and
+host clocks belong to the USB 2.0 host controller path.  In the same FSYS0
+block in arch/arm64/boot/dts/exynos/exynos7.dtsi, usbdrd carries its AXI
+upsizer clock on the controller node while usbdrd_phy only lists PHY clocks.
 
-When no persistent PERIS consumer is active, a transient
-clk_enable()/clk_disable() pair on PCLK_TMU in exynos_get_temp() drops
-aclk_peris_66's enable count from 1 to 0 and gates ENABLE_ACLK_TOPC1
-bit 24.
+Placing host controller and bus-bridge clocks in the PHY binding to work
+around the single-clock limit in samsung,exynos-usb2.yaml freezes an
+inaccurate hardware topology into the DT ABI.  Should these clocks be
+described on the USB host controller binding instead?
 
-That cuts off the bus clock to MCT and can hang subsequent CMU_PERIS
-register accesses, the same last-user issue described for aclk_peric0_66
-and aclk_peric1_66.  Marking aclk_peris_66 or pclk_mct with CLK_IS_CRITICAL
-would keep the bus clock enabled.
+> =20
+>    clock-names:
+> +    minItems: 2
+>      items:
+>        - const: phy
+>        - const: ref
+> +      - const: ahb
+> +      - const: ahb2axi
+> +      - const: axius
+> +      - const: hsic
+> +      - const: usbhost
+> +      - const: freeclk
+> +      - const: phyclk
+
+[Severity: Low]
+Should "freeclk" and "phyclk" drop the redundant "clk" suffix?
+
+Documentation/devicetree/bindings/writing-bindings.rst asks to omit type
+suffixes in clock-names.  In addition, "phyclk" only differs from the first
+entry "phy" by that suffix, which makes the new DT ABI ambiguous; suffix-fr=
+ee
+names such as "free" and "hsic_phy" would be clearer.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-clk-exynos=
-7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-phy-samsun=
+g-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com?part=3D3
