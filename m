@@ -1,92 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770578;
-	b=N3DH5LjoY+qv9UyeD0BuIfS6RUHfWwzDm1DIqb/TjyH/qxkDm8+lfGn/+ruz29ndGmEW
-	 hn4du2LbeUY5Cqzmp1SumD2nyVD4bT1lggA2AV8pdLjyELZLukJrRix6IYawMaQDjTZjO
-	 PxDPeTcM8bGVA46y6cbL8TzIPZv2rLc5gLY34Gp/Rp2AlsOv0QkAYSGytLY0TKToeqAmw
-	 uryGOFqoqVk2ov4A1KrkC7sUJeIOCIz3Ywv42hMoG70EwA6qlhwVFsyFxnQWS2jcvJhzc
-	 YGHq/eVZGYCyh1XN45UmZsSMCgZ0sG34e+hhtIxiCWMtKqBXZkTlzUCdcXtjHgHXsiQ==
+	t=1797771942;
+	b=UHZC1xkt9xBfwrzObc73PuT+4wPtr/x6+FuRhOOMYEFBhoAqZQS1iI+E8QAS4T1gyFi7
+	 51QLX6Lv1YCdQNdTbUOXTdI6blNqUlF2D+hLJaLF8LUfxY0DcqVWt7SgShEk9Bsgy3vyH
+	 11HdaNX0cbMNc9gAHyht37Rm4OAwnsbo1Ry6eXIcw5U8jWk4oyeR7grG5eNempnkCw4WY
+	 3GXGfmd0ylKzoE/5276aQwNOkpofLBK9wqwRXrzMift0OZQWjDMcPXUBX5ul/ru5GBvRO
+	 TCaRGo3jqWHNyO62NPkjVtfjcgwBSxC2x48P22VbHLC+kzPU/PC3aovsi4rbqI3e6cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770578;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=IwadVyPcFFGCvbiKFWC23txpwFTuIv7Ezc9jXs3IqYU=;
-	b=MtBUGS/NfcBRDjIxYhJ8EFJlUtCcWOu8gaUKr9sa/HsRoOqBaDeHnH/HxPi+Du4ZOKBG
-	 cPdv7cXtTyIdKs4Qhjc76j5LKScdDXftmBzJlRx8pzGvOp9ekANW5kIRzQPSaqxnnpMXl
-	 yvq7pyckEaWy/9U2z6M1rZh6jPEruaKRdjuI4WLKAFugxAI1/nqaccm6VozQ5nU0VQ5tW
-	 B28oAlq2Z01OkvFIA/cnRQBv7xFiNVP49mAFltKzr0yv5F+zywcFIw0dgoxrFaE1k5ZJ/
-	 r55zPNISGMXXv/yXJ0IpnVpLjI5V3HiVawtVAG+7ihvig6oeCafp5dYPycqlPitzF9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771942;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=XKIASvVQIBIBiOSYTLvCwJ1V7pVs1RWyRT75KprQCrk=;
+	b=3MwFVyvRKlPLU+tgoiqIY8c4ww3Sc7BiT3yc990nNhadACuXpj5h1bL5+iqO4jlOpRAw
+	 KkXWll3JCtHiQjyGP6AsqmdXpX3TkCnSWi923rP5ZqaZfH7PyBT/ULmlGf/fXsaxnSxwa
+	 ZJkboHkYKh2vzIwaPNlq+RD21/D2ynAkzYAT128dLuA+2i88j5S8aJjEAqjt0QSWMSXGr
+	 As+Jl9syNPxD2JWC9Kh6JSRLs7BIU2YkiN1Ialu9ZMAW1R0VXa52YBRy8rYx+KdvXvuwU
+	 IHfh2onlalIMsdtzjaER1kEX6eeGQOnXaiEITXTKKggqfMNHUi784IS9t3RJXxihF2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQiwoUyW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=j4f59AQJ;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB86D606A31A;
-	Sun, 20 Dec 2026 12:42:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDFD606A325;
+	Sun, 20 Dec 2026 13:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FDFD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQiwoUyW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E3841F000D9;
-	Sun, 20 Dec 2026 12:42:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797770578;
-	bh=IwadVyPcFFGCvbiKFWC23txpwFTuIv7Ezc9jXs3IqYU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KQiwoUyWZ8ZH7FV/n03PVVdVhYPpViHbT9uIwHWKG58qIPKP3nWO9yor+GGZlsNJF
-	 7ilEANoU7ffEmuIed7zC3i3V2zeA2dtSnOhuWUkMudlIGoX7l48pLfQXNhktHUFTjq
-	 dSGDJz5N3sBrm1wZR/cEUAnk0iGhgQfEElgXls8emi+4bPLTL1ELiZLpEAPhdc9ddC
-	 yKmoywfxd4yAV4HBDj6HgDzbo9Eoi67GUTJTxqsJTro9DWa5m+Cr3d67eZA3rzlZ32
-	 NKDn+QZ5AuciKPeTDTUopbQA2QqB6tyjZukgDG5oAFfmimldp8t5Byye9Cw6W/dq5X
-	 tlzvWMs8FpjEw==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 374143995211; Sun, 20 Dec 2026 12:42:56 +0000 (GMT)
-Date: Sun, 20 Dec 2026 12:42:56 +0000
-From: Mark Brown <broonie@kernel.org>
-To: dmitry.baryshkov@oss.qualcomm.com
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jordan Crouse <jordan@cosmicpenguin.net>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Jon Hunter <jonathanh@nvidia.com>,
-	Romain Gantois <romain.gantois@bootlin.com>,
-	Robert Marko <robimarko@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=j4f59AQJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XK
+	IASvVQIBIBiOSYTLvCwJ1V7pVs1RWyRT75KprQCrk=; b=j4f59AQJ3T6b2N0H5e
+	cEkDgIx+yKyX1/o7/8rM4q67ejYiEv8DtvIRbMqWkrK5RioKjc9pGYm8VR+heQtO
+	dTM7DPwt1WT/PxWrXaoQCEPFMTGRmyEpXCPwqysPJMbzfCOy6KVdmgPw0TFHEpVs
+	kAkX1inT1Z4hDrdMh8cDU+WkI=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wAnBSJw0idrpgk_QA--.50816S2;
+	Sun, 20 Dec 2026 21:04:48 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Ilia Lin <ilia.lin@kernel.org>,
-	Harry Austen <hpausten@protonmail.com>,
-	Yassine Oudjana <y.oudjana@protonmail.com>,
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	mfd@lists.linux.dev, linux-clk@vger.kernel.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Subject: Re: [PATCH v16 00/70] Qualcomm CPR3/CPR4/CPRh support for MSM8996,
- MSM8998 and SDM630/660
-Message-ID: <414f2a1d-e443-4b10-bee6-24e6305eb17c@sirena.org.uk>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] clk: renesas: r9a06g032: check parent clock before registering children
+Date: Sun, 20 Dec 2026 21:04:46 +0800
+Message-ID: <20261220130446.209560-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220093406.183318-1-zihengw03@163.com>
+References: <20261220093406.183318-1-zihengw03@163.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,35 +67,87 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="3SxCPivMUW/5rnGG"
-Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
-X-Cookie: Phasers locked on target, Captain.
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAnBSJw0idrpgk_QA--.50816S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZFyDXw4UuF17GrW3AFWDurg_yoW5ZFWUpF
+	s7Kr15Aw4jqw48uwsFv3WDAF95G3Z5KayUAr4rJ3WfZryUZry8AF4xWa4FyFZ8ArZ5Aw4j
+	vFsYgw4v9r4DZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jFjgxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RB1xWsn0nA+UAAA3N
 
+r9a06g032_clocks_probe() stores each registered clock in
+clocks->data.clks[] and later passes clocks->data.clks[d->source - 1]
+directly to __clk_get_name(). While the four driver helpers
+r9a06g032_register_{gate,div,bitsel,dualgate}() return NULL on failure,
+clk_register_fixed_factor() (K_FFC) returns an ERR_PTR. Because
+__clk_get_name() only handles NULL and dereferences ERR_PTR values, a
+K_FFC registration failure crashes when a later child clock looks up
+its parent name.
 
---3SxCPivMUW/5rnGG
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Converting K_FFC errors to NULL would hide failures from DT consumers
+(since of_clk_src_onecell_get() returns clocks->data.clks[idx] verbatim
+and the clock core treats NULL as a valid 0-Hz dummy clock) and would
+register detached child clocks with no parent or a NULL parent name.
 
-On Sat, Dec 19, 2026 at 01:11:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
-> The CPU and GPU rails of MSM8996, MSM8998 and SDM630/660 are factory
-> characterised, but upstream ignores those fuses. The rails run at
-> board-fixed voltages chosen to be safe for the worst part, or, on
-> MSM8998 and SDM630/660, the CPUs never leave the frequency the
-> bootloader left, because nothing programs the OSM and the CPRh it
+When d->source is non-zero, check IS_ERR_OR_NULL(parent) before calling
+__clk_get_name(parent). If the parent clock is missing or an ERR_PTR,
+propagate parent into clocks->data.clks[d->index] and skip registering
+the child, avoiding the __clk_get_name() dereference while preserving
+error reporting through of_clk_src_onecell_get() and
+create_add_module_clock().
 
-You sent another v16 about 10 minutes before this one?
+Fixes: 4c3d88526eba ("clk: renesas: Renesas R9A06G032 clock driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+Changes in v2:
+- Keep ERR_PTR values in clocks->data.clks[] instead of converting
+  K_FFC registration failures to NULL, so DT consumers and
+  create_add_module_clock() still observe errors rather than a 0-Hz
+  dummy clock.
+- Check IS_ERR_OR_NULL(parent) before calling __clk_get_name(parent),
+  propagate parent into clocks->data.clks[d->index], and skip
+  registering the child clock so no detached child clocks are created.
+- v1: https://lore.kernel.org/r/20261220093406.183318-1-zihengw03@163.com
 
---3SxCPivMUW/5rnGG
-Content-Type: application/pgp-signature; name="signature.asc"
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1,
+CONFIG_COMPILE_TEST=y, CONFIG_CLK_R9A06G032=y); not tested on real
+hardware.
 
------BEGIN PGP SIGNATURE-----
+ drivers/clk/renesas/r9a06g032-clocks.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfNUAAKCRAv73Ows9A4
-iR7IAQCtQuL+c+o2PMrdnTKTwcHUrxPJQ7ysNfavgCgkEW/vpgD8DyQMBS1WuwQw
-CVi0W0E1NicsAcCtBZPu3sg6bmkmJgw=
-=pKtT
------END PGP SIGNATURE-----
+diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
+index 871a915c24b8..f0f252430702 100644
+--- a/drivers/clk/renesas/r9a06g032-clocks.c
++++ b/drivers/clk/renesas/r9a06g032-clocks.c
+@@ -1353,11 +1353,21 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
+ 
+ 	for (i = 0; i < ARRAY_SIZE(r9a06g032_clocks); ++i) {
+ 		const struct r9a06g032_clkdesc *d = &r9a06g032_clocks[i];
+-		const char *parent_name = d->source ?
+-			__clk_get_name(clocks->data.clks[d->source - 1]) :
+-			__clk_get_name(mclk);
++		const char *parent_name;
+ 		struct clk *clk = NULL;
+ 
++		if (d->source) {
++			struct clk *parent = clocks->data.clks[d->source - 1];
++
++			if (IS_ERR_OR_NULL(parent)) {
++				clocks->data.clks[d->index] = parent;
++				continue;
++			}
++			parent_name = __clk_get_name(parent);
++		} else {
++			parent_name = __clk_get_name(mclk);
++		}
++
+ 		switch (d->type) {
+ 		case K_FFC:
+ 			clk = clk_register_fixed_factor(NULL, d->name,
+-- 
+2.43.0
 
---3SxCPivMUW/5rnGG--
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+
