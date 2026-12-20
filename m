@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797807533;
-	b=kNKsWD3rbc6I+WWEeDRmsalrqekSp5G1w3MkXXcmk6iR0Y+LlCv68vq5yvv6Pu6SuMmo
-	 yld4Juyv+cTHrOp7H0DuSH2jACf1JIgYfSUI05c+hlkNkAbOtUUw+sRuCGi6FtqN9EyAP
-	 UPCv462WvuAq2CSf/ZKS1F1/Fqx3U5/08kqQ2E5GfghToMvNpBoleWqA2eJJ/HkQVsS69
-	 2LFuP51R872XBrvADXYTsoq2PsCURkdWis+P/C3w0XWkYFwMb/sKu1gst6YplL4BKrunG
-	 XLdeRvZecLbLlXPmiRwfyPvdV4TkjzI13zjdolcfI/VvvheGPL5Uwwc5vFyqMmNeE2w==
+	t=1797807535;
+	b=aiStQ1X3cIYF8vzo4oxuDpxj0008N5pTpLPKYXkaEQcNpb6ePxuWtpFBWAcmh5FuENEk
+	 SvTz50b1z+mdw5Z1ippYQA/hLArZFahtrBHs/99AzhdRtIY9GOi4PCXnHsahSRAsHQCbf
+	 8SEwUgfDs7xNCL5hooRr67jqmq9NGz/2OwIKjEB20s38z31V/ORpJYoGduQ9hFCnSJtu7
+	 68F2lMjAephSXXxz7YsMfFNmpmyMvMIHZMg3vLWe8ueaRlv+OKzpvHAAOQXV7X1BUyE3e
+	 w/L8qavhu8ST2FFPtPqaI4G/gEti4OwOxabtNrthQIFAQDY8QyxQXb/tw8CefnM4zlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797807533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807535;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RJlmS8P7Y2Tyt0V1jX9gud4XfptnWgrmug0af1hOkEI=;
-	b=i2d1KOgq2xLePv0AhQWsjuBQvC8rSrPy/TvPrepyP8j0PMgAm7FHT6ahgna7vgX3zcH5
-	 3hDehuaUTcjgGioArRnVnGOBa5jXf1kepj317WbwzSTAqqh2C/SEDAT4uJKCbGfmln3+x
-	 THuejTFr1K4IlrLF5cI8BaVNv326N1tHI1BrAQKX99og47d2yQ8zKK6Kyt/+PX7dr9uOE
-	 msYiF93i35rhc3dClmNGPzgpQ92bGPffHFGURLowU3sVZFhCWuamL/lVzNtHi73yMLKEo
-	 Vt5mFhPjsMp/S2G4p43kYRBB25aWGVr51FDjpuhf2QKusLvTqhLKoQy52etgtd0dtmQ==
+	bh=OL9n/DAq8zC0qRyuGHtMMpKQetgSjgQLli3zPcUj/n8=;
+	b=jM8TLSRr2RDSrtOAXJYK8UpNEa8S48/NkbYdMh4G0sdHxfhoRQOoJY7Atu8dj9iW7W2q
+	 U8DFd9AtbwRwWN7JfTcHWlsmUUYx6evxe1X3zUuNTFlKxgn2na85MTLae9oA1A09hWMhd
+	 uQIsYVASh2kiovqALcKIDDmukMV9hvKajJPX/8cf+J4eEk8tCrBniRA4qlILs/5kvg8Og
+	 UZ/PwHlW6i61/Xzt8F9+myGVvEpXewt6EbI2zUBbSKxGZZETQvVl/elKcK1+SNDhg/mwf
+	 5qsuoY6kPCYsxaENsFLH6Ieb9cEQ1KB1LksAspucgoEhHZpr54WVu7QZtcL9dkCXc8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIuc0ZBB;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TbcYNVps;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9058606A31A
-	for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 22:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9058606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20576606A31A
+	for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 22:58:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20576606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIuc0ZBB
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f712c0186cso4097055ad.3
-        for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 14:58:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TbcYNVps
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so1842801a12.3
+        for <linux-clk@vger.kernel.org>; Sun, 20 Dec 2026 14:58:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797807532; x=1798412332; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797807534; x=1798412334; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RJlmS8P7Y2Tyt0V1jX9gud4XfptnWgrmug0af1hOkEI=;
-        b=SIuc0ZBBuRhl6JOgqJyZpWFp/p9gQCPUqkkpqRU1IqUDdM8ie9TXx154+Jb6woH0jx
-         Ah0Iw91nZ5t/JgVjOHuDlxk+q8BgBii7QJ3ZShyI6y4Euc4kPWu0IKW39Ijss9i+C8mE
-         RwBLLXQK7ksHsQFrQsjicytYhYoHjT7D2eXgN5OJtztA76eeKEVOGBP9hwBs7SGdhITS
-         99Txx65h5kyYdOToLebIWa6jaciSQD9F8dLKSh33rKJvLA4ZKeOVmk12VPA2aOIeyLy4
-         J5HuwxmAijKr0gB1qoNd19lq1wUt/0etTMCdv9bi/atWaWfGkwx7vJ5uJLty3fvIztaT
-         ZPNA==
+        bh=OL9n/DAq8zC0qRyuGHtMMpKQetgSjgQLli3zPcUj/n8=;
+        b=TbcYNVps3H1fGqJyixHq+B3EXUKTIuTDFK3mZpBmj1d+vbTaOuF0b5ZNqiBksbMXkV
+         YCK9NnKnObDXdkRWfjx1CPsvYCe6kprbpmUXl/Abm+W2gRZqyi+LxjP8Y9WAZCEuwaU8
+         tRRYqGbSP7eJmxbHS3X3cBV1Jo5StsUwfg2NlVeuSvoeC6w6F+qvTGotPFyvtrGh+bAO
+         jWninNSoF0kFXjSUqDlVkAgaIJ14hfr0Zx9yOQffh0pBKv+uSaAGOYMvEzq+KOPUSHG+
+         YFO9p7KCAPxS5CVOnVkE9QIqQ3D25M/YNUuu8DJMbej1qL4PP61QVodpkrmFglYniekE
+         lDIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797807532; x=1798412332;
+        d=1e100.net; s=20260707; t=1797807534; x=1798412334;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RJlmS8P7Y2Tyt0V1jX9gud4XfptnWgrmug0af1hOkEI=;
-        b=RgTC3IUivl4B9y4peGMcwD8YkI6OTwfZreWxHQzoSN10VlJEpDGqhJ6v+ffeTuNOWH
-         CCmu2j81JT2fR7cPjd5UE3ayIJeskUg2DLPbojkaJONMNefXfDgiuILhpyWm5LLh7r1k
-         veGb9imM+IdO5+cH7lIkbOMvRbY58ks2ftUeTZtX7dMGNtmL+4VrnkxEYZMZ9yNkkfEU
-         UDqbzyJUFovHrJxTgEX4cny/7sDtbAzAknlEFu5vX6kEw4ec5E0sfA+VbyEQId213eJ1
-         YUyVqrysO9dRKWseGOcP51aSOVfpti727GXRKE+DuOw0HyAtV3pt876LLW3cXFOs1E2L
-         mksA==
-X-Forwarded-Encrypted: i=1; AL+hErE6f2z4WEFBqL26J06CzX/2b8cvGAulHLoiQ34yJKhfSGHAGVD7xfS7u38+OO/eJ1xjuZcfI/ntIN4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGt8i6gOB1XdNrD8ZNe89CEJ9IQpsUTF51x04CPDscwATKHPlEc
-	tNOn3gRHnJXZ19JGWp0COk1KxatBDA2luwSqvqY1lkfIOXhbsZG0hOJ6
-X-Gm-Gg: AZFdTZesX3X9pAmPpbeW5gfneNeK9dfko8G6Kl8lbFwuD9U+k4woSyEWeQaqVxaf48K
-	ot3b8U3xqeFiHWrl3r0f1HHw5lBmCH/vdmh1lATlS73QdRVxwY7lcdNa4NJdPRMdEr4kgt8PwIS
-	qZ87ZXT2UhyrtHPqQDtypGI95+Yp9dOzMno6BDtmBMdNBRvesY/ffnFbCCcmrF2+zdgKAzgrFGZ
-	VCzSFER2tHwEHdAock+8rF7YnEp/NLTDxWsGsBiB6dDViMWJFSpocxmyMwpfjkici8srhr9+0Pc
-	QB0+oDhqgEoskDeLG2+3e9Fk6tw/yqtT8/kRaVBnAITxJ1MlAzk9IdXKuOJf1atHLuc5B0WzHrM
-	ARbnkgH/NIIRAKY4W9gUq7xqZ97UZtajyRu3Hm1GU7kQoQoEw06dQeBchTVwFcrMV0on1hXlEX5
-	V+UrdnVv24z1YI/dgjAOApnUCunQJjuTqsidmKy7753pycZaq/72wdLwLLHdE+7mf71tgx3aYvZ
-	bPXH01faKVdDHVYYr04CnCnzSmry8jpdTD8dsIe/LBUHK6nsnfLb2McQRLKT9tZHyFWsLpPx8xx
-	4ZxSL4YC3AxTOA7t+koTQ9e3vwbsBhVvZ0+tbDvHA0CSFOdXQNrohOVTutUz2weiamy/sRnDb8U
-	8EZ6upEa4D8higg4SBDSa7Izj/kUbRVJU/QHCP93dVtWZoLX/4gMJS6ZgA9aRK8NHxkQqQFOkrJ
-	fA/lA2a34B5bIvC7zQszwxFHBl/Cai3OWmwf6zgG35oPMZykRUGZD8Hl+ZCac=
-X-Received: by 2002:a17:90b:1846:b0:3b9:58d1:660 with SMTP id 98e67ed59e1d1-3b9b693dfe2mr3907965a91.37.1797807531903;
-        Sun, 20 Dec 2026 14:58:51 -0800 (PST)
+        bh=OL9n/DAq8zC0qRyuGHtMMpKQetgSjgQLli3zPcUj/n8=;
+        b=tzqgNy98+UcHi66fD+VNqxSJF1unaqtoTvPR2SvDB94r2PgL+6rT9PdeekYwJ3HlkR
+         Je+9ScU1x462YjBfNMzhhUbesCVHgQC8KSlRk/ZuuA4WWRjatDyUUhgj1DTuYuNAOQ3/
+         ZfRreqOTJRPbfUFuxr8TU/510C3AWUOGKEdxA6YiXvs5tcD0tf10jRgzDTmRF+v07OVF
+         CCPTLrynsKDvlrvC4qd5B/SKookzQGAV2I6exQWydYuFRBnP7v6XaRLMfK+gztARezGy
+         HY5AmnV40C7G2YwnoB/dC/6i6g4Cw+Y50ylbXdolMZc1a8dZ+p3dHpZMNPtyuGPdOGaq
+         vK6g==
+X-Forwarded-Encrypted: i=1; AL+hErEnGDa+/rQ06aHTC/h5nJy3QbDl1olY+iQWYy9aXPxZFDkzKGKKx4JixgzCRIJVJn4MrjXgfH2DOrU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIUVZtB+iCoJsv63KHPOFwIZkjzHDyCDPvvUPi7DLTMgJPCSD1
+	nYY1T7JzJUR8R9V7urTu/ZJH/iwz/ljtCylu38rmCsPH5TsYqpiKBwRPSNxdRg==
+X-Gm-Gg: AZFdTZePg0LQdBCMLJEhgR6E06ZgnB0RdMZIKx/3PfmemTEti5nmuy/a92caARAhNXd
+	8tasO5iwKAtV+Y62P8qbb7RrjXIMIa8SIf8c1ZK6ze1FdzcH/cIDjzS7zFC+n5ga4fl3r0INDcA
+	q/0nZr7D436azCsHNXMYoKnRUjK3SWY2kTg90L2Xki5p+pSF+9SFVDfZugp8ZqSHre5kJxy9C1r
+	jJcxGlZA1qgInGyypIa1LBAhpR7qBLYaZUmiqHjkLG0rMJfjvAmQS3nnBAFYCE1WRti/XXGU3ue
+	ja+g1W0VYSl6FVHBRJ6PUbAwEo1OSOTfDyZzvq72baBnNDwfgNcqdi43VxA7bEiuflzYRy2Ws/7
+	UOGzPzvnLLo8ezkPkWXpy9IIohzRAl+a8SPKnDtzvnJ5ZVB5oayPKNARNE3QDjoekrd4CQtvrVA
+	3+r8uci0bBWKfX9JtWfA2u4wfMymsRaMfFhrYhKGtHCdg/1tCaoQCl+AjSnQRzkYG6/2pQfDUGQ
+	Q4rNFOAFIxWH03u/Cm3iLZcG5h/C7jJsGnEGjQlVNCtXKHL++n7p5CTK49m6xpfkLYWRZ+KF9wY
+	A1vWOw1o+bRS88YR+p2wjTvyoiw9V923v/lFecZXO3TAj8647f0e9yQF5TelNddNpYa1gO17lRN
+	uQ0FBuZdQooTXm1Y/k8tOIG7VXz9R2MJd40Jjn3IOgR4KLvLuJ7x3CuWKBgRxd3Kxz2h8JUtYDg
+	tLnLCDfpVnovS+GimR3S4xG+m6lWTK974X5b88YCWtNEq1zp8mqy3n8Wy3UEDv
+X-Received: by 2002:a17:90b:4fcd:b0:3b8:adae:ba7e with SMTP id 98e67ed59e1d1-3b9b69002e9mr3977226a91.13.1797807534380;
+        Sun, 20 Dec 2026 14:58:54 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm2806949a91.4.2026.12.20.14.58.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm2806949a91.4.2026.12.20.14.58.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 14:58:51 -0800 (PST)
+        Sun, 20 Dec 2026 14:58:53 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Gregory Clement <gregory.clement@bootlin.com>,
@@ -90,9 +90,9 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
 Cc: linux-arm-kernel@lists.infradead.org,
 	linux-clk@vger.kernel.org
-Subject: [PATCH 2/4] clk: mvebu: size the CPU clock provider by the possible CPUs
-Date: Sun, 20 Dec 2026 14:58:37 -0800
-Message-ID: <20261220225839.275525-3-rosenp@gmail.com>
+Subject: [PATCH 3/4] clk: mvebu: unregister the CPU clocks before freeing them on error
+Date: Sun, 20 Dec 2026 14:58:38 -0800
+Message-ID: <20261220225839.275525-4-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220225839.275525-1-rosenp@gmail.com>
 References: <20261220225839.275525-1-rosenp@gmail.com>
@@ -107,34 +107,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-of_cpu_clk_setup() allocates one clock per possible CPU but registers
-the provider with MAX_CPU clocks. When fewer CPUs are possible than the
-device tree describes, for example on a four-core Armada XP booted with
-nr_cpus=2, a lookup of one of the missing CPU clocks reads past the end
-of the clks[] array.
+When allocating a name or registering a CPU clock fails,
+of_cpu_clk_setup() frees the cpuclk[] array and the names of the clocks
+it has already registered, but leaves those clocks registered. The
+clock framework keeps pointing to the freed clk_hw and names.
 
-Register the provider with the number of clocks actually allocated, so
-of_clk_src_onecell_get() rejects the other indexes.
+Unregister the clocks registered so far before freeing their memory.
+clk_unregister() ignores the NULL entries of clocks that were never
+registered.
 
 Fixes: ab8ba01b3fe5 ("clk: mvebu: add armada-370-xp CPU specific clocks")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/clk/mvebu/clk-cpu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/mvebu/clk-cpu.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/clk/mvebu/clk-cpu.c b/drivers/clk/mvebu/clk-cpu.c
-index a7646a25726b..57e3768053d6 100644
+index 57e3768053d6..0565a7a419ba 100644
 --- a/drivers/clk/mvebu/clk-cpu.c
 +++ b/drivers/clk/mvebu/clk-cpu.c
-@@ -220,7 +220,7 @@ static void __init of_cpu_clk_setup(struct device_node *node)
- 			goto bail_out;
- 		clks[cpu] = clk;
- 	}
--	clk_data.clk_num = MAX_CPU;
-+	clk_data.clk_num = ncpus;
- 	clk_data.clks = clks;
- 	of_clk_add_provider(node, of_clk_src_onecell_get, &clk_data);
+@@ -226,9 +226,11 @@ static void __init of_cpu_clk_setup(struct device_node *node)
  
+ 	return;
+ bail_out:
+-	kfree(clks);
+-	while(ncpus--)
++	while (ncpus--) {
++		clk_unregister(clks[ncpus]);
+ 		kfree(cpuclk[ncpus].clk_name);
++	}
++	kfree(clks);
+ clks_out:
+ 	kfree(cpuclk);
+ cpuclk_out:
 -- 
 2.56.1
 
