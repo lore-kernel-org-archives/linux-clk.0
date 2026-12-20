@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770410;
-	b=W8dbEoke9mi6imiqkwIaGxJYyUy8gZIg4Nl0S60wINqt7phhsN1SwOywx4Vqj2/I5WKf
-	 zFTo6AdNfWoRXmiIWATezoSAS3Spt3sUA1mOBcORaOH7ueAfxQ/cTSCJvLAjDZMIuKjbj
-	 qjgbrIwbnA/4YMgXPNhp29t38R0ht98n3smQjuSzA+DG9RAHoUHva8V97tRp1ChtYej+5
-	 a6XLsJlQb8cG1F03anyMKlaaNuBZ/VuEMumv7M+RWf5J9an+ir/wJuDCDsrzfajXrTnWd
-	 HB6NydxNO3OUvLyvaVVmVEuDJaT3uGYE7vKxmlJt7p+TjteRc5oHDu2KFO2JLPLDutg==
+	t=1797770578;
+	b=N3DH5LjoY+qv9UyeD0BuIfS6RUHfWwzDm1DIqb/TjyH/qxkDm8+lfGn/+ruz29ndGmEW
+	 hn4du2LbeUY5Cqzmp1SumD2nyVD4bT1lggA2AV8pdLjyELZLukJrRix6IYawMaQDjTZjO
+	 PxDPeTcM8bGVA46y6cbL8TzIPZv2rLc5gLY34Gp/Rp2AlsOv0QkAYSGytLY0TKToeqAmw
+	 uryGOFqoqVk2ov4A1KrkC7sUJeIOCIz3Ywv42hMoG70EwA6qlhwVFsyFxnQWS2jcvJhzc
+	 YGHq/eVZGYCyh1XN45UmZsSMCgZ0sG34e+hhtIxiCWMtKqBXZkTlzUCdcXtjHgHXsiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797770578;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=9Vyu+u7iP8KH+nUdoyI/aiJ0JPKYpVcYNs1kD7wh47w=;
-	b=GEoz8lrs+pv4E23OGioDUe0UrcCUa6/X8pAcCLdlN9fO7jcDiQDGxbjCCKpRciANG+5Y
-	 mJJCQnVg4/+0zYwIZRBCGQyIk92Yn7rr0IMBdbG0RQaHmthjE5qQ7WAqSwTSNEtkL0ETa
-	 7ro2lNSOd4tTLSahkYe4ezD7Bt8bZfxFmG5K/BmPu1PnrSziX3HtIhMvXtXhhQe0URo0Q
-	 xmlPu2tNSTQ52F0IdUt5Z+0TNdRT+V1Yy2Q3hALamKODIl0I/wAhlmYcfqiBnSChqtalZ
-	 Jm+JW5WUEKPszsra286AGZwbQPeV732W7ZL/JfQ7rbS849tuR8MyBQg3qGCgp16cfBw==
+	bh=IwadVyPcFFGCvbiKFWC23txpwFTuIv7Ezc9jXs3IqYU=;
+	b=MtBUGS/NfcBRDjIxYhJ8EFJlUtCcWOu8gaUKr9sa/HsRoOqBaDeHnH/HxPi+Du4ZOKBG
+	 cPdv7cXtTyIdKs4Qhjc76j5LKScdDXftmBzJlRx8pzGvOp9ekANW5kIRzQPSaqxnnpMXl
+	 yvq7pyckEaWy/9U2z6M1rZh6jPEruaKRdjuI4WLKAFugxAI1/nqaccm6VozQ5nU0VQ5tW
+	 B28oAlq2Z01OkvFIA/cnRQBv7xFiNVP49mAFltKzr0yv5F+zywcFIw0dgoxrFaE1k5ZJ/
+	 r55zPNISGMXXv/yXJ0IpnVpLjI5V3HiVawtVAG+7ihvig6oeCafp5dYPycqlPitzF9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1e0+WHK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQiwoUyW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB585606A31A;
-	Sun, 20 Dec 2026 12:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB86D606A31A;
+	Sun, 20 Dec 2026 12:42:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1e0+WHK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3885C1F000DE;
-	Sun, 20 Dec 2026 12:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQiwoUyW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E3841F000D9;
+	Sun, 20 Dec 2026 12:42:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797770409;
-	bh=9Vyu+u7iP8KH+nUdoyI/aiJ0JPKYpVcYNs1kD7wh47w=;
+	s=k20260515; t=1797770578;
+	bh=IwadVyPcFFGCvbiKFWC23txpwFTuIv7Ezc9jXs3IqYU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U1e0+WHKQIaWECUunfjHzO3ip+tB5K1BRBjR8a00w2jXYAUR4o2Ygw3ptbWAuj5Af
-	 TItYLLzql0i3UbxmzEAKUCgvgtk7rWo+G1Rtoqy/nsLgPDfYQAqUkYBEsxxjfiZDrP
-	 pRxzKsP5fgcP7ykEXDjc7tKIVx105MI1fOXGvahcPqi8YPSU8VRK2PdkOKR5J0WxxR
-	 1TvP40Nn+QW6CrUfimiU8/753UUXqdYMF50Q8mXWsjTprx9CoHdfVTTghxlDR+G6ng
-	 zX0KDPAzF8Pwr50tBB5jApq4wsCRL5tPIxyQvse61Y/umtO4+w/gUuww7jBWy9M7f9
-	 ca4ywQg9hUHLg==
+	b=KQiwoUyWZ8ZH7FV/n03PVVdVhYPpViHbT9uIwHWKG58qIPKP3nWO9yor+GGZlsNJF
+	 7ilEANoU7ffEmuIed7zC3i3V2zeA2dtSnOhuWUkMudlIGoX7l48pLfQXNhktHUFTjq
+	 dSGDJz5N3sBrm1wZR/cEUAnk0iGhgQfEElgXls8emi+4bPLTL1ELiZLpEAPhdc9ddC
+	 yKmoywfxd4yAV4HBDj6HgDzbo9Eoi67GUTJTxqsJTro9DWa5m+Cr3d67eZA3rzlZ32
+	 NKDn+QZ5AuciKPeTDTUopbQA2QqB6tyjZukgDG5oAFfmimldp8t5Byye9Cw6W/dq5X
+	 tlzvWMs8FpjEw==
 Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 31AF539951AE; Sun, 20 Dec 2026 12:40:07 +0000 (GMT)
-Date: Sun, 20 Dec 2026 12:40:07 +0000
+	id 374143995211; Sun, 20 Dec 2026 12:42:56 +0000 (GMT)
+Date: Sun, 20 Dec 2026 12:42:56 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: dmitry.baryshkov@oss.qualcomm.com
 Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
 	Konrad Dybcio <konradybcio@kernel.org>,
 	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
@@ -85,8 +85,8 @@ Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Subject: Re: [PATCH v16 00/70] Qualcomm CPR3/CPR4/CPRh support for MSM8996,
  MSM8998 and SDM630/660
-Message-ID: <ed9c16c1-57eb-4e52-9226-91524575b4fb@sirena.org.uk>
-References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
+Message-ID: <414f2a1d-e443-4b10-bee6-24e6305eb17c@sirena.org.uk>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -97,36 +97,34 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iUZkZJhgmaUsmEHh"
+	protocol="application/pgp-signature"; boundary="3SxCPivMUW/5rnGG"
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 X-Cookie: Phasers locked on target, Captain.
 
 
---iUZkZJhgmaUsmEHh
+--3SxCPivMUW/5rnGG
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Sat, Dec 19, 2026 at 01:04:44AM +0200, Dmitry Baryshkov wrote:
+On Sat, Dec 19, 2026 at 01:11:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
 > The CPU and GPU rails of MSM8996, MSM8998 and SDM630/660 are factory
 > characterised, but upstream ignores those fuses. The rails run at
 > board-fixed voltages chosen to be safe for the worst part, or, on
 > MSM8998 and SDM630/660, the CPUs never leave the frequency the
+> bootloader left, because nothing programs the OSM and the CPRh it
 
-This series is absurdly large and covers many different subsystems,
-please split it up somehow (eg, by subsystem) rather than submitting it
-all in one go, that's too much to digest and the cross tree issues alone
-are really going to slow everything down.
+You sent another v16 about 10 minutes before this one?
 
---iUZkZJhgmaUsmEHh
+--3SxCPivMUW/5rnGG
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfMpwAKCRAv73Ows9A4
-iT8mAQCKtJkw24aOXLTIybWxmokpkCVXWxvkXm6KWy9vEhMIqgEA2kJRiSnzwSlj
-xswkHgJ3WT82qR2E4CuAVSFimo8Hcwo=
-=tiSv
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfNUAAKCRAv73Ows9A4
+iR7IAQCtQuL+c+o2PMrdnTKTwcHUrxPJQ7ysNfavgCgkEW/vpgD8DyQMBS1WuwQw
+CVi0W0E1NicsAcCtBZPu3sg6bmkmJgw=
+=pKtT
 -----END PGP SIGNATURE-----
 
---iUZkZJhgmaUsmEHh--
+--3SxCPivMUW/5rnGG--
