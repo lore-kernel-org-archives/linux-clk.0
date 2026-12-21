@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875249;
-	b=lSNcXc9k/NTs+N8tahdNqtNJP/NsMuMvQfxW4KFWgP7ZbSzUHp3pfx1dM8rJxTqZB8m/
-	 3H7Em13kIXsySisHPLn5VxjRGeINceujsdoUqpS0hggaXSA1kwlKv+8BTp634uPAHxI0s
-	 6aTErKhQhute9VMbKPsVtHKbviTvQHDXzRPZSsWZ2xPXaeyRoCeScL9Cb0h4ft26z8w4j
-	 yaJ2U3xuWiuUZpIWFXS0K4cafeUV+X+jcijcTsbxBiXei8qc0zjbKzxT/YzkItdGSi8Mc
-	 ziFLb4A0z25uS+AMs6/axZOTg77Ifxfygo8gXZlvnAyM1OsloYh4DqzTKnvLcSz3k3g==
+	t=1797875405;
+	b=4anyLKT4FkW5RK639TeiYBhMm8HsPTKawAPxucLucUz3BL/QdLu5syPzeHXjHMQlqHqQ
+	 ZGVh9messdd4Dw7es+MxkBQQ/r3HzPuD5QXg7dlax5dpLDkho3VXr7uwWIKDMryHnPvYv
+	 qyfbyA56/p/e54L6ePLl7t0Ju5J2hixb093xxrUzaadoSvLqgNCvKl02XqJ47V5I2TD2m
+	 i6vo50ROFeq96J7dxU2IKOeL+1EdwzI4d7O+FD7pBqHSXU4oQ07bzSvg8AdQwA0UZZZAD
+	 yfvkSUinqDk5GW0u27Swg11VUXt6WDa51BHtAf64Sea0/ZbCc95cfk5H0ELH3GRZTQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875405;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
-	b=icvgq+IbVY+m13dRHdqCzmHTj9/hPBjx2/IQ9iEUjGRzT+vzmyShMIHgJO4ddfDrmM6e
-	 9+GTI3yGnw2HSetcYoT3lGxjlINcQ1ZDeqqosRa4vJ6RSr5JJmjr6wbYP9Amng/OGRRdv
-	 DyEs8h01uXk329Uq3q6dI9l/JZTVnKrL9aUfA6Stea25+duklrrwFQnbI4FnqkzSBc3dI
-	 DA6J6x9RkpEnIh51UuxK9JfNIijD2/jlMMb4w56iIMTbfWetHE5KeuJ0jd7ehUICuzIAC
-	 wWENBzSsq/s7UcgbJvNs4nCwpYNDYuuAx/xdBe4uOJU7xCWRLqtRNNJV7JqGJ4Fdbqg==
+	bh=NEjtNPbmgLv/kBXuwqd3sCFG5qae18PcaP8tIUMwyWw=;
+	b=xQP8qispb9t5/taD5syg3SjXoEXx3rrTx98ArM4fo30AefoVBqZITPoeDeZgpJTZOaaY
+	 sEdbO/LJ9KkT5rIOnAMG49TRWwO9vB0IrtIvBwq1koGQZosTYYiC5JodZY9tGXtTKHliL
+	 RQWvFVx9Yt1Tbzoefne6NQi/aXf33rr3b62WR4Mdc/IRL/xXmdsYVCcttWdGGc/e+h8wp
+	 wKbcaW6yDCmu5+IRTkNVVB1WrAsaLVAu335lBqp4yl5SkBZ2dD5ZkEsxPzPiqwNSzsnSQ
+	 wW8vWZT2Nw8p3oHDdWP8PSN+NMWwObIPRaCSGq244GFDZAomJuJX+mOIpBKGgRVPk4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inOLk45n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692B261949CF;
-	Mon, 21 Dec 2026 17:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A48A608EA8B;
+	Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EF31F008B5;
-	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inOLk45n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C2371F000DA;
+	Mon, 21 Dec 2026 17:50:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875249;
-	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
+	s=k20260515; t=1797875405;
+	bh=NEjtNPbmgLv/kBXuwqd3sCFG5qae18PcaP8tIUMwyWw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DH+HL9HyWnKAJ+HYEDmy6UhbeY2q5B/u31klCgRQjrHaIOKhTSawf7Eg55/7cc8iY
-	 Z0uEq00ZpF0qIUPy5mmsU8APCdvDiUOeApoaBsJwCbgG0Uf/3gLcuRV4leoHLiGAIP
-	 QFKXXVm+C/nsDasVSEOlDH5tX2zgb7OGfXNRwN1Diklv3M4gEtn3nfk47omP578e2E
-	 T998LgzPPWAFrYZEZLncOXNLMbx+65g7pugppAKP+ZSftiZLWMdgN6HIXM8IKjirc0
-	 fFO+yQkh+zAFJvWdvSDsRV6ZGStdwrtfGEydi28q5tp53NVSXO1jRd4L0PsfVBIIVA
-	 vwTgfgNPdbqMg==
+	b=inOLk45nSsiQu7FTbQida6q/mGo7+ldStYJ4etrQg1GCIVaKs426QMEpaGY0/HmVX
+	 a4Ihf9JObhY7jhh8+4Nkd1YJOzeUqSiuSLcyemNU9g7K+3KaDOX8AmjVxRCPNQXql9
+	 o0Roiavp3Wmr0MXIpfEkNY0Akl8DDGkdtBRiEp1+iPuiO4C7nXPpO2ozBoGUwnDJey
+	 sqN2L1ubzB3n6U8aBWs14jtFVK8BKDRewxwalyqayPhwdstfG07vFzDBjrgmPVxgvk
+	 RNO0wB24UobbnrgdYCiJi455gbRJGjVnpw2DfrU+YI8GhhlB7FoEv1X9uuA1G4/3Xv
+	 v2KHYb1KF6p1w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
+Cc: Peijie Shao <shaopeijie@gmail.com>,
 	Brian Masney <bmasney@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	mturquette@baylibre.com,
 	sboyd@kernel.org,
-	afaerber@suse.de,
+	michal.simek@xilinx.com,
 	linux-clk@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-actions@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] clk: actions: owl-pll: cast delay to unsigned long for udelay()
-Date: Mon, 21 Dec 2026 12:07:14 -0500
-Message-ID: <20261221171316.1184659-1119-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] clk: clocking-wizard: Fix overflow in clockout0 divisor calculation
+Date: Mon, 21 Dec 2026 12:08:37 -0500
+Message-ID: <20261221171316.1184659-1202-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,293 +73,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Peijie Shao <shaopeijie@gmail.com>
 
-[ Upstream commit e9e54518246f84aa07a12930a9f3d6f5b060eca2 ]
+[ Upstream commit a1d0465f027d341c6855324a5c63e54780ce20f3 ]
 
-The 'delay' field in struct owl_pll_hw is u8, but udelay() internally
-compares its argument against MAX_UDELAY_MS * 1000 (2000). Since a u8
-can never exceed 255, the compiler warns of a tautological comparison
-that is always false:
+On 32-bit platforms (e.g., Zynq 7000 series), parent_rate * 1000
+may overflow, leading to incorrect divisor calculation.
 
-  drivers/clk/actions/owl-pll.c:189:2: error: result of comparison of
-  constant 2000 with expression of type 'u8' is always false
+The issue was first found on Zynq7020 with "parent_rate=1GHz"
+and "xlnx,nr-outputs=2".
 
-Cast the delay value to unsigned long to widen the type and silence the
-W=1 warning without changing behavior.
+Cast parent_rate to u64 and use the ULL version of DIV_ROUND*
+instead.
 
-Assisted-by: LLM
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Peijie Shao <shaopeijie@gmail.com>
 Signed-off-by: Brian Masney <bmasney@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e9e54518246f8` to the checked-out **Linux v7.3.6** tree. I
-reproduced the build failure with Clang 21.1.8 and the ARM
-`multi_v7_defconfig`. The unmodified `owl-pll.o` built with default
-warnings, warned with `W=1`, and failed with `W=1e`. Applying the one-
-line cast made both strict builds pass. The patch applies cleanly and
-preserves the delay value passed to the hardware callback.
+**Backport `a1d0465f027d` to the checked-out `v7.3.6` tree
+(`1a0388846138`).** The local driver still calculates the wrong output-0
+divisor on 32-bit systems. With the reported 1 GHz parent and an
+illustrative 100 MHz request, an ARM32 test produced register value
+`0x2400`. The patched calculation produced `0x000a`, the required
+divide-by-10 setting. The exact upstream patch applies cleanly. [Local
+divider calculation](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-
+clock-wizard.c:884) · [Original hardware report](https://lore.kernel.org
+/r/20260909131412.3051635-1-shaopeijie@gmail.com)
 
 ### Phase 1 — Commit message
 
-| Step | Record |
-|---|---|
-| 1.1 | **Record:** `clk: actions: owl-pll` is the subsystem prefix. The
-verb is **cast**. The stated intent is to widen the delay argument at
-the `udelay()` call site. |
-| 1.2 | **Record:** The complete trailers are `Assisted-by: LLM`,
-`Signed-off-by: Rosen Penev <rosenp@gmail.com>`, and `Signed-off-by:
-Brian Masney <bmasney@redhat.com>`. There are no reporter, tester,
-reviewer, acknowledgement, link, `Fixes:`, or stable trailers. |
-| 1.3 | **Record:** The author reports a compiler diagnostic at `owl-
-pll.c:189`. The ARM macro compares its argument against 2000, while the
-driver supplies a `u8` whose maximum is 255. The message identifies
-`W=1` and gives the diagnostic. It names no affected kernel version or
-runtime symptom. |
-| 1.4 | **Record:** This is an explicit build fix. Its practical
-consequence is that enabling warnings as errors prevents the driver
-object from building. |
+- **1.1 Record:** Subsystem `clk: clocking-wizard`. Action `Fix`. The
+  stated intent is to prevent overflow while calculating the output-0
+  divisor.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Peijie Shao
+  <shaopeijie@gmail.com>` and `Signed-off-by: Brian Masney
+  <bmasney@redhat.com>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
+- **1.3 Record:** The author reports finding an incorrect divisor on a
+  Zynq7020 with a 1 GHz parent and `xlnx,nr-outputs=2`. The stated cause
+  is overflow in `parent_rate * 1000` on 32-bit platforms. The report
+  gives no kernel version, requested output frequency, measured output,
+  or crash trace. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/09/09/1572)
+- **1.4 Record:** This is an explicit hardware-programming bug fix. The
+  subject, report, and changed expressions identify the same defect.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record |
-|---|---|
-| 2.1 | **Record:** One file, one hunk, `+1/−1`, entirely within
-`owl_pll_set_rate()`. [Changed call site](/home/sasha/linux-
-cve/drivers/clk/actions/owl-pll.c:189) |
-| 2.2 | **Record:** On the normal programmable-PLL path, the driver
-writes the rate register and then waits. The patch changes
-`udelay(pll_hw->delay)` to `udelay((unsigned long)pll_hw->delay)`.
-Fixed-frequency PLLs take an earlier return. |
-| 2.3 | **Record:** The diagnostic comes from the comparison inside the
-constant-argument arm of the `udelay()` macro. Clang diagnoses that
-expression even though the variable-delay path is used here. The cast
-retains every possible `u8` value and removes the narrow-type
-diagnostic. [ARM macro](/home/sasha/linux-
-cve/arch/arm/include/asm/delay.h:82) · [Field
-declaration](/home/sasha/linux-cve/drivers/clk/actions/owl-pll.h:32) |
-| 2.4 | **Record:** The fix is confined to the argument. Disassembly
-under identical `W=1` flags showed different register allocation and
-instruction ordering, but both objects load the same unsigned byte, pass
-it in `r0`, and call the same `arm_delay_ops.udelay` function after
-`regmap_write()`. |
+- **2.1 Record:** One file, `drivers/clk/xilinx/clk-xlnx-clock-
+  wizard.c`, with two lines added and two removed. One hunk changes one
+  function, `clk_wzrd_dynamic_reconfig_f()`.
+- **2.2 Record:** The first replacement widens `parent_rate` before
+  multiplication for the floor division that supplies the integer field.
+  The second widens it before multiplication for the nearest division
+  that supplies the fractional field, and switches to
+  `DIV_ROUND_CLOSEST_ULL`. This is the normal `.set_rate` path.
+  [Driver](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
+  wizard.c:875)
+- **2.3 Record:** The bug is unsigned arithmetic overflow. At 1 GHz, the
+  scaled numerator should be `1,000,000,000,000`, but the 32-bit product
+  is `3,567,587,328`. The existing floor helper assigns the expression
+  to a 64-bit temporary **after** the multiplication. The old nearest
+  helper also adds half the denominator at native width, creating
+  another opportunity to wrap. [Floor and nearest
+  helpers](/home/sasha/linux-cve/include/linux/math.h:51) · [Native-
+  width rounding](/home/sasha/linux-cve/include/uapi/linux/const.h:59)
+- **2.4 Record:** Both casts occur before the operation that loses
+  information. The existing register layout, MMIO sequence, and lock
+  polling are preserved. The ULL helper requires a 32-bit divisor, which
+  covers `unsigned long rate` on the affected platform. The existing
+  floor calculation already uses that divisor convention. [Helper
+  contract](/home/sasha/linux-cve/include/linux/math.h:93)
 
 ### Phase 3 — Git history
 
-| Step | Record |
-|---|---|
-| 3.1 | **Record:** Blame attributes both the `u8 delay` field and its
-use here to `9831289f6f629` (“clk: actions: Add configurable PLL
-delay”). It replaced a fixed wait to support different S500 PLL delays.
-It first appeared in the v5.1 cycle and is an ancestor of local `HEAD`.
-This dates the source pattern, not the first compiler diagnostic. |
-| 3.2 | **Record:** There is no `Fixes:` target. I inspected the
-introducing commit identified by blame instead. |
-| 3.3 | **Record:** The two later local changes to this file were
-`bab79506fd16d` (redundant assignment) and `234b3015358e4` (rate
-determination). The local file still matches the candidate’s parent blob
-exactly. |
-| 3.4 | **Record:** Rosen Penev has other clock-driver build changes,
-including DaVinci `COMPILE_TEST` support and Nuvoton build coverage. The
-Actions-specific author search found only this patch. Brian Masney, the
-committer and second signatory, is listed as a common-clock maintainer.
-|
-| 3.5 | **Record:** No prerequisite was identified. The cast uses an
-existing C type, the underlying delay callback already accepts `unsigned
-long`, and the patch builds standalone. |
+- **3.1 Record:** `git blame` and `git show` trace both narrow products
+  to `91d695d71841`, which added fractional output support. It is absent
+  from `v5.12`, present in `v5.13`, and an ancestor of local `HEAD`.
+  Blame attributes today’s floor-division line to `dd5e7431ac54`, which
+  changed the division helper while retaining the narrow product.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  diff and ancestry checks independently establish the origin.
+- **3.3 Record:** The closest related local fix is `4adf593c6fc5`, which
+  corrected overflow in `clk_wzrd_determine_rate_all()`. It did not
+  change the fractional output-0 setter. Recent clock-search and PLL
+  changes also leave both expressions in local `HEAD`.
+- **3.4 Record:** A path-limited author search through the candidate
+  returned only this commit by Peijie Shao under `drivers/clk`. Brian
+  Masney, the other signer, is a listed Common Clock Framework
+  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:6498)
+- **3.5 Record:** No prerequisite was identified. The local tree already
+  has the callback, `u64`, and both ULL helpers. Comparing the local
+  driver with the candidate’s parent showed differences in clock-
+  registration initialization and power-management declarations, outside
+  the changed function.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record |
-|---|---|
-| 4.1 | **Record:** `b4 dig` matched the patch by patch ID. Brian Masney
-asked for a subject typo correction, clarification that the warning
-appears with `W=1`, and an updated assistance trailer. V2 addressed
-those points with the same code change. It was the latest revision
-found. The retrieved discussion contained no technical objection or
-stable nomination. [V1
-review](https://lore.kernel.org/all/aqSWlPP4YfAi15rE@redhat.com/) · [V2
-submission](https://lore.kernel.org/all/20260912000527.231245-1-
-rosenp@gmail.com/) |
-| 4.2 | **Record:** `b4 dig -w` confirmed the clock maintainers Stephen
-Boyd, Brian Masney, and Jerome Brunet, the Actions maintainers Andreas
-Färber and Manivannan Sadhasivam, and the clock, ARM, Actions, and
-kernel mailing lists were included. Masney replied. The recipient list
-establishes no review by the other recipients. |
-| 4.3 | **Record:** The author supplied the compiler diagnostic. The
-archive search found the submissions and review, with no separate bug
-report or affected-user count. |
-| 4.4 | **Record:** V2 was a single patch. The author-and-subject search
-returned V1 and V2, and the maintainer’s reply identified it as `1/1`.
-[Maintainer reply](https://lore.kernel.org/all/178965838714.360090.14541
-070378650623903.b4-ty@b4/) |
-| 4.5 | **Record:** A stable-list search for `owl-pll` and `delay`
-returned no matches. The verdict rests on the local build result. |
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. It
+  found one revision, v1. The three-message thread contains the
+  submission, an automated review, and Brian Masney’s upstream
+  application reply. The automated review raised pre-existing questions
+  about rate validation, an ignored `min_t()` result, and other
+  multiplications. The thread contains no NAK, change request for these
+  two lines, or stable nomination. [Patch thread](https://lore.kernel.or
+  g/r/20260909131412.3051635-1-shaopeijie@gmail.com) · [Automated review
+  ](https://lore.kernel.org/r/20260909133058.68F7F1F00A3D@smtp.kernel.or
+  g) · [Maintainer reply](https://lore.kernel.org/r/179028254070.218801.
+  10108489974991747895.b4-ty@b4)
+- **4.2 Record:** `b4 dig -w` identified clock maintainers Stephen Boyd,
+  Brian Masney, and Jerome Brunet, Zynq maintainer Michal Simek, the
+  author, and the `linux-clk`, `linux-arm-kernel`, and `linux-kernel`
+  lists. Masney replied. The archive supplies no independent hardware-
+  test endorsement. [Posting headers](https://lists.openwall.net/linux-
+  kernel/2026/09/09/1572)
+- **4.3 Record:** The submission itself is the hardware report. Searches
+  by board and output-count terms returned the same thread. One affected
+  configuration is documented. The number of affected users is unknown.
+- **4.4 Record:** The revision search found a standalone patch, and the
+  maintainer identified it as `1/1`. No companion patch was identified.
+- **4.5 Record:** No stable-specific discussion surfaced in the searches
+  that returned results. Direct stable-archive queries returned HTTP 403
+  or 404, so the wider stable-list history is **unverified** and carries
+  no weight in the verdict.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record |
-|---|---|
-| 5.1 | **Record:** `owl_pll_set_rate()` is the only modified function.
-|
-| 5.2 | **Record:** Its sole direct reference is the `.set_rate` entry
-in `owl_pll_ops`. The Owl PLL declaration macros attach those operations
-to clocks. The common clock framework dispatches through
-`core->ops->set_rate`. [Operations table](/home/sasha/linux-
-cve/drivers/clk/actions/owl-pll.c:194) · [Framework
-dispatch](/home/sasha/linux-cve/drivers/clk/clk.c:2507) |
-| 5.3 | **Record:** The callback obtains the PLL setting from
-`_get_pll_table()` or `owl_pll_calculate_mul()`, updates the register
-through `regmap_read()` and `regmap_write()`, then calls `udelay()`. |
-| 5.4 | **Record:** A runtime rate request can follow `clk_set_rate()` →
-`clk_core_set_rate_nolock()` → `clk_change_rate()` → the Owl callback.
-The build failure occurs while compiling the function and requires
-neither hardware nor a userspace clock request. |
-| 5.5 | **Record:** The only other `udelay()` in `drivers/clk/actions/`
-is `udelay(1)` in the reset driver. The similar Palmas and MMP clock-
-driver calls use `int` and `unsigned int` delay fields, respectively. |
+- **5.1 Record:** `clk_wzrd_dynamic_reconfig_f()` is the only modified
+  function.
+- **5.2 Record:** Its sole driver reference is `.set_rate` in
+  `clk_wzrd_clk_divider_ops_f`. Probe registers that table through
+  `clk_wzrd_register_divf()` for output 0 on dynamically configured,
+  multi-output, non-Versal devices. Single-output and Versal devices
+  select other callbacks. [Ops table](/home/sasha/linux-
+  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:923) · [Output
+  selection](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
+  wizard.c:1245) · [Probe gate](/home/sasha/linux-
+  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:1321)
+- **5.3 Record:** The callback packs the integer and fractional fields,
+  writes the divisor with `writel()`, clears the phase offset, polls the
+  lock bit, initiates reconfiguration, and polls again. The wrong
+  arithmetic therefore reaches the hardware register. [Register write
+  and reconfiguration](/home/sasha/linux-cve/drivers/clk/xilinx/clk-
+  xlnx-clock-wizard.c:892)
+- **5.4 Record:** A verified route is a nonzero device-tree assigned
+  rate → `__set_clk_rates()` → `clk_set_rate()` →
+  `clk_core_set_rate_nolock()` → `clk_change_rate()` → the provider’s
+  `.set_rate`. An ordinary kernel clock consumer can use the same API.
+  Direct unprivileged userspace reachability was not established.
+  [Assigned-rate handling](/home/sasha/linux-cve/drivers/clk/clk-
+  conf.c:147) · [Clock-core dispatch](/home/sasha/linux-
+  cve/drivers/clk/clk.c:2507)
+- **5.5 Record:** The corresponding output-0 readback uses
+  `mult_frac()`. The separate all-divider rate calculation also uses
+  `mult_frac()` after `4adf593c6fc5`. Neither corrects what this setter
+  writes. [Readback](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-
+  clock-wizard.c:872) · [All-divider calculation](/home/sasha/linux-
+  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:802)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record |
-|---|---|
-| 6.1 | **Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-at `1a0388846138`. The uncast call is present at line 189, and the local
-32-bit ARM header defines `MAX_UDELAY_MS` as 2. |
-| 6.2 | **Record:** `git apply --check --verbose` passed. The checkout,
-`HEAD`, and candidate parent all have the same driver blob,
-`869690b79cc16`. No backport adjustment is needed. |
-| 6.3 | **Record:** Path-limited history found the configurable-delay
-introduction. The reproduced diagnostic confirms that no equivalent fix
-is effective in this checkout. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. Both buggy expressions are present at local lines 884
+  and 887. Their history extends back to `v5.13`. [Local
+  source](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
+  wizard.c:884)
+- **6.2 Record:** The exact upstream diff passed `git apply --check
+  --verbose` against this checkout. No backport adjustment is needed.
+- **6.3 Record:** The file history and current function show no
+  equivalent local fix. The similarly titled overflow fix changes a
+  different callback.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record |
-|---|---|
-| 7.1 | **Record:** **PERIPHERAL**, in the requested classification. The
-affected file implements the Actions Semiconductor Owl PLL provider.
-`CONFIG_CLK_ACTIONS` includes `owl-pll.o` and depends on `ARCH_ACTIONS`
-or `COMPILE_TEST`. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/clk/actions/Kconfig:2) · [Object
-selection](/home/sasha/linux-cve/drivers/clk/actions/Makefile:3) |
-| 7.2 | **Record:** Local Actions clock history shows ongoing but
-intermittent maintenance, including rate-callback conversions in January
-2026. Blame shows the delay expression itself has persisted since 2019.
-|
+- **7.1 Record:** **PERIPHERAL** in the requested classification. This
+  is the Xilinx Clocking Wizard provider under `drivers/clk/xilinx`. The
+  Kconfig option is `CONFIG_COMMON_CLK_XLNX_CLKWZRD`, with `OF` and
+  `HAS_IOMEM` dependencies. [Kconfig](/home/sasha/linux-
+  cve/drivers/clk/xilinx/Kconfig:20)
+- **7.2 Record:** The last 20 path-limited subsystem commits show active
+  maintenance, including 2026 work on PLL programming, divisor search,
+  and arithmetic correctness.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
-|---|---|
-| 8.1 | **Record:** The verified affected population is builders
-compiling the Actions clock driver for 32-bit ARM with Clang and extra
-warnings. The tested `multi_v7_defconfig` enables `ARCH_ACTIONS`,
-`CLK_ACTIONS`, and `CLK_OWL_S500`. |
-| 8.2 | **Record:** With Clang 21.1.8, compiling the object was
-sufficient. Default flags produced no diagnostic, `W=1` produced the
-warning, and `W=1e` made it fatal. Kbuild also enables `-Werror` through
-`CONFIG_WERROR`. There is no runtime trigger for this failure. [Warning
-selection](/home/sasha/linux-cve/scripts/Makefile.warn:113) · [Warnings-
-as-errors selection](/home/sasha/linux-cve/scripts/Makefile.warn:201) |
-| 8.3 | **Record:** **MEDIUM** severity. A strict build stops before
-producing the object. No runtime failure was reported in the patch
-discussion. |
-| 8.4 | **Record:** The benefit is concrete for strict ARM builds.
-Regression risk is very low because the cast preserves the delay value,
-as confirmed in the generated code, and leaves the driver interface
-intact. |
+- **8.1 Record:** The affected population is users of 32-bit,
+  dynamically reconfigurable, multi-output, non-Versal Clocking Wizard
+  instances that change output 0’s rate. The reported two-output
+  Zynq7020 fits that path.
+- **8.2 Record:** The multiplication wraps for parent rates above
+  `4,294,967 Hz` on ARM32. The failure is deterministic for a given rate
+  pair. The output must take the rate-change path. The report does not
+  establish how frequently deployed systems request such changes.
+- **8.3 Record:** **MEDIUM severity.** The verified failure is incorrect
+  hardware clock programming. For a 1 GHz parent, the arithmetic test
+  produced the following register words. The requested output rates are
+  test inputs I chose. The author reported only the parent rate and
+  output count.
 
-### Phase 9 — Stable decision
+  | Output request | Old ARM32 | Patched ARM32 | Required divisor |
+  |---|---:|---:|---:|
+  | 100 MHz | `0x2400` | `0x000a` | 10 |
+  | 160 MHz | `0x1600` | `0xfa06` | 6.250 |
 
-**9.1 Record:** The evidence for backporting is the reproduced build
-error, successful patched build, exact preimage match, and value-
-preserving one-line change. The limiting factor is that default-warning
-builds already succeed. Hardware execution and the number of affected
-builders remain unverified. Neither is needed to establish the compiler
-failure.
+- **8.4 Record:** **High benefit for affected devices, low regression
+  risk.** The change corrects both integer and fractional examples. All
+  eight patched ARM32 cases matched an independent arithmetic reference.
+  The old and new native 64-bit results agreed on the same eight cases.
+  Physical output-frequency measurement remains unverified.
 
-**9.2 Record:** The local stable rules explicitly include build errors.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+### Phase 9 — Synthesis
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Value-preserving cast,
-successful strict ARM object build, disassembly checked. |
-| Fixes a real user-affecting bug | PASS | The original object build
-exits with an error under `W=1e`. |
-| Important issue | PASS | Reproducible build blocker in a supported ARM
-configuration. |
-| Small and contained | PASS | One changed line in one driver callback.
-|
-| No new feature or API | PASS | Only the type of the delay argument
-expression changes. |
-| Applies to this tree | PASS | Exact parent blob, clean apply check,
-successful patched build. |
+- **9.1 Record:** Evidence for backporting includes the board report,
+  confirmed local reachability, reproduced incorrect register values,
+  corrected ARM32 results, and clean applicability. The limits are
+  narrow hardware scope and the absence of an independent on-board
+  retest. The wider stable-list history and downstream effects of a
+  wrong clock remain unverified.
+- **9.2 Record:** The requested criteria, assessed against the
+  checkout’s [stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8), are:
 
-**9.3 Record:** The applicable exception is a **build fix**.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Widening precedes
+  multiplication. ARM32 and 64-bit arithmetic tests passed. |
+  | Fixes a real user-affecting bug | PASS | Zynq7020 hardware report
+  and reproduced incorrect divisor fields. |
+  | Important issue | PASS | An affected clock provider programs the
+  wrong divisor during a normal rate change. |
+  | Small and contained | PASS | Two expressions in one driver callback.
+  |
+  | No new features or APIs | PASS | Uses existing math helpers and the
+  existing clock interface. |
+  | Applies to the local tree | PASS | Exact patch passed `git apply
+  --check`. |
 
-**9.4 Record:** The verified strict-build failure and very low
-regression risk justify backporting this commit to v7.3.6.
+- **9.3 Record:** No exception is needed. This qualifies as a functional
+  driver fix.
+- **9.4 Record:** The demonstrated correction to hardware programming
+  justifies the two-line backport to the checked-out tree.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the candidate with a path-limited subject search. `git
-show -s --format=fuller` verified the subject, body, authorship, and
-complete trailers. |
-| 2 | `git show --numstat -p` established the single-line change. Read
-the local function, field declaration, and ARM macro. Compared both
-compilations with `llvm-objdump -dr` to verify the delay argument and
-call. |
-| 3 | Ran line-limited blame, inspected `9831289f6f629`, and checked
-ancestry against `v5.0`, `v5.1-rc1`, `v5.1`, and `HEAD`. Ran path-
-limited file, author, and function-name history searches and checked
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches failed, so I
-retrieved both complete threads with `lei q --no-save` and searched the
-public and stable archives. The retrieved messages verified revisions,
-recipients, review feedback, and single-patch scope. |
-| 5 | Semcode was unavailable. `git grep` and source reads traced the
-operations table, S500 clock registration, framework dispatch, callees,
-and neighboring delay calls. |
-| 6 | Checked the exact release tag, Makefile version, driver blob IDs,
-working-tree contents, related history, and forward patch applicability.
+| 1 | Checked the working directory, Git root, `HEAD`, Makefile, and
+`git describe`. Located the exact subject with driver-scoped history and
+read the full commit and trailers. The matching project-memory directory
+had no `memory/` subdirectory. Initial sandbox reads failed because
+`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
 |
-| 7 | Read the Actions Kconfig, Makefile, and maintainer entries.
-Inspected the latest 20 local commits under `drivers/clk/actions/`. |
-| 8 | Built only `drivers/clk/actions/owl-pll.o` from isolated v7.3.6
-sources. Initial scratch setup omitted several Kbuild inputs. After
-restoring them from `HEAD`, the default, `W=1`, and `W=1e` checks
-completed. The original strict build exited 2 at line 189. Patched `W=1`
-and `W=1e` builds exited 0 without diagnostics. |
-| 9 | Checked the local stable rules and mainline ancestry. Removed the
-scratch directory and verified the checkout’s driver still matched
-`HEAD`. No full kernel link or hardware test was performed. |
+| 2 | Inspected `git show --numstat --patch`, the complete local
+callback, the register masks, the rounding macros, and `do_div()`.
+Confirmed the expression widths, field packing, and two-line scope. |
+| 3 | Ran line-limited blame, inspected `91d695d71841`, `dd5e7431ac54`,
+and `4adf593c6fc5`, and checked ancestry against release tags and
+`HEAD`. Read file- and author-scoped history, searched for the callback,
+and compared the candidate’s parent with the local driver. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
+archived messages. Queried the aggregate archive by subject, author, and
+board. Checked recipients against `MAINTAINERS`. The direct web viewer
+and stable-scoped archive queries failed; `b4` recovered the original
+thread. Separate stable-list discussion remains unverified. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace registration, provider dispatch, device-tree assigned
+rates, MMIO operations, and sibling calculations. |
+| 6 | Checked the driver against `HEAD`, searched its local history for
+related fixes, and dry-ran the exact candidate patch. The tracked driver
+matched `HEAD` and the patch applied cleanly in the dry run. |
+| 7 | Inspected Xilinx clock Kconfig, Makefile, device-tree binding,
+maintainer entries, and the last 20 subsystem commits. |
+| 8 | Compiled the old and patched arithmetic from the Git objects with
+the checkout’s rounding definitions. Ran eight rate pairs under ARM32
+QEMU and natively on x86-64, and checked the encoded fields against an
+independent reference. An initial test-wrapper assembly error was
+corrected before the successful runs. Testing covered arithmetic only.
+No full kernel boot or physical board retest was performed. |
+| 9 | Read the local stable rules, checked upstream ancestry, applied
+all six requested criteria, and removed the temporary test and mailbox
+files. |
 
 **YES**
 
- drivers/clk/actions/owl-pll.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/xilinx/clk-xlnx-clock-wizard.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/actions/owl-pll.c b/drivers/clk/actions/owl-pll.c
-index 869690b79cc16..5e30ce35f2f5e 100644
---- a/drivers/clk/actions/owl-pll.c
-+++ b/drivers/clk/actions/owl-pll.c
-@@ -186,7 +186,7 @@ static int owl_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+diff --git a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
+index edf8c0eaca27c..5abbc6b83b728 100644
+--- a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
++++ b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
+@@ -881,10 +881,10 @@ static int clk_wzrd_dynamic_reconfig_f(struct clk_hw *hw, unsigned long rate,
+ 	struct clk_wzrd_divider *divider = to_clk_wzrd_divider(hw);
+ 	void __iomem *div_addr = divider->base + divider->offset;
  
- 	regmap_write(common->regmap, pll_hw->reg, reg);
+-	rate_div = DIV_ROUND_DOWN_ULL(parent_rate * 1000, rate);
++	rate_div = DIV_ROUND_DOWN_ULL((u64)parent_rate * 1000, rate);
+ 	clockout0_div = rate_div / 1000;
  
--	udelay(pll_hw->delay);
-+	udelay((unsigned long)pll_hw->delay);
- 
- 	return 0;
- }
+-	pre = DIV_ROUND_CLOSEST((parent_rate * 1000), rate);
++	pre = DIV_ROUND_CLOSEST_ULL((u64)parent_rate * 1000, rate);
+ 	f = (u32)(pre - (clockout0_div * 1000));
+ 	f = f & WZRD_CLKOUT_FRAC_MASK;
+ 	f = f << WZRD_CLKOUT_DIVIDE_WIDTH;
 -- 
 2.53.0
 
