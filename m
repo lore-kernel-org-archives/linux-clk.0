@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811965;
-	b=dTKFJrTKNFmVTEHWb3YpHZ5HreNl6Fm6h6rLqyuMeruLGyJg93HMHVxxOf6EQoRLQ5nw
-	 amp/RbOMG+erofqUNn4c0P+g13wztDpxK6EI+vfKGYK2E256pm9nARURZ45nzfTle2qKq
-	 R/HsF3gYvpkuR/aF7y507cWNjO75nBPBPiJ9jYY4gHL1e8+cVywsv/TEp4GmAvvTBITE+
-	 1/yQpaA6vcK9NxdwioA2B3HwHz+gnADX3kVb+Mor6AE85SGe8JqbSaToWMtPJ6TD51OHc
-	 1W2RenDM+aF56lw3FwKHiYh1maVUMVJRBs1n3MXTipeC39XneR6tfFNyHVV8nMdIEWw==
+	t=1797811988;
+	b=atRn+W0SPDvSTEoZxYVQUSOyTCy0lbr/lSZJ+M7UFyyGSpXX09eoXzqRYDvdseK3CA+z
+	 P3Cuh6ypNoXp+HMGks60AZXZWam//gjn+ZslAfZ5LvIQQUoTF9zguFJH99e3/SCtKuRrw
+	 m72BM1lf5PgJh/3RWAxKrjo1fatcvBfxDPRkSE9r8GZxA8j0nj/t9jz/g804D2CY/ZCSj
+	 L2aqJYVqv6/tMfGzoRaehInhF/K2p4up05d/QxH8/FI6vSOHoGMAK5N0GjAlg9BR4TvuF
+	 qhxl+YxtqtYn27Ie0NGSPIUcU33w15BeD86hKrkdQUHmG4rurKC+H68ULS3aW0FQv4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811988;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KX2z1AWfvOQpuDKLBhCKQ3ov/3ctHG30YM3nvhH7kaQ=;
-	b=Nl9cqeyR558EVE2DuzTT29p8NGw7UA0u5PsPUCz4vG0OMZoqx380/ZONI49ujLaf6m1C
-	 0z8BkFjNiyrvwzIc58Mgk25S3nlMXo/498dNRbyK89a0BA12y57oUqwkDJVqwuIrdyOey
-	 CtNXNuri5CcYef1xLIVoY7WOd2ZayZq2BPPlXPPtSikpTFO2FF94XEWdJUEaI7C/Iejbp
-	 8TNx3E5T3bW7GaRacS3MCXaWAi3EOC1j2yncjLZ2mwMABlBUZZ5PlMrPgwvAU0cuIjMRm
-	 FbfjcPlRVgucjeogYgn3OGISsrY4V9ybMPuRdWjNO5wIXe+Io3Vhpdj4F6XLHdakoZA==
+	bh=iHLnrBuUldsqAjCb9ZFxTUsoGEmAxvOzGmq11ulKD6I=;
+	b=t4KHx+eieI5ev3VHwmkIlMca1DRx2w+1qa3J5ltSCkpSahds88eAFBuuVFSyy4e6ICjv
+	 xccq7gWa1pYEOYnYXwVwKk5zQEb0o1DhbxpF2QCUHtyMUas6g/dMowXTDUqACALITVoDx
+	 h1shQHObFCul8vwvHUryg4ukEbCUXSOWzefsoW1arKC1vRhIH5y3Am6He26OwyfdJd3mH
+	 W/ceG5+mPmooNzJeNTH5MIjS3G/m3sXJw+gZn0zS8LxgIkJm5/zqivXB1RAigT2tl3XAF
+	 eZIg15kvTSUVQkQJat69cssEYevNHvnM27v1mG8V48jTzU81q8GvRaHhPPj+MSByHTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffQlh4WB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtmS7lfg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91248606A31A;
-	Mon, 21 Dec 2026 00:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0586B606A31A;
+	Mon, 21 Dec 2026 00:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffQlh4WB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9A71F000D9;
-	Mon, 21 Dec 2026 00:12:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtmS7lfg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52A9E1F000D9;
+	Mon, 21 Dec 2026 00:13:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811965;
-	bh=KX2z1AWfvOQpuDKLBhCKQ3ov/3ctHG30YM3nvhH7kaQ=;
+	s=k20260515; t=1797811987;
+	bh=iHLnrBuUldsqAjCb9ZFxTUsoGEmAxvOzGmq11ulKD6I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ffQlh4WBVT9uDHk7FWvMF9bW2dachNyfz+aJcFPW2TYyhzsCuJN9zSrtq34zMHPba
-	 NzxZJ13p6G+rjUmTZeX4nlL8xcATFwxWRl2213ECxM6++wDA+9H8cxLhRGj5iA/esM
-	 /n3m5EI4KvW+UMHxxnJIlyETaPvlWEDdwcu7i6/nqkdSgixZh3gTPDSwfZs5N0QrPN
-	 HJB6yMYePugh5A8KEA9wsR4/fp2Lq2UZ1+eaDY0blPW0F1EkMHjLwyjg0eYEN33MKy
-	 Sc3HfwCPXaKfrURUeyB++AwME4u4ZoG/SC2PIyZMPPbntOOz3bzgXDkUxnPzKBv+kw
-	 WJj99kSEmHb2Q==
-Message-ID: <sashiko-outbox-280732@kernel.org>
+	b=ZtmS7lfgRn3STyKoJ7HF3fnO6NoNk5EYXTyjZxywwgxQ57M0GxSk6jRbr/1ZUgiWm
+	 MyNKtfYHKLxLPbT2RVCrmUP2ZXQ3VTI3V0pEEAoKA/DX3V5vZSQDIOOT0wq9yyUg2J
+	 LD/Xg4y0lLHiRKj6ISo0ga2i2iUZlkeWNOaH4QNxB38s+72+mmy4V3L4GqNMcX8//2
+	 k7hCBossLp9cn87GnoHinruJRGGv8tWsv2vIamCNpTQn4cNr3f41ChnB+/Z1IXhurg
+	 dDLbFC40iv3ogvBr1wDh34f1XYF2VKrGNYEC5ltN35SRPT7Ce6zELAIFVzoayhxqwH
+	 d8NIPTtZcsnKA==
+Message-ID: <sashiko-outbox-280733@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/18] iommu/qcom: don't report faults on context
- banks without a domain
+Subject: Re: [PATCH v2 08/18] iommu/qcom: support the short-descriptor
+ pagetable format
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219-msm8974-iommu-upstream-v2-4-12882002dc07@oss.qualcomm.com>
+In-Reply-To: <20261219-msm8974-iommu-upstream-v2-8-12882002dc07@oss.qualcomm.com>
 References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
- <20261219-msm8974-iommu-upstream-v2-4-12882002dc07@oss.qualcomm.com>
+ <20261219-msm8974-iommu-upstream-v2-8-12882002dc07@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,59 +61,66 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 00:12:44 +0000
+Date: Mon, 21 Dec 2026 00:13:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] iommu/qcom: TOCTOU double-read of ctx->domain in
-  qcom_iommu_fault()
+- [Medium] iommu/qcom: wrong TTBR width and TCR order in
+  qcom_iommu_program_ctx()
 --
 
-commit 2e66893a555ed2a90f57c5388211427b501f5cc0
+commit 1a374d67f056e778beb06ac9639f8b81a89b7568
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-iommu/qcom: don't report faults on context banks without a domain
+iommu/qcom: support the short-descriptor pagetable format
 
-This commit adds a NULL check for ctx->domain in qcom_iommu_fault() before
-calling report_iommu_fault(), logging an unhandled context fault instead
-when no domain is attached.
+This commit adds per-instance configuration support to qcom_iommu to
+select the ARM_V7S short-descriptor pagetable format, programming
+CONTEXTIDR for the ASID, PRRR/NMRR at the MAIR offsets, and a 32-bit
+OAS.
 
 > diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
 arm-smmu/qcom_iommu.c
-> index 8e602732d9f12..a54765620d23c 100644
+> index 2baca66ffc203..799a2c712d9d0 100644
 > --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 > +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-> @@ -202,7 +202,8 @@ static irqreturn_t qcom_iommu_fault(int irq, void *de=
-v)
->  	fsynr =3D iommu_readl(ctx, ARM_SMMU_CB_FSYNR0);
->  	iova =3D iommu_readq(ctx, ARM_SMMU_CB_FAR);
+
+[ ... ]
+
+> @@ -245,8 +257,11 @@ static void qcom_iommu_program_ctx(struct qcom_iommu=
+_dev *qcom_iommu,
+>  	iommu_writeq(ctx, ARM_SMMU_CB_TTBR0, ctx->ttbr0);
+>  	iommu_writeq(ctx, ARM_SMMU_CB_TTBR1, 0);
 > =20
-> -	if (report_iommu_fault(ctx->domain, ctx->dev, iova, 0)) {
-> +	if (!ctx->domain ||
-> +	    report_iommu_fault(ctx->domain, ctx->dev, iova, 0)) {
+> -	/* TCR */
+> -	iommu_writel(ctx, ARM_SMMU_CB_TCR2, ctx->tcr[1]);
+> +	/* TCR; the v7s ASID lives in CONTEXTIDR instead of TTBR0 */
+> +	if (qcom_iommu_pgtbl_fmt(qcom_iommu) =3D=3D ARM_V7S)
+> +		iommu_writel(ctx, ARM_SMMU_CB_CONTEXTIDR, ctx->contextidr);
+> +	else
+> +		iommu_writel(ctx, ARM_SMMU_CB_TCR2, ctx->tcr[1]);
+>  	iommu_writel(ctx, ARM_SMMU_CB_TCR, ctx->tcr[0]);
+> =20
+>  	/* MAIRs (stage-1 only) */
 
 [Severity: Medium]
-Can qcom_iommu_fault() still pass a NULL ctx->domain to
-report_iommu_fault() if the compiler reloads ctx->domain?
+Should ARM_SMMU_CB_TCR be programmed before CONTEXTIDR/TTBR0/TTBR1, and
+should TTBR0/TTBR1 use 32-bit iommu_writel() in ARM_V7S mode?
 
-Nothing serializes qcom_iommu_fault() against qcom_iommu_identity_attach()
-clearing ctx->domain to NULL, so two plain loads can race:
+In ARM SMMUv1/v2 short-descriptor mode (TTBCR.EAE =3D=3D 0), SMMU_CBn_TTBR0
+and SMMU_CBn_TTBR1 are 32-bit registers with reserved upper 32-bit
+offsets, so unconditional iommu_writeq() writes to reserved offsets (or
+issues a 64-bit MMIO store on 64-bit kernels).
 
-CPU0                              CPU1
-qcom_iommu_fault()
-  if (!ctx->domain) -> false
-                                  qcom_iommu_identity_attach()
-                                    ctx->domain =3D NULL;
-  report_iommu_fault(ctx->domain, ...)
-    domain->cookie_type  <-- NULL pointer dereference
+Writing TTBR0, TTBR1, and CONTEXTIDR before ARM_SMMU_CB_TCR also uses
+the prior TTBCR.EAE setting, which can misconfigure the context bank if
+firmware left EAE set.  Compare arm_smmu_write_context_bank(), which
+writes TCR first and uses 32-bit TTBR writes for AArch32-S.
 
-Because report_iommu_fault() dereferences domain->cookie_type
-unconditionally, observing NULL on the second load causes a NULL pointer
-dereference in hardirq context.
-
-Reading ctx->domain once into a local variable with READ_ONCE() (paired
-with WRITE_ONCE() on updates) avoids the double-read.
+Separately, qcom_iommu_init_domain() sets ctx->tcr[1] =3D 0 for ARM_V7S,
+which is unused since qcom_iommu_program_ctx() skips ARM_SMMU_CB_TCR2
+for that format.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-msm8974-io=
-mmu-upstream-v2-0-12882002dc07@oss.qualcomm.com?part=3D4
+mmu-upstream-v2-0-12882002dc07@oss.qualcomm.com?part=3D8
