@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.164
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797856924;
-	b=PWA6XqO7bzIgfWPHK1yvdjPqpyEvIVyFbNYzVzXb0EMleY0ITSaUNMtOuwCQlJ4DnsyX
-	 YIwlIUGPy4jnjFkU1FhRF6xB46MoXd21qeOmKPUU9ef6wSpYOqkzsYXDeEi/TY8Gxk5gs
-	 +VzxMPFqE5jXQWJnQ3XNJFsH4Tu9aUeGk2dbe9fhAMZzw463VvTQiUxLsyggt3hozOq27
-	 bcZzEiy5Kfivvlld6GakVHEwJ7RVajNmXkvXr903wlQhhqUcAlHbL1JvOl9HIYUrM3Iyl
-	 ri4UDOtkdhwBWLpzGKX3+bzirltf18nY84PdAbQO3yZZ8n3tEyaGLpfJnp2yp3JSZoA==
+	t=1797859566;
+	b=QfFvGeml1/nMrFvxJSWCwkQ+F7nFE0Rst1pJlZo3CN0zDqWMVEHVO88kCUHr9xZJHBgx
+	 eqKHoYASBIOY92NOOWPf4XyJQkR0NeLLta8Il/tkQUWs3e1eNaMBVxmyP2JLRKMqXcyKw
+	 4K3OPwBceATaLTYXYckBDI7YAfU3jAh71MsGCKGhOzNiD03iC4HT3qKS+QQviDx7gI2PQ
+	 1ejUd2/B55ocjGckYUfQhJa1YuXozA0oxiiEZVMG7M5Nzjn3Mxk2y2QgUpLNVwBTMPDgT
+	 Vbag6mhtNTV2u672nW2XVs5/aa0ERvx6vCnOrC2hoiSoACTxpA9eNi6tIXOa8eeddbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
-	b=3q/ayymOzV5ma+eBlmDdenr8+8hpk78S3LKVHAjmcj7oma7b36d4LpoQXmBAHnGTbgaq
-	 pudnajYG4e7WgBFelAhOSCCFxOVPVyhtV6CvGJ1SzTewALIVRyllxmFKi2Icrq4PuRGR5
-	 jsK8qM0f5bw0uw/92m/iXDloJxvp0uZnO/QxYg21hYR7G4gVzG3dNIOImxxp8Kkqc/h0C
-	 1Pe5kRlcA8ZYBz6N9TAqAgUZds0GYQjfRcw4pPWI4jcXXrZFVICapBloiqFYxdnT1zNSw
-	 5rTSAlm/mXu0X8yv4pRnXF1Z58OkAkBPOBYXDFSEi69+W3BxuQwzqPOqJNQIMqVi5HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859566;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+	b=iyRGVk5OxFh7PmiTuUA4k3U+YInbRKn3D7sCHE8W9JG8kRlfnA3Ltc1RDgSUNxjGT+6Y
+	 QjQICebGP+LKqZpO1klRWed99PulRvPifeS/Uuk1zJ69N8JLGw+bOPRfMY/apdQVNvljL
+	 N837sac2UjJsgvhV4dsyws40c8vN3YObqWnpl9JQGCj7wAnuWeqbSLdgDzUQFStRXNMDJ
+	 DGTjIXerHvuoZWGJM/m2QcFViUx448CygsUUtl64tGZa8BQdD9cDDIcRvbvY3DZHBg2Jw
+	 fAiLOJhyfUfWmaIP3Agzu/thV3UszhYYczMEHozKG1CA9efpZn2A5fJ0M//jxtve0BA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceM0Sfwb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=VuN1W6tT;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=KKQsWwQW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.164
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.164])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E31606A333
-	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 12:42:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E31606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFCE606A31A;
+	Mon, 21 Dec 2026 13:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFCE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceM0Sfwb
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-91c801b50bbso3177866d6.0
-        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 04:42:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797856922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KRQJEatKU1211CZN7/WcNEZcNSIGBx9uCIZKd9L32QhQtjdNg9lw8bha0+EeHb1Eps
-         38Z76aHQxehQx0mEH+ssPHr7sYcv/+63aFolCNbh3Iy3lxYOuqst8v3q1IWt1tgnUO3j
-         5S1Mr29Yyxoh510QK2nzLEied0h3LJxOI+E5KuGMeJy91cDMdn9qAXJVNQm4FzRof1LI
-         qKtdH9uc5SMv1n2eQYPjHhnFrJwJMdUIHhksfaydm13n3NIdaDssAIcVEp/WcPLRtQ8N
-         OmmxOj2MlXuaoj3qwHIvHTDbnLmpMlLZOveyTWS+XuHVGfQ3nxxmkWZTRG4mdvhFvcnW
-         A12Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
-        fh=6kQPc4AkVcxyNJv0gHm7ot3ctwXg+PuRmcAP8j/8NR0=;
-        b=AJ336wrrjy42a9AYDg2euy70SgtmJtlq3XqKjmsisIiFlTzQCtcVZ9qW+XDmjs7v5w
-         ny5EM+5bzijAd3Ec/3dF33euW4lAgDWIcYiKixadTXQlpbVKHeOSyGnMSWOTFfe5CrhV
-         fwBR5cyGju7KPtl5NrjlLphFt6p9Xcq8541OGHmOiEot9Hx34v+yA0KCZhYl0BRyar7B
-         Q8mRWfAc5uQ4NluKMGjeSTHKHm4Ms4Tpya6q6t/7TLmf2hGc0eZacA5dSYjjbu7TpCdl
-         rCpLqnPOfibKYxMyaby4mUSM0n564nRiEYwQZsNHDnwhKbfhyfBcrakg3/+pe54LhM3A
-         4sqg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797856922; x=1798461722; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
-        b=ceM0SfwbrL0hmLeB4DzRbTtmLuTWNeyh+U5MqqW6LsueeLYNXQb3G9jbGMdtjVfVPY
-         Sci9ooQPEd2RYt+vPE2+JTQv/Hz3VqzywltscuM6/XUzjuxW1/6DtsmESgCj3cfE1CaY
-         gUsgAoyjv5n+POTrX867tBTLkmR2UoFslTU1XBM/e81srDheNVYzwvNY3AAyhndD/djN
-         jzQ9EJbT9VkWgf0VaNCcazueSkpbokmOROuakS7YlEQraJdfYFVmOREEmexbpPFx6eUA
-         LalvlAWRyT4BNKcfRXk1xzDh2/LsPBhJvuyFZVuTfnLQjjLiHb1p0K7sfiPHdFVyIqZS
-         GoEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797856922; x=1798461722;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
-        b=a2o8xg8JV92MDw10zeIMSuplBjjhhj1gKTm2eSU59fFeUT0YmiUppm2VEfrBVmgXTs
-         hF9+MGPREbwBYhT3rnxnLScfBNkj4T9IqLdr8cESCJJnz2PgfF1alWV5mXF0xO3r0VwZ
-         yNIiykCJqiDRu0/66jPfw9nuKFQYpte3/Lnbqk0SYfHyeGHWTf3Cmj+TmASZOMKJaJHW
-         uIhIkGCsX/yzbtyOIfzuozSWwlthEf2DpeuhDgPq7ex4daquzCQ4W/GXOmuVMllUnqJU
-         jja6z9hRRFDPTMWBWOyN42/mOBPfGZ74sT+BXSn4bDD7wf0Puhr8ZReLOE8wzik4DETs
-         c6Ug==
-X-Forwarded-Encrypted: i=1; AL+hErF8RQav1BzIXt0x+W6ogpizYJOU9BcUgc9+yHd/RM015eBID69dOw4UeuooWGebs27Ft674lTC5lBY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpVXuUx1uaqydPH3TKdkbrztboCXHNUiEA1idr8Esqn0foQkOB
-	0uiLtsjLp1Cr3sRPw4pQoLH3zVT3mqlhoGvYhcLF5cToEyJtK4mExim++RTODg84UMQqhVxoD0G
-	zoKQsNjJ/M7AfUT9sA9L6DEi/F3ITW00=
-X-Gm-Gg: AZFdTZfj+4ct/965u8qiConRyYt3E7tqMYa6+sJVSR738HXkppfnZPTY3lw+XdQnTD+
-	O6GPJId1hA5QLMlyOq16X6OtB4HuUfO1wVP3b4MDFYuNUGcA3l9H5Wo5+x4HSk/b4A7JwabHXI4
-	0G+ikhAcG+EMsZbTnsn8u6/UxRb8efqjQ7z7zI+w4FmYQNr/P434QD7F3hs/Jmdev3LpY5VPh61
-	MX5HW7tP48GLtCABxHGtccks3Q6TNGD6dByDd025wGLc6AmcyYKH3r+EYX8ndaqc3246URt47ha
-	D22bZ1J1TjiW7p7mw5QZM6RbS4dC6tbftAMNsq3TlDTrpeuAbuk1TbWG0XXQ4ovb2pSuaz1CmOt
-	GMbHYeCUR0/0r+3uc1uVDP+CJEu5ImgEAL7Ak7eOBLzt3S1fKmM0xDO+r2sMn3F2hHi5FGvuta5
-	hrqg==
-X-Received: by 2002:a05:6214:400e:b0:921:d284:4340 with SMTP id
- 6a1803df08f44-92471bbf10dmr179632846d6.3.1797856922482; Mon, 21 Dec 2026
- 04:42:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=VuN1W6tT;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=KKQsWwQW
+ARC-Seal: i=1; a=rsa-sha256; t=1797859555; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=DiUoGwkeGP+VCuzxgZDGceaYZT3mMu4GJVCTW2x5vNjpIGUKWEl4Ap461LWkkWlxa9
+    8+KSgcP/GcaLf+Zs/DwUUJCQQ1qH0XwchPZWi9xcKTYFfEVwNE3ZoySBMrMU7tEYJieh
+    rfHbD4wNfA3gnfr0O7YTNGYk2fb7ZqAzNmtXo6yOOb1mHdCtH6G2b1dHJ7FSt4nhvWo8
+    IwocIuYBHNdXydMO5H46za7TFcN2dMacJU4/OVdRqBtgJxKE/hoS9BBMIclykAUVoYpc
+    5GoJSkACRUQOSvty3C/RdPXVKaTVGebnxe04sx0L3C324i/u4W0eJUrSHF9IDeo1bQ4G
+    o4SA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797859555;
+    s=strato-dkim-0002; d=strato.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+    b=ll8DPEmubxn1s2A/tnwCWgOv916RNojo004m3QuqxltBhyR7Fkef2yRfhjGhdi2B44
+    580ZoKUCiMsnc28wCAv6AKuSL8Opodjx8Zb8ZcSw/Gkj9hRt+SD+UM90Ypq/ujOatCgB
+    Yb6HdKhfhZOlx57tApLBmqNsld+l2L6f3SQ+9O4RcwyeMf9Hq4/NEZnJ42QZn7gvC5Px
+    LGKOuulQmCjekYBEMALm9laqnnMC4Bv7bkf1uEpaZpxvaVgbhgBQdovJT3o/9JNl6PLp
+    rWuf16Zgxtzq6Tu4kS6cKsAw5xL0mum/RYsByL9E6I5iFwdv8umHcpvFhyrbvDk76vYL
+    Lq0Q==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797859555;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+    b=VuN1W6tT6IX9reNpn8fMRIFw2wq9E6s8R7heCNlYhhfTMWFurlh3MySW+ynxGWV5vU
+    zpN31VMCJ2UvGrNEcx4bS/239KmPCnEKTpoUbeKvF6o4n8C+wkL7Mxmzxka+cWdq64HF
+    dpqCysU5A6Z3m0+UKrM4Co9Shgr9AMvCJT/VFzvQ8rcJ01w+ot7zgJ+hgzlCnsh6eLCf
+    e1D/yNmvO7S/f9IsjTF4rdKlsEAIXLkHw2QdfTJeg3JqRjAeuyOPND0S5VbfZD89I6I6
+    pGkRV/oON+BSdCazHIzGF/1d4GJ3v9suNe+lSq3TV/FWF4e+3Zt32J9DMAN5u8zAn4+e
+    aEvA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797859555;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+    b=KKQsWwQWdj/tHpOy2VK7KeSyhJor9SZWLaS4jtVGEMBMdRAtmD9NvOlnnZW7IU7WFO
+    U4raa53TfjLmOOMIflCw==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrTj5pen8iNcNCmFbQ7ELB9IC4S1Z7m/oWrdM/A"
+Received: from smtpclient.apple
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22BLDPtxCr
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
+	(Client did not present a certificate);
+    Mon, 21 Dec 2026 14:25:55 +0100 (CET)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -103,44 +93,99 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com> <1jqzfc2exd.fsf@starbuckisacylon.baylibre.com>
- <CAEsGsFkTZiFM98McBHi2SJqmS_NOCCq=sDq-KZhAUSBYdEJi4A@mail.gmail.com> <e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com>
-In-Reply-To: <e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com>
-From: Mayank Raut <msingh2127@gmail.com>
-Date: Mon, 21 Dec 2026 18:11:51 +0530
-X-Gm-Features: Aa3M54qfZDU95bcczBQjJb5ElaHNudHy83JnWBO97H1mJjPYDZE6MS-h2YCT6JY
-Message-ID: <CAEsGsFnzw3VU_bUnrABpxLD3zD8zVYiPEz8YSh-TyP-jb4EafQ@mail.gmail.com>
-Subject: Re: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Kevin Hilman <khilman@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Yu Tu <yu.tu@amlogic.com>, 
-	linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
+Subject: Re: [PATCH 1/2] dt-bindings: clock: fix indentation of constants for
+ ingenic,jz4780-cgu
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+In-Reply-To: <792D1FE7-8527-4AA1-8FFA-79BD07B3DF70@goldelico.com>
+Date: Mon, 21 Dec 2026 14:25:24 +0100
+Cc: Paul Cercueil <paul@crapouillou.net>,
+ Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ linux-mips@vger.kernel.org,
+ linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org,
+ letux-kernel@openphoenux.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <537FD691-8304-4C6F-9F24-6DCA3D83A8C8@goldelico.com>
+References: <cover.1796745379.git.hns@goldelico.com>
+ <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
+ <20261221-simple-teal-capybara-4aa084@quoll>
+ <C06A4434-BCD7-49AF-BA0D-FAC564EF704F@goldelico.com>
+ <721de0b2-6498-4af4-9018-cc341fdf28d6@kernel.org>
+ <792D1FE7-8527-4AA1-8FFA-79BD07B3DF70@goldelico.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
-Hi Jian, Jerome,
+Hi Krzysztof,
 
-> So the two controllers cannot just share one set of clock data; sc2
-> needs its own data while reusing the common code
+> Am 21.12.2026 um 12:04 schrieb H. Nikolaus Schaller =
+<hns@goldelico.com>:
+>=20
+>=20
+>=20
+>> Am 21.12.2026 um 11:38 schrieb Krzysztof Kozlowski <krzk@kernel.org>:
+>>=20
+>> On 21/12/2026 11:35, H. Nikolaus Schaller wrote:
+>>> Hi Krzysztof,
+>>>=20
+>>>> Am 21.12.2026 um 11:29 schrieb Krzysztof Kozlowski =
+<krzk@kernel.org>:
+>>>>=20
+>>>> On Tue, Dec 08, 2026 at 04:56:18PM +0100, H. Nikolaus Schaller =
+wrote:
+>>>>> No functional change.
+>>>>=20
+>>>> But what did you do here? Commit msg says "fix" but what did you =
+fix?
+>>>=20
+>>> ... indentation of constants for ingenic,jz4780-cgu
+>>>=20
+>>> as written in subject?
+>>>=20
+>>> Or is there a better word for fixing layout or alignment?
+>>=20
+>> What did you fix in that indentation, I am asking.
+>=20
+> Well,
+>=20
+> =
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/dt-bindings/clock=
+/ingenic,jz4780-cgu.h
+>=20
+> and this is the same as I see in my local text editor and therefore I =
+submitted this patch.
+>=20
+> But here it looks ok:
+>=20
+> =
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/in=
+clude/dt-bindings/clock/ingenic,jz4780-cgu.h?h=3Dv7.4-rc4
+>=20
+> Strange. What is correct and why? scratch("head");
+>=20
+> So there seems to be a different view on the same file...
 
-Thanks, Jian, for comparing the two controllers. I'll keep separate
-SC2 match data for both controllers and reuse the common clock
-definitions where they match.
+I've checked the actual Git blob using 8-character tab stops, as =
+specified by the Linux kernel coding style:
 
-In particular, v1 incorrectly reuses the S4 HiFi PLL fractional base
-of 100000. I'll use 2^17 for SC2 and check the system gates against
-your list. I'll also drop the HDCP clocks from the SC2 table.
+git cat-file -p 85cf8eb5081b7 | expand -t 8 | awk '/^#define =
+JZ4780_CLK_/ { printf "%2d %s\n", match($0, /[0-9]+$/), $0 }'
 
-One detail I'd like to confirm: the SC2 vendor driver still lists an
-HDCP22 gate at CLKCTRL_SYS_CLK_EN0_REG2 bit 10 [1]. Is that bit
-unused on SC2, or does it gate a different block?
+This shows that the values of LCD0PIXCLK, LCD1PIXCLK and EXCLK_DIV512 =
+start at column 33, whereas all other clock IDs start at column 41.
 
-[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/clk/meson/sc2.c#5432
+The patch adds the missing tabs so that all 75 clock IDs are =
+consistently aligned at column 41.
 
-Thanks,
-Mayank
+So the misalignment is indeed present in the original source, =
+independently of how the web frontends or text editors render it,
+and should be fixed.
+
+Best regards,
+Nikolaus
+
