@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797842158;
-	b=0KJtw+hwWOymNmC7LCrChxtqD58y9GQeYNiXYNeqfP8/pW2vRPmelrT/72hRxOSPMsIk
-	 3YO8uxawgKdQz35kAvpIVas7g1pPtKIGMNwyWazAox2PCdVd+Fqjp4S/XxVbebxt2Q7LF
-	 tQxqFtRMxnCUu6mwHKLagYGcjYqWSkUg74UUruim7Pd9XSCmvtKwUOWGhm73UCWpgcvpZ
-	 EdRrWx7UWsorsPfFQe/x2K8PURJV0qDcx1Mr8sT5w/WfMI5gBWH8uwnLkJIUrBKyuKaan
-	 I/UGdD6jTA+7kzBy7VE178wsxQOIok4UIpE6YMqDGu84rikdmaxJytCYaLqfm/ec8Ww==
+	t=1797842159;
+	b=HI8aIYMb2obhq87tDr9Qmz2xXf8Or7JNCL3LpClAWxpeYJLvu+jA1Fy+0K+9S5bMRaXz
+	 3GB21lVABOOzuPhoNg3XnTGzoax/htXbXc5pumJ17JnaBMgNhTNilRqJ9ivf1IQbiMKo3
+	 7cSfw4v9hSPCdO78LX0l76youFQ1uYdWxTSptY09kSniVRm1Tk33DqbQqJHBAO0gOUdeS
+	 RcikalCVIvHtH57WrGNvMiSDJ0pnMvp6hmpdhfDM76ncYAvbpjcylNDWis7n7rXGZ6fqX
+	 CEpluZiLhOppV2/bsXPKyvNeSnmCcGkz/xAZRlmDKh0DpEZXBq3ZS8YvwLiNcwOzDuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842159;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=gzVuOXDzE4Q512Griy1JGbC0PfMEVzqTInBAYRCl1tY=;
-	b=TgfhlZjIbj1FIQ198Gg4DXQ/REgH7pMQuqb4FvL2kV++oU2KRbT8OuOCBMuhBOOyhL6g
-	 rZsSx4nGqaopPYEGYfsIskbE+3JlmjH38fBnMAywmXUwzb1c9IQ/exyETkff2MjTCytLf
-	 sDehNGZdw89IAAUdDFjJQMLcgwA9KHdMVIkTaGNGI9JbMijHE3+NOst1KAm6hRdtNKbR1
-	 joE4XBzJQbfZRgJvz1YlRq6r4usG6hSCN7WO4psAN37Dzndzd/+IPYpVeXr5PYN6t4gmi
-	 mCm47TkWWyscMPlm95I9cIZYdjEJX7fXLk1dRpimTKMGqhNIgIwsIH2neEdQCa8LvGw==
+	bh=pJqDZ46jpsEPuH/sNhCVtK1XU4hLNCkAkpdfXY72WXA=;
+	b=pvMS5sLDE3jNdTKqNewQ8ELH+WqadCnbteXsWVIYJA0DCFs09twj8C4sFeXaNr7drtPM
+	 i/Q/B9I3zoj+hTI3b61dscMsdbXiNd2mAui+/EqUBrmSu9K9rIfaLP7BihHBVQ6dmsC8L
+	 SuG5d5Ld16TSF7wzgX9YYCRRdffHYrWJRphsF0QzMFc61tuYTiZqihyv45YZAVfpXfSiN
+	 tJs1udi7YlKTVGorj9a0PXqh209B138GM76xM2XERResMbTEa4D1LnRtVunXPqCamGCjw
+	 KdxbC+fG7fe0JsgPzRPovGH2jQ5Ti+7XwKmo0aL+J66fvTc60ujvENgaPsTiYbAtP7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GZ1fsw0b;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bN0ZBHPi;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lxxX3LOc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U0+ohT4C;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44E8606A336
-	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 08:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D44E8606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3290F606A336
+	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 08:35:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3290F606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GZ1fsw0b;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bN0ZBHPi
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7p9Zk2742471
-	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 08:35:57 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lxxX3LOc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U0+ohT4C
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pgNF530500
+	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 08:35:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	gzVuOXDzE4Q512Griy1JGbC0PfMEVzqTInBAYRCl1tY=; b=GZ1fsw0bx8pVFjvZ
-	ZImYMTr7aU57XiYVATn96qk8xRQ4nDLklxVKPRCAioA8x/A3/lLwDUBVIjKPq+cX
-	6WNKBhuyhE+GtL4jG4wpFuzxr3tw9FUlsWyCJGgi0M3JIRsqnMu+UteVngqTp+ul
-	gLRMzdzsrfi0BXX+p3o4DMf3tBFeLPgXj7hEfYMUg//4FnVLlaz2mkYXuXwoTXSw
-	gjwZkupjdeP5aD40hcvC6kEt3uzyHvzRUbVxIiQLYFqpQIVCfKhzjhdBrsi56JYm
-	/t0Yk5Hop+kVoYrs9u/zKuGZYb6ETo6BbW6CaK6yFOm4h9YdwmW0ayQdHfT1yF0T
-	+4QfgQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy188dk4-1
+	pJqDZ46jpsEPuH/sNhCVtK1XU4hLNCkAkpdfXY72WXA=; b=lxxX3LOc9J+BGQOp
+	f6N3inldGpygB5DST/xyrCLmcCLYNZ0D4ow3BgcV+qyBUvnp1D5f/+2fPjIFWmqy
+	iBeYD3ouNaA0ejolLq7+U7binLivwxv7e5QuKfW2FmHKfpMZnr3G0BPjvPdSddGs
+	DsZzDIKQvT6WQcL4fm/iLUhI79nRsko7jXT6y4mePPsYgv4fwf6uIpbuw+pI49GL
+	vL8yPvYfC67eKGl4zIJ/P42DRkpbMc91hrn98BcLnru/7Qm62gB52brJpqwJ/24f
+	d9S64kefZOtPzd73vwJtcM0UEQz1KDtxk0W/AC6D/S/CQXozCJS4TKT0myEyFInP
+	bMtaZA==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rgcaq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 08:35:57 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f37c94ceeso487761385a.1
-        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 00:35:57 -0800 (PST)
+	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 08:35:58 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f32050e72so1206619985a.1
+        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 00:35:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797842156; x=1798446956; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797842157; x=1798446957; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gzVuOXDzE4Q512Griy1JGbC0PfMEVzqTInBAYRCl1tY=;
-        b=bN0ZBHPiBktogWUW0ta9D9AZQ+wt3evjcyM2C51kykcQIs3M4PWCn9gdPNm52lChs6
-         6C3ww3PxiDJduKuVj6ifTt2qTWcfg3i4K49tYKGRDUqM2cAuyieo8PX57u4AXxotJ9pv
-         2wne7HMSLSVKXvKvO4cOvk3Ic1IfzhJx684dg784Oz80N4nzo3GBusOpH0Er4lTOxZ/d
-         MZrCkIVDlKNLZF/bPL8ky4cImLv7a9WIzKplxCS5q4seFsCZWUUYA3ElGtGum8padDYG
-         bj11mY4KPz51yZK3GaPIHpnEt1zheV8Vm5EptcvqJ8C5OJov28w6sKdJd/inrqkZoLMC
-         ow1w==
+        bh=pJqDZ46jpsEPuH/sNhCVtK1XU4hLNCkAkpdfXY72WXA=;
+        b=U0+ohT4CXZo2H1lHWnB5HDj6kYOOMZ0D7S3AmkyAP1m3wuhRCe2q4JxL6bLHQTw35N
+         tCbKWH+ePaV/PODi5nE5GPs8UKA8O7/4rbz7xHW/qJCXzvxsFj1SS37IUueNjWcFTtYO
+         hN1TD333axqR5p1iMGBkW6WhIykktgE8BRoRFwywF++CYcYZZgjxY+EtSNvbvRbntzJJ
+         vj0fxTlVndQE1oCzrpQeth7m+me1HGoTgDHLzWur7GRF6KUT/JTjDveW5+zrBIgm+B3p
+         x66Yg/Au+zcIvVkl3YF4hMCoc6BDXMOeP6zL7KGG7J4EuBNNiPEr4EE+oh34aP5kcgVG
+         8yEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797842156; x=1798446956;
+        d=1e100.net; s=20260707; t=1797842157; x=1798446957;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gzVuOXDzE4Q512Griy1JGbC0PfMEVzqTInBAYRCl1tY=;
-        b=iSFSU8WF2ruZ0Ywu81RtT0Gg2tZDA8hBIDX213qLsSssXaTPEHSTmcLDhUfKDD8b6h
-         r8q3tg9G1GioIcy52pphb5EXNBvAEsM92/+NZN+pB0LhvE7mWNuO6up4yWmhEhlVKO6N
-         PIjmICmwHth3NVnkEUeOtJyu9/6oGsp9MrwyDy005JZeVZOLnlLFXFFflj1XN5gLnff/
-         fnDMShs1QE53fJiB5plPWg20Iv4PbMWInXhq0jCUhihNjLc241M7kEQKZf7wOcR94dqo
-         2PHw7DHoIQEmFgTWMM6qFc75AqL22j/JC2GngN2s19fMDEY4+BqkygWHWHIwUfyU7Ual
-         0WEw==
-X-Forwarded-Encrypted: i=1; AL+hErGoh4EgsA1jZBNQbbD0c+2vsaqsvGEogA1voeM5/eTgXBS5sCJzQQY3PqXdkhw6hYUv6d2atyRwk3k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVJykgXPa1iq6Ny60OnPGsX+tfUV4WHLml9HkzRGcT9D9Y/uBl
-	SeMA+u9y16LzCkxmWsiG8208GuRhVLLkUpaAvE2P9HjIX0/NtY55Zq13ts+YUEMQnbvf8cY6CJy
-	scubXYeQWyWW/u2+dpJxCmo++6xu+1lpt4Oxur6ZXjbacRyLjs2XTwmNORxbERfQ=
-X-Gm-Gg: AZFdTZcdkzbUL/DXS8aA+BGzJVbx8Vb9psn6YOPCUibycclN+9MYutm2RaA08av1MFx
-	Pqne4NAdHIcQd1SOmW/IdraE07r7C8rFy/BCrqPIbFk0yvbq6KsOWF9xCqouPlp0xa+dp31nIf2
-	hAWcnDbeQpzTsFq8lt1d399ERlOk9sX2bgmzbQLY5mcJdIR3r8YSgn25Se6g62+JR4XLR1+8T6s
-	jjMtNNgKyp60k89NEEkd/1Op/N0ZficLKMyqUSyytjVvXN9tXixwqpRIrq2YooPyHJdQUCeVD8Y
-	bI4VlxWkALUL+81+5UJfSXuoyURSM3RMx6ZLoS7ibYUkgexZNtCHtEaqjvZU+SYowqgG2xJCwlp
-	yxpNiLrn4kb41hTjYmcW5PFVB/pIpqaHP+Oe6zkoi4h+2HF9XQzhJRU1J/gsIZIWaGwBIjjjhpQ
-	TINUYb
-X-Received: by 2002:a05:620a:4489:b0:953:1885:7644 with SMTP id af79cd13be357-95318857852mr735480685a.19.1797842156233;
+        bh=pJqDZ46jpsEPuH/sNhCVtK1XU4hLNCkAkpdfXY72WXA=;
+        b=sZf92HsH5Hw/KSBDV8FHLVlIrJEgKaoA+8s991cjUTl+VtVw3o+d147PDgEn9K//B+
+         ocaMGeEZp5lJ3jbEXeJ/ai/F3MTPy3Xe5dBK7rK3GCUT5YqEXv5JXWSxM953JKD33EX4
+         VwjS3Z0Z8kEwQTxXTI14MwsuR+Aj1+9qynoGnXg1LHS3W+apTkIlj9wqW7NpCj9B6wW9
+         nbRBqy0Tf2RuVsOVNz0C/xnPNiQotyiwWUk1ALDhTEZ32wSeonO0yPmo2vJpnKnYEl4t
+         1kzvwRIuwAJYmaT6a1dQuLWWgon0pjd57XQ6fpnTZXGdqXvnjTWpk9pZ8/n2PV+n7BXd
+         Jwxg==
+X-Forwarded-Encrypted: i=1; AL+hErFeZXMB6HiVYR5IzYf72JCs3rVA5EofLQxuEQOSSru+w0V75wR944SdwdmF47LHD6uHxzgEdsaxjAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFo/qnnJ7I1qNbzusyrp2NEmRt+W9snB9ZKiq5Va0pSdgutDO1A
+	sT26fO93tk57xIw4nYuvCWXXSgN/5n54KxkOHlaixA/0AKnpknwt8MJ8x7708M7FqEioMMnJw7S
+	OYpyH5dDnHZX/lLUpL87lCwz6l0ewQDPGO3VADLzrJzQNqvs87/zEwwWuTjcrFn4=
+X-Gm-Gg: AZFdTZelsfge2vrV6GBwc7MC9RX6ZeGPHtnLobJ6w5Kgbu+2pc1362ybKTWt5w08nHY
+	DS3ZeUUzWO5v0ICfFNDF7GrImq4yb5voI6wzG0JXf4bW3TsknB09Bq8jOIe/51/iAPzvMdVr2l+
+	vrfsmvd4TpNSAjB3C8zz1tUsOc7DHyQKsZt65TJWjNIuqyZsIucCy/KQ0YhjTERauZzdfW1eeaX
+	rc0qAQvXzZuBxSVyyyn5Mk9JynISJ+PVjoHl7J0/xpb5MIW7P4yA986S6fqDw5pcH9GVSO+W39q
+	C5QuOg5r7f0Ng7Ui0q0HHSv6IhOoASJYlr4k6j6cmrox3vqn4LVa3vlFNmxutEjz/3frNP2veCw
+	h3jYnDckT2KEQcuSUB4MeYzBeAFryvkNVr+NsPztpEZgWfwyxZh1wo377UcHslF5DZyTCcp4Il6
+	7dsT52
+X-Received: by 2002:a05:620a:601b:b0:94a:b576:ee1e with SMTP id af79cd13be357-9520c214c0cmr1006035585a.67.1797842157336;
+        Mon, 21 Dec 2026 00:35:57 -0800 (PST)
+X-Received: by 2002:a05:620a:601b:b0:94a:b576:ee1e with SMTP id af79cd13be357-9520c214c0cmr1006033285a.67.1797842156716;
         Mon, 21 Dec 2026 00:35:56 -0800 (PST)
-X-Received: by 2002:a05:620a:4489:b0:953:1885:7644 with SMTP id af79cd13be357-95318857852mr735476285a.19.1797842155720;
-        Mon, 21 Dec 2026 00:35:55 -0800 (PST)
 Received: from localhost ([2a02:2a40:7e76:200:257:2932:4849:da9b])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ddd0sm158811166b.71.2026.12.21.00.35.54
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3368sm157373766b.38.2026.12.21.00.35.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 21 Dec 2026 00:35:54 -0800 (PST)
 From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 09:35:43 +0100
-Subject: [PATCH 1/4] clk: samsung: exynos7: Do not define number of clocks
- in bindings
+Date: Mon, 21 Dec 2026 09:35:44 +0100
+Subject: [PATCH 2/4] clk: samsung: exynos7870: Do not define number of
+ clocks in bindings
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-clk-samsung-nr-clks-v1-1-daab0fa130a0@oss.qualcomm.com>
+Message-Id: <20261221-clk-samsung-nr-clks-v1-2-daab0fa130a0@oss.qualcomm.com>
 References: <20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com>
 In-Reply-To: <20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
@@ -135,50 +135,49 @@ Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
         linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
         Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5715;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3576;
  i=krzysztof.kozlowski@oss.qualcomm.com; h=from:subject:message-id;
- bh=GC+6E/cwR4TMsq4xMVc5+vX13r5eh13gHXFx1jrWblw=;
- b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrKOTlD6pN50kVf0YFb/+8sExyjPMdXutxouh+c
- dnP6+3tujSJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCayjk5QAKCRDBN2bmhouD
- 1+nhD/9fGUIwXjiQcm3oxnWSLq/UVLgZi+F2oAWZU63xYvcIxwefIZNgiAvxSrWKs7KaTsaiKSV
- MrduFMJTrEXDt7bSHBsfuNpbvZti9Zzbl0E1KWk+RbiKtzJDfrxRUmuAcWPo/SGXRL61uqVvWV1
- LZtT+dafVuRRMxojZcbqhcg6tvttX2ZvpIdApRQEsRimiPfj5NkYPEJxbXhzFLqj2jYlCgxCSbX
- 9iKIDoabahwu2KhDqLmNltxc9+eEPWfwhcf1QqjAJIwjnTgSwqlKYWrQq6WEh7f2P7ZYGvwfK0D
- en8Od0m/CQnoEABN56dIUKCO1qjyYTRk/rfEE5yWF4KTh3Wm/5WH21OtjbVlfWvWsL+Oe//Tbwv
- r6N7+sAwtads4Zgtj14UbMIkijmJgCqFNIqfZkJkHRiSbnlbf0kYBx+nAB2u/cXUA/bj7ba1o00
- hiOdZ7CJLtooCgRKSOO/ock4D17WmFgy5xvVRQJmjwex3ApcQZcBwiGeBUPBI50dVXMQYuLInp6
- eMKa/h1uPJPaZAa9s+Ew5tt1qd8TXhRDO3HhW0WKoSjYP7LWD5qxvdBaWugJa2RUFaOMEnxNINv
- 6RpY2K9lvDj/67FkFSsaGgGKbO2jvtnZsk2dr6JTgd/lwIRBjug3HotWorjbM1dFFX25WjqPvvv
- Nx8AJQ91Q00kv7w==
+ bh=ikUY9Jh5KDlOaDR0vW6Nm6F6YUypukuZ6J2S0ddEJY4=;
+ b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrKOTmBf1sBfbCZYxdAdrxDZoiEYQyEW78DiNY7
+ NGGPEQ+be2JAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCayjk5gAKCRDBN2bmhouD
+ 17E8D/99UzQSofv5qREE/9GmzESvyDGXldPanbDiij1FCshWaMCRGmbq58jYq36/hRKAIiUcAn+
+ ErgSBhJH2m4bJaFQfTK6alSWDwZRwjyT0JHNGrsPUAXice+fQSbYyDGBcdENATFGMlNgComWeJO
+ R0mwqGI1M/9R/6ZryamezeOJWPaQsgDBd7qTHfkRRBiIBHMmZ8uoIhXN8b3Wa/udgsa9C1Q8X/N
+ M3aKRS8aWBN6gK2QGgURCgsGKjMYR4f/OHtUhyQvLUaLNXTGMCQ93Km+JcjX1o+hqgadxVT/dCB
+ LyjfXeTaCQvy9mbIeA10qAhP2CYMq4f0c17kppQ88FwbFid8F7AQ+Fzr4Mzgr+fjwoTraYUrGF3
+ csCxI4loXc747kX+n05VIx6lsOuG1WUO2Bwjw3tLcI/FQXa0Q/hHSjtDALy/mKETZnAwPoahSYM
+ DE/zFS15oyqI7PJgYKxzq7o/N6tEheGC5XcMv5X/CEDPPpZ9YcQlfjAKpnXCVJ5rxRPC5olslWU
+ azNJfNxM7/XXPdikElY+/mvlN9fevcYoTwHozimTcUy6WHYuB8sUgWVaT0rG6yugjJ+uayqCTU4
+ pO3mkG70E5rhN8wHUW5lO3yychVl3sQVPgQftZlymRgzVAILjW7i5uxdBAzRZM/opAMhBmK3EzC
+ eMSDQ8ejwJ7S+QQ==
 X-Developer-Key: i=krzysztof.kozlowski@oss.qualcomm.com; a=openpgp;
  fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
-X-Proofpoint-GUID: dsmm0LFnN56klo24vvEdA1E7_rW1nZep
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX9KXWXIKs53rX
- rWArxk0AzxUlLbLKsD0Uom47LMzWI3do6lgjM9NpPEtZ6l/wvCPKFkSJiS2qMRAkFebBvpLIfq/
- d9LCEkEmpinKiHTzbb9QrdcR8R1HLrI=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b28e4ed cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX7JAh/ZNFbzKt
+ UeiUuYuDlmOwICgmEoPNP52QJsp6bWXhkV/+pHhii8I0K0Vvya2rqRw483AXxA6Y6lAIsh1CDTe
+ rrRlGIlKWQIqAr2DlcXU1ebeE4uLwnFnEGZDBSDXRhY8La43xFG00N3XIz95JxnWhBKskrTi4oF
+ me6ANPD2drZ2VpxgOGIsYqnQTCN7MLAaeWM8AD61fKJ9ySrhVLMYJYpPHVz4GsmuX5aAV92KGo2
+ pbAXZHhGJQirzJVeNKSFubHiakXQZstNidejH956NVZdClt36M9ulAWdUIbw1FQQfkkAxdBLr85
+ NFXxBjilwF4xVn3A7Br3OgHkQt2Me/TLGDZKNNjug/NZtTkO8jare2t7yGqg/lRfDSdCVooCHf4
+ NRvPwpFHfVRGBktHaRRuxypH4e5zc3kVPeWGqVwQB6tRcUeTlyi42DWkQEpyUmeIV6Zio7Sa5n7
+ MgJuyeIwstqTBlumthw==
+X-Proofpoint-GUID: JtSsr47U2NrOI7bb2avMTpnfpZO1id62
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX4kfswcTGy+lQ
+ 3VTOX3Oa7L8G339phek+f3ukti6XB5JcVm+3CueB4mn+6nDLSFzgmT5s3OMa9EVrOql8ga4DDF4
+ 0whU4Q89yek1Eq+W9xvnRkUuqKhkbr4=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b28e4ee cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=j1yX0cFe86g4VHQfEvsA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: dsmm0LFnN56klo24vvEdA1E7_rW1nZep
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfXx20FmhU3Dq0s
- C5pa6SFHeQkbOxiF2LJDKGqaQLI1+/j6nve00Qczf8vJqbrGOgjHnYFv5Rdi5+Am9QohxJO80xY
- R+D88f8X1q4AdqWyHy1IYAkHDG1GKKqeIVwfv3SBQBPfLbocMWCazZm1JHjQbKhIMeRySgbmdGc
- aURARdWK6jI3+GdRfRoQJlpp3IlTmxpp8mtQtxgBUhUJtCxzY2pdKH+ma8irakygMn9hJClie+p
- SWlGw2SaY+ylNJMDzaR8OAOZGt2KSJ4syA7rAtxQiazXa8SXCNe7VXIq9VCKbKikAJJM56AqIvi
- ONpKMTKHwZy/e6GtqXcjn8BKILNjZ/FRsFUuKWLQ8/7I0LS2hxpbJx5+VS1T8uzJjTLA6HbiOrH
- 87WJevJk6mCf3R7j73nmZRIrWatwZXUG3eH/5mcaBST1Ylnx5OfROWsLR0tMTCbkpl+qGVCKmpw
- NPyXlasyGacZTl7F2rg==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=_JpO2rBICvOlndRWXC0A:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-ORIG-GUID: JtSsr47U2NrOI7bb2avMTpnfpZO1id62
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210024
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210024
 
 Number of clocks supported by Linux drivers might vary - sometimes we
 add new clocks, not exposed previously.  Therefore these numbers of
@@ -189,132 +188,92 @@ directly.
 
 Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- drivers/clk/samsung/clk-exynos7.c | 35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ drivers/clk/samsung/clk-exynos7870.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
-index fe0fa5bdbd4b..99e309574979 100644
---- a/drivers/clk/samsung/clk-exynos7.c
-+++ b/drivers/clk/samsung/clk-exynos7.c
-@@ -31,6 +31,19 @@
- #define ENABLE_ACLK_TOPC1	0x0804
- #define ENABLE_SCLK_TOPC1	0x0A04
+diff --git a/drivers/clk/samsung/clk-exynos7870.c b/drivers/clk/samsung/clk-exynos7870.c
+index fd39ec77804a..e9e979bca557 100644
+--- a/drivers/clk/samsung/clk-exynos7870.c
++++ b/drivers/clk/samsung/clk-exynos7870.c
+@@ -150,6 +150,15 @@
+ #define CLK_CON_GAT_MIF_CMU_ISP_SENSOR1			0x08c8
+ #define CLK_CON_GAT_MIF_CMU_ISP_SENSOR2			0x08cc
  
 +/* NOTE: Must be equal to the last clock ID increased by one */
-+#define CLKS_NR_TOPC			(ACLK_PERIS_66 + 1)
-+#define CLKS_NR_TOP0			(CLK_ACLK_PERIC1_66 + 1)
-+#define CLKS_NR_TOP1			(DOUT_SCLK_PHY_FSYS1_26M + 1)
-+#define CLKS_NR_CCORE			(PCLK_RTC + 1)
-+#define CLKS_NR_PERIC0			(PCLK_ADCIF + 1)
-+#define CLKS_NR_PERIC1			(SCLK_SPDIF + 1)
-+#define CLKS_NR_PERIS			(SCLK_TMU + 1)
-+#define CLKS_NR_FSYS0			(ACLK_PDMA1 + 1)
-+#define CLKS_NR_FSYS1			(MOUT_FSYS1_PHYCLK_SEL1 + 1)
-+#define CLKS_NR_MSCL			(PCLK_PMU_MSCL + 1)
-+#define CLKS_NR_AUD			(ACLK_ADMA + 1)
++#define CLKS_NR_MIF			(CLK_MOUT_MIF_CMU_PERI_UART2 + 1)
++#define CLKS_NR_DISPAUD			(CLK_MOUT_DISPAUD_MI2S + 1)
++#define CLKS_NR_FSYS			(CLK_GOUT_FSYS_USB20DRD_HSDRD_REF_CLK + 1)
++#define CLKS_NR_G3D			(CLK_MOUT_G3D_SWITCH_USER + 1)
++#define CLKS_NR_ISP			(CLK_MOUT_ISP_VRA_USER + 1)
++#define CLKS_NR_MFCMSCL			(CLK_MOUT_MFCMSCL_MSCL_USER + 1)
++#define CLKS_NR_PERI			(CLK_GOUT_PERI_WDT_CPUCL1_PCLK + 1)
 +
- static const struct samsung_fixed_factor_clock topc_fixed_factor_clks[] __initconst = {
- 	FFACTOR(0, "ffac_topc_bus0_pll_div2", "mout_topc_bus0_pll", 1, 2, 0),
- 	FFACTOR(0, "ffac_topc_bus0_pll_div4",
-@@ -193,7 +206,7 @@ static const struct samsung_cmu_info topc_cmu_info __initconst = {
- 	.nr_gate_clks		= ARRAY_SIZE(topc_gate_clks),
- 	.fixed_factor_clks	= topc_fixed_factor_clks,
- 	.nr_fixed_factor_clks	= ARRAY_SIZE(topc_fixed_factor_clks),
--	.nr_clk_ids		= TOPC_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_TOPC,
- 	.clk_regs		= topc_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(topc_clk_regs),
+ static const unsigned long mif_clk_regs[] __initconst = {
+ 	PLL_LOCKTIME_MIF_MEM_PLL,
+ 	PLL_LOCKTIME_MIF_MEDIA_PLL,
+@@ -731,7 +740,7 @@ static const struct samsung_cmu_info mif_cmu_info __initconst = {
+ 	.nr_gate_clks		= ARRAY_SIZE(mif_gate_clks),
+ 	.clk_regs		= mif_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(mif_clk_regs),
+-	.nr_clk_ids		= MIF_NR_CLK,
++	.nr_clk_ids		= CLKS_NR_MIF,
  };
-@@ -385,7 +398,7 @@ static const struct samsung_cmu_info top0_cmu_info __initconst = {
- 	.nr_gate_clks		= ARRAY_SIZE(top0_gate_clks),
- 	.fixed_factor_clks	= top0_fixed_factor_clks,
- 	.nr_fixed_factor_clks	= ARRAY_SIZE(top0_fixed_factor_clks),
--	.nr_clk_ids		= TOP0_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_TOP0,
- 	.clk_regs		= top0_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(top0_clk_regs),
+ 
+ /*
+@@ -1009,7 +1018,7 @@ static const struct samsung_cmu_info dispaud_cmu_info __initconst = {
+ 	.nr_gate_clks		= ARRAY_SIZE(dispaud_gate_clks),
+ 	.clk_regs		= dispaud_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(dispaud_clk_regs),
+-	.nr_clk_ids		= DISPAUD_NR_CLK,
++	.nr_clk_ids		= CLKS_NR_DISPAUD,
  };
-@@ -567,7 +580,7 @@ static const struct samsung_cmu_info top1_cmu_info __initconst = {
- 	.nr_gate_clks		= ARRAY_SIZE(top1_gate_clks),
- 	.fixed_factor_clks	= top1_fixed_factor_clks,
- 	.nr_fixed_factor_clks	= ARRAY_SIZE(top1_fixed_factor_clks),
--	.nr_clk_ids		= TOP1_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_TOP1,
- 	.clk_regs		= top1_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(top1_clk_regs),
+ 
+ /*
+@@ -1130,7 +1139,7 @@ static const struct samsung_cmu_info fsys_cmu_info __initconst = {
+ 	.nr_gate_clks		= ARRAY_SIZE(fsys_gate_clks),
+ 	.clk_regs		= fsys_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(fsys_clk_regs),
+-	.nr_clk_ids		= FSYS_NR_CLK,
++	.nr_clk_ids		= CLKS_NR_FSYS,
  };
-@@ -612,7 +625,7 @@ static const struct samsung_cmu_info ccore_cmu_info __initconst = {
- 	.nr_mux_clks		= ARRAY_SIZE(ccore_mux_clks),
- 	.gate_clks		= ccore_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(ccore_gate_clks),
--	.nr_clk_ids		= CCORE_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_CCORE,
- 	.clk_regs		= ccore_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(ccore_clk_regs),
+ 
+ /*
+@@ -1246,7 +1255,7 @@ static const struct samsung_cmu_info g3d_cmu_info __initconst = {
+ 	.nr_gate_clks		= ARRAY_SIZE(g3d_gate_clks),
+ 	.clk_regs		= g3d_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(g3d_clk_regs),
+-	.nr_clk_ids		= G3D_NR_CLK,
++	.nr_clk_ids		= CLKS_NR_G3D,
  };
-@@ -679,7 +692,7 @@ static const struct samsung_cmu_info peric0_cmu_info __initconst = {
- 	.nr_mux_clks		= ARRAY_SIZE(peric0_mux_clks),
- 	.gate_clks		= peric0_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(peric0_gate_clks),
--	.nr_clk_ids		= PERIC0_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_PERIC0,
- 	.clk_regs		= peric0_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(peric0_clk_regs),
+ 
+ /*
+@@ -1433,7 +1442,7 @@ static const struct samsung_cmu_info isp_cmu_info __initconst = {
+ 	.nr_gate_clks		= ARRAY_SIZE(isp_gate_clks),
+ 	.clk_regs		= isp_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(isp_clk_regs),
+-	.nr_clk_ids		= ISP_NR_CLK,
++	.nr_clk_ids		= CLKS_NR_ISP,
  };
-@@ -803,7 +816,7 @@ static const struct samsung_cmu_info peric1_cmu_info __initconst = {
- 	.nr_mux_clks		= ARRAY_SIZE(peric1_mux_clks),
- 	.gate_clks		= peric1_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(peric1_gate_clks),
--	.nr_clk_ids		= PERIC1_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_PERIC1,
- 	.clk_regs		= peric1_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(peric1_clk_regs),
+ 
+ /*
+@@ -1522,7 +1531,7 @@ static const struct samsung_cmu_info mfcmscl_cmu_info __initconst = {
+ 	.nr_gate_clks		= ARRAY_SIZE(mfcmscl_gate_clks),
+ 	.clk_regs		= mfcmscl_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(mfcmscl_clk_regs),
+-	.nr_clk_ids		= MFCMSCL_NR_CLK,
++	.nr_clk_ids		= CLKS_NR_MFCMSCL,
  };
-@@ -858,7 +871,7 @@ static const struct samsung_cmu_info peris_cmu_info __initconst = {
- 	.nr_mux_clks		= ARRAY_SIZE(peris_mux_clks),
- 	.gate_clks		= peris_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(peris_gate_clks),
--	.nr_clk_ids		= PERIS_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_PERIS,
- 	.clk_regs		= peris_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(peris_clk_regs),
+ 
+ /*
+@@ -1772,7 +1781,7 @@ static const struct samsung_cmu_info peri_cmu_info __initconst = {
+ 	.nr_gate_clks		= ARRAY_SIZE(peri_gate_clks),
+ 	.clk_regs		= peri_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(peri_clk_regs),
+-	.nr_clk_ids		= PERI_NR_CLK,
++	.nr_clk_ids		= CLKS_NR_PERI,
  };
-@@ -968,7 +981,7 @@ static const struct samsung_cmu_info fsys0_cmu_info __initconst = {
- 	.nr_mux_clks		= ARRAY_SIZE(fsys0_mux_clks),
- 	.gate_clks		= fsys0_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(fsys0_gate_clks),
--	.nr_clk_ids		= FSYS0_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_FSYS0,
- 	.clk_regs		= fsys0_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(fsys0_clk_regs),
- };
-@@ -1099,7 +1112,7 @@ static const struct samsung_cmu_info fsys1_cmu_info __initconst = {
- 	.nr_div_clks		= ARRAY_SIZE(fsys1_div_clks),
- 	.gate_clks		= fsys1_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(fsys1_gate_clks),
--	.nr_clk_ids		= FSYS1_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_FSYS1,
- 	.clk_regs		= fsys1_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(fsys1_clk_regs),
- };
-@@ -1212,7 +1225,7 @@ static const struct samsung_cmu_info mscl_cmu_info __initconst = {
- 	.nr_div_clks		= ARRAY_SIZE(mscl_div_clks),
- 	.gate_clks		= mscl_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(mscl_gate_clks),
--	.nr_clk_ids		= MSCL_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_MSCL,
- 	.clk_regs		= mscl_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(mscl_clk_regs),
- };
-@@ -1301,7 +1314,7 @@ static const struct samsung_cmu_info aud_cmu_info __initconst = {
- 	.nr_div_clks		= ARRAY_SIZE(aud_div_clks),
- 	.gate_clks		= aud_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(aud_gate_clks),
--	.nr_clk_ids		= AUD_NR_CLK,
-+	.nr_clk_ids		= CLKS_NR_AUD,
- 	.clk_regs		= aud_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(aud_clk_regs),
- };
+ 
+ static int __init exynos7870_cmu_probe(struct platform_device *pdev)
 
 -- 
 2.53.0
