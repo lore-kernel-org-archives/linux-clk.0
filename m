@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797842485;
-	b=0fQpAUmIoUxgKwZpW2SwQ0lwYSIRPZOiuFTsFrYWETeg5pFimIW4f4DdCVOPBwGI4M6p
-	 0oQilB7f8s+3DMsKysse4eIMAZBBRQxYQxSD3zLd7Eb1MG/w9TJsv1CjotFg4kcLnRYPg
-	 hXHToTpI1RuujQa42+0xpTsNRmHlBlq0tpAWy32gARnjCkRg7RlAL7CPb4CkZNu5AoMi/
-	 VIcDKI6zsABKKE0mzJ/2LyzhV3YFG/u4oaueIvJbFmyM8OeOhBlgldYnSDVw/3zPcY3YL
-	 /7sIkGaraXEbLZs5L/qVid1Kc6v3lfNE0Ck3Cbl+RmpGBYkvjhWnV4QdteTnuhVOBWA==
+	t=1797842547;
+	b=qoeUfWseW8E2r7XhK++MWr8g8BsSxyncc8jOIWn6cItihhRw6aAf39qE0rogbzfPiXbU
+	 17QbOs7CUCKyHOhLSgN0ktKfLxmXu2ELqE7AZuyP3bojq6Pvm6EGHJHUbADKx1LPhF6Wb
+	 ik692Gc0Gq76xyAlSg1Lw9O+q/1FOxSC5SrK1Z41jbUYJcgrTAmd1PI0+Xu2glnymon/E
+	 gUO2rZBHXPc//SsDnmbL+WKFN6RURxKLuBqYsOU/ePNgyHZ5exZ//9NvkKH/IgyP1Op4R
+	 9MpWnn5TriczwfixEEGnZvksz0PUair7hFJy3mUkdq2kdkeoFcIoNoJFv8wHJLcC2tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842485;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=WdnNsMNjVoWgKka5tbW5CT/EhSxXHbj8KakPUEBSZhc=;
-	b=tkFV0gxNjm5az3M55pnvVYndK4zHlpZa2NRGnsqhJvArndudCfqa3VIThsNnzzWZ7z4f
-	 qMx2qj7p2OuO71oBus4P63v97RX6ONh1fkFFQJqm8e2j74Gw+Cp4/Wa+cFpD5CGAV7Xxk
-	 oQ/qLCqAiFiYcBrs6wdW/TSFfsgt8Z1qVIKuqCpcISP4FUDtxSrOzIriqmS2o/I14jC/i
-	 q3BDN2rksCqe9pISZyHw8hQm3PyRQPzmrHOFPFq+OrmbfkBqmCLpxGuu9R6YIYcTQG6E7
-	 STa4RtvXr3lmjRyr9TgbpIApkCBTiE2D6a+5k7mu6U840Mo9WzYs7HNP16NkvT/PEWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842547;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ig03dZluzgR7zZ50qtff11GUa4bIwIT0e1Gz8D+3Qc8=;
+	b=OB/N/BazeFrlomuwB2x1I7NRuROOyZLQBAWQG31ac3LRBbWXofvd59pgH0BHlx8ENRgv
+	 E1qWRUeeWqFPVouTLl8fQ9UHqsnUBVf53pKHjTwGiFZdB6onwAnn9et2hclpHtIrS1bqc
+	 IQ+qY9ieoyoneKhdmwjEKCStj2mlXAKkS72uv8eVV9x84XBgyT4bWnFLk9eP5TlLRr66n
+	 78ILh1thIZ/jZevP4dXQYiX6Dn9TrhiIWxje+g19n8VFJms2FCBlxogUmg1kPEVM3iRzB
+	 760Daqx0n05Lsaz7R+bFwtgoiX1rzq0W5gIzQ3Cc0FP9mANb0EENDW5GAdHVz5AIvxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=v+BqeMNV;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebIQPg17;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA51606A334;
-	Mon, 21 Dec 2026 08:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA51606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B1F606A31A;
+	Mon, 21 Dec 2026 08:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=v+BqeMNV
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id D9AFB40105;
-	Mon, 21 Dec 2026 19:41:19 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797842479;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=WdnNsMNjVoWgKka5tbW5CT/EhSxXHbj8KakPUEBSZhc=;
-	b=v+BqeMNVMK+LUtjK9xXBNujRIOvk6m3+xJlS3VYoh7alxIXWRnJua/y+W4oM9Ro1bm45pn
-	111Kq8nbQhXky+wh6yhhSgo/cuIbybJVTmlxveWKyCpG9lEbNTCl1ViuUvgNG43se/gTJQ
-	Y9gO+gnrJHymlhOi1aqL91GkYimRpnxlhonDDlCh7VFM36xge1uvA0WhdGpDIXwSCJb2GU
-	ML1hvDf4gsLMjNteAcDQLSiOTWeFLjZ3MhXY5N5aKPyiKPn7F5heYGCFPD/1o2l25cME/0
-	idufp01IORqPewBpX4kwBr7z2wOb2ceVNRO8yx9D6mTBdQSiMX1K4yNWflxskA==
-Message-ID: <696682043d47d68373c6590c46ccc4804d2493b6.camel@d-silva.org>
-Subject: Re: [PATCH 3/4] pmdomain: sunxi: Add Allwinner A733 MSI-Lite power
- domain driver
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>,  Samuel Holland <samuel@sholland.org>, Stephen
- Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
-	 <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Junhui
- Liu	 <junhui.liu@pigmoral.tech>, Andre Przywara <andre.przywara@arm.com>, 
-	linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 19:41:19 +1100
-In-Reply-To: <ayjgGTXc-0aznhDa@monoceros>
-References: <20261220222937.3460442-1-alastair@d-silva.org>
-	 <20261220222937.3460442-4-alastair@d-silva.org>
-	 <ayjgGTXc-0aznhDa@monoceros>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebIQPg17
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A2D1F000DA;
+	Mon, 21 Dec 2026 08:42:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797842546;
+	bh=ig03dZluzgR7zZ50qtff11GUa4bIwIT0e1Gz8D+3Qc8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ebIQPg174s3bEg2Apk+pSMnEFUFfhLx18qLMyinrj7vh24teG84+Q6MVpmL8BCG4n
+	 nIJQ4ZoRpgjyut78IyilJEgwqJ+dlsnwtWeCg4Y5VAerGC8Zjoz4x5QV74tuT96AXO
+	 YcetAUaSmc4TSobmxi09pkFy/YaXODQOkuRNN2ynWhUJQMAUvTdDEn+yOhZDzKyaJx
+	 UzuPI0rswDFs5tsFycHC/7cYYI1S3VMCK0NJYUZnsj/enP76OHUoGSuNVwXInhbDm6
+	 a0wDhb7ljDnKx+r/xm9RPDNtrcacSyXqEwXtuHXAJhPkw0zlnjxnJ15RHILPAvabTr
+	 99HbIohmGZaXQ==
+Message-ID: <5f9ecc81-a8e3-4665-b342-3b7e41a163cc@kernel.org>
+Date: Mon, 21 Dec 2026 09:42:20 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -102,48 +51,87 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 00/14] Add clock support for Exynos8855 SoC
+To: Alim Akhtar <alim.akhtar@samsung.com>,
+ 'Raghav Sharma' <raghav.s@samsung.com>, s.nawrocki@samsung.com,
+ cw00.choi@samsung.com, peter.griffin@linaro.org, sboyd@kernel.org,
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+ conor+dt@kernel.org
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
+ pokala.reddy@samsung.com
+References: <CGME20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc@epcas5p1.samsung.com>
+ <20261210065023.3056582-1-raghav.s@samsung.com>
+ <000501dd9124$d8e688a0$8ab399e0$@samsung.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <000501dd9124$d8e688a0$8ab399e0$@samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 21/12/2026 09:25, Alim Akhtar wrote:
+>> link to v4: https://lore.kernel.org/all/20261203151046.1562399-1-
+>> raghav.s@samsung.com/
+>> Link to v3: https://lore.kernel.org/all/20261113110612.3265841-1-
+>> raghav.s@samsung.com/
+>> Link to v2: https://lore.kernel.org/all/20261009120137.2801911-1-
+>> raghav.s@samsung.com/
+>> Link to v1: https://lore.kernel.org/all/20260728121111.2077860-1-
+>> raghav.s@samsung.com/
+>>
+> Can you please take a look at v5?
+> 
+> Do let us know if you have further review comments on this series.
+I do little review just before and during the merge window, so probably
+not soon, but more important this has unanswered Sashiko comments of
+which at least few look reasonable. As I explained on DT IRC a few days
+ago - don't be surprised if patches are unreviewed if Sashiko feedback
+is unaddressed.
 
-On Mon, 2026-12-21 at 09:20 +0100, Uwe Kleine-K=C3=B6nig wrote:
-> Hello,
->=20
-> On Mon, Dec 21, 2026 at 09:29:36AM +1100, Alastair D'Silva wrote:
-> > +#include <linux/mod_devicetable.h>
-> > +[...]
-> > +#include <linux/platform_device.h>
->=20
-> Please don't include <linux/mod_devicetable.h> as that introduces many
-> definitions (and thus build dependencies) that you don't need in this
-> driver. <linux/platform_device.h> already provides of_device_id, so you
-> can just drop <linux/mod_devicetable.h>.
->=20
-> > [...]
-> > +static const struct of_device_id sun60i_msi_lite_of_match[] =3D {
-> > + { .compatible =3D "allwinner,sun60i-a733-msi-lite" },
-> > + {}
->=20
-> Most of these structs use { } instead of {}.
->=20
-> > +};
-> > +
-> > +static struct platform_driver sun60i_msi_lite_driver =3D {
-> > + .probe =3D sun60i_msi_lite_probe,
-> > + .driver =3D {
-> > + .name =3D "sun60i-msi-lite",
-> > + .of_match_table =3D sun60i_msi_lite_of_match,
-> > + /* Power domains cannot be removed if in use. */
->=20
-> Is that something that the subsystem should enforce without every driver
-> having to set this flag? Is this a good enough excuse not to have a
-> .remove() callback?
->=20
-> > + .suppress_bind_attrs =3D true,
-> > + },
-> > +};
-> > +builtin_platform_driver(sun60i_msi_lite_driver);
-
-Thanks! I'll address these in the next revision, once I receive additional =
-feedback.
-
---=20
-Alastair D'Silva
+Best regards,
+Krzysztof
