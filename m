@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860676;
-	b=Huqrwmc2H3AeBPdBnqFnI/eKc8Bf5OP52SGD/2N+0Moi/EguikPxcvnse0WOAESlyH+P
-	 JKX3UpO9aumz3/czE+UGth0QwhthvA3s6f2gL1A+YfS2Q4j/XHF6nMXnDtakPwr6vxvrp
-	 wX4PxrpuyP96f/ZiFwDulixDW7HnX+jUKuIrwD1bY0isUqU1wWJ6ZwDuOvb90ClveDqsV
-	 RcjFYGjBRoEe6vby444Dme3CZmhIgH+P/QUBLEwURlR+cr3ANNwo6T8cyQzgKmSIATZeB
-	 lFJ4v8WQdil4bx0ilJmW4Qt40U323H9Zw9ADuPMlj/40Yny0Et8ykpynWLHpMyrPO9A==
+	t=1797860680;
+	b=JCyIxqmx4ETq93kGi326vjn9zU9zhx4THzmgQiNsRZSiwxpSbbgDyQXkNvtAYSiPa25J
+	 iNOMdOnrZ2jzoxUI3tiZ+ldPT1Dt3NeKS8qoGGJ6SxkqDhsmh0INA77zQx8gO1bXjl0JG
+	 8Ibkrydln9C6isBHBJbGidzcAOkpQKq4WTpyKqGOxMKTN58GPFdya3A9UH8CsE4YVi0vu
+	 tnVcpZR8UCDa6ysnCBUt0M7Og8Xy1CmlrYm8FYFvCykBOxdbEQ0l6gw7bNmU0XHRttR8K
+	 BpY+5Hl/nqcWlaDBogFTSla1CYOwC4NiltlXRxiatZEdeKEevJbJPLF1gyy3N9Lm7Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zHqKYMOuV+ME76BgtNdH0N52ohInoBVZAzhxtS2MCKg=;
-	b=Yo2QaLOHIP6nGx2SnxUxpQ4JOkVdz5ZSfXkF5iDYkp4hvQttL4RnEVvE3zC8GkgYzGxO
-	 0qZe60dokvTQXPibOhm6qtg3jVIvM4/fHIuFgvApds2kQylZG5gkkMfOJYZ3Cn1XWvdYl
-	 pU0gZH8afS1vGduKgNvWK9aBnH2qjlAuit0lrhTuKXULWlperdIAMQs9I6NwKh0Fehg/u
-	 ZSDLjFKV3p/BGi7MQYhLCztNtvoBgzjPdihTOI+EKdE7xpyDC0M74eKlpEGpIgryDJARc
-	 2+5iAHozGQGDXprOezbTSV4omxwQgqTapnbsmQuQMs+TEak1xe9YxmIwLkuOyJwi2rA==
+	bh=pu2WU9eLo//wkjBYvWgK7pbBBm7aSwcBhCC1BcHxMPE=;
+	b=X7PwrlxQkX6WrlozZWGxXM+paB5OqCLJk2Ua08F4UP2pcxrRf7DI0K2EmuWpBTVUz6WC
+	 217i9396H3Xg00QYDKphIjjEpEnmv26CFqJPgLUM/9uu402g+/xFgMtaLHv0JWaOjbnok
+	 TZsT8c1qcX5KlJhRNQvqpI8Wg0PVp719+rJzndkHFQhG4uJ83X0U4VEmpi6yIYVTzobKr
+	 UMIC/jyO+9bX15C9mMmU+DFuMrJrpkN0KQSLRFqZP+wOGRTtTn7bWx+a04A2GwU4+wrT6
+	 iNgAMi7hqP5Rgz2U420txLQ3tCeTh9iMrIoAHtISBmaCV2IAWx4B85cMHRJUWB5ikrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o2iAv9kW;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyxDmhB2;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB937606A6B1
-	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 13:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB937606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DB7606A692
+	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 13:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84DB7606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o2iAv9kW
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso7634417eec.0
-        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 05:44:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyxDmhB2
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a2a394335so5474440eec.1
+        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 05:44:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797860675; x=1798465475; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797860679; x=1798465479; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zHqKYMOuV+ME76BgtNdH0N52ohInoBVZAzhxtS2MCKg=;
-        b=o2iAv9kW08fA79bp5rZNbD9FlPNHdzcpETYljBVf5mvaBsxsdwVv2mXL3qrnfwfIWX
-         TKmJtdQYtcMmcS+E1gx9NutLVp+KfSu4l3Pt0rKzsqnMNgIfkYmtx/jEW/c4aFc+2VLw
-         bCSH9besgFOGKPzAVUEGTudaOo/df2NQphY353VqI1HmmFpoX7ayBwIiM+a3hzJdD0GU
-         KPK4+GJH9PJ0KXMKsRJD3q+wXHkWxKrY+GaHYiX1trmrVzSdEKKXNuJ4eVmTv+o4KSCA
-         fZfqw+X/49avjf450ZWTtua4bJsH4rD1gEPbjAQQFPfPT9yyk036PG1NLFXyHMZRQuLy
-         BeuA==
+        bh=pu2WU9eLo//wkjBYvWgK7pbBBm7aSwcBhCC1BcHxMPE=;
+        b=RyxDmhB2LWLjaBlwoqchKxIVtFFk0IfyHXHZAbmwIhP4L9doDWwCNFyWfGJ/2N2Hnq
+         elk1dtZHIwaFRumvRXatJFhNYVeVYwb4VCgqqoAQkL1T6MkY1wV8o1QaBIcd/9Zge7VS
+         TXkrqjTG9TpHf1NRvbC7tYej/AIjD4EBRqAJrizw03o1/wN245Ky0Q8xCZ74ZKqkXCcJ
+         BjPz2KgjkomegH7TWPkhfEQCP5kdWRWgWNS26h/1s+uAWSnmP7AIixa2zFf79xwmXnrX
+         MmXLW/tIF9JJw731RQvOLJwmdI0v1WFAJVQq1b/784TtaMMkQrwzzIplR7J+t3A6hs/q
+         Jp4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860675; x=1798465475;
+        d=1e100.net; s=20260707; t=1797860679; x=1798465479;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zHqKYMOuV+ME76BgtNdH0N52ohInoBVZAzhxtS2MCKg=;
-        b=2jF9WsBdLo3SpbWL+euBIxVkRvAfRV42PWimL/g2aaE1a+A/3W4Wb/EnO5MwpFDHYh
-         h4D7wTJT+a7EoZKH8l0mDjfVIaPXu2nvkJ0bwFTblcQpHD5xZItognmxVGq1i4bDSrXF
-         3Us8x2GEvYyU/n1MVvFKrcpvAmIMia7ELzRv5l2x22QfIAAf1ySmDuaEIWTKXtcPeEqS
-         YG4F3SmdWzFpZNcfrs5v9Kv5/2oOWAqpA7w6AhK63Sw+uredMOaqGabzgwOttpZD65K3
-         KvN0WLsgBJWJZKYxzFg7PDl6BgdkzW0WeAKDjnXua7sGkJ9oWnuZcD1RviKbao97bGrm
-         0XiA==
-X-Forwarded-Encrypted: i=1; AL+hErEFXcQIEWwtrCbS46vEotvgM1y3/BQiNiKuPxG24M4uMyxCAIzT2DAX5i77xjUI5PYO164/akPXKdI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4hYCfZDd8uI6EC7LpzIvQQKlMHh38ek9yk7B/F09AsZoE6MxN
-	mtHFvNrbBu89UMDHHAk834oZ3ckjvDwJgbau+H+Bi7JkAwMCCBIFWsPQ
-X-Gm-Gg: AZFdTZc8ZhpQiaBh7y4f+MN8T07RxTiLeoQUHMTW9H5Nyi0uBvI157ByrPKZNengtGJ
-	8JF7eJqSCG9lcCL76UyuijdtWjRxe1VU8sjgZBU1wWDy+fxyWQGxJo/IN+1S2riehJ4y4HaEhPJ
-	2HJ2Ng7bwD/clmUirc0r70ELSRwkojc92Y3ducjoe76R2AOOPvp1r5ngvtzFVadYY0JM76348gi
-	wPbGJ4Hl79KOduKbae9o3GFGEm7iw5IpWz1bueZznDZVtC083bA1WGfV5Ml7eYqC9Vn71MaEWZW
-	FnfehhcJVAmb+kdTP10czjR8RDKSy4IxAiLYRS7J+qgx9G3QZh+/yXsQBbqzIgolAtdFQSfOYaP
-	58EeHr9tDVgr0x6hN/dNHc8KFxviQjP8P+vyaX7JU8QW2cdyF8jeeD56mZOlxYl5ikC6Qu/7PHi
-	kFTavN3/+vfdvlUz/2/ZFoHXiKEK54qqbJq2JeJRnmH68gLnczOBegtWw7a61O6Otb+cr1Kkezg
-	jgsESQjNxSFohlGKrOWyiUqgQy7ZRUMSZunFFNOuJlvpW2Ed3O4uUs8RF5m1Jrz6z2hArx0Zu/n
-	BfT3B/yhoFHK8WyNVJRHlACenAYYHqqnOjNFe91ubJlWqM4Jnc8TeT9syeO+qCXt66zKO6d8YPL
-	3RYGW/Loa
-X-Received: by 2002:a05:7300:3b21:b0:386:b494:864e with SMTP id 5a478bee46e88-38a9a3c2e34mr10761006eec.15.1797860674781;
-        Mon, 21 Dec 2026 05:44:34 -0800 (PST)
+        bh=pu2WU9eLo//wkjBYvWgK7pbBBm7aSwcBhCC1BcHxMPE=;
+        b=R1lyk2jfbV7EtKQf5QHT+Jrh+PvN2m8g7XEWdZiiWVTfpravK3Kn/Ua50a9Khj19My
+         6UKx75wzYr1uwE5NwX+s1q/W967QfaGsqJbIietL0Gx4IMCdKXZ29fp2amuLs4J0RUd0
+         bSE9qI2znXJIenpFN66/0e8bj134kD1UGpRJCYzF4cFUEIcZfmbFHNlCS8v+3RZS+6ir
+         QmgpXnW6b0eJDJ5BF3Sp0l1utFo0eZa6T2Ybh/gJPMGxHQvdNnI8hWQbMkD2AK1G6Sdc
+         S4BPHw4X+Aby/t730OthCpweTfqaMC3BmuGv2qIFIfBc9EvEDMGIDN9q2JDloU1qisXo
+         U/6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFvwbCse6pcjN9Ri7v+wpu3vw+FDmEZXT6gOH+E7/b+eBB6iK8gLvhm6TJv2LHm0VO96e2F+HS/Jqo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbqNsLUX7LtraY3m5Cl7LlN6tBrOiR8UnKz7fbEVzWkvfdpHuy
+	zMu2eGY272bmeari71skjRIYux6Ajyg7jC+C+HmuzOdixXGKjtmXJWD/
+X-Gm-Gg: AZFdTZeBiRUVKJBfBDhsGjy1QaiteMWZTsIpadQyHWi/8QaLm7HT15iXqglPlZwHU0S
+	WRkwIjBlFi/SIPQXU273Pi8y5nJm3MaU+BVx5PVYa96bBXs4GkuWRWgY+DlMYKQFPIRglng3Zi1
+	396WVwQgROCujybDGkIQgMfnzvtcYB1zGI3w6VFtJmHimRqsFSfDGWLo2CP2d8TXUrhopVrJryW
+	WeiiiIrVEAAyxwwIXHfIATVX/WWJcXqZOGgyehh9gF8qFm/VY5Nb37bKGLLtvDLAaYHpKT3QSy3
+	xPx6hhcdPhyyjFQPz0tZD2LHbTpnbTc49WgbNew5sB1zBLzmIh4Dt5qNXA61h0JEEme3/T366Ba
+	lctxdSF3pfAPHkIBys/+Djff/rE9utTXR793V/TscqaV3cbYB6VQRzlWbbMnvUTwnGkcK08QRNw
+	3wJWIjT7tRlf1hdBsi1ajYDEswIxUNZZ9pdVef7npX8tmPu5gdPw1/YMGLP025e0RN/1kTMaGfb
+	pL888RmvorIbD6xubJNcdkSLa2FPtaBVyIw6XgnAW4gcNqtowdNMtdbr9ElC4R4uc1+BsCOrAYr
+	1NiRoc0HThqFbpFiUwirrhKH2OQclrTkPh1iDbKufkJFH/36Z3vINMkrncmpF3g=
+X-Received: by 2002:a05:7300:7244:b0:386:c960:278 with SMTP id 5a478bee46e88-38a9a3621b1mr10683542eec.17.1797860678621;
+        Mon, 21 Dec 2026 05:44:38 -0800 (PST)
 Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b00:a18::2ff:51])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm25041143eec.1.2026.12.21.05.44.31
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm25041143eec.1.2026.12.21.05.44.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:44:34 -0800 (PST)
+        Mon, 21 Dec 2026 05:44:38 -0800 (PST)
 From: Akari Tsuyukusa <akkun11.open@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -101,9 +100,9 @@ Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
 	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
 	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
 	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
-Subject: [PATCH v2 03/18] clk: mediatek: Drop unused shared_io flag
-Date: Mon, 21 Dec 2026 22:43:47 +0900
-Message-ID: <20261221134402.3672780-4-akkun11.open@gmail.com>
+Subject: [PATCH v2 04/18] clk: mediatek: Document populate_children limitation with pdev probe
+Date: Mon, 21 Dec 2026 22:43:48 +0900
+Message-ID: <20261221134402.3672780-5-akkun11.open@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221134402.3672780-1-akkun11.open@gmail.com>
 References: <20261221134402.3672780-1-akkun11.open@gmail.com>
@@ -118,86 +117,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-No MediaTek clock driver sets shared_io in struct mtk_clk_desc.
-Moreover, the of_iomap() path enabled by this flag lacked a
-corresponding iounmap() on driver removal, which would cause a
-resource leak if it were ever used.
+Commit afcec47eb847 ("clk: mediatek: Add child-device population to
+probe/remove helpers") added child-device population support.
+However __mtk_clk_simple_probe() passes pdev->dev.of_node rather than
+node to of_platform_populate(). When probed via mtk_clk_pdev_probe(),
+pdev->dev.of_node is NULL, causing of_platform_populate() to populate
+the entire root devicetree.
 
-Just drop this flag and its handling.
+Passing node to of_platform_populate() is not enough due to the
+argument type mismatch with of_platform_depopulate(), and addressing
+this cleanly belongs in a new tree-wide OF helper rather than adding
+boilerplate.
+Since no pdev-probed MediaTek clock drivers use populate_children
+anyway, simply document that it is for OF probe only.
 
 Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
 ---
- drivers/clk/mediatek/clk-mtk.c | 17 +++++------------
- drivers/clk/mediatek/clk-mtk.h |  1 -
- 2 files changed, 5 insertions(+), 13 deletions(-)
+ drivers/clk/mediatek/clk-mtk.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/clk/mediatek/clk-mtk.c b/drivers/clk/mediatek/clk-mtk.c
-index 5d8bcd09c9b5..ab1adcb0085f 100644
---- a/drivers/clk/mediatek/clk-mtk.c
-+++ b/drivers/clk/mediatek/clk-mtk.c
-@@ -11,7 +11,6 @@
- #include <linux/mfd/syscon.h>
- #include <linux/module.h>
- #include <linux/of.h>
--#include <linux/of_address.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-@@ -497,27 +496,24 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
- 
- 	/* Composite and divider clocks needs us to pass iomem pointer */
- 	if (mcd->composite_clks || mcd->divider_clks) {
--		if (!mcd->shared_io)
--			base = devm_platform_ioremap_resource(pdev, 0);
--		else
--			base = of_iomap(node, 0);
-+		base = devm_platform_ioremap_resource(pdev, 0);
- 
--		if (IS_ERR_OR_NULL(base))
--			return IS_ERR(base) ? PTR_ERR(base) : -ENOMEM;
-+		if (IS_ERR(base))
-+			return PTR_ERR(base);
- 	}
- 
- 
- 	if (mcd->need_runtime_pm) {
- 		r = devm_pm_runtime_enable(&pdev->dev);
- 		if (r)
--			goto unmap_io;
-+			return r;
- 		/*
- 		 * Do a pm_runtime_resume_and_get() to workaround a possible
- 		 * deadlock between clk_register() and the genpd framework.
- 		 */
- 		r = pm_runtime_resume_and_get(&pdev->dev);
- 		if (r)
--			goto unmap_io;
-+			return r;
- 	}
- 
- 	/* Calculate how many clk_hw_onecell_data entries to allocate */
-@@ -667,9 +663,6 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
- free_base:
- 	if (mcd->need_runtime_pm)
- 		pm_runtime_put(&pdev->dev);
--unmap_io:
--	if (mcd->shared_io && base)
--		iounmap(base);
- 	return r;
- }
- 
 diff --git a/drivers/clk/mediatek/clk-mtk.h b/drivers/clk/mediatek/clk-mtk.h
-index 11939e3e0b38..1628f073eb29 100644
+index 1628f073eb29..8b3d01bbf8e7 100644
 --- a/drivers/clk/mediatek/clk-mtk.h
 +++ b/drivers/clk/mediatek/clk-mtk.h
-@@ -259,7 +259,6 @@ struct mtk_clk_desc {
- 	size_t num_plls;
- 	const struct mtk_clk_rst_desc *rst_desc;
- 	spinlock_t *clk_lock;
--	bool shared_io;
- 
- 	int (*clk_notifier_func)(struct device *dev, struct clk *clk);
+@@ -264,6 +264,8 @@ struct mtk_clk_desc {
  	unsigned int mfg_clk_idx;
+ 
+ 	bool need_runtime_pm;
++
++	/* OF probe only, do not use this from pdev probe */
+ 	bool populate_children;
+ };
+ 
 -- 
 2.56.1
 
