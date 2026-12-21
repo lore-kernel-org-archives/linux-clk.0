@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875156;
-	b=ui1Fq8OimwPfYSIaEJasYxFYggAbL8AzDA7MaugHW2hsehIXzn3sSXo1en+JkdK92Jbn
-	 /m9XvErhsMtvwdno47fKwN1qOLiSdb8D6btH8+Eb65ROsHe9aHNqDQyy7CLupdLFUjT5k
-	 +k1VVvH2sPROm1JONQLYMEAK3SdwkbbpVvARbKKg5TlOtclRr/VCAKE+i8Ul9BrMNpSUD
-	 EcSejNDwcmWceXAOmWdWw40viR5S905/mmRGliEYPDn5/3ucAs3Pi80Z49H2WGYg+FNOf
-	 9gsQ0jWujz7NTGqkdS0n0gZCTB5JDmLfeHKPVQniyo1oG673+9yeRTvy2PC78kXnl2w==
+	t=1797875249;
+	b=lSNcXc9k/NTs+N8tahdNqtNJP/NsMuMvQfxW4KFWgP7ZbSzUHp3pfx1dM8rJxTqZB8m/
+	 3H7Em13kIXsySisHPLn5VxjRGeINceujsdoUqpS0hggaXSA1kwlKv+8BTp634uPAHxI0s
+	 6aTErKhQhute9VMbKPsVtHKbviTvQHDXzRPZSsWZ2xPXaeyRoCeScL9Cb0h4ft26z8w4j
+	 yaJ2U3xuWiuUZpIWFXS0K4cafeUV+X+jcijcTsbxBiXei8qc0zjbKzxT/YzkItdGSi8Mc
+	 ziFLb4A0z25uS+AMs6/axZOTg77Ifxfygo8gXZlvnAyM1OsloYh4DqzTKnvLcSz3k3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
-	b=DTAXZ7Dn7T6LWGvGX4GiXqqw3y7KFbWx5hockfn6cD4YzWxvhYtBbGzlt25yXMtgh2wb
-	 WkJg2O1KP4/okaM9ulUbsr06MNNlB/2DVonvlNDIg7vzQrrpnjdFjfsgtkrCwyX5Rl/w1
-	 T9G44KaMpyIC1IlNnjyMgmO281EzWSTSRHdXvTbiiNm5M7UysJkIFbNRTX8/meunohYEU
-	 pAGL+QUhvLq1ElornC2g1Fi6KRqC1GRf9b+vuvGeCSboS2SQ9xQLxAlUaQ8g0Sq5byXGP
-	 NT3QaVdRo7XUVv/io3nP6uY8Q9zVdV+Eag9RRj7l6q0IkO5GEhmF+ez55ZGKrC+0v4w==
+	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
+	b=icvgq+IbVY+m13dRHdqCzmHTj9/hPBjx2/IQ9iEUjGRzT+vzmyShMIHgJO4ddfDrmM6e
+	 9+GTI3yGnw2HSetcYoT3lGxjlINcQ1ZDeqqosRa4vJ6RSr5JJmjr6wbYP9Amng/OGRRdv
+	 DyEs8h01uXk329Uq3q6dI9l/JZTVnKrL9aUfA6Stea25+duklrrwFQnbI4FnqkzSBc3dI
+	 DA6J6x9RkpEnIh51UuxK9JfNIijD2/jlMMb4w56iIMTbfWetHE5KeuJ0jd7ehUICuzIAC
+	 wWENBzSsq/s7UcgbJvNs4nCwpYNDYuuAx/xdBe4uOJU7xCWRLqtRNNJV7JqGJ4Fdbqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAEA608A231;
-	Mon, 21 Dec 2026 17:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692B261949CF;
+	Mon, 21 Dec 2026 17:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CA71F008B4;
-	Mon, 21 Dec 2026 17:45:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EF31F008B5;
+	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875156;
-	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
+	s=k20260515; t=1797875249;
+	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bynphaFpYkOLeS/FNELmzYK5BIWU+CUeudk6vDr3pb/BukKffDwTAM8HCUNwtDWPl
-	 tsqOAWrLmdYrZYIrYdCujox7lrmR2d41FEuF2HgYQRa5k9kujjvgGT0kw0QqaYFlv6
-	 0YlYXWCHXxYft7woR6FC7pgerJe9lH5OlThjLhRChbd7CuyeXPnXJ7PkhHAr3RVmf5
-	 rrxTDdyqGO6ODiBJDqjIYml2E6jjYrFTIUKc/8cHj8hOf8ivSCQ4LDi181pYgw5+G+
-	 TZTf4mk0QkKqRBd/KUNA4zUMb+PgZIBZIei0OSk4acHvWmoSDtu0mJ4nQ1d16dFdvU
-	 UNIFzZjaf/Ueg==
+	b=DH+HL9HyWnKAJ+HYEDmy6UhbeY2q5B/u31klCgRQjrHaIOKhTSawf7Eg55/7cc8iY
+	 Z0uEq00ZpF0qIUPy5mmsU8APCdvDiUOeApoaBsJwCbgG0Uf/3gLcuRV4leoHLiGAIP
+	 QFKXXVm+C/nsDasVSEOlDH5tX2zgb7OGfXNRwN1Diklv3M4gEtn3nfk47omP578e2E
+	 T998LgzPPWAFrYZEZLncOXNLMbx+65g7pugppAKP+ZSftiZLWMdgN6HIXM8IKjirc0
+	 fFO+yQkh+zAFJvWdvSDsRV6ZGStdwrtfGEydi28q5tp53NVSXO1jRd4L0PsfVBIIVA
+	 vwTgfgNPdbqMg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-	Jeff Roach <jeff.roach0@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Brian Masney <bmasney@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
 	mturquette@baylibre.com,
 	sboyd@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	afaerber@suse.de,
 	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-actions@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
-Date: Mon, 21 Dec 2026 12:06:27 -0500
-Message-ID: <20261221171316.1184659-1072-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] clk: actions: owl-pll: cast delay to unsigned long for udelay()
+Date: Mon, 21 Dec 2026 12:07:14 -0500
+Message-ID: <20261221171316.1184659-1119-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,414 +74,293 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 39477c344da4ecc63229d9d7518857ff37f7fa96 ]
+[ Upstream commit e9e54518246f84aa07a12930a9f3d6f5b060eca2 ]
 
-The USB GDSCs on Glymur are currently configured with PWRSTS_OFF_ON,
-which allows the GDSC framework to fully collapse these power domains
-during gdsc_disable(). When these GDSCs collapse, the corresponding USB
-configurations are not retained in USB host mode use-cases and this breaks
-the resume of USB controller from suspend.
+The 'delay' field in struct owl_pll_hw is u8, but udelay() internally
+compares its argument against MAX_UDELAY_MS * 1000 (2000). Since a u8
+can never exceed 255, the compiler warns of a tautological comparison
+that is always false:
 
-To avoid this, configure the USB GDSC power states to PWRSTS_RET_ON. This
-prevents the GDSC from powering off during gdsc_disable(), and allows
-hardware to retain the USB configurations across USB host mode use-cases.
+  drivers/clk/actions/owl-pll.c:189:2: error: result of comparison of
+  constant 2000 with expression of type 'u8' is always false
 
-Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Tested-by: Jeff Roach <jeff.roach0@gmail.com> # HP OmniBook X 16 (Mahua)
-Tested-by: Christian Cortner <ccortner@gmail.com> # Asus Zenbook A16 (UX3607OA)
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261016-glymur-usb-ret-on-v1-1-1790a523fd9c@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Cast the delay value to unsigned long to widen the type and silence the
+W=1 warning without changing behavior.
+
+Assisted-by: LLM
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The USB GDSC flags in this 7.3.6 tree still fully power-collapse Glymur
-USB host domains, which drops controller state across s2idle. The change
-only switches those existing domains to retention and should be
-backported.
+Backport `e9e54518246f8` to the checked-out **Linux v7.3.6** tree. I
+reproduced the build failure with Clang 21.1.8 and the ARM
+`multi_v7_defconfig`. The unmodified `owl-pll.o` built with default
+warnings, warned with `W=1`, and failed with `W=1e`. Applying the one-
+line cast made both strict builds pass. The patch applies cleanly and
+preserves the delay value passed to the hardware callback.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [clk: qcom / gcc-glymur] [Use] [switch USB GDSC
-power states from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` so host-mode USB
-survives suspend].
+| Step | Record |
+|---|---|
+| 1.1 | **Record:** `clk: actions: owl-pll` is the subsystem prefix. The
+verb is **cast**. The stated intent is to widen the delay argument at
+the `udelay()` call site. |
+| 1.2 | **Record:** The complete trailers are `Assisted-by: LLM`,
+`Signed-off-by: Rosen Penev <rosenp@gmail.com>`, and `Signed-off-by:
+Brian Masney <bmasney@redhat.com>`. There are no reporter, tester,
+reviewer, acknowledgement, link, `Fixes:`, or stable trailers. |
+| 1.3 | **Record:** The author reports a compiler diagnostic at `owl-
+pll.c:189`. The ARM macro compares its argument against 2000, while the
+driver supplies a `u8` whose maximum is 255. The message identifies
+`W=1` and gives the diagnostic. It names no affected kernel version or
+runtime symptom. |
+| 1.4 | **Record:** This is an explicit build fix. Its practical
+consequence is that enabling warnings as errors prevents the driver
+object from building. |
 
-**Step 1.2.** Record:
-- No `Fixes:` tag (expected for this review).
-- `Tested-by: Jeff Roach` — HP OmniBook X 16 (Mahua).
-- `Tested-by: Christian Cortner` — Asus Zenbook A16 (UX3607OA).
-- `Reviewed-by: Dmitry Baryshkov`, `Reviewed-by: Abel Vesa`.
-- `Link: https://patch.msgid.link/20261016-glymur-usb-ret-
-  on-v1-1-1790a523fd9c@oss.qualcomm.com`
-- `Signed-off-by: Jagadeesh Kona`, `Signed-off-by: Bjorn Andersson`.
-- No `Cc: stable` (not a negative signal). No syzbot tag.
-- Two independent testers on shipping laptops is a strong real-world
-  signal.
+### Phase 2 — Diff and correctness
 
-**Step 1.3.** Record: With `PWRSTS_OFF_ON`, `gdsc_disable()` fully
-collapses the USB GDSCs. Host-mode USB register state is not kept, so
-the USB controller fails to resume from suspend. The fix keeps those
-domains in `PWRSTS_RET_ON` so software does not power them off. No stack
-trace in the message itself; the failure mode is USB resume breakage. No
-version range is named.
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** One file, one hunk, `+1/−1`, entirely within
+`owl_pll_set_rate()`. [Changed call site](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:189) |
+| 2.2 | **Record:** On the normal programmable-PLL path, the driver
+writes the rate register and then waits. The patch changes
+`udelay(pll_hw->delay)` to `udelay((unsigned long)pll_hw->delay)`.
+Fixed-frequency PLLs take an earlier return. |
+| 2.3 | **Record:** The diagnostic comes from the comparison inside the
+constant-argument arm of the `udelay()` macro. Clang diagnoses that
+expression even though the variable-delay path is used here. The cast
+retains every possible `u8` value and removes the narrow-type
+diagnostic. [ARM macro](/home/sasha/linux-
+cve/arch/arm/include/asm/delay.h:82) · [Field
+declaration](/home/sasha/linux-cve/drivers/clk/actions/owl-pll.h:32) |
+| 2.4 | **Record:** The fix is confined to the argument. Disassembly
+under identical `W=1` flags showed different register allocation and
+instruction ordering, but both objects load the same unsigned byte, pass
+it in `r0`, and call the same `arm_delay_ops.udelay` function after
+`regmap_write()`. |
 
-**Step 1.4.** Record: This is an explicit bug fix, not a hidden one.
-“Use” here changes a power-state flag to stop a suspend/resume failure.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record |
+|---|---|
+| 3.1 | **Record:** Blame attributes both the `u8 delay` field and its
+use here to `9831289f6f629` (“clk: actions: Add configurable PLL
+delay”). It replaced a fixed wait to support different S500 PLL delays.
+It first appeared in the v5.1 cycle and is an ancestor of local `HEAD`.
+This dates the source pattern, not the first compiler diagnostic. |
+| 3.2 | **Record:** There is no `Fixes:` target. I inspected the
+introducing commit identified by blame instead. |
+| 3.3 | **Record:** The two later local changes to this file were
+`bab79506fd16d` (redundant assignment) and `234b3015358e4` (rate
+determination). The local file still matches the candidate’s parent blob
+exactly. |
+| 3.4 | **Record:** Rosen Penev has other clock-driver build changes,
+including DaVinci `COMPILE_TEST` support and Nuvoton build coverage. The
+Actions-specific author search found only this patch. Brian Masney, the
+committer and second signatory, is listed as a common-clock maintainer.
+|
+| 3.5 | **Record:** No prerequisite was identified. The cast uses an
+existing C type, the underlying delay callback already accepts `unsigned
+long`, and the patch builds standalone. |
 
-**Step 2.1.** Record: `drivers/clk/qcom/gcc-glymur.c` only. Ten
-`.pwrsts` assignments change from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` (10
-insertions, 10 deletions). Structures touched: `gcc_usb20_prim_gdsc`,
-`gcc_usb30_mp_gdsc`, `gcc_usb30_prim_gdsc`, `gcc_usb30_sec_gdsc`,
-`gcc_usb30_tert_gdsc`, `gcc_usb3_mp_ss0_phy_gdsc`,
-`gcc_usb3_mp_ss1_phy_gdsc`, `gcc_usb_0_phy_gdsc`, `gcc_usb_1_phy_gdsc`,
-`gcc_usb_2_phy_gdsc`. `gcc_usb4_{0,1,2}_gdsc` stay `PWRSTS_OFF_ON`.
-Scope: single-file data change.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2.** Record: Before, those GDSCs advertise OFF and ON.
-`gdsc_disable()` therefore calls `gdsc_toggle_logic(..., GDSC_OFF)` and
-collapses the domain. After, `pwrsts == PWRSTS_RET_ON` makes
-`gdsc_disable()` return 0 and leave the domain on, so hardware can
-retain state and enter retention only when the parent domain drops.
-Affected path: genpd power-off during USB runtime suspend and system
-suspend, not probe.
+| Step | Record |
+|---|---|
+| 4.1 | **Record:** `b4 dig` matched the patch by patch ID. Brian Masney
+asked for a subject typo correction, clarification that the warning
+appears with `W=1`, and an updated assistance trailer. V2 addressed
+those points with the same code change. It was the latest revision
+found. The retrieved discussion contained no technical objection or
+stable nomination. [V1
+review](https://lore.kernel.org/all/aqSWlPP4YfAi15rE@redhat.com/) · [V2
+submission](https://lore.kernel.org/all/20260912000527.231245-1-
+rosenp@gmail.com/) |
+| 4.2 | **Record:** `b4 dig -w` confirmed the clock maintainers Stephen
+Boyd, Brian Masney, and Jerome Brunet, the Actions maintainers Andreas
+Färber and Manivannan Sadhasivam, and the clock, ARM, Actions, and
+kernel mailing lists were included. Masney replied. The recipient list
+establishes no review by the other recipients. |
+| 4.3 | **Record:** The author supplied the compiler diagnostic. The
+archive search found the submissions and review, with no separate bug
+report or affected-user count. |
+| 4.4 | **Record:** V2 was a single patch. The author-and-subject search
+returned V1 and V2, and the maintainer’s reply identified it as `1/1`.
+[Maintainer reply](https://lore.kernel.org/all/178965838714.360090.14541
+070378650623903.b4-ty@b4/) |
+| 4.5 | **Record:** A stable-list search for `owl-pll` and `delay`
+returned no matches. The verdict rests on the local build result. |
 
-**Step 2.3.** Record: Hardware workaround / power-domain correctness.
-`PWRSTS_OFF` is what allows collapse (`drivers/clk/qcom/gdsc.c` checks
-`sc->pwrsts & PWRSTS_OFF`, then powers off unless `sc->pwrsts ==
-PWRSTS_RET_ON`). `RETAIN_FF_ENABLE` was already set and is not enough:
-the init comment says turning the GDSC off destroys the register
-contents the retain bit was meant to save. USB4 domains are deliberately
-unchanged.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4.** Record: The fix is obviously correct against the existing
-GDSC state machine. It adds no lock, no API, and no new control flow.
-Regression risk is limited to Glymur USB power domains staying in
-retention instead of OFF, which is the same pattern already used for USB
-on SM8650, SC8180X, and QCS8300 in this tree. Slightly higher idle power
-on those domains is the intended tradeoff so resume works.
+| Step | Record |
+|---|---|
+| 5.1 | **Record:** `owl_pll_set_rate()` is the only modified function.
+|
+| 5.2 | **Record:** Its sole direct reference is the `.set_rate` entry
+in `owl_pll_ops`. The Owl PLL declaration macros attach those operations
+to clocks. The common clock framework dispatches through
+`core->ops->set_rate`. [Operations table](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:194) · [Framework
+dispatch](/home/sasha/linux-cve/drivers/clk/clk.c:2507) |
+| 5.3 | **Record:** The callback obtains the PLL setting from
+`_get_pll_table()` or `owl_pll_calculate_mul()`, updates the register
+through `regmap_read()` and `regmap_write()`, then calls `udelay()`. |
+| 5.4 | **Record:** A runtime rate request can follow `clk_set_rate()` →
+`clk_core_set_rate_nolock()` → `clk_change_rate()` → the Owl callback.
+The build failure occurs while compiling the function and requires
+neither hardware nor a userspace clock request. |
+| 5.5 | **Record:** The only other `udelay()` in `drivers/clk/actions/`
+is `udelay(1)` in the reset driver. The similar Palmas and MMP clock-
+driver calls use `int` and `unsigned int` delay fields, respectively. |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to the checkout
 
-**Step 3.1.** Record: `git blame -L 7747,7756 v7.3.6 --
-drivers/clk/qcom/gcc-glymur.c` attributes `.pwrsts = PWRSTS_OFF_ON` to
-`efe504300a170` (“clk: qcom: gcc: Add support for Global Clock
-Controller”, Taniya Das, author date 2025-08-25, commit date
-2025-09-03). That commit is an ancestor of `v7.3.6`. The bug has been in
-this tree for the whole life of the Glymur GCC driver.
+| Step | Record |
+|---|---|
+| 6.1 | **Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+at `1a0388846138`. The uncast call is present at line 189, and the local
+32-bit ARM header defines `MAX_UDELAY_MS` as 2. |
+| 6.2 | **Record:** `git apply --check --verbose` passed. The checkout,
+`HEAD`, and candidate parent all have the same driver blob,
+`869690b79cc16`. No backport adjustment is needed. |
+| 6.3 | **Record:** Path-limited history found the configurable-delay
+introduction. The reproduced diagnostic confirms that no equivalent fix
+is effective in this checkout. |
 
-**Step 3.2.** Record: No `Fixes:` tag. The introducing commit is
-`efe504300a170`, and it is in this tree. No intermediate change of these
-USB `.pwrsts` lines before this fix.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Record: Recent history on this file is clock-flag and mux
-work (`halt check`, SDCC `shared_floor_ops`, runtime PM, UFS mux ops).
-None of those is a prerequisite for this flag change. Lore subject is
-`v1-1`: a single standalone patch, not `X/Y`.
+| Step | Record |
+|---|---|
+| 7.1 | **Record:** **PERIPHERAL**, in the requested classification. The
+affected file implements the Actions Semiconductor Owl PLL provider.
+`CONFIG_CLK_ACTIONS` includes `owl-pll.o` and depends on `ARCH_ACTIONS`
+or `COMPILE_TEST`. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/clk/actions/Kconfig:2) · [Object
+selection](/home/sasha/linux-cve/drivers/clk/actions/Makefile:3) |
+| 7.2 | **Record:** Local Actions clock history shows ongoing but
+intermittent maintenance, including rate-callback conversions in January
+2026. Blame shows the delay expression itself has persisted since 2019.
+|
 
-**Step 3.4.** Record: Jagadeesh Kona is a regular Qualcomm clock
-contributor (GCC, CAMCC, videocc, GDSC), not the subsystem maintainer.
-The patch was reviewed by Dmitry Baryshkov and Abel Vesa and applied by
-Bjorn Andersson.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: `PWRSTS_RET_ON` and the early return in
-`gdsc_disable()` already exist at `v7.3.6`
-(`drivers/clk/qcom/gdsc.c:379`). `CONFIG_CLK_GLYMUR_GCC` selects
-`QCOM_GDSC`. The only `gcc-glymur.c` delta between `v7.3.6` and the
-parent of this change is the unrelated `subsys_platform_driver()`
-conversion at the driver registration site. The GDSC initializers match,
-so the patch stands alone.
+| Step | Record |
+|---|---|
+| 8.1 | **Record:** The verified affected population is builders
+compiling the Actions clock driver for 32-bit ARM with Clang and extra
+warnings. The tested `multi_v7_defconfig` enables `ARCH_ACTIONS`,
+`CLK_ACTIONS`, and `CLK_OWL_S500`. |
+| 8.2 | **Record:** With Clang 21.1.8, compiling the object was
+sufficient. Default flags produced no diagnostic, `W=1` produced the
+warning, and `W=1e` made it fatal. Kbuild also enables `-Werror` through
+`CONFIG_WERROR`. There is no runtime trigger for this failure. [Warning
+selection](/home/sasha/linux-cve/scripts/Makefile.warn:113) · [Warnings-
+as-errors selection](/home/sasha/linux-cve/scripts/Makefile.warn:201) |
+| 8.3 | **Record:** **MEDIUM** severity. A strict build stops before
+producing the object. No runtime failure was reported in the patch
+discussion. |
+| 8.4 | **Record:** The benefit is concrete for strict ARM builds.
+Regression risk is very low because the cast preserves the delay value,
+as confirmed in the generated code, and leaves the driver interface
+intact. |
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1.** Record: `b4 dig` found one revision only: v1, 2026-10-16,
-https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
-on-v1-1-1790a523fd9c@oss.qualcomm.com/. No v2. No NAKs. Bjorn Andersson
-replied “Applied, thanks!” on 2026-11-08 (upstream commit
-`39477c344da4`). Testers:
-- Jeff Roach: usb_hs (webcam) died with an SMMU context fault after
-  s2idle resume on the HP OmniBook X 16; this patch fixes it.
-- Christian Cortner: without the patch, s2idle aborted with `-22` from
-  `xhci-hcd`; with it, 19 suspend/resume cycles and no USB errors.
-No reviewer asked for `Cc: stable`.
+**9.1 Record:** The evidence for backporting is the reproduced build
+error, successful patched build, exact preimage match, and value-
+preserving one-line change. The limiting factor is that default-warning
+builds already succeed. Hardware execution and the number of affected
+builders remain unverified. Neither is needed to establish the compiler
+failure.
 
-**Step 4.2.** Record: Original recipients include Bjorn Andersson, Abel
-Vesa, Stephen Boyd, `linux-arm-msm`, and `linux-clk`. The qcom
-maintainer applied it; two qcom clock reviewers gave `Reviewed-by`.
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.3.** Record: The bug report is the patch thread itself,
-confirmed by two laptop owners. Symptoms are s2idle abort and a post-
-resume SMMU fault that kills the USB host, not a theoretical warning.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Value-preserving cast,
+successful strict ARM object build, disassembly checked. |
+| Fixes a real user-affecting bug | PASS | The original object build
+exits with an error under `W=1e`. |
+| Important issue | PASS | Reproducible build blocker in a supported ARM
+configuration. |
+| Small and contained | PASS | One changed line in one driver callback.
+|
+| No new feature or API | PASS | Only the type of the delay argument
+expression changes. |
+| Applies to this tree | PASS | Exact parent blob, clean apply check,
+successful patched build. |
 
-**Step 4.4.** Record: Not part of a multi-patch series. Same class of
-fix already exists in this tree for other SoCs (`8b75c2973997e` SM8650
-USB, `25bc96f26cd6c` SC8180X USB, `d8638610e0c9e` QCS8300 USB), each
-describing xHCI resume failure when USB GDSCs use `PWRSTS_OFF_ON`.
+**9.3 Record:** The applicable exception is a **build fix**.
 
-**Step 4.5.** Record: A stable-list search for `gcc-glymur
-PWRSTS_RET_ON` did not find this USB patch. It only surfaced an older,
-separate PCIe GDSC series. Nothing there argues against this USB change.
+**9.4 Record:** The verified strict-build failure and very low
+regression risk justify backporting this commit to v7.3.6.
 
-## Phase 5: Code semantic analysis
+### Verification
 
-**Step 5.1.** Record: No functions are edited. The change is the ten
-`struct gdsc` initializers listed in Phase 2. The behavior change is
-inside existing `gdsc_disable()`.
-
-**Step 5.2.** Record: Those structs are installed in
-`gcc_glymur_gdscs[]` and registered through the GCC driver.
-`gdsc_init()` sets `sc->pd.power_off = gdsc_disable` unless already set.
-The PM core calls that on domain power-off. In DT, `usb_0`
-(`qcom,glymur-dwc3`) uses `power-domains = <&gcc GCC_USB30_PRIM_GDSC>`
-and `iommus = <&apps_smmu ...>`, which matches the reported xHCI and
-SMMU faults.
-
-**Step 5.3.** Record: On `PWRSTS_OFF_ON`, `gdsc_disable()` clears
-memory-on bits and calls `gdsc_toggle_logic(sc, GDSC_OFF)`. On
-`PWRSTS_RET_ON` it returns 0. Retention itself is a hardware transition
-when the parent domain drops (`gdsc.h` and the comment at `gdsc.c:372`).
-
-**Step 5.4.** Record: Reachable from normal laptop s2idle and from USB
-runtime PM. A user who can suspend the machine hits it. Not a privilege-
-escalation bug.
-
-**Step 5.5.** Record: The same OFF-versus-retention mistake was already
-fixed for USB on SM8650, SC8180X, and QCS8300. USB4 GDSCs on Glymur are
-left at `PWRSTS_OFF_ON`; testers’ failures are on the USB host
-controller, whose GDSC this patch does change.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`,
-Makefile `7.3.6`. `drivers/clk/qcom/gcc-glymur.c` exists at `v7.3.6`
-with these USB GDSCs still set to `PWRSTS_OFF_ON`. The bug is in this
-tree. `gdsc_disable()`’s `PWRSTS_RET_ON` early-return is also in
-`v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. Between `v7.3.6` and the patch
-parent, `gcc-glymur.c` differs only in the platform-driver registration
-block (`git diff --stat`: 12 lines at the bottom of the file). The GDSC
-initializers are unchanged, so the hunks match this tree.
-
-**Step 6.3.** Record: `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-
-glymur.c` shows no other fix for these USB power states. No alternate
-fix is in the 7.3.6 baseline.
-
-## Phase 7: Subsystem context
-
-**Step 7.1.** Record: Qualcomm clock / GDSC power domains
-(`drivers/clk/qcom`). Criticality: IMPORTANT for Glymur users (USB, and
-the GCC driver also feeds UART, UFS, SD), PERIPHERAL relative to all
-kernel users. The changed data is Glymur-only.
-
-**Step 7.2.** Record: The file is actively maintained (pipe-clock flags,
-SDCC ops, runtime PM, UFS muxes), but this particular bug dates from the
-original driver add in 2025, not from a follow-up refactor.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Platform-specific. Glymur devices with
-`CONFIG_CLK_GLYMUR_GCC` (default `ARCH_QCOM`), including the in-tree
-Asus Zenbook A16 DTB and the tested HP OmniBook X 16.
-
-**Step 8.2.** Record: Trigger is s2idle (and any genpd power-off of
-these USB domains). Both testers hit it on ordinary suspend. Not an
-unprivileged memory-safety exploit; it is a normal laptop suspend path.
-
-**Step 8.3.** Record: s2idle aborts with `-22` from `xhci-hcd`, or
-resume continues and the USB host (webcam on the HP) dies with an SMMU
-context fault. Severity HIGH for those machines: suspend is broken and
-USB does not come back. Not a universal panic.
-
-**Step 8.4.** Record: Benefit is high for every Glymur laptop that
-suspends. Risk is very low: ten flag stores, existing GDSC behavior,
-reviewed and tested on two boards, no API or locking change. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**For:** Real s2idle failure on two shipping laptops; mechanism matches
-`gdsc_disable()`; identical USB retention fixes already used on other
-Qualcomm GCCs; small; no new API; driver and bug both present in 7.3.6;
-`PWRSTS_RET_ON` support already in this tree’s GDSC core; maintainer-
-applied and reviewed.
-
-**Against:** Effect is limited to Glymur. Domains no longer fully
-collapse in software (accepted on the other SoCs so USB state survives).
-USB4 GDSCs are not changed; that does not block the reported host-mode
-bug. No stable-list nomination of this particular patch.
-
-**Unresolved:** None that affect the decision. Stable-list search did
-not discuss this USB patch.
-
-Stable rules:
-1. Obviously correct and tested? **PASS** — matches `gdsc_disable()`,
-   two `Tested-by`, two `Reviewed-by`, applied by the qcom maintainer.
-2. Fixes a real bug that affects users? **PASS** — s2idle abort and
-   post-resume USB/SMMU failure on two laptops.
-3. Important issue? **PASS** — suspend/resume failure and loss of the
-   USB host. Severity HIGH for Glymur users. This is a suspend quirk for
-   hardware that is already supported.
-4. Small and contained? **PASS** — one file, ten assignments.
-5. No new features or APIs? **PASS** — existing `PWRSTS_RET_ON` flag
-   only.
-6. Applies to this tree? **PASS** — buggy initializers are in `v7.3.6`;
-   GDSC core already implements the flag; surrounding context matches.
-
-Exception category: hardware suspend/resume workaround for an existing
-driver, same class as the other Qualcomm USB GDSC retention fixes.
-
-## Verification
-
-- [Phase 1] Parsed subject and body. Tags: two `Tested-by`, two
-  `Reviewed-by`, lore `Link`, author and maintainer `Signed-off-by`. No
-  `Fixes:`, no `Cc: stable`, no syzbot.
-- [Phase 2] Diff is ten `.pwrsts` flips in `drivers/clk/qcom/gcc-
-  glymur.c`. USB4 GDSCs stay `PWRSTS_OFF_ON`.
-- [Phase 2] `gdsc.c:369-380` at this tree: `PWRSTS_OFF` collapses the
-  domain; `PWRSTS_RET_ON` returns 0 from `gdsc_disable()`.
-  `gdsc.h:59-60` defines both flags.
-- [Phase 3] `git blame` at `v7.3.6`: USB20 `.pwrsts = PWRSTS_OFF_ON`
-  comes from `efe504300a170`. `git merge-base --is-ancestor
-  efe504300a170 v7.3.6` exit 0.
-- [Phase 3] `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-glymur.c`: no
-  other USB pwrsts fix. `git diff --stat v7.3.6 <fix-parent>` is only
-  the platform-driver block (12 lines).
-- [Phase 3] `v7.3.6:drivers/clk/qcom/gdsc.c:379` already has the
-  `PWRSTS_RET_ON` check. `8d4f342369d0d` (Glymur runtime PM) is an
-  ancestor of `v7.3.6`.
-- [Phase 3] Precedent messages read: `8b75c2973997e`, `25bc96f26cd6c`,
-  `d8638610e0c9e` (USB GDSC retention, xHCI resume errors).
-- [Phase 4] `b4 dig -c db9b0f6af26d2`: v1 only,
-  https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
-  on-v1-1-1790a523fd9c@oss.qualcomm.com/
-- [Phase 4] `b4 dig -w`: Bjorn Andersson, Abel Vesa, Stephen Boyd,
-  `linux-arm-msm`, `linux-clk`.
-- [Phase 4] mbox: Jeff Roach SMMU fault on HP OmniBook X 16; Christian
-  Cortner xhci `-22` / 19 clean cycles on Zenbook A16; Dmitry and Abel
-  `Reviewed-by`; Bjorn “Applied”.
-- [Phase 4] lore.kernel.org/stable search for this USB change: no
-  discussion of this patch (only an older PCIe GDSC series).
-- [Phase 5] `gcc_glymur_gdscs[]` registers the structs. `glymur.dtsi`
-  `usb_0` uses `GCC_USB30_PRIM_GDSC` and `apps_smmu`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. `v7.3.6` file has
-  `PWRSTS_OFF_ON` on these USB GDSCs.
-- [Phase 6] `CONFIG_CLK_GLYMUR_GCC` exists, selects `QCOM_GDSC`, default
-  `ARCH_QCOM`.
-- [Phase 8] Failure mode taken from the testers’ mail, not inferred:
-  s2idle abort and SMMU context fault. Severity HIGH on Glymur, not
-  universal.
-
-This is a tested, one-file suspend fix for USB host domains that already
-exist in 7.3.6. The GDSC core in this tree already implements the
-retention behavior the patch selects.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate with a path-limited subject search. `git
+show -s --format=fuller` verified the subject, body, authorship, and
+complete trailers. |
+| 2 | `git show --numstat -p` established the single-line change. Read
+the local function, field declaration, and ARM macro. Compared both
+compilations with `llvm-objdump -dr` to verify the delay argument and
+call. |
+| 3 | Ran line-limited blame, inspected `9831289f6f629`, and checked
+ancestry against `v5.0`, `v5.1-rc1`, `v5.1`, and `HEAD`. Ran path-
+limited file, author, and function-name history searches and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches failed, so I
+retrieved both complete threads with `lei q --no-save` and searched the
+public and stable archives. The retrieved messages verified revisions,
+recipients, review feedback, and single-patch scope. |
+| 5 | Semcode was unavailable. `git grep` and source reads traced the
+operations table, S500 clock registration, framework dispatch, callees,
+and neighboring delay calls. |
+| 6 | Checked the exact release tag, Makefile version, driver blob IDs,
+working-tree contents, related history, and forward patch applicability.
+|
+| 7 | Read the Actions Kconfig, Makefile, and maintainer entries.
+Inspected the latest 20 local commits under `drivers/clk/actions/`. |
+| 8 | Built only `drivers/clk/actions/owl-pll.o` from isolated v7.3.6
+sources. Initial scratch setup omitted several Kbuild inputs. After
+restoring them from `HEAD`, the default, `W=1`, and `W=1e` checks
+completed. The original strict build exited 2 at line 189. Patched `W=1`
+and `W=1e` builds exited 0 without diagnostics. |
+| 9 | Checked the local stable rules and mainline ancestry. Removed the
+scratch directory and verified the checkout’s driver still matched
+`HEAD`. No full kernel link or hardware test was performed. |
 
 **YES**
 
- drivers/clk/qcom/gcc-glymur.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/clk/actions/owl-pll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
-index 7195d37bd7703..086c9d2081d0b 100644
---- a/drivers/clk/qcom/gcc-glymur.c
-+++ b/drivers/clk/qcom/gcc-glymur.c
-@@ -7778,7 +7778,7 @@ static struct gdsc gcc_usb20_prim_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb20_prim_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+diff --git a/drivers/clk/actions/owl-pll.c b/drivers/clk/actions/owl-pll.c
+index 869690b79cc16..5e30ce35f2f5e 100644
+--- a/drivers/clk/actions/owl-pll.c
++++ b/drivers/clk/actions/owl-pll.c
+@@ -186,7 +186,7 @@ static int owl_pll_set_rate(struct clk_hw *hw, unsigned long rate,
  
-@@ -7790,7 +7790,7 @@ static struct gdsc gcc_usb30_mp_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_mp_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+ 	regmap_write(common->regmap, pll_hw->reg, reg);
  
-@@ -7802,7 +7802,7 @@ static struct gdsc gcc_usb30_prim_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_prim_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+-	udelay(pll_hw->delay);
++	udelay((unsigned long)pll_hw->delay);
  
-@@ -7814,7 +7814,7 @@ static struct gdsc gcc_usb30_sec_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_sec_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7826,7 +7826,7 @@ static struct gdsc gcc_usb30_tert_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_tert_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7838,7 +7838,7 @@ static struct gdsc gcc_usb3_mp_ss0_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb3_mp_ss0_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7850,7 +7850,7 @@ static struct gdsc gcc_usb3_mp_ss1_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb3_mp_ss1_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7898,7 +7898,7 @@ static struct gdsc gcc_usb_0_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_0_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7910,7 +7910,7 @@ static struct gdsc gcc_usb_1_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_1_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7922,7 +7922,7 @@ static struct gdsc gcc_usb_2_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_2_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
+ 	return 0;
+ }
 -- 
 2.53.0
 
