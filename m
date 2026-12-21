@@ -1,71 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881559;
-	b=EHBH/ala/mQbK5vGJU48/hwI63OfU4cnyDKDUSFC9jPiJubfft/87upCxMvmEudyswoZ
-	 FMJUkckzd20e9zSB7s/zBQ1ysL2O3EEj13xPTLHiw011VS5YqIcgz7gwPIGTje6GNQBa2
-	 gfAEaKQ81QxNSQQ5a391YkEFQKIhjer6t10B30ncd+n3QSlp3z88TxVgaRCVc0nKxaCoQ
-	 pcnLwVlyqxjPZIlKhSg5LIdX/TzIUmbSTN9ayYqp/xZHH9M+58JPGGoLny781XNOMmuIw
-	 iVyHhIcpi6MW3q/mmtgkyNXcQl6skuo7U9iauH1Tv2ObKW9+Fdyr76QSeKw8YhP+7Ww==
+	t=1797881597;
+	b=NqItca4rpJEUwCOqbggS1oVSPvzr4QWr+RBoLn/YKx+TrTQSjY73MThmyDxgX9u3pTTh
+	 dCLa2BbqVs+sc4EEyophWtv0U+1UXKyBzc6nKwpf/20zUJQmwvmpuaBl2mhIg/kHv7mDb
+	 du+klQlgQNspQD8OpJuNflheJMIghb0rZUEOsJzJhSIPaRhEL6phW8KjXwDvqoEUauG5w
+	 P2sfmV+Chi4VxOMwS2wBX5uvU2LSoSJQel1mJidn5Ps/p8GHdsjzgULH2TmNzY9sp2jKt
+	 gKeDkaRd9M/mz78I9V0xEvKOMZS/CRMnbVgOgcCBlDaOwzSSCs7bITHDvL8o3DYaExg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881597;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/EOICMYzNP6qq7KemqJzRyxe6FUySt5btm0kblBAGEU=;
-	b=fVrblsUQfCi0xbfCxZrtT4hbmHwz/oeUiBO1LntfnFUgxBcUoLx4nlbR/71thLt5BZBC
-	 IAHem8Eiqjl5MkdPqJwUqfQ+DPWPAFuhFW55ysvyKyFm9SuyqmpZg3aSSv+hjtFhsuHp0
-	 5tCrz9qkpUIBy1hQBY39YMOLcVPJa9wbKf72fULJNhXw6fNeqfUuCTOhbpVpftB0vHVMR
-	 kfsWEVCp8tZCb9QbsYYhUiWgHHSqd8462huivq3xa0kcI65PvE185fRMJlPMSGtXwsWdB
-	 o5TdjJyn67VP9UM2TA3X5yqFVwHWRdyOqGtVqUcGA3KmxezTdNSs1dIJ99orgHeXjFA==
+	bh=iCeRIcmAg1JnTd5APA/3y1gT7t6zrQYZKtjvXzSse98=;
+	b=EltYIREtSaY1OjEv3tpGGIo6NSL/y0tCGi64/2A69fz94Bcs6FwIu4MeegQsfTIe91c4
+	 abha/vF9Kt0gX/KUNIL6pik7DVhJ7tBgV18l4vkl7jRDDePySTrQbYr8UKDpzGwHkDgYM
+	 f0pHaa/vigMdLbCkcWoKPp9p0vnbKwe+MQsUxSFkKFopyV/5vXoC1qaxUijVRHNS1rOMc
+	 z+t23BLGN+zb3VTs4IkJkAOBifhiKQzqZ6DXd/LFhB7Srf0SePMgg1J+xHL2i/5ln13VD
+	 VPz0I/nAJG2n7JukKBp4/qKbvF7tOm2BW94VBvi4k/pywbisFvbNk5plbCMlKLGpltA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lwny9/zP";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWauaAEH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC93A606A334;
-	Mon, 21 Dec 2026 19:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA610606A681;
+	Mon, 21 Dec 2026 19:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lwny9/zP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924441F000D9;
-	Mon, 21 Dec 2026 19:32:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWauaAEH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7470C1F000D9;
+	Mon, 21 Dec 2026 19:33:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797881559;
-	bh=/EOICMYzNP6qq7KemqJzRyxe6FUySt5btm0kblBAGEU=;
+	s=k20260515; t=1797881597;
+	bh=iCeRIcmAg1JnTd5APA/3y1gT7t6zrQYZKtjvXzSse98=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lwny9/zPKGOpIwKVJyyZg4DvXsNGdx0CVgoi77SFzNCpFsBCEFt+1lZ6wrsinLFtf
-	 5L9FE8s2ZvuXPLLy5NFGsib9OSps6AAuK59JajfelVm3SXnmmI2nOOF7CQonz68r/E
-	 Z1ct67GYQtahL4nXImtoh8upp8XdWRH1NKlRPM3Wglklab3lY4nipDLoTeblpJP0tv
-	 MN2USkCuaVnn8RwAtGhntRYSxfQ5NNR/apOMhaLaAO9OotnxBcK/PwBCt3NgBFoyKL
-	 mKlAoeW/YnEZ0EinIcLhvmrEbrwsyEiUA66RQlyTaDKx9efmveAOggbuE3siN4/1gj
-	 QhhDWY1mq3DAg==
-Date: Mon, 21 Dec 2026 19:32:33 +0000
+	b=hWauaAEHHYPKAqgw9kUlkh6kUgbtAMH96bFqu42ouO2Zx9/qrGxxmOPP48uDzbSON
+	 S22fvgA/00iDy64Qm8ejDTqlVPOLCJzMqMp7CynhdguZYhDyYgBWXW0GH+7jXolPiY
+	 54HPviMIjCzKoyw8XH3XbpEWcsCTd2N5lnogPmmLlr1NrXoUHP61UG/R+z1hkPMcCA
+	 lPhUkxsAyIxZ0evI+f7cU5wocOwp7+9UKy1txHiHJYBAEzSZh5pYn8BCWGxhVLFmTQ
+	 qVxC5s0cYj4RaOslWwmhHer07niGl6gYgtRW3ndgnWnSCdeTWheuyG/e83ibeeHo78
+	 r5MgyxE3h7e5A==
+Date: Mon, 21 Dec 2026 19:33:12 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ryan Brue <ryanbrue.dev@gmail.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Jianhui Zhao <zhaojh329@gmail.com>,
-	Ryder Lee <ryder.lee@kernel.org>, Sam Shih <sam.shih@mediatek.com>,
-	Miles Chen <miles.chen@mediatek.com>,
-	"open list:MEDIATEK CLOCK DRIVERS" <linux-clk@vger.kernel.org>,
-	"moderated list:MEDIATEK CLOCK DRIVERS" <linux-mediatek@lists.infradead.org>,
-	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>,
-	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>,
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v2 18/18] dt-bindings: clock: Drop unused _NR macros from
- MediaTek headers
-Message-ID: <20261221-subsystem-quail-d5dfbd08e6ab@spud>
-References: <20261221134402.3672780-1-akkun11.open@gmail.com>
- <20261221134402.3672780-19-akkun11.open@gmail.com>
+To: jiangtianyou189@gmail.com
+Cc: bmasney+clk@redhat.com, s.nawrocki@samsung.com,
+	jbrunet+clk@baylibre.com, krzk@kernel.org, conor+dt@kernel.org,
+	sboyd@kernel.org, cw00.choi@samsung.com, robh@kernel.org,
+	peter.griffin@linaro.org, linux-samsung-soc@vger.kernel.org,
+	alim.akhtar@samsung.com, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH v4 3/4] dt-bindings: clock: exynos7: Add MCT, AUD UART
+ and SRAM clock IDs
+Message-ID: <20261221-frozen-stride-3ca005e3a8df@spud>
+References: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
+ <20261221-clk-exynos7-peric-mct-aud-v4-3-9de60e4c7917@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -76,26 +64,26 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iBMvZS0LNRVCWyij"
+	protocol="application/pgp-signature"; boundary="LT/DPKoem/zO3b+M"
 Content-Disposition: inline
-In-Reply-To: <20261221134402.3672780-19-akkun11.open@gmail.com>
+In-Reply-To: <20261221-clk-exynos7-peric-mct-aud-v4-3-9de60e4c7917@gmail.com>
 
---iBMvZS0LNRVCWyij
+--LT/DPKoem/zO3b+M
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
---iBMvZS0LNRVCWyij
+--LT/DPKoem/zO3b+M
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl+0QAKCRB4tDGHoIJi
-0hEyAP0ahv+gvwT29FiiS/7A0T3DThhmuRUYOvrpzjKDmSXYlwEA1DPqqcoRM9wh
-CtAsTPRGkP+073nGhl1BUarH15xsGwE=
-=Cq4R
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl++AAKCRB4tDGHoIJi
+0qDNAQCH/6xJSnNPJ8jOyoRUux6juU2MRcIBfngfV8tVM/dD4gEAtxqbEnOmYn3+
+fvcxj640XLp30Zbwq92yy9s01AmRXgE=
+=NCuI
 -----END PGP SIGNATURE-----
 
---iBMvZS0LNRVCWyij--
+--LT/DPKoem/zO3b+M--
