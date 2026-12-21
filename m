@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860691;
-	b=2LetQqh7JG/Y32ljGb36nsP/CVtPAqAyuxflZolPfHi+hfU1jtrhZgfW3ONkeE+tCVIY
-	 l23DFubGcVXTFA1Hd0Z6FY2jMP5EelM7RSyOTqSejgUR4VZ+VHnWokdRf854bsM3xxdaV
-	 /zonCW+2zaVFG4EfubhFRfV4r9eKnN/z4ssXZW4YMBIVcEkaIaFpRxKXrVWD1rOsXX+XA
-	 XdvSsUEPYYLv/uHtBO1IgyxJd1+aL9a0UlAssnAYp0mtIu4jdwIHzy5KJ5YtT1ISnVD59
-	 UeVdwFDSYxaiOC/sd0Bx4sU5DxYbd41WXBJHSiIgxOswS1uQoUriw9EInPlieh2sLEA==
+	t=1797860695;
+	b=27OVYMNyONVEeYuYcJRgcI5hKe1DO/YtUe2JzlEhuz8M6vdghaX/dEKmHqdJjEsucW2H
+	 R5QiGM2WFnst8U9YRC0F5CC4VlU6FohFTg07uRH1FsaSQAIZOXj24z73ElqSRIZIaR31C
+	 bF+jAjkvAFR7lHC47jN5arRuzKiiNRc3o11I4SuvvyTwaDsFdHF6IcWBwZUp2A6KGPRpb
+	 dLcFDSa42/sI4AtyGjhwB/MRhCOuaNjYnbHpo2QRgl3sWfWfhkcF9CYdjMBr6lFee+kPo
+	 oBQ8ob3oauc/WW9GSJ506Rz0V05no5DIvU9bd4pVDkoLK+i96nZJ9bnQWY5AgFKe29A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860695;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LFoVkc8lVAtqeFsAFAqLxcOIqYcRnt+Wv1F00Jm9W3E=;
-	b=0XeeqU5L9Uhr6NB/yuFTvoq7nkA7fH+ZJpP3/niEILiWJNtPsHmWRpd7e1GW4aqHU/Le
-	 CcgmmeVL+iAEJOKiJ92uoA+OXaz+w/HAB/vxV4p7E9SiOHXC4GbwKn3kwn38OcNRRbrcr
-	 HXDTskHJGW9S7u6s8EFrIHpuAYOsmRSzpBAJHcP+Wbve50n0RJX1D2gukEEI3dQZKAtUj
-	 76pfTmyBgWjcYxbAGe30TmqrktQfJ+Bw5WoARJ79a3pgRdbjUlpSGpw8UH0S1KXQZa+gB
-	 dOHX0sDuDS6xqLnF9ymB2oSTB+bTfcEthR0R7nFlF3gqY4C2uy93/Uo1UlpBZu3Q3QQ==
+	bh=cMt5r6LD7EBhjpeWj8OGKV0iHqcR2ky72/bNj9e6o7c=;
+	b=B1LUwsPUddou752u3s/Gq1xAmwzZoeQpXEKtDhUyrOOAqJqFhu+kkgnLNn/XndiuU7Y0
+	 5pQnWyFNXmGkaU1wuVC20/nK3L7Pg0LWzFd6ZUoKrltZrBSPREuk7ip2Hdpc5jn9w/7AJ
+	 rEQjqKI/v3TrubZbnsCqizNdDfsyDfxcQFszXxjjY3RypvLQMzUsL9KsGr4diZyn4yue9
+	 wOik3nS8xO4hU7BmoE1jVB4r2xv+IjA6e6Nq1ccmuTwXdSBWXsLXMAQLmAAKe/7Ip1SoQ
+	 5HLHdUYY6Akv6O/FNUyPEFlGxY4k6L4V084XpqltL8VzV2fVswqNpA6TzjUEW2ksztQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bwn2tqf;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGAUjw9J;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7EB606A33F
-	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 13:44:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE7EB606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01063606A338
+	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 13:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01063606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bwn2tqf
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38ac0618b8fso1589144eec.1
-        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 05:44:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGAUjw9J
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so13027781eec.1
+        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 05:44:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797860690; x=1798465490; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797860694; x=1798465494; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LFoVkc8lVAtqeFsAFAqLxcOIqYcRnt+Wv1F00Jm9W3E=;
-        b=0bwn2tqf9MMSHc3pyO2GtNMsAz2OwbcCPjKVJPhP2XJveukLUZGtzmzWTYVTl9uShS
-         jgCkoAlsxu6nhr2nKEVGmV3vmGjFQziLeZOI6jMkx+N9MQOTl1vva7xM5fpiLqXE8wU2
-         henTCgHF44izgx/vHJGjdBT+ybASY0Yso7/yolihJUvx65v/Ddyg7k2UniI9GELWu3u4
-         7pvnzvdhjgFG6GcloL5x9/MuuIdgO8LjIFYvtfScL3XyBlK8I9F/qphnyCrJhyJ3m3Da
-         ANz+t0xUX9jhhUPaJo0ZugKMba/xPCEr7NfKbH9P9ol45HsFoVTOb+gSeHtbAhxKLk+W
-         9Zow==
+        bh=cMt5r6LD7EBhjpeWj8OGKV0iHqcR2ky72/bNj9e6o7c=;
+        b=iGAUjw9JF1YKWJ0oy+Vj4q9bb7MkVm5Hi/lU0t0seyRaKFWWafWcHlL3r+NU5HR9Lq
+         b2cBhvZ5NqFIwqVdpQr3u3RwUbm8OHkjB0vciiePNZAaDiRZf2ZpgBELqFQEiPdfxUM3
+         D+RyZVMWk7h4y/quK6igIjKIj50MuHtZD5V0wlYQY+oTlh0ioHC7nuWORjzUr/FNkucf
+         yMYqsomqseI+ur/RsCuRJL6bbova0O6288V68ZVc6rFSRuO4NHZEN1pmiZPLbG0FcoJp
+         HXCQsdMZmbVoLPYGg6mAfED37UxKcK82fwCd2v8KSZm77QZcwPVY7KbuIAGZsFVAWp7L
+         Qvyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860690; x=1798465490;
+        d=1e100.net; s=20260707; t=1797860694; x=1798465494;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LFoVkc8lVAtqeFsAFAqLxcOIqYcRnt+Wv1F00Jm9W3E=;
-        b=i32SqEitLRkfAChixzs7XvS7HtLA4VPB7fAJjgSoZerovWTtqfSm+r4ISozWJMj8DH
-         bYsd2+sM7JIzkKY2T1RO61SCH3MXX+7oDY1PpE5Z2wtMnT+9hAsCSxyK3O91CHZwHjja
-         Dt/3TdCoJZcmyx+9srXueRAK+AIfo5uqJx+yFYwZKNNc8cBkMbQNkYS4cFJxVZSi+cOz
-         HsPbHZnv5afCZx/XqG/4q+Q1Ta1oEO1KQHARNSnE0nIZGHSp31cSkjb1XYgfdpb3rO97
-         eTSztuzZFekLi8hdA0Keu+pcUh/lw8yBe5gPopuExNc714+wYcYgopwiQAVLHAjk8V/s
-         ++tw==
-X-Forwarded-Encrypted: i=1; AL+hErFbEUuNyYF1zmF4Ia4nCz8zJ6KPmwk5MCDQeB9zUBCEkkLArLeda2/WBAl+Ueq9D9bwcP6bxg/IwFU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3r+Vo7BW/oMQeerIV5IhnS0P+XNGS96YiOGBnup548iKI61YG
-	Wlwk4U/KqWYD/n9SvPZXhCgl1G/dCMGu4wDe/hQ3iadFfL0ZCPNhGPX4
-X-Gm-Gg: AZFdTZfyG3I5aYy/xzhZpd+gDRcMrHF8l+5R9qAc/NcliBP/Sv5zSKQDcL/3Gvq2xgP
-	uGj4Ez9wUJtAp/RPwv85TMzI1H5umtcmeOScAK+QA10c9n5OpstcyMBps+VeWjF1IXo/KWlsh5S
-	3b3K0VgR0Dz3DAycbd27hjG0Kz83ORB7LUA/RcjQxK4Ij4g1ZKLjZjZBccNXJvgChnsBfm4eYAu
-	ZEe0MkUUf49lhsrCTXOL2z6g2lCRZzGbLawvpZ4piyIe8b8VubLF4VumrvSzjl+caicPf/BHiB/
-	GQUG1Q0LsrzZG9XSHdo43zwhqelWjBYWAWo91v43POq0b8+hKqytQgEn+AKm00mpJEHqJQ/EmzZ
-	ftTTm4ZJUdrlgz5Mk10cZgDmyClgJxQVzxMZAQGmig2FKClSD/kvCNg/oSn5nu3zaxNAuZFRT7u
-	/j9NEzj9DI9DfJ71eUQiqu6Hl0QSQnZ0zV06Bnw+byG2qroU/4sbIsJ6EOMjmsVAN/+hollFONL
-	6PnKLKk6FNABWNW7d8omkDAtTyUsoqwytfkDQ9uyz77XleRh7UVc+dV/tjdkhW28m47bRwbVpuI
-	sXfnYkzU5iyt31qjv6gYAUe6X7c/NvOrY+8nd73fVdFcydFLYKv0HECqFClMYjd+
-X-Received: by 2002:a05:7300:d0b:b0:38a:7078:1c21 with SMTP id 5a478bee46e88-38a9d0406f5mr11015149eec.20.1797860689669;
-        Mon, 21 Dec 2026 05:44:49 -0800 (PST)
+        bh=cMt5r6LD7EBhjpeWj8OGKV0iHqcR2ky72/bNj9e6o7c=;
+        b=g269SS9txb2FrsanEKRDgICLo9wjaaQEEv2c/jl44q09t8pWIV+f/RpQrYwx+0B7CS
+         bdFJAVAc8WF+rw4rLia5juGXJPtopQqrEe4wfdsyLDy5S4z/MbLzmVOnrbwdpQEjGuWi
+         AyQ8aCMdqtYCbcX16x+3EG51LZVOs7lLSED64dJ1J5MPTABN0adYVf4QXDQI6UnkvNaS
+         GhVUu6fMBiaW7lVPcBhRvsJEo4QTI9bpHCyvpj9pinw9MvXL5jRcY+RIQSHBwPnaiJFI
+         eHM9mCH75bhppvbLm73HgHcVWWkpP0rdRbKdtLWg6IRvk+Cb45pIH4WxEteSJIuQsXwh
+         Z+iQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWIaQBYJNGZswjRL+1QESnjLqQljFMcb1lIM0eYITztFLQwL7QhvyySETDXjKAEy6oJ5ARrZR8pIU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOjqaVbOVlDRC0po7DKZoo8R6Kk01oHMqCh2CD1RhkkSigOmw0
+	sSvW/wuS0YXAi5C4OOYqpIOVyWWYp6jZRO52QhM2XwjhAlL2+ZPWdBxQ
+X-Gm-Gg: AZFdTZcMAaZgMbgtqqthx9zOFnZrMSZv7xJSrsWIUQxdemXfYBGKTkAFH00+lNYak1k
+	RdqiRRNCC258JmoEmFz59dIyJQ6gfLiWcmXMp1J6BBsOKGESYdlfr6zy2GKivrwQ3LpyaprLQHH
+	CNllPuOyCJ6hwkEGd3krb4XiPsRcn9MWgAErvGOps7lNyA2+MzSKHkl7Vx2aLeZq7SBtsyByKFR
+	WcTXAhOli+V3rnSKT4GELa0QGYoJ9PG0nFKujYS3dH9lXwXjlD3OdlNoC5DLnOceF0gDUBOc2Du
+	cm95DWBSXJwGKkefnTyyehQp6jwicqRtU58XQ4chMVzNgPorIPiQl80lUH7MZ1mLbNnl/GDc3H3
+	S1uLlByzVy9wOP6fWubA7LyXt/Y0lA5y5U/TDrFXIt4jPeiIuEx92H4eWbz/OXac3ZNDbxvHOJ1
+	QUf2assRWk96qHVqw0KqBTu7zdQ1hTTKYiVwz06FMlSJDX08zoaEQ7JzkLqcHFmmGYSbSm4s0MJ
+	425SYl7pLOvKgWbx4tCD4rAGNOHQx0fAeuedA1XFbdimSeptdqndzn0qTvE5qLtagmvVQ0dS4CB
+	ntYxmiaCeGXqy44geAESjxxQB39WrPt/gMStWC7Aege3d/uoPXu9ZEP8SOUWqKM=
+X-Received: by 2002:a05:7301:1f10:b0:387:6345:48b0 with SMTP id 5a478bee46e88-38a9a0dbeb0mr9627600eec.31.1797860694049;
+        Mon, 21 Dec 2026 05:44:54 -0800 (PST)
 Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b00:a18::2ff:51])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm25041143eec.1.2026.12.21.05.44.46
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm25041143eec.1.2026.12.21.05.44.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:44:49 -0800 (PST)
+        Mon, 21 Dec 2026 05:44:53 -0800 (PST)
 From: Akari Tsuyukusa <akkun11.open@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -100,9 +100,9 @@ Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
 	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
 	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
 	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
-Subject: [PATCH v2 07/18] clk: mediatek: mt7981: Keep mux parent arrays alive
-Date: Mon, 21 Dec 2026 22:43:51 +0900
-Message-ID: <20261221134402.3672780-8-akkun11.open@gmail.com>
+Subject: [PATCH v2 08/18] clk: mediatek: mt7986: Keep mux parent arrays alive
+Date: Mon, 21 Dec 2026 22:43:52 +0900
+Message-ID: <20261221134402.3672780-9-akkun11.open@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221134402.3672780-1-akkun11.open@gmail.com>
 References: <20261221134402.3672780-1-akkun11.open@gmail.com>
@@ -122,262 +122,232 @@ marked __initconst. Although CCF copies the names during clock
 registration, the descriptors are retained and may be used again if the
 provider is probed after init memory is freed.
 
-Keep the parent-name arrays in permanent memory to avoid
-dereferencing freed init memory on a subsequent probe.
+Keep the parent-name arrays in permanent memory to avoid dereferencing
+freed init memory on a subsequent probe.
 
-Fixes: 813c3b53b55b ("clk: mediatek: add MT7981 clock support")
+Fixes: ec97d23c8e22 ("clk: mediatek: add mt7986 clock support")
 Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
 ---
- drivers/clk/mediatek/clk-mt7981-infracfg.c | 15 +++---
- drivers/clk/mediatek/clk-mt7981-topckgen.c | 58 +++++++++++-----------
- 2 files changed, 35 insertions(+), 38 deletions(-)
+ drivers/clk/mediatek/clk-mt7986-infracfg.c |  10 +-
+ drivers/clk/mediatek/clk-mt7986-topckgen.c | 124 ++++++++++++---------
+ 2 files changed, 74 insertions(+), 60 deletions(-)
 
-diff --git a/drivers/clk/mediatek/clk-mt7981-infracfg.c b/drivers/clk/mediatek/clk-mt7981-infracfg.c
-index 68a102d21380..ca7efd412539 100644
---- a/drivers/clk/mediatek/clk-mt7981-infracfg.c
-+++ b/drivers/clk/mediatek/clk-mt7981-infracfg.c
-@@ -22,22 +22,19 @@ static const struct mtk_fixed_factor infra_divs[] = {
- 	FACTOR(CLK_INFRA_66M_MCK, "infra_66m_mck", "sysaxi_sel", 1, 2),
+diff --git a/drivers/clk/mediatek/clk-mt7986-infracfg.c b/drivers/clk/mediatek/clk-mt7986-infracfg.c
+index 8e479ca6be7e..b56c288adb4a 100644
+--- a/drivers/clk/mediatek/clk-mt7986-infracfg.c
++++ b/drivers/clk/mediatek/clk-mt7986-infracfg.c
+@@ -20,17 +20,15 @@ static const struct mtk_fixed_factor infra_divs[] = {
+ 	FACTOR(CLK_INFRA_SYSAXI_D2, "infra_sysaxi_d2", "sysaxi_sel", 1, 2),
  };
  
 -static const char *const infra_uart_parent[] __initconst = { "csw_f26m_sel",
--								"uart_sel" };
+-							     "uart_sel" };
 +static const char *const infra_uart_parent[] = { "csw_f26m_sel", "uart_sel" };
  
--static const char *const infra_spi0_parents[] __initconst = { "i2c_sel",
--							      "spi_sel" };
-+static const char *const infra_spi0_parents[] = { "i2c_sel", "spi_sel" };
- 
--static const char *const infra_spi1_parents[] __initconst = { "i2c_sel",
--							      "spim_mst_sel" };
-+static const char *const infra_spi1_parents[] = { "i2c_sel", "spim_mst_sel" };
- 
--static const char *const infra_pwm1_parents[] __initconst = { "pwm_sel" };
-+static const char *const infra_pwm1_parents[] = { "pwm_sel" };
+-static const char *const infra_spi_parents[] __initconst = { "i2c_sel",
+-							     "spi_sel" };
++static const char *const infra_spi_parents[] = { "i2c_sel", "spi_sel" };
  
 -static const char *const infra_pwm_bsel_parents[] __initconst = {
 +static const char *const infra_pwm_bsel_parents[] = {
- 	"cb_rtc_32p7k", "csw_f26m_sel", "infra_66m_mck", "pwm_sel"
+ 	"top_rtc_32p7k", "csw_f26m_sel", "infra_sysaxi_d2", "pwm_sel"
  };
  
 -static const char *const infra_pcie_parents[] __initconst = {
 +static const char *const infra_pcie_parents[] = {
- 	"cb_rtc_32p7k", "csw_f26m_sel", "cb_cksq_40m", "pextp_tl_ck_sel"
+ 	"top_rtc_32p7k", "csw_f26m_sel", "top_xtal", "pextp_tl_ck_sel"
  };
  
-diff --git a/drivers/clk/mediatek/clk-mt7981-topckgen.c b/drivers/clk/mediatek/clk-mt7981-topckgen.c
-index 8df0dcfe30c6..4e9368861330 100644
---- a/drivers/clk/mediatek/clk-mt7981-topckgen.c
-+++ b/drivers/clk/mediatek/clk-mt7981-topckgen.c
-@@ -97,7 +97,7 @@ static const struct mtk_fixed_factor top_divs[] = {
- 	FACTOR(CLK_TOP_USB_FRMCNT, "usb_frmcnt", "usb_frmcnt_sel", 1, 1),
+diff --git a/drivers/clk/mediatek/clk-mt7986-topckgen.c b/drivers/clk/mediatek/clk-mt7986-topckgen.c
+index 1489fc58bfdf..5e0eca5c1e22 100644
+--- a/drivers/clk/mediatek/clk-mt7986-topckgen.c
++++ b/drivers/clk/mediatek/clk-mt7986-topckgen.c
+@@ -57,115 +57,131 @@ static const struct mtk_fixed_factor top_divs[] = {
+ 	       10),
  };
  
--static const char * const nfi1x_parents[] __initconst = {
-+static const char * const nfi1x_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_mm_d4",
- 	"net1_d8_d2",
-@@ -108,7 +108,7 @@ static const char * const nfi1x_parents[] __initconst = {
- 	"cb_m_d8"
+-static const char *const nfi1x_parents[] __initconst = { "top_xtal",
+-							 "top_mmpll_d8",
+-							 "top_net1pll_d8_d2",
+-							 "top_net2pll_d3_d2",
+-							 "top_mpll_d4",
+-							 "top_mmpll_d8_d2",
+-							 "top_wedmcupll_d5_d2",
+-							 "top_mpll_d8" };
+-
+-static const char *const spinfi_parents[] __initconst = {
++static const char *const nfi1x_parents[] = {
++	"top_xtal",
++	"top_mmpll_d8",
++	"top_net1pll_d8_d2",
++	"top_net2pll_d3_d2",
++	"top_mpll_d4",
++	"top_mmpll_d8_d2",
++	"top_wedmcupll_d5_d2",
++	"top_mpll_d8"
++};
++
++static const char *const spinfi_parents[] = {
+ 	"top_xtal_d2",     "top_xtal",	"top_net1pll_d5_d4",
+ 	"top_mpll_d4",     "top_mmpll_d8_d2", "top_wedmcupll_d5_d2",
+ 	"top_mmpll_d3_d8", "top_mpll_d8"
  };
  
--static const char * const spinfi_parents[] __initconst = {
-+static const char * const spinfi_parents[] = {
- 	"cksq_40m_d2",
- 	"cb_cksq_40m",
- 	"net1_d5_d4",
-@@ -119,7 +119,7 @@ static const char * const spinfi_parents[] __initconst = {
- 	"cb_m_d8"
+-static const char *const spi_parents[] __initconst = {
++static const char *const spi_parents[] = {
+ 	"top_xtal",	  "top_mpll_d2",	"top_mmpll_d8",
+ 	"top_net1pll_d8_d2", "top_net2pll_d3_d2",  "top_net1pll_d5_d4",
+ 	"top_mpll_d4",       "top_wedmcupll_d5_d2"
  };
  
--static const char * const spi_parents[] __initconst = {
-+static const char * const spi_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_m_d2",
- 	"cb_mm_d4",
-@@ -130,13 +130,13 @@ static const char * const spi_parents[] __initconst = {
- 	"net1_d8_d4"
+-static const char *const uart_parents[] __initconst = { "top_xtal",
+-							"top_mpll_d8",
+-							"top_mpll_d8_d2" };
++static const char *const uart_parents[] = {
++	"top_xtal", "top_mpll_d8", "top_mpll_d8_d2"
++};
+ 
+-static const char *const pwm_parents[] __initconst = {
++static const char *const pwm_parents[] = {
+ 	"top_xtal", "top_net1pll_d8_d2", "top_net1pll_d5_d4", "top_mpll_d4"
  };
  
--static const char * const uart_parents[] __initconst = {
-+static const char * const uart_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_m_d8",
- 	"m_d8_d2"
+-static const char *const i2c_parents[] __initconst = {
++static const char *const i2c_parents[] = {
+ 	"top_xtal", "top_net1pll_d5_d4", "top_mpll_d4", "top_net1pll_d8_d4"
  };
  
--static const char * const pwm_parents[] __initconst = {
-+static const char * const pwm_parents[] = {
- 	"cb_cksq_40m",
- 	"net1_d8_d2",
- 	"net1_d5_d4",
-@@ -145,21 +145,21 @@ static const char * const pwm_parents[] __initconst = {
- 	"cb_rtc_32k"
+-static const char *const pextp_tl_ck_parents[] __initconst = {
++static const char *const pextp_tl_ck_parents[] = {
+ 	"top_xtal", "top_net1pll_d5_d4", "top_net2pll_d4_d2", "top_rtc_32k"
  };
  
--static const char * const i2c_parents[] __initconst = {
-+static const char * const i2c_parents[] = {
- 	"cb_cksq_40m",
- 	"net1_d5_d4",
- 	"cb_m_d4",
- 	"net1_d8_d4"
+-static const char *const emmc_250m_parents[] __initconst = {
++static const char *const emmc_250m_parents[] = {
+ 	"top_xtal", "top_net1pll_d5_d2"
  };
  
--static const char * const pextp_tl_ck_parents[] __initconst = {
-+static const char * const pextp_tl_ck_parents[] = {
- 	"cb_cksq_40m",
- 	"net1_d5_d4",
- 	"cb_m_d4",
- 	"cb_rtc_32k"
+-static const char *const emmc_416m_parents[] __initconst = { "top_xtal",
+-							     "mpll" };
++static const char *const emmc_416m_parents[] = {
++	"top_xtal", "mpll"
++};
+ 
+-static const char *const f_26m_adc_parents[] __initconst = { "top_xtal",
+-							     "top_mpll_d8_d2" };
++static const char *const f_26m_adc_parents[] = {
++	"top_xtal", "top_mpll_d8_d2"
++};
+ 
+-static const char *const dramc_md32_parents[] __initconst = { "top_xtal",
+-							      "top_mpll_d2" };
++static const char *const dramc_md32_parents[] = {
++	"top_xtal", "top_mpll_d2"
++};
+ 
+-static const char *const sysaxi_parents[] __initconst = { "top_xtal",
+-							  "top_net1pll_d8_d2",
+-							  "top_net2pll_d4" };
++static const char *const sysaxi_parents[] = {
++	"top_xtal", "top_net1pll_d8_d2", "top_net2pll_d4"
++};
+ 
+-static const char *const sysapb_parents[] __initconst = { "top_xtal",
+-							  "top_mpll_d3_d2",
+-							  "top_net2pll_d4_d2" };
++static const char *const sysapb_parents[] = {
++	"top_xtal", "top_mpll_d3_d2", "top_net2pll_d4_d2"
++};
+ 
+-static const char *const arm_db_main_parents[] __initconst = {
++static const char *const arm_db_main_parents[] = {
+ 	"top_xtal", "top_net2pll_d3_d2"
  };
  
--static const char * const emmc_208m_parents[] __initconst = {
-+static const char * const emmc_208m_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_m_d2",
- 	"cb_net2_d4",
-@@ -169,55 +169,55 @@ static const char * const emmc_208m_parents[] __initconst = {
- 	"cb_mm_d6"
+-static const char *const arm_db_jtsel_parents[] __initconst = { "top_jtag",
+-								"top_xtal" };
++static const char *const arm_db_jtsel_parents[] = {
++	"top_jtag", "top_xtal"
++};
+ 
+-static const char *const netsys_parents[] __initconst = { "top_xtal",
+-							  "top_mmpll_d4" };
++static const char *const netsys_parents[] = {
++	"top_xtal", "top_mmpll_d4"
++};
+ 
+-static const char *const netsys_500m_parents[] __initconst = {
++static const char *const netsys_500m_parents[] = {
+ 	"top_xtal", "top_net1pll_d5"
  };
  
--static const char * const emmc_400m_parents[] __initconst = {
-+static const char * const emmc_400m_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_net2_d2",
- 	"cb_mm_d2",
- 	"cb_net2_d4"
+-static const char *const netsys_mcu_parents[] __initconst = {
++static const char *const netsys_mcu_parents[] = {
+ 	"top_xtal", "wedmcupll", "top_mmpll_d2", "top_net1pll_d4",
+ 	"top_net1pll_d5"
  };
  
--static const char * const csw_f26m_parents[] __initconst = {
-+static const char * const csw_f26m_parents[] = {
- 	"cksq_40m_d2",
- 	"m_d8_d2"
+-static const char *const netsys_2x_parents[] __initconst = {
++static const char *const netsys_2x_parents[] = {
+ 	"top_xtal", "net2pll", "wedmcupll", "top_mmpll_d2"
  };
  
--static const char * const dramc_md32_parents[] __initconst = {
-+static const char * const dramc_md32_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_m_d2",
- 	"cb_wedmcu_208m"
+-static const char *const sgm_325m_parents[] __initconst = { "top_xtal",
+-							    "sgmpll" };
++static const char *const sgm_325m_parents[] = {
++	"top_xtal",
++	"sgmpll"
++};
+ 
+-static const char *const sgm_reg_parents[] __initconst = {
++static const char *const sgm_reg_parents[] = {
+ 	"top_xtal", "top_net1pll_d8_d4"
  };
  
--static const char * const sysaxi_parents[] __initconst = {
-+static const char * const sysaxi_parents[] = {
- 	"cb_cksq_40m",
- 	"net1_d8_d2"
+-static const char *const a1sys_parents[] __initconst = { "top_xtal",
+-							 "top_apll2_d4" };
++static const char *const a1sys_parents[] = {
++	"top_xtal",
++	"top_apll2_d4"
++};
+ 
+-static const char *const conn_mcusys_parents[] __initconst = { "top_xtal",
+-							       "top_mmpll_d2" };
++static const char *const conn_mcusys_parents[] = {
++	"top_xtal",
++	"top_mmpll_d2"
++};
+ 
+-static const char *const eip_b_parents[] __initconst = { "top_xtal",
+-							 "net2pll" };
++static const char *const eip_b_parents[] = {
++	"top_xtal",
++	"net2pll"
++};
+ 
+-static const char *const aud_l_parents[] __initconst = { "top_xtal", "apll2",
+-							 "top_mpll_d8_d2" };
++static const char *const aud_l_parents[] = {
++	"top_xtal", "apll2", "top_mpll_d8_d2"
++};
+ 
+-static const char *const a_tuner_parents[] __initconst = { "top_xtal",
+-							   "top_apll2_d4",
+-							   "top_mpll_d8_d2" };
++static const char *const a_tuner_parents[] = {
++	"top_xtal", "top_apll2_d4", "top_mpll_d8_d2"
++};
+ 
+-static const char *const u2u3_sys_parents[] __initconst = {
++static const char *const u2u3_sys_parents[] = {
+ 	"top_xtal", "top_net1pll_d5_d4"
  };
  
--static const char * const sysapb_parents[] __initconst = {
-+static const char * const sysapb_parents[] = {
- 	"cb_cksq_40m",
- 	"m_d3_d2"
+-static const char *const da_u2_refsel_parents[] __initconst = {
++static const char *const da_u2_refsel_parents[] = {
+ 	"top_xtal", "top_mmpll_u2phy"
  };
  
--static const char * const arm_db_main_parents[] __initconst = {
-+static const char * const arm_db_main_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_net2_d6"
- };
- 
--static const char * const ap2cnn_host_parents[] __initconst = {
-+static const char * const ap2cnn_host_parents[] = {
- 	"cb_cksq_40m",
- 	"net1_d8_d4"
- };
- 
--static const char * const netsys_parents[] __initconst = {
-+static const char * const netsys_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_mm_d2"
- };
- 
--static const char * const netsys_500m_parents[] __initconst = {
-+static const char * const netsys_500m_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_net1_d5"
- };
- 
--static const char * const netsys_mcu_parents[] __initconst = {
-+static const char * const netsys_mcu_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_mm_720m",
- 	"cb_net1_d4",
-@@ -225,23 +225,23 @@ static const char * const netsys_mcu_parents[] __initconst = {
- 	"cb_m_416m"
- };
- 
--static const char * const netsys_2x_parents[] __initconst = {
-+static const char * const netsys_2x_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_net2_800m",
- 	"cb_mm_720m"
- };
- 
--static const char * const sgm_325m_parents[] __initconst = {
-+static const char * const sgm_325m_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_sgm_325m"
- };
- 
--static const char * const sgm_reg_parents[] __initconst = {
-+static const char * const sgm_reg_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_net2_d4"
- };
- 
--static const char * const eip97b_parents[] __initconst = {
-+static const char * const eip97b_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_net1_d5",
- 	"cb_m_416m",
-@@ -249,39 +249,39 @@ static const char * const eip97b_parents[] __initconst = {
- 	"net1_d5_d2"
- };
- 
--static const char * const aud_parents[] __initconst = {
-+static const char * const aud_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_apll2_196m"
- };
- 
--static const char * const a1sys_parents[] __initconst = {
-+static const char * const a1sys_parents[] = {
- 	"cb_cksq_40m",
- 	"apll2_d4"
- };
- 
--static const char * const aud_l_parents[] __initconst = {
-+static const char * const aud_l_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_apll2_196m",
- 	"m_d8_d2"
- };
- 
--static const char * const a_tuner_parents[] __initconst = {
-+static const char * const a_tuner_parents[] = {
- 	"cb_cksq_40m",
- 	"apll2_d4",
- 	"m_d8_d2"
- };
- 
--static const char * const u2u3_parents[] __initconst = {
-+static const char * const u2u3_parents[] = {
- 	"cb_cksq_40m",
- 	"m_d8_d2"
- };
- 
--static const char * const u2u3_sys_parents[] __initconst = {
-+static const char * const u2u3_sys_parents[] = {
- 	"cb_cksq_40m",
- 	"net1_d5_d4"
- };
- 
--static const char * const usb_frmcnt_parents[] __initconst = {
-+static const char * const usb_frmcnt_parents[] = {
- 	"cb_cksq_40m",
- 	"cb_mm_d3_d5"
- };
 -- 
 2.56.1
 
