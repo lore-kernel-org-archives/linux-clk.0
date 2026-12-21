@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797862775;
-	b=od0F8VyGhWfQeXlqgMjqn6aR4aIu/b9jQ0Ze05z08I3KIYaFagiWdVgOITVEK1+f60Ge
-	 KjcWLMvbnm49AiuENSuQrD/U9tZK4clOrJr2vycqiyFau3w3RMDYZS7dZ8IMZeN4KOJiy
-	 y/ROPtYS2mVR6G2l3UucWT7O6zqp5Y5PPG//gRY9XrFEg1KzE93YmqxW9kLWk/WRAoiQ5
-	 3FZ5gYYopFtCb97qlA9VohYegbS3RFPQhCSw+MwGjLPUdJ8ICFv11sB8S2gF3c/6UBEwz
-	 X+kW7HsXBLPWJz/7K+Pr3ii3b8so4msl/AmbrPINzlXzLe5TOTH+N73a5RHCAnQRoyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862775;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x+x/tW1QneJ5O2790w8Yh7KeHfZKMpUQPaZtc5zcmVE=;
-	b=3kRseYf/yDUn3vTB+IGP6XesQ0guZv48CGSTnsawhitZYyEnNTw1/FzYyfMSMd+0QFxh
-	 m7ig7K63+rDXRSaJ0wJKzg6KtLWceE6+NqeXiP1Qru1DcbVKeb8xeolxvRbb2v6HVazSq
-	 eApIDCiU1pDt+7i/WpIuUQ64pfZKLcMWuionNWstG1Hw0O5Qw38PUhXc3K9o+ylPcP91U
-	 m0kLvRWMSddcwH7Fo8Y9hipIJ9LYE/mixHCBFeQ6+hj4KvS7yjhJPh4/9BOkYjZ8TAZzM
-	 ENthYgE6wsjKHgqwHY9MEViobPOCoXwQ1iSUahDPYEmXNY8ckDmXPjje3A94tIMBhhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tssue6EM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797874626;
+	b=nuQGaZaszUTh96qWciEs1PBaQhgIzSPHjuoYUqo2S/POlhK8CZiNvmBTg/aDfK7UlPxc
+	 Yfil9XfLqQgPrdNpVUk1qkhatVB24Y4KpLvYRzGXetEBAh55LzSVqblzjVAckPfcCHhtK
+	 MAdMEfitETSbDLAwaqclFTymnE9VKCy4g2bXxhgAVnxRZ6mrfULJKNgJyq4Om6aDbeYyq
+	 3XtIuGDmF297thoOn+pauosAVNG8t+axhGnC2i0FTlclwCp8d4c3FhvkTxcUcFJSeNzC/
+	 1XznCXgHYZ6LLMLqRlnkFPfVxYFX+uAQrKjmrYQ3lX7TV/+aDZq3uJKVH1MUny28PSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874626;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
+	b=ZqHVsw78Y8JCeVZcClUHd30V47EyMQdnPyt8qFOWplRMvwWBVCekAyanNDPkCjFVkQg5
+	 KOZ26AinvK5PpfCqugaO+F2+wrrnlABxuVts8GY6WcqVEET2y+N4vRQXRkcvHo+FDjTuU
+	 e0WR6I7K155GX8zHhF7R77N4ZCqiDVQHY9BvWGt2U9vmomdySzyIFLIMas06Pl8nqOIEu
+	 l7rYnLD9SV5SiPqdmXIvoxJbzuWrpa8kRk4FhaXV9eYqr8M2c/POi30E2+ChD0oYrpW0G
+	 YvrjOuQbeAYEkWvNVqi3xMrEYg/rfAaTLNno3KjXzQ/bcxjA1JQg1xzzHoYjlQ8ZRlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B7D4606A338;
-	Mon, 21 Dec 2026 14:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A0A606F9DE;
+	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tssue6EM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797862775;
-	b=IftaZEwRwfeuIZAf1wqGW0K4jOVH2Rl1BIBjWvCOIpqQfCU+Ea4p9ajdD+jkhOA5MHhv
-	 hEE2OMqZeSP+RMA1pHgOOzwDIqwqwT8l8WNP1zRFOkW6Ge05JtWR6lyIsSEecULQHHx/T
-	 pr5YUVZmSxWn7YlRwuB1n1wf3UFz9PfjgfaUUI7H3/+NmUxdIST1Mi/R9Z3bOGadVzrjE
-	 F/eXppNYIiTepXJW8OB7mAAXCYLs/6vmIUifJv4stM1uFm1VUu7IEYUOyw/mH8STnwrlm
-	 0qTZzFBjhzcTCiazeHf1Yyge2ZFQS8s0YgqC+PEEGfVTcHf91AeUAusPNUS1a5Pn6PA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797862775;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x+x/tW1QneJ5O2790w8Yh7KeHfZKMpUQPaZtc5zcmVE=;
-	b=jon2Qd9Iy8dD3Y91SH7ZxCMhiJXC0etfb+pUzeoDssxJo3tARNoBGH3WDhpVsntptPNa
-	 OSRaZRIpNCssfvjfKbGijUUvvwRFCVCm1cq6Rp392uhUliimiNGzYUay+8CBd+KYJwx7+
-	 LNKMYW+YlRbqVPfJxxJfEn1CuOhsPxrsj/HU9yK5xiW6QNSz1sS6Au6olFAeckKuwWXJE
-	 sMmxBQiMYD4FwMfxaHIzH1qi1NuT88gqUNnMye52lzZWakxCRzykS2yRPcrSIJOBXf9Ec
-	 4x935bSP+Wb6GLDmSA1uePmn+J+um5S6TT0xX4BjKX4NwLC/+0g31xypV089vXbVmLg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E90071F000D9;
-	Mon, 21 Dec 2026 14:19:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908BE1F000DE;
+	Mon, 21 Dec 2026 17:37:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862775;
-	bh=x+x/tW1QneJ5O2790w8Yh7KeHfZKMpUQPaZtc5zcmVE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Tssue6EMZVUU1z7iWgIPd1TCusBXUerF0HbVTKzJmnMHHyz2grLonrQyDjEhsb8Ie
-	 4GNtRkRUj4p3IMavj5dqvv1Sept4rK/lBIA+M1o6rBTP8A8zrPhaY9ZlRfepALn/Lp
-	 P/ldEiGRY2QzFv6dAs/F1WY+UMW0cTzlACWbAp8oLcuQg2dF4+dHs6sYEpTjktnG+k
-	 wMvPeGQ7+LFzD+k5pssn8VM8KmiZew3RKaTmhjV5zsBrsFtWKb1tqTQAhpgcdF0p4J
-	 v3ha6t1e3nK55Ya3SVbuNJVsQOMZEO1cWR8EH9dQ2jUxNlwJe6XtcRF2AgD16gw+Tu
-	 /BzSwinGGSuCQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 78638562E4;
-	Mon, 21 Dec 2026 14:19:34 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Mon, 21 Dec 2026 15:19:35 +0100
-Subject: [PATCH] clk: qcom: mmcc-msm8974: Parent mmss_s0_axi_clk to
- mmss_mmssnoc_axi_clk
+	s=k20260515; t=1797874626;
+	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YWcwR2d9dehx57rJYhmufXKhlfbX1GJVLBMIADYyn/HmHi7Th4Ys6W/6ajbldfvHC
+	 h1tPrLyb3erWRkyLcuuQEccnKuyZQCOwRPLXCzaTND+GKaC5s0MslROP7zW/tUNYIT
+	 P9/enK+8BQMMfUbofKzsLlDg5Y7B+z/CY1o9iVpakhRJe1k7PREaTkucyZJrdxDUcn
+	 DxlfCPFGb4A0wfMQIiYyNefdilcLaS2xXkW+Ug4tFEf3JEU7bhFQ3kZ8DJDNRxYDVH
+	 VHpIXHz17GKze337YQfVyHGr+PnG66aW37O15etrHnanrf/W18oP2KQLA2DzDEOrzd
+	 G9TKL4FyZVmbA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Erikas Bitovtas <xerikasxx@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Andr=C3=A9=20Apitzsch?= <git@apitzsch.eu>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	agross@kernel.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] clk: qcom: gcc-msm8939: mark Venus core GDSCs as hardware controlled
+Date: Mon, 21 Dec 2026 12:01:26 -0500
+Message-ID: <20261221171316.1184659-771-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,75 +70,370 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-mmssnoc-s0-axi-v1-1-60d7b7c6b508@atlr-engineering.com>
-X-B4-Tracking: v=1; b=H4sIAHY1KWsC/yWN2wqDMBBEf0X2uQu5YCz9ldKHJG7rFowla0tA/
- Pcm+niGmTMbCGUmgVu3QaYfCy+pgr50ECefXoQ8VgajjNPGaJxnkbREFIW+MDozOjso2/d2gDr
- 6ZHpyOYT3x8nyDW+Ka7O0RvBCGLJPcWrRgYnKiueFvsK+/wErEF20lwAAAA==
-X-Change-ID: 20261221-mmssnoc-s0-axi-62d637035537
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Alexandre Rapaille <arapaille@atlr-engineering.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797862774; l=1521;
- i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=dtixFd4a/uQsKoqUBb3RAp4jxSYdfWHeRFyaX1c3jws=;
- b=ya3b0t2bmr+JXT6kXj4UiHPY0V70caheRbj/ktFjjt+Hvrb6Ltkk1MORcaat1rA2lOnbtSbuQ
- 5T2136q3CXrAKOvUa4N9AnUISbelZay8E0M5yQCKdUprcqxR+FpjHdy
-X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
- pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
-X-Endpoint-Received: by B4 Relay for
- arapaille@atlr-engineering.com/20261118 with auth_id=1560
-X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Reply-To: arapaille@atlr-engineering.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+From: Erikas Bitovtas <xerikasxx@gmail.com>
 
-mmss_s0_axi_clk stays halted while mmss_mmssnoc_axi_clk is off, so the
-multimedia NoC fails to probe:
+[ Upstream commit 5666238d25f1bfd8edfd679ffcb8777aacdbecff ]
 
-  mmss_s0_axi_clk status stuck at 'off'
+Allow Venus core GDSCs to have their control passed to hardware, so they
+can be powered on by Venus firmware and explicitly state that the vcodec
+clocks' halt bit should be checked.
 
-Make mmss_mmssnoc_axi_clk its parent, matching the dependency in the
-downstream driver. On a Fairphone 2 the NoC now probes on 20 of 20
-boots, 0 of 20 before.
-
-Fixes: d8b212014e69 ("clk: qcom: Add support for MSM8974's multimedia clock controller (MMCC)")
-Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+[André: Update commit message]
+Signed-off-by: André Apitzsch <git@apitzsch.eu>
+Link: https://lore.kernel.org/r/20260731-msm8939-venus-rfc-v10-1-9ac503250fc7@apitzsch.eu
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Tested on next-20261218 plus the pending smem fix [1]. msm8226 shares
-these clocks and has the same downstream dependency, but is untested.
 
-[1] https://lore.kernel.org/r/20261218-smem-msgram-device-v1-1-7866eb6a692d@atlr-engineering.com
----
- drivers/clk/qcom/mmcc-msm8974.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+LLM Generated explanations, may be completely bogus:
 
-diff --git a/drivers/clk/qcom/mmcc-msm8974.c b/drivers/clk/qcom/mmcc-msm8974.c
-index f2e802cf6afc..919de28afd0f 100644
---- a/drivers/clk/qcom/mmcc-msm8974.c
-+++ b/drivers/clk/qcom/mmcc-msm8974.c
-@@ -2162,7 +2162,7 @@ static struct clk_branch mmss_s0_axi_clk = {
- 		.hw.init = &(struct clk_init_data){
- 			.name = "mmss_s0_axi_clk",
- 			.parent_hws = (const struct clk_hw*[]){
--				&mmss_axi_clk_src.clkr.hw
-+				&mmss_mmssnoc_axi_clk.clkr.hw
- 			},
- 			.num_parents = 1,
- 			.ops = &clk_branch2_ops,
+**Backport `5666238d25f1b` to the checked-out v7.3.6 tree.** Its MSM8939
+Venus driver already asks the clock controller to hand two codec power
+domains to firmware. The controller lacks the callbacks, and the driver
+silently accepts the resulting `-EOPNOTSUPP`. The author observed that
+the cores would not power up without the handoff. The patch supplies it
+with two flags. The other two added lines preserve existing clock
+behavior. [Local Venus power sequence](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/pm_helpers.c:396) · [Author’s
+hardware
+findings](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/03331.html)
 
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261221-mmssnoc-s0-axi-62d637035537
+The practical limit is the device tree. None of this checkout’s board
+DTs enables MSM8939 Venus. A boot-supplied DT can nevertheless describe
+the device using the binding already shipped in v7.3.6. The backport
+fixes that supported configuration independently of the companion board
+patches. [MSM8939 binding and example](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/media/qcom,msm8939-venus.yaml:57)
+· [arm64 DT boot protocol](/home/sasha/linux-
+cve/Documentation/arch/arm64/booting.rst:165)
 
-Best regards,
---  
-Alexandre Rapaille <arapaille@atlr-engineering.com>
+### Phase 1 · Commit message
 
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `clk: qcom: gcc-msm8939`. Verb `mark`. The stated
+intent is to let Venus firmware control the two codec-core power
+domains. |
+| 1.2 | `Signed-off-by` Erikas Bitovtas `<xerikasxx@gmail.com>`, André
+Apitzsch `<git@apitzsch.eu>`, and Bjorn Andersson
+`<andersson@kernel.org>`. `Reviewed-by` Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>` and Bryan O'Donoghue
+`<bryan.odonoghue@linaro.org>`. André’s bracketed note records a message
+edit. The sole `Link` points to the [v10
+submission](https://lore.kernel.org/r/20260731-msm8939-venus-
+rfc-v10-1-9ac503250fc7@apitzsch.eu). There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Acked-by`, or `Cc` trailers. |
+| 1.3 | The body explains the missing firmware handoff and the intent to
+make clock halt checking explicit. It gives no affected version, trace,
+or user-visible symptom. The core power-up failure is documented in the
+series correspondence. |
+| 1.4 | The subject understates the fix for this checkout. The local
+media driver already requests the handoff, so the missing provider
+capability has a concrete consumer. |
+
+### Phase 2 · Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/clk/qcom/gcc-msm8939.c`, **+4/−0**. Four
+static initializers change. No function changes. |
+| 2.2 | Hunks 1 and 2 set `halt_check = BRANCH_HALT` on
+`gcc_venus0_core0_vcodec0_clk` and `gcc_venus0_core1_vcodec0_clk`.
+`BRANCH_HALT` equals zero, the previous implicit value of both fields.
+Hunks 3 and 4 set `HW_CTRL_TRIGGER` on `venus_core0_gdsc` and
+`venus_core1_gdsc`, enabling hardware-mode callbacks for each domain. |
+| 2.3 | Hardware power-control bug. Without a setter,
+`dev_pm_genpd_set_hwmode()` returns `-EOPNOTSUPP`.
+`vcodec_domains_set_hw()` explicitly tolerates that error and continues.
+With the flag, the existing GDSC setter updates `HW_CONTROL_MASK` in the
+requested core’s register. |
+| 2.4 | The change is surgical. It uses existing clock and power-domain
+operations. Regression exposure is confined to mode transitions on the
+two MSM8939 domains. The local driver already enables the clocks before
+handing control to firmware and requests software control before
+disabling them. |
+
+[Clock halt definition](/home/sasha/linux-cve/drivers/clk/qcom/clk-
+branch.h:31) · [Generic PM-domain return path](/home/sasha/linux-
+cve/drivers/pmdomain/core.c:691) · [GDSC callback
+installation](/home/sasha/linux-cve/drivers/clk/qcom/gdsc.c:520)
+
+### Phase 3 · Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Line blame attributes all four descriptors to Bryan O’Donoghue’s
+`1664014e46792`, first released in v5.8. The relevant consumer arrived
+later. `197789c60a11e` added the MSM8939 Venus resource table and
+compatible, first released in v7.2. That is when the provider omission
+became relevant to this upstream driver. |
+| 3.2 | No `Fixes` target to follow. I checked the provider and consumer
+origins directly. Both are ancestors of local `HEAD`. |
+| 3.3 | The earlier local Venus GCC fix `680b86da10a23` corrected clock
+frequencies. It did not implement hardware-mode switching. The candidate
+is patch 1 of a four-patch series. |
+| 3.4 | Erikas Bitovtas co-maintains the MSM8939 Venus binding and
+authored the local Venus power-domain implementation, `86a366c02ddbe`.
+Bjorn Andersson is the listed Qualcomm clock maintainer. Bryan authored
+the original GCC driver. |
+| 3.5 | The GDSC callback implementation `f7ccdaad612a0`, Venus power
+sequence `86a366c02ddbe`, MSM8939 resources `197789c60a11e`, and DT
+binding `e49686fff1f11` are all ancestors of `HEAD`. The candidate has
+no missing C prerequisite. |
+
+### Phase 4 · Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the patch by patch ID. `-a` found v1 through
+v10, with v10 the latest match. In v8, Taniya Das and Bryan questioned
+handing control to hardware before enabling clocks. The author corrected
+the order in v9. Konrad explained that `BRANCH_HALT` was already the
+default and requested the wording reflected in v10. The reviewed v9 and
+v10 threads contain no outstanding objection to this patch. [Sequencing
+review](https://lore.kernel.org/r/d4473a79-0629-4a62-bb59-
+a7b7a917594b@oss.qualcomm.com) · [Konrad’s review](https://lore.kernel.o
+rg/r/4cd6248a-04e0-4056-b72e-00b860624dae@oss.qualcomm.com) |
+| 4.2 | `b4 dig -w` confirmed recipients included Bjorn Andersson,
+Konrad Dybcio, Venus maintainer Vikash Garodia, and the clock, media,
+ARM MSM, and DT lists. Bryan and Konrad each supplied an explicit
+review. [Bryan’s review](https://lore.kernel.org/r/607a69d1-cc2e-4543-
+9dc9-a63f83a1ee0b@kernel.org) |
+| 4.3 | The author reported that the cores failed to power up without
+the flag and handoff. An earlier clock warning came from an Asus ZenFone
+2 Laser/Selfie running a development revision with different sequencing.
+The published series tests achieved successful decodes but also recorded
+failures, including a power-collapse timeout. There is no independent
+affected-user count or isolated v7.3.6 hardware test. [Hardware report](
+https://lore.kernel.org/r/01f9a303-846a-4048-8115-
+c94b9b78078a@gmail.com) · [Series test
+report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
+| 4.4 | The three v10 companion patches add the SoC Venus node and
+enable it on the Longcheer L9100 and Asus Z00T. They supply in-tree
+board descriptions. The local driver can already bind to the same
+compatible supplied at boot. [v10
+series](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
+| 4.5 | The stable archive returned no matches for the exact subject or
+the combined MSM8939/Venus subject search. A control query for a known
+release returned results. I found no stable nomination or stable-
+specific objection in the discussions examined. |
+
+### Phase 5 · Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | All four changes are data declarations. The relevant executing
+functions are `gdsc_init()`, `gdsc_set_hwmode()`, `core_power_v1()`, and
+`vcodec_domains_set_hw()`. |
+| 5.2 | `gcc_msm8939_probe()` passes the descriptor tables to
+`qcom_cc_really_probe()`. `gdsc_register()` calls `gdsc_init()` for the
+domains. On the consumer side, MSM8939 selects HFI 1xx power operations,
+and `venus_runtime_resume()` calls `core_power_v1()`. |
+| 5.3 | On power-up, `core_power_v1()` enables domains and clocks, then
+requests hardware mode. The GDSC setter updates the control bit. When
+switching back to software mode, it polls for power-on. The clock enable
+and disable paths retain their existing halt check. |
+| 5.4 | `venus_probe()` requests runtime PM before booting firmware. A
+decoder output-queue stream start also calls `vdec_pm_get()`, which
+resumes the decoder device and can resume its Venus parent. Userspace
+reachability therefore requires a bound device and access to its V4L2
+node. Probe itself needs no userspace video operation. |
+| 5.5 | The local SM8250 video clock driver uses `HW_CTRL_TRIGGER` on
+both of its video domains. The MSM8939 patch reuses that existing
+mechanism. |
+
+[Provider probe](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
+msm8939.c:4101) · [Venus probe](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/core.c:511) · [Decoder stream
+start](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/vdec.c:1185) · [Sibling
+implementation](/home/sasha/linux-cve/drivers/clk/qcom/videocc-
+sm8250.c:291)
+
+### Phase 6 · Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `HEAD` is `1a0388846138e`, tag **v7.3.6**. Both core-domain
+descriptors lack the flag. The Venus resource table names `venus`,
+`vcodec0`, and `vcodec1`, and the local binding maps those names to the
+GCC domains. A search of `arch/` found no DTS with `qcom,msm8939-venus`.
+|
+| 6.2 | **Clean apply.** The local GCC file and the candidate’s parent
+have the same full Git blob ID. `git apply --check` succeeded without
+offsets or edits. |
+| 6.3 | The local descriptors, generic callback registration, and file
+history show no equivalent fix. The earlier frequency-table correction
+addresses a separate issue. |
+
+[Local domain definitions](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
+msm8939.c:3752) · [Local MSM8939 resource table](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/core.c:771)
+
+### Phase 7 · Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in scope. The affected provider is the MSM8939
+global clock controller, specifically its two Venus codec-core domains.
+|
+| 7.2 | Qualcomm clock development is active. The latest 20 local
+subsystem commits include register-offset, power-domain, and clock-
+enable corrections. The affected MSM8939 descriptors themselves still
+blame to the original driver. |
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have MSM8939 hardware, the GCC and Venus drivers,
+and an enabled Venus node in the boot DT. Machines using the unmodified
+board DTs in this checkout see no codec benefit from this patch alone. |
+| 8.2 | The trigger is normal Venus power-up on a matching device. It is
+deterministic at the callback level. An application with video-device
+access can exercise runtime PM. Deployment prevalence is unverified. |
+| 8.3 | **HIGH for the affected device function.** The author found that
+the two required cores would not power up for decoding. The evidence
+establishes loss of hardware video functionality. It does not establish
+a system crash, corruption, or security impact. |
+| 8.4 | **High benefit on affected devices, low regression risk.** Two
+functional lines let the existing driver complete the documented
+handoff. The limited DT population narrows the benefit. Series-level
+power-management failures limit what can be claimed about overall codec
+reliability. |
+
+### Phase 9 · Synthesis
+
+**9.1 Record:** The case for backporting is the combination of a real
+hardware observation, an existing local consumer that silently loses its
+handoff, reviewed sequencing, and a clean four-line patch. The
+counterevidence is limited reach with the shipped DTs and incomplete
+codec test success. Unverified items are deployment count, isolated
+before-and-after testing on this exact kernel, and the cause of the
+other power-collapse failures.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for the handoff. The callback
+path and ordering match hardware review, and the author exercised the
+series on hardware. Exact-tree runtime validation remains unverified. |
+| Fixes a real user-affecting bug | **PASS** — firmware cannot take
+control of the two domains that the local media driver hands over. The
+author observed failure to power the cores. |
+| Important issue | **PASS** — loss of hardware video decoding on an
+affected configuration. |
+| Small and contained | **PASS** — four lines in one SoC driver, two
+with runtime effect. |
+| No new feature or API | **PASS** — satisfies a request already made by
+the existing driver through an existing API. |
+| Applies to this checkout | **PASS** — identical preimage and
+successful patch application check. |
+
+**9.3 Record:** SoC-specific hardware power-control correction for an
+existing driver. It qualifies on its demonstrated functional effect.
+
+**9.4 Record:** The driver, binding, and power sequencing are already in
+v7.3.6. Supplying the missing GCC callbacks is independently worthwhile
+for a machine that describes Venus through that binding.
+
+### Verification
+
+- **Phase 1.** Checked `git describe HEAD`, Makefile version fields,
+  candidate metadata, full message, and trailers. The initial sandbox
+  startup failed because `/tmp` had exhausted its inodes. The read-only
+  checks succeeded on retry. The matching project directory had no
+  memory index.
+- **Phase 2.** Read the complete upstream diff and `--numstat`, then
+  checked the branch constant, halt polling, GDSC flag, register mask,
+  and callback implementation.
+- **Phase 3.** Ran bounded line blame, file and author history, commit
+  inspection, and named-release ancestry checks. Verified the original
+  descriptors, first release of the consumer, all four implementation
+  prerequisites, and the separate frequency fix.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and read the v8–v10 mailboxes.
+  Direct web access to lore failed, but b4 retrieved the discussions.
+  Mailbox-format bug and stable searches succeeded. Raw test logs showed
+  18/135 H.264, 26/147 HEVC, and 6/61 VP8 cases passing, 38/48 V4L2
+  compliance checks passing, and a power-collapse timeout. These are
+  series results. [H.264](https://pastebin.com/C15qeq5W) ·
+  [HEVC](https://pastebin.com/WDsnxvuk) ·
+  [VP8](https://pastebin.com/egAgEm15) ·
+  [V4L2](https://pastebin.com/VpBhEFc1) · [Timeout
+  log](https://pastebin.com/rTivMcpK)
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function reads to trace GCC registration, genpd dispatch, Venus probe
+  and runtime PM, decoder stream start, parent resume, and the sibling
+  SM8250 descriptors.
+- **Phase 6.** Compared Git blobs, searched local DTS sources and scoped
+  fix history, checked the companion commits’ ancestry, and ran `git
+  apply --check`. Host GCC syntax checks passed on both source versions
+  with the checkout’s x86 headers. The first invocation omitted the
+  kernel’s anonymous-struct compiler option and failed on both versions.
+  No arm64 build or hardware run was performed here.
+- **Phase 7.** Checked `MAINTAINERS`, the binding maintainers, and the
+  latest 20 file-scoped and subsystem-scoped commits.
+- **Phase 8.** Checked driver Kconfig and Makefiles, the arm64 boot
+  protocol, the binding example, runtime-PM ordering, the author’s
+  hardware observations, and the test logs. The affected population and
+  severity assessment are limited to that evidence.
+- **Phase 9.** Compared the findings with the [local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8). The verdict rests on the verified provider/consumer
+  mismatch and observed loss of function. Deployment prevalence and
+  complete codec reliability remain unverified.
+
+**YES**
+
+ drivers/clk/qcom/gcc-msm8939.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/clk/qcom/gcc-msm8939.c b/drivers/clk/qcom/gcc-msm8939.c
+index ffd7f14fcbaf8..3900a06189ff9 100644
+--- a/drivers/clk/qcom/gcc-msm8939.c
++++ b/drivers/clk/qcom/gcc-msm8939.c
+@@ -3665,6 +3665,7 @@ static struct clk_branch gcc_venus0_vcodec0_clk = {
+ 
+ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
+ 	.halt_reg = 0x4c02c,
++	.halt_check = BRANCH_HALT,
+ 	.clkr = {
+ 		.enable_reg = 0x4c02c,
+ 		.enable_mask = BIT(0),
+@@ -3682,6 +3683,7 @@ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
+ 
+ static struct clk_branch gcc_venus0_core1_vcodec0_clk = {
+ 	.halt_reg = 0x4c034,
++	.halt_check = BRANCH_HALT,
+ 	.clkr = {
+ 		.enable_reg = 0x4c034,
+ 		.enable_mask = BIT(0),
+@@ -3754,6 +3756,7 @@ static struct gdsc venus_core0_gdsc = {
+ 	.pd = {
+ 		.name = "venus_core0",
+ 	},
++	.flags = HW_CTRL_TRIGGER,
+ 	.pwrsts = PWRSTS_OFF_ON,
+ };
+ 
+@@ -3762,6 +3765,7 @@ static struct gdsc venus_core1_gdsc = {
+ 	.pd = {
+ 		.name = "venus_core1",
+ 	},
++	.flags = HW_CTRL_TRIGGER,
+ 	.pwrsts = PWRSTS_OFF_ON,
+ };
+ 
+-- 
+2.53.0
 
