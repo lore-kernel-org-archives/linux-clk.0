@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861094;
-	b=kYX4n3CymeOA57mn7iGwZrQe3B+kLTZZf3NsEX2J6BzTeM4Q4R4F1dyVBC6PRB2tSUXw
-	 20zZA40OvvCj3qaY1RLZ46qJrfOWY2Lhdhuq/r2V7fj8M6SBHHGzG7E2uUvsTKdcvH7Py
-	 fr0zME7m4xVebsHzC3htBrFJQ6zckeENH8yDrKGvuaLX9VJkrcGM7xnPwcQDO49gFW1Ii
-	 nu1NkAHrXMwY6r+v8MdeZEHW6l9nxnmXA/schbhqRFFL8tscUXIn55PANL5k+sHZXgkX4
-	 SDSAOWgzCWIsUM3Pf37S7zt51MLqChFIBVOIFk5UsrgUkY1wFvN7wR3M2zBs4BsJXLQ==
+	t=1797861100;
+	b=cHmCs6kRjyj4tIWvSCVOx1jEo7UufircCxjCWQfdi1rDWpXY1wSV+ZAS3gUUmY1z8Fm4
+	 orkIcXCNzIwb6zVejgE+PDnE8WBmtMtSkQgd2AY6q4/vNzmDJrrLzd4fN+jLN/l39wFGp
+	 dQ2l+iyIIZxqaoQsutpeR+1guq0vYAZdy9r7MJJPT10uR4dzijypnbYJDQkIr08dLZ7l3
+	 vqg+bXoMyWxy0w3uhEygTHIlFsV0kP27MFtUOOQUfFEXPLZbPRxtetMz78mEJfYA/RwgO
+	 8XpQwZHZt693pgFujyonCfVVS0F/By424ZzwCmcip0ggR/uwsqCaKFCSbHlQxdFc5Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861100;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kp4hH/RQOCovi3PG6kWkjEGW0MyXZPW9QYSOB6BtDIk=;
-	b=2Az7/K/1fATu3eTJKpvtpThcL+8ZkPnnpzk+MhUSS8+6UBSm8Ys3yxp6YwzbrkiCR2TE
-	 luOLYO0HdxlcmdkDrCYM6n0B2tgPK5bBflNVb43Toxrjlr9N9hlkj9pMi2U7ErC8f3wvf
-	 bcoYe8t9G1+wY97xSDVyF7EBDYBxJtgFpdcBwnOzdXOYblHYEEC9x0pJ3wPgbT2XcSzc6
-	 gZuRcgyX5b5fdnhwUszGiWloA3qQxdgg654tSWwgo3a4H1NfuwftwU3v4YHmMW3GCNVT3
-	 7vCBVw5JDCn/utB300zwPR6qHSO8wpjVNoCzI3Q0pEBp41wAuM1xY9IEBbgEC6ZMfhQ==
+	bh=e0/zYRlgMxkCz/qCYLDBqCq9wXDtIauyN2Jn3GC6O5U=;
+	b=JHlmnY8Vdfjxg1HZ4dVY6fvh784vuMkvUm4CM7tY2lxnzs4MrrUkbRpJ/ZShrVBfJVe3
+	 yaa3EhXVc1FeKOmMAT6bUV1eN31wScX6Kv2JSDhe6TSBa0qq02Nnkg50R4TNJtGS7+XWN
+	 7iFVVC3qbXaTSMSUY+X38q6N0FPg2WGhdjF8O0UTyUIflODnWhRM2+n7d66+ALhBpzNMk
+	 2ADdGNMR/1Sy186q3kPn+AUp+EO/SxE2oJM0tGbMiBO1Fy5x1Fj1evKe3tXvi2bOj59+6
+	 ffCd6xsIuOaRQMV13YtRWl56OA9whEVLY+8bh1AC1pcAaIk3gwO0+e2UPYyCoPGDOxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YZAoKK5/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgOGs1cj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A32C7606A334;
-	Mon, 21 Dec 2026 13:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107EC606A334;
+	Mon, 21 Dec 2026 13:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZAoKK5/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B1BC1F000D9;
-	Mon, 21 Dec 2026 13:51:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgOGs1cj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3F31F000D9;
+	Mon, 21 Dec 2026 13:51:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861094;
-	bh=kp4hH/RQOCovi3PG6kWkjEGW0MyXZPW9QYSOB6BtDIk=;
+	s=k20260515; t=1797861099;
+	bh=e0/zYRlgMxkCz/qCYLDBqCq9wXDtIauyN2Jn3GC6O5U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YZAoKK5/ztBlkNa1mN8mrOsYTtvbhQ1Re72QTdhggFhiyPygm0hEXWFp4lXfYn5RT
-	 4mYyf9YfuZ7BFu6HdRehIDnLiE9KtGsewXfN7lQiEsJl6WSoPiWx19YiXBAi91+ulE
-	 CAwDtRtVpWwud+8hHTa/pVehBDvwnS+2M1edikyWA8G+v6anFqixSwJfaDj5CcoNkL
-	 BPwIRHsuMTEdWJlBtQ02gONCZo4Pl4mLxA5TCWEtvRj24f3JUhuZzmkAkyJYiuC5KN
-	 di0wiOyVf4ScFD5H87dtJeh4wmbmeG3/2PNfx89s7bxhtoD7lGh59zH1Q3M1ctjZSG
-	 s9QMLchIkDqLQ==
-Message-ID: <sashiko-outbox-281743@kernel.org>
+	b=UgOGs1cjU7cAAMfZRvgiEz5l3o0gszFkE57S5LaeaZrjtwT2I1dc9le4yAe1Iiy/1
+	 M6wmMqucc8mJa6dqXXA710PpcxMYFkVbETlfvQD5nGVJJPWQ8aGcA/4y+jo7YzFm95
+	 WcaNw1khJx8dIKdkE3UfqH7lOtKdIZPjKaFai4Nq+HpitzWp8+EQJQus/ftsfDMAMH
+	 tFk1yV9Nl/sF3d2f4H0K/zyyrlwwUm4kgXcuqWR8S+XAHdcnEv/29n9FAeliYVtz79
+	 ZNGGCX2H8OFxMCdVyQjTNtccXdFraW4OinkrofLVfxfwVj13kMeLL2LxdJFQFAuOM3
+	 BzpsHGolK58kg==
+Message-ID: <sashiko-outbox-281744@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/18] clk: mediatek: Document populate_children
- limitation with pdev probe
+Subject: Re: [PATCH v2 01/18] clk: mediatek: Skip common MMIO mapping for
+ PLL-only controllers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Akari Tsuyukusa" <akkun11.open@gmail.com>
 Cc: =?utf-8?b?b3BlbiBsaXN0Ok1FRElBVEVLIENMT0NLIERSSVZFUlM=?= <linux-clk@vger.kernel.org>,
  =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJQ0Ug?=
  =?utf-8?b?VFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221134402.3672780-5-akkun11.open@gmail.com>
+In-Reply-To: <20261221134402.3672780-2-akkun11.open@gmail.com>
 References: <20261221134402.3672780-1-akkun11.open@gmail.com>
- <20261221134402.3672780-5-akkun11.open@gmail.com>
+ <20261221134402.3672780-2-akkun11.open@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -63,33 +63,40 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:51:33 +0000
+Date: Mon, 21 Dec 2026 13:51:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] clk: mediatek: commit message cites non-ancestor SHA
-  afcec47eb847
+- [Low] clk: mediatek: Fixes trailer cites non-ancestor SHA 5a5a9ce0c656
 --
 
-commit aacfd230e32d09a2b65eff37e2683f0f4811c532
+commit a0a1fd9754d71477e7644fb1fdcbfcce829350d3
 Author: Akari Tsuyukusa <akkun11.open@gmail.com>
 
-clk: mediatek: Document populate_children limitation with pdev probe
-
-This commit adds a comment to struct mtk_clk_desc noting that
-populate_children is for OF probe only and should not be used with pdev
-probe.
-
-> Commit afcec47eb847 ("clk: mediatek: Add child-device population to
-> probe/remove helpers") added child-device population support.
+> clk: mediatek: Skip common MMIO mapping for PLL-only controllers
+>
+> mtk_clk_register_plls() maps the PLL registers itself and does not use
+> the base address passed by __mtk_clk_simple_probe(). The common mapping
+> is therefore redundant when a descriptor only provides PLL clocks.
+>
+> This change was mistakenly added when adding PLL support to the common
+> helpers.
+> Limit the common mapping to composite and divider clocks, which
+> actually use the base address.
+>
+> Fixes: 5a5a9ce0c656 ("clk: mediatek: Add PLL support to common probe/remo=
+ve helpers")
+> Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
 
 [Severity: Low]
-Should this reference commit f7c3c89d2611 ("clk: mediatek: Add child-device
-population to probe/remove helpers") instead?  The cited pre-rebase commit =
-is
-not an ancestor of this branch and will become an unresolvable hash once
-merged.
+Does this Fixes: tag point to a pre-rebase commit outside the branch
+history?  Commit 5a5a9ce0c656 ("clk: mediatek: Add PLL support to common
+probe/remove helpers") is not an ancestor of this tree; the commit that
+introduced the mcd->plls check in this branch is:
+
+  Fixes: 3c4094d77c2e ("clk: mediatek: Add PLL support to common probe/remo=
+ve helpers")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221134402.3672=
-780-1-akkun11.open@gmail.com?part=3D4
+780-1-akkun11.open@gmail.com?part=3D1
