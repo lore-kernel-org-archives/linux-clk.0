@@ -1,67 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.110.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884293;
-	b=HPwx5cutlQsny30DTTcL56b5zeElj5E91rVwobitWea7wnbZAVayvPER1Yf6C+wRPeCU
-	 8v1nPRvRCxi5MZNPxxS307mrK5lPg3S+vkEEGETulGi0Z/nSx+9U6CHtlHd9jSf2lmQpj
-	 XGkxCpHqm1T5faOu7k1vTmHv33QImD3fuumbxoKzLZMQ4RLc02/cbGTtVrPtd9eVkwxqJ
-	 YLPco0MpovZO1HpF3gVCsIIlIIw3jYlWIx3CjNmZeDE6LE4itF7KQGUEiGvUStZroZAzN
-	 r6+tSw1Ai/ucKerSoQN/NR/vQ7v0SsRGUXPju4yVAq5ggChjJ8De3gj2hgsohbKmKzA==
+	t=1797891410;
+	b=jyqR3+PSbRIoxTZVYfexKmkvTFKgrGdHAzfSkElAd/tTwUJhgX4Go97vTkI8HnGzRzr1
+	 JHTOZTeUhl5gqLUZEvM6DAgDxXFABHw44Yv6t8RNdwaHTMP/khk5d/Ds3csMxJFiAx7vR
+	 ol07HT7JrH0UM7IpPzsOrdEp/WIFZc24/d0+pID8vM74fxgIAk4oFpszF1dQsrFryN06f
+	 2w2qiMQusKmPgBqSnowu9lEDlj5z62G0wE58+rppQ03u/TDgx3xIsvo04YC3d7dP1SL8V
+	 oU3wvd2CXXkeB9tsHLxmh3q1Bfb0V6ZMzT+Kpsnav+lvKH/GaP84PEzYhXnY59CZERg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884293;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	b=fgW/tKGFo2A7+VGXolIqyWF1ljhghPfggKkQNq2UtmDf7wPINdR/AtCR6bGlnwiMbaFk
-	 84Wd43Frnq3ZN7a0zWMJ0+x+Se7lBGqCX+Ox1Dx93boQcvvV6RrlKnIIITICwN9+Ek4cB
-	 J/hxL83X9v2YYcEDMZwLPq0oFI60GwfOGo51vw7VQOI5akowVR1z4x0EtUKR2gL1VPVbs
-	 nBZ8K1TlG6IMoiUiezYVYaxhSfMLzse5XtFoN7rnBXcFJYZCXuEB63TNJ3Ve4g3XjfPbE
-	 1rvY8K1JxFxNjIespgXwupkd8CdgqbO+/wg6vGLXMqZ/McOQfpc12Wqg9mQstbl8Hhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891410;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE;
+	bh=jEbGQkeGxefYFj5FpvtvOxf0L7agAnnWzyIki6iu1sA=;
+	b=O89zWoH9X2/+A08vK4D/8vsVmwWDT/fuuiAH2l9BoVhFLQZTgTbk2lGGoHaa3rMZsv5X
+	 SnWXRd0jfx6lAfo0i8pbH9/6T/cxxdvxlDMY7oCixpg4T03ksG3IdfESgwqipXL+dKGIm
+	 nuv9zLgRdqBPdlgXrh5mFE9hkFKF5+XvyPRTGVckDJZVLYVbzS+TyCczt+52Urk9PVTbz
+	 SLblXex+vvXJKjxwnDpDfLDc05cWKj1cKQLP0VtbDYsL1hdrVM08DpH0vywRk/B2JC09a
+	 2q4T58gSfLfdTSTPKCgARqINh2erslFzOQjx8UZGuXI6LiG5aZrC0GslUdDNL2SATiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=aliel.fr;
+	spf=pass smtp.mailfrom=aliel.fr;
+	dkim=pass header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=is+Tcr7b;
+	arc=none smtp.remote-ip=178.33.110.194
+Received: from 2.mo545.mail-out.ovh.net (2.mo545.mail-out.ovh.net [178.33.110.194])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444EF606A31A;
-	Mon, 21 Dec 2026 20:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E667C606A334
+	for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 22:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E667C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED2D1F000D9;
-	Mon, 21 Dec 2026 20:18:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884293;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LCzqW5Hpu4r994x2GBmej3lj2qeGWs2xPp42QU6Zp1bqnKdZeQ8zU3wHTq2AvlRf6
-	 syiwM4KO2w6A8PpMkCH282cRWZnzV/M5IHRWO4wPxgsPTL4pqN3xnW30vkI5iPVryc
-	 jzjyJbjT6ocBtWqPuPHlFNYXgWbKGdbjb2K3EX7WAjRvnGbGgkX9ZCX9qcGilD6ofb
-	 /vBRi5ybYNNv93CtbYLOcwGRdBrR63z+qchZtVOBz9wzn5gsXPPjy0twQqzSHjMLO8
-	 kiP3UolmapseIE19F0VQ+8OLqacSEV8KxspdLLc1OY9alDnwoMS73G7QiE+cpU9tcE
-	 ZAf9wDL45XPMw==
-Date: Mon, 21 Dec 2026 20:18:07 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS
- bridge
-Message-ID: <20261221-scope-bonelike-d1d294aa0874@spud>
-References: <20261220222937.3460442-1-alastair@d-silva.org>
- <20261220222937.3460442-3-alastair@d-silva.org>
+	dkim=pass (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=is+Tcr7b
+Received: from ex.mail.ovh.net (unknown [10.108.54.185])
+	by mo545.mail-out.ovh.net (Postfix) with SMTP id 4jtXfW5qK7z9s3q;
+	Mon, 21 Dec 2026 22:16:35 +0000 (UTC)
+Message-ID: <d12c13f2-03a1-4958-a7f1-60462b7db9b7@aliel.fr>
+Date: Mon, 21 Dec 2026 23:16:34 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -71,135 +49,90 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="OGn4XgXusgRYG193"
-Content-Disposition: inline
-In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
+User-Agent: Mozilla Thunderbird
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Subject: Re: [PATCH RFT v3 11/11] clk: meson: g12a: enable rate setting for
+ vid_pll_div
+To: Lucas Tanure <tanure@linux.com>
+CC: Neil Armstrong <neil.armstrong@linaro.org>, Jerome Brunet
+	<jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
+	<bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, Martin
+ Blumenstingl <martin.blumenstingl@googlemail.com>, Jian Hu
+	<jian.hu@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>,
+	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr>
+ <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
+ <20261219092954.916158-1-tanure@linux.com>
+Content-Language: en-US
+In-Reply-To: <20261219092954.916158-1-tanure@linux.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CAS5.indiv.local (172.16.1.5) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797891395; h=from:to:subject:date;
+ bh=jEbGQkeGxefYFj5FpvtvOxf0L7agAnnWzyIki6iu1sA=;
+ b=is+Tcr7bG3ilJ63+BUE9lGe2eSUqIyTiGyrw8RHi8UX4cMBKalBBaDm6aZ9aZ9L/Uzq7Y5bVmLm4rP6a8DaB32xM256TrmcGxXYIs7imPmOWBwkkmc8vHVlFH+fwvIAUKl2v9rSD3oKkHJNJVD6dXbdtcYNaU+bnpm51ezy3ePPo9F8e/LB2oFfgYCi4YtsG9SKjSZMO9k3IGs+37Ty2Ono0RxGDF98DH12B08mU8ISXV8bz1K7qMEzLATIYDjFnwMxZffK50KMpk2uAYR4t9RmamTylrpx0E7/0ROsMtQij1YhQ3MSmvWztunWUUq4LDvieCnQbzV9N1wxeHfGlEQ==
+x-ovh-tracer-id: 11908643317420592444
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGRz0PNYoNm3cguc+ShDKDrxY2YGe6RMfku8LxGxvy0Sq+j8SjoIBPTy3/NnE+Ccl2A8S2q8Gjcd1i/CYaiHXAgUPj6KlkTz7WpAnP7/BkTiFmjYF3f3wPBZxJUqOTwS0gi1Szmap/E6Tb/76NN7WkMQHwBhhl2gkjUHPE6I2C/gsOte6E3A4f7ppjNW/imesXyinRS9I9u3IXQacX3kyl7kQOx6RZCQMhUDudp5lvYHhG0sYj2548ikkorn42R5l/dZ7LEwaEsDwex+xQhGViyQ2tMZCB/jvLDqtey9DL//SO+S45Z3YOI6gSa98SE0s+fc2YUeePJYhlj64TYuEShmcAKlZ/qyxzD5EVhsdooh1iemjYIlstiK6WlKnbyMXwUTvQ8orJXx3VkNKWneWcn26vxRq1rOaBiCIxaGuGvS6LjW1FYrveB+TmYtPC92VXBoTg0LqJTXLtsfvQgBQkhVgMREQUqUJn4tZzQLeR9KOCbXnspbWuQdURZ1yGeGDMTrFPbQ7oylDqUGeSmtxwMnHSUDHxcTNLDBBZMhiV7w9Hs+aR0OrnN9M4yNT2B1JAmoyQ6UH12tCvfh+jWbt6qt+yhCfAJWiAeqXEnR/NSOmdcPVOCbwUlXA9BI0s1dARcBAy5vOPtaYYiYxBuwaPJW/27SIP3FrmKle1UiHgTNQ
 
---OGn4XgXusgRYG193
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/19/26 10:29, Lucas Tanure wrote:
+> Hi Ronald,
+> 
+> On 17/12/26 19:24, Ronald Claveau wrote:
+>> Add CLK_OPS_PARENT_ENABLE and CLK_SET_RATE_GATE to make sure vid_pll is
+>> disabled and its "hdmi_pll" parent is enabled.
+> 
+> I tested v3 on a Khadas VIM3 (G12B, A311D), on a4b9f7723cd9 with
+> Jian's meson_refactor_n v4. DRM_MESON is built in, and the monitor runs
+> 1920x1080@60 (pixel clock 154.19 MHz).
+> 
+> With this patch the screen goes black at boot. It is the High item
+> from sashiko: at "clk: Disabling unused clocks", CLK_OPS_PARENT_ENABLE
+> on vid_pll_div makes the core enable and then disable the hdmi_pll
+> chain. The enable does nothing, because the PLL already runs. The
+> disable drops the count to 0, and meson_clk_pll_disable() puts the PLL
+> in reset. CLK_IGNORE_UNUSED on hdmi_pll_dco does not stop this.
+> 
+> What I see:
+> - One second after the unused clocks are disabled:
+>   "[CRTC:44:meson_crtc] vblank wait timed out", then "flip_done timed
+>   out" every 10 s. User space comes up after about 9 minutes.
+> - clk-measure: encp, enci, hdmi_tx_pixel and vid_pll_div_out read 0 Hz.
+> - clk_summary: hdmi_pll_dco hardware enable is N.
+> 
+> With clk_ignore_unused, the picture stays. With only
+> CLK_OPS_PARENT_ENABLE removed from g12a_vid_pll_div, the picture also
+> stays, hdmi_pll_dco stays enabled, and encp measures 154.19 MHz.
+> 
+> I think it depends on the order. Here the DRM driver sets the mode
+> before the unused clocks are disabled. If meson-drm is a module, it
+> programs the PLL again after that, which may be why it works on your
+> VIM1. 06/11 adds the same flag to gxbb_vid_pll_div, so GXBB/GXL with
+> DRM_MESON=y may show the same. I have no GX board to check.
+> 
+> vid_pll_div has no gate, so the parent enable/disable during the
+> unused walk does nothing useful for it. If the flag is needed for the
+> set_rate sequence, maybe the parent can be enabled only there, until
+> the DRM driver holds a reference on the clock.
+> 
+> Also from sashiko: the commit message says gxbb_vid_pll_div, but this
+> patch changes g12a_vid_pll_div.
+> 
+> About the DRM part you dropped from v3: Neil suggested that my T7
+> display series should follow your work. Do you plan to post the
+> meson_vclk.c conversion as its own series? I would like to base on it,
+> and I can test it on the VIM3.
+> 
+> Thanks,
+> Lucas
 
-On Mon, Dec 21, 2026 at 09:29:35AM +1100, Alastair D'Silva wrote:
-> Add the devicetree binding for the Allwinner A733 MSI-Lite MBUS bridge
-> power domain controllers. Peripheral nodes reference these domains so
-> shared MBUS bridge clocks stay enabled during DMA.
->=20
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../power/allwinner,sun60i-a733-msi-lite.yaml | 75 +++++++++++++++++++
->  1 file changed, 75 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/allwinner,sun=
-60i-a733-msi-lite.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
-3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
-a733-msi-lite.yaml
-> new file mode 100644
-> index 000000000000..e65b3ff4e404
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
-ite.yaml
-> @@ -0,0 +1,75 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/power/allwinner,sun60i-a733-msi-lite.=
-yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 MSI-Lite MBUS bridge power domain controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +
-> +description:
-> +  The Allwinner A733 SoC routes DMA traffic from peripheral subsystems t=
-o DRAM
-> +  through three MSI-Lite MBUS bridges (MSI-Lite0 for GMAC0/DMAC0/CE, MSI=
--Lite1
-> +  for storage controllers, and MSI-Lite2 for USB 2.0). Each bridge expos=
-es a
-> +  4 KiB MMIO register region and has dedicated AHB and MBUS clocks and r=
-eset
-> +  lines.
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun60i-a733-msi-lite
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: AHB register interface clock
-> +      - description: MBUS master gate clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  resets:
-> +    items:
-> +      - description: AHB register interface reset
-> +      - description: MBUS bridge reset
-> +
-> +  reset-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  '#power-domain-cells':
-> +    const: 0
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - resets
-> +  - reset-names
-> +  - '#power-domain-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    msi_lite0: power-controller@4600000 {
+Thanks for your feedback Lucas, very interesting.
+I will send a new version of both series tomorrow.
 
-Drop the label if there's a respin.
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
-
-> +        compatible =3D "allwinner,sun60i-a733-msi-lite";
-> +        reg =3D <0x04600000 0x1000>;
-> +        clocks =3D <&ccu CLK_BUS_MSI_LITE0>,
-> +                 <&ccu CLK_MBUS_MSI_LITE0>;
-> +        clock-names =3D "ahb", "mbus";
-> +        resets =3D <&ccu RST_BUS_MSI_LITE0_AHB>,
-> +                 <&ccu RST_BUS_MSI_LITE0_MBUS>;
-> +        reset-names =3D "ahb", "mbus";
-> +        #power-domain-cells =3D <0>;
-> +    };
-> --=20
-> 2.53.0
->=20
-
---OGn4XgXusgRYG193
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymJfwAKCRB4tDGHoIJi
-0mL3AQCYKBA68MbtqHi7TVzj0rdu6Tlgp/WL5BiIKTUibV0QDgEAgKLPtE9B2u8O
-m0kmhBCE4UvN9SPCoy4MnuQKQezrzwQ=
-=pHzQ
------END PGP SIGNATURE-----
-
---OGn4XgXusgRYG193--
+-- 
+Best regards,
+Ronald
