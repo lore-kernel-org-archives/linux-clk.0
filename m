@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861100;
-	b=cHmCs6kRjyj4tIWvSCVOx1jEo7UufircCxjCWQfdi1rDWpXY1wSV+ZAS3gUUmY1z8Fm4
-	 orkIcXCNzIwb6zVejgE+PDnE8WBmtMtSkQgd2AY6q4/vNzmDJrrLzd4fN+jLN/l39wFGp
-	 dQ2l+iyIIZxqaoQsutpeR+1guq0vYAZdy9r7MJJPT10uR4dzijypnbYJDQkIr08dLZ7l3
-	 vqg+bXoMyWxy0w3uhEygTHIlFsV0kP27MFtUOOQUfFEXPLZbPRxtetMz78mEJfYA/RwgO
-	 8XpQwZHZt693pgFujyonCfVVS0F/By424ZzwCmcip0ggR/uwsqCaKFCSbHlQxdFc5Ew==
+	t=1797861243;
+	b=oAklOrfhiUTijt5tUFmddy0or1VZSeNAVp4Fk37mytGeiW6mOMPVuuhB91af++4P5UJ3
+	 l4JtuBxRRKlLHVptdKLVWYtg0Qvl7LnjV5MlNLq/C/OV2oxDLcFXcsdL+2qOH8ZFr70Ke
+	 bgafoKwxdKWvzVz3uwgs4Ml+FaexDZpnp4JiNcwgaB9bzFyjzSdTdAhjTFxw6hHsBbIF7
+	 hR8kHzCRCCiiTkwHTVIIb/L9HzDlUsp+SPaqqhPiwOBSvtA5RNTqFdOqYopxkcVBOim/r
+	 Z1H7JXKCgPJNOnqe3G0ks5iq8NypV7Kad32QFiXo9gADS/LvujtAzzaB0xWdR7cBItA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861243;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=e0/zYRlgMxkCz/qCYLDBqCq9wXDtIauyN2Jn3GC6O5U=;
-	b=JHlmnY8Vdfjxg1HZ4dVY6fvh784vuMkvUm4CM7tY2lxnzs4MrrUkbRpJ/ZShrVBfJVe3
-	 yaa3EhXVc1FeKOmMAT6bUV1eN31wScX6Kv2JSDhe6TSBa0qq02Nnkg50R4TNJtGS7+XWN
-	 7iFVVC3qbXaTSMSUY+X38q6N0FPg2WGhdjF8O0UTyUIflODnWhRM2+n7d66+ALhBpzNMk
-	 2ADdGNMR/1Sy186q3kPn+AUp+EO/SxE2oJM0tGbMiBO1Fy5x1Fj1evKe3tXvi2bOj59+6
-	 ffCd6xsIuOaRQMV13YtRWl56OA9whEVLY+8bh1AC1pcAaIk3gwO0+e2UPYyCoPGDOxA==
+	bh=NrF96SIil8KGBe8nlJZBi1d2hFpMpX0j6omAtAmn58M=;
+	b=E2eQc9y8lOT0YZ3nC/HrtO1UhDpWl02Zt9AGUU43AsP2O9evTMpD0xvcyBodOt8MDZFI
+	 sCg6eL6foWvO64HRiSD9Mad3Dp7NCNNuAO6DdFnA5/sqBhgEeZjfb5wBA/3r2ZoHwppce
+	 LBuiK5w/BOotGSaDl0s9QbODRL9+D3A6y+PwO8YwsAw0Ghb71tsNQyBYd0sVZDINCnMBo
+	 ygZGaOwVVvI+kVZOG5SSCqfDX71KOEUxylxaOJdMpFPnSv3U6Avz8qXtQhTNYEIamkPyu
+	 LirEWhWdPfRQ7aFDa6uJ823RDGW4X3FPAgL2zLSU2d7/fyGYhXuEne6qLdidfc5lMaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgOGs1cj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAOx58o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107EC606A334;
-	Mon, 21 Dec 2026 13:51:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AF8606A31A;
+	Mon, 21 Dec 2026 13:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgOGs1cj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3F31F000D9;
-	Mon, 21 Dec 2026 13:51:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAOx58o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD4321F000D9;
+	Mon, 21 Dec 2026 13:53:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861099;
-	bh=e0/zYRlgMxkCz/qCYLDBqCq9wXDtIauyN2Jn3GC6O5U=;
+	s=k20260515; t=1797861243;
+	bh=NrF96SIil8KGBe8nlJZBi1d2hFpMpX0j6omAtAmn58M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UgOGs1cjU7cAAMfZRvgiEz5l3o0gszFkE57S5LaeaZrjtwT2I1dc9le4yAe1Iiy/1
-	 M6wmMqucc8mJa6dqXXA710PpcxMYFkVbETlfvQD5nGVJJPWQ8aGcA/4y+jo7YzFm95
-	 WcaNw1khJx8dIKdkE3UfqH7lOtKdIZPjKaFai4Nq+HpitzWp8+EQJQus/ftsfDMAMH
-	 tFk1yV9Nl/sF3d2f4H0K/zyyrlwwUm4kgXcuqWR8S+XAHdcnEv/29n9FAeliYVtz79
-	 ZNGGCX2H8OFxMCdVyQjTNtccXdFraW4OinkrofLVfxfwVj13kMeLL2LxdJFQFAuOM3
-	 BzpsHGolK58kg==
-Message-ID: <sashiko-outbox-281744@kernel.org>
+	b=VCAOx58o/ev3aD5rAUuMxw5PE8gTTERgjMFdzKp6TdAMSYh0hzHNnxoh2eoEOxZXs
+	 2TXHbuGxzck7Hi+slSBj2MTUxB3AU9itQrpNZoLo2XOZJsNoWFkIDVW8UyWLx2SYsX
+	 JoBRPWTZE3MgKLlfoW+KpTb6UhuiTomea1dGcG8g4yxqAUfnJ6Npne2sJbXnUc5iQ9
+	 OrhMRI5NXOm7inO6BqulmevgPUkB4xIAEaL0xFkaZg1Uo4qybRfvkbymkOSxf+AYYP
+	 drI0encd5RlbnX1n3+psHfhxtalQym5XRjlhJ5ylG2BuWEUKwFG/ObwQFEsWaV3iql
+	 IBi6bPczTz6xg==
+Message-ID: <sashiko-outbox-281751@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/18] clk: mediatek: Skip common MMIO mapping for
- PLL-only controllers
+Subject: Re: [PATCH 6.12.y 4/4] clk: imx: imx8mp-audiomix: use
+ devm_auxiliary_device_create() to simple code
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akari Tsuyukusa" <akkun11.open@gmail.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0Ok1FRElBVEVLIENMT0NLIERSSVZFUlM=?= <linux-clk@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJQ0Ug?=
- =?utf-8?b?VFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221134402.3672780-2-akkun11.open@gmail.com>
-References: <20261221134402.3672780-1-akkun11.open@gmail.com>
- <20261221134402.3672780-2-akkun11.open@gmail.com>
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
+Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261221133056.1013075-5-liguangshuo@mail.sdu.edu.cn>
+References: <20261221133056.1013075-1-liguangshuo@mail.sdu.edu.cn>
+ <20261221133056.1013075-5-liguangshuo@mail.sdu.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -63,40 +61,73 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:51:39 +0000
+Date: Mon, 21 Dec 2026 13:53:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] clk: mediatek: Fixes trailer cites non-ancestor SHA 5a5a9ce0c656
+- [High] clk: imx: devm_auxiliary_device_create() blocks pgc_audio
+  runtime power-off
 --
 
-commit a0a1fd9754d71477e7644fb1fdcbfcce829350d3
-Author: Akari Tsuyukusa <akkun11.open@gmail.com>
+commit c98df128ab3b0d17c269b6cde6706f1be1d79429
+Author: Peng Fan <peng.fan@nxp.com>
 
-> clk: mediatek: Skip common MMIO mapping for PLL-only controllers
->
-> mtk_clk_register_plls() maps the PLL registers itself and does not use
-> the base address passed by __mtk_clk_simple_probe(). The common mapping
-> is therefore redundant when a descriptor only provides PLL clocks.
->
-> This change was mistakenly added when adding PLL support to the common
-> helpers.
-> Limit the common mapping to composite and divider clocks, which
-> actually use the base address.
->
-> Fixes: 5a5a9ce0c656 ("clk: mediatek: Add PLL support to common probe/remo=
-ve helpers")
-> Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
+clk: imx: imx8mp-audiomix: use devm_auxiliary_device_create() to simple code
 
-[Severity: Low]
-Does this Fixes: tag point to a pre-rebase commit outside the branch
-history?  Commit 5a5a9ce0c656 ("clk: mediatek: Add PLL support to common
-probe/remove helpers") is not an ancestor of this tree; the commit that
-introduced the mcd->plls check in this branch is:
+This commit replaces the manual auxiliary device allocation and
+registration in clk_imx8mp_audiomix_reset_controller_register() with
+devm_auxiliary_device_create().
 
-  Fixes: 3c4094d77c2e ("clk: mediatek: Add PLL support to common probe/remo=
-ve helpers")
+Link: https://lore.kernel.org/r/20251024-auxiliary-v2-1-a353dc9e6b1a@nxp.com
+
+> diff --git a/drivers/clk/imx/clk-imx8mp-audiomix.c b/drivers/clk/imx/clk-=
+imx8mp-audiomix.c
+> index 775f62dddb11d..131702f2c9ecf 100644
+> --- a/drivers/clk/imx/clk-imx8mp-audiomix.c
+> +++ b/drivers/clk/imx/clk-imx8mp-audiomix.c
+> @@ -230,50 +230,19 @@ struct clk_imx8mp_audiomix_priv {
+
+[ ... ]
+
+>  static int clk_imx8mp_audiomix_reset_controller_register(struct device *=
+dev,
+>  							 struct clk_imx8mp_audiomix_priv *priv)
+>  {
+> -	struct auxiliary_device *adev __free(kfree) =3D NULL;
+> -	int ret;
+> +	struct auxiliary_device *adev;
+> =20
+>  	if (!of_property_present(dev->of_node, "#reset-cells"))
+>  		return 0;
+> =20
+> -	adev =3D kzalloc(sizeof(*adev), GFP_KERNEL);
+> +	adev =3D devm_auxiliary_device_create(dev, "reset", NULL);
+>  	if (!adev)
+> -		return -ENOMEM;
+> -
+> -	adev->name =3D "reset";
+> -	adev->dev.parent =3D dev;
+> -	adev->dev.release =3D clk_imx8mp_audiomix_reset_adev_release;
+
+[Severity: High]
+Does switching to devm_auxiliary_device_create() prevent the pgc_audio power
+domain from powering off at runtime?
+
+Previously, adev->dev.of_node was left NULL.  devm_auxiliary_device_create()
+calls auxiliary_device_create() -> device_set_of_node_from_dev(), copying
+the parent audio_blk_ctrl DT node (with power-domains =3D <&pgc_audio>) onto
+the auxiliary device.
+
+When imx8mp_audiomix_reset_driver binds, auxiliary_bus_probe() ->
+dev_pm_domain_attach() -> genpd_dev_pm_attach() now attaches the auxiliary
+device to pgc_audio, since genpd_dev_pm_attach() does not skip devices with
+of_node_reused set.
+
+In this tree, imx8mp_audiomix_reset_probe() never enables runtime PM on the
+auxiliary device, so pm_runtime_suspended() stays false for it.  As a
+result, genpd_power_off() always returns -EBUSY and pgc_audio stays powered
+on permanently at runtime.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221134402.3672=
-780-1-akkun11.open@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221133056.1013=
+075-1-liguangshuo@mail.sdu.edu.cn?part=3D4
