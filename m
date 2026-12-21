@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838887;
-	b=Rq/YTEQ+zWducK0YoqC9PNdI/qU7UeS8AqHPHsP/ssSMmmDJk/XT5PXgsvmDI9lDH/B8
-	 1Ht7G0Fa8E5YpzHpCKxCdIIjjNijYy6tLHUou64Y3Fj7ue0EvbJN17QajyUIi/mC6EwVa
-	 WS0VBK0qonNJ/r2mTiJNUYvuI0h9iXx2mAo+9D0zqKbZauOBKJQ48qlSifcp2Td7Dj3tj
-	 y22do3ErZYBwLegWfAUo1eQh0vaaaLtnjjrinb7KirmT6/gyIZxnx51Y2R/kejq3s+bJF
-	 g+065IM5RB12m7nlzyDnPdRxYla+yt1fUYf5sIilHNvL/zis9+nEVs5XGMF2mBQqjGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838887;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=KorS+5nzZDnfYBE9BkdqXYxVdyjaQSMbcOEWSJm5Xp4=;
-	b=LCQdDaBkI1lTmc36/n5CRqeLKWBNWCHtlgYy4WasC5rZZVjynGBlMGXaNZClW1V3Zy2m
-	 2ls+SfvJKtaqHyHidsUDd+4SrYQVpzOD2agWDXPKNJu9t/TLPs2vvzRsey3UISmoftFiY
-	 pELT3NgzOQGJ5VOPxGZxlB/o1d6+cR0tJtC2Xo0eZnRsOOxDwbdxnfBoVm6dSF9lJ1d5D
-	 Eb55K88JfOoeDD9z+dJ1veeNiQjd4Es4clHslBpoh13bPOV/T8q0uNP168fKlzxR9J8NP
-	 RIgXNWfXUZ4AAurNDCvR5C7Xj7t+1fq2DxMuuuW26hwY5aUg6hXTnNIubui74jvAi6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWu75CK2;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797839267;
+	b=wG92kcdI3K+N7G9ypeLs1X3n3XXIuOPLWk5DcOgNlQ0yhyQSLEaZa/sPhD6VAQfa1yXQ
+	 PeKpDjEW3p3dHvVPVBg0M5scXwONdAJjk36Tx3uSdifOUxpJ50yH1U6yNrWJd0cJY/fY6
+	 d9e8gUbl7I6K4T3yddSK1pOYcQK3gSq7cRDbJR/6ioNYE3NjvvUDkQBdo0IAnGXuxy+In
+	 f/SD+3RBGOYm9EyuYSklJ1Moma8gIhJzk4/f2rlRbCqghERUkaepIBL92sB/QwMyvcxdb
+	 kUOSM/c3LaJDgbhwlBkeOTVPnY1yevitvR1jm6JBAY1W6AkqFTK0W7/8NDL3HjmUplg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839267;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2epumVwnIZSCNE9fIXRBt09rFaftQ2o+EKQIekhimSg=;
+	b=BMImBzzgd1ch6a0SCwF3dBKSaGuN1g+0D5CEkXWDFTGzvDaCSClZfNHbMmoJ327wtGzH
+	 R6hLp7gxStpW5tuPSYFTceX23Gkdi6X178xEAaXLKd7x0YXCe0Wxpmn4fC8yB7Xf7iXXu
+	 KNb5c/KKos9KyQA9oBswXROSTaNUCmwbNjQqQYEa+pSH/QnElYpaDbZVuG3oAfi9Caeug
+	 YNnvnKJLI0dhixQJH6CDPcXRQiDpQ2Tw+iwb7/Yl38TgkPeksFGGalM4Qf1siZYaU8iNC
+	 r9aWCq18EZIy42dE3sCwIE2vlyIbe1AW7QmOH7IP7B4RBoscoAcSsQus1Rjw3hY5dzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjxQl3rX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E880606A31A;
+	Mon, 21 Dec 2026 07:47:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjxQl3rX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797839266;
+	b=YdgPITjD4OASBm/Xn4rpgYHShHQ5ClgTzyssVrhj8bbLMpuno0BlENtQLzDE6zZOBo7k
+	 U5YmrNW2LquXyktT/k0e/BZhZntYdqVr7LIkLUfTalA2PuCjxj21UBt/AsBQ+snoR5nqC
+	 Mzfoakvn4mxl5I8mmVdsDf0yzfOn6BMlIf7bZNv5eokFSor0uKFPnP42hdwcC8TXm4SmA
+	 Pfq5Dncw5XxoqSV70WkLc/nEtuPOTkQaqj+nGhHVqUDbI2BAZcxL0EKodU+paGHUsmQL3
+	 cbCkFV+TgE8xt+hhyjp1FzwcQHS/VLXaF/uHiAnKgVt/yhW/XoKFF/jatEVfsZebNNQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797839266;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2epumVwnIZSCNE9fIXRBt09rFaftQ2o+EKQIekhimSg=;
+	b=r+2U/PGbM7zSgrjalilApR8RPR1EeePHm5EZAH1IpohBUPI7LI7XZ+ogZ/Ht4EXfBUPX
+	 zGFKT5WwoCwOkGM5VpCvYnz4tuOLjUC9OLlSQ/+GFyDgSxH1ELTaH4R3p0C+1MZjnqaRl
+	 jPBh6NHskmB3w+NCcQWQqYzqNmUDkYIwgMYfrhqEefJJ68Tm+0vko3w4Q7/Z6Z9AxccFP
+	 XRZrWngZVHhJWjOz4G1+wdN/q9G2g/HjsW5OE+PwZRQWSd2yVtsTtwRbAcg10YwK6YNWn
+	 Dxqgz5ZUa4+1LfhpC9Z9bbiZNLXsaQMktzJQs+GGkj78OydjMAIibHlKz8EqA5E7XGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E635606A33F;
-	Mon, 21 Dec 2026 07:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E635606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWu75CK2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ko
-	rS+5nzZDnfYBE9BkdqXYxVdyjaQSMbcOEWSJm5Xp4=; b=GWu75CK2xMs5s1525v
-	9BMjmKf6AI/okzXSMgZ89Ggz6Ir1DS9joC78u1VkIJBSGPFG/XYLxLYoELwE9raE
-	uXEtIG78m567Fff5/6gV7vC9I9dHo+ztYzYm18SR2K1XcNGI7oWrpxDwYCk/UGMl
-	QumQY49DFJcOD00wV7qsTmWJg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD332QB2ChrsSpXPQ--.35475S2;
-	Mon, 21 Dec 2026 15:40:49 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] clk: renesas: r9a06g032: propagate clock registration errors
-Date: Mon, 21 Dec 2026 15:40:47 +0800
-Message-ID: <20261221074047.318653-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220130446.209560-1-zihengw03@163.com>
-References: <20261220130446.209560-1-zihengw03@163.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5716B1F000D9;
+	Mon, 21 Dec 2026 07:47:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797839266;
+	bh=2epumVwnIZSCNE9fIXRBt09rFaftQ2o+EKQIekhimSg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WjxQl3rX3cSUtlA3JPK10KC2k8SwZrz/UKMThygSsOQ2quH7pd4nDqTbDXCaYFE56
+	 wIHCrQFp8h2tcISAo9px6qfj9V7oRAeUQM877BuSvZ9p10sgmFAiEi4RYdP4d/j5VV
+	 5BlmPaQKOx3a4z+/wJXc97Pp4PEHYdTOmlzjdgRucEeQhmAQZq5XqblFmdc0Gu/j4y
+	 y5h3LEZyFVE7RSuBFf3GgOFNPGMPGrjWlRK0f8coQMJoiyIzgyRL+Hts4szv+unavi
+	 SZwZ8Lv0os+IJXNUq4peJ7TL8boVdkvcc2wuGPXIKY8aRs7dXqn7xEXh3avlZRXgyi
+	 ZSOuyuvRpubFg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E007F55FFC;
+	Mon, 21 Dec 2026 07:47:45 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 07:47:12 +0000
+Subject: [PATCH] clk: qcom: camcc-sm8250: Keep the GDSC clock on without
+ registering it
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,166 +83,124 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD332QB2ChrsSpXPQ--.35475S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JF13GrWDuw4rKr1fGw45Wrg_yoW7CF47pa
-	1vgr15Aw4Yqr18uw4vyF1UCF95K3WrKFW8urWrJw1xZr1DXry8KF47XFy0vF98CrZ5u3yY
-	qa1UWa1UCrWDZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UtHUgUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QEba2so2AG2IwAA3T
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-camcc-sm8250-gdsc-clk-v1-1-999d287f8fe5@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOTQ6CMBCFr0K6diJtKBCvYly0wwBVKaZTDYb07
+ rYal9/L+9sFU3DE4lTtItDLsVt9BnmoBM7GTwRuyCxUrVqpZA+2ATQLIvDSK13DNDAC3m8gu8b
+ qdtTYKRQ5/gg0uu1bfb78mJ/2ShhLX3FYwwQ2GI9zkQoePW0R/mPFNDuOa3iXgymlD+DMqPOwA
+ AAA
+X-Change-ID: 20261218-b4-camcc-sm8250-gdsc-clk-174b56f5c72c
+To: Bjorn Andersson <andersson@kernel.org>, Stephen Boyd <sboyd@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Atanas Filipov <atanas.filipov@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839265; l=3289;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=CMr2JU8n/U01m2eDMAUEm4L483UlrlrHJuuQb8PBN1I=;
+ b=WYMiZ3dLUA86U088ZLhB0xmc9k7z8fIev376Sv3xRa9wHP2BHdY9WhZzxrPHbhMqjfhAaG3lL
+ YQTYC8U0rBNDIpQ6hF/KzoC+qYPjJi3vQzPdrhn65d64Of/sfuhu5mN
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-r9a06g032_clocks_probe() stores each registered clock in
-clocks->data.clks[] and later passes clocks->data.clks[d->source - 1]
-directly to __clk_get_name(). While the four driver helpers
-r9a06g032_register_{gate,div,bitsel,dualgate}() return NULL on failure,
-clk_register_fixed_factor() (K_FFC) returns an ERR_PTR. Because
-__clk_get_name() only handles NULL and dereferences ERR_PTR values, a
-K_FFC registration failure crashes when a later child clock looks up
-its parent name.
+From: Erik Peterson <emcp@enser.io>
 
-Returning NULL from the four helpers or propagating NULL verbatim into
-clocks->data.clks[] hides registration failures from DT consumers
-(of_clk_src_onecell_get() returns clocks->data.clks[idx] verbatim, and
-the clock core treats NULL as a valid 0-Hz dummy clock). In
-create_add_module_clock(), IS_ERR(NULL) is also false, so
-pm_clk_add_clk(dev, NULL) causes pm_clk_acquire() to fall back to
-clk_get(dev, NULL), binding DT clock index 0 while leaving the actual
-module clock unconfigured.
+cam_cc_gdsc_clk is registered as a CLK_IS_CRITICAL branch of
+cam_cc_xo_clk_src, so the clock framework keeps that RCG enabled for as
+long as the system runs, whether or not a camera is in use. That holds
+the camera clock controller's bi_tcxo vote, which keeps CXO from being
+released in system suspend.
 
-Return ERR_PTR(-ENOMEM) on allocation failure and preserve the
-clk_register() error pointer in all four r9a06g032_register_*()
-helpers. Initialize clk to ERR_PTR(-EINVAL) in the probe loop. When
-d->source is non-zero, check IS_ERR_OR_NULL(parent) before calling
-__clk_get_name(parent); if the parent failed or is missing, propagate
-IS_ERR(parent) ? parent : ERR_PTR(-ENOENT) into
-clocks->data.clks[d->index] and skip registering the child clock.
+The other camera clock controllers of this generation (sm8150, sc8180x,
+sm8450, sm8550) do not register the GDSC clock. They list it in
+clk_cbcrs, so qcom_branch_set_clk_en() turns it on once at probe and
+nothing holds its parent. Do the same here.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1,
-CONFIG_COMPILE_TEST=y, CONFIG_CLK_R9A06G032=y); not tested on real
-hardware.
+Tested on a Samsung Galaxy Tab S7+ (SM8250). With the cameras off,
+cam_cc_gdsc_clk is gone from clk_summary and cam_cc_xo_clk_src is no
+longer enabled. With the cameras on, all three sensors bind, and the
+rear and front cameras each captured 20 of 20 frames with no camss, CCI
+or GDSC errors.
 
-Fixes: 4c3d88526eba ("clk: renesas: Renesas R9A06G032 clock driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+The code and this changelog were prepared with the help of an AI coding
+assistant. The submitter has reviewed both and takes responsibility for
+them.
+
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-Changes in v3:
-- Return ERR_PTR(-ENOMEM) on allocation failure and the clk_register()
-  error pointer from all four r9a06g032_register_*() helpers instead of
-  NULL, and initialize clk to ERR_PTR(-EINVAL) in the probe loop.
-- Propagate IS_ERR(parent) ? parent : ERR_PTR(-ENOENT) instead of
-  copying NULL into skipped child slots, preventing dummy-clock exposure
-  and the pm_clk_add_clk(dev, NULL) -> clk_get(dev, NULL) fallback.
-- v2: https://lore.kernel.org/r/20261220130446.209560-1-zihengw03@163.com
+---
+ drivers/clk/qcom/camcc-sm8250.c | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-Changes in v2:
-- Keep ERR_PTR values in clocks->data.clks[] instead of converting
-  K_FFC registration failures to NULL, and check parent validity before
-  calling __clk_get_name().
-- v1: https://lore.kernel.org/r/20261220093406.183318-1-zihengw03@163.com
-
- drivers/clk/renesas/r9a06g032-clocks.c | 35 ++++++++++++++++++++++------------
- 1 file changed, 23 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
-index 871a915c24b8..b4fad20dd74a 100644
---- a/drivers/clk/renesas/r9a06g032-clocks.c
-+++ b/drivers/clk/renesas/r9a06g032-clocks.c
-@@ -893,7 +893,7 @@ r9a06g032_register_gate(struct r9a06g032_priv *clocks,
+diff --git a/drivers/clk/qcom/camcc-sm8250.c b/drivers/clk/qcom/camcc-sm8250.c
+index 21e942367621..f04991e753c2 100644
+--- a/drivers/clk/qcom/camcc-sm8250.c
++++ b/drivers/clk/qcom/camcc-sm8250.c
+@@ -1448,24 +1448,6 @@ static struct clk_branch cam_cc_fd_core_uar_clk = {
+ 	},
+ };
  
- 	g = kzalloc_obj(*g);
- 	if (!g)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
+-static struct clk_branch cam_cc_gdsc_clk = {
+-	.halt_reg = 0xc16c,
+-	.halt_check = BRANCH_HALT,
+-	.clkr = {
+-		.enable_reg = 0xc16c,
+-		.enable_mask = BIT(0),
+-		.hw.init = &(struct clk_init_data){
+-			.name = "cam_cc_gdsc_clk",
+-			.parent_hws = (const struct clk_hw*[]){
+-				&cam_cc_xo_clk_src.clkr.hw
+-			},
+-			.num_parents = 1,
+-			.flags = CLK_IS_CRITICAL | CLK_SET_RATE_PARENT,
+-			.ops = &clk_branch2_ops,
+-		},
+-	},
+-};
+-
+ static struct clk_branch cam_cc_icp_ahb_clk = {
+ 	.halt_reg = 0xc094,
+ 	.halt_check = BRANCH_HALT,
+@@ -2303,7 +2285,6 @@ static struct clk_regmap *cam_cc_sm8250_clocks[] = {
+ 	[CAM_CC_FD_CORE_CLK] = &cam_cc_fd_core_clk.clkr,
+ 	[CAM_CC_FD_CORE_CLK_SRC] = &cam_cc_fd_core_clk_src.clkr,
+ 	[CAM_CC_FD_CORE_UAR_CLK] = &cam_cc_fd_core_uar_clk.clkr,
+-	[CAM_CC_GDSC_CLK] = &cam_cc_gdsc_clk.clkr,
+ 	[CAM_CC_ICP_AHB_CLK] = &cam_cc_icp_ahb_clk.clkr,
+ 	[CAM_CC_ICP_CLK] = &cam_cc_icp_clk.clkr,
+ 	[CAM_CC_ICP_CLK_SRC] = &cam_cc_icp_clk_src.clkr,
+@@ -2405,7 +2386,17 @@ static const struct regmap_config cam_cc_sm8250_regmap_config = {
+ 	.fast_io = true,
+ };
  
- 	init.name = desc->name;
- 	init.ops = &r9a06g032_clk_gate_ops;
-@@ -919,7 +919,7 @@ r9a06g032_register_gate(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &g->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(g);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1065,7 +1065,7 @@ r9a06g032_register_div(struct r9a06g032_priv *clocks,
- 
- 	div = kzalloc_obj(*div);
- 	if (!div)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	init.name = desc->name;
- 	init.ops = &r9a06g032_clk_div_ops;
-@@ -1088,7 +1088,7 @@ r9a06g032_register_div(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &div->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(div);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1151,7 +1151,7 @@ r9a06g032_register_bitsel(struct r9a06g032_priv *clocks,
- 	/* allocate the gate */
- 	g = kzalloc_obj(*g);
- 	if (!g)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	names[0] = parent_name;
- 	names[1] = "clk_pll_usb";
-@@ -1170,7 +1170,7 @@ r9a06g032_register_bitsel(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &g->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(g);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1241,7 +1241,7 @@ r9a06g032_register_dualgate(struct r9a06g032_priv *clocks,
- 	/* allocate the gate */
- 	g = kzalloc_obj(*g);
- 	if (!g)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 	g->clocks = clocks;
- 	g->index = desc->index;
- 	g->selector = sel;
-@@ -1269,7 +1269,7 @@ r9a06g032_register_dualgate(struct r9a06g032_priv *clocks,
- 	clk = clk_register(NULL, &g->hw);
- 	if (IS_ERR(clk)) {
- 		kfree(g);
--		return NULL;
-+		return clk;
- 	}
- 	return clk;
- }
-@@ -1353,10 +1353,21 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
- 
- 	for (i = 0; i < ARRAY_SIZE(r9a06g032_clocks); ++i) {
- 		const struct r9a06g032_clkdesc *d = &r9a06g032_clocks[i];
--		const char *parent_name = d->source ?
--			__clk_get_name(clocks->data.clks[d->source - 1]) :
--			__clk_get_name(mclk);
--		struct clk *clk = NULL;
-+		const char *parent_name;
-+		struct clk *clk = ERR_PTR(-EINVAL);
++static const u32 cam_cc_sm8250_critical_cbcrs[] = {
++	0xc16c, /* CAM_CC_GDSC_CLK */
++};
 +
-+		if (d->source) {
-+			struct clk *parent = clocks->data.clks[d->source - 1];
++static const struct qcom_cc_driver_data cam_cc_sm8250_driver_data = {
++	.clk_cbcrs = cam_cc_sm8250_critical_cbcrs,
++	.num_clk_cbcrs = ARRAY_SIZE(cam_cc_sm8250_critical_cbcrs),
++};
 +
-+			if (IS_ERR_OR_NULL(parent)) {
-+				clocks->data.clks[d->index] =
-+					IS_ERR(parent) ? parent : ERR_PTR(-ENOENT);
-+				continue;
-+			}
-+			parent_name = __clk_get_name(parent);
-+		} else {
-+			parent_name = __clk_get_name(mclk);
-+		}
- 
- 		switch (d->type) {
- 		case K_FFC:
+ static const struct qcom_cc_desc cam_cc_sm8250_desc = {
++	.driver_data = &cam_cc_sm8250_driver_data,
+ 	.config = &cam_cc_sm8250_regmap_config,
+ 	.clks = cam_cc_sm8250_clocks,
+ 	.num_clks = ARRAY_SIZE(cam_cc_sm8250_clocks),
+
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261218-b4-camcc-sm8250-gdsc-clk-174b56f5c72c
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
+
 
