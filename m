@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811808;
-	b=piwdobYQI8xUQqvyBL2G4L4mkEqEcMBaRdMDYS0tyir7n7p//t3ueeGNo1zJYwjyVOdo
-	 kpN/hLLRhx8UFtkJpE7o3mtvFShBwcMhpVViGBbRFyya2iO7CrytNbl10P0yfAXkH8VlL
-	 DVNLYRs163W+kRgteBj07ECs8LT+Yg1FIWvuepAdNBG3BV2CVrrqRss3l4FsGyKiyv5Cf
-	 RYq3e7CtPn4vE8ZdH/fmRURs/4W8K6eozkVINoS+WF06zgZ6FPIRoFj7USOefVxjDhdgP
-	 KUbXHAqvyb5KlZWS6EMMt4qCrKNnpi81BAGTxXFylfWlWVCw/SKKpdyiD4luPb0tFEw==
+	t=1797811891;
+	b=czB5LsVeUa9R/3/z76VLLF3TDtZ2Rd/zDdI3SUf2sQns+75z+tJNRckwNDk9JWVfuNO/
+	 Gy7Z2WSJBu4EKaNrYOb+cbCKlT/Xki1LYouYyLuR7d57CpzBl2+gxIR8SNtmNVNz2hzgo
+	 GGjfz/oM/9QnyXSpVm1LwqKTgTaWH4Ft5KxVPOV8zui1AXkd+WCaz3MocY7CJ7bniWMiQ
+	 W8Z5byzioozU9VNRk5VwP0PpThHJ5TD688lzD9geBQSos8UkmV2Qu2x8iIN3hQ/fd/7kH
+	 jqoPm3suY23KRNiow4TkD3wCC6ijST+BeKOzHEmv4rW0QULVG2KCg4dfBac9fSO40WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811891;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5Xk/7DVKe+kCzLvpP4qi2/4aa3K9gHSRdMyZrtTau8U=;
-	b=wIFGlfj5AZolu6nqWYB9hP0NySKWCptlXgfoA3K2WfVAmlKKMGBJnpbyOvvaVgRwkcDq
-	 mFqCE0OrEr5GR2MEK8M8T9fjf1bQNgayvKoV9vCFsPbb7glRop412e8TUolMIRZN6O6m4
-	 npCyZMWgej1cAWNP/h9z5Z0WzjQbYsiDY5czgzn12sZCY+T7/w6vXXdpfk+x+Bvm8IOhs
-	 iE6U2L0HI5uMMZGoj5wmkrszs/W28MXfUIWxOaRVncdKX9No5sy/3dcJY6rfDcMyzIUtV
-	 ZK/V9cqGMau5xXdnWdZBTUX9no/KAXL3fsJfcMgJOPHgDC6Myl7HzZXULxx94MdHugA==
+	bh=3NsT1bATPZcO8q6PzP4rbUz3Pd3ZH8PYpqlIf/UyA0U=;
+	b=UtfOTzMbUTxPNj9VOV5CEDJQyFN44cQsHHNvyWQVdIjZDM5U/+gBqXW7rWUY5SRn/3FD
+	 +ftbzLtIYEX+CIRe6H77RF09tNXMrdmVEiAzvEgl8Uh5rWn42Tf9l6leGIoGtVm+8QhND
+	 CNvEhUc/fqIfCaxBqja0eWvWZI3nn8C2+bY6hOwG81thetKEtmKqr6n16Nutqmv1m820p
+	 Q+5G+U8WEGoHt06a+wnE4ZytqCe1U4hxaTdMM82UwpNKvnxlY4WhjJhlBjYaeFPWfqKTd
+	 +dmMYah9g78NBu5ACVPRY93w2IIW/pnQ09d4d/bJ3OG+n/qqscNpf00CkYend3zZlUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avYTNo2R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rix8tytR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AE9606A31A;
-	Mon, 21 Dec 2026 00:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28478606A31A;
+	Mon, 21 Dec 2026 00:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avYTNo2R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1E491F000D9;
-	Mon, 21 Dec 2026 00:10:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rix8tytR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2CB21F000D9;
+	Mon, 21 Dec 2026 00:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811807;
-	bh=5Xk/7DVKe+kCzLvpP4qi2/4aa3K9gHSRdMyZrtTau8U=;
+	s=k20260515; t=1797811891;
+	bh=3NsT1bATPZcO8q6PzP4rbUz3Pd3ZH8PYpqlIf/UyA0U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=avYTNo2Ri3+7Hsr7CfQk34gId0DTQ1dRdwWMJb88/hjMz/e3+06e7NsOKFHKrvkeF
-	 UDQ55qT3xJv7gP1fUpc9icT8CyoPPY+hDe/qQz4FkWLmR+oBBg+zMnENDL+ZV+JBga
-	 avN4ITcaOQc4fLk9+6xnaCeOSezwIQpx6Y5hk5F8AUclulViy5R4Qu5H/maEIG7Ima
-	 y/169l8pSZteIG0yzXxm3FtGvxWu/sXVjxamY2f7PkkZ2zFWOUmhFOU4JnQc9e3rVT
-	 JwHaT59mVFuNKfd4LtsUzEtftMWrXoPWF9KFG4ol3DIYc2LlTOlu7yTu/u5M0BUL57
-	 ZuNunW+Nedxrg==
-Message-ID: <sashiko-outbox-280723@kernel.org>
+	b=Rix8tytRQB79S7FMMvAc2BRYzh/fRJOl+xqK38LcTjqFhRLttA7f7dEam9oz/dsk/
+	 J7crVSkYHWQUBMJ7CmonAXrfuV2SVYaviCqR5Pk/Zrp0amoE+qNulp6sC1qWHXcvqi
+	 b4pUTRd30eLStDGdg/x6TVUNbkYhPtRyNZaCLIkG7VPjV4KSsMFDa3SqXvSw2XqXxK
+	 /eo/eJTd5HeRwYkd2DuvUGH5hFDX6CDPzuODZwnB8YBvtki4Z4erjcI/zCDJVZ3qAH
+	 PmYxC+jmsh14AD+jCBgugPm0oLpLbgRrReOfOp8A+wOa8gTnEl86yCeXmmNaQATClT
+	 JvHpJKK8r0XSg==
+Message-ID: <sashiko-outbox-280729@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 02/18] dt-bindings: iommu: arm,smmu: document the
- MSM8974 GPU SMMU
+Subject: Re: [PATCH v2 05/18] iommu/qcom: don't touch suspended context
+ banks from the shared IRQ
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219-msm8974-iommu-upstream-v2-2-12882002dc07@oss.qualcomm.com>
+In-Reply-To: <20261219-msm8974-iommu-upstream-v2-5-12882002dc07@oss.qualcomm.com>
 References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
- <20261219-msm8974-iommu-upstream-v2-2-12882002dc07@oss.qualcomm.com>
+ <20261219-msm8974-iommu-upstream-v2-5-12882002dc07@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,99 +61,64 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 00:10:03 +0000
+Date: Mon, 21 Dec 2026 00:11:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] dt-bindings: iommu: arm,smmu: use items list for msm8974
-  interrupts
-- [Low] dt-bindings: iommu: arm,smmu: constrain #global-interrupts and
-  require clocks
-- [Low] dt-bindings: iommu: arm,smmu: order clocks before clock-names
-  for msm8974
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] iommu/qcom: level-triggered IRQ livelock when
+  pm_runtime_get_if_active() fails
 --
 
-commit 25bab1f075473dfb200a7ed523726dea3ea8a835
+commit 5944ca4bed84ab6bbb3fdfd27c5e7377bf8b4cff
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-dt-bindings: iommu: arm,smmu: document the MSM8974 GPU SMMU
+iommu/qcom: don't touch suspended context banks from the shared IRQ
 
-This commit adds the qcom,msm8974-gpu-smmu compatible string to the Arm
-SMMU binding along with its clocks, interrupts, and power-domains
-constraints.
+This commit guards register accesses in qcom_iommu_fault() with
+pm_runtime_get_if_active() and pm_runtime_put() so the shared fault IRQ
+handler returns IRQ_NONE when the IOMMU is not runtime active.
 
-> diff --git a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml b/Docu=
-mentation/devicetree/bindings/iommu/arm,smmu.yaml
-> index e486d369c760f..a746a0c9cc150 100644
-> --- a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
-> +++ b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
-
-[ ... ]
-
-> @@ -394,6 +398,37 @@ allOf:
->                  - description: bus clock required for downstream bus acc=
-ess
->                  - description: bus clock required for the smmu ptw
+> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
+arm-smmu/qcom_iommu.c
+> index a54765620d23c..8a2f803dc0751 100644
+> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+> @@ -191,13 +191,18 @@ static const struct iommu_flush_ops qcom_flush_ops =
+=3D {
+>  static irqreturn_t qcom_iommu_fault(int irq, void *dev)
+>  {
+>  	struct qcom_iommu_ctx *ctx =3D dev;
+> +	struct device *iommu_dev =3D ctx->dev->parent;
+> +	irqreturn_t ret =3D IRQ_NONE;
+>  	u32 fsr, fsynr;
+>  	u64 iova;
 > =20
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,msm8974-gpu-smmu
-> +    then:
-> +      properties:
-> +        clock-names:
-> +          items:
-> +            - const: iface
-> +            - const: bus
-> +            - const: tbu
-> +
-> +        clocks:
-> +          items:
-> +            - description: Clock required for SMMU register group access
-> +            - description: Clock required for underlying bus access
-> +            - description: Clock required for Translation Buffer Unit ac=
-cess
+> +	if (pm_runtime_get_if_active(iommu_dev) <=3D 0)
+> +		return IRQ_NONE;
 
-[Severity: Low]
-Should clocks be listed before clock-names here?  DT binding schemas follow
-the canonical property order of clocks, clock-names, interrupts, and
-power-domains.
+[Severity: High]
+Can returning IRQ_NONE here livelock the CPU on a level-triggered context
+fault interrupt?
 
-> +
-> +        interrupts:
-> +          description:
-> +            The two non-secure global interrupts, followed by two context
-> +            interrupts. The hardware signals context faults on context
-> +            interrupt index 1, so both context entries describe the same
-> +            interrupt line.
-> +          minItems: 4
-> +          maxItems: 4
+qcom_iommu context fault interrupts are IRQ_TYPE_LEVEL_HIGH and stay
+asserted while ARM_SMMU_CB_FSR has fault bits set.
+pm_runtime_get_if_active() returns 0 whenever runtime_status is not
+RPM_ACTIVE, including during RPM_SUSPENDING before clocks are gated:
 
-[Severity: Low]
-Can interrupts use a 4-entry items list with per-entry descriptions instead
-of minItems/maxItems and free-form prose?  That matches clocks above and
-lets dtschema enforce the fixed length directly without restating counts in
-the description.
+rpm_suspend()
+  __update_runtime_status(dev, RPM_SUSPENDING)
+  __rpm_callback()
+    spin_unlock_irq(&dev->power.lock)
+    <hardirq>
+      qcom_iommu_fault()
+        pm_runtime_get_if_active(iommu_dev)  <-- returns 0 (RPM_SUSPENDING)
+        return IRQ_NONE                      <-- CB_FSR stays set, re-fires
 
-> +
-> +      required:
-> +        - power-domains
-
-[Severity: Low]
-Does this block also need #global-interrupts constrained to const: 2, and
-clocks and clock-names in required?
-
-Because arm_smmu_device_probe() derives num_context_irqs from
-#global-interrupts, a node with 4 interrupts and a different
-#global-interrupts value passes validation but either misassigns a global
-interrupt or fails probe.
-
-Similarly, arm_smmu_device_probe() uses devm_clk_bulk_get_all(), which
-succeeds with zero clocks if the property is omitted.  Requiring clocks,
-clock-names, and power-domains prevents a node from passing validation and
-accessing unclocked registers.
+Because ARM_SMMU_CB_FSR is never cleared, the GIC immediately re-asserts
+the IRQ on exit, blocking qcom_iommu_suspend() until note_interrupt()
+disables the shared IRQ line.  With ARM_SMMU_SCTLR_CFCFG set, losing the
+shared fault IRQ also leaves faulting DMA clients stalled indefinitely.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-msm8974-io=
-mmu-upstream-v2-0-12882002dc07@oss.qualcomm.com?part=3D2
+mmu-upstream-v2-0-12882002dc07@oss.qualcomm.com?part=3D5
