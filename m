@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973516;
-	b=0b5m9urShLkYu67hBUhFW95NR6SEz2hCcJQcPd2vP/RRXQcxwHXLeIFflivaccMY76Q+
-	 ogO166eogCsQYXUzbc0vYCk5eUEbX6RULv3faI7MCCWjpe+GI+l/LeFSFKKAkM1JV4G0S
-	 Iui167c9e7fbahasFMjGCIFY0nX0Vydmy2JExjkxn8lX9rpxnu5ACzkr4bFVllTHYBEeP
-	 fUQZ3E+Hy6BlOG3lyqKjVut6PTHOrBCDjN0OsQTNtTxmcgw2lXSTuKfiCFwkOHWejFK3S
-	 KPtJ8SJzgS+WFCeweIP6hNrdLR6nn1xoQnkKDPYAf0N54b+OCf+98zZa3GJaZHqA4qw==
+	t=1797973638;
+	b=pwpqpED/HlTfmnEXwcxvyky/TeB9Wm9BinEJUSVMynGXFf0TSJ3H5py8eSEH+LcOfzbo
+	 crMYBX/xM0OMlnWYraEk65qDm6NSE1b7WnvL8pkNBz8XuuqmgBjv+8WPp75L2de1jmk5s
+	 WmU7qgqn8cHE6YI0XhGCepeXDVc1L4em1Rev1wnG/iWedGZUad0goEngaMNQ48ul7R7Vf
+	 HmsJJvTwOnelIh0Qf9ivCCOWyzj9eJCOXtcKB+Ixev3kt7a5VZH7i1ZysAgztYAYSWN1+
+	 /nBEFjJE7Nb8ZifL0Fh7npAKV4XtsvSdZY4TQ1fBmIJGNZyRz4tgt1ZAjFlgGm89oAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973638;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=04aM1+S92aiwE8aDu+ltPFZYEXafPECed+Lyj2BY6Ws=;
-	b=RAL8PXY8q+wA/J2TZEjau38KCtD/H5TvShMMGNnX17d+7GNPJACTsDeJ60i3dlCBYIB6
-	 XiBWeumQRyOGdlQlvSaA6RQPe40RUk8jDztXY2Yt+eh9MsDRiQlox28qDXY0wtCeqvWfw
-	 HK6qgLbgmsE37JIGlnegDj1k+GbQeNZAAE+C7s6KtrFnzIhB8vcCjm26F0ljA2JvqLvWb
-	 Y5j40iPYAglIEfRYFzsQhTtI/cnoNNPXiuvdVI/k8b0WKbn2Zoe3Wu1RD8ra8Ja2NfPnZ
-	 BoIDFKBhXmQolNjLC9feW3qt40N0hgnI/XX402kJL0R+TocrQAIub7DF4/3h6DXgzkw==
+	bh=StCUMIX4f9kUClKWCngmZmTE34sDU6mOKAkUs/Ld0eg=;
+	b=D+gQpuOblf5CjZOLIBp/rqY16btzHpUP8dg6lkU9BW7WuoeLCtLRj/HFV5fgoJU3JK8U
+	 2CkPMi8XxY1zcImVOy52fIesPruCCZgHLBLJwi//8Hca3SYIMeKCrRSajviZNL+omXAH9
+	 a7vtVYzICIJswp4dWzy74P5EzccOSDgf4H5Chw59aimoAdXfHRBDQqCs5RoF70fw9y6Mw
+	 sErYRn35njyomSlvfYDwIFUkUgrMTSdwMiEnQbF2wxgU7fXKU+3q7cd3Dr90hhsMUfqf2
+	 MmUXYbeHKbhw3vjK/4znl/ytRkaQmlGRXNRDZJsvlcZWQZKIvMQ/L1F8zLURHnj+gAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnO8fPkQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaqP6Hsp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9D1606A333
-	for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 21:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170A1606A31A;
+	Tue, 22 Dec 2026 21:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnO8fPkQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866031F000D9;
-	Tue, 22 Dec 2026 21:05:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaqP6Hsp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A921F000D9;
+	Tue, 22 Dec 2026 21:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973516;
-	bh=04aM1+S92aiwE8aDu+ltPFZYEXafPECed+Lyj2BY6Ws=;
+	s=k20260515; t=1797973637;
+	bh=StCUMIX4f9kUClKWCngmZmTE34sDU6mOKAkUs/Ld0eg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WnO8fPkQHGzescaK2Lq8BXrMf4i3qK3rJSh6daXu9d+b1j/h5LOFeYOhR0mRVmgn0
-	 omQj8HdVWhRxpUtcUYENP3/ckuTSXMv4CE3Nd6qOb/QjXeMkp0XU5Uk8GHFBwsaxyM
-	 /qrL8eaYCsA+mQfHTDO01fT92ulvT6A6z9WVtftZm0vsRGuso6ClUa0bWmlgjUsvwr
-	 vQHu+ovyI0Ns0nHXBnvXwsO6UscdU36JHOX+emZJ0oWdcplXmAtrwOVIiYg/qRlLj6
-	 pB6KeT5s5lVyB5cpCZPDPGaRn6+0yMx+B0INtUdzeinJ5pGvjzR74KD1JTUTbUSHDF
-	 dj286aGEqFxuw==
-Message-ID: <sashiko-outbox-284998@kernel.org>
+	b=SaqP6Hspnf6mETy0Jbxdo0MKOh42ZBjoZrMuMC3ykNNYsFLN+MxLE6PM6a7qHOltT
+	 b4VjWoN/EiK1JQX5zvA750Np1PFk1xk8wnujlLWq2V48xN8XvgR/YvUJle0Obc4+PH
+	 ctiQz//ZnTEytrH2JOzZiCmuGOhEfUkO477uWF5X1C+0AnME4gf1ctJhA3BsMFRxrd
+	 wkRBdTbvL4yPmFvz79iIhpfFQVVD/uE0D9dBFDgK7vXIL7nR+VG3U6w2cKuF/Vvrsk
+	 yF3+iRmeu4BcR/3JRiXiGrX5U8ShVaCwwRUL7DAR8UN+QSYG/4aCdJ1y2IiRElLRLs
+	 Izk0nWYnUFY0g==
+Message-ID: <sashiko-outbox-285003@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 05/13] clk: meson: gxbb: enable rate setting for
- GXL HDMI PLL
+Subject: Re: [PATCH] clk: qcom: branch: only report branches as enabled when
+ they are running
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261222-aml_pll_clock-v4-5-ea35e7707803@aliel.fr>
-References: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
- <20261222-aml_pll_clock-v4-5-ea35e7707803@aliel.fr>
+To: "Jens Glathe" <jens.glathe@oldschoolsolutions.biz>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
+In-Reply-To: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
+References: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,115 +60,174 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:05:16 +0000
+Date: Tue, 22 Dec 2026 21:07:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] clk: meson: gxl_hdmi_prediv stays read-only preventing N=3D1
-  setup
-- [High] clk: meson: gxbb_hdmi_prediv stays read-only and misses CNTL
-  bit 27
-- [Medium] clk: meson: NOINIT_ENABLED permanently skips GXL HDMI PLL
-  init_regs
+- [Medium] clk: qcom: clk_branch2_is_enabled() skips unused clock and
+  memory cleanup
+- [Medium] clk: qcom: clk_branch2_is_enabled() omits halt check on voted
+  branches
+- [Medium] clk: qcom: clk_branch2_is_enabled() reads uninitialized val
+  on regmap error
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] clk: qcom: uninitialized stack memory in
+  clk_branch_in_hwcg_mode() [1]
 --
 
-commit 2e6d2b6f89f658b5089ed67903bdc8d947808908
-Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
+commit 1b484e4a46f3d7998c407eef810c49e725c52455
+Author: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-clk: meson: gxbb: enable rate setting for GXL HDMI PLL
+clk: qcom: branch: only report branches as enabled when they are running
 
-This commit configures the multiplier range and initialization register
-sequence for gxl_hdmi_pll_dco, switches the GXL HDMI PLL and its output
-dividers to read-write ops, drops CLK_SET_RATE_PARENT from the output
-dividers, and sets CLK_MESON_PLL_NOINIT_ENABLED on the DCO.
+This commit adds clk_branch2_is_enabled() to check the branch halt status in
+addition to the enable bit, and uses it for clk_branch2_ops,
+clk_branch2_aon_ops, clk_branch2_mem_ops, and clk_branch2_prepare_ops.
 
-> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index 9ed33ca9e96f1..4d692c28f452c 100644
-> --- a/drivers/clk/meson/gxbb.c
-> +++ b/drivers/clk/meson/gxbb.c
-> @@ -325,6 +325,19 @@ static struct clk_regmap gxl_hdmi_prediv =3D {
->  	},
->  };
+Link: https://github.com/jglathe/linux_ms_dev_kit/issues/105
+
+> diff --git a/drivers/clk/qcom/clk-branch.c b/drivers/clk/qcom/clk-branch.c
+> index 444e7d8648d42..68c7f31e7fd6f 100644
+> --- a/drivers/clk/qcom/clk-branch.c
+> +++ b/drivers/clk/qcom/clk-branch.c
+> @@ -59,6 +59,36 @@ static bool clk_branch2_check_halt(const struct clk_br=
+anch *br, bool enabling)
+>  	return (val & CBCR_CLK_OFF) =3D=3D (invert ? 0 : CBCR_CLK_OFF);
+>  }
 > =20
-> +static const struct pll_mult_range gxl_hdmi_pll_mult_range =3D {
-> +	.min =3D 106,
-> +	.max =3D 247,
-> +};
+> +/*
+> + * The enable bit only says that a clock was requested. Firmware may lea=
+ve it
+> + * set on a branch that has stopped since, e.g. because its PHY source w=
+as
+> + * powered down. Report such a branch as disabled, so that "enabled" mea=
+ns
+> + * the clock is actually running.
+> + *
+> + * The status bit is only consulted when it describes this branch alone =
+and
+> + * is checked on enable anyway: not for voted branches, where the enable=
+ bit
+> + * is our vote and the status is the aggregate of all voters; not for
+> + * branches without a usable status bit (BRANCH_HALT_DELAY, BRANCH_HALT_=
+SKIP);
+> + * and not under hardware clock gating, which may halt the branch at any=
+ time.
+> + */
+> +static int clk_branch2_is_enabled(struct clk_hw *hw)
+> +{
+> +	struct clk_branch *br =3D to_clk_branch(hw);
+> +	int ret;
 > +
-> +static const struct reg_sequence gxl_hdmi_pll_init_regs[] =3D {
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL2, .def =3D 0x800cb000 },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL3, .def =3D 0x860f30c4 },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL4, .def =3D 0x0c8e0000 },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL5, .def =3D 0x001fa729 },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL6, .def =3D 0x01a31500 },
-> +};
+> +	ret =3D clk_is_enabled_regmap(hw);
+> +	if (ret <=3D 0)
+> +		return ret;
 > +
->  static struct clk_regmap gxl_hdmi_pll_dco =3D {
->  	.data =3D &(struct meson_clk_pll_data){
->  		.en =3D {
-> @@ -358,10 +371,15 @@ static struct clk_regmap gxl_hdmi_pll_dco =3D {
->  			.shift   =3D 28,
->  			.width   =3D 1,
->  		},
-> +		.range =3D &gxl_hdmi_pll_mult_range,
-> +		.init_regs =3D gxl_hdmi_pll_init_regs,
-> +		.init_count =3D ARRAY_SIZE(gxl_hdmi_pll_init_regs),
-> +		.flags =3D CLK_MESON_PLL_ROUND_CLOSEST |
-> +			 CLK_MESON_PLL_NOINIT_ENABLED,
+> +	if (br->halt_check !=3D BRANCH_HALT && br->halt_check !=3D BRANCH_HALT_=
+ENABLE)
+> +		return 1;
 
 [Severity: Medium]
-Can CLK_MESON_PLL_NOINIT_ENABLED permanently skip gxl_hdmi_pll_init_regs
-when the bootloader leaves the HDMI PLL enabled in a different mode?
+Should this also check the halt status for BRANCH_HALT_VOTED and
+BRANCH_HALT_ENABLE_VOTED branches?
 
-meson_clk_pll_init() only runs once at clock registration, and neither
-meson_clk_pll_set_rate() nor meson_clk_pll_enable() applies init_regs.
+By this point clk_is_enabled_regmap() has already confirmed our vote bit is
+set.  Because votes are OR-combined in hardware, no other voter can force t=
+he
+branch to halt once our vote is active, and clk_branch_wait() does poll the
+halt bit on enable for voted branches.
 
-If firmware leaves the PLL enabled for CVBS, where
-meson_venci_cvbs_clock_config() sets different HHI_HDMI_PLL_CNTL3 and
-HHI_HDMI_PLL_CNTL4 analog values, later HDMI clk_set_rate() calls program
-m and frac against stale registers, risking lock failure (-EIO).
+Excluding them leaves non-HWCG voted clocks such as disp_cc_mdss_mdp_lut_clk
+in dispcc-x1e80100.c reporting enabled when halted by firmware, so a handov=
+er
+consumer calling clk_enable() still hits the status stuck at 'off' warning
+and -EBUSY timeout.
 
->  	},
->  	.hw.init =3D &(struct clk_init_data){
->  		.name =3D "hdmi_pll_dco",
-> -		.ops =3D &meson_clk_pll_ro_ops,
-> +		.ops =3D &meson_clk_pll_ops,
->  		.parent_hws =3D (const struct clk_hw *[]) {
->  			&gxl_hdmi_prediv.hw
->  		},
-> @@ -370,7 +388,7 @@ static struct clk_regmap gxl_hdmi_pll_dco =3D {
->  		 * Display directly handle hdmi pll registers ATM, we need
->  		 * NOCACHE to keep our view of the clock as accurate as possible
->  		 */
-> -		.flags =3D CLK_GET_RATE_NOCACHE,
-> +		.flags =3D CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED,
->  	},
+> +
+> +	if (clk_branch_in_hwcg_mode(br))
+> +		return 1;
+> +
+> +	return clk_branch2_check_halt(br, true);
+> +}
+
+[Severity: Medium]
+Can clk_branch_in_hwcg_mode() and clk_branch2_check_halt() read an
+uninitialized stack variable val if regmap_read() fails?
+
+clk_is_enabled_regmap() checks the regmap_read() return value and propagates
+errors, so this regresses .is_enabled and .is_prepared on fallible regmaps
+such as the MDIO-backed clocks in nsscc-qca8k.c.
+
+If the second read fails, clk_branch2_is_enabled() evaluates garbage bits in
+val and returns a bogus enabled state to the clock core instead of the erro=
+r.
+
+[Severity: High]
+This problem wasn't introduced by this patch, but clk_branch_in_hwcg_mode(),
+clk_branch_check_halt(), and clk_branch2_check_halt() all ignore
+regmap_read() failures and evaluate an uninitialized stack val [1].
+
+On a transient bus error or register misconfiguration during clock state
+verification, those helpers can falsely conclude that a clock has halted,
+enabled, or entered hardware-gated mode.
+
+[ ... ]
+
+> @@ -168,20 +198,20 @@ static void clk_branch2_mem_disable(struct clk_hw *=
+hw)
+>  const struct clk_ops clk_branch2_mem_ops =3D {
+>  	.enable =3D clk_branch2_mem_enable,
+>  	.disable =3D clk_branch2_mem_disable,
+> -	.is_enabled =3D clk_is_enabled_regmap,
+> +	.is_enabled =3D clk_branch2_is_enabled,
 >  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_mem_ops);
+> =20
+>  const struct clk_ops clk_branch2_ops =3D {
+>  	.enable =3D clk_branch2_enable,
+>  	.disable =3D clk_branch2_disable,
+> -	.is_enabled =3D clk_is_enabled_regmap,
+> +	.is_enabled =3D clk_branch2_is_enabled,
+>  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_ops);
+> =20
+>  const struct clk_ops clk_branch2_aon_ops =3D {
+>  	.enable =3D clk_branch2_enable,
+> -	.is_enabled =3D clk_is_enabled_regmap,
+> +	.is_enabled =3D clk_branch2_is_enabled,
+>  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_aon_ops);
+> =20
+> @@ -195,6 +225,6 @@ EXPORT_SYMBOL_GPL(clk_branch_simple_ops);
+>  const struct clk_ops clk_branch2_prepare_ops =3D {
+>  	.prepare =3D clk_branch2_enable,
+>  	.unprepare =3D clk_branch2_disable,
+> -	.is_prepared =3D clk_is_enabled_regmap,
+> +	.is_prepared =3D clk_branch2_is_enabled,
+>  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_prepare_ops);
 
-[Severity: High]
-Will gxl_hdmi_pll_dco fail to lock on cold boot because gxl_hdmi_prediv
-remains read-only and nothing programs pre-divider N=3D1?
+[Severity: Medium]
+Can reporting halted branches as disabled prevent clk_disable_unused() and
+clk_unprepare_unused() from clearing armed hardware enable and memory power
+bits?
 
-gxl_hdmi_pll_init_regs only writes HHI_HDMI_PLL_CNTL2..6, leaving
-HHI_HDMI_PLL_CNTL[13:9] at 0 on cold boot, while CLK_DIVIDER_ALLOW_ZERO
-on gxl_hdmi_prediv masks N=3D0 as divisor 1 in _get_div().  CCF then tries
-to lock with N=3D0 and fails with -EIO (and cannot restore N=3D1 if N > 1).
+clk_disable_unused_subtree() and clk_unprepare_unused_subtree() only call
+disable/unprepare when .is_enabled or .is_prepared returns true.  Leaving
+CBCR_CLOCK_ENABLE armed on an unused branch causes it to start clocking
+untracked once its enclosing GDSC or shared parent RCG powers on.
 
-Switching gxl_hdmi_prediv to clk_regmap_divider_ops with a { .val =3D 1,
-.div =3D 1 } table and CLK_DIVIDER_INVALID_ZERO, plus CLK_SET_RATE_PARENT
-on gxl_hdmi_pll_dco (matching gxl_gp0_prediv and gxl_gp0_pll_dco), would
-ensure clk_set_rate() always programs N=3D1.
+When a sibling consumer later disables that shared RCG and
+clk_rcg2_shared_disable() parks it on XO, the stale armed branch keeps the
+RCG running on XO.
 
-[Severity: High]
-Does gxbb_hdmi_pll_dco from commit "clk: meson: gxbb: enable rate setting
-for HDMI PLL" have the same pre-divider bug, and also leave
-HHI_HDMI_PLL_CNTL bit 27 cleared?
+For clk_branch2_mem_ops, skipping clk_branch2_mem_disable() also leaves SRAM
+memory power bits in mem_enable_reg asserted, since clk_branch2_is_enabled()
+never checks mem_enable_reg.
 
-gxbb_hdmi_prediv stays read-only with CLK_DIVIDER_ALLOW_ZERO while
-gxbb_hdmi_pll_dco omits CLK_SET_RATE_PARENT, and nothing sets bit 27
-(0x08000000) in HHI_HDMI_PLL_CNTL as meson_hdmi_pll_set_params() does on
-GXBB.  On cold boot, CCF tries to lock with both cleared and gets -EIO.
+[1] https://sashiko.dev/#/bug/linux-31579d91-8582-418d-bc37-585fb0e8d588
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-aml_pll_cl=
-ock-v4-0-ea35e7707803@aliel.fr?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-clk_qcom_b=
+ranch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz?part=3D1
