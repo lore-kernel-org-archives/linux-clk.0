@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973715;
-	b=tXBSk9X1SFTL8jo+mJjuUuIHHi05tfqPunfU6Kem1s1zEXjeKzKQ9remyDZarImf6/Sy
-	 a34QC/RsiSlUZc8KUAjX9HIziAdUuliWOBuWykrpPPPZjJT72jDIpNa1FXvonpWuobVY0
-	 Wz5kXg85NTfj2Rm/ivyq56jIwgXO8ARfY8ElSmLdtglYXT4v+GRJk8rl+A6x7lPSrwcIf
-	 kihMOKx54fsz+2rhI3AXqwZSUNnUXyW7YXe0URxd+U0lhCrqrACtCP0/K6gO8CdkF7KvH
-	 qVcqgv6z8oAAzJEwrMuGIKkgAoadGniYJGp5aOnVVA5DwmJpKfRuN/Uq+GVI5EqIOEw==
+	t=1797973797;
+	b=ZxZnvy3bHDpkwgqvYQeP6abOC/Qkc5It/E4FnBBaY3v75UfZtefFmk5b0AIRR15s87NL
+	 nhILr4E8WR9VKC0/gAimqJunSpiNTuqCwOkBExz5oBUWKVL2dAM2iTqTpPb5x41wxuqUQ
+	 /uE191m+9Y66Cq4+EyHYto9gZvBgHIbcEdriaSmBIAg7K2o6JezP80VyQbYnmeFgA/T0i
+	 zaxSoz5htAS55B7qhNQkWu0EAzDVzU3LXrCDB3HhO7HrJc2c9JJRcY6uZftUhw2kz4rYy
+	 Fy48HlHK1Wf+vxHW6gXbzYKw2kGbkKZfJBI7jDA2v851umHYnnOUi9GRE/gVOsogC/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973797;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+FjNhpyQEl4LK8iW7sdyeSr6jW1j7yOGe8VQUib0djI=;
-	b=b/gzSpnbISjx3vRufuv92MDtzU87GA52+NBALt9W2bn3GIEX5hRXQvETEupJ3/y+Oskh
-	 gyqe1Y1CPWPWG6HQ+/2HTF2AjlOHZFrDqFoJ5K/vjhzILlD82pglfjyKialVKZZ67zC0M
-	 /tM/ab0qRSb444m5qG0A55yrhzIxX6NkMogmjHxR/EwKbfJJwvJvVRNerqsNGwzIxAQ42
-	 3rxaO82YAAisRgYdvh4vo/vthKjmfz4hf0glPHPiM050MzLvZQdWXaF6oAI0jRH+968+P
-	 /SsOt4ARY9GU2iDr6MVdLEYONbFQ0nchOM/TSYdxMikKkOks73e6eSve3uzlR3g3cow==
+	bh=qD7WpLod+CKEqN8IbKDARqLl6GaMOMr1rLdCdAR85B8=;
+	b=4oxUmInqei9AsFdoL4RaEJWeJq3uXaEpjEH280bXY10nwO3oISiIT6FwiMtgAQxa32GF
+	 dsxx5oj1Eh4jN7xb8Vmud4a2/3IviBEXZeKj2hcUbnZM1LsHFtLmWAxw0pDnJ2etuDg4C
+	 DFuxw4Wb/UTsq1ZsgNvhljkEnTfInt4oaEHAYGtrQtE6VLYv5GLBfPGx1r3IRVmWc//8E
+	 Bf+597AkqiTyn8TXvn/n+bmMnGjHfR8MmHqRw1aPwiBxLF350/szoq6n/efs79ToCvP2w
+	 mfxd2rhdfNeaqrCS+cvWEg/iTAgAj0+Jzw9PSbLSOv/0yrLAUVDR90ii88ZPHizF4Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=df5f0FLT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gL5D8MGt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF6E606A31A
-	for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 21:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8AA606A31A
+	for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 21:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=df5f0FLT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 311D71F000D9;
-	Tue, 22 Dec 2026 21:08:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gL5D8MGt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D3E71F000D9;
+	Tue, 22 Dec 2026 21:09:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973715;
-	bh=+FjNhpyQEl4LK8iW7sdyeSr6jW1j7yOGe8VQUib0djI=;
+	s=k20260515; t=1797973797;
+	bh=qD7WpLod+CKEqN8IbKDARqLl6GaMOMr1rLdCdAR85B8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=df5f0FLT4sQ9BzbzllCOLGIY7pIivFe0NTbyxS5XWdUXZnBVdnX6SB3NniwBwfHHt
-	 uHdlQyJOAlUfRRSTZrSf9KAH4by3OxbX+yKPQe9EQKCUtRsNMNN40O9djsf5uoRGnx
-	 i71MJUjl6yqnSOK0IigMS5WNT96f4smByW/j+Cbm+bYz60Qpw25iNmqHNPcNm2AVT7
-	 o8pLX8mIyJ0TCTezctDLrFx7U5U+F4mb0DuVAT8YTXOuSanoUxGnucu3ikhgsjitHR
-	 m+c5ARy4k8l9tse4tRks1dnqoWV7pwmfmdcKViOyLI+vNs2CrP/+nr0mDSl4x31B3W
-	 oHmSNc63FQG0Q==
-Message-ID: <sashiko-outbox-285008@kernel.org>
+	b=gL5D8MGtgGVW7i188HGyxnP1Hr7iY95C7/usBIfpIHKP/zJlIcrkkKst6a6HUsQfr
+	 rTTmSQlf9v+l2T17Tyk5qLksuEHXx99XeYkBu1OFPVSIWDZlvarwJ4wllOrNbt4CN3
+	 BL+f+rktoJiPabTQYvdFL/qUCp064QqDUvkmomcsoUawtPTJfS/nvo8/KLEf6pWw6u
+	 7tbw0NgWS1VcOoTCOu3AcU5Co2UTNZwAOpP30MBycc2+josjUkKk4qXk6Kbpm9gPNj
+	 yi/bppfoOwhxauLr4E9WpYpmPtRy53EF0pQtWhO37prFIzt/EtOOXQN+Ql4ywSdbbt
+	 1p+jCZwQsOslw==
+Message-ID: <sashiko-outbox-285012@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 04/13] clk: meson: gxbb: enable rate setting for
- HDMI PLL
+Subject: Re: [PATCH RFT v4 12/13] clk: meson: gxbb: allow reparenting of the
+ CTS and HDMI TX muxes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
 Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261222-aml_pll_clock-v4-4-ea35e7707803@aliel.fr>
+In-Reply-To: <20261222-aml_pll_clock-v4-12-ea35e7707803@aliel.fr>
 References: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
- <20261222-aml_pll_clock-v4-4-ea35e7707803@aliel.fr>
+ <20261222-aml_pll_clock-v4-12-ea35e7707803@aliel.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,101 +61,97 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:08:34 +0000
+Date: Tue, 22 Dec 2026 21:09:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] clk: meson: gxbb: read-only hdmi_prediv leaves PLL pre-divider
-  N unprogrammed
-- [High] clk: meson: gxbb: hdmi_pll init_regs omits HHI_HDMI_PLL_CNTL
-  control bits
+- [High] clk: meson: gxbb: reparenting allows cts_encp/hdmi_tx to jump
+  to vclk2
+- [High] clk: meson: gxbb: cts_encp_sel and hdmi_tx_sel lack
+  CLK_MUX_ROUND_CLOSEST
+- [Medium] clk: meson: gxbb: cts_enci_sel and cts_vdac_sel keep
+  CLK_SET_RATE_NO_REPARENT
 --
 
-commit 1082e13588144d114cd6cabe3cb22753a71fdbba
+commit 2e059c99e738bbc7dddbbf175b9b970c7589ff4c
 Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-clk: meson: gxbb: enable rate setting for HDMI PLL
+clk: meson: gxbb: allow reparenting of the CTS and HDMI TX muxes
 
-This commit switches the GXBB HDMI PLL DCO and its output dividers from
-read-only to writable clock ops, adds the multiplier range, frac_mode,
-and initialization register sequence, and drops CLK_SET_RATE_PARENT from
-the output dividers.
+This commit removes CLK_SET_RATE_NO_REPARENT from gxbb_cts_encp_sel and
+gxbb_hdmi_tx_sel so clk_set_rate() can reparent them to a matching parent
+clock.
+
+> CLK_SET_RATE_NO_REPARENT prevents the CTS and HDMI TX muxes from
+> selecting another parent on a rate request, so the display driver
+> cannot get the divider it needs through clk_set_rate().
+
+[Severity: Medium]
+Should gxbb_cts_enci_sel and gxbb_cts_vdac_sel also drop
+CLK_SET_RATE_NO_REPARENT, or should the commit message be narrowed to
+gxbb_cts_encp_sel and gxbb_hdmi_tx_sel?
+
+In meson_vclk_set(), interlaced HDMI modes (such as 480i/576i) select vclk
+dividers on cts_enci_sel the same way progressive modes use cts_encp_sel,
+so clk_set_rate() on cts_enci still cannot pick its divider.
+
+If cts_enci_sel and cts_vdac_sel were left unchanged on purpose because
+they are shared with CVBS on vclk2, the commit message should only refer
+to cts_encp_sel and hdmi_tx_sel.
 
 > diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index 69ba06c367f24..9ed33ca9e96f1 100644
+> index 09850160d7a5f..4301c2a23365f 100644
 > --- a/drivers/clk/meson/gxbb.c
 > +++ b/drivers/clk/meson/gxbb.c
-> @@ -233,6 +233,19 @@ static struct clk_regmap gxbb_hdmi_prediv =3D {
+> @@ -2491,7 +2491,7 @@ static struct clk_regmap gxbb_cts_encp_sel =3D {
+>  		.ops =3D &clk_regmap_mux_ops,
+>  		.parent_hws =3D gxbb_cts_parents,
+>  		.num_parents =3D ARRAY_SIZE(gxbb_cts_parents),
+> -		.flags =3D CLK_SET_RATE_NO_REPARENT | CLK_GET_RATE_NOCACHE,
+> +		.flags =3D CLK_GET_RATE_NOCACHE,
 >  	},
 >  };
 > =20
-> +static const struct pll_mult_range gxbb_hdmi_pll_mult_range =3D {
-> +	.min =3D 53,
-> +	.max =3D 123,
-> +};
-> +
-> +static const struct reg_sequence gxbb_hdmi_pll_init_regs[] =3D {
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL2, .def =3D 0x00000000 },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL3, .def =3D 0x0d5c5091 },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL4, .def =3D 0x801da72c },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL5, .def =3D 0x71486980 },
-> +	{ .reg =3D HHI_HDMI_PLL_CNTL6, .def =3D 0x00000e55 },
-> +};
-
-[Severity: High]
-Does gxbb_hdmi_pll_init_regs need to initialize HHI_HDMI_PLL_CNTL as well?
-
-Both GXBB sequences in drivers/gpu/drm/meson/meson_vclk.c
-(meson_hdmi_pll_set_params() and meson_venci_cvbs_clock_config()) set
-bit 27 (0x08000000) and clear bit 29 and bits 26:14 in HHI_HDMI_PLL_CNTL.
-meson_clk_pll_{init,set_rate,enable}() only touch rst, en, and m there.
-
-On a cold boot where the bootloader left the HDMI PLL disabled, bit 27
-stays unset and stale bits in bit 29 or bits 26:14 are never cleared,
-causing meson_clk_pll_enable() to fail to lock with -EIO.
-
-[ ... ]
-
-> @@ -260,10 +278,15 @@ static struct clk_regmap gxbb_hdmi_pll_dco =3D {
->  			.shift   =3D 28,
->  			.width   =3D 1,
->  		},
-> +		.range =3D &gxbb_hdmi_pll_mult_range,
-> +		.init_regs =3D gxbb_hdmi_pll_init_regs,
-> +		.init_count =3D ARRAY_SIZE(gxbb_hdmi_pll_init_regs),
-> +		.flags =3D CLK_MESON_PLL_ROUND_CLOSEST |
-> +			 CLK_MESON_PLL_NOINIT_ENABLED,
->  	},
->  	.hw.init =3D &(struct clk_init_data){
->  		.name =3D "hdmi_pll_dco",
-> -		.ops =3D &meson_clk_pll_ro_ops,
-> +		.ops =3D &meson_clk_pll_ops,
->  		.parent_hws =3D (const struct clk_hw *[]) {
->  			&gxbb_hdmi_prediv.hw
->  		},
-> @@ -272,7 +295,7 @@ static struct clk_regmap gxbb_hdmi_pll_dco =3D {
->  		 * Display directly handle hdmi pll registers ATM, we need
->  		 * NOCACHE to keep our view of the clock as accurate as possible
+> @@ -2592,7 +2592,7 @@ static struct clk_regmap gxbb_hdmi_tx_sel =3D {
 >  		 */
-> -		.flags =3D CLK_GET_RATE_NOCACHE,
-> +		.flags =3D CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED,
+>  		.parent_hws =3D gxbb_hdmi_tx_parents,
+>  		.num_parents =3D ARRAY_SIZE(gxbb_hdmi_tx_parents),
+> -		.flags =3D CLK_SET_RATE_NO_REPARENT | CLK_GET_RATE_NOCACHE,
+> +		.flags =3D CLK_GET_RATE_NOCACHE,
 >  	},
 >  };
 
 [Severity: High]
-Can gxbb_hdmi_pll_dco program the pre-divider N in HHI_HDMI_PLL_CNTL[13:9]
-while gxbb_hdmi_prediv remains read-only?
+Can dropping CLK_SET_RATE_NO_REPARENT cause gxbb_cts_encp_sel or
+gxbb_hdmi_tx_sel to reparent onto the vclk2 pipeline during clk_set_rate()?
 
-gxbb_hdmi_prediv still uses clk_regmap_divider_ro_ops with
-CLK_DIVIDER_ALLOW_ZERO, and gxbb_hdmi_pll_dco omits CLK_SET_RATE_PARENT.
-When HHI_HDMI_PLL_CNTL[13:9] is 0 on cold boot, _get_div() reports 48 MHz
-without writing N =3D 1, causing meson_clk_pll_enable() to fail with -EIO.
+Both gxbb_cts_parents and gxbb_hdmi_tx_parents include vclk_div1..12 and
+vclk2_div1..12, and clk_mux_determine_rate_flags() compares all ten parents
+by rate alone without checking PLL ancestry or reset state.
 
-Making gxbb_hdmi_prediv writable with a { .val =3D 1, .div =3D 1 } table and
-CLK_DIVIDER_INVALID_ZERO, and adding CLK_SET_RATE_PARENT to
-gxbb_hdmi_pll_dco (as gxbb_gp0_prediv and gxbb_gp0_pll_dco do), would let
-CCF program N =3D 1.
+Whenever a vclk2_div* parent matches better (for example, from a leftover
+CVBS or bootloader rate), HDMI output breaks because cts_encp or hdmi_tx
+decouples from hdmi_pll or selects gxbb_vclk2_div while VCLK2_DIV_RESET is
+asserted.
+
+Conversely, if either mux is already on a vclk2_div* parent matching the
+requested rate, clk_core_set_rate_nolock() returns early without switching
+back to vclk_div*.  Keeping CLK_SET_RATE_NO_REPARENT and selecting the
+parent with clk_set_parent() avoids cross-pipeline reparenting.
+
+[Severity: High]
+Do gxbb_cts_encp_sel and gxbb_hdmi_tx_sel also need CLK_MUX_ROUND_CLOSEST
+in clk_regmap_mux_data.flags?
+
+Without it, mux_is_better_rate() rejects any parent exceeding the requested
+rate by even 1 Hz.  Upstream clocks (gxbb_hdmi_pll_dco, vid_pll_div) round
+to closest or up, so fractional 1000/1001 HDMI modes such as 29.97 or
+59.94 Hz routinely leave vclk_div* slightly above the requested rate.
+
+When that happens, clk_set_rate() skips the intended vclk_div* parent and
+either picks a much slower divider, jumps to a vclk2_div* parent, or fails
+with -EINVAL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-aml_pll_cl=
-ock-v4-0-ea35e7707803@aliel.fr?part=3D4
+ock-v4-0-ea35e7707803@aliel.fr?part=3D12
