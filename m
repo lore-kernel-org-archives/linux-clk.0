@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932188;
-	b=fJ8UQqqumcJN5JK/EztZr3Y68FjNDq9Yd7MJFJZDz2OhFHGkCkf35XGfJzaF1kbVNMp/
-	 Fxm0H4/pmQWPJotFO166+ecnACVgaD/BBxGv6resqRd1RBuV+9czj6vdRn6xnsCoiTy/J
-	 nYION8cdbMh9Lx6WyITHia/sPX/YgEVBpwohUBsVZKik7M6MfaZsTQsq0PZPgJZPujcWs
-	 7BWV3F5XBW4EQ7UcTNoloOQ89YgNi8uqYl+keA0QaQKGACGRc+sBEtTITvuAIEbGkEv3M
-	 HHdoNw6LSHjxU0VeWQjM88DkqFQEWv9RiCGWwrRfz15zx63ge2rznFEl+2Mrp2aMdaA==
+	t=1797932712;
+	b=qTFvAp8lzMyh/U8PJ/fw9U9iheZjhfuSD3cAPM9y47su999tEl7XsFpA7zLgj66DcD/X
+	 0BjZxPJnCB/JkeZ1Ga/mYCYwIyGX/qJrkh/MXxXRxmIR1JzBoxnVkxR2/THtrm61lKYwE
+	 pUNvlMIJlx82n3pNJdYvVpIXmXDQJiyVS34IK7GLkEdsGuoOP+pF6BNthHnbt3ouMkCB4
+	 5CV+ldd3ZwD0Qg3SiE4Bo5szdRPfqGdlxyyvMus6NMltC44v212uTieeqZAyDWn1tAm6C
+	 9ethShaFo04cfquDD2j0BPdQ2tKc6p3MgR8lAI1vLU3HeILMgoC/PLEFI8mIljx60xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932188;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A0459BIvuHLJiNv9ILQXWs+LMbtKt0UERLcck7efJcQ=;
-	b=1L2MaL4edKa07qZgVGDXC02Mnr6o3AHhHvuUY5W2TTtE4eQAitcQbmLx7bXw1DR/Na+7
-	 NBhyTtQqd/kkMpWRy1N1G/j4bKEA3EjKuJLMro/r7ZdKAtRu4AiQ2RTeSsIMBMC5KVFvc
-	 H7jeQmmGmYhhQKQxwFb766q1OxJbklhFtG6FseTBKpgjA0e4HoX3cL7rlj2nHJF80FkIc
-	 J5yYwnS5FgTZbZSCu8PXheP8H4kHeHJpoRBdRbef3rRlq/SbW3u9mzIR3pjBKpzEvmitZ
-	 nx2epfT7lObcmzHgOCuSBTqNoAF7OrBRYkYVImqDplO3rK53K9Yao7ZJ8K4vcFZGn4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932712;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EnG+xoTTy29SRm5E7Ic7gfzwIMYA/+WYZTgkjhJi2CY=;
+	b=1x+ifvsfHlDNm9kVmzQidWaK6f62J3HXK67MMK/hRaF38NSEG7m8/wGkJVL3Reb/zJlX
+	 ggWiJLNhgAE7oOaIfC4lNqeJVzXfjSobdBSowjsnRPtUeOIFJB0czgPTARWKDlc8yZUd8
+	 Zpjv2WlwJ2DAIXgXaxV1v2nNrSlkfXEN5dClqFsKD+HHmw3BayEc5BykMu0Dk/+NH+tR/
+	 yWdTUxg0n3xqdyJs5l1kLdNFM0060mFV/daO7wA4BQxMBLiN1Qualj7Hf7ITNcyHR0L8M
+	 Acnu99tmtNaYQaqV3i5ZbI5nwd6j4WWaz5R46wNlQHJ2IMcqu9vDqH3idizaG9E22yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1P9OYEg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E70606A339;
-	Tue, 22 Dec 2026 09:36:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E70606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xfua5-0000000050O-28OE;
-	Tue, 22 Dec 2026 09:36:23 +0000
-Date: Tue, 22 Dec 2026 09:36:20 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ryan Walklin <ryan@testtoast.com>,
-	Andre Przywara <andre.przywara@arm.com>, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-sound@vger.kernel.org
-Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
-	Philippe Simons <simons.philippe@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH v2 2/2] ASoC: sunxi: sun4i-codec: Double the H616 module
- clock rate
-Message-ID: <8809a465cdca7dd1ec59e947d6cd5f4cf205ba17.1797902264.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43874606A334;
+	Tue, 22 Dec 2026 09:45:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1P9OYEg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948531F000DD;
+	Tue, 22 Dec 2026 09:45:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797932711;
+	bh=EnG+xoTTy29SRm5E7Ic7gfzwIMYA/+WYZTgkjhJi2CY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=j1P9OYEgnV+ZBeyiBmW+1PhZ0wc4m+EKQte3t4rKZmMpbRH3PsbejRVWcY1pE/kt8
+	 8Wiq4EUrT0m25CwZLyRI2LBsfp1f2fEpl9BToifXGQ0s3tihqK8QkoUIEg2mnq5uHz
+	 1qAfM4pmV6OJ4Y6Nq9u2JGDhFY2ZDsrTt35cHviMP4BXAX8SutCK+t+/e/UyMYysH6
+	 tuqTjjPlbKx0Kuz3RNutoIpc9mL/xV5xi8ZbUGfJ7gc/+AET6Zr6ZGYMo7zSe2aw/P
+	 5b7iTlct3e0eyTeof+0+T1D24gd0M9bpvXWScu1r454FRWuGHtr0TlcwOfM8GAI4ae
+	 Gshws25fCzapQ==
+Message-ID: <sashiko-outbox-284091@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] clk: sunxi-ng: h616: Fix the audio PLL
+ sigma-delta rates
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Golle" <daniel@makrotopia.org>, linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-sound@vger.kernel.org
+In-Reply-To: <bda63b6bf8e81f9f91c91fac57ee481f863a1ae6.1797902264.git.daniel@makrotopia.org>
 References: <cover.1797902264.git.daniel@makrotopia.org>
+ <bda63b6bf8e81f9f91c91fac57ee481f863a1ae6.1797902264.git.daniel@makrotopia.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,99 +60,54 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797902264.git.daniel@makrotopia.org>
+Date: Tue, 22 Dec 2026 09:45:11 +0000
 
-The H616 DAC needs a module clock of 49.152 MHz for the 48 kHz family
-and 45.1584 MHz for the 44.1 kHz family, twice the rates in the
-sun4i-codec rate table. It played at the right speed only because the
-CCU reported the audio PLL at half its real frequency, so a request for
-24.576 MHz landed on pll-audio-2x running at 49.152 MHz. Now that the
-CCU reports the real rates, request twice the table rate on the H616.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: sunxi-ng: h616 SDM fix breaks sun4i-codec bisect and
+  stable backports
+--
 
-Fixes: 9155c321a1d0 ("ASoC: sun4i-codec: support allwinner H616 codec")
-Cc: stable@vger.kernel.org
-Cc: Ryan Walklin <ryan@testtoast.com>
-Cc: Andre Przywara <andre.przywara@arm.com>
-Cc: Marcus Cooper <codekipper@gmail.com>
-Cc: Philippe Simons <simons.philippe@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-Depends on patch 1; on the current CCU this patch alone makes the codec
-play at twice its rate.
+commit 9128fd6653c947fd82c0b561ec85688f91f11c8e
+Author: Daniel Golle <daniel@makrotopia.org>
 
-Measurements on an H618 (X98H TV box), DAC drain rate from AC_DAC_CNT
-and aplay run time of a 4 s 48 kHz stereo file (4.06 s is real time
-plus start-up):
+clk: sunxi-ng: h616: Fix the audio PLL sigma-delta rates
 
-  kernel            CODEC_1X_CLK  real module clock  drain    run time
-  unpatched         mux 2X        49.152 MHz         96360/s  4.06 s
-  patch 1 only      mux 1X        24.576 MHz         48160/s  8.03 s
-  patch 1, 2X mux   mux 2X        49.152 MHz         96360/s  real time
-  patches 1 and 2   mux 2X        49.152 MHz         -        4.06 s
+This commit doubles the rates in pll_audio_sdm_table so they reflect the
+pre-post-divider frequencies before ccu_nm applies fixed_post_div of 2.
 
-With both patches the 44.1 kHz family runs at 45.1584 MHz and also
-plays in real time. Codec streams of either family keep their rate when
-they alternate with streams of the out-of-tree Audio Hub HDMI driver,
-which retunes the PLL between the two settings. A guitar tuner held to
-headphones on the line out read 440 Hz for 60 s sines of 440 Hz at 48
-and at 44.1 kHz, and 880 Hz on the right channel only for a 60 s 880 Hz
-right-channel sine at 48 kHz.
+> diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-n=
+g/ccu-sun50i-h616.c
+> index 8f53605eaafa6..f18a025d20275 100644
+> --- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+> +++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+> @@ -223,8 +223,8 @@ static struct ccu_nkmp pll_de_clk =3D {
+>   * frequencies with less error.
+>   */
+>  static struct ccu_sdm_setting pll_audio_sdm_table[] =3D {
+> -	{ .rate =3D 90316800, .pattern =3D 0xc001288d, .m =3D 3, .n =3D 22 },
+> -	{ .rate =3D 98304000, .pattern =3D 0xc001eb85, .m =3D 5, .n =3D 40 },
+> +	{ .rate =3D 180633600, .pattern =3D 0xc001288d, .m =3D 3, .n =3D 22 },
+> +	{ .rate =3D 196608000, .pattern =3D 0xc001eb85, .m =3D 5, .n =3D 40 },
+>  };
 
-v2:
-- new, split out of the v1 patch (Jernej Skrabec)
----
- sound/soc/sunxi/sun4i-codec.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+[Severity: Medium]
+Does doubling pll_audio_sdm_table here break the H616 analog codec across
+bisection and standalone stable backports?
 
-diff --git a/sound/soc/sunxi/sun4i-codec.c b/sound/soc/sunxi/sun4i-codec.c
-index 9d5bc3d7b4dfa..759343bec42a8 100644
---- a/sound/soc/sunxi/sun4i-codec.c
-+++ b/sound/soc/sunxi/sun4i-codec.c
-@@ -333,6 +333,7 @@ struct sun4i_codec {
- 	struct reset_control *rst;
- 	struct gpio_desc *gpio_pa;
- 	struct gpio_desc *gpio_hp;
-+	bool double_mod_freq;
- 
- 	/* ADC_FIFOC register is at different offset on different SoCs */
- 	struct regmap_field *reg_adc_fifoc;
-@@ -661,6 +662,9 @@ static int sun4i_codec_hw_params(struct snd_pcm_substream *substream,
- 	if (!clk_freq)
- 		return -EINVAL;
- 
-+	if (scodec->double_mod_freq)
-+		clk_freq *= 2;
-+
- 	ret = clk_set_rate(scodec->clk_module, clk_freq);
- 	if (ret)
- 		return ret;
-@@ -2147,6 +2151,7 @@ struct sun4i_codec_quirks {
- 	unsigned int reg_adc_rxdata;	/* RX FIFO offset for DMA config */
- 	bool has_reset;
- 	bool playback_only;
-+	bool double_mod_freq;
- 	u32 dma_max_burst;
- };
- 
-@@ -2237,6 +2242,7 @@ static const struct sun4i_codec_quirks sun50i_h616_codec_quirks = {
- 	.reg_dac_txdata	= SUN8I_H3_CODEC_DAC_TXDATA,
- 	.has_reset	= true,
- 	.playback_only	= true,
-+	.double_mod_freq = true,
- 	.dma_max_burst	= SUN4I_DMA_MAX_BURST,
- };
- 
-@@ -2365,6 +2371,8 @@ static int sun4i_codec_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(scodec->reg_dac_fifoc),
- 				     "Failed to create regmap fields\n");
- 
-+	scodec->double_mod_freq = quirks->double_mod_freq;
-+
- 	/* DMA configuration for TX FIFO */
- 	scodec->playback_dma_data.addr = res->start + quirks->reg_dac_txdata;
- 	scodec->playback_dma_data.maxburst = quirks->dma_max_burst;
--- 
-2.56.1
+At this commit, sun4i_codec_hw_params() still requests 22.5792 or 24.576 MHz
+for the H616 codec.  ccu_mux_helper_determine_rate() then hits an exact
+match on pll-audio-1x instead of pll-audio-2x, halving the real hardware
+clock and playing analog audio at half speed.
+
+Commit "ASoC: sunxi: sun4i-codec: Double the H616 module clock rate" fixes
+this later in the series, so bisection breaks here; this patch also carries
+Fixes and Cc: stable@vger.kernel.org while placing the pairing note below
+the --- line where git am strips it for stable or separate clk tree merges.
+
+Combining both changes into a single commit merged through one tree with
+maintainer Acks would preserve bisection and safe stable backports.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797902264.gi=
+t.daniel@makrotopia.org?part=3D1
