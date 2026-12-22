@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928438;
-	b=DcBE7klRwREW4KYlI1WSFq37KCzBPSK6DhT94bKGLFC2ZpvP0aYBgKv8H/O/lvBI8Tu6
-	 2oMSzwBVMRKUUxOJ5QtMeNeG9IgutVmSXzuhG0cTBxmsJWVzyQLzjdLV/XpCtKw+JhBnW
-	 2NKPVnpXZl20Mg6EXozyfy/ZgD6ipbrrAxDAmxlCNL+M8BIvNd4Nvy6u02HSVwD7EFdWi
-	 j/6nfAcjuNCw4E9RIlgK2oplEajZ9YW5sITJ8hlvphAB5BEisfN4m7PI3/LFrXqptKs6u
-	 5mh6FvKv9OEmkVytsKGBu0Y8CL8MWWdmDccLK0xSuFrhC01gnAHPxaR1peqF2G20uhQ==
+	t=1797928825;
+	b=NujBrkNvfNQVzQzskG/vy40QfYY9tYR0Z7zg2iCTDQVc6MqUC/XdDnmO6HJSdhXZSl0+
+	 N/KAr7azCfssn+FmQdBTIw57O3hdJQc4V2fhUQ4+5GFyvA/PxeTzqIQlS81WQqK8qZBkW
+	 ug4muyty0QKHWLuvaStK1XfVYdC/IUTlhczS2msuiunyLjBs/dnL3x1yJc9jIk4iJjNuD
+	 TBsJrIU2FNbVTwlvVLNXTrFDtuO/poaEdA2LgNHIDMOawkp+Scl/AFrRVMBEmtDHJ/C6z
+	 LS4907SwdlHQNc+yrl/gkYcJCm5QbRHwLymnEoMjID33GZybxwEgfyAJitSxi1tZOyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928438;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aEaAJdRVwfKhAlxH4kOvvQtrcVwW/3pYkglR61jYk/8=;
-	b=qvpU1JfIzFtdfggpCONdwq/a4x8rpE4OVx8sLIzHDrmXreFGgd93OQwqdCm2mIXUnqhS
-	 MYFRF+A3x+aXMKxzxeh2K4EwzruuLmwSg4cUZw0GNT8Hjlap3HBaO1Mj9exRwO+IpULUd
-	 5xksLY+dQiJLXL4+NafuZL+jHnLvmMB/6i9NL+fB1ShGzU59zrMUVRjGjazxRilyFeGt3
-	 60+JzFi408SdnWmXUDzzGFF0Zua9F83VvAbH2E3nOPDBX+LVlYaKUuanxURHKlLhJv8DC
-	 DcpPHyb6WDC29lX6k6zd6B2t6PjeCYZWaLLlLhngZZAnIu5gIkqlyjh68KInAAOM3rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928825;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xWqX6RH0aGZBnrkq9HNHj1+rs00amC7A+fmjs5ruKnM=;
+	b=lYIHjtvLDBznm2nCPcFVwfVo3GkhdJcjOXgaNDf+U8YU2pUQRe5LFGiJn/I7UJQ30NVT
+	 BiEhurc8htIP9etrfkUSGuhRSKm1tJPi5e98ecTGBuSWXI0D5DN+XtJkX7asN95vXuBZ4
+	 DbUf3Y+NRUsSAjNqaZN9YOUqJNK0d7xCSuFIPyo0XZ6HrP6FwhCTUx5yJ8ggIeTUjluch
+	 N/s3faN2uCfYa7DbBKDVhzNa10jVG30TZd9iGZLJz7QgTRhXLFTLx9clfco6FkZm4VJVm
+	 YNvt1QrNYgbDH2uOabeiKBI3UiSObl0GOiHSzlqFP0srDJgPsY9jOyr4bhg0SECIxAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq1s5RHF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="Z/9uxSOJ";
+	arc=none smtp.remote-ip=115.124.28.51
+Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4067606A31A;
-	Tue, 22 Dec 2026 08:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F210606A31A;
+	Tue, 22 Dec 2026 08:40:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F210606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq1s5RHF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968561F000D9;
-	Tue, 22 Dec 2026 08:33:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928438;
-	bh=aEaAJdRVwfKhAlxH4kOvvQtrcVwW/3pYkglR61jYk/8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kq1s5RHFq7iJIHmk//EvjHJ4BggxqmTW+s4taWiudInwOhu4G5iNXT7NihEQ0NSvK
-	 fuLa+cY34uewWFDL9iN/wahHCMQG4sk52secj90CcUc4NWt+YZOIYXN8QVbPE7JB2P
-	 HHXWiH9dzwOw0xE+qrFkXwHmAKZjSriSgldyTDH17n6n/jvURH5VNXjuIZaWnghQOa
-	 xZn3HsffGaaCqPjfwmGwZ3pEgENiwXE9hn45K+xuzRez4N63w3diLvmf7gHKwRTBGV
-	 bXQwiFYrDzVjWQP/A5UoMoTy0fcGickRJAIuOylYY7RNDy5u7FlCtEehawJxcbRk8H
-	 C637k9k1i9Law==
-Date: Tue, 22 Dec 2026 09:33:55 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Taniya Das <taniya.das@oss.qualcomm.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH v3 5/5] dt-bindings: clock: qcom: document the Camano
- TCSR Clock Controller
-Message-ID: <20261222-savvy-kagu-of-serendipity-30e3db@quoll>
-References: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
- <20261222-camano-clk-v3-5-da92da0af85d@inferno0230.in>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Z/9uxSOJ
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797928816; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=xWqX6RH0aGZBnrkq9HNHj1+rs00amC7A+fmjs5ruKnM=;
+	b=Z/9uxSOJ1q8J/D9nFHFrtxxoad5F5eH5cmVu5XS42EMEAIx+E2zxhgLltxS9nd4LDBwF7vuT4eeNLJrm8tKd0J3JPg9jX7GfPHetD3CeBdUlIJPApJxn27X79gsFfmhb2Ex3BMLZH/Vcbbyb+i9DS7k6hu9M/ALsdJSZrhG/hVk=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07949702|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00341263-0.00105182-0.995536;FP=12494479776297936591|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kTS8Ksz_1797928814;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTS8Ksz_1797928814 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 16:40:15 +0800
+From: Liu Weibin <liuwb@xiaopeng.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] clk: scmi: check the parent indices reported by the firmware
+Date: Tue, 22 Dec 2026 16:40:14 +0800
+Message-ID: <20261222084014.895803-1-liuwb@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -63,27 +65,57 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222-camano-clk-v3-5-da92da0af85d@inferno0230.in>
+Content-Transfer-Encoding: 8bit
 
+Each firmware-reported parent index is used as an index into hws[],
+which has one entry per clock. An out-of-range parent makes the driver
+read outside hws[] and store an invalid pointer.
 
-On Tue, 22 Dec 2026 03:41:08 +0000, Aditya Choudhury wrote:
-> Add bindings documentation for the Camano (e.g. SM7550) TCSR Clock
-> Controller. It is fully compatible with the one found on SM8550, so use
-> that as fallback.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
+Skip clocks whose parent list contains an out-of-range index.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+No hardware testing was possible; verified with a userspace replica of
+the affected code path in QEMU.
 
-Best regards,
-Krzysztof
+Fixes: 65a8a3dd3b95 ("clk: scmi: Add support for clock {set,get}_parent")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/clk/clk-scmi.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-
-
+diff --git a/drivers/clk/clk-scmi.c b/drivers/clk/clk-scmi.c
+index 1903b4e8442d..120d16c850a9 100644
+--- a/drivers/clk/clk-scmi.c
++++ b/drivers/clk/clk-scmi.c
+@@ -433,9 +433,25 @@ static int scmi_clocks_probe(struct scmi_device *sdev)
+ 			if (!sclk->parent_data)
+ 				return -ENOMEM;
+ 
++			bool parents_ok = true;
++
+ 			for (int i = 0; i < sclk->info->num_parents; i++) {
+-				sclk->parent_data[i].index = sclk->info->parents[i];
+-				sclk->parent_data[i].hw = hws[sclk->info->parents[i]];
++				u32 parent = sclk->info->parents[i];
++
++				if (parent >= count) {
++					dev_err(dev, "invalid parent of clock %d\n", idx);
++					parents_ok = false;
++					break;
++				}
++
++				sclk->parent_data[i].index = parent;
++				sclk->parent_data[i].hw = hws[parent];
++			}
++
++			if (!parents_ok) {
++				devm_kfree(dev, sclk->parent_data);
++				hws[idx] = NULL;
++				continue;
+ 			}
+ 		}
+ 
+-- 
+2.50.1
 
