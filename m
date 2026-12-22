@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797910918;
-	b=KJPqkrtSenmorSxkx2a9tzrjPsmwEg2U1ob9mrNMVXYeKtYnxt6hdC++I3OcCjo4sxrK
-	 OGBGnieRyZ6PXMkqvr/5pHVndpweRX4FyJnnIVlMiqVN+q/vQkKslc1jwh5YqLvXyj5u6
-	 BAe67MzYKeHBHgPfyw5COdUZyApHrnhMxquW5FNn/9WtC0XN5b0pLWGwJxYjzA66cWrsg
-	 jhSaOVYzOYL/BmsOJTDyvFGFo6X18eOP+609QCwl8q/GUgANRSQIaMaunxL1yS/lf2sMX
-	 A7eB0c9ux9WvTBSwvPv5RlXJ+35KZercheFG50tZsG+uxOHOLXLlPT32H/083Jg5GcQ==
+	b=IzVyjt/eKoWZO0eZhnCqC+rclCH6/1OtDtBTvBxgbRsxxwMac4GV3saTR0fDObMgw/HX
+	 NFokPAEzHxs2zGrEOnJ2nk1bfXdAyZTpLc0EVYNr1XO4XDTpEn6+CII9KkXQ734HI1eSM
+	 41H/Hprvak09qC10J1z6Ep3PvzycTdpcz2fVNgTt9NqPOnE4xR52gX89olOA7x6SX0FCz
+	 V03mM7m8BWRuMzfDJ4JazH4IlfJ6X9jW4+QdlzvN/TqLN2U8+XE4TEfiPm6OvnXwQOEGa
+	 qrJzi5eQK2ILg31pZomTylw6KlwxRoDWMaCsRr+k1jzYk8La4jAsWHYdMTDS3fQrevA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797910918;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=sjCImGrqbiJ1Ix3LXLOxkLRO1diocdMadVawqnCbIvM=;
-	b=ovuW1hKWYowAlu5kvreDEz/GCXv+CXesxVdK336IsXNa+912Gm4JUpcmkCuHcCPjKubn
-	 EtBkOLx2xn/jLr2RbiNFvwtyo2OwvXuwIO24dE2TiAtBXnH4LiH6P4pq3qmIlT6pFi3Xt
-	 00xqQXxT+7KfjS41FU2fKUMvX6SyTeL8Rba+EwbYTrbvPFXau3Hx2YjcPVcZDac1kvAWw
-	 fIRrUOlnphQVINTWWokXETVr2vYWZrRq2vEQvCk0jClRk5YpsOxovf/tpzoN49B4auAbt
-	 GCO2/BH8tQxDpVbnGNP/YGqfMK4rndeCR8UQu1Q6l1rXlJS8+arD3JEJ2hx2L47mq3g==
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=GzEscMZtzIpzIPbGPGUS8LWymVT9u3XYRdQAfjrtokM=;
+	b=LWO8TsHKotuEbJF6MFfvFJLfOwr0SLIM0JmaHkrLH/x1nS2pO9376P3FI44XXcLpqvy3
+	 HzkiORSM09+/6XzXfVloEsRHduSc2SNjkSk4wjNHtMGKhLrAzzmFWCs1u4MZvu1Q4zTnl
+	 Vj5HNhyEWlPt4ohjjf/rOpLI85qrOj9fDdBvv/Bdh42wYZib0XVSf8dQxNQKuzSSyRuhl
+	 uJj62ufN4tvX5a+eQ9pEEonT5xO1ljcrlRS1dHCO37jXO+HQx5w5fcLZUid09IXO4l72c
+	 iLJ0Qs/SJynsMr4UuGhEK2cIMg6qpUxPt/+1P9A9cdRjbgbEe79sWJzPB7AJPQLr/cA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=inferno0230.in;
 	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=BnvcIOkF;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=CvIw9We9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1851606A339;
-	Tue, 22 Dec 2026 03:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1851606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673AE606A338;
+	Tue, 22 Dec 2026 03:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673AE606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=BnvcIOkF
-ARC-Seal: i=1; a=rsa-sha256; t=1797910880; cv=none; 
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=CvIw9We9
+ARC-Seal: i=1; a=rsa-sha256; t=1797910882; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=NIYikivWWbOGhiB7Ugn//SUTXCx53GyNRePswR7HAzVtOfpvLfC+lpDxqIcgZ87ot6dQv0xIgmB6DsRrFakRvG77xd4nmzrQsRVaNh4X0zrcDaOL6HFKYP+ObIJQhxD0S68v5wpyyQEO36IwJQe7x4GFVlZDuHHxw7p6YiZr4RM=
+	b=JZr/5/hMphtm869NzfsW76M/SLo2KLYlIAaYkkVYH3hdXbZKcGcupWEeyAbjroYUHQ2XAfF15ZiS4/hMVnRMDo9Hk32kvhXRorVldEavVhNwU++tpKPR0wo27rBhlH38W4DxpjlnayHf8WMSCEUjpVhLU2ffiGJiwCmVnL6QGDw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797910880; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=sjCImGrqbiJ1Ix3LXLOxkLRO1diocdMadVawqnCbIvM=; 
-	b=bf7jDr0BZRA+x/cJ9jlUtWWSzhNzZqFBmL62EeEL6a6t4RDNmSIUU/qrv0+US3WYPYWVI/diy75K7LtkDXT/4nBXu4Ma+N6gbOWlMon+aDxADVJQtQOnzF6hdsoJcZVd+j+YXziNUKUaSj9P2uhMpq7tKrK9RVH8y4kKhzyKToI=
+	t=1797910882; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=GzEscMZtzIpzIPbGPGUS8LWymVT9u3XYRdQAfjrtokM=; 
+	b=QJihShldHgweZ0p4chslQ/sF85WojZD6taqqWu8OTR57GEn5kebl4JpSmlqrDL8LOAtR7P1kROvASbprWNAoIeOyvmN0+P6g2NCEQGnmhEmWJxSlWgn+eWqhnVTc/PD0Pwqcyg6Stc1GmYpLULT5XYu45VBn3cQinfp4tPVYtJk=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=BnvcIOkFNO2GREV6WzSZ5Sj+jzz2vzrqmdxo6nleWSD1DcZdu9QhHBkuRUOm5FeQDurIw1qjD20Rx452Y9qXIXyOqyW/S8ARPRIFvwrZ4ywg3gle2yE7WYru8meYJqf8ytbpK1FcRXvni4NwztqQ8XwK/K7KfiEZ2EsvoOPQmxM=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=sjCImGrqbiJ1Ix3LXLOxkLRO1diocdMadVawqnCbIvM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797910877703357.81587430455124;
-	Tue, 22 Dec 2026 09:11:17 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=CvIw9We97v0OritX6mvVpQULv5RZ5jmT0dShzLAj7xx3PDTXM72G+TIzLNFYpCwm0mCiu+TzgYuMrDZikMXtBy0kGdqdsqMjunqXB9fT3/xo3TeI7zrQUlhnqiMIEHWxaEoDJdcN9X0WndwdLjPceam2uvMhH3XQitPiTnho8zQ=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=GzEscMZtzIpzIPbGPGUS8LWymVT9u3XYRdQAfjrtokM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797910880229606.1546098628752;
+	Tue, 22 Dec 2026 09:11:20 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Subject: [PATCH v3 0/5] clk: qcom: Add Camano GCC, RPMh clocks and TCSR
-Date: Tue, 22 Dec 2026 03:41:03 +0000
-Message-Id: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
+Date: Tue, 22 Dec 2026 03:41:06 +0000
+Subject: [PATCH v3 3/5] dt-bindings: clock: qcom: Document the Camano RPMH
+ Clock Controller
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,11 +62,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw7CIBQFf6VhLQZuaaWu/A/jgt6CxQcYqETT9
- N8tdaPR5SRn5owk6mB1JNtiJEEnG613M5SrgmCv3FFT281MgEHNgQuK6qqcp3g5U2RV29UMKuR
- AZuEWtLGPJbY/vDne25PGIRfyordx8OG5vCWed3/DiVNGRS15g8hNZdqddUYH5xmUbG0dyfUEn
- 7788mH2N1g2oKQUQnY//jRNLxZ/g9L7AAAA
-X-Change-ID: 20261214-camano-clk-c05bd6025c12
+Message-Id: <20261222-camano-clk-v3-3-da92da0af85d@inferno0230.in>
+References: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
+In-Reply-To: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
@@ -76,60 +74,32 @@ To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Aditya Choudhury <mail@inferno0230.in>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Abel Vesa <abel.vesa@oss.qualcomm.com>, 
- Andrei-Lucian Bogza <andreilucianbogza@gmail.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-Add the Global Clock Controller binding and driver, the RPMh clock
-controller compatible and driver data, and the TCSR clock controller
-compatible (SM8550 fallback) for the Qualcomm Camano SoC (e.g. SM7550).
+Add bindings documentation for the Camano (e.g. SM7550) RPMH Clock
+Controller.
 
-Tested on the OnePlus Nord CE 4.
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
-Changes in v3:
-- Use the qcom,camano-tcsrcc compatible (Krzysztof)
-- Drop the line about the PCIe GDSCs not being verified from the GCC
-  commit message, Abel checked the values (Abel)
-- Pick up Reviewed-by and Tested-by tags
-- Link to v2: https://patch.msgid.link/20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in
+ Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v2:
-- Document the GCC in the SM8550 schema instead of a new one, the
-  resources are the same (Sashiko)
-- Use clk_regmap_phy_mux for the PCIe pipe clocks, as on SM8550
-  (Sashiko)
-- Clear GDSC_SLEEP_ENA_VOTE at probe, as on SM8550 (Sashiko)
-- Add the 1 ms delay to the video AXI resets, as on SM8550 (Sashiko)
-- Pick up Reviewed-by tags
-- Link to v1: https://patch.msgid.link/20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in
+diff --git a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
+index 43e6aa56ca4e..25b3c3d464da 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
+@@ -18,6 +18,7 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - qcom,camano-rpmh-clk
+           - qcom,eliza-rpmh-clk
+           - qcom,glymur-rpmh-clk
+           - qcom,halliday-rpmh-clk
 
----
-Aditya Choudhury (5):
-      dt-bindings: clock: qcom: document the Camano Global Clock Controller
-      clk: qcom: Add Global Clock controller (GCC) driver for Camano
-      dt-bindings: clock: qcom: Document the Camano RPMH Clock Controller
-      clk: qcom: rpmh: Add support for RPMH clocks on Camano
-      dt-bindings: clock: qcom: document the Camano TCSR Clock Controller
-
- .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    1 +
- .../devicetree/bindings/clock/qcom,sm8550-gcc.yaml |    8 +-
- .../bindings/clock/qcom,sm8550-tcsr.yaml           |    5 +
- drivers/clk/qcom/Kconfig                           |   10 +
- drivers/clk/qcom/Makefile                          |    1 +
- drivers/clk/qcom/clk-rpmh.c                        |   22 +
- drivers/clk/qcom/gcc-camano.c                      | 3276 ++++++++++++++++++++
- include/dt-bindings/clock/qcom,camano-gcc.h        |  222 ++
- 8 files changed, 3543 insertions(+), 2 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261214-camano-clk-c05bd6025c12
-
-Best regards,
---  
-Aditya Choudhury <mail@inferno0230.in>
+-- 
+2.56.1
 
