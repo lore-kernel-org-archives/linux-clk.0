@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975006;
-	b=w9ZauGMxwHknCCdVCJG6fNHd+S0dTVKFyxXHweDjHqIa0nV0iG/nimYQ/mx2df5lwlaW
-	 ydfch4QG6WGvnPiTDi+kufzs428i1D7zHPBiRFQBEMYrc7JL+Ga+Q3VBlM/HXZkyZB8eg
-	 SKmBoVKRHKnTAdAhK8zKmTXeFLCwAVnnIGKggu44N1I0Zmhl0GRWkNmiGB5wlJzNaIjo2
-	 q+0uDcU31ZOI7fBH4OBELq/V2GKA3GsSvPWGA3ubVSTh9ylctOXfJ0leou+2Lhps8iHEt
-	 Z94Eqz1ODOKhd71CPnd3t6SXDSh1nPY+Dei2QlV5IBDKTZN03Z4AsoBq8PQH4dRHp/A==
+	t=1797975008;
+	b=YCvkyL9fqLNmbG4uvvm46F4U3YWZAD/+RMn0McQOIe65QwRX1fykFR3CZSwo19qXZoY1
+	 dmoCNyHI4HYRiGsJjqmfibn0Zzryx/7iNFGrp+9/CQCj8ePnkAIoyFZQ+4gzQEr2fUNf8
+	 sAWpsAHliM9Ae8h6ahvWvyN6+r6MXn4XFCPpmS1KdWDTvYhSEKkw07sMd7r0oZO2QERm3
+	 EQaFA7aCbjvU02vA4l2o+bP2ZJ5pQtIJHMl3qIpXqY9ftbBpr+zhBaohsuZq+rkhLYVpP
+	 zsGJNWnYfxfo7nH58iyBepCkwmYac7YVtB7KroJqf2jv4dhk/apG19NrLoiwvDq2RcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975008;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uwSkUvnW8DCqSl5KUlHPbkOgDrcUozj0eJGV4v4Id9Y=;
-	b=vHKrDDIbsSgp+8SM7pnkAIBD9rS3UCQyXafuKDUTGVij5GIyDXyz//cr61z5OvsIOLCT
-	 UaUb9svPgmputc5OaU7t9VpnxoKYPHgP2zk/fIPIsfKwHEP+VHPbwa8vrASR1lJTUxWtR
-	 KjhYMINB7UdV7FBjNa31wlUviy2rw/MY+3lSJTkdOaFT4VIozfDbPQ9XEu+oGgxyRuiHR
-	 1W8V1NhwBaF6Afu2Errn+xQ7rNnkAUr2i1xH3F4IIP4V/Ah8GauBvjrRaY6bI3F3pCF6C
-	 wXbD2+DHgPT875sp4Iuqlq2dtrbFVspV228bZdeCKZXAgU1UiW5sUXlYbsjPxiQ36hw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Gc+vuTvgrU60Y1vtx3T9i99PLyVOM9lmI6WU4diLJAE=;
+	b=loZK0A4A5soBK28CI+Uoe+GjRZ0lOLb8qNKFv9iIq2zbgpJWbAJ5AyTP2vz2eJML7ucc
+	 NMsxSviDLGECBIr/76RSAz1JcEhTM0uY9XITN2IDgRSvYOpZV2a/LV5qZL6TD84DpHRhd
+	 f8D/Qeg/Rqc6REc/KWdlTDtgnLfWPo1uvVpzXFUkIIc2FYNVoxG/8F8wakQ2APsdHAefz
+	 q/z2YHmcvwcwqJTR4WjEggyzjxiJjqIs5n2cAKmE2ldKR7u1zMtXRuO3fxTvaE8erkYoK
+	 G6n4+Nm4FJLAGpRZ+N++SbShdm/4r4hQhg7e4QKsWBbxhHp7y2s2PwmercFJAn0Q7xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="f73C/+ev";
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mrqs8pAs;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E468C606A33F
-	for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 21:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E468C606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFED7606A681
+	for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 21:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFED7606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=f73C/+ev
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so1490364a12.3
-        for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 13:30:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mrqs8pAs
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d353b3a710so1269514a12.1
+        for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 13:30:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797975004; x=1798579804; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uwSkUvnW8DCqSl5KUlHPbkOgDrcUozj0eJGV4v4Id9Y=;
-        b=f73C/+evJMzKAVm9tbKrMIj9yF9xjxoSlznP51/2kD/fEANH3wLdRCDhj4Dt67TNMr
-         3QUfF3Agp0v5MFNkoyfk0oizjoMmrMBGSGm81YPUiZ/pxHHz8jCO+KUr40ShcSkje2jW
-         yLKeC0c6nSPGztrkHIQI0C6TqiUVbA5Q/WvEVRq3a3srbzP0HMI5fyqDORtfEAO7kS/E
-         KitQpX0yuwJviMh2FoDGs+9dozi/C83Sx47obv88RRUfWNRGPpdb5BlNR24or+QbwH1H
-         xQBbgkQhq8s6p6zbQCUZzSLeTa8V86uq+L7ggFsz1nQNCRqHPpMwDs0xaIwufJ2r4NdF
-         ZLgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975004; x=1798579804;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1797975006; x=1798579806; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uwSkUvnW8DCqSl5KUlHPbkOgDrcUozj0eJGV4v4Id9Y=;
-        b=rzLJUXwd0/Vsh8Pya/MFTCpYa9xJ99gNyr+L0D4LPtKFw1UXpbJFi84mTJbiaEVsWE
-         QTclxCAqEQk2K5AIVi/l4APmp4+N2gGou15CTV85FW+ZPA57akQcl/fJoxXKF113r9mY
-         fBgNgw5kOpnjD15crO8miE1QjZ9gYArKRQuFQWiS/ZmNehIeb8ZBjujjkKElYZ4CXg78
-         EL/ND3bKTiXZolEvhXgHwRUkkWnzPhV7lS++BWjOHL8xmHzc4lMi4yIml2cUACkx7ZPG
-         sLiInySDyBZBZoRaVRW7Xu0sWIXCLNFYx52kY2UI3tY/cLV62XyEU8k0EI/U8upvePF1
-         etUg==
-X-Forwarded-Encrypted: i=1; AL+hErHRSPSGl2aI9Ge+XQw7Ci2VJsqz3/y2kdy3lGFO0Lv/Hm/+z+o/NEmfqltjbdSQqLxgwGesaMnV+hA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHS8KE9juFCfy25swQgZ/RyN85pMijhSMrqeV57PGkDOnTP/LEN
-	rLkfrPbhAG/Z8HlQ2wGI716+e8fTmEw/zkwr6pvwjLkq0HFu0HzyxUJMTXm6xZz6ow==
-X-Gm-Gg: AZFdTZfqva2cRqM9pZcjUsnQ2d/3/D6WGLs2nVVy6Tr8okOoSGLU5A8WhDks1eUg5yp
-	W9vUF1rE5RRIPDn/nWeClo9U8Ceqq+TcWC4sIPIzcjxuGc153Mvo4yUKc2W5fU3UAE6HLGh0kZD
-	y3d1FNUYlFRZuMQuJisALWuN/UxPuaaor2JGeTCBdwnOCGHWRk5/dwEbxufHqrZy9ZQ51kF6NFJ
-	0Pxf4Q+hT9SW5MB4R7QJf5Tnil4sV5piVvmAYAtzEjM9Ev6bjfriJlCErCPckuerVNXgg6/G0Nx
-	jgp3/CHe5JdwkBfItcPPE/WK94b6mQzNx+LCba9Cq0G1FiLhXFF5vSPzUq5EXkrrXgwjj5RZckb
-	ng6E1MLT8mF/MT6apctWhwCfyaoWkIz4lHlAPs1cQUbczC9lgulChTPLHre+sJFd7uFaMBQjOjf
-	3Zs/PZ38Zf/mMamORlCXHVUIa8F+wGwbAvroIyutklKEQn1XAj0DRB0dCpMjR/32FWNnqVjnBBb
-	IIqV57OZ5GU8Yff9CpACVmAioTj75kLvGjdH2IwNxz5NTBJnabndRehS77hzZCZ/jsezdiwKQs1
-	1YgojQ3cS3/1vwu8kelaso6NyD1f63wMdh8qyJKcRal2m+2fD18CJEAjBcbvuGeE8244PzW5Jwt
-	sIf0f98HA1SqezCmN5GFbM6MQydgZZJakO4O8qnMLXTjRPH8HAJlejvOgjvKO7IwKx/EIaV92L1
-	1J99GxMOt8MfZOQp2gGRic+1WTO2lvrIJ/q215xTFizINvArbc3lKnvbVip0+iN0w9yu2VvhTpx
-	B7I7k8ck/lsB8WzydVR4fERugiGudsqIRtYa5X4Ox477aN83jxsFhL6lsrkx7oYQdhegfWOQ45R
-	cAuc9o7HNrBWnEXdQaxgtevnP9MgupU=
-X-Received: by 2002:a05:6402:cd8c:10b0:6d1:c8a5:cadf with SMTP id 4fb4d7f45d1cf-6d2ffda18d9mr1461082a12.37.1797975003966;
-        Tue, 22 Dec 2026 13:30:03 -0800 (PST)
+        bh=Gc+vuTvgrU60Y1vtx3T9i99PLyVOM9lmI6WU4diLJAE=;
+        b=mrqs8pAsfeE06rh110BSY0nBGoJlbApaHj3CXFuloWGxgl6cQbdUG+048+vpNdQEeO
+         TplB7kQju46RP2hy4gMKzFxzHkKfA4SoUfajYMb8iBFr99RogkDBXC+Fi6OHK6N1hijH
+         pYgO3j7qTMKvq7i+QnCwzYQWtfM7CmT6948QGcpMMRDBnp8n0uP6JWngfsfGf5fKtAUc
+         g724wHncwHjyAV5oCCRuWCmPj/b8amSyCOZ3QqlpmdUjex4XHdAqtlChtLOk6Woc7o+n
+         hq393+MNrdZgyecPVXtKwVLjyudMvI4KIMH78Mwj50McALEHDRGDRZ1vnI8X8J8eOqF+
+         dwZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797975006; x=1798579806;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gc+vuTvgrU60Y1vtx3T9i99PLyVOM9lmI6WU4diLJAE=;
+        b=S0HGsm3R12c40P9lwAj/reHPE4geyAns6H+hjv7H3aSWH1QYxyAZvw5aOoIZxqD4EF
+         LabHTJ1KTqMgEB4Y1P0VC6wWkPlOkVfxtQkYwmDtD5Gp3Jzsa9d26IJIidwHAPDU6lw3
+         Pi8j+Ua9Ao9h6rkcQPBfPeki07tNrrhASRsWvlSCSpfD71sjUU2brpYdQ2kOnWXvd4EV
+         gCTSC7P74CUMtaYnO8i1whMa+i58k6BI1UhrfRvR+6H9JqNuGbkDHFSbvjbnnqIu80FR
+         GmykBHguOGX0IUWwTdskPEVmbsB7iuw9lficg4kQM0LT5ztzHicN/zKqeyNmxCdCAF/Y
+         UHDg==
+X-Forwarded-Encrypted: i=1; AL+hErEFyK3YDXNj68HNH3uGXQVl30+hp0OtzhD31sYDyFtw21/I//jEvX6WBLpAW7NRbSN/MVDm0hMGBGE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE63gGn0xDEOGh60T0sQYV/VYHLGE9NLNodykHcbIwK7BVmqEtf
+	Atyja17g/vrCTa+HcVWRRQnKRMWzjFiLF5QUMhQIt7olv55lqdc0q88gqTTywLZ+VQ==
+X-Gm-Gg: AZFdTZeASGYYKU4mDRVxha4AwdTIzUEoJS6eaQRyxLIT69Bd/aoF4hRshikQREaj6MW
+	4yV66LxkxP9Hai3jl298NkVtXyMBaIi0MGojVcYrulTOrQdOwtsBDlQC0bXyBKxJnXLq0lAq2TE
+	MmM4t/H/H3vA1ceddjqlCvZUw4/CDI9klGAdjtFHmwoZ3zrGY2pH/4HXh+XvRysnCRXlV2QuonO
+	eNsFhZxCJQEmm7vwLcbd0I1xQ02qtq0XnwfPfqF3IGNnJkJzDdhm66dofCaAmGmxHY7XJvkg5l4
+	eLmJCGgaaoddi0gBx76W0h4YigpN6PK/LHnzYX3b1LIpBq5BdZYbOI7WQ/rSAm8Rns7OZYoI/wt
+	VteGL9/DBJKvKi/XvkcLJRCQEeoqef0/WoP5mMJyiri9+QU1phtmey5Jguo9b2FTsFeo5QxvzT2
+	rUhcN4xWfrdfUDG4K3FTpWvJu0W0vkksVZAFSFDF4bS+2G5drKUXlH/PG8Kgm+Lwc12syw8wUHq
+	NpBnjqGU8QMV2IQhdt/Pq4vIFEn9/kr9OzdyV7i0h178otEAOPvPzMrfU/iF0zV5WzUpgnzsglF
+	Yzlvu8stbh/5FMIuGQZfa0dz7pdZ24ejnZpV81OTn4BHXXCaH7voMuo1HIrY7QpiXh3n//BrgcZ
+	1mKIvYZeTWYSxSEgl5B/XIu9KM2QcYFF46wziuHB4qore+QAZr5+e+5Z3xgJiILiCaEwJIk/ihB
+	lQCzBxxvF/MiK/b3B4Cn7vJLcbim+CAWaWcKYihaVCMCZxyAtNlvdqnVGRJQac1UMIBVdd8hCQ8
+	OWA6x80UoVcRkeLm69C7eoipYL3YUodprlZSywzZKBh70F2EMgpknvek9IeLxSp1XUS3eDHd90E
+	bA08WfMdx0vAzYu93tKrgnBN/9PQJe4=
+X-Received: by 2002:a05:6402:f07:b0:6d0:fd2c:af60 with SMTP id 4fb4d7f45d1cf-6d2fa0cb5bamr1397621a12.0.1797975006207;
+        Tue, 22 Dec 2026 13:30:06 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d077ef6f15sm2202864a12.26.2026.12.22.13.30.02
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d077ef6f15sm2202864a12.26.2026.12.22.13.30.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:30:03 -0800 (PST)
+        Tue, 22 Dec 2026 13:30:05 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>
@@ -97,10 +98,12 @@ Cc: Brian Masney <bmasney+clk@redhat.com>,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] clk: qcom: gcc-ipq8074: pass the USB3 PHY PIPE clocks through DT
-Date: Tue, 22 Dec 2026 22:29:58 +0100
-Message-ID: <20261222213001.1600696-1-julius@bairaktaris.de>
+Subject: [PATCH 1/3] dt-bindings: clock: qcom,gcc-ipq8074: Allow the USB3 PHY PIPE clocks
+Date: Tue, 22 Dec 2026 22:29:59 +0100
+Message-ID: <20261222213001.1600696-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222213001.1600696-1-julius@bairaktaris.de>
+References: <20261222213001.1600696-1-julius@bairaktaris.de>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -112,33 +115,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The two QMP USB3 PHYs of the IPQ8074 feed their PIPE clocks into GCC. The
-binding does not list them, and GCC finds them only by their global names.
-The PIPE clocks of the PCIe PHYs are inputs already. Do the same for USB3.
+The two QMP USB3 PHYs of the IPQ8074 feed their PIPE clocks into GCC,
+like the two PCIe PHYs, but the binding does not list them. Add them as
+optional inputs after the existing ones.
 
-GCC falls back to the global names, so existing device trees keep working
-and the patches can go through the clock and the DT branch separately.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ Documentation/devicetree/bindings/clock/qcom,gcc-ipq8074.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Tested on a Xiaomi AX3600 with kernel 7.3.10 and both controllers enabled:
-clk_summary shows the PHY clocks as parents of usb0_pipe_clk_src and
-usb1_pipe_clk_src, and the first xHCI controller registers. The second one
-stops earlier, because its USB2 PHY gets no PLL lock on this board, which
-has no USB port.
-
-I used Claude (Anthropic) to help write these patches.
-
-Julius Bairaktaris (3):
-  dt-bindings: clock: qcom,gcc-ipq8074: Allow the USB3 PHY PIPE clocks
-  clk: qcom: gcc-ipq8074: Align the USB3 PIPE inputs with the binding
-  arm64: dts: qcom: ipq8074: Pass the USB3 PHY PIPE clocks to GCC
-
- .../devicetree/bindings/clock/qcom,gcc-ipq8074.yaml       | 4 ++++
- arch/arm64/boot/dts/qcom/ipq8074.dtsi                     | 8 ++++++--
- drivers/clk/qcom/gcc-ipq8074.c                            | 4 ++--
- 3 files changed, 12 insertions(+), 4 deletions(-)
-
-
-base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
+diff --git a/Documentation/devicetree/bindings/clock/qcom,gcc-ipq8074.yaml b/Documentation/devicetree/bindings/clock/qcom,gcc-ipq8074.yaml
+index 1c9854a5c5720..75047c00af317 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,gcc-ipq8074.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,gcc-ipq8074.yaml
+@@ -32,6 +32,8 @@ properties:
+       - description: Gen2 QMP PCIe PHY PIPE clock
+       - description: 300 MHz bias clock from CMN PLL
+       - description: 461.5 MHz NSS NoC bias clock from CMN PLL
++      - description: first QMP USB3 PHY PIPE clock
++      - description: second QMP USB3 PHY PIPE clock
+ 
+   clock-names:
+     minItems: 4
+@@ -42,6 +44,8 @@ properties:
+       - const: pcie1_pipe
+       - const: bias_pll_cc
+       - const: bias_pll_nss_noc
++      - const: usb0_pipe
++      - const: usb1_pipe
+ 
+ required:
+   - compatible
 -- 
 2.53.0
 
