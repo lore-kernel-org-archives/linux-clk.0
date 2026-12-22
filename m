@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937000;
-	b=FQsZc2kUeDnpb2ELzIQWVUSKMY/gvcR1XHlcuaiFhraAeZxSeaBm7Z1FwpSpMAxo+Bq1
-	 mLvNiTdPM8dqNiTiElzi/dYgij4iOV492QgDya93avVHjmKnBytvHtS5WFRsoFf/W//NL
-	 9dooeqtfBmatslMh5aNDo9i3YGbtLX1IRauFlJ3lYfAPGm2hhgPI73z5dD67sqoIlP3S0
-	 rZu59ez5Fn7ByQN+gDh8B/6YT3EDsZgfTVoF2MK3qkRWYMLNHqAsOmrDtJnEVTacdgAGQ
-	 qsCiHMmJ7lq+paSTMfTAmtkle+Hn4I99DOWr33Vo5nihANJHcku+BEiY1YISvBVEbmQ==
+	t=1797938759;
+	b=vRcR85NqMz4jpTevtHqBV1M7kFET3srCHZnS5mfeatAvmZZcFv0PeEHM7O6LR3rBlBkC
+	 I/8Pj+aqvPG9LYVIYTfru2Ef+tS7mDXMVc7wMWir4khnvsH3hVhzjH1LVESEdTiSMIbxa
+	 We6khO/mdo3ciMXtRYnWWMwwOAnec7lCej2Rnt83poiSyNjAVlepjFS408yKlZOiuBx7O
+	 9dVNAOwMV/OndWJDIiLG88N4bvz8G+6e8SCmjY0kZPsVuMOr1Jm2mJIk2Ih5HZK8sH4fW
+	 SJPJsJpr0NUtdK1gePcX8QeiozcvXJu29fZpCJqudIUSqZKsVXXDyxcrxhNAKlVZM3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938759;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rJZVnOlzg2NQkH7aG7HjOOrQbYPTm1TkEEkTd9pnE3A=;
-	b=0wAH8+gyvTB31q4PNpXzzcD/5FR+RKAtilqNWz3KTqjfj+mE27nQQjyhq1eaY+uVVPOw
-	 1N7K3nsrIXRA+A8l66DzlZ7+iA0SefbecPpkv8GKfAfCCPB04bDM2Ii6PYYwRlp9J9yXp
-	 CRae4CC/a09+S/+YNHkyeXQ5AcewRKJd+jaDqkNORQ7sVeq+sX9fYXazWV6oaxzoFFGDH
-	 c3oXk/I06yR743kocDnPlZzBCY+3yXdpqdc+Xh3gMlHFyxrfh9nHP5OwJQFo10ji3pEhC
-	 X0Fp14ewBSJlUeRMzVYY70V2pK9v1SHofb8K0vttzJwoVPbqFiPuuNZZjJkpjgiAkTQ==
+	bh=Z4ifOULr0N6Ff01FolgYs9bJXE2W9oy92XZaLkE5Dbs=;
+	b=CFMQShFz9H3fL5fapt9Ba0Yqrr6D3CVS3SDSViSZISx+4uncm3s9YU+zXCFTNgdVBzZf
+	 BX9KQmBfoWel3+0iYEQk1z/9D2OiDMCRVgZf5kQYgTn9Beb3NdheLsnc78ka5jtw1M33/
+	 0aMfiScZ799Xhp9UNkpsFHGRS0mrkaG4p+pUEn9tw3psJ73WZewGTk5ZKX4PPnbFrTEKg
+	 jb62W5BcNAcw75U9HE2hwQ2sgMQ0sPnNQ6ZJq9etVfO5EqrQbHQ/ZydqwX9I3FUiietUT
+	 nynnYU/XgOjMPQkKmIr2mvuu8J5T3LGuxvCecj4g+2Wk2Xq0hvtenWOVNpQW2i2CE1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS9HnHCr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrB6dL8x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64160606A337;
-	Tue, 22 Dec 2026 10:56:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B6D606A333;
+	Tue, 22 Dec 2026 11:25:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS9HnHCr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB5E1F000DB;
-	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrB6dL8x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8FCB1F000DE;
+	Tue, 22 Dec 2026 11:25:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797937000;
-	bh=rJZVnOlzg2NQkH7aG7HjOOrQbYPTm1TkEEkTd9pnE3A=;
+	s=k20260515; t=1797938759;
+	bh=Z4ifOULr0N6Ff01FolgYs9bJXE2W9oy92XZaLkE5Dbs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IS9HnHCrJ5bA+8E5+RBZpDprIW8OJFlSwjzjFAdonSpaJLZiYFKYWs/wIr3xAUBkP
-	 r3Gw5QSw5qcF+1hw7jg2x1qKDsd5TiiLBD+0ej7WC5AtuJ/yTTAhAIHgE4vI6BxuqS
-	 NT8x2T+25kXlMwQ8kiLPNh6s8V+dnWM7xffEF1ZefBHg2/p4szxQ8Ixk+7YFptNspX
-	 m+Gr1JM9w4QDkvwL+nJe/DtfL7HqoVSjyUpUIFXdm+hCZGvLoC7q5iXwQ7qUsgnehI
-	 UacsPSvZ7IseIIC2Injnv2dnMS8GqKDMTZGpEhUxbYdg6U7l3qdAipUSTCrrGrbHDW
-	 JvtLAyj+9Gr3Q==
-Date: Tue, 22 Dec 2026 11:56:38 +0100
+	b=NrB6dL8xchXdby/NmNxVG81Q1U1tMDQJVL0etXl48g1ywgzTRkvaa8h0BgbQDgsKh
+	 RbgIkil6DgZe+XeU5N+beWGo9D9oEZ9gZffb1WEppSfHlxmEBbeBW0vkpGPqedlIoT
+	 bpDK/bHk371wISjA55e5wZrqHmLRu4iQR07ryQCMu95FtERyzJeB3EzkMDms2FS2l2
+	 9wbBdpnOGuf6BBjJY1Fe2E+g0lXNLvSJhIZKgjaBldQi6ukvCP3oGWN5pRsJe3luxa
+	 jCuIpzBG0ct5TV5D7g8osmm3qvY2SNvpNS/7N3lc2P0KeXOSsETWrrrOr/LDjyPRxk
+	 h6m1QQkPDeD5Q==
+Date: Tue, 22 Dec 2026 12:25:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Rob Herring <robh@kernel.org>, linux-kernel@vger.kernel.org, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
-Subject: Re: [PATCH 05/12] dt-bindings: clock: qcom: Add Seca graphics clock
- controller
-Message-ID: <20261222-snobbish-screeching-chowchow-ff4f32@quoll>
-References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-5-9ecfc2684fc9@oss.qualcomm.com>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Yu Tu <yu.tu@amlogic.com>, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Jian Hu <jian.hu@amlogic.com>
+Subject: Re: [PATCH v2 1/4] dt-bindings: clock: amlogic: Add SC2 PLL and
+ peripheral controllers
+Message-ID: <20261222-woodoo-merry-finch-9ebdbb@quoll>
+References: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
+ <20261222-sc2-clk-v2-1-028b71d9e1a6@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,27 +66,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-seca_clocks-v1-5-9ecfc2684fc9@oss.qualcomm.com>
+In-Reply-To: <20261222-sc2-clk-v2-1-028b71d9e1a6@gmail.com>
 
-
-On Thu, 17 Dec 2026 09:26:07 +0530, Taniya Das wrote:
-> Add the compatible for the graphics clock controller found on the
-> Qualcomm Seca SoC. Seca shares the clock topology of the Glymur
-> graphics clock controller and reuses its clock-ID bindings, differing
-> only in the PLL type and the RCG frequency plans, so document it under
-> the shared Qualcomm graphics clock controller binding.
+On Tue, Dec 22, 2026 at 09:07:53AM +0000, Mayank Raut wrote:
+> SC2 shares the S4 clock indices for common clocks, but uses a different
+> HiFi PLL fractional base and lacks the demodulator clocks. Give each
+> controller its own compatible without an S4 fallback.
 > 
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/clock/qcom,sm8450-gpucc.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Can you slow down please and actually allow people to review your code,
+so you will not make the same mistake in 10 separate patchsets?
+
+My last message here and I drop all your other patches.
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
-
-
-
 
