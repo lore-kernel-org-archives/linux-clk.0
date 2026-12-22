@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936071;
-	b=RosU0SnCg6vuj6Og98+GEf4BNH824+s6XHqeIIyeOIi6sguPZyovl0a3vsLtp40pl+rN
-	 PikjTkQozSrBdHgK6QQFGkQjk7JdOFYXb3O9Laza2Etv/0XxV87HUQ+1+GboaaoHN67r4
-	 p4Ci2oVQntnNElDiW7uDC4vh319h0+IMtL7ZIhTIJ8qhuLho4m92ncF8yXIsDBubEF4HU
-	 h3hFpTV/wHFi0pUuCOZ8eVWVaCmCfyuEKuukoLf/vCFwkwOWfAqGFn/dlofX93QPLfNAl
-	 7wV/hcsuAbZa5ZPrBXroPDbhhhLWR119QuAXWUP7oU/7F8KpeuTZzM2jack5WJlbSGQ==
+	t=1797936116;
+	b=Q+Etqqx1nBUmlmJpNhor+1q8K57n3HyiF+ofEDnKzGtz8d3kS8vNWZ5p1rWxvckalIk8
+	 2dqYtDjzhYxveonUTLveMYp1AbocB5ob9+7oR65gIaEVImuk15j4Nkv14AI0/VgDse5b7
+	 HDqTz5JJILHNferXcYTTcV1i5TA65Az3XdNxWhHeRfSBcmauoJj9LPWGExchgEeCGLTKh
+	 e5xu9s+x2Ag87iTVclGGFnTthsdwlKLn1JhYRnZPwd2cN/uI7O7pc17fnPot/6HurQ1xQ
+	 oqsCMGkwkAjlqFMZxDejodrojLZGJjA7FO4hM1h/Whkadg0WMq5sXn+Cs1jT38E3Wwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936116;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eXymvJLkOtKzAu4a/9C/bVLqj4srJytU4A5sW6Vcx2Y=;
-	b=5FlZt5E5f0YFO8guKBxwXJ72sY1zNIAx7ryHtN/BXDPVabc0iY72J7G4+OZJJdZVuQok
-	 UgDm+pQtVzNnGjCH0vlbaawYmgNUV2SNDXfKxOUWDi+UPkHDTy57Y2VxJd+G5cVCcdO2F
-	 Mts1WUlqWdt5zGPkhTSqiysOlg/AUFispI4fGz5nCrM4pzbw5cGMA3iv8wOSXZt2MEWtT
-	 mXiUUruvzq2YuvJwghjrFRdr/uBP8WsFtQZiUbFBX8dJyDv9yn+BNh7rZGVlFJEJu2ZQn
-	 l3g9L49mwiozMrxeWcn60AEJcT2GfYFiqb748Ij9dbMsLt3VGbnRPpbdhGEOLc1YHqg==
+	bh=u/cdQmLXR89a5PYIgB3X6SWd/+I8XYjdJaz2QF+xwOU=;
+	b=N3cJ77VNqAI9E4WcP3bLtvgZb/JJbfH/5xMFzv2XRlO218p4iGZOkpdZmHvabYkeBoGy
+	 gLOqBFzu42qEZaSaIGil/2CTpaHgvFQ/yMmnRdJ4q7pOCyHn1n+gakymrJ9ZXWmHIyTSv
+	 PJqoVQKMVDMvbmxgTQaaJMXzXTj1j1rrSj7d0JAkNmEAmmeF7T19c2yxxVD/yyXX8rELt
+	 ZH3qT+87OMnvn8XXSln+dOFSwYII3pT5hEVTbjKsd4oaFxtPAn5/3RliaueULJnH5oPDf
+	 +P7+VXbZAHZbgZAxvRhRD8W3V1mSrnZpAJb8g7HYgLkBuMhM8vLwnGz71baXJ9uiFXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=judSsHK1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLrIPPDH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA32C606A31A;
-	Tue, 22 Dec 2026 10:41:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11BB606A31A;
+	Tue, 22 Dec 2026 10:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=judSsHK1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46921F000D9;
-	Tue, 22 Dec 2026 10:41:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLrIPPDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB15B1F000D9;
+	Tue, 22 Dec 2026 10:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797936071;
-	bh=eXymvJLkOtKzAu4a/9C/bVLqj4srJytU4A5sW6Vcx2Y=;
+	s=k20260515; t=1797936116;
+	bh=u/cdQmLXR89a5PYIgB3X6SWd/+I8XYjdJaz2QF+xwOU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=judSsHK1erpvfkq41JqABwl+HYzH4PUcq9lk5MeT/TjRPh3YGQZfXSLspQF7WLUiy
-	 n0q2WKnMVA9Yqk1GtZpIBjCwoqXImCpTOLnlPVeDdzrj2QYjXMXDTusPzXKvLrMYTb
-	 57mEShO42te8ziArrf1i4pXyC+qInOSM9EbJ4E9dpo82/+AO7DYIr78r0QibWLy6Dl
-	 NQBLHYu+z5BTu60VCkgzR9iOnIHtxevDsYJJlJLYyY75Wgiyk8AEUxxdgSVE05l3wW
-	 6sF55zagCWR5k27dovSHV2PP6isbbJ/N3IHhnhzL7pFRMk27fwewazWaTbz5E4KQmT
-	 stiFqQNjndHjQ==
-Date: Tue, 22 Dec 2026 11:41:08 +0100
+	b=NLrIPPDHoHHn2vtZFuv1/WEYD3kDRK+xSdebr2r0bJikjc+fGRfhRBpvK1PBzxyRQ
+	 /9t1lVdrVoTp3hvaLSeISlWu00eBQmkTi4LWKzgoFoRt8ExNOJKP6qlLxAs6HwGRG7
+	 opSXj16V90w3HW1me1+z0g73FVvEoFtdgehzJVPaTjxqoBPSTp1PohkkfTmpkhUt9Y
+	 nRZO+5gG9rkSW2dccTqofk75+pSU28ivTZFtNIqx60Qk/6p8EpCM3Jh3Q56TNp9+a6
+	 oWhckRJd0PsKgLL+Vbvpf3RThHF5z1r3ChAcGpk65vg5nMFWTRxz5hQHghyGSWb1zh
+	 D6fuSMmiW49FQ==
+Date: Tue, 22 Dec 2026 11:41:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Taniya Das <taniya.das@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -52,10 +52,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Imran Shaik <imran.shaik@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
 	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 06/12] clk: qcom: gpucc-glymur: Add support for Seca
-Message-ID: <20261222-sophisticated-hilarious-cassowary-1eebda@quoll>
+Subject: Re: [PATCH 07/12] dt-bindings: clock: qcom: Add Seca graphics GX
+ power domain controller
+Message-ID: <20261222-smart-heron-of-feminism-d0efd7@quoll>
 References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-6-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-7-9ecfc2684fc9@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,21 +68,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-seca_clocks-v1-6-9ecfc2684fc9@oss.qualcomm.com>
+In-Reply-To: <20261217-seca_clocks-v1-7-9ecfc2684fc9@oss.qualcomm.com>
 
-On Thu, Dec 17, 2026 at 09:26:08AM +0530, Taniya Das wrote:
->  static const struct of_device_id gpu_cc_glymur_match_table[] = {
->  	{ .compatible = "qcom,glymur-gpucc" },
-> +	{ .compatible = "qcom,seca-gpucc" },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, gpu_cc_glymur_match_table);
->  
->  static int gpu_cc_glymur_probe(struct platform_device *pdev)
->  {
-> +	if (of_device_is_compatible(pdev->dev.of_node, "qcom,seca-gpucc")) {
+On Thu, Dec 17, 2026 at 09:26:09AM +0530, Taniya Das wrote:
+> Add the compatible for the graphics GX power domain controller
+> (GXCLKCTL) found on the Qualcomm Seca SoC. Seca is register
+> compatible with the Kaanapali GX power domain controller, so document
+> it under the shared binding.
 
-This scales poorly, just use device match data.
+I do not understand this reasoning of "shared binding". It absolutely
+does not matter and we never asked to explain that in commit msg.
 
 Best regards,
 Krzysztof
