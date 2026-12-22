@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934679;
-	b=B5qfUKeQvGUtoozLeaojSc7yCiCklQ70rTvx1uR+A2dbwXH/OhI7aCjrKlwRNcqdcodE
-	 6V4roTYlqGC5PiwXt2FCnWdFTCnGZd4Ox9/D34fvGARmydue0n8qAIJDroS4ctB5Ey/Qj
-	 Ik5XH8m+qGaZoTHQGQRqbsQi5X/NjehzG9tKjJgBlUsbefBcKAE/eSUFrU9smxvbzomF6
-	 Dm1nlcV/awYRu+9SllSd79cXSf1nGGfa1gnZabgS/W5m82u4/pdaO6MzyOrCqvQzV0SUj
-	 1ZdYYSNqjZa8tNkGzTWUIfzGzA3YoAphVL7ulm6qgdsl4bpJv7WgiJHsTlgWqGAhwgw==
+	t=1797934736;
+	b=IpVNwD5YQvI3XF0aeLvHPkLT1oJGOxeLca7tLeQXSWTgj/XEJn27NyqybWv1R9NB44AQ
+	 u0fMJJfyFNSSe6ZkZ2T3KjmEmaoRDt4OlYkwNUa2E3rC1F6CA5z0ykxyFBe+acxlghQBV
+	 ptHeoUCHv715FsNXWP/6d/lMHBo3R1mwnvs7SQeK/0KTQNJsM0NmjC5VO6EOywo+GcTSe
+	 4mCtVJQ+2qSGpp2wGMUJV1JO25R165o6RKT0gsiMYnT5J9xsMOxuIM5WFAAJ9yk2zRmow
+	 n1WzsM86+9D/okAejIVCjfJzwdKIXalcoHpAun7bo3cLPRvuoXtNtimDx8s2P+okVHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934736;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=r0k1wFc6zZNC57X9sh0ak2l1Fq8yH5cxblic1z71fBs=;
-	b=0pbmecPULn91My5MTe5K7ErceW1RYdr7zETF6TDtC9DUsr28xlHxrDhfNksa/1Jy9swG
-	 /BTBv31wDefhctkgiaAN39kw4xuvhQr2nrobhk9BIbar6OnNs11X2DCVrcxoXRmrd+VxY
-	 eUzeC5I9pENexd0ZE5MK2YtYblE50GEoqQA9VRugeUu9y6NUJxdRbFWEO3URR32Jta+DM
-	 C96FMn0ZxmB0Sn+ysCMG2zSZ+aVosyC7EBpAhWnenWN5oF9hw620qL1bF/vxcdDv7Sabo
-	 BBCj0/cANxYCh42XR273Hwnavh17C8xautKX/LTJcJOQjGhfCjf2QRCLvzcTJXGvnFQ==
+	bh=p2/junZIirseepf94ELMiG9sTtI887+EhfPmBZu4ZEQ=;
+	b=1wXT6MMWQVIKYTQNkS1+kCQwsIesqmeROGvp2dAdLaX0t322NPHNAwfqzQSTrYCwHxoF
+	 LsjKpcFqX367XTeZbTOaONLSLJjPHr/om4PFdjc23/vUCYtm6Q5KEPvaYqECbu0nfqym/
+	 ieRKWuukKI0bH44mnuUpNqwp6dVY8m8dzwzPRlVNAT1hi1e/PdbMRZ9oIaj2DxsJOIWc4
+	 4Nh2VOcUCduoE4q9Af3IIABBv2B+2bPrfHQCcuUzEc5CIeH8mn9ChIn6xPaKtXm+7euHB
+	 g9uQ4CIki+ezrKydpLF/7WldeGExKzppQQ7Qi5KS+b1AWI6W4pSBKNpFN/F1Njju0yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SJ4E2/vo";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6oRTcKE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E683606A333;
-	Tue, 22 Dec 2026 10:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F490606A31A;
+	Tue, 22 Dec 2026 10:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJ4E2/vo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7254A1F000D9;
-	Tue, 22 Dec 2026 10:17:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6oRTcKE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723BF1F000D9;
+	Tue, 22 Dec 2026 10:18:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934679;
-	bh=r0k1wFc6zZNC57X9sh0ak2l1Fq8yH5cxblic1z71fBs=;
+	s=k20260515; t=1797934736;
+	bh=p2/junZIirseepf94ELMiG9sTtI887+EhfPmBZu4ZEQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SJ4E2/voVhHFGXLTHfKYjSBjNhaCdZH9cCnZcsUeoKXPToYXN/QaLwn2QR4gVpTb6
-	 dt0pSPQe7kB1YuQpQ1wvL2hTqs81EYNEYuAiI00JFpB9XRlTUXZhD8oyVyWI9gV78q
-	 rYtRQBNrYt/OiRDeqcpJXGoPyIREnAZy0ceZDe6AIq2btvv9W80uhskMRqeAk1wLwN
-	 RUOzTGpeOwcrDnGHIoq70VC7Znt97FuPDS1xlu5fqJk8vjwaUDGKqedo7E2kh0VXsT
-	 Z9HQtem2HnEiZd7U0uVkYNrcaFWl3tS0/naTYwPbp9fcd5SaqhXKC0eAf9KDIOcVPf
-	 d9yv4Z9m/BW1w==
-Date: Tue, 22 Dec 2026 11:17:56 +0100
+	b=h6oRTcKEfRcnHjo6ALrekambQLMthXHNg+6ksmyPL/Y/J27gFY0TG16l5KJuJ8lVb
+	 G9LBBII3cP5tQrNm428CxLEMW25EvCTYX+pRHxOqW6yE6PXovvx6fs3en4g3QE6Vm6
+	 xPsS3PZC3AF5hR8pdGLDeF3qO3OpJ5dMrd/AZStYDMTDuBit7KUKM6ZSaqZk5RbZ9d
+	 457gIJAPvq33QXAhEVzPsXIc9ML4oQqjn8SOOAfpZ4NBd3Zw0nJTVdszLXM7hNLYCv
+	 5i4Wf1frxEuf2s4UtI29a58SpPoCvoOjQYVRNC4uP2AEMjfQOu+ptksxHl5Nj559Ed
+	 af/c1rONCFOlw==
+Date: Tue, 22 Dec 2026 11:18:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Lucas Tanure <tanure@linux.com>
 Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
@@ -53,10 +53,10 @@ Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Jian Hu <jian.hu@amlogic.com>, Igor Velkov <iav@iav.lv>, linux-pci@vger.kernel.org, 
 	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, 
 	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org
-Subject: Re: [PATCH 4/7] dt-bindings: PCI: amlogic,axg-pcie: add T7
-Message-ID: <20261222-capable-elastic-coyote-0bfefe@quoll>
+Subject: Re: [PATCH 5/7] PCI: meson: add T7 support
+Message-ID: <20261222-abstract-parakeet-of-charisma-fa9ff7@quoll>
 References: <20261215230037.460215-1-tanure@linux.com>
- <20261215230037.460215-5-tanure@linux.com>
+ <20261215230037.460215-6-tanure@linux.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -68,43 +68,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215230037.460215-5-tanure@linux.com>
+In-Reply-To: <20261215230037.460215-6-tanure@linux.com>
 
-On Tue, Dec 15, 2026 at 11:00:34PM +0000, Lucas Tanure wrote:
-> On T7 the memory controller blocks DMA from the PCIe controller,
-> except into one region that the secure firmware opens for it. All
-> device DMA must be bounced through that region, so a T7 node needs a
-> restricted DMA pool in memory-region.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  .../bindings/pci/amlogic,axg-pcie.yaml        | 19 +++++++++++++++++++
->  1 file changed, 19 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-> index d67cb7a850a3..7565371cb83d 100644
-> --- a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-> +++ b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-> @@ -15,6 +15,17 @@ description:
->  allOf:
->    - $ref: /schemas/pci/pci-host-bridge.yaml#
->    - $ref: /schemas/pci/snps,dw-pcie-common.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: amlogic,t7-pcie
-> +    then:
-> +      required:
-> +        - memory-region
-> +    else:
-> +      properties:
-> +        memory-region: false
+On Tue, Dec 15, 2026 at 11:00:35PM +0000, Lucas Tanure wrote:
+> +	if (device_get_match_data(dev)) {
+> +		ret = meson_pcie_t7_open_dma_window(dev);
+> +		if (ret)
+> +			goto err_phy;
+> +	}
+> +
+>  	platform_set_drvdata(pdev, mp);
+>  
+>  	ret = dw_pcie_host_init(&pci->pp);
+> @@ -467,6 +513,10 @@ static const struct of_device_id meson_pcie_of_match[] = {
+>  	{
+>  		.compatible = "amlogic,g12a-pcie",
+>  	},
+> +	{
+> +		.compatible = "amlogic,t7-pcie",
+> +		.data = (void *)true,
 
-Please move entire allOf to the bottom, before
-additional/unevaluatedProps
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+This scales poor and is not really readable. Use some simple enum for
+variants recognition in match data.
 
 Best regards,
 Krzysztof
