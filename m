@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932184;
-	b=MTwmxjoixLsbXbOKq6IlnZNmXfkGqpzSFvKQpqzX/3PHOP+BhmNjtnzismqErEO7ryhL
-	 dZDKLlYAXhP0y1SS+ict5dqJfQzwOhSd75VY9VyfXqCKsAPbkMw6acX8ypxTyhKH+1CE2
-	 TAGFIT+ril1EQenxqPrHyQ2FvYMvthjBxzchQcMJIfs6CcmK64lcIz+Q5L5GWmEj7UtuH
-	 lyN9Q/jMi2BfChOi3Nxq24MqxQNtL/+4t6zHra3/SC6WgXpVYbnnz+QJ7MtloO4LBP4tY
-	 9RYUHXfaZ1Cg72fElS8kLNfczK9JUqfLt1lP1RAcZ/oZEoUnt3wKM+OmREY3C6BsFGw==
+	t=1797932188;
+	b=fJ8UQqqumcJN5JK/EztZr3Y68FjNDq9Yd7MJFJZDz2OhFHGkCkf35XGfJzaF1kbVNMp/
+	 Fxm0H4/pmQWPJotFO166+ecnACVgaD/BBxGv6resqRd1RBuV+9czj6vdRn6xnsCoiTy/J
+	 nYION8cdbMh9Lx6WyITHia/sPX/YgEVBpwohUBsVZKik7M6MfaZsTQsq0PZPgJZPujcWs
+	 7BWV3F5XBW4EQ7UcTNoloOQ89YgNi8uqYl+keA0QaQKGACGRc+sBEtTITvuAIEbGkEv3M
+	 HHdoNw6LSHjxU0VeWQjM88DkqFQEWv9RiCGWwrRfz15zx63ge2rznFEl+2Mrp2aMdaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932188;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=50uIV0TN6Hx5jXV6WuIpmSF8al0CxBXu4nY/kLDH79Q=;
-	b=QKZf874EA4V9lE53ddjE376Fl048vP56l4WusKs4EgyWyvcj7GXr+9ykMUDmaghnjoC2
-	 KSGPSrIzu86N14wXtI5JbJDFEF40n8nDc6hwPNJd0Af2coiXA7+bz0HhHHJv+ptuAMJIU
-	 aiho/nm7k098DfScBqQZmFpE+koDorNDiNFwpugwDReqWiegd9RJHDMwuFivWivUKdglR
-	 taOZA8xIMO/V+IXBRYqT6ydL6xhxsxQ4B4K8ZjGuqdnkG6hhaD9Cw9d3sX1vNv4HkjpSE
-	 7ugqsdL49jPja01T8I0n8Nk2sKJlv59e8z0xscXVCBmJOkuT9gpR+PTNj6XCQNwXHdw==
+	bh=A0459BIvuHLJiNv9ILQXWs+LMbtKt0UERLcck7efJcQ=;
+	b=1L2MaL4edKa07qZgVGDXC02Mnr6o3AHhHvuUY5W2TTtE4eQAitcQbmLx7bXw1DR/Na+7
+	 NBhyTtQqd/kkMpWRy1N1G/j4bKEA3EjKuJLMro/r7ZdKAtRu4AiQ2RTeSsIMBMC5KVFvc
+	 H7jeQmmGmYhhQKQxwFb766q1OxJbklhFtG6FseTBKpgjA0e4HoX3cL7rlj2nHJF80FkIc
+	 J5yYwnS5FgTZbZSCu8PXheP8H4kHeHJpoRBdRbef3rRlq/SbW3u9mzIR3pjBKpzEvmitZ
+	 nx2epfT7lObcmzHgOCuSBTqNoAF7OrBRYkYVImqDplO3rK53K9Yao7ZJ8K4vcFZGn4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA7606A333;
-	Tue, 22 Dec 2026 09:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65FA7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E70606A339;
+	Tue, 22 Dec 2026 09:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E70606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xfuZw-000000004zx-38Hz;
-	Tue, 22 Dec 2026 09:36:15 +0000
-Date: Tue, 22 Dec 2026 09:36:11 +0000
+	id 1xfua5-0000000050O-28OE;
+	Tue, 22 Dec 2026 09:36:23 +0000
+Date: Tue, 22 Dec 2026 09:36:20 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
@@ -54,9 +54,9 @@ To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
 	Philippe Simons <simons.philippe@gmail.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH v2 1/2] clk: sunxi-ng: h616: Fix the audio PLL sigma-delta
- rates
-Message-ID: <bda63b6bf8e81f9f91c91fac57ee481f863a1ae6.1797902264.git.daniel@makrotopia.org>
+Subject: [PATCH v2 2/2] ASoC: sunxi: sun4i-codec: Double the H616 module
+ clock rate
+Message-ID: <8809a465cdca7dd1ec59e947d6cd5f4cf205ba17.1797902264.git.daniel@makrotopia.org>
 References: <cover.1797902264.git.daniel@makrotopia.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
@@ -71,16 +71,14 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797902264.git.daniel@makrotopia.org>
 
-The sigma-delta table of the H616 audio PLL holds the PLL_AUDIO(4X)
-rates of 90.3168 and 98.304 MHz, which already include the M0 output
-divider of 2, and ccu_nm divides the table rate by fixed_post_div once
-more. The PLL and the 4x, 2x and 1x clocks derived from it are therefore
-reported at half their real frequency: N = 40, P = 5, M0 = 2 and
-pattern 0xc001eb85 (a fractional N of 40.96) give 24 MHz * 40.96 / 5 /
-2 = 98.304 MHz for PLL_AUDIO(4X). Store the rates in front of the post
-divider.
+The H616 DAC needs a module clock of 49.152 MHz for the 48 kHz family
+and 45.1584 MHz for the 44.1 kHz family, twice the rates in the
+sun4i-codec rate table. It played at the right speed only because the
+CCU reported the audio PLL at half its real frequency, so a request for
+24.576 MHz landed on pll-audio-2x running at 49.152 MHz. Now that the
+CCU reports the real rates, request twice the table rate on the H616.
 
-Fixes: d0c322b6e4bf ("clk: sunxi-ng: h616: Add sigma-delta modulation settings for audio PLL")
+Fixes: 9155c321a1d0 ("ASoC: sun4i-codec: support allwinner H616 codec")
 Cc: stable@vger.kernel.org
 Cc: Ryan Walklin <ryan@testtoast.com>
 Cc: Andre Przywara <andre.przywara@arm.com>
@@ -89,39 +87,79 @@ Cc: Philippe Simons <simons.philippe@gmail.com>
 Cc: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
-The H616 codec was tuned on top of the halved rates: apply this
-together with patch 2, which doubles the module clock it requests.
+Depends on patch 1; on the current CCU this patch alone makes the codec
+play at twice its rate.
 
-The real rates follow the PLL_AUDIO_CTRL formula of the H616 manual
-(3.3.5.12) from the register contents (0xb9042701 with pattern
-0xc001eb85 for the 48 kHz family, 0xb9021501 with 0xc001288d for 44.1
-kHz). The same halving made sun4i-spdif play a 4 s file in 2.01 s
-whenever the codec had moved the PLL to its sigma-delta setting first;
-with the fix it played in real time when the PLL already ran in the
-rate family of the stream. These S/PDIF runs predate commit
-d0cd486a2b64 ("clk: sunxi-ng: h616: Let the S/PDIF clock set the audio
-PLL rate") in linux-next and were not repeated on top of it.
+Measurements on an H618 (X98H TV box), DAC drain rate from AC_DAC_CNT
+and aplay run time of a 4 s 48 kHz stereo file (4.06 s is real time
+plus start-up):
+
+  kernel            CODEC_1X_CLK  real module clock  drain    run time
+  unpatched         mux 2X        49.152 MHz         96360/s  4.06 s
+  patch 1 only      mux 1X        24.576 MHz         48160/s  8.03 s
+  patch 1, 2X mux   mux 2X        49.152 MHz         96360/s  real time
+  patches 1 and 2   mux 2X        49.152 MHz         -        4.06 s
+
+With both patches the 44.1 kHz family runs at 45.1584 MHz and also
+plays in real time. Codec streams of either family keep their rate when
+they alternate with streams of the out-of-tree Audio Hub HDMI driver,
+which retunes the PLL between the two settings. A guitar tuner held to
+headphones on the line out read 440 Hz for 60 s sines of 440 Hz at 48
+and at 44.1 kHz, and 880 Hz on the right channel only for a 60 s 880 Hz
+right-channel sine at 48 kHz.
 
 v2:
-- split; the codec change is now patch 2 (Jernej Skrabec)
+- new, split out of the v1 patch (Jernej Skrabec)
 ---
- drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/sunxi/sun4i-codec.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-index 8f53605eaafa6..f18a025d20275 100644
---- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-+++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-@@ -223,8 +223,8 @@ static struct ccu_nkmp pll_de_clk = {
-  * frequencies with less error.
-  */
- static struct ccu_sdm_setting pll_audio_sdm_table[] = {
--	{ .rate = 90316800, .pattern = 0xc001288d, .m = 3, .n = 22 },
--	{ .rate = 98304000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
-+	{ .rate = 180633600, .pattern = 0xc001288d, .m = 3, .n = 22 },
-+	{ .rate = 196608000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
+diff --git a/sound/soc/sunxi/sun4i-codec.c b/sound/soc/sunxi/sun4i-codec.c
+index 9d5bc3d7b4dfa..759343bec42a8 100644
+--- a/sound/soc/sunxi/sun4i-codec.c
++++ b/sound/soc/sunxi/sun4i-codec.c
+@@ -333,6 +333,7 @@ struct sun4i_codec {
+ 	struct reset_control *rst;
+ 	struct gpio_desc *gpio_pa;
+ 	struct gpio_desc *gpio_hp;
++	bool double_mod_freq;
+ 
+ 	/* ADC_FIFOC register is at different offset on different SoCs */
+ 	struct regmap_field *reg_adc_fifoc;
+@@ -661,6 +662,9 @@ static int sun4i_codec_hw_params(struct snd_pcm_substream *substream,
+ 	if (!clk_freq)
+ 		return -EINVAL;
+ 
++	if (scodec->double_mod_freq)
++		clk_freq *= 2;
++
+ 	ret = clk_set_rate(scodec->clk_module, clk_freq);
+ 	if (ret)
+ 		return ret;
+@@ -2147,6 +2151,7 @@ struct sun4i_codec_quirks {
+ 	unsigned int reg_adc_rxdata;	/* RX FIFO offset for DMA config */
+ 	bool has_reset;
+ 	bool playback_only;
++	bool double_mod_freq;
+ 	u32 dma_max_burst;
  };
  
- #define SUN50I_H616_PLL_AUDIO_REG	0x078
+@@ -2237,6 +2242,7 @@ static const struct sun4i_codec_quirks sun50i_h616_codec_quirks = {
+ 	.reg_dac_txdata	= SUN8I_H3_CODEC_DAC_TXDATA,
+ 	.has_reset	= true,
+ 	.playback_only	= true,
++	.double_mod_freq = true,
+ 	.dma_max_burst	= SUN4I_DMA_MAX_BURST,
+ };
+ 
+@@ -2365,6 +2371,8 @@ static int sun4i_codec_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(scodec->reg_dac_fifoc),
+ 				     "Failed to create regmap fields\n");
+ 
++	scodec->double_mod_freq = quirks->double_mod_freq;
++
+ 	/* DMA configuration for TX FIFO */
+ 	scodec->playback_dma_data.addr = res->start + quirks->reg_dac_txdata;
+ 	scodec->playback_dma_data.maxburst = quirks->dma_max_burst;
 -- 
 2.56.1
