@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920224;
-	b=4JQtnNAB9ehTwJKSZ9BKnDwztnxP8nrbeqZYhHDB0xxfPc7pwPxRW86WonCYKTcmuBJB
-	 LnH2UThOPyziNbYyrHVvj4/GXwVQaBeSamJSKg8U4ZKytwA13pzKRd8TyKrTKqV7t8nJq
-	 R6rJ/BXWCcob4rDO2sLlD4K/nK2u82lVGtomzcleCaigvGuEuDTLTmBUyvHn28GLsP+pm
-	 wnvEftER6r2TJoATORs/MYwYOysp9hLZPrAfMCjkv6s0IwZBIzk25zm8lfk4vjiUibj8W
-	 EJOMu44HoaSbPX914mGh6yBFfCaQEtgnRDt0lsbkLQfqRVImZGRAJoidhfkW3WvtMUg==
+	t=1797922155;
+	b=df5i1X4mTQZq3klTSOj+rTK/Vz5UspBApxDmhyLocBJ8s9f9aO1miRCwndHdXtrSuJ+B
+	 D3lM+K1QC+Nxaaq45LHKlMQnkDBISREGopmm0fxMDQbkbVDkUt18c4Mj0+KJ9xaAzHZyW
+	 vJhfyc64ClLLM6mmQQtpQUQhAO9aPMUnMB2b0hHEafFGtV7rnpAOWL8ugQCiEsDsWy3+r
+	 1ZQYxmGgO08oCNUF9Xwpjqv+SqpxD+9Ss87mSlqOr9q3rXC7DBVvf/s2qA/8UeyRDIgjQ
+	 SNin53RkxT0PNfVR1ka2V87Ll1s5LmGu0Fu9eHDC5E899x3Uq1L8Zvv+9RUmLKMY8/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920224;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/ok63mt4FgGt+cLIqFYhax08VjmuICld9u5jFZHaHQc=;
-	b=A+lpL9F8KyANdEmRp22GK7l5oqlPhJeKJCy+bnkpjNSq4rJTAAsV6NQ3eqJM2b9R2LkE
-	 Z0AY68R7mzFWOmRY6kz7DD9S3Hl4Lx54dRhfT0AV15OU4xG/WSv18dBSUCQtnctRcnrZn
-	 XuaP7OIIH0sCr1/54tCxTtD8LCdVoqEx8huxebJZu1UOyml11oUpZbWYKSh/D1qKiN2HS
-	 1jkoSJduZoSf/PSm9HfKaencbHfHDxIDe9ve4S8ycVJxMdaTqDaIrZGVS0TrjfDlClnIM
-	 /oKwS9Wlnqaq4cc2UUR5CRYAGkqqWXwqmXYRl0bHa5dkf+qWO89qeY1gF/qNSEUbPJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922155;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iUAI+qeMStiAlegE+w5FTrHTdFJWEbDP1APmK4+pKCg=;
+	b=GwXMNyldS89vDndhGH7HZpA7efy99zenfDAUDHNHtVBuPWI3gEwo80QPAEX3kP5+mhgX
+	 AdNhYa6utcTsPDnliocr0LrVYFLOLStuIPDYfONPEweCryykyHcbfd3GB9BPjvzgoljIm
+	 lf7Dm9/6m4CJzDT2iGdM/1MnKs7Jbd9oRfg2EnIXCLFZnsO3cvIX3RPz6p18OeUsZw0fI
+	 uK2CP9uB0thcpdo8dbAMIBqWqr200o71DpTniZINkbsV07hi8mdITfnSHvx1ZLI38IC86
+	 //SoYRH9NR+HXnH2Z99H2Ky+vc+sezPiOu0FGvBK4zSwKUIXQUq4LuMMnxWez6NAe+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp16t9Ul;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnT5F6KW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1D1606A33E;
-	Tue, 22 Dec 2026 06:17:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D692E606A334
+	for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 06:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp16t9Ul
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D02F1F000D9;
-	Tue, 22 Dec 2026 06:17:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnT5F6KW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3B41F000E8
+	for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 06:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797920224;
-	bh=/ok63mt4FgGt+cLIqFYhax08VjmuICld9u5jFZHaHQc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mp16t9UlP3MIfM4Wo1CGlp2HFS/ms+WoYWYxVfCnxiIEFwRFu22iovaATnfoabrpS
-	 IqdAv2TUMG+zC5Ejzsyij8T05OEnJlLGkokFsBlZOEJy1Htq0FT3z8IKS7MOtVQi0r
-	 8RVWaZS36MbeojS0PAmKHDWTAqc94MQSPvOjEIxVxpVMoscJ2LplyVp+cR8idM24Es
-	 tZT2FWsZYOq/Xy1P3hL1ShY9E9Ik72ZgSitHgbK+RG2Znotc7VYwGRMPQbA8Q+sq3r
-	 wIj3vDQi0idfikB20DR9u9neSa9tkz48uWFtZw4GqxuaM6H3mpCGjbstPV+r14ArMu
-	 9hkWdLN2E+OLw==
-Message-ID: <sashiko-outbox-283844@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 11/14] arm64: dts: qcom: hawi: Add GP M/N clock
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Taniya Das" <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-11-48b583f54dd6@oss.qualcomm.com>
-References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
- <20261221-b4-pdm_clk_gp_mnd_v2-v4-11-48b583f54dd6@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797922155;
+	bh=iUAI+qeMStiAlegE+w5FTrHTdFJWEbDP1APmK4+pKCg=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=PnT5F6KWzm0A8evNdznZqxvjYltAMEhVNbuXoB1yhRMowTJKViMsSYxM0fxkNCBM+
+	 qD6hpcKQMA7iO9ho+Qw4pEcJLvR7YTy1Ygyzrd1mZgDjT/Pj0/ueUQxJPLhuYT+IwH
+	 /DtGS7u2Z6RmVzM04Qkgn/6dmVTj0calNzfmGGG+a18O5EXBtdHtCMwyA68+tOAecW
+	 OZdLRQrYiSxmwBSyuEIIffc0fhHmEmsF88vYMNn9SvM22970FYnPw+Y21W6U1DHfj4
+	 MGCIlrMEMUUUL3SEvlaD80Na2zXJtXgErAgZKjJ3DfvV1BSSWhrQoMNVABSgnK6Ipi
+	 CzmqEwiS40/6A==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c5a49171e3so221861e87.3
+        for <linux-clk@vger.kernel.org>; Mon, 21 Dec 2026 22:49:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGox/lcoCQv54fLMbvofTUfmYbTbJ29X5yNZyJKkHLJvZD6NSMoQnY36nH3JVK2z6xaY1wHocbL0/M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAPSgNBjUyx1C8YDcx+LLoXgWBff9O+EZfAkjDYeBGxoOsv3na
+	C0MRSzArjmw0TjZnVZeHLX7Py/ISxnd33nIZfOsqOoZUHbXGyutCsffaWTrewo1gdY9TkhdGQaM
+	JArppCtq20GVfTHtKFh8Xy8F0jrQ4vEc=
+X-Received: by 2002:a05:6512:4017:b0:5c5:6d79:7a6 with SMTP id
+ 2adb3069b0e04-5c5a3cfdcf3mr242218e87.35.1797922153852; Mon, 21 Dec 2026
+ 22:49:13 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,69 +59,73 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:17:03 +0000
+References: <20261220222937.3460442-1-alastair@d-silva.org>
+ <20261220222937.3460442-4-alastair@d-silva.org> <ayjgGTXc-0aznhDa@monoceros>
+In-Reply-To: <ayjgGTXc-0aznhDa@monoceros>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Tue, 22 Dec 2026 14:49:00 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64pxzWX9Rt1HY=9=g35c1H6z8q3o1YD+L3SHcrWoGpYGQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rhHT4x862QejXeAOXXX3-cDDz21B2N8ZuwN6DQ1sRSWUmdC4tI6NiOSc0
+Message-ID: <CAGb2v64pxzWX9Rt1HY=9=g35c1H6z8q3o1YD+L3SHcrWoGpYGQ@mail.gmail.com>
+Subject: Re: [PATCH 3/4] pmdomain: sunxi: Add Allwinner A733 MSI-Lite power
+ domain driver
+To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: "Alastair D'Silva" <alastair@d-silva.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev, 
+	linux-clk@vger.kernel.org, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] clk: qcom: gcc-hawi: clock ID 188 collision drops PDM XO4 div
-  clock on Maili
-- [Medium] clk: qcom: clk-gp-mnd: pm_clk_add() swallows ahb clock
-  lookup/prepare errors
---
+On Mon, Dec 21, 2026 at 4:20=E2=80=AFPM Uwe Kleine-K=C3=B6nig
+<u.kleine-koenig@baylibre.com> wrote:
+>
+> Hello,
+>
+> On Mon, Dec 21, 2026 at 09:29:36AM +1100, Alastair D'Silva wrote:
+> > +#include <linux/mod_devicetable.h>
+> > +[...]
+> > +#include <linux/platform_device.h>
+>
+> Please don't include <linux/mod_devicetable.h> as that introduces many
+> definitions (and thus build dependencies) that you don't need in this
+> driver. <linux/platform_device.h> already provides of_device_id, so you
+> can just drop <linux/mod_devicetable.h>.
+>
+> > [...]
+> > +static const struct of_device_id sun60i_msi_lite_of_match[] =3D {
+> > +     { .compatible =3D "allwinner,sun60i-a733-msi-lite" },
+> > +     {}
+>
+> Most of these structs use { } instead of {}.
+>
+> > +};
+> > +
+> > +static struct platform_driver sun60i_msi_lite_driver =3D {
+> > +     .probe =3D sun60i_msi_lite_probe,
+> > +     .driver =3D {
+> > +             .name =3D "sun60i-msi-lite",
+> > +             .of_match_table =3D sun60i_msi_lite_of_match,
+> > +             /* Power domains cannot be removed if in use. */
+>
+> Is that something that the subsystem should enforce without every driver
+> having to set this flag? Is this a good enough excuse not to have a
+> .remove() callback?
 
-commit 489e0e0489d562fc8de8225af52910e626663cbd
-Author: Taniya Das <taniya.das@oss.qualcomm.com>
+I imagine many of the critical subsystems could have this set by default.
+clk, pinctrl, reset, pmdomain, regulators, anything that hands out a
+reference to a critical resource.
 
-arm64: dts: qcom: hawi: Add GP M/N clock controller
 
-This commit adds the GP M/N clock controller node and its gpio53 pin
-configuration to the Hawi devicetree.
+ChenYu
 
-> diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qco=
-m/hawi.dtsi
-> index 77d704fa6cf74..b0b739a7cd377 100644
-> --- a/arch/arm64/boot/dts/qcom/hawi.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
-> @@ -2018,6 +2018,20 @@ cambistmclkcc: clock-controller@1760000 {
->  			#reset-cells =3D <1>;
->  		};
-> =20
-> +		gp_mn: clock-controller@176b000 {
-> +			compatible =3D "qcom,hawi-gp-mnd", "qcom,sc7280-gp-mnd";
-> +			reg =3D <0x0 0x0176b000 0x0 0x1000>;
-> +			clocks =3D <&gcc GCC_PDM_XO4_CLK>,
-
-[Severity: High]
-Does GCC_PDM_XO4_DIV_CLK_SRC collide with GCC_QUPV3_WRAP5_CORE_2X_CLK on
-Maili?
-
-Earlier in this series, commit "dt-bindings: clock: qcom: Add PDM XO4
-divider clock IDs" assigns 188 to GCC_PDM_XO4_DIV_CLK_SRC in
-qcom,hawi-gcc.h.  qcom,maili-gcc.h includes that header and already
-defines GCC_QUPV3_WRAP5_CORE_2X_CLK as 188.
-
-When gcc_hawi_probe() runs for qcom,maili-gcc, it overwrites
-gcc_hawi_clocks[188] with &gcc_qupv3_wrap5_core_2x_clk.clkr before
-qcom_cc_probe().  That skips registering gcc_pdm_xo4_div_clk_src on
-Maili, orphaning gcc_pdm_xo4_clk and causing a DT clock-ID ABI collision.
-
-> +				 <&gcc GCC_PDM_AHB_CLK>;
-> +			clock-names =3D "pdm", "ahb";
-
-[Severity: Medium]
-Does clk_gp_mnd_probe() silently ignore lookup and prepare failures for
-the "ahb" clock?
-
-Commit "clk: qcom: Add a driver for PDM GP_MN fractional clock divider"
-calls pm_clk_add(dev, "ahb") and expects it to return clock errors.
-However, pm_clk_acquire() records PCE_STATUS_ERROR on clk_get() or
-clk_prepare() failure, so pm_clk_add() still returns 0.
-
-If clk_get() fails (for example with -EPROBE_DEFER), devm_clk_hw_register()
-still calls gp_mnd_clk_recalc_rate().  pm_clk_resume() -> __pm_clk_enable()
-returns 0 for PCE_STATUS_ERROR without enabling the AHB clock, allowing
-unclocked MMIO regmap reads of the PDM block.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-pdm_clk=
-_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com?part=3D11
+> > +             .suppress_bind_attrs =3D true,
+> > +     },
+> > +};
+> > +builtin_platform_driver(sun60i_msi_lite_driver);
