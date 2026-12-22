@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986731;
-	b=FLevm4ite2HvNKIWUFaFuaii6cCndOLKov8ciKQuV7MgaEYdJTwAP3XSVx7C7HvCuYP2
-	 YUHVWEYZJ2NfeOYOUOb3nhituOWNRdD1/X+3Co7hdvE64YOxT0aMOTRvid11fAatAqNEq
-	 Bnn7W2DxESOyrBTj2Ajh5VjKFZI+dBlZp7xpmAD3hF76U3Xtnt1npHwNFf1YxJzHBe9kr
-	 Pm6IiR/KIEffJAQbLecfaCWwNzsjd2m9OiU//aoWGrwwDo69EQWdqWrAcQseqkCrmqUtS
-	 L7HuNt+OCxLQKf4tHlPSEqmt7GmMbSbGib0ySi8ww+BVGZolV6O9GgDOMyd0ERuC0IQ==
+	t=1797993312;
+	b=fYcybNYviw9cvjR5IzWfTNqmPHkYSYAhKrjcvhxhueSdsNykojuQzhtdqn1iRrCBCgt2
+	 HF/d45K7r+KqGLbke1BM6fp2vqbrQucJ9SYwi8tI17w1lSo9cYdyYp1azr77SN0fGpfxU
+	 6tAAVtvM3+gG8HggtzyvP++OWMRNeVtD1N7dGb23/LdCt76iLvIKlC9vAtSKodeAnvkHh
+	 WrFQIzYy4P4H/b364SF+nyyza6E6PNB1lPuRMSzFaML1n6Pw+WiSASIp2ngM8FeAslEPh
+	 p02NqZuldBuUcMipc2+xJNX2FhbB+Ob4I45EMqVnrfp/NArvz+CdvbHGV3ssBDmBd9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986731;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/7YJPmmdH4nfkYtpJenguR/WaawFn4tZj/rFwpsTjAo=;
-	b=h0KTlQSamUYWxB/JgYY3Q3MSJxxb9/grJuVTum+1+NxKV94Ufzmp0eI7IsmCxtRoV+OS
-	 93kxvhy/FuFHA5yMw0dw/cBNxzxhZWOalbGkNx2hCGVRNs6o/AI67gXqmDuPXw/VS67Vc
-	 djBJkyS+uaayJ0rZ1TjuNobSVv+sf/3xgNg/ClqcOxhJadZVSSiL2DU0RvTIyHq+OBjv0
-	 Pco3gVNcvuaIP0EkaIsEmuAAgKHgGALJc10aCI3GkSZJb39RLV9ip+Sw1Of2tKApQ7n3R
-	 qDAnOCuyRa69w1p0hsaC3784BJgXYQFNBVNI6Ye5fiTyEw2sNwU+ku0QPOjKbLNMeCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993312;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:X-Mailer:Content-Language:
+	 Thread-Index:X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:
+	 X-CPGSPASS:X-Hop-Count:X-CMS-RootMailID:References;
+	bh=UEUienKTSYRRXA3cLKu1UcAJT9BvSUU+xWw+TWZ5Evo=;
+	b=onCrp4VlLahVtMI6C8AyUi7vpnMy0fV4k4j5rpPMCMNFBhvkfuWS58x0iq8kIIMOxU34
+	 kiMwnB4XZpkyjpAGwenwKQvtqfR9FyK1VO1aR0xohS60L5pra1TnOxcAYTu2sfXqSj94j
+	 TBzH0CJXHUZQaKgEBtVO6p9G9Ha63DCspsTBflM7yBPUIdhuKJq3q1BhdwHWv6hgruPcq
+	 BV9mxSlr5atxzsDWO7cpsmSedPui6Vmmip9E+Ggn7E0IGu0xuAujbncrkomK0E2HRlwtx
+	 ai9sTrh9dbiLuvR0MbGt+VQ7t0TReGdSGI8QiLEZW28bpSJ/bSJB+F7LncLe1wbtTLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cnc0YDsK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=YvrA+TDZ;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A969606A31A;
-	Wed, 23 Dec 2026 00:45:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B90F606A337
+	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 02:35:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B90F606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cnc0YDsK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07F31F000D9;
-	Wed, 23 Dec 2026 00:45:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986731;
-	bh=/7YJPmmdH4nfkYtpJenguR/WaawFn4tZj/rFwpsTjAo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cnc0YDsKeqBzAcS6lIqp5arpDqOJ3JHAfCH4wPFuWpbFIareB9kM5L9DXJXjHZ/Iu
-	 puzs3yV7xL6LtYvbZbpPacdxvvyaT0kXkVlwfhHdEaz/oLpN0L2OQ8/+r8R/cbeiFD
-	 aO+xj24AM1MlljPsDOVYP4uDDylh4BZ7qYbKwNyIw5FR7dRuYWD8CGxqAJb1ie1xoK
-	 W3FzDjMODhDgrMiXt8J7A1NUiQELkgYg3kmEkgiIgC4zkVBwFJClIvLDCV16MtZp1u
-	 Mt8tpGHCjkAE1Y98OKzuP80gr0MbxvFXQbLC6UWiTa8bRjHvGZZfBFAgnjLq7EXFvj
-	 YgnAgzBQx/gXw==
-Message-ID: <sashiko-outbox-285215@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 19/19] ARM: dts: qcom: msm8974: add the IOMMUs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-msm8974-iommu-upstream-v3-19-4a3c5e71e61f@oss.qualcomm.com>
-References: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
- <20261223-msm8974-iommu-upstream-v3-19-4a3c5e71e61f@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=YvrA+TDZ
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261223023503epoutp014baea9f1179331faba4598cf3bb5e761~zwWIQ-3_22863128631epoutp01X
+	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 02:35:03 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261223023503epoutp014baea9f1179331faba4598cf3bb5e761~zwWIQ-3_22863128631epoutp01X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797993303;
+	bh=UEUienKTSYRRXA3cLKu1UcAJT9BvSUU+xWw+TWZ5Evo=;
+	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
+	b=YvrA+TDZArESZEWinNQNDh8TTXoG3lCrZaEbCMhlmyNKsNhMPFecSGDNXcHzIoovW
+	 IUfCtis+sTzW3k5YOzp1G2v7r2L8kpNe4+fJ5SaM4FOOj/g1QxAoahUg1+GH4/Dsu4
+	 9KkOkI6zlV+/P4jWqyTfDl0W4hB/CAuuS7p43q4E=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261223023502epcas5p1b22bf4e36b229c4ce8dc9dccf6d57fe6~zwWH3xpks1590215902epcas5p1O;
+	Wed, 23 Dec 2026 02:35:02 +0000 (GMT)
+Received: from epcpadp1new (unknown [182.195.40.141]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jvGLG5B0Rz2SSKZ; Wed, 23 Dec
+	2026 02:35:02 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261222162726epcas5p35e583de9b492694200fa3712df50ca65~zoDnsrsFU1154811548epcas5p3J;
+	Tue, 22 Dec 2026 16:27:26 +0000 (GMT)
+Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip2.samsung.com
+	(KnoxPortal) with ESMTPA id
+	20261222162724epsmtip2f36f6e7b653364b8f0d0d29d586213b3~zoDlYfOrT0071500715epsmtip2h;
+	Tue, 22 Dec 2026 16:27:24 +0000 (GMT)
+From: "Alim Akhtar" <alim.akhtar@samsung.com>
+To: "'Krzysztof Kozlowski'" <krzysztof.kozlowski@oss.qualcomm.com>,
+	"'Krzysztof Kozlowski'" <krzk@kernel.org>, "'Sylwester Nawrocki'"
+	<s.nawrocki@samsung.com>, "'Chanwoo Choi'" <cw00.choi@samsung.com>, "'Peter
+ Griffin'" <peter.griffin@linaro.org>, "'Stephen Boyd'" <sboyd@kernel.org>,
+	"'Brian Masney'" <bmasney+clk@redhat.com>, "'Jerome Brunet'"
+	<jbrunet+clk@baylibre.com>, "'Rob Herring'" <robh@kernel.org>, "'Conor
+ Dooley'" <conor+dt@kernel.org>, "'Sam Protsenko'" <joe.skb7@gmail.com>
+Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>
+In-Reply-To: <20261222-clk-samsung-nr-clks-v2-4-331151a43e79@oss.qualcomm.com>
+Subject: RE: [PATCH v2 4/5] dt-bindings: clock: samsung,exynos7870-cmu:
+ Remove define with number of clocks
+Date: Tue, 22 Dec 2026 21:57:23 +0530
+Message-ID: <1653986196.21797993302714.JavaMail.EPCPADP1NEW$@epcpadp1new>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,77 +84,51 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 00:45:30 +0000
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Content-Language: en-us
+Thread-Index: AQHnxMsk7f9b8rUkG9pH/MSnx70lNgJCfLD0AmkYUJu3L3wpQA==
+X-CMS-MailID: 20261222162726epcas5p35e583de9b492694200fa3712df50ca65
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+X-Hop-Count: 3
+X-CMS-RootMailID: 20261222151833epcas5p1f638b6bd5b8c45ce975fea1564f07e4a
+References: <20261222-clk-samsung-nr-clks-v2-0-331151a43e79@oss.qualcomm.com>
+	<CGME20261222151833epcas5p1f638b6bd5b8c45ce975fea1564f07e4a@epcas5p1.samsung.com>
+	<20261222-clk-samsung-nr-clks-v2-4-331151a43e79@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ARM: dts: qcom: gpu_iommu pins OXILI_GFX3D_CLK prepared
-  across runtime idle
-- [Medium] ARM: dts: qcom: msm8974: gpu_iommu pins RPM GFX3D clock
-  prepared at idle
---
 
-commit 0ad6a812e5f7ee35bdacdc02f27710953df42291
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-ARM: dts: qcom: msm8974: add the IOMMUs
+> -----Original Message-----
+> From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Sent: Tuesday, December 22, 2026 8:48 PM
+> To: Krzysztof Kozlowski <krzk@kernel.org>; Sylwester Nawrocki
+> <s.nawrocki@samsung.com>; Chanwoo Choi <cw00.choi@samsung.com>;
+> Peter Griffin <peter.griffin@linaro.org>; Alim Akhtar
+> <alim.akhtar@samsung.com>; Stephen Boyd <sboyd@kernel.org>; Brian
+> Masney <bmasney+clk@redhat.com>; Jerome Brunet
+> <jbrunet+clk@baylibre.com>; Rob Herring <robh@kernel.org>; Conor Dooley
+> <conor+dt@kernel.org>; Sam Protsenko <joe.skb7@gmail.com>
+> Cc: linux-samsung-soc@vger.kernel.org; linux-clk@vger.kernel.org; linux-a=
+rm-
+> kernel@lists.infradead.org; devicetree@vger.kernel.org; Krzysztof Kozlows=
+ki
+> <krzysztof.kozlowski@oss.qualcomm.com>
+> Subject: [PATCH v2 4/5] dt-bindings: clock: samsung,exynos7870-cmu: Remov=
+e
+> define with number of clocks
+>=20
+> Number of clocks supported by Linux drivers might vary - sometimes we add
+> new clocks, not exposed previously.  Therefore these numbers of clocks sh=
+ould
+> not be in the bindings, as that prevents changing them.
+> Remove it entirely from the bindings, once Linux drivers stopped using th=
+em.
+>=20
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
 
-This commit adds the MDP, GPU, and Venus IOMMU nodes to qcom-msm8974.dtsi
-and wires the MDP and GPU nodes to their respective IOMMUs.
 
-> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts=
-/qcom/qcom-msm8974.dtsi
-> index e405cf754c57a..6b50782b22d60 100644
-> --- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-
-[ ... ]
-
-> @@ -2212,6 +2236,54 @@ opp-27000000 {
->  			};
->  		};
-> =20
-> +		gpu_iommu: iommu@fdb10000 {
-> +			compatible =3D "qcom,msm8974-gpu-smmu", "arm,smmu-v1";
-> +			reg =3D <0xfdb10000 0x10000>;
-> +			#iommu-cells =3D <1>;
-> +			#global-interrupts =3D <2>;
-> +			/* context faults are signalled on context interrupt 1 only */
-> +			interrupts =3D <GIC_SPI 229 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <GIC_SPI 231 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <GIC_SPI 241 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <GIC_SPI 241 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +			clocks =3D <&mmcc OXILICX_AHB_CLK>,
-> +				 <&mmcc OXILICX_AXI_CLK>,
-> +				 <&mmcc OXILI_GFX3D_CLK>;
-> +			clock-names =3D "iface", "bus", "tbu";
-
-[Severity: Medium]
-Does listing OXILI_GFX3D_CLK on gpu_iommu pin RPM_SMD_GFX3D_CLK_SRC
-prepared across GPU runtime idle?
-
-oxili_gfx3d_clk has CLK_SET_RATE_PARENT and is parented by gfx3d_clk_src
-(RPM_SMD_GFX3D_CLK_SRC), whose clk_smd_rpm_ops only submit and release
-active and sleep RPM votes in .prepare and .unprepare.
-
-arm_smmu_device_probe() calls clk_bulk_prepare_enable(), whereas
-arm_smmu_runtime_suspend() only calls clk_bulk_disable().  When
-msm_gpu_pm_suspend() -> disable_clk() runs, prepare_count stays non-zero
-and dev_pm_opp_set_rate() votes 27 MHz in active and sleep sets while idle.
-
-> +			power-domains =3D <&mmcc OXILICX_GDSC>;
-> +		};
-
-[Severity: Medium]
-Should gpu_iommu be disabled by default like gpu, or avoid pinning the
-RPM GFX3D clock vote when the GPU is unused?
-
-Without status =3D "disabled", gpu_iommu probes at boot even on boards where
-gpu is disabled, leaving RPM_SMD_GFX3D_CLK_SRC prepared at INT_MAX in both
-active and sleep sets across runtime idle.  arm_smmu_pm_resume() also
-calls clk_bulk_prepare() even when runtime-suspended, re-voting INT_MAX.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-msm8974-io=
-mmu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com?part=3D19
