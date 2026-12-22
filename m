@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936326;
-	b=X//ANKOz39hnEA65UGkOVZm0j1Eqxv/hSHaBpMmQHrftTA7DNpHvL1LN999Z/foNuw8I
-	 t1a78Uygjdrjan1sFXF58YHnFMLn4RzGECLigBhDoIz0UbBR2DF+lcHYhwWYOK2Lx2fsU
-	 b2XQqB//HaZtDFixrfR4/bcLNMEarMOt+DUzOtWMfZ1wwzNhAtNHH+NkuDiQQUgloRb9J
-	 7kwJFub/8RL49HPrYLfeO6Glv+XVuJJ8GeQoJ4Jk106VwCdnbV2uCMafJ8HbWAZgDTUjG
-	 pEDKT4pbYzTkqxLk9gw2Fs+LNrZ/Dd3y5ftFhaUUg1xd8bI2ET1Brbgy5buCQII6+fQ==
+	t=1797936763;
+	b=C0I8j6OOOI20mT0Vi0v6DIZATQXpDS6egzg/mcG5zKOD3uHAgFR/uvGd13U46TeMqVM6
+	 FL+6nNEHIELssfIoMr/SxxKIpjVMdTbqzbEZBmVQVQwnp26Jt4kOf/5enI83t+sXjjNPm
+	 SdN/XUTyHax/aBeqg6BHLL9G+HJjPT6OxdRCLjz+9geZP22WqNqRkKYCxgRni16IEtgOz
+	 5oaVJDwu4oSKwJiMr4ypcOFJIOJqs0ttSrPE6iddPwmN0d1LKZJ/nGPky2kqmoD/p8pM6
+	 0Q30+Ej7DE1/8smvcwuuRYb5s+Y9L753kFXDXqzjaIDKKOzr/GzwDtgIgEUdIuUTZkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936326;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sy3d9SLzTFqO7mGAs/Hq6n6BnE61uHjKGGgHvB6zIbw=;
-	b=U+FoycfEJMJaMLvwOkQbLdTO7Nsos2veky5cdoL7Tj1t4m+5xrSk8lXWJ7jeIT/mSD2q
-	 0K/MBrB42j8WZpqd5LQMWzUoFMmn5KWJqyTIkJaIOfZmbwNsC5B5WiISrtACrSJ4qcFeu
-	 YXZYlCX4sX23Eu/93wcmVjEqb4o5j243CjnZe/BtvuRnjJSxA9KQUFioASgxSWwvczAec
-	 Z8naVrtfKpkQtjcDzQVwoLPDdH5Ch1+FNeGYck12BvShL5Oyb4zlWw7EnFj5FSefgqfn8
-	 rgaXQ6yBlDqcmwultZLBZUQY/3dxXNUC914dhmJkL2AjFGpz/l3GMMZcgTfO6dtsvOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936763;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=9Qz3kQU/P/xJqOMvtU6ob3JGyr3Z2leUOqAEnEIBqLs=;
+	b=sJAArhaGvy6bbYSogeR7LJTlwYM0xylxQd3BDtZTy9Cwcsx3GsiL6RO/fvU/0cnTqFca
+	 rjCn31LqYfYlThrj37732Ro7x4cEIsDopzTXddG2rqAUnzPXFQkbT85QInbM6IQt366Vi
+	 xbIflXXjwyO3pc5NA7YG2aVGIrUDQsEP7zV03ubQPmH2T10unOXvoiHnp7mOI87hDM9cd
+	 UR/w/1Md78H11dUVZ5iQHCEkdUIbiLIAjgH9RL2hzpfAzkQ+iBAeoA2WzZrbPkMxkjcD3
+	 jcJFw7R8ZX/83grVLo7T0GjI4PID4lnHGiTLhrToRlNr0q2fSoLetMD+e9Fz/M0nRIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6sl5ho;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7AA606A31A;
-	Tue, 22 Dec 2026 10:45:25 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="JCKjVW/9";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50138606A333;
+	Tue, 22 Dec 2026 10:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50138606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6sl5ho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A491F000D9;
-	Tue, 22 Dec 2026 10:45:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797936325;
-	bh=sy3d9SLzTFqO7mGAs/Hq6n6BnE61uHjKGGgHvB6zIbw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dv6sl5hor2IKl/tfFmHpLSHacHWcK7RI7MhkeVFcTYJmezmGTIXpirSQgzKhvc+Ch
-	 xWvh13XuA1mr5c06JBtBrjg0UY+Ycpc+T9sW4y9SlDFjzyNM8n4GuK3GaO/nMg5a7i
-	 6tOQzqTAD0kXclbgu5WOEmf1QUN00cybIQqcHjFL82SyTdKrDGCx2cTLneHv+K8rzs
-	 2UKpyxCf0gEMtdTPDKRQy7iWNuZfbSYicZ2Zs2yxh3yYdHiVaWR+H9ze617bdr6Xl0
-	 MHCGxsKCiNxsS+OXRPyUdBu4y+MgL313etPCtxeTPE1MoT6xCh2XepBoeFivGMBLRk
-	 a2eg2T3s5mbcQ==
-Date: Tue, 22 Dec 2026 11:45:22 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Ajit Pandey <ajit.pandey@oss.qualcomm.com>, 
-	Imran Shaik <imran.shaik@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 10/12] clk: qcom: videocc-glymur: Add support for Seca
-Message-ID: <20261222-hasty-platypus-of-camouflage-e5a5af@quoll>
-References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JCKjVW/9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF082152B;
+	Tue, 22 Dec 2026 02:52:39 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1CDAA3F628;
+	Tue, 22 Dec 2026 02:52:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797936762; bh=9Qz3kQU/P/xJqOMvtU6ob3JGyr3Z2leUOqAEnEIBqLs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=JCKjVW/9lUxah+HRwcieX+qK+cY0Dom2s2IdHohtz0dpWP9O73f+HDAQ1CTIALiQ7
+	 Sv2mCJMpZ1MTePcOJ0HKshc4RsgfEcVRTdsPVZQTdXcPkWVQocAWrsndBTP497RcDh
+	 3UrmLfKH3mV0JCuhJGJjKoyVXs9h3pzSsptCx8JM=
+Date: Tue, 22 Dec 2026 10:52:37 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Liu Weibin <liuwb@xiaopeng.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] clk: scmi: check the parent indices reported by the
+ firmware
+Message-ID: <aypWdQx2e5VWV_Za@pluto>
+References: <20261222084014.895803-1-liuwb@xiaopeng.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -65,36 +64,22 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
+In-Reply-To: <20261222084014.895803-1-liuwb@xiaopeng.com>
 
-On Thu, Dec 17, 2026 at 09:26:12AM +0530, Taniya Das wrote:
-> +
-> +static const struct qcom_cc_desc video_cc_seca_desc = {
-> +	.config = &video_cc_seca_regmap_config,
-> +	.clks = video_cc_seca_clocks,
-> +	.num_clks = ARRAY_SIZE(video_cc_seca_clocks),
-> +	.resets = video_cc_seca_resets,
-> +	.num_resets = ARRAY_SIZE(video_cc_seca_resets),
-> +	.gdscs = video_cc_seca_gdscs,
-> +	.num_gdscs = ARRAY_SIZE(video_cc_seca_gdscs),
-> +	.use_rpm = true,
-> +	.driver_data = &video_cc_glymur_driver_data,
-> +};
-> +
->  static const struct of_device_id video_cc_glymur_match_table[] = {
->  	{ .compatible = "qcom,glymur-videocc" },
->  	{ .compatible = "qcom,nord-videocc" },
-> +	{ .compatible = "qcom,seca-videocc" },
+On Tue, Dec 22, 2026 at 04:40:14PM +0800, Liu Weibin wrote:
+> Each firmware-reported parent index is used as an index into hws[],
+> which has one entry per clock. An out-of-range parent makes the driver
+> read outside hws[] and store an invalid pointer.
 
-No, stop this. This clearly means devices are compatible so express it.
-Also, drivers are NOT supposed to sprinkle compatibles all over the code
-in other places. Device match data is for that.
+Hi,
 
->  	{ }
->  };
+This is indeed a missing check, but I think it should be done at the
+SCMI protocol layer when each clock has its parent list enumerated.
 
-Best regards,
-Krzysztof
+I will post a fix in the Clock protocol layer that check that sanity of
+enumerated parents.
 
+Thanks,
+Cristian
