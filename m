@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936176;
-	b=JJ/gPcjDWQn+JRqoHbeNUgRC+VfOOH+QkdaUAbTVnGqomNBy6+uo63Twj5+lJUnLmDvd
-	 pL5psLRpUUSdJHE1iBWtVtFsd/QbZxQun9wRt17XVAl/EWi/CyvfZrz5FIAnlmFErlAlz
-	 M9ioJnV61uxjgLq1BGblPhmqfI+QC7AskUHE5rCU8ioHxP46oqzRIip/+fQBDDBfATZdV
-	 J4WPy4v3aDKOIbmXfS+W1WVuXypjou7WDR32kPXOKi0IaDVLDHFPD+09KUBqEX+dj3BYH
-	 qpk0WHi//jSoOK0Tjf2QKA7PRb7Ch7UB0le/ZhzKUfZPfMtzz4VD8vUd99LK/8rEGIw==
+	t=1797936241;
+	b=GBKLk7Vn6fhzeKryfQcmQxBAJIskgInU73zjUSzG0jakHpZMwQ5noKk5obSQj5gwJ34Q
+	 NDNJNFCObOu/fdj/algWEnW7Anmj9chTQd5EF5fWcgI8X623IpBqnfU7nnt5xrD0akKqT
+	 Fk0waxMY7HSEsZMNUH7wdtag4YV7Wr0E9vLPMtYwbSb7ks53ZzvOgf7hYihv8JRA0AuKB
+	 wBxrtyTmclVday4Qe1q+9DbCQgFOwL/Lj7v6VccT8uGeuDc09h/wsfxAKHbUXO8dj3yex
+	 xy1gmLGF9IVbRcYxlGcBnU8eC1rmxHqXIQwyuYeMWG6mJN3DgvhEHo1vMV7azmc8s4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936241;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VIYcUYOQhtFa10ahh9Z0qvzyIGtwLZm4zIHszQHo/QI=;
-	b=wHWlRLeRycQEozmrcLBOTaZAYOx3agkJX7LZ//dBD24xiZmK2DjinsZrsJ2POMMqd0Fw
-	 cn3Aa2NbuZs8uurqXglrrxc93hIfq1OE/6D7zwKhrGx6tn8QkdFL50fhz4HqKlxrtCOsc
-	 pGvdlwcGE1gRIrEoffUF94xbRr7Z0LigOwHDuLZatFuxs4VCIa9UrtMiQIrnHPeYI43JZ
-	 PEvm2T44QyY2bTfjwrMwA0F4bL5F6fqjZhQDf52TUekTKfk1dyoGbgS+Iq9LC0gu7POQi
-	 n5Fjz2siSMGaH8vYm+ODxyA2dfOkKvco1aFrg6JnCIHMkPLcozwmEAC9DOzoN0gKHLg==
+	bh=u9BA7Q5vy8es+vQoeLQlCe+A20gFxdGr8kFj6gywutY=;
+	b=iWgW/kVW+O+6lmTvN7afny7YMzhHB7cXTepc0GF9npDzunjWowNZQkAxh2u9ECUscK2V
+	 PgMn5xXeNX/NIkVsSa9QhaYBQ+yktt7zny5GyuiMzAlatLlVfItre3rK52YVwhUqESBi/
+	 6G+Ug0wbX0X6yOPATMl18iXEaSY7GrDNR732ePNJcvlBdFjNLuyG6VYL71jyjXuIdlYui
+	 UF7/Uy7jb3vzoliu7b7e0hnZL602x/vi6A4xNdzTp5cJDReXH/O0GwOZ9iL6EcBT0vjK2
+	 sO6F6o+BVdv1bSu8dmPeu533h5dCqAsbbZnudnOieyNZNHerpFNsgCYGazf/+4IhNYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpG6FBnw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKXHeSY9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B930E606A31A;
-	Tue, 22 Dec 2026 10:42:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F847606A333;
+	Tue, 22 Dec 2026 10:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpG6FBnw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5E11F000D9;
-	Tue, 22 Dec 2026 10:42:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKXHeSY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59801F000D9;
+	Tue, 22 Dec 2026 10:43:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797936176;
-	bh=VIYcUYOQhtFa10ahh9Z0qvzyIGtwLZm4zIHszQHo/QI=;
+	s=k20260515; t=1797936240;
+	bh=u9BA7Q5vy8es+vQoeLQlCe+A20gFxdGr8kFj6gywutY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MpG6FBnwrLgHPPB6WzgsnbYhxSIrVarWKrPmUuyixNYiMGhPnyWJgaPiYqk4XrnVu
-	 No5T5pEsQxtUPCC7Dak/ePTKISiAvWjEE8DRhstSk3JS1lXp67mut58nIKrn+pFLbe
-	 fLBoI3j8HaWFs8+XyXEFKd2jcec8dKLYjqHbv1QoDYBZAIFcR4dr1cp/izdmUvYCWg
-	 EHQn/oM5rYxRl0b2U8U0x3F3lAG/usGP0cCsXMZ2lj/US1mXpC7PYzrf1n3+3b95m0
-	 Ik5G+52YjBtHdD/t5p6NoGufEs/K5iFC4qYyi3E+WuxbYtMXtCAnaKmrYBiMVMT+Zg
-	 u3IZKrrfigU7Q==
-Date: Tue, 22 Dec 2026 11:42:53 +0100
+	b=hKXHeSY9fNF/thUhBo6jNezsDTGQ5yAMPQWJ+FcffR/pXEVutw7P3TcHNJQZSgEMR
+	 wvV89GmQJfuIK35x4+/rtbI+RiESNiuPcBT7bzwG7Wk4hgvJj8aSJPo7mE13WEmLVq
+	 BEggID/dTe0a0C6EsevJfcbU72c83AVwHvlnhJfw3/f7z/H/gucH0ey7INZsudbscm
+	 TATzpZkL91WAi2HNe50utc7Vb3XsX3zifwLr1qy7LWEUdvKx/+b8oGcbaYtN/r5KaA
+	 E2ZfBYCw+nZridB1xG6ltiBQmFkKRzyBpshIti4p5aDqhL5Z6R+2Q1BEyihqOS3Chw
+	 L53F/DJCBnuqw==
+Date: Tue, 22 Dec 2026 11:43:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Taniya Das <taniya.das@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -52,11 +52,10 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Imran Shaik <imran.shaik@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
 	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 09/12] dt-bindings: clock: qcom: Add Seca video clock
- controller
-Message-ID: <20261222-kind-secret-raven-590dd5@quoll>
+Subject: Re: [PATCH 10/12] clk: qcom: videocc-glymur: Add support for Seca
+Message-ID: <20261222-wisteria-pudu-of-realization-cb5a95@quoll>
 References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-9-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -68,17 +67,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-seca_clocks-v1-9-9ecfc2684fc9@oss.qualcomm.com>
+In-Reply-To: <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
 
-On Thu, Dec 17, 2026 at 09:26:11AM +0530, Taniya Das wrote:
-> Add the compatible for the Qualcomm video clock controller on the Seca
-> platform. Seca reuses the Glymur video clock controller bindings and
-> headers, and adds the reset for the MVS0C clock.
+On Thu, Dec 17, 2026 at 09:26:12AM +0530, Taniya Das wrote:
+> The Qualcomm video clock controller on Seca shares the Glymur video clock
+> controller register layout but drops the MVS1 path and drives PLL0 as a
+> Lucid OLE PLL. Reuse the Glymur driver and apply the Seca differences at
+> probe time, selecting a dedicated descriptor.
+> 
+> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> ---
+>  drivers/clk/qcom/Kconfig          | 11 -------
+>  drivers/clk/qcom/videocc-glymur.c | 60 ++++++++++++++++++++++++++++++++++++++-
+>  2 files changed, 59 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+> index b728ade0e3edbd65feb42d9c7bdc6a58dabd8c60..0db68115a9ff45f4818be10693f5d53a71363ffb 100644
+> --- a/drivers/clk/qcom/Kconfig
+> +++ b/drivers/clk/qcom/Kconfig
+> @@ -363,17 +363,6 @@ config CLK_SECA_TCSRCC
+>  	  eUSB2 PHYs and votes the QREF supplies of each path.
+>  	  Say Y or M if you want to use any of these PHYs.
+>  
+> -config CLK_SECA_VIDEOCC
 
-It cannot reuse bindings.
+There is no such code.
 
-Also, explain why Glymur receives this new reset.
-
+This is very confusing. Are you fixing other in-flght broken code?
 
 Best regards,
 Krzysztof
