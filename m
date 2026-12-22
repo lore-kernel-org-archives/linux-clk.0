@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935919;
-	b=p7BYNJKUb58H4Fh9Jfg7g0AJBoHfhn4LzjJQ5dIev+QC6gASvxYb9fD3YxABn+kYAd11
-	 RiRqXP7EDFUJASHAJIZQIQoYNiUPLXAEkCedWaT9YVqrtnLPs7WGWco+UeebVO1LOG9XN
-	 DzkJuIBj/QFfpXwGO0fHL67hjFsUS5iFbVlNmW4oLIEG8tvMzQ+LjG7KJNDi3irUAn2xe
-	 h20QuQtrySb2mm8f1XRCNz09h62Be30Gc93PW2oqSOJOEipUK0DstCYNxd0Mf5aLoTlCy
-	 eeiCBHrGOFAW29HLWg0Hdz+kx10+W2z9iprXo6nRDN8LPlwMOVkdPps1SGSZcLyBN7w==
+	t=1797935971;
+	b=IV4+SG+dfXVe6gjEXQLRBrI5HeTJDMhXYhNrQm70vx8qax7VrdKoHEjNMEDflsUHH69p
+	 NEnBud1EzaK01+p+AH3i7z96+2EX0bcrpZIS0L4KiQSxGgdROF2QyHqB5Uc41ew59yipp
+	 VdtlorWGvbp6ksd7LarH26JhmsGrDDW2pMynZYey+5z9i3xmvVG6bM8c0eYbJS0zUdiQ2
+	 41d3rwHJZXXXkNZXLKN+T4lI6830FWW1Pp0BjVVXy5yJvkFCMFfrFlqg8xnXP2s07mGFn
+	 W0C/98M3/U3CPpUpTlUOPi4onJcrComDcyp1Lcmb9oWwo0NPBoKub6m1mxT2npNJAFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935971;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6FMknRjHXcpmOXd97stX1ZQXLtzvr6WQcw365RpJnUs=;
-	b=NlaEFOTWigGy/p7hOXIeNOW+jH0lq5oBzX0KoAPr/l+IcPCDD7WtBfl62ztmXmfEbBZ2
-	 9sdxz7DcyU094+BIwfLCshcyWEjXapqzZcSvpimAbH2zB7xfnc6GEwUhuexYJxUUY8hL3
-	 Ic4r56T1UhERAunCRDJoU0bT619wOB8y0mR4FZyYvewZdSclF85cl5dkBbEh6IbswNfSv
-	 omuzD645xzpFjfyVT6HbdfFbc2aBcm6jkYdWpF7wPmMefM03hU/NLodLR+zCHlVpQs5Gh
-	 FWXxszvSj37edvfLaE+epxcGpXNLB9p6sY07+ugcmNiynYIsInP38/drK/uWtz6NgoQ==
+	bh=EME3dK1XclSudiQBzKmejO8dUoSPfWsfh1+YficYKT8=;
+	b=zmfTFoNFPfIQebgD5X2wGdPQmJVY0vpR4ysgX0xgYgzTlsD26chn+hXUrEO8jw7OxE7p
+	 o7gONHhTEPY3QshwZSIjAz6CalVbBsYmCFLqXzOF8+mwJEitHeE+piSd5ZCorxx4BjJhy
+	 NOHY1yTjMqiTNtQYpiT/jQY6BIXbHbI2ChdyXNo0kFCch8EESosCOA6f14u0C6t6n/0Mq
+	 Kf/vBRyjGZhvIvWtXXV8seqTBjBCNtU41ESLzkJDwgL5bOVGZ8p/aatf9Th+iu1tkp9Lp
+	 G8ckpyNGnw54G/KBwxbKLI9IVw1gB07T1EfuxILFxC175X54EVf9dTM4i1h8MDLviug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRsbvbh9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6+20XCV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1024B606A333;
-	Tue, 22 Dec 2026 10:38:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEA2606A31A;
+	Tue, 22 Dec 2026 10:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRsbvbh9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F25E51F000D9;
-	Tue, 22 Dec 2026 10:38:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6+20XCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5331F000D9;
+	Tue, 22 Dec 2026 10:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797935918;
-	bh=6FMknRjHXcpmOXd97stX1ZQXLtzvr6WQcw365RpJnUs=;
+	s=k20260515; t=1797935970;
+	bh=EME3dK1XclSudiQBzKmejO8dUoSPfWsfh1+YficYKT8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZRsbvbh9sRl91n7MClJHj3BRUaFug35ZlnSFwxgYh39WrpEZKxZmcR60oM0INRNpe
-	 nWrAb8beDBejoIfUfeYFyzaMGFxKpswZP977YCTKtoCkEcLHEjC7uuLPUoKMWeiep7
-	 nOfplEXpdi5IC1awfcp0iqkdnp6qO+Hi+dvOlDKK9Uf4dZEih4AktIHFVEYvuYqSFu
-	 6yJgsExdUpS3J2MCAEnTUODvJK1Dv+VyTqh196cQKanyRFjne/1/BtCScp/Pz6Tg8m
-	 GtVBJK6LuY6Se+yK4zsLC8q2xHk7mb5Lo3GyVoSSDHbz4oDDlv4Yz9nKlKRYZ+1JvZ
-	 urQWDS8P9/rZw==
-Date: Tue, 22 Dec 2026 11:38:36 +0100
+	b=l6+20XCVXXTecOO3CyzU4Gen4vdDGa2tvrAzgehSR1B/eANp2ODakBNP63QW6D5HH
+	 q8i+Ib1HGX2lQu4KEHd8iX4a1iK9a5wjITbCr0NLvjpvm1rs7hgTHOSycJJfUEtI+M
+	 Xo2UCQEhGaL5drnzHydmQ9EP2esHMqejtYRqBbLfsWZdvffm26BtLOsRIpYkn+1iTb
+	 iTZXnTJnLd8vNxtEc1BdrLnD9Gd/N8O3NJ5tG1eRJewo/y7KGSEr39XifLRx/xWfjK
+	 K+Id8FiHqn/bwrjYMrY1lo90HPT86bGqhFFr3ZsOcM6Cff7a0TkHUzmSsSDHUi4zGW
+	 ELXbYC2RwpeZg==
+Date: Tue, 22 Dec 2026 11:39:27 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Taniya Das <taniya.das@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -52,10 +52,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Imran Shaik <imran.shaik@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
 	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 02/12] clk: qcom: dprxcc: Add support for Seca DPRX
-Message-ID: <20261222-meticulous-worthy-boobook-9687ce@quoll>
+Subject: Re: [PATCH 03/12] dt-bindings: clock: qcom: Add Seca display clock
+ controllers
+Message-ID: <20261222-natural-funny-stingray-d325d3@quoll>
 References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-2-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-3-9ecfc2684fc9@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,53 +68,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-seca_clocks-v1-2-9ecfc2684fc9@oss.qualcomm.com>
+In-Reply-To: <20261217-seca_clocks-v1-3-9ecfc2684fc9@oss.qualcomm.com>
 
-On Thu, Dec 17, 2026 at 09:26:04AM +0530, Taniya Das wrote:
-> The Display Port Receiver (DPRX) clock controller on the Qualcomm Seca
-> SoC is the same IP block as the Qualcomm Nord DPRX, sharing the same
-> register layout, clocks, resets and power domain.
-> 
-> Rather than add a standalone driver that duplicates all of the identical
-> clock structures, extend the Nord DPRX driver to also drive the
-> "qcom,seca-dprxcc0" compatible by adding it to the match table.
-> 
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> ---
->  drivers/clk/qcom/Kconfig        | 5 +++--
->  drivers/clk/qcom/dprxcc0-nord.c | 1 +
->  2 files changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-> index d076d28c10a5b8ec410cbacda984ce2fc88371b0..8f1b4cd79530852e40f68d9b787efa88ad1ef055 100644
-> --- a/drivers/clk/qcom/Kconfig
-> +++ b/drivers/clk/qcom/Kconfig
-> @@ -282,11 +282,12 @@ config CLK_NORD_DPRXCC
->  	tristate "Nord DPRX Clock Controller"
->  	depends on ARM64 || COMPILE_TEST
->  	select CLK_NORD_GCC
-> +	select CLK_SECA_GCC
->  	default m if ARCH_QCOM
->  	help
->  	  Support for the Display Port Receiver (DPRX) clock controller on
-> -	  Nord devices. The DPRX clock controller provides clocks for the
-> -	  DPRX core, audio, AHB and video memory paths.
-> +	  Nord and Seca devices. The DPRX clock controller provides clocks
-> +	  for the DPRX core, audio, AHB and video memory paths.
->  	  Say Y if you want to support DPRX functionality.
->  
->  config CLK_NORD_GCC
-> diff --git a/drivers/clk/qcom/dprxcc0-nord.c b/drivers/clk/qcom/dprxcc0-nord.c
-> index 456666834a4f41eb9b6eaa99f57023b9a3567549..da2c5029bdfce42ebc4bb79b81be0c7bcd140d77 100644
-> --- a/drivers/clk/qcom/dprxcc0-nord.c
-> +++ b/drivers/clk/qcom/dprxcc0-nord.c
-> @@ -418,6 +418,7 @@ static const struct qcom_cc_desc dprx_cc_0_nord_desc = {
->  
->  static const struct of_device_id dprx_cc_0_nord_match_table[] = {
->  	{ .compatible = "qcom,nord-dprxcc0" },
-> +	{ .compatible = "qcom,seca-dprxcc0" },
+On Thu, Dec 17, 2026 at 09:26:05AM +0530, Taniya Das wrote:
+> The Seca display clock controllers are identical in register layout and
+> clock topology to the two display clock controllers already documented for
+> Qualcomm Nord. Add the two Seca compatibles so the same binding and
+> clock-ID header describe both the Nord and Seca display clock
+> controllers.
 
-Why do you need this?
+Confusing, if they are identical, how they can be not compatible?
 
 Best regards,
 Krzysztof
