@@ -1,126 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033562;
-	b=wIp9l5lUejX1Cw8+VcqnpNRLhusaZmWZPldM07t7tf4Crc9wj2z6QoZVNZE2TA/76+Un
-	 Tw4T2J9YLI63OLDUMFJHszkc3ThA8RyOHdx3kfYF4zLrQtyXfnKB2ZLICvAWTDMMAFwIM
-	 ZO1bdDckqZV3i5OYr/XcQS2WOZPp3ZwRfIQ62QFfWxQq4bRHbONP2bsmPp4Hq6BBGsBxX
-	 YvqS6VaR5jsUp+5mt8Vw28FH9xs+D70UMT0NKmXKpqEIHytln1aAaxi6ifxOhwbnRpjF7
-	 4El5ZrY//gbFy3En38ePr1WWz+/ugYNBH9/tEdqDMGFy8qzei3mvC0RoOWT+3QOaDfw==
+	t=1798046765;
+	b=WrgC10Z3RDqnlWO1CHKWXDqNsSgpIiNUvf0RS0SVuHPgJlv98UqNzLwp2ZXN/LdrzKgC
+	 CEI9d48H32eDGiXFPdBkdK0G+P/g1z73gtyPckd/bm6I6vHexadEWL0TTLhdKyUhlttcB
+	 DsIQb2F0hG//SuhLMPz7TmOlOQftse28a48xYhYHNFIFcqiNbFQR7KKCF7HeO0qU9a8S0
+	 F+4QsFDvGel3oj0Gy1jMXcji5uJUxcP1Bsq6kNVAp/ZmMwcmskiOukJGCgov0ONDNBQ3h
+	 M+mICuc0AEnoUuepqzrmPtqon9WzlHd8uYxOfnhc4mMTxh8EyzDb76JHhXKEl1sE+Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033562;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=U3e5Dbj/zqgQNTQLPezCf9ZKb6zxL7GCfL5fecP3dEE=;
-	b=dYmHFH8Lu6qFQ/FzX8ouxDdZz371RINjlAl/QqWBm+k68DcuDiGKBBMEpwGaJSce+kDT
-	 92dqwEujNEyjA8bzAloamw4waIQ35tYwwiOemwbVYaCE42fMhV5CBTkZG9m3hK2IwB61I
-	 RGjX7JPaR/dsm6wdcSrAMdU8sxx8mHCbA/wb6EVQfM4AXz1NBe6X5yMMHyXzl/8hOBHSw
-	 KCyXGtBZJVS4eBZVmrtG4o/etK4ggJr3mcOQNbv5r9bu53TaJ6LRv6SS6ltUw5dofBGgh
-	 iCSy0UZOl0d/gyANcwcSE+KCrpsal/++s8lEYN5zygmIA8Lx6SwM4o6sfv/AotjTYtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046765;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
+	b=4sW0PRGebWZqJRVvluivi46XlQ6zb7KL7jtI4+L9w2tWv44uD6Ef/sabQ1Ck0ERN7uSL
+	 N3JaXHOBnVN/KPRS90CsU6PPIBo5cC+v6Q9SZa5Phfk5tds/o9AnHh2l5uNL1EDXpSZSR
+	 wbsc7I5cKbTV9uTlkH06+ae6V+oE72uC3EgEEP2X3E4yZVr737QVBjA4EvFfjNqzGBX6/
+	 Reh8Ik+5wySOyWoEwj0dE1KQcQHgJFavGxpjETlAIlYQNrvJZN2f770hZqn9MsbgvAvCs
+	 93jE8uPrPkcOfk7LBPHI+7oC+FdkJk7k4B/OcxRgqfJ39hmSKJojDfC5UkfuEnd3FYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OU3czHt8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N3LTUKbA;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fySSZIc+;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5407606A31F
-	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 13:46:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5407606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FA2606A31A
+	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 17:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3FA2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OU3czHt8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N3LTUKbA
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCacfK2740665
-	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 13:46:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=U3e5Dbj/zqgQNTQLPezCf9ZK
-	b6zxL7GCfL5fecP3dEE=; b=OU3czHt8NhLqUCTlzmgrtddDshBEbByP3SeBx/kt
-	3qsP3tIekYFuczKJXd7FFjTOQ7IOMwRnUb6ouep2PYVMklAfvR7MdF4AHldOPMGm
-	Kib9VlOsyeSCKND0ckwuHVuN1EE/iEc0TtRvAosz9jMOVWTfd7+N5KeHGvCRyRf9
-	NhrUY07u+or1SSGs9TT9DD3zpGAQ8gKlnaIzHROKFU5XEsjNe4lom0KE/LoTWMd2
-	EdRGmqDhxMnJa4d85bRaRXfftdXGNUxxl73xQD4mrRZLwrwG9lEOR4vrYKLW5fzD
-	E3enikSjw+ir76w+ELL5+SUx8UlSnwXhyMLs0CBXOI1Evg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqwacbtuu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 13:46:00 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-953c4593936so363229785a.0
-        for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 05:46:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fySSZIc+
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso2867120eec.0
+        for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 09:26:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798033560; x=1798638360; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=U3e5Dbj/zqgQNTQLPezCf9ZKb6zxL7GCfL5fecP3dEE=;
-        b=N3LTUKbA+ex4ynatxMyxrQdovxrPL3zwZej5jYrySuZHQDaBvh9Upub5pnFVnKRZ6K
-         jXodBHl7IkAdDGHU2f/GyNOeeJrCIw2xwxuRxfvzCEe1G6+eAKy+leEuvs6YMBvnB6q+
-         cQKA/jHs+ThsyCJt2Wm0pp3LeyM+x0ibnh0pFes1KhP3bsEkAiCXqWclwTWrLiOKKMj3
-         KeIitLueLoEnNHwK4QTRZ59GJXXI+3HBt1KQDAegDIKlUHjDs9tZZgdheYNG+CW/gLZB
-         muEYc64CTQTbh7dFY88bumuG4aMXt4vRbDViMXjjckBNS8OVuRwPDlL+LTj+JLGAdVL+
-         R9vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798033560; x=1798638360;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1798046764; x=1798651564; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U3e5Dbj/zqgQNTQLPezCf9ZKb6zxL7GCfL5fecP3dEE=;
-        b=JhrImbTVSg81SB6OnDDMqW9KlpbDAMuLuUE67RT2gvDwAwm+p633kPJkQYc6FvsLh+
-         HVpDy1SzqiZ2GwAWCTUFfTdhLdOd8P9hIOqBe1UHNHiFaXE9v30qz+Wj2KkClWEb/QH7
-         6bnZuL5SBSxu28iGOU9QJ2hvUC+bGx50fhbawPS5mXdeV2lOZ/hipIzPbKzwNoO1hozf
-         53xazoK0Rxhix356DFjepGpgogn9DMjaO2AFgeW6vyXd/n6Q7pFNmOJFs/cR0Vs6qkbM
-         t0vlbL1WngMuHdI7NqAZOYNWUizD2bgjL4exaukIksWsTgjydUqSI5ujDv2nicPa4zfI
-         l5cg==
-X-Forwarded-Encrypted: i=1; AL+hErEdBdDGI2+JpvJD5Z+vIysN/HfxGQzrii8WX0lrKTnupCGXqo8MUEa0PloFotcahK2X4fsTtf6b+aA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqFTUlryG7tOBgePjMvfZNdDfW4IzKwTgVtLfxOvHT74ByxH5N
-	LIybWYHNX6mJHjTZ+eVwfGW9yggYeZ6ASDqXw3YqYrIe+N/pcFL4durXmEWH65Xg6oNm9eWDQiG
-	KDMd2721rnz3GL4tXOW27TLjdCvRaPUDwkXjSK18RCaoCXaINvBWf1aaRSUUrPB4=
-X-Gm-Gg: AZFdTZebSK4T2t53FXyIc4TLR2MsWycZk2D0cIhEpgRxxfiwz6lNv42AKaY7ZCLUEc4
-	DMs6SOl1b5s4DUIyZedlf9rFZ3S3h18xWldFUO4ylLLlrhkstMVDA7lYxZPzNEBX7VTl/qnPTsh
-	dUrKtkPVN1Q/AY/wZUzEprvpTHmwWGqIjlTPNNBT98QwSYvO6lghqWnn7glPtu7HUkm9VlUoT/H
-	9uIO/SRHEcjczEM05e5SmKr6TQ65U/NqKMXTMS83bFjQkxQwwemTsXbWRGVJjh+Xt7Fy6GaM88k
-	+fuozy7D6wNmkQ0LeuSTfyCsAYwu7K27Nkq+Z+oDk0lnF+6EtnE6ksP3Iice7grogShJJjXxmbC
-	BoUl5QgHwmZFhyIRP0U4g5GHJoWY66nFyMPmkFbM4UrOSegdaMuUDQMtuK640UGp2nWaPsxDEFR
-	AsDqlfxl/yWfdXIPlUrP6013yhnt0FoSgOv4A9ncffEbktD0HbiIjFhIQcudzWRECWzmZ6eo56
-X-Received: by 2002:a05:620a:45ab:b0:949:615d:c79e with SMTP id af79cd13be357-9562be12230mr1007652785a.53.1798033559719;
-        Wed, 23 Dec 2026 05:45:59 -0800 (PST)
-X-Received: by 2002:a05:620a:45ab:b0:949:615d:c79e with SMTP id af79cd13be357-9562be12230mr1007647785a.53.1798033559237;
-        Wed, 23 Dec 2026 05:45:59 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada1c7esm31816711fa.8.2026.12.23.05.45.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:45:56 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:45:54 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: EMCP333 <emcp@enser.io>
-Cc: robin.clark@oss.qualcomm.com, will@kernel.org, robin.murphy@arm.com,
-        joro@8bytes.org, alex@shazbot.org, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, sboyd@kernel.org,
-        bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, ulfh@kernel.org,
-        luca.weiss@fairphone.com, iommu@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-        m.szczepaniak.000@gmail.com
-Subject: Re: [PATCH v2 00/18] iommu/qcom: implement support for instances on
- MSM8974
-Message-ID: <nfasbkd2ntcfafyegafovkctwozkxyxih7r4dznfq4ygnenw5l@2alxhwaks5bj>
-References: <CAOY-3nA_eWKTXwdg2pGTOygFbOgfAgQeLeyVeXLG8C-tSp73Dg@mail.gmail.com>
+        bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
+        b=fySSZIc+1digzdWeLCDae14FxVXXIlTWK1VDpvHQCOFvlru8iJ9DDYqmMAb62+Azi8
+         tUFsxxdppItcJ7u5UZtA6DFtEAtBja/fYnrevlHHEyZnBxsXuU7cebc3RRHJ52eL2VjQ
+         wDWzoo6uVIjcxePn0mOsSMLgk5edenh05S+ydjuNlxv0ovwCF32WFkmjQEvwVRB94zHU
+         ERmcPcepVpLSealhKNmsw9c4GKOp7KoKYr4MsKUsLFJxkOfKVSctkwehS7YH/23r03vX
+         u+fEclcRnNQoqkzoOOhiDalrrs5qtomTexdyzeEyI0QMB3ejfUeDmYUKUZsJmoVXgjnq
+         mf2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798046764; x=1798651564;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
+        b=msXI9g1hVB5NUF8mEGhZfATRN8ieLlVySEhPR5UW6zxl2jFT5533peNX8jMkTWQUrx
+         8r5oukAn3kQBkH+FWulZpJsbvLwra/gvo1NKlWuJ1a5bt9Dtx5g9IYIvkN4IK2UGzqHy
+         YqNO7ULF6cykEvgJ/i8n/Uv2kigk1YS6WwiIxAhRD3r6iKVAdnLzeuQ9F2R+eI8iZUqD
+         kNp2XGSGvE7zjyw7QY0THeTcowUJSg/q11RC/rIY99RGnePVQ9eqmMOZ2XrNd7bHaH6x
+         niBbHs3MwJ98x4iq1TGBQJj4dfjbUHFH/zVGrT1Z+XCeWYZhXAb9ZlbpBZ59R+6QU6/q
+         hZPA==
+X-Forwarded-Encrypted: i=1; AL+hErEjcxPbLX5AwNXJp+7XxEJ06vBtIKaOqzMli7wcx/Qzcz1f5OQT0WGUwALHkSUGgJDZ4aKMwpNMMtM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwCw6e5B65vvMjwlHx5BoBKkbNAbQiMTX3uv1H9eE7jSb9axnP
+	Qwmhi33aIlVNq9Tb9loxp0MOPMN8N4QhikWqCimMb84hP/d3rJL3WNJZP3nBy3ITaLP4MsI0q2v
+	BveIAv7in3aDwHQ==
+X-Received: from dybnb34.prod.google.com ([2002:a05:7300:cca2:b0:387:516e:e611])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:2d15:b0:389:a95f:28ed with SMTP id 5a478bee46e88-38b18345f18mr8915203eec.11.1798046763681;
+ Wed, 23 Dec 2026 09:26:03 -0800 (PST)
+Date: Wed, 23 Dec 2026 17:26:03 GMT
+In-Reply-To: <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -129,92 +77,165 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAOY-3nA_eWKTXwdg2pGTOygFbOgfAgQeLeyVeXLG8C-tSp73Dg@mail.gmail.com>
-X-Proofpoint-GUID: JjU_MYIIKZBcy5-tjo7iP1ZJsr8RlM1e
-X-Authority-Analysis: v=2.4 cv=dqZOmFg4 c=1 sm=1 tr=0 ts=6b2bd098 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=URf5bIb_Zgx59AVafXUA:9 a=CjuIK1q_8ugA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1MiBTYWx0ZWRfXw1v45dPgx1vr
- SV5qPmxPjgFeapMTWp54t8Gyt/a3ilQP72VK0XQ8CRyls96oJ+eDbwudreoE7QSZnEdQgFpTvhf
- BYUMiNjPEBmTwkx9HA7wecQbvzHlxAKnnFm+lYnKQiXmIrD+KA9qmW/CgQJcqalAkWUj/dkUdqy
- +KMxb3Ehe9a9NOWsbxGNi+X1vjLJfpxq1EqLhcIwblIc/ugdFnGd6RpCZbdhHD2RiWJWjmL1sNK
- oQ85qtN7SYw5ftgEqwgPr1CKOkdvUDBh2UCio74Sb3z/EsmzNKjEk1oT3uGIweQzIFAezO8ZbmI
- Jb7aKQCX2AEKXfh+XEvQe4ZrpRs9Fnv1X8PVUwKlr8uHPpH2rNjupBqIWnraGbtZaz0PjgJ5cbq
- 4740CkwU+YI7HT0j5nWqiEshJA6eXNG2hI92AjzqonQFbXVgBEd+2Tg/hvhN+N3JiPU5Qb9LFBw
- +kmnp2f9ISlkQp/YXXA==
-X-Proofpoint-ORIG-GUID: JjU_MYIIKZBcy5-tjo7iP1ZJsr8RlM1e
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1MiBTYWx0ZWRfX2yZE6815Dq4o
- vJXdWThLOkFZjgE/32ciDD3Edfh0zrb1MF3CrEANvq7ELAUEn+/JggGBW37ATvBsJar/fplnr6R
- 3g4Sq3BdCABHQyYuA2BD0N1vbw6RkFc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 adultscore=0
- priorityscore=1501 suspectscore=0 bulkscore=0 clxscore=1015
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230052
+Mime-Version: 1.0
+References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
+ <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com> <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
+ <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
+ <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com> <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+Message-ID: <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
+Subject: [PATCH v4] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
+From: Mo Elbadry <elbadrym@google.com>
+To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 22, 2026 at 04:08:06PM -0800, EMCP333 wrote:
-> Hi Dmitry,
-> 
-> I tested v2 of this series [1] on an LG Nexus 5 (MSM8974 v2.2, A330)
-> with next-20261221, your a3xx CP series v2, the GPU enabled in the
-> hammerhead DT, and some unrelated Nexus 5 fixes.
+In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
+and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
+with parent_id = -1, leaving them as parentless root gates that report
+0 Hz in the Common Clock Framework.
 
-Thanks for the test.
+On AST2700:
+- SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
+  MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
+  gated by SCU0_CLK_STOP[4] (SCU0 0x240).
+- SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
+  (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
+  MAC controllers (MAC0/MAC1/MAC2).
 
-> 
-> Display works: the DSI panel comes up with fbcon and a Wayland
-> session, and it survives s2idle (with an mdp5 resume fix, sent
-> separately).
-> 
-> The GPU works through its SMMU, but hangs under load. 30 second rounds
-> of glmark2-es2-wayland at 800x600:
-> 
->   glmark2, autosuspend delay 500 ms:          0 of 4 rounds hung
->   glmark2 + mpv, autosuspend delay 500 ms:    1 of 4 (1 hang)
->   glmark2 + mpv, autosuspend delay 66 ms:     2 of 4 (3 hangs)
-> 
-> The GPU SMMU reported faults on two occasions, each followed by a hang
-> 3 to 5 s later. The first one:
-> 
->   [ 1142.074228] *** fault: iova=         6fefc00, flags=0
->   [ 1142.074285] *** fault: iova=         6df9640, flags=0
->   [ 1144.944635] hangcheck detected gpu lockup rb 0!
+Register an internal read-only "soc0-bclk" divider using a dedicated
+ast2700_bclk_div_table ((div + 1) * 4) via
+devm_clk_hw_register_divider_table_parent_hw() parented to
+hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
+SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. The "soc0-bclk"
+divider is kept internal because no consumer needs it directly. Since
+ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
+LIFO devres teardown unregisters bclk-gate before soc0-bclk,
+soc0-mpll, and clk_ctrl.
 
-Please make sure that you use the latest Mesa, there have been several
-important fixes for a3xx in the last few months.
+Signed-off-by: Mo Elbadry <elbadrym@google.com>
+---
+Changes in v4:
+- Renamed internal divider clock from "bclk" to "soc0-bclk" to match the
+  other SCU0 clocks (per Ryan Chen).
+- Dropped the DT binding ABI / __counted_by rationale from the commit
+  message; kept "soc0-bclk" internal simply because no consumer needs it
+  directly (per Ryan Chen).
+- Wrapped the comment and MAC gate table lines to <=80 columns. (Note: the v3 email reached
+  vger.kernel.org / Patchwork unwrapped, so the wrapping seen on reply
+  appears to have happened on the receiving mail client side; Patchwork
+  v3: https://patchwork.kernel.org/project/linux-clk/patch/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com/)
+- v3: https://lore.kernel.org/r/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com
+- v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
+- v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
 
-> 
-> The other two hangs came within 12 s of the second of these, with no
-> new fault. After each recovery, adreno_idle times out:
-> 
->   timeout waiting to drain ringbuffer 0 rptr/wptr = 0/1682
-> 
-> Runtime PM seems to make this more likely, but is not required. In
-> earlier runs without the a3xx series, 6 of 10 rounds hung at 66 ms and
-> 0 of 16 with power/control=on, but another boot with power/control=on
-> hung twice without the GPU ever having been runtime suspended.
+Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
+both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
+/sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
+exercised yet.
 
-Interesting, I'll try taking a look.
+Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+compile verification against clk-next; code and register definitions
+were reviewed by the author.
 
-> 
-> I have not found out why the GPU accesses these addresses. I can test
-> patches or collect more logs.
-> 
-> [1] https://lore.kernel.org/r/20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com
-> 
-> Thanks,
-> Erik
+ drivers/clk/aspeed/clk-ast2700.c | 51 +++++++++++++++++++++++++++-----
+ 1 file changed, 44 insertions(+), 7 deletions(-)
 
+diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
+index 963cc271e..d73a62e87 100644
+--- a/drivers/clk/aspeed/clk-ast2700.c
++++ b/drivers/clk/aspeed/clk-ast2700.c
+@@ -183,6 +183,18 @@ static const struct clk_div_table ast2700_clk_div_table2[] = {
+ 	{ 0 }
+ };
+ 
++static const struct clk_div_table ast2700_bclk_div_table[] = {
++	{ 0x0, 4 },
++	{ 0x1, 8 },
++	{ 0x2, 12 },
++	{ 0x3, 16 },
++	{ 0x4, 20 },
++	{ 0x5, 24 },
++	{ 0x6, 28 },
++	{ 0x7, 32 },
++	{ 0 }
++};
++
+ static const struct clk_div_table ast2700_hclk_div_table[] = {
+ 	{ 0x0, 6 },
+ 	{ 0x1, 5 },
+@@ -413,6 +425,7 @@ static const struct ast2700_clk_info ast2700_scu0_clk_info[] __initconst = {
+ 	GATE_CLK(SCU0_CLK_GATE_ECLK, CLK_GATE_ASPEED, "eclk-gate", -1, SCU0_CLK_STOP, 1, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_2DCLK, CLK_GATE_ASPEED, "gclk-gate", -1, SCU0_CLK_STOP, 2, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_VCLK, CLK_GATE_ASPEED, "vclk-gate", -1, SCU0_CLK_STOP, 3, 0),
++	/* Parent overridden with internal "soc0-bclk" divider during probe */
+ 	GATE_CLK(SCU0_CLK_GATE_BCLK, CLK_GATE_ASPEED, "bclk-gate", -1,
+ 		 SCU0_CLK_STOP, 4, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU0_CLK_GATE_VGA0CLK,  CLK_GATE_ASPEED, "vga0clk-gate", -1,
+@@ -540,12 +553,12 @@ static const struct ast2700_clk_info ast2700_scu1_clk_info[] __initconst = {
+ 		 SCU1_CLK_STOP, 6, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_LPCHCLK, CLK_GATE_ASPEED, "lpchclk-gate", -1,
+ 		 SCU1_CLK_STOP, 7, CLK_IS_CRITICAL),
+-	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
+-		 SCU1_CLK_STOP, 8, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", -1,
+-		 SCU1_CLK_STOP, 9, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", -1,
+-		 SCU1_CLK_STOP, 10, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 8, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 9, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 10, 0),
+ 	GATE_CLK(SCU1_CLK_GATE_UART0CLK, CLK_GATE_ASPEED, "uart0clk-gate", SCU1_CLK_UART0,
+ 		 SCU1_CLK_STOP, 11, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_UART1CLK, CLK_GATE_ASPEED, "uart1clk-gate", SCU1_CLK_UART1,
+@@ -873,6 +886,20 @@ static inline const struct clk_hw *get_parent_hw_or_null(struct clk_hw **hws, in
+ 		return hws[idx];
+ }
+ 
++static struct clk_hw *
++ast2700_soc0_register_bclk_div(struct device *dev,
++			       struct ast2700_clk_ctrl *clk_ctrl,
++			       const struct clk_hw *mpll_hw)
++{
++	return devm_clk_hw_register_divider_table_parent_hw(dev, "soc0-bclk",
++							    mpll_hw, 0,
++							    clk_ctrl->base + SCU0_CLK_SEL1,
++							    20, 3,
++							    CLK_DIVIDER_READ_ONLY,
++							    ast2700_bclk_div_table,
++							    &clk_ctrl->lock);
++}
++
+ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ {
+ 	const struct ast2700_clk_data *clk_data;
+@@ -1000,7 +1027,17 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ 		} else if (clk->type == CLK_GATE_ASPEED) {
+ 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
+ 
+-			phw = get_parent_hw_or_null(hws, gate->parent_id);
++			if (!clk_data->scu && id == SCU0_CLK_GATE_BCLK) {
++				struct clk_hw *bclk_hw;
++
++				bclk_hw = ast2700_soc0_register_bclk_div(dev, clk_ctrl,
++									 hws[SCU0_CLK_MPLL]);
++				if (IS_ERR(bclk_hw))
++					return PTR_ERR(bclk_hw);
++				phw = bclk_hw;
++			} else {
++				phw = get_parent_hw_or_null(hws, gate->parent_id);
++			}
+ 			reg = clk_ctrl->base + gate->reg;
+ 			hws[id] = ast2700_clk_hw_register_gate(dev, clk->name, phw, reg, gate->bit,
+ 							       gate->flags, &clk_ctrl->lock);
 -- 
-With best wishes
-Dmitry
+2.98.0.rc2.307.g244b56dba8-goog
+
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
