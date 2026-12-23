@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985103;
-	b=r6OqYHoW8xciWna1+8fmj1IXZzqEwQIgDE2AHKm8c9+pPUydGZCmGNz8oJGlY72bqXa9
-	 yM/K+eEBy8rdxTauZoibIGPeVw0sM9GsB9lURxJ91pYE0tSSUDzNanLeFcD2X2o56QS7w
-	 qeHiWHQC6MWkwpb6Im/gmjep7MyVdUhYBxmEys9iZN+zFW80XmkPiYldvK58+lyojIMRM
-	 IkRh/JcfdjhIlIPyU4L927ovwGO7s3K76iP0yu4EoNJJ5iL5poayMVxcyviBfFEM/lnTB
-	 9DosbWKHI+ckxpccdHqnrgNorXFLScu89vq1UeiPXkvvJMMhMPQdM/yHFB1B8kanqow==
+	t=1797985108;
+	b=z/iuNRzw2lREEr236oATs7J4pbIOYTDbHAGR65SwEMOyQWIUob8r73UA0WaTiy/MckS+
+	 xJl1L9uPt6IMK4yFLaROFOdKtMnlumN29cvMqnG9ILCN2Xipj/rCoov8m22TzfYZTNTY8
+	 Sa91+7PNorqJt0Lx8/BTT5bvTa26S4zHOlzaa6hpJD1rF4idNiZtkw778eGsqj/EsNhKP
+	 uthm4kgRi3g/M02BzZrENnrR5QjGMLbdkWipFvl6cJjvGTgiEFRQ+5++QYX731lcUGNFU
+	 eCVnTQCn1LEk1OVzZsG2k9vWi1cW1h1Y7T/kaDIXEC00Qkah+7btnmI+Z26YRKZq8VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985108;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=Pyoizjp7LPgSsaaYpsJvE43XwCr6yS4T4YwC/Uq1aCY=;
-	b=NsVg1/LVb2FjPGN4W9FB6Z82295ybrV91v16wEG2VNHH2Eqv1MlwXveP6LbH2x/rBZbi
-	 NGo+/VISnvGVJXChtKFleArM39SzYbEBAF+l2oodeROgCWzl/Pd6csaUh10k5wUn2IUKO
-	 pTIOkFea3Q2ht56XTBgOwJsL64GZfmVAAfp/zj9dbNDfFCDrrqiCjGc+S+rpx0nL9HdGr
-	 b4y1EStSWC5F7NvNKmtFxyMOHT64AETDqKc+IW9wVFsNrpeZf3Mn3OPZ0Wh2TTC/ocHMr
-	 ii8O4yNYxU1aVHYeqvATH9N8ZYqOHislHNol020dzm4W9tBI7bKfJLCCPuLwzOKoGOg==
+	bh=VGBwcihm64kGzHa3tLdBiCWf4sPcP2VVZNLqejGFnBI=;
+	b=M8l5/IqjlyQgUenYwKFSIuglCk53QatmlZNOzBh6NCJPBpX9jEn56j0gEIFeCj9ArN5F
+	 UyHfdwhpXJas+Rg96nKAkcIpXfCPwPs32Amf0oRonkuldOlB5N5/k30c4o0KuS6YImVSQ
+	 bp8OjboJn8E+WWlMeqy9PmZycdXoMEojQTkJj/RIF/s0eEjhOMGNPQ1sC5Smvml9D5C4T
+	 P5Qg4dTn7NmUpG9/mZ7KTyX+85Md8whbUMdq1SNL4RHPMBt7H3vvNqyQKxX8YsGnUXEza
+	 /R6pZfEqeXHry6e1EGEu7V3xIww9POVAleQojVP4NupA1KtI6cds92gTpHrmV1RLC0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TZx8QhAe;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R5ZoZRnZ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ONV/Co90";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XR5esmFc;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416A1606A31A
-	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 00:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 416A1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DBCB606A334
+	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 00:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DBCB606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TZx8QhAe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R5ZoZRnZ
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMKZrJq2616825
-	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 00:18:22 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ONV/Co90;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XR5esmFc
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMKa8a53566556
+	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 00:18:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Pyoizjp7LPgSsaaYpsJvE43XwCr6yS4T4YwC/Uq1aCY=; b=TZx8QhAeZW6AOK6D
-	U0V/f2ffOvDq0kWRovxk6lRpnynBQHuMneW8RdlEygrGfdbdFLjTQOrhn2PkZeie
-	FeGxkVT2DN0XzNSaU9o4LyrazDFVm5VgZZmv7uJq7W3PzZ31QKO3JvYS1P8ZV3cf
-	EsptDMhuPcdekdTRmGqqiGMLV5qJFnrco8cpiHhIWgvHx6c7epSojHYcrph4udS/
-	t2WZfofvPKvSFK621phycqdiP9X8zvQ1U6K4COzVx0obq1ejxLUI+CLHNwr4MLrP
-	5sizjuw4RdCYvYMny++VLeQ5fibDXeVg7Gwnu19x1EWhmGJtqFyEfIIN1Xp/5Nyj
-	VjXIFw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqtmqsyfk-1
+	VGBwcihm64kGzHa3tLdBiCWf4sPcP2VVZNLqejGFnBI=; b=ONV/Co90iRdatPTl
+	TGhG1jCngy9PtFgLbV49itcPfL6YXtkwsFR6IgZ5PI4Cjma5tp0JTOMtE6d1jYvU
+	s7ORv2fiD55TaFJcYWyoCgDaJGk1a2aSZN90qjyoS4WY7iycelbb/6nWC55LBKfe
+	ulONF6Bp79ktZn04fsgG4o3LdXc0HSLPWZZ9YjYOQXxwDkCO/YbqFcwv9ziSuA9r
+	1iysA1l1ptX+o6DWqmtGaCANALLcCIpotB/LNSq6n/T6b335kahHp27ZkypTWoPw
+	EHwMeYCRU/4J2tdqiiyjLewK7TI0tNFp4NfeP75825xsXoUd28jEjJIOi3nz5qQo
+	mwf6Tw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujj1s35-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 00:18:22 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-953fd87160fso84377585a.3
-        for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 16:18:22 -0800 (PST)
+	for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 00:18:26 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9528b562a8eso264865485a.3
+        for <linux-clk@vger.kernel.org>; Tue, 22 Dec 2026 16:18:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797985102; x=1798589902; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797985105; x=1798589905; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Pyoizjp7LPgSsaaYpsJvE43XwCr6yS4T4YwC/Uq1aCY=;
-        b=R5ZoZRnZ1cgoOydtTcXgO9V2m28460cZn1UhO4BsoE5W2XNefq+W7he6EhbrXrQ3yZ
-         Yn713BD1xtOV7gWCruKoUknXXXRJvPMv6HwnsvWruSwcJJBdErh4JoSGe1CR1vwagT7x
-         RSqYCLhfTxGFQ7+GivstPvyPQqoA8ThV3mM9QHQlkCDi4UQKTq+gduqYPlvd2MBFRMhk
-         xoYFSKheAYglcgknd7KX4v6Ksp8ygzyqj2ZTBNqTfG2imlF11rxebfUwzevLULvzqhs3
-         9JPUunBS3qLtF68OZ339po0sN3LxBeiayb+KbvTDTFb8rg5d7PLm9iixRi4OVZaaeX+d
-         /S6A==
+        bh=VGBwcihm64kGzHa3tLdBiCWf4sPcP2VVZNLqejGFnBI=;
+        b=XR5esmFcOOKTHMXG8sn3z3hGekX/doT8bbRCPqUoFULB5ErHjM3uScElKpJOXmVGFk
+         hjSv2V334f16mtvRoe9h7PE8CVDUKSwqi9QshKozPz0um597f2RpH52jbtx+Rq3ThNjF
+         4W4fpNOPN2LQPMXdSOiNKcbsqGn9aekl5bXyAcuDm6KflDnjBHcb+LRlDwMM3y91AZC2
+         J5qC5SIn8oISIbsj9bmj79wSLIbZB6RfdIkK3EJ1lXwNstK0L8U5x2Zowli9hKZ0LVju
+         CaO6XbwYoSo+cH+teIjvjsdIy9AllSsCO2zssHqjNq0a05r/OzGAHuxGwMNvUSktEOo+
+         WpsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985102; x=1798589902;
+        d=1e100.net; s=20260707; t=1797985105; x=1798589905;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Pyoizjp7LPgSsaaYpsJvE43XwCr6yS4T4YwC/Uq1aCY=;
-        b=tXq2hyPBM4tknJ0MF5pHLN3WbwsKCA0UMhW0OoAUvJoP8yFMwl4OCvj/HBhfnEKUZs
-         yfSSmOLx5aLqQw+NmHRSNsDW6eNBh6+5phyS4Hw/fsKPr02Ydtp45TzZh/y3xK7zaQfb
-         nuSatwPGg15Ivo1SOfPteBJym+O+iR204tAn8NU0yIz1Ka2jUkMVoWiu9vH7JC00GwPG
-         uOYLXj/T8o88zr5vprcItPS3WVffSAP4qyS9N80Y5K71hq+eJkFtBZrbNKGPWVkhg6Tw
-         zHYTOEs+L+P8uMkxVrsRUFUIj/K5HwolYWML/grVzE26UgU6z2YPMuV2fN6RrEG0+7fX
-         S5Sw==
-X-Forwarded-Encrypted: i=1; AL+hErHMcnnyHKB13Pu5aYgndTqfJx+ygeKf7g1FQRgFuWJu5Rr9uBcA76gEKNpdEIoYpvKEE6dIYsIv6so=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGX3E8OI1rfWlsSwI8rNnmbI4KvPPacVHJwEBD2A567GoBJPbov
-	AV89UKiLZRTHEnG6iEKiqp4iWJUDQFR+bFT/kOqVnLDrt16VDPVrDxlrFaQFWo5OhT2C7ah+bUH
-	p3pra5fjMK2+BnJ1V1eHrALWHt8GRPo1Q8/I1bTlNXMoGX1i/5N60UHcD2A7gFXY=
-X-Gm-Gg: AZFdTZdAPYUl8za1U1TI9DPqlbBe0FG+QtKkvTaxqFtSoljnN8+lA5Rh7GDVacXCjiD
-	gcHIQCVNSssZomWPSmEpNrIeL1AYuB+Tk97f8aW4kdOXkkw5lKEZ0gXrUL9ZScIm8zaWi10MC8W
-	M8Kp4SaVET9kWttqMbiDN3p2qQQdH44ulxCK9TVL8JFnYF0TOy4zcDxFfGO6tcq4EtsAKIVJb3R
-	59TiFmXhUk4K5bS/M/uTUA7vUNUxXlCbhEYO8h0Vqucnii2ciHqi7NsZUkTsCTakfjsirl57t1e
-	gcHw7cNW5fncL9ZC6UF50DI3msCeH5Z5MBFJTulmgyftL93qqgbhfkEjFUDu6EJmgN5LOM28CHp
-	VrUoFPxAtV7xlSICx6xAEF3IR67Xs2ao1LdeULXcF7DYpe8P5mcOsDnq93Y9EpyQJUy9Klz8cGS
-	uGCySVor6NxUldhkK4e+mfZ4/zRI873zHzeI15EC43zX2mxIUEH82oRYUkr4dGT13uENfKkl24
-X-Received: by 2002:a05:620a:3189:b0:94c:a8dc:78b9 with SMTP id af79cd13be357-9562c8c45c9mr740561285a.74.1797985101568;
-        Tue, 22 Dec 2026 16:18:21 -0800 (PST)
-X-Received: by 2002:a05:620a:3189:b0:94c:a8dc:78b9 with SMTP id af79cd13be357-9562c8c45c9mr740555885a.74.1797985100959;
-        Tue, 22 Dec 2026 16:18:20 -0800 (PST)
+        bh=VGBwcihm64kGzHa3tLdBiCWf4sPcP2VVZNLqejGFnBI=;
+        b=NMlyqFR8oLqENcnk+o8JuNmEi1HQ413i3sHAaW2nPF5xVtt2RA15RmRnxNcqju5ZYo
+         C57wvT+e3IJ2bRJ0TveBWOT+AQHtIKqrcfkCNGvhEBv6yLC4en43nvn/gU0SaggaafER
+         WAvYzSN5x2AYrvs8mQ7kwsnrMirbvIUGL6CFob1Um1qZj/fSOdBVO6/wgsOy22jFA48V
+         UcPcvGGUuA3mxoc7E2D04AWKd++WzNndO782mz/crat9E/liKxxY2OgdckHzDIfY/bM+
+         d8Y64gVC3h9hABRe2EI/U0msoRF3zbZX24jVDuuMhJx4bAagBZGZiTshRqkoalJ3XE63
+         s8zQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwNhbt1EWkv4H3qFYJ6yiOq+u/0dNJH4kRgC6PuBzqAOQGQnPRuyS/Jjjnw/jjE8WjTmLCoOA4qzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/L8fS86RhsVXHMrL26Qbp4uDbVZqn1TrbkX6Si8AswXG6chXi
+	id3NgzWsLe5K45URjkNgmvkmnNVDIyUIm+zDdXjQ1BcRzIG5S3VWmJsZDN8lyolBPpOi04QwLuv
+	Ni/0etxpZ5ANqHXHD0c80fBRZwvhmW1kJt3NoN1HjFFc+pDcEJQ8lKeRQuMpkXOs=
+X-Gm-Gg: AZFdTZeqqZz8YwD0fCzAK4+Q5ozMyhkzGm9msdMmNEmp7TBhb0xLz8Ztj6KmvQoku1i
+	BEl5Z+j2bcY/XrUFFwYZha+WZzzXAKmsKg8NXxOtvTNgfLBLn6r/pBSANHZCY9bCJqALV5SSpUW
+	DZFZn6DvIPo4IvBGKGELgz7pSTOorHuQeeQHEpgVDMbuW6UVHSo/KUkTIr03OofCyK0KXcRJwqb
+	3pEgDRyd4shwQNH1j9V6uoPt7qXFNtH6InryqMDiS5emYolpV3UGkQG9B32nGL3KhSt57WUKX4z
+	4/BjtZeH1ocPmlm5Mq6Cjs7IDXqUsQ4wwJpCZTikhH2rg3hjLxH87G/L31CS0SD4PXWbj5OxUaS
+	J9Q6BXq7/To0JoJ54TfUfIjiakcPYkl6EQb0MLNu2YqhbRJCH3dQrtAfsuPG5DOz1p4gay6X11b
+	iN/DZfkYfNL5PQWdQkTC+QgD9Oj7Z+sFvQmos0/GYnHLt0Zgz6iW8xKCHO1pFbT8HnsGDBhicz
+X-Received: by 2002:a05:620a:6786:b0:949:6027:7580 with SMTP id af79cd13be357-9562d656530mr516818785a.83.1797985105419;
+        Tue, 22 Dec 2026 16:18:25 -0800 (PST)
+X-Received: by 2002:a05:620a:6786:b0:949:6027:7580 with SMTP id af79cd13be357-9562d656530mr516813985a.83.1797985104981;
+        Tue, 22 Dec 2026 16:18:24 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b65e1bdsm28488521fa.22.2026.12.22.16.18.18
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b65e1bdsm28488521fa.22.2026.12.22.16.18.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:18:19 -0800 (PST)
+        Tue, 22 Dec 2026 16:18:22 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 02:17:11 +0200
-Subject: [PATCH v3 17/19] iommu/arm-smmu: add support for the MSM8974 GPU
- SMMU
+Date: Wed, 23 Dec 2026 02:17:12 +0200
+Subject: [PATCH v3 18/19] clk: qcom: mmcc-msm8974: power cycle the Oxili GX
+ GDSC at probe
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-msm8974-iommu-upstream-v3-17-4a3c5e71e61f@oss.qualcomm.com>
+Message-Id: <20261223-msm8974-iommu-upstream-v3-18-4a3c5e71e61f@oss.qualcomm.com>
 References: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
 In-Reply-To: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
@@ -139,292 +139,121 @@ Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
         linux-clk@vger.kernel.org,
         =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8669;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3281;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=2AloHSYA5Vuz/HgeSTAjW+aDuriFVITZI5eh/d8KP+U=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxMGYD0rIFzLGpfqve2Nc4blv+jjxXiSjWhlR
- llUXg0aYEqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysTBgAKCRCLPIo+Aiko
- 1ajYB/4yjxtlFaXOveU5tG53iVAoIjykedv7ckQKUXIWWrxGNX3XQCeBUv49X81h2vnv9+1Z6I6
- eXpRvnSzJ83jFC2X0LcYMY6s0RxZYZWRR+lUsAXPsbMj7Cxzo/j6kpt43BSxZ/53T9Cf3fy5/Qn
- QI9MBuHn+83Mk8F72OwIClzkAPE8zqpbNgZQutnRjUo2jIHR0xiEy508HaX+txS/+1FO42XkRCG
- tBSOAd3g6QOsaPmq75rT9QocnYBHYT3z76Y/W+Si2E9L/0I4R0m4jELvgH0duvc6NWk32kH4pA/
- xMo2O7P969n0mVsrw5SFKJ/NMyG8oDu/OHj7E7SsJB9zKmMq
+ bh=GqwDD/KS3JisOJyGf0Y19YuwHEK2IFbdjSXxXpx407g=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7a2MNsL/p8NXQ+83ltNWNEucjt15Unu2YvM9t3cvYbza
+ /Mi9i33OhmNWRgYuRhkxRRZfApapsZsSg77sGNqPcwgViaQKQxcnAIwEbkz7P8L+eKYDCX9cvJa
+ ZGIeJRjxLVhw7djSUrEeb6uSIw2ODkdWe35pdpUt9rv0VubTuQ/fI0SOr3Q6oj+PbYm0Gpczl4T
+ XfykGJ8HXh34ylkvdcZnmyT5XqJ6/ILt/U7Tj8xnnHx6ZUHVUwNXsDXdU1dbFGc3K0RLqz8Iu6f
+ Gv7Zr7kKOO3X1/fo6ztGp0SSrPpFkbCuZIHNXcKWm0ef3Jw5FCeaaFmh7ZzzoUa+oeK4XUiFkc2
+ PLFpEJ8nu7bDsVj829qajWxbasX1nwuf1f3XFaKXnXVWllH7QMCql8Z9Jhv7VXpZEzTbXgV/u0T
+ 7zozx1/Jjy/0RF5U3WI02SBViH3T599Widv5UzwaOH4CAA==
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: g-Q8yaFxXKrc0s7x-Z5xnjADDmX4EOMg
-X-Authority-Analysis: v=2.4 cv=S+NMU4sP c=1 sm=1 tr=0 ts=6b2b134e cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=O5OsLx9W c=1 sm=1 tr=0 ts=6b2b1352 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=Z6Qu8fas-1I9twiYDD0A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: g-Q8yaFxXKrc0s7x-Z5xnjADDmX4EOMg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX+71mJ9qgvYCM
- pnv/7RiLkzBHzBR/fkdDV2aWZuwbcYZ5Rfs+h1UDxi+EU4z5ueUizAGJWepKaXgVBzopegqq9J1
- /QBAcPxNcOPrSj2JAG+WuGIIWG+MdH4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX9LQ6VtEP/pp3
- RHwR+yKaRmDyc7sv30A4pT1nuI/ywJRlpuL/Cac98ZPkQJxYtEyBGhdGipq/swGan3bN+S/QH72
- I2uzgCdv2Fx4sFa1zwPBuvlWvHOm6FEH2AQOohdTHNcPEhEtLWBUF/E3bj9hdsEi7+qvGUAI40g
- Zap2VagHqByXIiuyfLfZHCnUnXCiCBm8eqsoxxpvMhB4cNcH7NwS6aJSX1IiVKhnv+OlSSwzgSO
- l4e1Gwvh+7dyPiHgzAIrxKc0cr2jY5MvIJPLJGSeRW7h4i3u31e9vrCrf20tDB9ufxaX4fHzymP
- ftJuD6l/lh3ud5B7fONQM/XsUoDlCjxhxWdNIXa/PyleIdrHoFGn0gyxPBPo1AUeeZdHrfVljGC
- Vp+BE+1oIf1bMgMrUZLvbrPsRFbM4BqWqqCpUwdYjJBNE8B17Kb7FTfHZJeTHRzHVQeN/T5UKe3
- MrV9frdr7kq0qHG26jg==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=5sZhapnqkJNf6wfi_7gA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-GUID: zD0LoGxsrfY4ylUfLQrXzmQVm4Jwf4k0
+X-Proofpoint-ORIG-GUID: zD0LoGxsrfY4ylUfLQrXzmQVm4Jwf4k0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX40VM7ClK7y4f
+ 0LWxdwyGniAWHhcSOaqqb0695RJ83OzIqxx90D4QhXwZ8Ulz6aIh7Xy/9gz1RX8aXbw1XvuI6Kd
+ +zD9+UGOju6KQfhQR4tV9J2474eY+MY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX2b0WeWK9Bj3t
+ slbnUjH6odeSFCwIRgWS9HVWeF7zKMZUpuksX3LskPXcs/2yVSEUWTJ1Ty/x8l2xxz4U5zEVQ8e
+ 0F7dg+fGvByGLU/qjlX8temKrujGlkCNhw9aRJdr7Ull7AkkbjM3U4vaQV5qtrcG/NminutK2EM
+ KNaCbc7sROkHKhTir+RmvnnpNCDb2s/vWTCB60iZBBEGHDMYdzEIaklpIG5sQPL1Tw4JcCsTASb
+ 2TMtipNU6b1Q2bK/w9J4zzRlutx070ghEzXbR9wdCWulcS1osqVxh7l4iUiG17CVMnuvCED5Ba2
+ SYrMdTg/0tttYa1E+hjxdrQC93oZNF0HeTco1+BEQtk+lVTA84jExmPyFVSvcRpX6pvNRzWiXv8
+ vL2crOypnnWCBwR+T6DwA6ULVJPkITvmvAW3MtLpIikP2aJA6DVL1aLhehIOMJdwvdUCUTKPu8u
+ BRDbuEIWWszqSXw/uxA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_07,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0 malwarescore=0
+ clxscore=1015 adultscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
+ suspectscore=0 spamscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230000
 
-The GPU on MSM8974 has never been usable upstream because its SMMU
-cannot be driven: unlike the display and video IOMMUs, it is not
-managed by TZ at all, so qcom_iommu has no secure configuration to
-restore, and nothing sets up its stream mapping. It is an SMMU v1
-whose global register space the OS owns, so arm-smmu can drive it,
-given a few implementation quirks:
+On msm8974 the GPU never initialises: the first hw_init already times
+out waiting for the ringbuffer to drain ("rptr/wptr = F8/12") and fails
+with -EINVAL, while RBBM_HW_VERSION reads back fine. All later attempts
+fail the same way.
 
-- ID1.NUMPAGENDXB reports 4 global pages, but the context banks start
-  32K into the region. The SMMU architecture places them right after
-  the global space, so the hardware has 8 global pages and only the ID
-  value is wrong: correct it when ID1 is read.
-- sACR and sCR2 need to be cleared and the implementation-defined
-  prefetch (BFB) registers programmed on every reset, with the values
-  from the downstream kernel.
-- Context faults are only signalled on context interrupt index 1.
-- The table walker raises access flag faults even with the AF set in
-  the descriptors, so SCTLR.AFE has to stay clear. This also rules out
-  the LPAE format, where the access flag is always checked.
+The bootloaders power the Oxili GX GDSC on and leave it on, with OXILICX
+off. The core does not run from that state; it needs GX to have been
+collapsed once. Downstream gets this as a side effect: KGSL drops both
+rails at the end of its one-time init, before the first real start.
+Upstream used to get it from genpd powering off unused domains at late
+init, but since that was deferred to ->sync_state(), genpd keeps GX on,
+and by then the GPU and its IOMMU already hold OXILICX, and thus GX, on.
 
-The short-descriptor format is what arm-smmu picks on non-LPAE
-kernels, the only ones Krait can run, matching the downstream kernel,
-which only used LPAE on the newer APQ8084 IP. Hide the LPAE format from
-the core, so that a kernel without short-descriptor page tables fails
-to attach rather than silently faulting on every access, and select
-them for 32-bit ARM builds.
+Collapse OXILICX and GX at probe, before the GDSCs are registered, so
+that the first GPU power-up starts from a power-collapsed GX. Clear the
+hardware control and software override bits on the way, as gdsc_init()
+does, and leave GX on if OXILICX fails to collapse, as genpd refuses to
+add a powered-on subdomain to a powered-off parent. MSM8226 has no GX
+GDSC and is left alone.
 
+The firmware also leaves memory and periphery retention forced on in the
+GX core clock (0x4028 reads 0x80006ff0), so the memories keep their
+contents over this collapse. That does not matter here, the GPU
+initialises after it, and gdsc_init() clears the retention bits right
+after, as GX is then off.
+
+Fixes: 0e789b491ba0 ("pmdomain: core: Leave powered-on genpds on until sync_state")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/iommu/arm/Kconfig                     |   1 +
- drivers/iommu/arm/arm-smmu/Makefile           |   2 +-
- drivers/iommu/arm/arm-smmu/arm-smmu-impl.c    |   4 +
- drivers/iommu/arm/arm-smmu/arm-smmu-qcom-v1.c | 147 ++++++++++++++++++++++++++
- drivers/iommu/arm/arm-smmu/arm-smmu.h         |   3 +
- 5 files changed, 156 insertions(+), 1 deletion(-)
+ drivers/clk/qcom/mmcc-msm8974.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/iommu/arm/Kconfig b/drivers/iommu/arm/Kconfig
-index 97d230fcabf8..a6d91fc33ccc 100644
---- a/drivers/iommu/arm/Kconfig
-+++ b/drivers/iommu/arm/Kconfig
-@@ -54,6 +54,7 @@ config ARM_SMMU_QCOM
- 	def_tristate y
- 	depends on ARCH_QCOM
- 	select QCOM_SCM
-+	select IOMMU_IO_PGTABLE_ARMV7S if ARM
- 	help
- 	  When running on a Qualcomm platform that has the custom variant
- 	  of the ARM SMMU, this needs to be built into the SMMU driver.
-diff --git a/drivers/iommu/arm/arm-smmu/Makefile b/drivers/iommu/arm/arm-smmu/Makefile
-index 2a5a95e8e3f9..07c85d036ca1 100644
---- a/drivers/iommu/arm/arm-smmu/Makefile
-+++ b/drivers/iommu/arm/arm-smmu/Makefile
-@@ -2,5 +2,5 @@
- obj-$(CONFIG_QCOM_IOMMU) += qcom_iommu.o
- obj-$(CONFIG_ARM_SMMU) += arm_smmu.o
- arm_smmu-objs += arm-smmu.o arm-smmu-impl.o arm-smmu-nvidia.o
--arm_smmu-$(CONFIG_ARM_SMMU_QCOM) += arm-smmu-qcom.o
-+arm_smmu-$(CONFIG_ARM_SMMU_QCOM) += arm-smmu-qcom.o arm-smmu-qcom-v1.o
- arm_smmu-$(CONFIG_ARM_SMMU_QCOM_DEBUG) += arm-smmu-qcom-debug.o
-diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-impl.c b/drivers/iommu/arm/arm-smmu/arm-smmu-impl.c
-index 4565a58bb213..4cfc18d0c2a6 100644
---- a/drivers/iommu/arm/arm-smmu/arm-smmu-impl.c
-+++ b/drivers/iommu/arm/arm-smmu/arm-smmu-impl.c
-@@ -220,6 +220,10 @@ struct arm_smmu_device *arm_smmu_impl_init(struct arm_smmu_device *smmu)
- 	    of_device_is_compatible(np, "nvidia,tegra186-smmu"))
- 		return nvidia_smmu_impl_init(smmu);
+diff --git a/drivers/clk/qcom/mmcc-msm8974.c b/drivers/clk/qcom/mmcc-msm8974.c
+index f2e802cf6afc..8dc2d5ab7564 100644
+--- a/drivers/clk/qcom/mmcc-msm8974.c
++++ b/drivers/clk/qcom/mmcc-msm8974.c
+@@ -2747,6 +2747,28 @@ static void msm8226_clock_override(void)
+ 	cpp_clk_src.freq_tbl = ftbl_camss_vfe_cpp_clk_msm8226;
+ }
  
-+	if (IS_ENABLED(CONFIG_ARM_SMMU_QCOM) &&
-+	    of_device_is_compatible(np, "qcom,msm8974-gpu-smmu"))
-+		return qcom_smmu_v1_impl_init(smmu);
++#define GDSC_PWR_ON		BIT(31)
++#define GDSC_SW_OVERRIDE	BIT(2)
++#define GDSC_HW_CONTROL		BIT(1)
++#define GDSC_SW_COLLAPSE	BIT(0)
 +
- 	if (IS_ENABLED(CONFIG_ARM_SMMU_QCOM))
- 		smmu = qcom_smmu_impl_init(smmu);
- 
-diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom-v1.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom-v1.c
-new file mode 100644
-index 000000000000..02c2babf0dec
---- /dev/null
-+++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom-v1.c
-@@ -0,0 +1,147 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/device.h>
-+#include <linux/log2.h>
-+#include <linux/of.h>
-+#include <linux/sizes.h>
-+
-+#include "arm-smmu.h"
-+
-+#define QSMMU_V1_IMPL_DEF	0x2000
-+#define QSMMU_V1_CB_OFFSET	SZ_32K
-+#define QSMMU_V1_IRPTNDX	1
-+
-+struct qsmmu_v1_bfb {
-+	u16 offset;
-+	u32 value;
-+};
-+
-+struct qsmmu_v1_data {
-+	const struct qsmmu_v1_bfb *bfb;
-+	unsigned int num_bfb;
-+};
-+
-+struct qsmmu_v1_device {
-+	struct arm_smmu_device smmu;
-+	const struct qsmmu_v1_data *data;
-+};
-+
-+static const struct qsmmu_v1_bfb msm8974_gpu_bfb[] = {
-+	{ 0x04c, 0x00000003 },
-+	{ 0x050, 0x00000000 },
-+	{ 0x514, 0x00000004 },
-+	{ 0x540, 0x00000010 },
-+	{ 0x56c, 0x00000000 },
-+	{ 0x0ac, 0x00000000 },
-+	{ 0x15c, 0x00000000 },
-+	{ 0x20c, 0x00000020 },
-+	{ 0x314, 0x00000000 },
-+	{ 0x394, 0x00000001 },
-+	{ 0x414, 0x00000081 },
-+	{ 0x008, 0x00000000 },
-+};
-+
-+static const struct qsmmu_v1_data msm8974_gpu_data = {
-+	.bfb = msm8974_gpu_bfb,
-+	.num_bfb = ARRAY_SIZE(msm8974_gpu_bfb),
-+};
-+
-+static const struct of_device_id qsmmu_v1_of_match[] = {
-+	{ .compatible = "qcom,msm8974-gpu-smmu", .data = &msm8974_gpu_data },
-+	{ }
-+};
-+
-+static struct qsmmu_v1_device *to_qsmmu_v1(struct arm_smmu_device *smmu)
++static int mmcc_msm8974_collapse_gdsc(struct device *dev, struct regmap *regmap,
++				      struct gdsc *sc)
 +{
-+	return container_of(smmu, struct qsmmu_v1_device, smmu);
++	u32 val;
++	int ret;
++
++	regmap_update_bits(regmap, sc->gdscr,
++			   GDSC_SW_OVERRIDE | GDSC_HW_CONTROL | GDSC_SW_COLLAPSE,
++			   GDSC_SW_COLLAPSE);
++	ret = regmap_read_poll_timeout(regmap, sc->gdscr, val,
++				       !(val & GDSC_PWR_ON), 1, 2000);
++	if (ret)
++		dev_warn(dev, "%s GDSC failed to power off\n", sc->pd.name);
++
++	return ret;
 +}
 +
-+static u32 qsmmu_v1_read_reg(struct arm_smmu_device *smmu, int page,
-+			     int offset)
-+{
-+	u32 val = readl_relaxed(arm_smmu_page(smmu, page) + offset);
+ static int mmcc_msm8974_probe(struct platform_device *pdev)
+ {
+ 	struct regmap *regmap;
+@@ -2763,6 +2785,10 @@ static int mmcc_msm8974_probe(struct platform_device *pdev)
+ 	if (desc == &mmcc_msm8974_desc) {
+ 		clk_pll_configure_sr_hpm_lp(&mmpll1, regmap, &mmpll1_config, true);
+ 		clk_pll_configure_sr_hpm_lp(&mmpll3, regmap, &mmpll3_config, false);
 +
-+	/* ID1 claims a 16K global space, but the context banks start at 32K */
-+	if (page == ARM_SMMU_GR0 && offset == ARM_SMMU_GR0_ID1)
-+		val = u32_replace_bits(val, ilog2(QSMMU_V1_CB_OFFSET / SZ_4K) - 1,
-+				       ARM_SMMU_ID1_NUMPAGENDXB);
-+
-+	return val;
-+}
-+
-+static int qsmmu_v1_cfg_probe(struct arm_smmu_device *smmu)
-+{
-+	/* The walker cannot use LPAE tables, see qsmmu_v1_write_sctlr() */
-+	smmu->features &= ~ARM_SMMU_FEAT_FMT_AARCH32_L;
-+
-+	return 0;
-+}
-+
-+static int qsmmu_v1_reset(struct arm_smmu_device *smmu)
-+{
-+	const struct qsmmu_v1_data *data = to_qsmmu_v1(smmu)->data;
-+	unsigned int i;
-+
-+	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_sACR, 0);
-+	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_sCR2, 0);
-+
-+	for (i = 0; i < data->num_bfb; i++)
-+		arm_smmu_gr0_write(smmu, QSMMU_V1_IMPL_DEF + data->bfb[i].offset,
-+				   data->bfb[i].value);
-+
-+	return 0;
-+}
-+
-+static int qsmmu_v1_init_context(struct arm_smmu_domain *smmu_domain,
-+				 struct io_pgtable_cfg *pgtbl_cfg,
-+				 struct device *dev)
-+{
-+	struct arm_smmu_device *smmu = smmu_domain->smmu;
-+
-+	if (smmu->num_context_irqs <= QSMMU_V1_IRPTNDX)
-+		return -EINVAL;
-+
-+	smmu_domain->cfg.irptndx = QSMMU_V1_IRPTNDX;
-+
-+	return 0;
-+}
-+
-+static void qsmmu_v1_write_sctlr(struct arm_smmu_device *smmu, int idx,
-+				 u32 reg)
-+{
-+	/* The walker faults on the access flag even when it is set */
-+	arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_SCTLR,
-+			  reg & ~ARM_SMMU_SCTLR_AFE);
-+}
-+
-+static const struct arm_smmu_impl qsmmu_v1_impl = {
-+	.read_reg = qsmmu_v1_read_reg,
-+	.cfg_probe = qsmmu_v1_cfg_probe,
-+	.reset = qsmmu_v1_reset,
-+	.init_context = qsmmu_v1_init_context,
-+	.write_sctlr = qsmmu_v1_write_sctlr,
-+};
-+
-+struct arm_smmu_device *qcom_smmu_v1_impl_init(struct arm_smmu_device *smmu)
-+{
-+	const struct of_device_id *match;
-+	struct qsmmu_v1_device *qsmmu;
-+
-+	match = of_match_node(qsmmu_v1_of_match, smmu->dev->of_node);
-+	if (!match)
-+		return ERR_PTR(-ENODEV);
-+
-+	qsmmu = devm_krealloc(smmu->dev, smmu, sizeof(*qsmmu),
-+			      GFP_KERNEL | __GFP_ZERO);
-+	if (!qsmmu)
-+		return ERR_PTR(-ENOMEM);
-+
-+	qsmmu->smmu.impl = &qsmmu_v1_impl;
-+	qsmmu->data = match->data;
-+
-+	return &qsmmu->smmu;
-+}
-diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
-index b9d0cbb94b63..fb97594acb37 100644
---- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
-+++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
-@@ -38,6 +38,8 @@
- #define ARM_SMMU_sCR0_GFRE		BIT(1)
- #define ARM_SMMU_sCR0_CLIENTPD		BIT(0)
- 
-+#define ARM_SMMU_GR0_sCR2		0x8
-+
- /* Auxiliary Configuration register */
- #define ARM_SMMU_GR0_sACR		0x10
- 
-@@ -542,6 +544,7 @@ static inline void arm_smmu_writeq(struct arm_smmu_device *smmu, int page,
- struct arm_smmu_device *arm_smmu_impl_init(struct arm_smmu_device *smmu);
- struct arm_smmu_device *nvidia_smmu_impl_init(struct arm_smmu_device *smmu);
- struct arm_smmu_device *qcom_smmu_impl_init(struct arm_smmu_device *smmu);
-+struct arm_smmu_device *qcom_smmu_v1_impl_init(struct arm_smmu_device *smmu);
- 
- int __init arm_smmu_impl_module_init(void);
- void __exit arm_smmu_impl_module_exit(void);
++		/* The bootloaders leave Oxili GX on; the GPU needs it cycled once */
++		if (!mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxilicx_gdsc))
++			mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxili_gdsc);
+ 	} else {
+ 		msm8226_clock_override();
+ 	}
 
 -- 
 2.47.3
