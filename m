@@ -1,121 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097684;
-	b=U6BjdhpkTHmWvn0He+xFVvNhodvtBP2Ah23pZHM7DdxMiUcKye6CDiJOGz2W/a5uBA21
-	 DR2LuUxDv6jTIU50M4qrHWhBSubxPgzobUG3TMIxb6xvdBPfFVdYGLzFpHsGrpnGsO9wU
-	 P/wrjz8Ali81k9uvGyhbh43VXbP5ZzjjzPn4SixD4lRTSVb+JUGBb3bJnWrylyEkAnFl0
-	 Iqy0T4Fgm2SrGDZY3q8bH0MRWXWoaGFLCpEjdVNhJjjXeVZVlvOxhFDAG4r7Bhfocbhyb
-	 /8bZ+YpNkw4w3/wS8ypJY7sPGRk8O9fhubzGVM/5+hfiuyHm1NYQnBBJq6/giuPLhYw==
+	t=1798097976;
+	b=gsEWqKubit6AAXmQHGHf9VXiRyD7hMYarMqVuF91DbJgcvFTH5z7lJJZpcSxEqXHT/DF
+	 u9Z2ZWUentQ8FW4HWrDvJrWzWGaTl+uM17ewWxpJugVOOWIz11Hwi42SU48OjnwBk1wX4
+	 W/M9LmoDi8yPtOSZH3eP9mp0O9j1OdRg+nWwUNdeJqAwSBuvX0Yy2Jo/I4kSb5FPNfoGK
+	 OkgjD7p6YHduy2gmer7eV3PHLMW0LIKW402gx6CQ+1770RsijUKwV/dy92gFijR0bmLYW
+	 TLuSvY2PFkSEWSIiN+TUBybodlITTfGeXUDhdgF5YacmX5oiFQ32IEYUjnPkmsndfWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+pkQ5AfF/fP3fYkAFe6JLe4BdL13159U/qLhThBMMCE=;
-	b=KRulE6GvWcAvE2aLkky0VJC577fnlZvjEjD+JM2rRH6y3exEV4u7+fh3sdOwqCVtWKXN
-	 v7oPUBKeTRAVjJk+NiABAfU8+qI84uZRK3Z+RkBer26AEXOtkXIYZeF2yJWd79TN/m7fS
-	 EE6KVJlNbijo8/u4/it574mKMZVBgnOCwZPi/uMMMMzVgchZhJ4QQo2exx8i+CqHv1gBd
-	 8jL3ujE8XwredcyvOngnatO5hQzf6outcwN6PytZhp4U+FpJNOlGISWVkk6X7jrA6lYZ+
-	 rRwNUtnizZkOAbEa48MNZFZbMY241y+Ri6QpXrm9XqARjkwDb/ICRjDx+XeIQSJjkmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097976;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=n+nwUx68b/8IdHxv1fL5lbj8dbgtyv4WD+9Iqb/1C7E=;
+	b=KiABuYjXahhRCPS9w4zPPu83r56yVpv7hJk0rsOtUxOA1p662mqxR89Onlvz0DeL06Ku
+	 v1SwcSsyYLHx6iuH0jg1oWQNad8dFKyI2+6MkE/ofY4afDfK/ypdaAqxLe5+KpOvwi9ek
+	 k5Q5Z0KoIH+6nOA7jfC43RqpW3f++pxwaJPOnYV66lt1CaOZX5iJ4aQghMWjYP5MyDvdh
+	 5o10om6vcEN+bkU6cw8SP4P2nDM6siWQFySof+7aJHADo1EE/apdGN1CMkIv8Oe8Vp9aQ
+	 wkSTjcKiZaZsepFYqDTcGM1EZM6FDZnwKomklmKE3SSsViEUOErsM9c2OAq9k2ravyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMY8xOhQ;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKM1YqY6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6A3606A320
-	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 07:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA6A3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EE1606A31A;
+	Thu, 24 Dec 2026 07:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMY8xOhQ
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38af265f23cso5176670eec.1
-        for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 23:34:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798097683; x=1798702483; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+pkQ5AfF/fP3fYkAFe6JLe4BdL13159U/qLhThBMMCE=;
-        b=DMY8xOhQY1AnztBtLBzU4t92Jit2qSnNBCMPsmRxB3qjiYuK6wKdtICIxu0GmAkTlu
-         +YZmAbbTOtDWHTULe8wwF/TjZJ3tukzQSRc1YhuQACYPbWiDIzgloikK2IJmaZABhSvt
-         ih2ppGzUg2FVBm8+mXOc7f6cBUXu/LGV8PTxjApoeJdOlXjfUr7Kt4p2F8utdE+KxIjF
-         HqNX/q6HMx/Igh4AVRew+6FnpBvUK/oVpplzWtKwlE3OaFch/ezVS/ILXtcFI1Rw1q7f
-         EP54BqhIv1id9DbB69My3eO4fShow2Wb79CQErajcZYzh97NDObhvQT89Fpg5H5YN+Bk
-         NwAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097683; x=1798702483;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+pkQ5AfF/fP3fYkAFe6JLe4BdL13159U/qLhThBMMCE=;
-        b=V311gzw6vV6mnOMIOxy6595zd2LWpkcQ42rQJshGz/P8yKGdOmI9I6R4Fwrw6iZbCt
-         i9sT1NJBgEi92RnGYtNwB7aYNQGKQuauWUP7G+IQs88QHlH4lriU8AEgseBWDZktuVcg
-         rvpCFoFeKEVfT3GGjhmRc+xlsjll+MOEOkaO/Rueo7NMJVGriUhNdjdXDKZaJGahcEwO
-         llSi+CQXqrFWOAaPGsmevGzUPzRaC7nmZbL9xohVK0ov5h2k8zsdaIPbD8ycA2XDhPDp
-         ODeuMvyU9Sgq7VQ8ZBZiI6MfHYaFNdEFIBLbC5Zx31Fiz62/81tNff7+GecndOSBwd0G
-         eWpg==
-X-Forwarded-Encrypted: i=1; AL+hErGosuEumoCb9YUKd8S5QJtU7ms/MRtew8fI/A6Mj4Hq6hwPso1qidZBUsQkLZwatkJF3zkK7Mx5QGc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHH7Zmb8VQuXSDxMOUU47JPOAAavSj8TYFoCHzZpMf1v8jAw78M
-	yq3ex9+nMglLgfOCEFl9DomFr8Nj3wVCFcNyK2MFWEJcYAsHkA6c0fwX
-X-Gm-Gg: AZFdTZe999eer/iOTMsLARcQcBwxEWgDma/BKL66j2ilvW6vAJKJFoKBixCGEIcsEJn
-	tIFfskyiSxY+04HkkGP3nvEdSz7sovXqjvfDAItrKt/YyGp40DtNZ27YEPHVxRLcCTjNZFsmTUb
-	ozVAG+Hx3ZqSjyqaQxzzZ/Hg6YvdfaLagBa1uL6Q6El62dhDy5J5cvl/QcgfX7+fTnX36T1+R/P
-	k6SL6xQwCV472q0kD4fKt3vqs8G/9mmtlmBdtUgVVexhXiZ9I+G2LvJhxJMTvX9Oooka/CxVsEb
-	iw93yPJrZd5bzBN6Hydo57rqyc3qJNnnKIuqMXyqJMKbAKyLUs8aTSf1bDwrUKB4vT3zlDu9FuM
-	oVF+DA8dFg3HVFed7COR73tC6SbY/PujqEikR5+i390Tv7GfcDd9j22Vrtm63HOvlgGwa4YOHAt
-	9tqcCVFxfV/QFI/9LZH9DHmFKUxlmF835yL4H8/vQflteD9+MQg1TsT4C7LYchL9QpDVW3uFbOU
-	nQv0npdvSHR5oXdi+KqYVMmie7H18v/1Vs5T0Ad1O80LntPHdaVk/89JQoZeYXrLPledBIHsud5
-	i3p5icNSQVCoEtLzi3+kXdePZkuMTJo70Dz9WeCXUoKn0DtqdLNuswNZLMCM75arGJZs5MyeTMI
-	wox5HkWjn2HWVTT4t1/KnKCcHdTYg1+NF04rsywaaRblpiG4vbATvFDEelYcefrw35TxuMUYvaG
-	YkSs9itxXs15M=
-X-Received: by 2002:a05:7300:dc05:b0:38a:45de:f6d5 with SMTP id 5a478bee46e88-38b182d2085mr10542063eec.7.1798097682859;
-        Wed, 23 Dec 2026 23:34:42 -0800 (PST)
-Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f24c:77d3:9d5d:77e7])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm1348958eec.27.2026.12.23.23.34.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 23:34:42 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Ho Jie Feng <hjf3108@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH 7/7] ARM: dts: broadcom: bcm47622: Add PMC
-Date: Thu, 24 Dec 2026 15:32:59 +0800
-Message-ID: <20261224073316.285601-8-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224073316.285601-1-hjf3108@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKM1YqY6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B195C1F000D9;
+	Thu, 24 Dec 2026 07:39:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798097976;
+	bh=n+nwUx68b/8IdHxv1fL5lbj8dbgtyv4WD+9Iqb/1C7E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CKM1YqY6KiaSQunH3zvku4XkETZf6C3QGOGNFj6lnDthNaOAusDVt/tY2yxttqaTJ
+	 Muz0D7mO/ZfE7/eapyiip20XBzPHq1s/wOjrVSBW9FW5csaO8TBsbz7cbvk+Wz76w1
+	 8akwBMmPSkDw4QeWGqBaG4lgL6aEFMiU/kL1bWZNruP5h9xGIkJK/H0D0w04O5rgAi
+	 jpBRQqKmKKRFTRpimHuU6cw8PMv5d76/HryHFYBOxOAGQjMu2e3PsCkTcyH+XYRY/f
+	 ChNbWWfCk8ls5NXpATD1LGit3CundF60+gXhTSVuIEcCeOzW6TTpzHsDaH3RWZC+JQ
+	 /ZnQcNUevmo7Q==
+Message-ID: <sashiko-outbox-287014@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/7] mfd: bcmbca-pmb: Add BCM47622 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ho Jie Feng" <hjf3108@gmail.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261224073316.285601-3-hjf3108@gmail.com>
 References: <20261224073316.285601-1-hjf3108@gmail.com>
+ <20261224073316.285601-3-hjf3108@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -125,90 +60,61 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 07:39:35 +0000
 
-The BCM47622 has a PMC3 complex with the Power Management Bus.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: bcmbca-pmb: avoid passing mfd_cell arrays via
+  of_device_id.data
+--
 
-Add it with its own specific data.
+commit 064547781111ba042cc6499182546cc731971126
+Author: Ho Jie Feng <hjf3108@gmail.com>
 
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
----
- arch/arm/boot/dts/broadcom/bcm47622.dtsi | 46 ++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
+mfd: bcmbca-pmb: Add BCM47622 support
 
-diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-index 485863f9c420..91e06d9ac6e2 100644
---- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-+++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-@@ -3,8 +3,10 @@
-  * Copyright 2022 Broadcom Ltd.
-  */
- 
-+#include <dt-bindings/clock/brcm,bcm47622-pmb.h>
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/reset/brcm,bcm47622-pmb.h>
- 
- / {
- 	compatible = "brcm,bcm47622", "brcm,bcmbca";
-@@ -95,6 +97,13 @@ hsspi_pll: hsspi-pll {
- 			#clock-cells = <0>;
- 			clock-frequency = <200000000>;
- 		};
-+
-+		/* Crystal on the board */
-+		refclk: clock-ref {
-+			compatible = "fixed-clock";
-+			#clock-cells = <0>;
-+			clock-frequency = <50000000>;
-+		};
- 	};
- 
- 	psci {
-@@ -120,6 +129,43 @@ gic: interrupt-controller@1000 {
- 		};
- 	};
- 
-+	/* PMC3 complex; the Power Management Bus is in Procmon */
-+	system-controller@80300000 {
-+		compatible = "brcm,bcm47622-pmc", "simple-mfd";
-+		ranges = <0x0 0x80300000 0x21000>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		bus@20100 {
-+			compatible = "brcm,bcm47622-pmb";
-+			reg = <0x20100 0x200>;
-+
-+			pmb_clk: clock-controller {
-+				compatible = "brcm,bcm47622-pmb-clock";
-+				clocks = <&refclk>;
-+				clock-names = "ref";
-+				#clock-cells = <1>;
-+			};
-+
-+			pvtmon: hwmon {
-+				compatible = "brcm,bcm47622-pmb-pvtmon";
-+				clocks = <&pmb_clk BCM47622_CLK_PVTMON>;
-+				resets = <&pmb_reset BCM47622_RESET_PVTMON>;
-+				#thermal-sensor-cells = <0>;
-+			};
-+
-+			pmb_power: power-controller {
-+				compatible = "brcm,bcm47622-pmb-power";
-+				#power-domain-cells = <1>;
-+			};
-+
-+			pmb_reset: reset-controller {
-+				compatible = "brcm,bcm47622-pmb-reset";
-+				#reset-cells = <1>;
-+			};
-+		};
-+	};
-+
- 	bus@ff800000 {
- 		compatible = "simple-bus";
- 		#address-cells = <1>;
--- 
-2.53.0
+This commit adds BCM47622 support to the BCMBCA PMC3 PMB MFD driver by
+moving the MFD cell arrays into match data structures and adding a
+brcm,bcm47622-pmb match entry.
 
+> diff --git a/drivers/mfd/bcmbca_pmc3_pmb.c b/drivers/mfd/bcmbca_pmc3_pmb.c
+> index c49bf3de8d481..f25b6b8bfc2d8 100644
+> --- a/drivers/mfd/bcmbca_pmc3_pmb.c
+> +++ b/drivers/mfd/bcmbca_pmc3_pmb.c
+
+[ ... ]
+
+> +struct bcmbca_pmb_data {
+> +	const struct mfd_cell *cells;
+> +	unsigned int num_cells;
+> +};
+> +
+> +static const struct bcmbca_pmb_data bcm6846_pmb_data =3D {
+> +	.cells =3D bcm6846_pmb_cells,
+> +	.num_cells =3D ARRAY_SIZE(bcm6846_pmb_cells),
+> +};
+> +
+> +static const struct bcmbca_pmb_data bcm47622_pmb_data =3D {
+> +	.cells =3D bcm47622_pmb_cells,
+> +	.num_cells =3D ARRAY_SIZE(bcm47622_pmb_cells),
+> +};
+
+[ ... ]
+
+>  static const struct of_device_id bcmbca_pmb_match[] =3D {
+> -	{ .compatible =3D "brcm,bcm6846-pmb" },
+> +	{ .compatible =3D "brcm,bcm47622-pmb", .data =3D &bcm47622_pmb_data },
+> +	{ .compatible =3D "brcm,bcm6846-pmb", .data =3D &bcm6846_pmb_data },
+>  	{ }
+>  };
+
+[Severity: Low]
+In new MFD code, child platform data such as mfd_cell arrays is preferred
+not to be passed through of_device_id.data.  Should bcmbca_pmb_match[]
+instead store a chip ID enum or integer in .data and select
+bcm6846_pmb_cells or bcm47622_pmb_cells via a switch statement in
+bcmbca_pmb_probe()?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224073316.2856=
+01-1-hjf3108@gmail.com?part=3D2
