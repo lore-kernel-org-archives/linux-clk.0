@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097976;
-	b=gsEWqKubit6AAXmQHGHf9VXiRyD7hMYarMqVuF91DbJgcvFTH5z7lJJZpcSxEqXHT/DF
-	 u9Z2ZWUentQ8FW4HWrDvJrWzWGaTl+uM17ewWxpJugVOOWIz11Hwi42SU48OjnwBk1wX4
-	 W/M9LmoDi8yPtOSZH3eP9mp0O9j1OdRg+nWwUNdeJqAwSBuvX0Yy2Jo/I4kSb5FPNfoGK
-	 OkgjD7p6YHduy2gmer7eV3PHLMW0LIKW402gx6CQ+1770RsijUKwV/dy92gFijR0bmLYW
-	 TLuSvY2PFkSEWSIiN+TUBybodlITTfGeXUDhdgF5YacmX5oiFQ32IEYUjnPkmsndfWg==
+	t=1798101750;
+	b=erxWCyKRhxoYB2ZgGUdHKahr/gZ9UbRJNgAr4LRNv2OP0EGQZJEztYQPaOgSG0bfvBPS
+	 O1nkS6YxOCb1ya49D9a/+SFsuDhrMGBJMVkwfcsPdlRo+jQF2snSIQAoEfbthz5vdwlZ3
+	 FGRqwfFXIQchsT9G8nft9aaRO0Bf+0dOr6t7liKMKEiHK5//cPu5e8Ftr1juKZS/J0wUG
+	 KmAQ5NX3dUKJYcOPl/Gb04We0QT3afTlhF9av+O2T+9X6FF+kfw4bEP1IRXSoizBjaOnQ
+	 dq54+nR8ELBBs9fjGgZc8dDNjWfP1vStgB7DR0ujGxCe8L43pBUnbYLGyX149cg9SDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097976;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=n+nwUx68b/8IdHxv1fL5lbj8dbgtyv4WD+9Iqb/1C7E=;
-	b=KiABuYjXahhRCPS9w4zPPu83r56yVpv7hJk0rsOtUxOA1p662mqxR89Onlvz0DeL06Ku
-	 v1SwcSsyYLHx6iuH0jg1oWQNad8dFKyI2+6MkE/ofY4afDfK/ypdaAqxLe5+KpOvwi9ek
-	 k5Q5Z0KoIH+6nOA7jfC43RqpW3f++pxwaJPOnYV66lt1CaOZX5iJ4aQghMWjYP5MyDvdh
-	 5o10om6vcEN+bkU6cw8SP4P2nDM6siWQFySof+7aJHADo1EE/apdGN1CMkIv8Oe8Vp9aQ
-	 wkSTjcKiZaZsepFYqDTcGM1EZM6FDZnwKomklmKE3SSsViEUOErsM9c2OAq9k2ravyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101750;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kkNCjgWBYXBcukK0ZZAo/eYiEfoqz/w9EZ6BgaZF4P4=;
+	b=HURGD2+RSNMaK8UKPU6CS/eew92+2gVeRjSW83tPnFjLYxDl9Ew4MgyumWLxoQAadV2y
+	 Rd9XHT6WstB6JvfPuTEBgFWYRflNKRW20e4iSS70Rpimkyr63hte9jI9IOo9a/h+LKprP
+	 sYeEt6wHDR5l5iQ+h3m7ZA22gYRBqvWIkMgkRRE9gisIs3mgkpMrJrTTdrPbLzMVDKVfr
+	 upZCcErMRRx52/7QYqJkkT9bBsCVq97eWC2a72JiQ/YZ766bKqbAxMGoQxiazoWYvpaH6
+	 Cn2j1fjGc/oXpZiByt9v0nXh8W9kMWH+sneDtLi/XZea15jn4QlS74hQc/xDgGCCk/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKM1YqY6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jv+UFYTz;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EE1606A31A;
-	Thu, 24 Dec 2026 07:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860F4606A31A
+	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 08:42:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 860F4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKM1YqY6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B195C1F000D9;
-	Thu, 24 Dec 2026 07:39:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798097976;
-	bh=n+nwUx68b/8IdHxv1fL5lbj8dbgtyv4WD+9Iqb/1C7E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CKM1YqY6KiaSQunH3zvku4XkETZf6C3QGOGNFj6lnDthNaOAusDVt/tY2yxttqaTJ
-	 Muz0D7mO/ZfE7/eapyiip20XBzPHq1s/wOjrVSBW9FW5csaO8TBsbz7cbvk+Wz76w1
-	 8akwBMmPSkDw4QeWGqBaG4lgL6aEFMiU/kL1bWZNruP5h9xGIkJK/H0D0w04O5rgAi
-	 jpBRQqKmKKRFTRpimHuU6cw8PMv5d76/HryHFYBOxOAGQjMu2e3PsCkTcyH+XYRY/f
-	 ChNbWWfCk8ls5NXpATD1LGit3CundF60+gXhTSVuIEcCeOzW6TTpzHsDaH3RWZC+JQ
-	 /ZnQcNUevmo7Q==
-Message-ID: <sashiko-outbox-287014@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] mfd: bcmbca-pmb: Add BCM47622 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ho Jie Feng" <hjf3108@gmail.com>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261224073316.285601-3-hjf3108@gmail.com>
-References: <20261224073316.285601-1-hjf3108@gmail.com>
- <20261224073316.285601-3-hjf3108@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jv+UFYTz
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efa7b71a17so2176297f8f.2
+        for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 00:42:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798101749; x=1798706549; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kkNCjgWBYXBcukK0ZZAo/eYiEfoqz/w9EZ6BgaZF4P4=;
+        b=jv+UFYTzq40ZoLgTPLszJSVTwZPuCswq46tSMqvd180xixi7J5cFdOLYAmZsMYZKaJ
+         /EFIVa2fCQkh2pZx3KfiSyeLJry73TlFy0cSz8KeCnCk3UvKF+/OWGGszLaaFbgihXyd
+         Sm4/JFB87Ix1h8qz0sCmgPVZaWnf2QCMP4709Hzw+Oq00CRRACzVnllvBpnqt81lkhCG
+         5j5GFbrc8q5v6lDP3B3SekDqKPb5kVq8GCxun2Lr1gyFX1Y9CSUghOaZ6W0eFLhqGcz7
+         H1JZ+Ie8h1pkqz8KzNOwYWdBRHlFbOQgN9mVovyPN1Jb6QVVvwUXJIVmVGXwuiCxY03Q
+         mbMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798101749; x=1798706549;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kkNCjgWBYXBcukK0ZZAo/eYiEfoqz/w9EZ6BgaZF4P4=;
+        b=F4yScoUm1msEt340TJnBKz+AG83dwB6jHaxr5PciSt5jpjME/c4QtRBea+ROAA7kyQ
+         r3HvrTuXptNyCQwDjeD0vIvj75XJj5mx/K2B80BB6lX1EyDWJ7PR/i8cZUtI3yA313gn
+         zES6kMnU99BQfngjs1e4e043d7aeS8GAXG4RIYrp1Lgju7eq/ijbYM1hwA7Ov6mClTgF
+         M9dHtwuQQ7I04thIM5rGOo3HaFpCa6bJONS58j85NCDYIY9TchGHkOeMTxLokRBeoYWv
+         r6RLI1jP7c7KcnterCZfpIQZ6++nch19ZIddRFPdYW1xaR8MHtD7P/7CBsLhXKWQh6N2
+         R51A==
+X-Forwarded-Encrypted: i=1; AL+hErHV2ntT2djQdiHjpaANOuG3N7FWnHqI6djwoqv0NyJAmOPeSAtFbQIT0YC1xP+XwpHth50gugQHb4k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw1hCA1wsrdslS8IWkXFTpuENRHbgqNtsfAWtnMje0veJS5aBD
+	7/aDNhVKWqoNcRFFftvV2Nn53h4uns5q9fuKA0cI5+hG5H+6ePOsJQej
+X-Gm-Gg: AZFdTZcajrfq2Rj/UB+jqZtDaTUj130taGGDWdM6218hL573Fgezfj6PaDx2sh1TId2
+	Rhsz2RRsiUzAsAANMg26IYOTfM75enl3zWqV4V77b6AJbDSTsPr2ZZrCGs4/tEX4ehwTyRPwKc/
+	xA3LRjyOsr+ZqwDaNRnu8qwOzljTgz8tQkOl43G4gL5/2a8/TCKzdYPpbvdPjQnYq2My4t5jG3M
+	8i9LvBrmqXD11X5k24WjebVTfjZHCwaMDZqKd9Xjy4N2H88DHkJq2dA/r17VZssVQBISp24SiO6
+	OU6IwLKNfyyF77K6Se6H81HKvhnKO7lCqUvu4/KUxL+VOdkABb2ec35O2AYNvhJ23YPGnEpV65G
+	j01P6rVrxNiFd7KhnXsuSg8hR8a39nMp0MHkI/5WO60e5JFdxnR64Jd5QuYilLO1PBH43yVbx0X
+	okbUQt6ppejf9R2G0GspjwEwMQ8gHQl1WYrrzfwl2WQIEPORx458vqp65DvajACYveZXV2akhiE
+	BLaEFbyORudTpTx5KCMWS3SPkR5Ylm2PnxraTmuNshdLlxhzAGcOzFy2p+ySR0OSsm1B065p8Ce
+	O3Gozu8xFpXXuwZYlwIYoJuiDu7mnz9gtMjd+RG7y8SDy+7GcFkEkjUSHSQldWLcO+Na0NLEViU
+	gQ2nnAdVlGBuxO1CY4MI=
+X-Received: by 2002:a05:6000:4559:b0:4f1:4919:da4b with SMTP id ffacd0b85a97d-4f14919dc86mr4861003f8f.16.1798101749039;
+        Thu, 24 Dec 2026 00:42:29 -0800 (PST)
+Received: from arthur-elite (248.239.19.93.rev.sfr.net. [93.19.239.248])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef56b43259sm34457592f8f.30.2026.12.24.00.42.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:42:28 -0800 (PST)
+From: =?UTF-8?q?Arthur=20Woimb=C3=A9e?= <arthur.woimbee@gmail.com>
+To: Vladimir Zapolskiy <vz@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] arm64: dts: qcom: sm8350: Add camera clock controller
+Date: Thu, 24 Dec 2026 09:41:28 +0100
+Message-ID: <20261224084128.205-1-arthur.woimbee@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261107173621.3538964-5-vz@kernel.org>
+References: <20261107173621.3538964-5-vz@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,61 +106,13 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 07:39:35 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mfd: bcmbca-pmb: avoid passing mfd_cell arrays via
-  of_device_id.data
---
+On Sat, Nov 07, 2026 at 07:36:21PM +0200, Vladimir Zapolskiy wrote:
+> Add the camera clock controller device tree node to SM8350 SoC dtsi.
 
-commit 064547781111ba042cc6499182546cc731971126
-Author: Ho Jie Feng <hjf3108@gmail.com>
+Tested on a Xiaomi Mi 11i on top of next-20261215, capturing from an
+IMX355 sensor through CCI, CSIPHY and CAMSS.
 
-mfd: bcmbca-pmb: Add BCM47622 support
-
-This commit adds BCM47622 support to the BCMBCA PMC3 PMB MFD driver by
-moving the MFD cell arrays into match data structures and adding a
-brcm,bcm47622-pmb match entry.
-
-> diff --git a/drivers/mfd/bcmbca_pmc3_pmb.c b/drivers/mfd/bcmbca_pmc3_pmb.c
-> index c49bf3de8d481..f25b6b8bfc2d8 100644
-> --- a/drivers/mfd/bcmbca_pmc3_pmb.c
-> +++ b/drivers/mfd/bcmbca_pmc3_pmb.c
-
-[ ... ]
-
-> +struct bcmbca_pmb_data {
-> +	const struct mfd_cell *cells;
-> +	unsigned int num_cells;
-> +};
-> +
-> +static const struct bcmbca_pmb_data bcm6846_pmb_data =3D {
-> +	.cells =3D bcm6846_pmb_cells,
-> +	.num_cells =3D ARRAY_SIZE(bcm6846_pmb_cells),
-> +};
-> +
-> +static const struct bcmbca_pmb_data bcm47622_pmb_data =3D {
-> +	.cells =3D bcm47622_pmb_cells,
-> +	.num_cells =3D ARRAY_SIZE(bcm47622_pmb_cells),
-> +};
-
-[ ... ]
-
->  static const struct of_device_id bcmbca_pmb_match[] =3D {
-> -	{ .compatible =3D "brcm,bcm6846-pmb" },
-> +	{ .compatible =3D "brcm,bcm47622-pmb", .data =3D &bcm47622_pmb_data },
-> +	{ .compatible =3D "brcm,bcm6846-pmb", .data =3D &bcm6846_pmb_data },
->  	{ }
->  };
-
-[Severity: Low]
-In new MFD code, child platform data such as mfd_cell arrays is preferred
-not to be passed through of_device_id.data.  Should bcmbca_pmb_match[]
-instead store a chip ID enum or integer in .data and select
-bcm6846_pmb_cells or bcm47622_pmb_cells via a switch statement in
-bcmbca_pmb_probe()?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224073316.2856=
-01-1-hjf3108@gmail.com?part=3D2
+Tested-by: Arthur Woimbée <arthur.woimbee@gmail.com> # Xiaomi Mi 11i
