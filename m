@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108960;
-	b=L6TB1B7t8X9v9gAEIiV5p1qQzLI8NQe0RW9ihZsATQzsvuEq2PNIxea/tzkeGqk6C+s+
-	 qhjWUD+JxnkmiwzmWe+bh8Fg1kzJG5lTTrz9oKUThbDj3ugRtWslv1pIrTK5sA644yXQU
-	 dcIpjOqAwY0QxebmnF/GhKhHZ+suLO26VgTacBvJoFAdYpatp1Kq0bNYzLGAu7OwyNQu5
-	 4HXVSm25M38Vz8/3FpllSVAy+nEfBg1kAHXBqg7kH8FnlUQ3VyPymybKlALMF3UIQqM1L
-	 GaK+LGxfuK/aHwNICN0WxRPkdsJXbUHN7sjEuzwRAC5huq+Yk7N/dJr/pL4zJ8rpQfQ==
+	t=1798118228;
+	b=PME1L5O4TLp1zsuk01jbDqn/MvY1eOuAG4oLQtMsGx5MgP3qlvXBiRTnN2E5j1+Wn58D
+	 0T0Z6TOXxMGyf4olgl/26Zw/trAziJMdB+VglcusgfWMr+v83ICWz6qNeUFsyZNPz3rdQ
+	 6T6QAcCQGVaHgPPCB+cvgg0FqDBzFsFlxeF6MuMDoor5xHDuyXt8Zh7pUYcp354mhtAOj
+	 /9+JMuTBiYiGnZi5BkosH++tnOwQzdxmRMmQ2hno7Ccwsx6JG+dR2aaTqDbgP36OJzXrO
+	 37GelO+mtg9riA+sXqRvIwy3a64lYYnwUi3ycBS65IXCAPzam9RUBjWQzUfG2pXWwAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108960;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pzJB5wVoyW+8nXGm0BsF166hs9HkN9BStgbTJKum7w8=;
-	b=XLjjwv/CER2giBL2VNl5nS2V40jx/X3K9pAduZn2CdwWLTErazB/iQsrN2yeVyNjHcyF
-	 8U4WP6G7tjmz2bbZLMhF2/IDz8r8SGCasXT5ktwfGH2ftBcz1HVktxmKsFKf9Rbh8tvhu
-	 5+luUmbXUmr2F1ObzBVfDjflPA4bUx7/z8Kn0xt13AEiK8PANvv0HDoO8BX0vP1MMkPKB
-	 74+X6EUGPrss6T0Q2rOIUEpQKfPBtde1UYleV0PPJom5m6hrU6eN4TM4sJ9DGWl/bLmX7
-	 jIAhnx9KaDF7qVy3NHm9NX0rGPNgSP1SxXgeYWchvtvUDR8Vc40paq+BI6JotB+ovhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118228;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=fKtJ9wcD3EuR/viX+jfB5xGOpmt0YI205nPgAomelRo=;
+	b=RRD1ePORO+3P0l76TMcVK81bjG2dO1qErhTFgnlOX3aeTI/gaXwN4dfuOIgLsD44y3UV
+	 qO0TCwGJstVSGXPebzrcg3TBGWQ51e1NU39HhrOTkyjEdrevNx3W5grtsjs+aVtxR/IU7
+	 JfsIlcxhgkP3R8/AT0CO9sp3e8q29suxNfrktuG675DKl7x96OkDSmV1EQVO14npp4OGU
+	 rAVzoVHCqnNPZ/WmTBu7ptulNOk6/KBBJRxnhMRWpOngagwlcvxhEPcPlx4eySYAMfeW3
+	 2oPtBTAGFqonFsquk7lfrwNgsflXwP1S/coDYEi12MTpm3/p8n/2pKgL7d2JHID81rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDwgTgyp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEWZey7M;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BCA606A31A;
-	Thu, 24 Dec 2026 10:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43117606A321
+	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 13:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43117606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDwgTgyp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394CE1F000D9;
-	Thu, 24 Dec 2026 10:42:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798108960;
-	bh=pzJB5wVoyW+8nXGm0BsF166hs9HkN9BStgbTJKum7w8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YDwgTgypXxAxl45RVORDDkU+n1Tm2GJKx/T7Bk02S0M/0ou0Judq0hymHtgAH6v5R
-	 6xKJHLlzOkEU8xXHf9LhMwUZQLTEDyouxeaDzC60yHKtFLFvHvIvRKQ6FgsT9w1UNX
-	 gFG70DAQTb5eMz+1eIlrezgafO9hr7N8on/jV5tFImX8dXc+WHoaOCjMs3ROseDCKm
-	 3fQdUqexnK1l4Lriu+MY/S2WWQr7CYkVo3g/0OSGtCKb5p9szD4PGFMm3gkGwyczyZ
-	 cNG5DhZwa4HzDaU/9eepdePZQIhKw6bV/KuUShoWzH4DsPlwP3g4Opwnbr76r/Nb1g
-	 w5QwZ+B3jNxBA==
-Date: Thu, 24 Dec 2026 11:42:36 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Jacky Chou <jacky_chou@aspeedtech.com>, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
-Message-ID: <20261224-memorable-numbat-of-drama-f90683@quoll>
-References: <20261222205600.1-1-william@wkennington.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEWZey7M
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c56b64846dbso527112666b.1
+        for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 05:17:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798118226; x=1798723026; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fKtJ9wcD3EuR/viX+jfB5xGOpmt0YI205nPgAomelRo=;
+        b=oEWZey7MpQxSqTbjSSTve9cObh5bxeHWSoJwDm3+kNNFBTil+k+IB4LipKuQNzyFvR
+         4LKmTOvdFqyQzc9tYhHT9XZjAbjAE43mMSAPyGPAdO8bxOa5bXvau7PnIe6SnAiVe3Dv
+         8Fw0gdHOVnXg6GW9/gxWORBxUKKI2mixb5UWFtSqre7PFhOwMQf0HIj69c13RVCvibIL
+         iPOabQ4oImF8YpjkKuB+yOi2JrNSFzd0gs9yzqezjhea/dULG+BFhKXUGMwbtkIkFA4h
+         ZTJ5GhO0Yl+H/cBJLqz9BKNdyhUSmJ5l5H9wpLXq7hG9r6VmjagEFO4GnZP531EF8ysL
+         miUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798118226; x=1798723026;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=fKtJ9wcD3EuR/viX+jfB5xGOpmt0YI205nPgAomelRo=;
+        b=Hxvi3DT6Sv/R14U4p3ChmQQ7aMW9FWIENAybrQkr86px+zJ21yS4XHXGbu8yLOJcfY
+         vaC6o+nYRchkvrQiSMGh0XyRfyPu1tSlCtreA6thLq4Lmc45RRfnwq6Baeum0m366wS3
+         rTgLS+snFf9Oi4WiTB3qJnpbYNVc3SdRcLHeBiBnLorpFrd/pYGN0zeMdn2iMGMh8pVC
+         zdQ5iceMx88yMs6Sa13ss0JO0lO5VN20p2Dz9hzrgGCD+bcioHYEPdlgqqUO+JoobD9U
+         4pl4I/x1fb5/OXdJiB+gG8oQGtrul+WWixsLvoDaQ+9GB/lxwZ6YMYrWjhlBy8VaJT58
+         nHfQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbuAUsj8HWfD5HImA1xxN2Tf2a8IFJfdADuAuVkoMx/NhWEwMcZ5EVcUWGCSGN832+tQp7dAmZPO4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiA/Z9LTO3gFMlTIKyxCL1bwPekayUHdpEihy+FwqCKY8KFGdr
+	RMvpaxAfOmxDbacBSZvllUyoxoQ4+w6MZS1Ptl7+Ni3F5b80jspfZrGQ
+X-Gm-Gg: AZFdTZceUKyEp336vS8SYTZj+mJqDjcAKLkQcfs79s3fE4fIdAynDBzCpDBEV4GQS3K
+	GXjRrc426/6rId/ZEWfUFR7nR6N2wZrdWJLReQCJUNtSK3MjOsUdX6cvyTZtexDA518WyYyGO2q
+	Ei2Jy98hgKV4eSfgN0Dy+UosAf6IcaPB0GHAALlJXEgAyhJGuq8KiRGetq6MHivaYHKBDm7HIUv
+	kjgkwcYVOP8MI3L2FdEi2lRzN5rlRzLpi579j3vujHH+HQd0rP8TFTI6MyohVtl10nk6PvjBcR2
+	7F60N3vdteQx2lY4j2laSZvOy3xHg7UAwojo1LS04BojTsPzpqjLqp0PB3+vCwC2w7fivNkvqYy
+	Dt13O2TAa0zNuIzqSHMfx1zASKwSgJ2Kgf1M6OllD6wWtgSkYTyVtQbWDyzkYCK3V9bmkNJDs5e
+	v28pONcKXerJHhrEiWibeJXEVamAMjvOE3rTuWUyPTesgwwPUM6z91YsxrnULPQOEiFv9PyrS7O
+	QIVSikuTqkjpfmoZ8Oa8YZTu4T1s46bbuy2Mwm2FiPyxFImHKNuKIVGiFdlz69DZxgSiI5F+iw+
+	T5U4L8CoyCkjqAHXqaZ94z57mQAtv+niQqaXL43mcR3W5RTApBC4A+HYrjnyn5iBoxsgWLq989I
+	C
+X-Received: by 2002:a17:907:3e85:b0:c59:b221:e1ed with SMTP id a640c23a62f3a-c59e126d823mr690074866b.10.1798118226210;
+        Thu, 24 Dec 2026 05:17:06 -0800 (PST)
+Received: from [127.0.1.1] ([195.155.170.199])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3168sm432640166b.35.2026.12.24.05.17.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:17:05 -0800 (PST)
+From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Date: Thu, 24 Dec 2026 16:17:02 +0300
+Subject: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -62,78 +91,102 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222205600.1-1-william@wkennington.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNwRKCIBRFf6VhHQ0ghrXqP5oWgE+lVBwwRsfx3
+ wPbuGlanjf3nbMgD86AR9fDghwE443tI2THA9KN7GvApoyMGGFnyijHun1hmObe+iIn2I0aD+n
+ ESalEHGlJBYrPg4PKTJv4/viyf6sn6DHZ0qIxfrRu3sqBpt3fSKCY4gqYziueCcngVnfStCdtO
+ 5Qige014qeGRQ0R9MJVSagqyF6zrusHHxifbBUBAAA=
+X-Change-ID: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
+To: Sam Protsenko <joe.skb7@gmail.com>, 
+ Alexey Klimov <alexey.klimov@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+X-Mailer: b4 0.16.0
 
-On Wed, Dec 23, 2026 at 05:02:12AM +0000, William A. Kennington III wrote:
-> According to the AST2600 datasheet (SCU040 Reset Control Set Register #1),
-> the PCIe reset output and output-enable bit assignments are:
->   - bit 21: PCIe device PERST# output enable (active-high OE)
->   - bit 20: PCIe device PERST# output control
->   - bit 19: PCIe RC SSPRST# output enable (active-high OE)
->   - bit 18: PCIe RC SSPRST# output control
-> 
-> Commit d3d04f6c330a ("clk: Add support for AST2600 SoC") swapped the
-> output-control (*_O) and output-enable (*_OEN) bit numbers and named the
-> active-high output-enable bits *_OEN.
-> drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c already programs SCU040 bit 19
-> as the PCIERC1 output-enable bit, while
-> Documentation/devicetree/bindings/pci/aspeed,ast2600-pcie.yaml uses
-> ASPEED_RESET_PCIE_RC_O for PERST# reset control. With the swapped values,
-> any DTS referencing ASPEED_RESET_PCIE_RC_O (19) toggles the pinmux
-> output-enable bit instead of the reset output bit (18), breaking PCIe RC
-> reset on hardware.
-> 
-> Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
+gout_rtc_pclk has a consumer the kernel cannot see: the APM (ACPM)
+firmware. In the handler it runs for a coprocessor MIF/power request --
+i.e. whenever WLBT, GNSS, CP or CHUB powers up -- the APM reads the RTC
+tick counter (RTC CURTICCNT) over APB before it issues the PMU grant.
+(The APM emits no log over any channel, so this was found by tracing the
+firmware image statically, not from a device-side report.)
 
-These are not bit numbers but ABI. You need to fix your drivers.
+The s3c-rtc driver gates gout_rtc_pclk after probe. With the gate off
+that APB read never completes, the APM microcontroller stalls with no
+fault reported, and the SoC warm-resets roughly one second after any
+coprocessor power-up -- deterministically.
 
-> ASPEED_RESET_PCIE_RC_O (18), and replace the misnamed *_OEN macros with
-> active-high ASPEED_RESET_PCIE_DEV_OE (21) and ASPEED_RESET_PCIE_RC_OE
-> (19).
-> 
-> ABI impact rationale:
-> - Pre-compiled binary DTBs are unaffected because
->   drivers/clk/aspeed/clk-ast2600.c maps numeric reset IDs directly 1:1
->   to SCU040 bits without referencing these macros.
-> - No in-tree DTS or C driver currently references these four macros.
-> - External or out-of-tree DTS files rebuilding against this header that
->   referenced *_O for PERST# previously compiled the wrong hardware bit
->   (OE instead of reset output) and are fixed by the corrected numbering.
-> - The *_OEN names are intentionally removed rather than retained as
->   aliases for bits 21/19: aliasing *_OEN to flipped numeric values would
->   silently break any out-of-tree DTS that worked around the swapped 2019
->   header via *_OEN (20/18), whereas removal forces a loud compile-time
->   error so affected consumers are audited.
-> 
-> Tested on real Aspeed AST2600 hardware with PCIe root complex enabled:
-> verified live DT reset cells (18/20), PCIe RC link up, and downstream
-> NIC traffic passing with 0 errors.
-> 
-> Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
-> ---
->  include/dt-bindings/clock/ast2600-clock.h | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/include/dt-bindings/clock/ast2600-clock.h b/include/dt-bindings/clock/ast2600-clock.h
-> index f60fff261130e..262b98a5a869e 100644
-> --- a/include/dt-bindings/clock/ast2600-clock.h
-> +++ b/include/dt-bindings/clock/ast2600-clock.h
-> @@ -118,10 +118,10 @@
->  #define ASPEED_RESET_DEV_MCTP		24
->  #define ASPEED_RESET_RC_MCTP		23
->  #define ASPEED_RESET_JTAG_MASTER	22
-> -#define ASPEED_RESET_PCIE_DEV_O		21
-> -#define ASPEED_RESET_PCIE_DEV_OEN	20
-> -#define ASPEED_RESET_PCIE_RC_O		19
-> -#define ASPEED_RESET_PCIE_RC_OEN	18
-> +#define ASPEED_RESET_PCIE_DEV_OE	21
+Mark the clock CLK_IS_CRITICAL, as is already done for the APM I3C PCLK
+and the APM PMU ALIVE PCLK; holding the gate on removes the reset.
 
-And where do you update any users of this? If there are no users, that's
-not even a binding.
+Fixes: 579839a918d7 ("clk: samsung: exynos850: Implement CMU_APM domain")
+Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+---
+On Exynos850 gout_rtc_pclk has a consumer the kernel cannot see: the APM
+(ACPM) firmware reads the RTC tick counter (CURTICCNT) over APB in its
+handler for coprocessor power-up requests. Once rtc-s3c gates the clock
+that read never completes, the APM stalls, and the SoC warm-resets about
+a second later. Mark the gate CLK_IS_CRITICAL so it is never turned off.
+
+This is a single-patch resend addressing Alexey Klimov's review of v1.
+---
+Changes in v3:
+- Expand the commit message with the ACPM firmware trace Alexey Klimov
+  asked for: the APM reads RTC CURTICCNT over APB before it issues the
+  PMU grant on a coprocessor power-up, found by tracing the firmware
+  image statically (the APM emits no log). Drop the "APM watchdog"
+  attribution for the reset, which is inferred rather than measured.
+- Add a Fixes: tag for commit 579839a918d7 ("clk: samsung: exynos850:
+  Implement CMU_APM domain"), which introduced the gated gout_rtc_pclk.
+- No code change from v2.
+- Link to v2: https://patch.msgid.link/20261217-clk-exynos850-rtc-pclk-v2-1-07194bd01b80@gmail.com
+
+Changes in v2:
+- Drop the "Cortex-M" description of the APM core; I could not confirm it
+  from public documentation, so the comment and commit message now just
+  say "the APM microcontroller". No functional change.
+- Link to v1: https://patch.msgid.link/20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com
+---
+ drivers/clk/samsung/clk-exynos850.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/clk/samsung/clk-exynos850.c b/drivers/clk/samsung/clk-exynos850.c
+index ebcdde93bd4..a97098a1331 100644
+--- a/drivers/clk/samsung/clk-exynos850.c
++++ b/drivers/clk/samsung/clk-exynos850.c
+@@ -681,8 +681,16 @@ static const struct samsung_gate_clock apm_gate_clks[] __initconst = {
+ 	GATE(CLK_GOUT_CLKCMU_CHUB_BUS, "gout_clkcmu_chub_bus",
+ 	     "mout_clkcmu_chub_bus",
+ 	     CLK_CON_GAT_GATE_CLKCMU_CHUB_BUS, 21, 0, 0),
++	/*
++	 * The ACPM firmware reads the RTC tick counter (CURTICCNT) over APB in
++	 * its handler for coprocessor (WLBT/GNSS/CP/CHUB) MIF requests. rtc-s3c
++	 * gates gout_rtc_pclk after probe; with it off that APB read never
++	 * completes and the APM microcontroller stalls, resetting the SoC about
++	 * one second after any coprocessor power-up. Keep the gate on; the
++	 * firmware is a consumer the kernel cannot see.
++	 */
+ 	GATE(CLK_GOUT_RTC_PCLK, "gout_rtc_pclk", "dout_apm_bus",
+-	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, 0, 0),
++	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, CLK_IS_CRITICAL, 0),
+ 	GATE(CLK_GOUT_TOP_RTC_PCLK, "gout_top_rtc_pclk", "dout_apm_bus",
+ 	     CLK_CON_GAT_GOUT_APM_APBIF_TOP_RTC_PCLK, 21, 0, 0),
+ 	/* TODO: Should be dealt with or enabled in PMIC ACPM driver */
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
 
 Best regards,
-Krzysztof
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
 
