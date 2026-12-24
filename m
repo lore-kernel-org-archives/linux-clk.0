@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798120818;
-	b=cHwuIRdwknqNuj1Innayp/toGG08j+YRQF7sEWBRBeqwPbKFwk5FYUnc8SslEyW+J1yx
-	 HT0DcnBZD01G9xyxIp3n6mo1qW681Zh3XATrdBqmmypePWk7nQmwTV7WCVAiyqIw4bWz5
-	 o+SYDzou3T+Ywj0/vuR7z0ynKfh3MOghkvEU2+bR6dil+KX+d96iQR7lyK/7kw3ZWLcpI
-	 0HC2MsVe6/93E4paBDBANTh62odGN8Hr2hsBEYnXYJwc3az/66ik87IkL/pFy6yH8w080
-	 pEos/q3tbfBWnKZuIj7Tx+HOV3TpZL+CfbREKHWDLSUT1bJx50bs8AsNJjYZhsAXXrQ==
+	t=1798121858;
+	b=sIfaXTgq1j4aaRQ9i94HelWEz4Lx22UsxOHt14PhnaWmh8ZkUvFsugaS9k+QbQYrsfgx
+	 ktJ/Yq8+vllmiNWQ3GeBZyB0MWkraE8QeAX9bRp2LmfaCe864t76OvhdLVdJeKTmBwX1A
+	 FO5/7cc74EJKygXnwIdNeHWtmd6fg2A6BbkWW6f5J02WlVbucMNWXHyGj2dR2VwhIE+EJ
+	 bJG5QdyZaRmU/pNGlzTORjdOdcNfOVa3nNxQeLW7mkHeLgHs8f4zwmTs2GeHpu/wTb5rM
+	 r1SZg0M/G/P5fJuwS1JZxcdL9cA/ifj7BFPw+PhBX0bEqJ3R1+VRoHIqo67Lcd6cyNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121858;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
 	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=z7Pbr1vmqfsSBG190LSpgE4dlVX/j/5wwNeGuhxHP6w=;
-	b=UTIWiDbcikEdcOzhNjLWzJKcZNzFFYKfddEFCE+jycDouL6/SCXCXxfsi4CeBJI4FKuE
-	 CWaToAfNcTWgOnI9d6h+9CBxBXdTWK4LCF131J2TozcfHhihYthdZfIlK2kDQPANq3zz6
-	 vi2jPQSqqKsFW9Lmo4hZ7yjamkkz9WrB7cSV/rnDPH8GBwDaqzuK6V08yVNBpZ/BHyK4l
-	 vDSQSLOL0/NbBLopOBIwKVaZDqwtfbIZqzMnDu7ZRI8cmB+aOkzcrgwxWZXZyyjV53YBc
-	 j1Vm8As5F2yHiFErnYD0g/RhD15UfUQBFFP8uP5ymbhz4DeASFxITh4vs/m3n46+4KA==
+	bh=pKIchq/jg/TxTCjJffBhSW+n92cybcXMQJkcSAbipaA=;
+	b=ZF/uNW/V9hzYi2kOet7CxJCnxPn0oM+JlVKE9bHTlskPfveA8MQbC5rLj7U4Cv5LxtwM
+	 eyIPJq34Q46BF9C8yUoQQH+u9h7HLQA5lShZqjSyibNF70ezz36K13EOUKBDfHQnvNfjA
+	 J8KZqBQhtrSLOhdMbnTPBJwxIlF4ZjWgSfjgamld30ophTCnPfekhO8tg3AMmuVI6vfqj
+	 AeJo0IMwvjyHpDVj3J0bmIigjqgOe8+BJX5gNOrkzOsB87v5NEDOLaUPfgF+rZjwwU9xH
+	 bMHgsqrhcP7XQDCzg8VoSSzDLJ8V1LaDTafxR/U0WG96mGEYJ1/WvlVKgaJgfIDQ2CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="UG6A01//";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=t0rS821R;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69616606A31A;
-	Thu, 24 Dec 2026 14:00:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69616606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDD2606A31F
+	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 14:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FDD2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UG6A01//
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=t0rS821R
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id AB5761A1668;
-	Thu, 24 Dec 2026 14:00:15 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2812BC0D61A;
+	Thu, 24 Dec 2026 14:17:34 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7E481604ED;
-	Thu, 24 Dec 2026 14:00:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8FCC9102F1ED1;
-	Thu, 24 Dec 2026 15:00:06 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C79A2604ED;
+	Thu, 24 Dec 2026 14:17:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 47F61102F1ED1;
+	Thu, 24 Dec 2026 15:17:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798120814; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=z7Pbr1vmqfsSBG190LSpgE4dlVX/j/5wwNeGuhxHP6w=;
-	b=UG6A01//wtakrtAVkjbyeAH/5hV3BhL/7Ke2s8SA3pm/4JIutkHHsYxYSQwjwvxfJVORhs
-	Ll+mdioisoLHnOQjdSsJOlgllIUtAiZYJOK5ntciJO8RtrQkx25BFTuI3JwY6UyLpISvT+
-	dlYrLMNmWOYtyH+1nKLmyrXt4MCsYiC/6AlBK1GVp1OSrfzkzNxe12LMKlX0j8Pjor13nT
-	cC0iI/0DeRZ8vGkICaHxdQ9mx/UF69BTGNgPZSQSQdugdrxYp7uiZ77HcVlY0/2ibSGRtZ
-	5ny9pxGBBCHx3wpZvR1WcA1TNtVRZR1hSyl3IM7NldU404dxQpLOdLD8FJNlug==
+	t=1798121853; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=pKIchq/jg/TxTCjJffBhSW+n92cybcXMQJkcSAbipaA=;
+	b=t0rS821R2Ov96t/N4YpaMwatWLsq8AXr5n+Oez55CAvDI5mzcvEEKMSeSRZFhg1dzBSbF6
+	MdNKMNb1VC9XUFLD7hO0Ij+AQVjyQuv/LM6Xxsz/PWqTOgpndTT/5vya1CTdyMCZX+nUqP
+	MnqOd+um3UQQRYXHNDYDZ0lmEPpGj0f9Zt7juik2F+xwdTqp0Ehb1XLCCYGQRjYbM2hUO+
+	4ZOVwJdenA57QZkwkK5iPBL8g0djEjFFxm+bh2JVvrGjm33hlk75E6jgQm9UMyQflGjftm
+	dyDMMmz6acmVjHLBet7RtB+veZdPJri6tydJrsyDW4srb5d9fdotFuob8SSmPg==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Jerome Brunet <jbrunet@baylibre.com>
 Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
@@ -67,15 +67,14 @@ Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
  <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
   linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
   linux-doc@vger.kernel.org
-Subject: Re: [PATCH 5/9] clk: move the protection a clock carries when it is
- reparented
-In-Reply-To: <20261218-clk-ccf-range-fixups-v1-5-3c515a04a7f4@baylibre.com>
-	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:11 +0100")
+Subject: Re: [PATCH 9/9] clk: warn about pass-through clocks with recalc_rate()
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-9-3c515a04a7f4@baylibre.com>
+	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:15 +0100")
 References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-	<20261218-clk-ccf-range-fixups-v1-5-3c515a04a7f4@baylibre.com>
+	<20261218-clk-ccf-range-fixups-v1-9-3c515a04a7f4@baylibre.com>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 24 Dec 2026 15:00:06 +0100
-Message-ID: <87h5g24w49.fsf@bootlin.com>
+Date: Thu, 24 Dec 2026 15:17:27 +0100
+Message-ID: <87bj6a4vbc.fsf@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -88,46 +87,17 @@ MIME-Version: 1.0
 Content-Type: text/plain
 X-Last-TLS-Session-Version: TLSv1.3
 
-On 18/12/2026 at 20:05:11 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
+Hello,
 
-> The protection of a clock also applies to all the clocks above it.
-> clk_hw_reparent() and orphan adoption can move a protected clock. When
-> this occurs, the protection stays on the old parents and the new parents
-> do not get it:
->
-> - The new parent can change its rate while the clock is protected.
-> - The old parents stay locked.
-> - When the clock releases the protection, the framework gives the
->   warning "already unprotected" for the new parent, or removes a
->   protection that another clock has on it.
->
-> clk_set_parent() and clk_set_rate() do not move a protected clock.
->
-> Move the protection in clk_reparent(): take it on the new parent and
-> release it on the old parent.
->
-> Fixes: e55a839a7a1c ("clk: add clock protection mechanism to clk core")
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
->  drivers/clk/clk.c      |  6 ++++++
->  drivers/clk/clk_test.c | 58 ++++++++++++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 64 insertions(+)
->
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 816a1d4dac6f..e33f99c29f9b 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -2140,6 +2140,12 @@ static void clk_reparent(struct clk_core *core, struct clk_core *new_parent)
->  {
->  	bool was_orphan = core->orphan;
->  
-> +	/* The protection on the clock moves with it to the new parent */
-> +	if (clk_core_rate_is_protected(core)) {
-> +		clk_core_rate_protect(new_parent);
-> +		clk_core_rate_unprotect(core->parent);
-> +	}
-> +
+> --- a/Documentation/driver-api/clk.rst
+> +++ b/Documentation/driver-api/clk.rst
 
-That was clearly missing :)
+...
 
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> +A clock without ``.recalc_rate`` runs at the rate of its parent, and a
+> +rate request made to it is passed unchanged to the parent if the clock
+> +has ``CLK_SET_RATE_PARENT``.
+
+Isn't this colliding with the existing definition (clk-provider.h) which
+recommends to initialize the clock rate to 0 if there is no
+.recalc_rate? Maybe this kdoc shall be updated as well.
