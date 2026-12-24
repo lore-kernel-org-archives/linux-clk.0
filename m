@@ -1,87 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118228;
-	b=PME1L5O4TLp1zsuk01jbDqn/MvY1eOuAG4oLQtMsGx5MgP3qlvXBiRTnN2E5j1+Wn58D
-	 0T0Z6TOXxMGyf4olgl/26Zw/trAziJMdB+VglcusgfWMr+v83ICWz6qNeUFsyZNPz3rdQ
-	 6T6QAcCQGVaHgPPCB+cvgg0FqDBzFsFlxeF6MuMDoor5xHDuyXt8Zh7pUYcp354mhtAOj
-	 /9+JMuTBiYiGnZi5BkosH++tnOwQzdxmRMmQ2hno7Ccwsx6JG+dR2aaTqDbgP36OJzXrO
-	 37GelO+mtg9riA+sXqRvIwy3a64lYYnwUi3ycBS65IXCAPzam9RUBjWQzUfG2pXWwAg==
+	t=1798119304;
+	b=zQImpJOnkr6iLFH9dDQWOE1SgoQ8NWSUIlUrc7BDskaCzdjhAZyda6g61wDEo+BakHv/
+	 /JUiLAWBx6zJkiT90ihLglE/3ED5XOfyTvNyheYDQpHn6Zqyr79C/6JQgPEd+1cBterf9
+	 5oObM05gqpW8t2aqQEKATTtOFKCJYaDxjtd9fkiBydScARSMTn/u1Dvpd8DOUGryTZZFy
+	 Qjf/GZnu15bLxHcObuDqHhYCKUKbHlu59SPmcrRogGpGhVmU+tGA26AQ9qYGzVTuJaaOa
+	 y+EckELYAQ0eSoN0QMFk/Dw6O1k2YkFEdd0MUwCKInG7clx463ezXpEXymZW/i7Ma6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118228;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=fKtJ9wcD3EuR/viX+jfB5xGOpmt0YI205nPgAomelRo=;
-	b=RRD1ePORO+3P0l76TMcVK81bjG2dO1qErhTFgnlOX3aeTI/gaXwN4dfuOIgLsD44y3UV
-	 qO0TCwGJstVSGXPebzrcg3TBGWQ51e1NU39HhrOTkyjEdrevNx3W5grtsjs+aVtxR/IU7
-	 JfsIlcxhgkP3R8/AT0CO9sp3e8q29suxNfrktuG675DKl7x96OkDSmV1EQVO14npp4OGU
-	 rAVzoVHCqnNPZ/WmTBu7ptulNOk6/KBBJRxnhMRWpOngagwlcvxhEPcPlx4eySYAMfeW3
-	 2oPtBTAGFqonFsquk7lfrwNgsflXwP1S/coDYEi12MTpm3/p8n/2pKgL7d2JHID81rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119304;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
+	b=WmTRczxBSKesAEjT+QzHqmgPemTK4AsuCpkIUQDI42DUayw61Fs+z2feVej66/Q7QD5T
+	 KhESheRmSj7TBIs9PX/i+HzcPejVgz+YUOzRdv4l/ZvJP2aaly6PbAoCor2ZJVvHb2Ojt
+	 LkVsLTzbP00iil+Mbf83tLGGqobhf81sOaN7Mt6R4PqffgraPyPLT6r7sZAwA+KQLhc9g
+	 gVt+XIN4HZoPHm10T/kGrToQ9I3JvpM8qmIF76Us/5WWMMDfPlGKocjXsKOAsyPJQA+xJ
+	 noCpDjLL6i2szvnWCptNR6/9s7WEAU+8Axoh2DHtrJOiO/G+AEtBgV51/6N97mAwKKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEWZey7M;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43117606A321
-	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 13:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43117606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D247606A682
+	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 13:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D247606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEWZey7M
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c56b64846dbso527112666b.1
-        for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 05:17:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798118226; x=1798723026; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fKtJ9wcD3EuR/viX+jfB5xGOpmt0YI205nPgAomelRo=;
-        b=oEWZey7MpQxSqTbjSSTve9cObh5bxeHWSoJwDm3+kNNFBTil+k+IB4LipKuQNzyFvR
-         4LKmTOvdFqyQzc9tYhHT9XZjAbjAE43mMSAPyGPAdO8bxOa5bXvau7PnIe6SnAiVe3Dv
-         8Fw0gdHOVnXg6GW9/gxWORBxUKKI2mixb5UWFtSqre7PFhOwMQf0HIj69c13RVCvibIL
-         iPOabQ4oImF8YpjkKuB+yOi2JrNSFzd0gs9yzqezjhea/dULG+BFhKXUGMwbtkIkFA4h
-         ZTJ5GhO0Yl+H/cBJLqz9BKNdyhUSmJ5l5H9wpLXq7hG9r6VmjagEFO4GnZP531EF8ysL
-         miUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798118226; x=1798723026;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fKtJ9wcD3EuR/viX+jfB5xGOpmt0YI205nPgAomelRo=;
-        b=Hxvi3DT6Sv/R14U4p3ChmQQ7aMW9FWIENAybrQkr86px+zJ21yS4XHXGbu8yLOJcfY
-         vaC6o+nYRchkvrQiSMGh0XyRfyPu1tSlCtreA6thLq4Lmc45RRfnwq6Baeum0m366wS3
-         rTgLS+snFf9Oi4WiTB3qJnpbYNVc3SdRcLHeBiBnLorpFrd/pYGN0zeMdn2iMGMh8pVC
-         zdQ5iceMx88yMs6Sa13ss0JO0lO5VN20p2Dz9hzrgGCD+bcioHYEPdlgqqUO+JoobD9U
-         4pl4I/x1fb5/OXdJiB+gG8oQGtrul+WWixsLvoDaQ+9GB/lxwZ6YMYrWjhlBy8VaJT58
-         nHfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbuAUsj8HWfD5HImA1xxN2Tf2a8IFJfdADuAuVkoMx/NhWEwMcZ5EVcUWGCSGN832+tQp7dAmZPO4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiA/Z9LTO3gFMlTIKyxCL1bwPekayUHdpEihy+FwqCKY8KFGdr
-	RMvpaxAfOmxDbacBSZvllUyoxoQ4+w6MZS1Ptl7+Ni3F5b80jspfZrGQ
-X-Gm-Gg: AZFdTZceUKyEp336vS8SYTZj+mJqDjcAKLkQcfs79s3fE4fIdAynDBzCpDBEV4GQS3K
-	GXjRrc426/6rId/ZEWfUFR7nR6N2wZrdWJLReQCJUNtSK3MjOsUdX6cvyTZtexDA518WyYyGO2q
-	Ei2Jy98hgKV4eSfgN0Dy+UosAf6IcaPB0GHAALlJXEgAyhJGuq8KiRGetq6MHivaYHKBDm7HIUv
-	kjgkwcYVOP8MI3L2FdEi2lRzN5rlRzLpi579j3vujHH+HQd0rP8TFTI6MyohVtl10nk6PvjBcR2
-	7F60N3vdteQx2lY4j2laSZvOy3xHg7UAwojo1LS04BojTsPzpqjLqp0PB3+vCwC2w7fivNkvqYy
-	Dt13O2TAa0zNuIzqSHMfx1zASKwSgJ2Kgf1M6OllD6wWtgSkYTyVtQbWDyzkYCK3V9bmkNJDs5e
-	v28pONcKXerJHhrEiWibeJXEVamAMjvOE3rTuWUyPTesgwwPUM6z91YsxrnULPQOEiFv9PyrS7O
-	QIVSikuTqkjpfmoZ8Oa8YZTu4T1s46bbuy2Mwm2FiPyxFImHKNuKIVGiFdlz69DZxgSiI5F+iw+
-	T5U4L8CoyCkjqAHXqaZ94z57mQAtv+niQqaXL43mcR3W5RTApBC4A+HYrjnyn5iBoxsgWLq989I
-	C
-X-Received: by 2002:a17:907:3e85:b0:c59:b221:e1ed with SMTP id a640c23a62f3a-c59e126d823mr690074866b.10.1798118226210;
-        Thu, 24 Dec 2026 05:17:06 -0800 (PST)
-Received: from [127.0.1.1] ([195.155.170.199])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3168sm432640166b.35.2026.12.24.05.17.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:17:05 -0800 (PST)
-From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-Date: Thu, 24 Dec 2026 16:17:02 +0300
-Subject: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C50C84E41A44;
+	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8D81B604ED;
+	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB57103C1A89;
+	Thu, 24 Dec 2026 14:34:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798119299; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
+	b=DkDRo2DQHbC2Vztpb7Ol8U82IMGSFAmiYTS7gp1D+M5502bmeecr6rbHnBKeWVubzrC67s
+	oLdsepjqTGaCnZ9wTjUYPHUs+AWpj//3JtVeh8i6pYuI7u6Xay6y/DhsyaTfJLNbQbF7Cx
+	FvYUUQi8QU9Lygq9s+tboUbPofVOtxWo7JMKgSsh6SaB7e05/ixjjLc7tmBTHBzIpAUwhT
+	LAOnUQa9riPgcbIpjmH6YobM1vHV92XrA49DZuqi4Ng/JwlCw40u/mygqlPLM3pZzH7oo/
+	vgqF7Z7Zd3KlAYo7NtJZA/RTg6FRMKQIarqcCM1HjdVDLNwAc/YvNZBD5hWOow==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
+  Jerome Brunet <jbrunet+clk@baylibre.com>,  James Hogan
+ <jhogan@kernel.org>,  Mike Turquette <mturquette@linaro.org>,  Michael
+ Turquette <mturquette@baylibre.com>,  Krzysztof Kozlowski
+ <krzk@kernel.org>,  Marek Szyprowski <m.szyprowski@samsung.com>,  Ulf
+ Hansson <ulfh@kernel.org>,  Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,  Neil
+ Armstrong <neil.armstrong@linaro.org>,  Kevin Hilman
+ <khilman@baylibre.com>,  Martin Blumenstingl
+ <martin.blumenstingl@googlemail.com>,  Jonathan Corbet <corbet@lwn.net>,
+  Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
+ <rdunlap@infradead.org>,  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+  linux-clk@vger.kernel.org,  linux-kernel@vger.kernel.org,  Stephen Boyd
+ <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
+  linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
+  linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/9] clk: only set req_rate when a consumer asks for a rate
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:08 +0100")
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+	<20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 24 Dec 2026 14:34:47 +0100
+Message-ID: <87sdzm4xag.fsf@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -91,102 +84,62 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNwRKCIBRFf6VhHQ0ghrXqP5oWgE+lVBwwRsfx3
- wPbuGlanjf3nbMgD86AR9fDghwE443tI2THA9KN7GvApoyMGGFnyijHun1hmObe+iIn2I0aD+n
- ESalEHGlJBYrPg4PKTJv4/viyf6sn6DHZ0qIxfrRu3sqBpt3fSKCY4gqYziueCcngVnfStCdtO
- 5Qige014qeGRQ0R9MJVSagqyF6zrusHHxifbBUBAAA=
-X-Change-ID: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
-To: Sam Protsenko <joe.skb7@gmail.com>, 
- Alexey Klimov <alexey.klimov@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-gout_rtc_pclk has a consumer the kernel cannot see: the APM (ACPM)
-firmware. In the handler it runs for a coprocessor MIF/power request --
-i.e. whenever WLBT, GNSS, CP or CHUB powers up -- the APM reads the RTC
-tick counter (RTC CURTICCNT) over APB before it issues the PMU grant.
-(The APM emits no log over any channel, so this was found by tracing the
-firmware image statically, not from a device-side report.)
+Hello,
 
-The s3c-rtc driver gates gout_rtc_pclk after probe. With the gate off
-that APB read never completes, the APM microcontroller stalls with no
-fault reported, and the SoC warm-resets roughly one second after any
-coprocessor power-up -- deterministically.
+On 18/12/2026 at 20:05:08 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
 
-Mark the clock CLK_IS_CRITICAL, as is already done for the APM I3C PCLK
-and the APM PMU ALIVE PCLK; holding the gate on removes the reset.
+> req_rate is the rate that a range change aims for. It must be the last
+> rate that a consumer requested. Currently, this is not always true:
+>
+> - At registration, req_rate gets the current rate of the clock. A
+>   topology change also writes the current rate to req_rate. Thus a
+>   range change can move a clock back to an old rate that no consumer
+>   requested.
+> - clk_set_rate_range() records the clamped rate as a request. When the
+>   range becomes wider again, the clock does not return to the rate that
+>   the consumer requested.
+> - clk_set_rate() returns early if the clock already runs at the
+>   requested rate. It does not record the request, and an older request
+>   stays in place.
+>
+> Record req_rate only when a consumer requests a rate: clk_set_rate(),
+> clk_set_rate_exclusive() and debugfs. A value of zero means that there
+> is no request. In this case, a range change aims for the current rate.
+>
+> A topology change now drops the request of the clocks that it moves.
+> This replaces the fix-up done at orphan adoption.
 
-Fixes: 579839a918d7 ("clk: samsung: exynos850: Implement CMU_APM domain")
-Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
----
-On Exynos850 gout_rtc_pclk has a consumer the kernel cannot see: the APM
-(ACPM) firmware reads the RTC tick counter (CURTICCNT) over APB in its
-handler for coprocessor power-up requests. Once rtc-s3c gates the clock
-that read never completes, the APM stalls, and the SoC warm-resets about
-a second later. Mark the gate CLK_IS_CRITICAL so it is never turned off.
+ Nice.
 
-This is a single-patch resend addressing Alexey Klimov's review of v1.
----
-Changes in v3:
-- Expand the commit message with the ACPM firmware trace Alexey Klimov
-  asked for: the APM reads RTC CURTICCNT over APB before it issues the
-  PMU grant on a coprocessor power-up, found by tracing the firmware
-  image statically (the APM emits no log). Drop the "APM watchdog"
-  attribution for the reset, which is inferred rather than measured.
-- Add a Fixes: tag for commit 579839a918d7 ("clk: samsung: exynos850:
-  Implement CMU_APM domain"), which introduced the gated gout_rtc_pclk.
-- No code change from v2.
-- Link to v2: https://patch.msgid.link/20261217-clk-exynos850-rtc-pclk-v2-1-07194bd01b80@gmail.com
+> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+> ---
+>  drivers/clk/clk.c      | 55 +++++++++++++++---------------
+>  drivers/clk/clk_test.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 117 insertions(+), 28 deletions(-)
+>
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 4feffd45244c..c8ab47762194 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -79,9 +79,9 @@ struct clk_parent_map {
+>   * @num_parents:       Number of possible parents.
+>   * @new_parent_index:  Index of the new parent during parent change operations.
+>   * @rate:              Current cached clock rate (Hz).
+> - * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
+> - *                     initialized to clk_core->rate. It's also updated to
+> - *                     clk_core->rate every time the clock is reparented, and
+> + * @req_rate:          The last rate requested by a call to clk_set_rate(), or
+> + *                     zero when there is none. The request is dropped every
+> + *                     time the clock or one of its parents is reparented, and
 
-Changes in v2:
-- Drop the "Cortex-M" description of the APM core; I could not confirm it
-  from public documentation, so the comment and commit message now just
-  say "the APM microcontroller". No functional change.
-- Link to v1: https://patch.msgid.link/20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com
----
- drivers/clk/samsung/clk-exynos850.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+I don't know how precise we want to be here, but while I understand what
+you mean, I believe we do not want to reset req_rate when reparenting is
+taking place during a clk_set_rate(). Maybe we could add something like
+"(except during clk_set_rate())".
 
-diff --git a/drivers/clk/samsung/clk-exynos850.c b/drivers/clk/samsung/clk-exynos850.c
-index ebcdde93bd4..a97098a1331 100644
---- a/drivers/clk/samsung/clk-exynos850.c
-+++ b/drivers/clk/samsung/clk-exynos850.c
-@@ -681,8 +681,16 @@ static const struct samsung_gate_clock apm_gate_clks[] __initconst = {
- 	GATE(CLK_GOUT_CLKCMU_CHUB_BUS, "gout_clkcmu_chub_bus",
- 	     "mout_clkcmu_chub_bus",
- 	     CLK_CON_GAT_GATE_CLKCMU_CHUB_BUS, 21, 0, 0),
-+	/*
-+	 * The ACPM firmware reads the RTC tick counter (CURTICCNT) over APB in
-+	 * its handler for coprocessor (WLBT/GNSS/CP/CHUB) MIF requests. rtc-s3c
-+	 * gates gout_rtc_pclk after probe; with it off that APB read never
-+	 * completes and the APM microcontroller stalls, resetting the SoC about
-+	 * one second after any coprocessor power-up. Keep the gate on; the
-+	 * firmware is a consumer the kernel cannot see.
-+	 */
- 	GATE(CLK_GOUT_RTC_PCLK, "gout_rtc_pclk", "dout_apm_bus",
--	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, 0, 0),
-+	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, CLK_IS_CRITICAL, 0),
- 	GATE(CLK_GOUT_TOP_RTC_PCLK, "gout_top_rtc_pclk", "dout_apm_bus",
- 	     CLK_CON_GAT_GOUT_APM_APBIF_TOP_RTC_PCLK, 21, 0, 0),
- 	/* TODO: Should be dealt with or enabled in PMIC ACPM driver */
+Regardless of this, it's a good step forward.
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
-
-Best regards,
---  
-Adil Hüsrev Tepe <tadilhusrev@gmail.com>
-
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
