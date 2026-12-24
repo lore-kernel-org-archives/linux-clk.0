@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107036;
-	b=UOUQrKXm6oagVm2KAT/1LqsIrYVDy8KXxCZ8hX9fHZSD8+kxs+2txFjA1rzMdZXH2Syg
-	 sFf4c2LZFfrJcoj01BVDZ7Yct5lR3jR8sMerJ8YCKePBEucXofXUCP0Y1Cf5YsYzRGiOC
-	 zNzrKNDq58VmDDqD5QGO4j0PodF/tlfBmTh5Fs+XV88WL1kPGmJ6btcpjJRoqiqt76Kq5
-	 crR1losOujpp0svJeoR2R2gyTUtthZ/xonr/9G0pvJXmLxC3/i9nNvvUgFCnQpRahCqF0
-	 CnHT0ijJqB8My5Lw4I7Gk+T6c0fC2jXW85wARZKcqPyy6cbmeFTU8/UnOnqP2YAVGNw==
+	t=1798107171;
+	b=PXdNbHzLruk66a1KeV5oTfVk68r2AJUB9OiPlnWV5IEfkL4NB2y1qvA8dnfRbUc/hOzV
+	 qYbsI8z4eSf0nojskog4qO7jrzgwyApjEzM6/Jar7nTwu9lmsbkIT6qAjt+8KTrce+3Hy
+	 E4A/FU2OHMp1i9YhfdjEmku88jOCL7LyovJF1qgVx0UccqhrdMrTsHKzai/iy2mb8vozU
+	 WDwNN1Qm25e/AWCdQVNoJnKTrExIUXO7ftv+G4BnM8nE4ayty/xPxTwPnNso+/DuMmWkP
+	 04IZf2wfHYsD7nBmZslAbInescEm11CuAD/e5lUlj9WcV471oEtVlSibL5VPCgbVFTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ALUJPSU58HzYhcmJJq866ZFb6rmZ3we+02h3WOxPBcg=;
-	b=LpociZ8qZGxSENrdH3WSER89b+FMcuNdG4nlmHPPC4h/xzeqv5ubqCCoJp6gnT+tF60F
-	 EOuERGSi1OHmhFSOwwfaPUAGxabya1spVa6HJlgQD2KpzN8q/9PzLmQuJkZQm+jyen3Gl
-	 lELk8mVnziUWqehiqN7gVPQ/gUYXgRU4KlUrdhc8z9Xql/yIkrLE6vaDdeSUGVrAJ6SfG
-	 RCbwV3pCOQkUsf/WI644FJYzRNWmxsI0153CG10WfhfoZFbC09JOvqmO9TD3DQ/Ettq6D
-	 xIbGnVVwDZIhVsYlkNH1TVQt9Bn9K8ZOZXWc0wqJM7ti7BwgoSsqEAVLSRRKNteiPgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107171;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=MsyKMlpjM8X6OugZ8kQ8gx8LgPcQWEn0q+adNMr9dhs=;
+	b=ibMelxrxeoEjJ1wV7vHbsS01b+9qiipra+KSl6jOYoDef/2eaFV5ddP9A14dDy/JA3al
+	 I9obk//yZG8amHkcmLn3KEQITLn2U37Be68xtCGs62C4I7crK0MdaaOArqLNvO3HIsxXS
+	 2OwIOiTm0t9TRX2tL/dmjDUpZNQTMs7o82JZgcItEvvQSSKZzuesdHikdoCTkKR/0bHaQ
+	 BqeyQO5cAc9QexMP04AMYWID9QyhOnD1KZjzDFYohmqKQoVhBBWMJpqz1hPPV7rzWS00r
+	 G4UdICL55y4eSAHPImrUVQZnp88gvxc6vsJk+7CnbVTjYvm8o09rS9KGxd4zUV1FSAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Hd21qI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvAO8pAI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52C2606A327;
-	Thu, 24 Dec 2026 10:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32167606A31A;
+	Thu, 24 Dec 2026 10:12:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Hd21qI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AF9F1F000DA;
-	Thu, 24 Dec 2026 10:10:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvAO8pAI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4C71F000D9;
+	Thu, 24 Dec 2026 10:12:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107036;
-	bh=ALUJPSU58HzYhcmJJq866ZFb6rmZ3we+02h3WOxPBcg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f3Hd21qIXTo+RZzHkGym/WVEVUCdyUBibqMNpyxcnvipUj92SkOFw3Vc9aSa0ZKDU
-	 X8AOCCG1GOB1hur2ae3Pmrg+Z7deX8D5BjiCWCabMc2UuOhjPjIjV/DeVrU7mVQY8h
-	 TK0hKCX1jRMup8PK0iQ121rFIH6YPnZLdm9LMkIw2EawF5BPKqxkRTLzjwvEtDPk2p
-	 PJa7Ev7aiL96ATf2ruaTqtLGGQGfikAGQvXj3mAh9eMxBdg0mBE7+ce7q3ku4aXfeb
-	 UKh891+HIV7KK6kkfcD9UnuvUeB5Xs5NxzOhchEtN7iB/Ef5eFEzcCGXxB6nCv8TTx
-	 oy7CcxZvfokHA==
-Date: Thu, 24 Dec 2026 11:10:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
-	Chao Wei <chao.wei@sophgo.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Richard Cochran <richardcochran@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
-Message-ID: <20261224-sloppy-stoat-of-joy-8d669b@quoll>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+	s=k20260515; t=1798107170;
+	bh=MsyKMlpjM8X6OugZ8kQ8gx8LgPcQWEn0q+adNMr9dhs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RvAO8pAIWoXfW48o/Lq+ZeTIx+7x1AjKxEOJmswOgvcPqu4Ss/FZLgTQZd1BTvRp8
+	 PcQE4Xg1xhMT2oE7z7inGgvPP1GFm96QGwGkjA67c8urFtIju9bG2W30TAQXesfHvj
+	 Xz07EQUHNaaVgYfsluxkG+Nsv422wDUDkPnLwHbPDgGfIzh8s7fS1pXGpu3BTBytX4
+	 pc4dFeWYs1IZ/RUo3la08//I649qtjr8jXB3CfZvg4QYTIUkIruZdte2XnEdQNl8zD
+	 jvUB110NzrIlIgyVR11LFvZnPaiaVJue0D5nwlKEgYi5qSM55B2xOeWSkwD1bQO+uK
+	 fwq92k440RNug==
+Message-ID: <sashiko-outbox-287179@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] clk: qcom: dispcc-sdm845: do not park the MDP clock
+ the bootloader left running
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Petr Hodina" <petr.hodina@protonmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261224-beryllium-dpu-v1-1-0b1ce731df8f@protonmail.com>
+References: <20261224-beryllium-dpu-v1-0-0b1ce731df8f@protonmail.com>
+ <20261224-beryllium-dpu-v1-1-0b1ce731df8f@protonmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -69,32 +61,79 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+Date: Thu, 24 Dec 2026 10:12:50 +0000
 
-On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
-> Allow each SG2042 PCIe host controller to specify its local NUMA node.
-> 
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> ---
->  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
-> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> @@ -34,6 +34,10 @@ properties:
->  
->    msi-parent: true
->  
-> +  numa-node-id:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: qcom: dispcc-sdm845: unparked MDP RCG across
+  clk_disable_unused()
+- [Low] clk: qcom: dispcc-sdm845: missing Fixes trailer for init-parking
+  regression
+--
 
-: true
+commit 48226ee47b99d896de83d9ff46b971394ea523de
+Author: Petr Hodina <petr.hodina@protonmail.com>
 
-You do not need to redefine standard properties.
+> clk: qcom: dispcc-sdm845: do not park the MDP clock the bootloader left r=
+unning
+>
+> When the bootloader leaves the display running, the clock driver parks
+> the MDP root clock on the 19.2 MHz crystal clock at registration, which
+> slows down a pipeline that is still scanning out.
+>
+> Switch that clock to clk_rcg2_shared_no_init_park_ops, which leaves the
+> frequency unchanged at registration.
+>
+> Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 
-Best regards,
-Krzysztof
+[Severity: Low]
+This fixes the init-parking regression introduced when shared RCGs began
+parking at registration.  Should this include:
 
+  Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
+
+> diff --git a/drivers/clk/qcom/dispcc-sdm845.c b/drivers/clk/qcom/dispcc-s=
+dm845.c
+> index 6ad6c4f5d3372..e060097be413f 100644
+> --- a/drivers/clk/qcom/dispcc-sdm845.c
+> +++ b/drivers/clk/qcom/dispcc-sdm845.c
+> @@ -265,7 +265,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src =3D {
+>  		.name =3D "disp_cc_mdss_mdp_clk_src",
+>  		.parent_data =3D disp_cc_parent_data_3,
+>  		.num_parents =3D ARRAY_SIZE(disp_cc_parent_data_3),
+> -		.ops =3D &clk_rcg2_shared_ops,
+> +		.ops =3D &clk_rcg2_shared_no_init_park_ops,
+>  	},
+>  };
+
+[Severity: Medium]
+Can switching disp_cc_mdss_mdp_clk_src to clk_rcg2_shared_no_init_park_ops
+wedge mdss_gdsc when clk_disable_unused() runs before drm/msm probes?
+
+clk_rcg2_shared_no_init_park() only caches CFG_REG in parked_cfg without
+parking hardware CFG_REG on XO or clearing CMD_ROOT_EN, and
+clk_rcg2_shared_no_init_park_ops leaves .is_enabled and .disable_unused
+NULL.
+
+When clk_disable_unused() runs before drm/msm probes (such as with
+CONFIG_DRM_MSM=3Dm), clk_core_is_enabled() returns 0, so
+clk_disable_unused_subtree() skips disp_cc_mdss_mdp_clk_src and disables
+its parent disp_cc_pll0 while genpd_power_off_unused() collapses mdss_gdsc.
+
+When drm/msm later runtime-resumes, genpd_runtime_resume() powers on
+mdss_gdsc while disp_cc_mdss_mdp_clk_src is still unparked on the disabled
+disp_cc_pll0, reintroducing the GDSC wedge and black screen fixed by
+commit 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration").
+
+Also, if a consumer calls clk_set_rate() to switch parents before the
+first clk_prepare_enable() (such as dpu_kms_init() calling
+dev_pm_opp_set_rate()), __clk_rcg2_shared_set_rate() updates only
+parked_cfg.
+
+The next clk_rcg2_shared_enable() then calls clk_rcg2_set_force_enable()
+while hardware CFG_REG still selects the disabled bootloader parent,
+timing out with -ETIMEDOUT and leaving CMD_ROOT_EN set.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-beryllium-=
+dpu-v1-0-0b1ce731df8f@protonmail.com?part=3D1
