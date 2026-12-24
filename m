@@ -1,100 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798084027;
-	b=CbC8NBNNt3jr/jyXWKFXx1A81w0i2MKQyymMPR9xU7fpZ9QQy2cX9Q2W+F0gtNoNRxgb
-	 Yz74fRtQhQOBXkbjIqPE1gFjqyRYADr9B+umWCq/+wIYlUwSo1lPLPbWj7I8ZuHzOtKd3
-	 uQRj/ynyh7aDy3JZg65tbBT3UXVpwYMR7SERmAXW5EJNKxMC/S4DX5bw51jlGoVA0A3D+
-	 zJukhb3xgls2yNZvqKm20ldU5hxRHTCvfPxLeEBy0AN4KumICsj1DBUKidIVwig9bX8w3
-	 Wb8JeCrobHK9XfaH501TtGwNKxgu3RFUkUG0Kza5c9TNFEBD3HFaFvqK21q0heOylFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798084027;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798097609;
+	b=trNLUjWnGXJGV8xSOCTy7rzJtYH3vtdYg9qSnTjpCHt2l6MTk6aJUmY1iWwNO2OxRLz6
+	 qo7QHYa91N7CErBTjALtTg8Ak4Hw7SrDvCJvGj8UUNl6m0y0clNR/NYIfD6bnRZ7lsK2D
+	 P64vBflPQOOqEuGvY8odRluyFyrrLLvcIGHaUYMEzSb0n3oGFKPKPVw7xIkPFgqVbl1Tq
+	 hQ0C9Daatr0FlDC65Ew3BAwzzkxkWNfRZXT92oMItnXBbAdWpNbxdUmewHWf/Fba6BYz0
+	 rUwbFyh+ExRRWx1FFOBmOrcsTJEnERLi00gCdf7UHFXhuvaKuSbQH7wqQBzkgZRnODw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097609;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=r9zqCRiE6cPyt41nTDprUBy5Gw/FPZjigkJK+Uyeqy8=;
-	b=albaZAm6M4d0ufKhhPVlUHQXkEvvg+vY40524AooF0QDPb/14kbpvih/OQlg+dghdhDS
-	 1utosSAFwJTdTZEmoQiX9iyV4OcKYvjGWCOH7gCIVz59HMjvej6Pl8VY1oz2pQZ70dB6Z
-	 obYZzspJcLVQHQa8FxhuMqKFFqzDi9AXDfKQMxSHMcOlawp4VGCyjgo/vV1ilurQLays/
-	 n2X3o8YEKayizLhxG8yr9WQU0VOTeYC7xVJX2DXfH7miTSJG60Rs0BoyVJXFqhQLu1bxP
-	 aktJseEGQzcVR0SyFkOIZu5tXLR6BkotRt1/C4nTes/3mK4czU5YfmWlIByh95dzFPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=enser.io;
-	spf=none smtp.mailfrom=enser.io;
-	dkim=pass header.d=enser-io.20260707.gappssmtp.com header.i=@enser-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jCOOWBw5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8NCv3R5NqX5NIGZm9Hs7mKsU78b814FTt+/mHi/4I8E=;
+	b=ZAAsFgOnS0h71ag8Tv/9pJlQL5zqI514A/1caUdlU+vdL8PO3Dk6AtQRgNv73A/yLYh+
+	 ElSc6PpI1s3L0v6bU5p0SpCUPyABNZQ9fefzTg5AhkUx5s09aK8spW2W/n6LhqoKaZ+Gq
+	 okpGHhxCEjoEdbwgUMx0gfmRgVK4MORvBNCc9F3qT/FHKvT07tgHIcZgZlhx+i2GuolrN
+	 OntqGJ5/sbrVrM/ArjTe6mGA7ReIfYEKEOc9bEvvQhiqHT9YXyKG1+waEgoI9G+XfBKjq
+	 9o8GtLM7szlnS9213Y3H9V0Bp4AM7MkOSSZVsj4ksiJ60sxc/BP44EmG0houzo4yXgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7BhNDgW;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96008606A336
-	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 03:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96008606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=enser.io
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=enser.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D43C606A321
+	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 07:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D43C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=enser-io.20260707.gappssmtp.com header.i=@enser-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jCOOWBw5
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67e67cae1faso263892d50.0
-        for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 19:47:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798084025; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rYN8wKR7O/YhZ3e+YfzQ5IVjyK+r6Vg6MX02s0ALgYK/Q9Od47vf0HVzF+LAgm35g3
-         nGvhddVYG/ZGgJYNGX99rl47Ad7CPB4aT95BNtWsoNDpYcESWjV/WSOPebDXf+N/oB9x
-         bo/jMolrcqohjw/a+zmK9gc6dwfS1qCoP0U+1g0OMX1ga6cjaFEBIFewzgNUCGs7ICjO
-         2xvq3yWR4SAsbEklLm/qWOr6g2PCAO5Qa9e7pdmFtKXQEy5RlA5s/8L5VgDsxJLjyvLE
-         QduqmtowEMKW3jPFr/Q9BE7RBM+SW3z8OGz1NBRkuVd+wNfIzR30VB8MY1c9VIbvXiD7
-         8LFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=r9zqCRiE6cPyt41nTDprUBy5Gw/FPZjigkJK+Uyeqy8=;
-        fh=4FY7fyj/91Bd8hGkumoOIOUwr1QcF2LbUibVDkBUy8k=;
-        b=rCd5YpbR6OMuDdxykrigYnbTJFfilySIQ4kkboxNxvRuTgbSVSOxAXLWHg9n3prhnh
-         yglU6tNlqikA+kb7lGpTYQ7rzh80gBAdYVecvhVKtyVX/I5gNBFrD/V9ik/WsJo9EFVa
-         NVqvC89ZOqQoRJyEHcfbbZcFFN0fhUneLpZiXZp0zzEp53xrTxpszlEPVJFoX0oqVMNY
-         ryBaJhuJQSlgLKfsJKnHoPuVNk2YDcLU/NHkiKVqLH1g12KKMNMV6hdhNOcUBYCSDfUD
-         QZnm9s/Ze5ejT28Pvxhunm1O1KMOq+Iv9f3/rOUYuLiwKffhEHZiaMe4GRikeKk/Crwo
-         GaUg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7BhNDgW
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38ab58f2d41so6041910eec.0
+        for <linux-clk@vger.kernel.org>; Wed, 23 Dec 2026 23:33:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=enser-io.20260707.gappssmtp.com; s=20260707; t=1798084025; x=1798688825; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r9zqCRiE6cPyt41nTDprUBy5Gw/FPZjigkJK+Uyeqy8=;
-        b=jCOOWBw54gZsM7pquCc6GUS9tBnjNr0vuBtynJN5EzXa9CG/CWpzsI1+s3wL4oVgwQ
-         4WrQGqMB8/X7HUl9ieh1V5JkrVj6JTaFWC/mmQQ//Ml/IPGvSkQ8apemq5Ii53+RbTAC
-         IkvfpQavfDsHdEOZDZWtb1HYMci3TeRlMLwzlfyVFzbJsMl7Lzk9/vK8U5efLl5kBYUA
-         NXIe2wncmHcHg1dR9mwGLgNPsYtcoC+dFzaODTAApttRoUSxIP37er2rtGFOJpyy9i79
-         2Gznbf3pDVA7FGLlyFviT+duma35oxnWMOzYWG45VxVN6W+RF3Xkwt++jZeIyC+w09Yg
-         gyDw==
+        d=gmail.com; s=20260707; t=1798097609; x=1798702409; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8NCv3R5NqX5NIGZm9Hs7mKsU78b814FTt+/mHi/4I8E=;
+        b=n7BhNDgWjurh7IF1g7Jf5MpeOaFEUbX/QPG7Xbg+vvmmKnWOROQkw30g7oXVn+6XaN
+         sOi2+k2Xvv0BbBkBhIvrH7P+VVMH5FQkoNG2W1oWcFO1C6OtRoeoRA9kb2A/AWeDz2OD
+         QEC7DftcZgjxsoCheoDVRXFcOgplO+Dp+4g+usUU88eAwUf0Pveoo9WISx5U6Xnk07Fr
+         jQROpffOfflS2vEiLF0yLJfvkloovsqxgpzKhBqKeZnMTOqTnVPBGtt8QPbZVQ77kvV8
+         VOlRg8ohgN4gbKLq43ZSMEn45LRt22m4Cn2MEHUDvpabBnLgNUJBztVujvXQE5hHgpK2
+         4jzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798084025; x=1798688825;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r9zqCRiE6cPyt41nTDprUBy5Gw/FPZjigkJK+Uyeqy8=;
-        b=tPDd6ZSCNb6zfk1VLCuZWS5UfZNQpEfv8qiu7ac8OYk02nyyokipWyi2G/H0wJ4Dzu
-         3Eje27UujOZRhwJWKmGhDBIxKKney8rb1eJ/BDgIKHJ7/vZqeHphyw0Sch7uZjThvQTu
-         E1sHvlTqbiymdQ9VXbDtgtbta+KIqg7TEmpowUJH+IFJ/QUloctnh4MkwL/G6aRmOVw6
-         6mg90gY6JO7TpocgesNzJgwYIhMCHUXki4cmllLpwPwVjV6PIimCScCzQhhIP3R+6dUO
-         +NKBvibbCwbGmGgvRRosP7UHA4kKTvGsBXEvMZ6kIeAMLze6qCwZncHitq6Itj+sz5Hw
-         DO0A==
-X-Forwarded-Encrypted: i=1; AL+hErFTzy2ixK+3vTWJGxEtB/+6BvtfK8uSNaB4IS9IlIUhzUkhp0tROjrSbxCe1Jq6SXc3yXXcHiKaUpo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp537TLHxCA6JegnOjglMD5/x87wHd9Y9lsqv9Pq5aPKbPRxx2
-	XbycRrAFqEd8nj5eHxGPIcsiOp1zqRHEVfuY/Fw+cJJ6DCHL44CYgrcsIz74rH6zNMcPodQGTd/
-	hpmbmzNR7DM/fHDKFUmmVHstiSmrGoLEabEpBujBKVw==
-X-Gm-Gg: AZFdTZcrWQEfy4bi2JhE5SHbtiaE41sdJH19/V/xoVps3cSOKWu6jrx3JMUf68G51PI
-	hrqsUTYAjtJ0b6gUgSGC+5+w+8OXYBqT2bKBtBDrxtdbgkFDPsPSypcPi/BcDtF/eyGAiDdMEKU
-	JbVcq7BwaEfnjU4fahkNaTqbDCH2lqzWzjWdy+G10Ql+u+Xjw3y0LffoBXXODE+CsKYh4cAkbbF
-	ySxizRgCCP2QkUGx0CBFCCokHO9Br37ZgIA+XB3PqZYOZJ/1RP5W5Iiu8zhbNDJ3exhwpviOt60
-	ir+xx/y7pUEoHNGm5KZ+eslfRHuP8mALDIqGx0A63KV7LiWFS1aXsBZILArTjIqLSgbWEzqXSnU
-	LZR7Y6R/ubxa2gUkJRCV0FvEOvPnpDq9FT1EdZTNWXI1ic//mnNv53DNQSQ==
-X-Received: by 2002:a05:690e:4411:b0:682:af8:b44d with SMTP id
- 956f58d0204a3-6820eb81267mr3102328d50.5.1798084025632; Wed, 23 Dec 2026
- 19:47:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798097609; x=1798702409;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8NCv3R5NqX5NIGZm9Hs7mKsU78b814FTt+/mHi/4I8E=;
+        b=wDVbxdlzaXaJAjqMIe2XjqVOFEGZgRkkPufRf6EHjJYbAUz72/lekJ2LrARxf+OQh+
+         uilxv2ikmWYjmSrlK9661MLNE+rdC5r8Uh2+hIXejF9bZZsjHZ0VtCWdFFscl6Ho0yil
+         IXb0EUXwhQK0sEg0BJJ+ZOJJwTivka3autDcSvSSv681Dx2ZoWFjK6iczYiPD+497W9W
+         Y0QdHGQR3GNnPEdE8EeaAgMr3RfvGgjFOcQYY1tsRxPxHyGn3jkDlLQy50O/M8hzAIjH
+         YIGO4LUMab74LU+Nx0PYnPK4JrFLwSDCZJi7BKkXE39viw2nfmQS+UISFyEw7HZUFo5y
+         EDTg==
+X-Forwarded-Encrypted: i=1; AL+hErHNyXrINrM2d0lnbB++fjCfcGizpxxuEocIULHcqZQMlM5rFcHF27s4Lc3ELuWSCXeh8henAO3VLoc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzGYtXvYYi4Ud1XveIKI/ABxjgTIopFtUiXY1PBfAvKAfSInbN
+	s3WP4zFx5EpgGMK+aaSX/j6jy1afeR/i8vR5sgeDEBYNFK0a7+1J8B+g
+X-Gm-Gg: AZFdTZfvdsdrWRjiWPK13Gmdp3amJvEH6dfVCasAg3JwgoAvq+L8aVhbW+wKCRo1stD
+	quKrAvADrPUv0tmrFQFrOmRpqtfyNgUpsnZ38zSupwxLZ5eXAwZFJAvq4jrlksujitNUJ+6jDY6
+	4Y+UvoAeJXdwV84g/ddLBcqFszQtpJ3ie5aNyWCLNL8Tgd371oD7doUhHdJoPUzJI09g5ez5WuG
+	yoIglbGztHZAV3LMzEvyoA+DPmzHZ4hzceLeCIc1Ie2cybmqdhpBe3oVgIostuAFSvN147f4K5e
+	b6q5ExrS8HEFf/ENYDtqsGh4foRqFok2y0tXvPP0IOJoFW7Uq8vi31WfrmhNeKDbQfDMbdrFfWd
+	uEB6Kwnf80y2iNsp/hn6eg+alePllhicLouWa1ip0dbr+GwTJEJqORFMwWYGOcAGmDzv21aTpR0
+	qcO2OUUyu3bmGWFttXFjAsDBoe2g/uZGYDRmTwC1TubRfB3fpDm94V28RxU8mW2ScTWW4hMdGiz
+	2Iixs3WTaWfAAkd+t+phqMnIqcxLyi5RIjZkq2MyEd2Wy9fgXenJAHiTlxo0DvBKZgDqSok9Mfk
+	u1smj0gHkT8/FK+nwgT4Q+uIQ7D4X2r+0a84ffkMjPHclv3Vl7SVBWE5ZnxWbeRPgEJoMqci2hc
+	zDXlQpf4dzaU37fTptf/bdDUDKr8+VV0moWZ7EUF9B21SNNjhDezg4h16OlTgK/gRWg==
+X-Received: by 2002:a05:7300:6401:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38b27896f98mr11626542eec.5.1798097608459;
+        Wed, 23 Dec 2026 23:33:28 -0800 (PST)
+Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f24c:77d3:9d5d:77e7])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm1348958eec.27.2026.12.23.23.33.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:33:28 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Ho Jie Feng <hjf3108@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH 0/7] Add BCM47622 support to the BCMBCA PMB drivers
+Date: Thu, 24 Dec 2026 15:32:52 +0800
+Message-ID: <20261224073316.285601-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -104,64 +121,48 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAOY-3nA_eWKTXwdg2pGTOygFbOgfAgQeLeyVeXLG8C-tSp73Dg@mail.gmail.com>
- <nfasbkd2ntcfafyegafovkctwozkxyxih7r4dznfq4ygnenw5l@2alxhwaks5bj>
-In-Reply-To: <nfasbkd2ntcfafyegafovkctwozkxyxih7r4dznfq4ygnenw5l@2alxhwaks5bj>
-From: Erik Peterson <emcp@enser.io>
-Date: Wed, 23 Dec 2026 19:46:54 -0800
-X-Gm-Features: Aa3M54pvYt3YBjdm4G7VfkqVu8NBhYVB-_M5zAOnvx56f3grjuoBZdlxP1ylV98
-Message-ID: <CAOY-3nDXGzxZVAJDKKxk25P+XAvS5xi134M8qng27YhcqCYRQA@mail.gmail.com>
-Subject: Re: [PATCH v2 00/18] iommu/qcom: implement support for instances on MSM8974
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: robin.clark@oss.qualcomm.com, will@kernel.org, robin.murphy@arm.com, 
-	joro@8bytes.org, alex@shazbot.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, sboyd@kernel.org, bmasney+clk@redhat.com, 
-	jbrunet+clk@baylibre.com, ulfh@kernel.org, luca.weiss@fairphone.com, 
-	iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-clk@vger.kernel.org, m.szczepaniak.000@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 5:46=E2=80=AFAM Dmitry Baryshkov
-<dmitry.baryshkov@oss.qualcomm.com> wrote:
->
-> On Tue, Dec 22, 2026 at 04:08:06PM -0800, EMCP333 wrote:
-> > Hi Dmitry,
-> >
-> > I tested v2 of this series [1] on an LG Nexus 5 (MSM8974 v2.2, A330)
-> > with next-20261221, your a3xx CP series v2, the GPU enabled in the
-> > hammerhead DT, and some unrelated Nexus 5 fixes.
->
-> Thanks for the test.
->
-> >
-> > Display works: the DSI panel comes up with fbcon and a Wayland
-> > session, and it survives s2idle (with an mdp5 resume fix, sent
-> > separately).
-> >
-> > The GPU works through its SMMU, but hangs under load. 30 second rounds
-> > of glmark2-es2-wayland at 800x600:
-> >
-> >   glmark2, autosuspend delay 500 ms:          0 of 4 rounds hung
-> >   glmark2 + mpv, autosuspend delay 500 ms:    1 of 4 (1 hang)
-> >   glmark2 + mpv, autosuspend delay 66 ms:     2 of 4 (3 hangs)
-> >
-> > The GPU SMMU reported faults on two occasions, each followed by a hang
-> > 3 to 5 s later. The first one:
-> >
-> >   [ 1142.074228] *** fault: iova=3D         6fefc00, flags=3D0
-> >   [ 1142.074285] *** fault: iova=3D         6df9640, flags=3D0
-> >   [ 1144.944635] hangcheck detected gpu lockup rb 0!
->
-> Please make sure that you use the latest Mesa, there have been several
-> important fixes for a3xx in the last few months.
+The BCM47622 reaches its Power Management Bus through the same PMC3
+interface as the BCM6846.
 
-The runs in the table used Mesa 26.3.2. One correction: in longer runs
-most of the SMMU faults came about 1 s after a hang recovery, not before
-the hang, so they may be a result of it and not the cause.
+Add support for it alongside existing BCM6846 support by specifying
+the BCM47622 specific data.
 
-Thank you,
-Erik Peterson
+Tested on the ASUS RT-AX55 (BCM6755)
+
+Ho Jie Feng (7):
+  dt-bindings: mfd: brcm,bcm6846-pmc: Add BCM47622
+  mfd: bcmbca-pmb: Add BCM47622 support
+  pmdomain: bcm: bcmbca-pmb: Add BCM47622 support
+  reset: bcmbca-pmb: Add BCM47622 support
+  clk: bcm: bcmbca-pmb: Add BCM47622 support
+  hwmon: (bcm_pmb_pvtmon) Add BCM47622 support
+  ARM: dts: broadcom: bcm47622: Add PMC
+
+ .../bindings/mfd/brcm,bcm6846-pmc.yaml        | 35 ++++++---
+ Documentation/hwmon/bcm_pmb_pvtmon.rst        |  8 +-
+ MAINTAINERS                                   |  3 +
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi      | 46 ++++++++++++
+ drivers/clk/bcm/Kconfig                       |  3 +-
+ drivers/clk/bcm/clk-bcmbca-pmb.c              | 37 ++++++++--
+ drivers/hwmon/Kconfig                         |  6 +-
+ drivers/hwmon/bcm_pmb_pvtmon.c                | 73 ++++++++++++++-----
+ drivers/mfd/Kconfig                           |  3 +-
+ drivers/mfd/bcmbca_pmc3_pmb.c                 | 38 +++++++++-
+ drivers/pmdomain/bcm/Kconfig                  |  5 +-
+ drivers/pmdomain/bcm/bcmbca-pmb.c             | 42 +++++++++--
+ drivers/reset/reset-bcmbca-pmb.c              | 24 ++++++
+ include/dt-bindings/clock/brcm,bcm47622-pmb.h |  8 ++
+ include/dt-bindings/power/brcm,bcm47622-pmb.h |  8 ++
+ include/dt-bindings/reset/brcm,bcm47622-pmb.h |  8 ++
+ 16 files changed, 297 insertions(+), 50 deletions(-)
+ create mode 100644 include/dt-bindings/clock/brcm,bcm47622-pmb.h
+ create mode 100644 include/dt-bindings/power/brcm,bcm47622-pmb.h
+ create mode 100644 include/dt-bindings/reset/brcm,bcm47622-pmb.h
+
+
+base-commit: 5a05cba5d4d4d5cd80e893bc0be7c36e3273c5b9
+-- 
+2.53.0
+
