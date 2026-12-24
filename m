@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798121858;
-	b=sIfaXTgq1j4aaRQ9i94HelWEz4Lx22UsxOHt14PhnaWmh8ZkUvFsugaS9k+QbQYrsfgx
-	 ktJ/Yq8+vllmiNWQ3GeBZyB0MWkraE8QeAX9bRp2LmfaCe864t76OvhdLVdJeKTmBwX1A
-	 FO5/7cc74EJKygXnwIdNeHWtmd6fg2A6BbkWW6f5J02WlVbucMNWXHyGj2dR2VwhIE+EJ
-	 bJG5QdyZaRmU/pNGlzTORjdOdcNfOVa3nNxQeLW7mkHeLgHs8f4zwmTs2GeHpu/wTb5rM
-	 r1SZg0M/G/P5fJuwS1JZxcdL9cA/ifj7BFPw+PhBX0bEqJ3R1+VRoHIqo67Lcd6cyNQ==
+	t=1798122018;
+	b=f1Ogchkt19l93qyNEgcZauMA2k/MQRApZ7mFMZnpqu+ZuJ40sGbq33OXBcS7YNCWfCHQ
+	 2auX0fbTFdxTrzm1tzHGhUJVBDbTZAH2j6YFyi+uw6vU4c67u2Bo+RE+qzBptxn1zt6Hu
+	 dJJiDbOTAv7tVix8zx+Eey9FitHHMdG9c/4myB8xvluCJliNptR0zxhgusKQ53JKbkthr
+	 TjMwXtmv+1DkXEJJkIYEGjSj4uj7oS8E4kv+ZmiPnn2CLGk0CzmG0nkJWXA6KJQ0GjGBm
+	 wsKxHqc3lSp5QZfbTCViw5KkIZMZOz3vImA4I9rhh9hlRMx7nrb4RFp+OLiAkzsL/XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122018;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=pKIchq/jg/TxTCjJffBhSW+n92cybcXMQJkcSAbipaA=;
-	b=ZF/uNW/V9hzYi2kOet7CxJCnxPn0oM+JlVKE9bHTlskPfveA8MQbC5rLj7U4Cv5LxtwM
-	 eyIPJq34Q46BF9C8yUoQQH+u9h7HLQA5lShZqjSyibNF70ezz36K13EOUKBDfHQnvNfjA
-	 J8KZqBQhtrSLOhdMbnTPBJwxIlF4ZjWgSfjgamld30ophTCnPfekhO8tg3AMmuVI6vfqj
-	 AeJo0IMwvjyHpDVj3J0bmIigjqgOe8+BJX5gNOrkzOsB87v5NEDOLaUPfgF+rZjwwU9xH
-	 bMHgsqrhcP7XQDCzg8VoSSzDLJ8V1LaDTafxR/U0WG96mGEYJ1/WvlVKgaJgfIDQ2CQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=NDWX1PKKY4Vz07QPLPhZKdYozyVoGpwSY0vMC6Uzmz8=;
+	b=wJirqIdt9mNVsfCtFV+8XoiIT2FYAGeClakbMcc5J06kdrTd6wkB/7hTZUgAZB/fb2Jf
+	 OvJoupi2069b2jOH6piB7WmGkqhHmL09LVzIodXMuy0D1ymNXL3ju2AyoM2sOlwrqhBXz
+	 mV0qvk2Md52aDVyaUODmTnI7W+VY6u/9o9qD87TK6tfxNN6Nzn7VKc1baMwtDTNYjWdOc
+	 h6domG+U6uu2XBaX5gWANm/V8AsqgdeVaXLPNejNmtysxNG56YRR9iOnA5fPzTzlvYWAz
+	 zv5NzOgYhSi94WRMAFz5HrMH+/jpKa8hlNPIzAs8LwxwQSLPIuKd54+rcGUy2bSBk1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=t0rS821R;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lWQ28jsg;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDD2606A31F
-	for <linux-clk@vger.kernel.org>; Thu, 24 Dec 2026 14:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FDD2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8DD606A31A;
+	Thu, 24 Dec 2026 14:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF8DD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=t0rS821R
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lWQ28jsg
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2812BC0D61A;
-	Thu, 24 Dec 2026 14:17:34 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 268394E41A84;
+	Thu, 24 Dec 2026 14:20:16 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C79A2604ED;
-	Thu, 24 Dec 2026 14:17:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 47F61102F1ED1;
-	Thu, 24 Dec 2026 15:17:27 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CCE91604ED;
+	Thu, 24 Dec 2026 14:20:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5052102F1ED1;
+	Thu, 24 Dec 2026 15:20:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798121853; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=pKIchq/jg/TxTCjJffBhSW+n92cybcXMQJkcSAbipaA=;
-	b=t0rS821R2Ov96t/N4YpaMwatWLsq8AXr5n+Oez55CAvDI5mzcvEEKMSeSRZFhg1dzBSbF6
-	MdNKMNb1VC9XUFLD7hO0Ij+AQVjyQuv/LM6Xxsz/PWqTOgpndTT/5vya1CTdyMCZX+nUqP
-	MnqOd+um3UQQRYXHNDYDZ0lmEPpGj0f9Zt7juik2F+xwdTqp0Ehb1XLCCYGQRjYbM2hUO+
-	4ZOVwJdenA57QZkwkK5iPBL8g0djEjFFxm+bh2JVvrGjm33hlk75E6jgQm9UMyQflGjftm
-	dyDMMmz6acmVjHLBet7RtB+veZdPJri6tydJrsyDW4srb5d9fdotFuob8SSmPg==
+	t=1798122014; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=NDWX1PKKY4Vz07QPLPhZKdYozyVoGpwSY0vMC6Uzmz8=;
+	b=lWQ28jsg7NrZYOtyGblI8UzDnJhcR9FWSi4wonWRCI8sKeqJXOk368zVYzFexdak14uXGn
+	KCF8eEsJIjoLC+YNBFCb7CbihC13MVBim4j1DskRfPh21gTpfpYnhwqjA6caeH3lgVGd4X
+	WoSGkVi46LloZHuVmACuWBwKruCehaD46OOdGCl/1iGuSHpdLWZ8xWK2vQphmhtHPzTZeT
+	EQ/mfYimCHMsKTd36Q8DJtkmoDvyg59EJEUqr+FOX/5rjTzNV82dS3r+rf5gKT+Anlczbp
+	eVoYciiM1XuNJiM07Kpn0fmVW5SNWRVCuBhvyOo8aK1V4AbXOM7ytK0dvY9RLQ==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Jerome Brunet <jbrunet@baylibre.com>
 Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
@@ -67,14 +69,15 @@ Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
  <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
   linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
   linux-doc@vger.kernel.org
-Subject: Re: [PATCH 9/9] clk: warn about pass-through clocks with recalc_rate()
-In-Reply-To: <20261218-clk-ccf-range-fixups-v1-9-3c515a04a7f4@baylibre.com>
-	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:15 +0100")
+Subject: Re: [PATCH 3/9] clk: use __clk_set_parent() to switch parents in
+ clk_change_rate()
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-3-3c515a04a7f4@baylibre.com>
+	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:09 +0100")
 References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-	<20261218-clk-ccf-range-fixups-v1-9-3c515a04a7f4@baylibre.com>
+	<20261218-clk-ccf-range-fixups-v1-3-3c515a04a7f4@baylibre.com>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 24 Dec 2026 15:17:27 +0100
-Message-ID: <87bj6a4vbc.fsf@bootlin.com>
+Date: Thu, 24 Dec 2026 15:20:10 +0100
+Message-ID: <875wwi4v6t.fsf@bootlin.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -84,20 +87,35 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hello,
+On 18/12/2026 at 20:05:09 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
 
-> --- a/Documentation/driver-api/clk.rst
-> +++ b/Documentation/driver-api/clk.rst
+> clk_change_rate() has its own copy of the parent switch sequence of
+> __clk_set_parent(). This copy has no error handling. If the hardware
+> refuses the switch, the framework continues as if the clock has the new
+> parent.
+>
+> Use __clk_set_parent() in clk_change_rate(). When the clock has
+> set_rate_and_parent(), __clk_set_parent() can now program the rate
+> together with the parent.
+>
+> If the hardware refuses the switch, the clock tree now keeps the old
+> parent, as the hardware does. clk_change_rate() still does not report
+> the error.
+>
+> Fixes: 3fa2252b7a78 ("clk: Add set_rate_and_parent() op")
+> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 
-...
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 
-> +A clock without ``.recalc_rate`` runs at the rate of its parent, and a
-> +rate request made to it is passed unchanged to the parent if the clock
-> +has ``CLK_SET_RATE_PARENT``.
+I don't know if you intend to prevent these fixes to be backported or
+not? If that's the case I would recommend to explicitly tell it with a
+ Cc: stable-no-autosel tag (I don't remember the exact line for
+ that). If you however do intend to see them backported, an explicit tag
+ might be relevant.
 
-Isn't this colliding with the existing definition (clk-provider.h) which
-recommends to initialize the clock rate to 0 if there is no
-.recalc_rate? Maybe this kdoc shall be updated as well.
+Cheers,
+Miqu=C3=A8l
