@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217400;
-	b=jlwUkNotcX2LtMLA15ljRLJslolUALeKT7hibSJgIORvyri5MNaTnybJrKonvK2Jh79E
-	 sd6PR4UnoUlhv7Lcw7ngqVsApUImPzLjc4L5Pnae/tV9VpRL2g1UWEgsGjYy6YfWW8lYK
-	 bMD2KQieCv+dpZ78Fqe25MbgLcHvI/0J0vRDNq+/+whpS5PQekRf+i9uytR7ZRjoFcBh8
-	 xdeSwMvBCRvF+ptgdz33xny4PCwVcf+G93ddjSmIObcG5CctgRBQE4UdwJoloz5qYk4Rg
-	 XBu5BUD0+DYnb2fDf/0K7/mCfRAosnbgc8irfqRvxKJdvhIYmgKu1OrY88L/SEunESA==
+	t=1798217490;
+	b=qzjmGe4r4F8l/gvrWU9Qc6UH85WKHqU8aYmTDG9V4gqQoZAXcrPK8PoO6Lu2sw8SgaxE
+	 htAvuWSL3Y37ZrqsAoV5ogqvFHrlOb41uzFLnNzMvQnEDKY+KHPCRlhpAphdNru6+E8Je
+	 jCrChHEDair686A8YkYXttZZHCTuL165f2MtI0vuHQFl34WM9jVclw3u9cnHMcBIIVpYi
+	 3bLZz9fz0ip+8h712BZCHHdw0aSnucvwiLMvSOY9eSwtTHhYllT98TFwysyeHPElk/pcN
+	 OztBnS/9Y05Ccm7RVAYW4H7xZ0I+pra0oU52IDRr/46Xd3s6dWrRkprBsmMXTArZA7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217490;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lksYXARlI8oPvq3An0Mzvnh5Fkw/AQYIoJ7hWn164jE=;
-	b=tzzIofY8PUQA+W1OOQ2a6e3Uro+haKMkuLabmn4DBRy+iuLJHiTSPzwViFr8e7LKNEKw
-	 q8kLLSIyC9MmE6nLtiCv3bv5Yy9HfX3OzLv3hEAhEUqp6jIWluufqTPgr2FTu94gp1iBL
-	 3ux5Y4rTMBDuV+cSqekTAAoqitnaOB3FqQk1zJLZFYld7FwVBy52Wy1C2zKteLmmpuwHy
-	 BCuWMrteW+I+4lN97Yv6yX7fLfeyg0/2+PEAAsoHtM3UCn+j1glNDsM6bUGcLJsb7LUHx
-	 Yu2cqPDS4LwH6dRFGLpcWrEPuJp72hbFiFKHYztzRYBV6wfA4cpzueD00F4u24N/1OA==
+	bh=eIi+BotOj98+E9V3FE2aMzOo0mTKpnlpWbi7yQzUY3k=;
+	b=xanRJJW+YGYX6MeSDiQ3ejLrMCqUkdr2RiaeoBpkatwwUlIPb0JB/2HE6Sfa13KyDX0U
+	 vel8bAse4poDPTt5CMVP92nDZplv62yr9eVGKwJuwW/n6cl2dER2VgmUZkAyakEi2xM7+
+	 aA45SdzgPz0Kk+BT/SRmRVo771+IWK3pzZsyYfGRuEzQv2d20KJ36gObDyoko5UZBZlub
+	 tkmbnOMCc5ytbkY+YranI1uhOIE2U0duaG7oHDNlEKyiCCAEWVR5649B3wifscNz/plQc
+	 ZcRha9YL3dLHvL0P+y2adF96zpqA0qnG/Dx6tTRh+hAZSTSl7FjLQ5wecVBlsKDUqzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EgANe/9w";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaLM3gs7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EDA606A31A;
-	Fri, 25 Dec 2026 16:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED96606A31A;
+	Fri, 25 Dec 2026 16:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgANe/9w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BE61F000DA;
-	Fri, 25 Dec 2026 16:49:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaLM3gs7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1E21F000DA;
+	Fri, 25 Dec 2026 16:51:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798217399;
-	bh=lksYXARlI8oPvq3An0Mzvnh5Fkw/AQYIoJ7hWn164jE=;
+	s=k20260515; t=1798217490;
+	bh=eIi+BotOj98+E9V3FE2aMzOo0mTKpnlpWbi7yQzUY3k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EgANe/9wWLnREmHQ1nkRIhM46PqM8BxQZhFWNCYOsvrDXhdVAwgq0nvdhPPTAJyeU
-	 /Gnr/IpC5ZKCwkXzUMTCe+eUvC2+2ymLKJGVGpVi3uXpNsisJlq9NGJJPcgbCpocM8
-	 b2mIZ66n4JrcslWrXZ3o9LHtPb3PQ+aCX6kQFVmy2jTcZLDsplOAgv4ULokfrUE9Wd
-	 lduDHmmLInpgCCbI9QupDdAkVaeo/HDaEY7e8s8t9HDo4y7jnbqmmOvKtDSbK6BzJN
-	 W3WZejh3Aggkg0D5dX+Y9SGicnoUccEJdxG/JH0H8E++03sFkwaLAQl0V77wvJLjEI
-	 UPlayV0etE53Q==
-Message-ID: <sashiko-outbox-288347@kernel.org>
+	b=UaLM3gs75F1zMv3/JzAo1YEnF9IoTr9f6dEJN3F0mRa2t37biwdnnqevSlnjS6P5e
+	 HH0EQR86SC/jSD8HIRTbP8Rpf75lTUVn7+wSHEVR0uPiAUIHJtwSjmH98l/3wNxtmC
+	 7dHpLq71wBsjLZPCjceD5OoSG8JFt1/KkqHzfLOKzPtT2+WKmfhbFc0ZYyfDuCISCM
+	 wYWF6t8QkIpUNfHT0Tsz8khH5XrHkAsHNuHaWJyFL9woH43/frXTgSM59lah4h7ZFg
+	 2OWrHC8da4oxVmSDu5cSxdfxgWVhXSQsAOODQNxCpTiM400pSeyEfDY/Xe+URTQTqN
+	 FHh7vrR1IGAig==
+Message-ID: <sashiko-outbox-288348@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/11] arm64: dts: qcom: sm8750: Add CRM property to
- dispcc node
+Subject: Re: [PATCH v2 09/11] clk: qcom: dispcc-sm8750: Add support to
+ control MDP clocks using CESTA
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-11-236c24399aea@oss.qualcomm.com>
+In-Reply-To: <20261225-cesta-sm870-dispcc-v2-9-236c24399aea@oss.qualcomm.com>
 References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
- <20261225-cesta-sm870-dispcc-v2-11-236c24399aea@oss.qualcomm.com>
+ <20261225-cesta-sm870-dispcc-v2-9-236c24399aea@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,194 +61,374 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 16:49:58 +0000
+Date: Fri, 25 Dec 2026 16:51:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 15 potential
 issues to consider:
-- [High] arm64: dts: qcom: dispcc probes before disp_crm and silently
-  skips CRM ops
-- [High] soc: qcom: crm_send_cmd() deadlocks forever after timeout or
-  !cmd->wait vote
-- [Medium] clk: qcom: link failure with COMMON_CLK_QCOM=3Dy and QCOM_CRM=3Dm
-- [Medium] clk: qcom: stale parked_cfg breaks clk_rcg2_crm_recalc_rate()
-- [Medium] clk: qcom: kcalloc() freq_tbl leak in
+- [High] clk: qcom: dispcc-sm8750 CRM probe-order race and discarded
+  error
+- [High] soc: qcom: stale in_progress in crm_send_cmd() deadlocks
+  prepare_lock
+- [Medium] clk: qcom: stale parked_cfg on vote error in
+  clk_rcg2_crmb_set_rate()
+- [Medium] clk: qcom: memory leak of CRM freq_tbl in
   clk_rcg2_crm_populate_freq_table()
-- [Medium] clk: qcom: runtime PM ref leak on error in
+- [Medium] clk: qcom: runtime PM leak on error in
   clk_rcg2_crm_determine_rate()
-- [Medium] soc: qcom: crm_get() drops device ref without device link or
-  crm_put()
-- [Medium] clk: qcom: ERR_PTR stored in crm_dev and unrolled ops
-  mutation oopses get_crm_drv()
-- [Medium] soc: qcom: crm_probe_get_irqs() requests IRQs before sw_votes
-  alloc and mishandles teardown
-- [Medium] soc: qcom: crm_probe_get_irqs() writes bogus IRQ_ENABLE
-  offsets for BW_PT_VOTE_VCD
-- [Low] clk: qcom: stale @regs member in struct clk_crm kernel-doc
+- [Medium] clk: qcom: clk_rcg2_crm_init() overwrites static freq_tbl
+  with NULL
+- [Medium] clk: qcom: disp_cc_pll0 NOCACHE corrupts MDP rate via zero
+  parked_cfg
+- [Medium] soc: qcom: crm_get() returns unreferenced crm->dev without
+  device link
+- [Medium] soc: qcom: crm_send_cmd() races with IRQ to re-init active
+  completion
+- [Medium] soc: qcom: crm: IRQ enabled before allocating sw_votes in
+  crm_probe_get_irqs()
+- [Medium] soc: qcom: crm: ZERO_SIZE_PTR dereference in
+  crm_vote_complete_irq()
+- [Medium] soc: qcom: crm: BW_VOTE_RESP_REQ set on SLEEP/WAKE votes in
+  crm_send_cmd()
+- [Medium] clk: qcom: link failure when COMMON_CLK_QCOM=3Dy and QCOM_CRM=3Dm
+- [Low] clk: qcom: non-existent @regs member in struct clk_crm
+  kernel-doc
+- [Low] soc: qcom: crm: missing MMIO readback before udelay(1) in
+  crm_send_cmd()
 --
 
-commit a3aa0c5a1f6c01a280c449871695d79fabac1c92
+commit f2740a2d96ce9dfcfa9be90ec425d55b3a6a86fc
 Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-arm64: dts: qcom: sm8750: Add CRM property to dispcc node
+clk: qcom: dispcc-sm8750: Add support to control MDP clocks using CESTA
 
-This commit adds the qcom,crm phandle referencing disp_crm to the SM8750
-dispcc node so dispcc can control CESTA-managed display MDP clocks through
-CRM.
+This commit wires the SM8750 display MDP RCG and display PLL0 into the
+QCOM CRM framework so they can be controlled via CESTA hardware, and
+adds CLK_GET_RATE_NOCACHE to disp_cc_pll0.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/q=
-com/sm8750.dtsi
-> index a8e94e222f609..7de642fc7109a 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-> @@ -3981,6 +3981,8 @@ dispcc: clock-controller@af00000 {
->  			power-domains =3D <&rpmhpd RPMHPD_MMCX>;
->  			required-opps =3D <&rpmhpd_opp_low_svs>;
+> diff --git a/drivers/clk/qcom/dispcc-sm8750.c b/drivers/clk/qcom/dispcc-s=
+m8750.c
+> index 3205ce5c1ad9e..14ead1422e666 100644
+> --- a/drivers/clk/qcom/dispcc-sm8750.c
+> +++ b/drivers/clk/qcom/dispcc-sm8750.c
+> @@ -70,6 +70,10 @@ enum {
+>  	P_SLEEP_CLK,
+>  };
 > =20
-> +			qcom,crm =3D <&disp_crm>;
-> +
->  			#clock-cells =3D <1>;
->  			#reset-cells =3D <1>;
->  			#power-domain-cells =3D <1>;
-
-[Severity: High]
-Can dispcc probe before disp_crm and silently fall back to non-CRM clock
-ops?
-
-of_supplier_bindings[] in drivers/of/property.c has no entry for qcom,crm,
-so fw_devlink does not order disp_crm ahead of dispcc.  Both drivers use
-module_platform_driver() and drivers/Makefile links clk/ before soc/, so
-built-in disp_cc_sm8750_driver probes before crm_driver binds.
-
-When disp_crm has not bound yet, crm_get() in drivers/soc/qcom/crm.c
-returns ERR_PTR(-ENODEV) instead of ERR_PTR(-EPROBE_DEFER), and
-qcom_cc_really_probe() in drivers/clk/qcom/common.c logs the error from
-qcom_cc_register_crm_clks() without returning it.  disp_cc_pll0 and
-disp_cc_mdss_mdp_clk_src then register with direct-register ops instead of
-CRM ops and attempt direct register writes on CESTA-managed clocks.
-
-[Severity: Medium]
-Does building with CONFIG_COMMON_CLK_QCOM=3Dy and CONFIG_QCOM_CRM=3Dm fail =
-to
-link vmlinux?
-
-COMMON_CLK_QCOM in drivers/clk/qcom/Kconfig has no dependency on
-QCOM_CRM || !QCOM_CRM, while include/soc/qcom/crm.h exposes the non-stub
-declarations under IS_ENABLED(CONFIG_QCOM_CRM).  Built-in clk-qcom.o then
-calls crm_get(), crm_read_lut(), and crm_write_bw_vote() from crm.ko,
-failing the link with undefined references.
-
-[Severity: Medium]
-Can a failed CRM bandwidth vote leave rcg->parked_cfg stale in
-clk_rcg2_crmb_set_rate()?
-
-clk_rcg2_crmb_set_rate() in drivers/clk/qcom/clk-rcg2.c updates
-rcg->parked_cfg before calling clk_rcg2_vote_bw() and does not restore it
-on error.  Since clk_change_rate() ignores the set_rate() return value and
-immediately caches clk_rcg2_crm_recalc_rate(), CCF records the failed
-target rate as the active rate.
-
-Also, clk_rcg2_crm_determine_rate() populates rcg->freq_tbl without
-initializing rcg->parked_cfg, so calling clk_round_rate() before the first
-clk_set_rate() makes clk_rcg2_crm_recalc_rate() return freq_tbl[0].freq
-instead of the current hardware rate.
-
-[Severity: Medium]
-Does clk_rcg2_crm_populate_freq_table() leak rcg->freq_tbl on unbind or
-rebind?
-
-It allocates freq_tbl with unmanaged kcalloc() in
-drivers/clk/qcom/clk-rcg2.c, and disp_cc_sm8750_driver has neither a
-.remove callback nor .suppress_bind_attrs =3D true.  Unbinding or unloading
-dispcc-sm8750 leaks the table, and rebinding overwrites rcg->freq_tbl with
-NULL in clk_rcg2_crm_init() without freeing the previous allocation.
-
-[Severity: Medium]
-Does clk_rcg2_crm_determine_rate() leak a runtime PM reference when
-pm_runtime_get_sync() fails?
-
-When !rcg->freq_tbl, clk_rcg2_crm_determine_rate() returns ret directly on
-pm_runtime_get_sync(dev) failure without calling pm_runtime_put_noidle().
-That leaves usage_count incremented and prevents dispcc and RPMHPD_MMCX
-from runtime suspending; using pm_runtime_resume_and_get() would avoid the
-leak.
-
-[Severity: Medium]
-Should crm_get() retain a device reference or add a supplier device link
-to disp_crm?
-
-crm_get() in drivers/soc/qcom/crm.c calls put_device(&pdev->dev) before
-returning crm->dev, and neither crm_get() nor fw_devlink adds a
-consumer-supplier link.  Because disp_crm is declared after dispcc in
-sm8750.dtsi, disp_crm suspends earlier during system suspend, and dispcc
-keeps an unreferenced crm->crm_dev pointer that would dangle if disp_crm
-is removed.
-
-[Severity: Medium]
-Can get_crm_drv() dereference an ERR_PTR after a probe retry or rebind
-where crm_get() fails?
-
-On an initial successful qcom_cc_register_crm_clks() call,
-qcom_register_crm_clk() mutates static disp_cc_mdss_mdp_clk_src_init.ops
-in place to &clk_rcg2_crmb_ops without restoring it on probe failure or
-unbind.  If a later probe fails crm_get(), qcom_cc_register_crm_clks()
-stores the ERR_PTR directly into static crm->crm_dev and
-qcom_cc_really_probe() continues registering the clock with the mutated
-ops.
-
-A subsequent clk_rcg2_vote_bw() -> crm_write_bw_vote() -> get_crm_drv()
-call checks only if (!dev) before dev_get_drvdata(dev), oopsing on the
-ERR_PTR.
+> +static struct clk_crm disp_crm =3D {
+> +	.max_perf_ol =3D 10,
+> +};
 
 [Severity: Low]
-In drivers/clk/qcom/common.h, the kernel-doc comment for struct clk_crm
+In drivers/clk/qcom/common.h, the kernel-doc for struct clk_crm
 documents a @regs member that does not exist in the struct definition,
-which causes a W=3D1 kernel-doc warning.
+which produces a W=3D1 kernel-doc warning.
+
+[Severity: Medium]
+Can disp_crm.crm_dev become a dangling pointer if the CRM platform
+device is removed?
+
+In drivers/soc/qcom/crm.c, crm_get() drops its device reference with
+put_device(&pdev->dev) before returning crm->dev, and
+qcom_cc_register_crm_clks() stores that pointer without taking a
+reference or adding a device link.  If the CRM device is unregistered,
+disp_cc_mdss_mdp_clk_src will dereference freed memory in crm_read_lut()
+or crm_write_bw_vote().
+
+[ ... ]
+
+> @@ -88,21 +92,22 @@ static struct alpha_pll_config disp_cc_pll0_config =
+=3D {
+>  	.user_ctl_hi_val =3D 0x00000002,
+>  };
+> =20
+> +static struct clk_init_data disp_cc_pll0_init =3D {
+> +	.name =3D "disp_cc_pll0",
+> +	.parent_data =3D &(const struct clk_parent_data) {
+> +		.index =3D DT_BI_TCXO,
+> +	},
+> +	.num_parents =3D 1,
+> +	.flags =3D CLK_GET_RATE_NOCACHE,
+> +	.ops =3D &clk_alpha_pll_taycan_elu_ops,
+> +};
+
+[Severity: Medium]
+Can adding CLK_GET_RATE_NOCACHE to disp_cc_pll0 overwrite the cached
+rate of disp_cc_mdss_mdp_clk_src with the lowest LUT frequency?
+
+After clk_rcg2_crm_init() clears rcg->freq_tbl, a clk_round_rate() or
+equal-rate clk_set_rate() call populates rcg->freq_tbl in
+clk_rcg2_crm_determine_rate() without updating rcg->parked_cfg (still
+0).  When clk_get_rate() on disp_cc_pll0 then runs __clk_recalc_rates()
+down to its children, clk_rcg2_crm_recalc_rate() returns
+rcg->freq_tbl[rcg->parked_cfg].freq, i.e. freq_tbl[0].freq.
+
+A subsequent clk_prepare_enable() invokes clk_rcg2_crmb_prepare(),
+which votes CESTA using clk_hw_get_rate(hw) and underclocks MDP to that
+lowest frequency.
+
+[ ... ]
+
+> @@ -680,25 +685,25 @@ static const struct freq_tbl ftbl_disp_cc_mdss_mdp_=
+clk_src[] =3D {
+>  	{ }
+>  };
+> =20
+> -static struct clk_rcg2 disp_cc_mdss_mdp_clk_src =3D {
+> -	.cmd_rcgr =3D 0x8150,
+> -	.mnd_width =3D 0,
+> -	.hid_width =3D 5,
+> -	.parent_map =3D disp_cc_parent_map_9,
+> -	.freq_tbl =3D ftbl_disp_cc_mdss_mdp_clk_src,
+> -	.clkr.hw.init =3D &(const struct clk_init_data) {
+> -		.name =3D "disp_cc_mdss_mdp_clk_src",
+> -		.parent_data =3D disp_cc_parent_data_9,
+> -		.num_parents =3D ARRAY_SIZE(disp_cc_parent_data_9),
+> -		.flags =3D CLK_SET_RATE_PARENT,
+> -		/*
+> -		 * TODO: Downstream does not manage the clock directly, but
+> -		 * places votes via new hardware block called "cesta".
+> -		 * It is not clear whether such approach should be taken instead
+> -		 * of manual control.
+> -		 */
+> -		.ops =3D &clk_rcg2_shared_ops,
+> +static struct clk_init_data disp_cc_mdss_mdp_clk_src_init =3D {
+> +	.name =3D "disp_cc_mdss_mdp_clk_src",
+> +	.parent_data =3D disp_cc_parent_data_9,
+> +	.num_parents =3D ARRAY_SIZE(disp_cc_parent_data_9),
+> +	.flags =3D CLK_SET_RATE_PARENT,
+> +	.ops =3D &clk_rcg2_shared_ops,
+> +};
+> +
+> +static struct clk_rcg2_crm disp_cc_mdss_mdp_clk_src =3D {
+> +	.rcg =3D {
+> +		.cmd_rcgr =3D 0x8150,
+> +		.mnd_width =3D 0,
+> +		.hid_width =3D 5,
+> +		.parent_map =3D disp_cc_parent_map_9,
+> +		.freq_tbl =3D ftbl_disp_cc_mdss_mdp_clk_src,
+> +		.clkr.hw.init =3D &disp_cc_mdss_mdp_clk_src_init,
+>  	},
+> +	.crm_vcd =3D 1,
+> +	.crm =3D &disp_crm,
+>  };
+
+[Severity: Medium]
+Does clk_rcg2_crm_init() permanently overwrite the static
+ftbl_disp_cc_mdss_mdp_clk_src pointer in disp_cc_mdss_mdp_clk_src?
+
+When CRM is active, qcom_register_crm_clk() mutates the static
+clk_init_data ops in place and clk_rcg2_crm_init() sets
+rcg->freq_tbl =3D NULL without restoring either on probe failure or
+driver unbind.  If the driver is later rebound without CRM, the
+fallback frequency table and non-CRM ops are lost and rate
+determination fails.
+
+[Severity: Medium]
+Does clk_rcg2_crm_determine_rate() leak a runtime PM usage reference
+when pm_runtime_get_sync() fails?
+
+drivers/clk/qcom/clk-rcg2.c:clk_rcg2_crm_determine_rate() {
+	...
+	ret =3D pm_runtime_get_sync(dev);
+	if (ret < 0)
+		return ret;
+	...
+}
+
+Because pm_runtime_get_sync() increments usage_count even on error,
+returning without pm_runtime_put_noidle(dev) (or switching to
+pm_runtime_resume_and_get()) prevents the display clock controller and
+its power domain from runtime suspending.
+
+[ ... ]
+
+> @@ -1865,6 +1870,11 @@ static struct clk_regmap *disp_cc_sm8750_clocks[] =
+=3D {
+>  	[DISP_CC_XO_CLK_SRC] =3D &disp_cc_xo_clk_src.clkr,
+>  };
+> =20
+> +static const struct crm_clk_data disp_cc_sm8750_crm_clks[] =3D {
+> +	CRM_CLK_PLL(disp_cc_pll0),
+> +	CRM_CLK_RCG_CRMB(disp_cc_mdss_mdp_clk_src),
+> +};
+
+[Severity: Medium]
+Does clk_rcg2_crmb_set_rate() leave rcg->parked_cfg pointing at the
+unapplied rate when clk_rcg2_vote_bw() fails?
+
+drivers/clk/qcom/clk-rcg2.c:clk_rcg2_crmb_set_rate() {
+	...
+	rcg->parked_cfg =3D perf_index - 1;
+
+	if (!clk_hw_is_prepared(hw))
+		return 0;
+
+	return clk_rcg2_vote_bw(hw, rate);
+}
+
+Because clk_change_rate() ignores the return value of ops->set_rate()
+and immediately recalculates core->rate via clk_rcg2_crm_recalc_rate(),
+CCF caches the failed target rate.  Later clk_set_rate() retries for
+that same rate then return 0 early in clk_core_set_rate_nolock()
+without re-sending the CRM vote.  Updating rcg->parked_cfg only after
+clk_rcg2_vote_bw() succeeds would avoid this.
+
+[Severity: Medium]
+Is the freq_tbl allocated by clk_rcg2_crm_populate_freq_table() leaked
+when disp_cc_sm8750 is unbound or unloaded?
+
+clk_rcg2_crm_populate_freq_table() allocates freq_tbl with kcalloc()
+and stores it in rcg->freq_tbl without registering a teardown path or
+using devm_kcalloc(), so the table is never freed on driver removal.
+
+[Severity: Medium]
+Should crm_send_cmd() set BW_VOTE_RESP_REQ only for CRM_ACTIVE_STATE
+votes?
+
+clk_rcg2_vote_bw() sets cmd.wait =3D true once and loops over
+CRM_ACTIVE_STATE, CRM_SLEEP_STATE, and CRM_WAKE_STATE, while
+crm_send_cmd() sets BIT(31) whenever vcd_type =3D=3D BW_VOTE_VCD &&
+cmd->wait without checking cmd->pwr_state.  Since completion IRQs are
+only tracked for ACTIVE_VOTE, setting BW_VOTE_RESP_REQ on SLEEP_VOTE
+and WAKE_VOTE writes a response-request bit that can trigger untracked
+completion IRQs and WARN_ON_ONCE(!votes->in_progress).
 
 [Severity: High]
-Can a single CRM completion timeout in crm_send_cmd() permanently deadlock
-subsequent clock operations?
+Can a single CRM vote timeout in crm_send_cmd() permanently deadlock
+CCF's global prepare_lock?
 
-clk_rcg2_vote_bw() submits CRM_ACTIVE_STATE votes while CCF holds
-prepare_lock.  In drivers/soc/qcom/crm.c, crm_send_cmd() sets
-vcd->sw_votes[irq_idx].in_progress =3D true, and only crm_vote_completion()
-in crm_vote_complete_irq() clears it.
+In drivers/soc/qcom/crm.c, crm_send_cmd() sets
+vcd->sw_votes[irq_idx].in_progress =3D true for CRM_ACTIVE_STATE votes.
+If wait_for_completion_timeout() returns 0, crm_send_cmd() returns
+-ETIMEDOUT without clearing in_progress.  The next MDP clock prepare,
+unprepare, or set_rate call then enters crm_send_cmd() while holding
+prepare_lock and blocks forever in wait_event_lock_irq() waiting for
+!in_progress, wedging all clock operations across the kernel.
 
-If wait_for_completion_timeout() times out, crm_send_cmd() wakes waiters
-without clearing in_progress under drv->lock, so the next CRM_ACTIVE_STATE
-vote blocks forever in wait_event_lock_irq() while holding prepare_lock.
-
-Likewise, any CRM_ACTIVE_STATE vote with cmd->wait =3D=3D false sets
-in_progress =3D true, but crm_vote_complete_irq() skips
-crm_vote_completion() when !votes->cmd.wait, leaving in_progress stuck
-true permanently.
-
-[Severity: Medium]
-Can crm_vote_complete_irq() dereference a NULL vcd->sw_votes pointer if an
-interrupt fires during crm_probe_get_irqs()?
-
-crm_probe_get_irqs() in drivers/soc/qcom/crm.c calls devm_request_irq()
-without IRQF_NO_AUTOEN and enables hardware IRQs for earlier VCDs before
-vcd->sw_votes has been allocated for the remaining VCD types.  Because
-crm_vote_complete_irq() iterates over all MAX_VCD_TYPE entries, an
-interrupt firing mid-loop can read a non-zero IRQ_STATUS and dereference
-vcd->sw_votes[k] while it is still NULL.
-
-In addition, crm_vote_complete_irq() hardcodes num_irq =3D 1 for
-BW_PT_VOTE_VCD, so if hardware reports num_resources =3D=3D 0 (making
-devm_kcalloc() return ZERO_SIZE_PTR), a pending status bit will
-dereference ZERO_SIZE_PTR.  Also, if crm_probe_get_irqs() fails partway
-through, IRQ_ENABLE_BIT writes already made to hardware are never cleared.
+The same hang occurs if any CRM_ACTIVE_STATE command is submitted with
+cmd->wait =3D=3D false, because crm_vote_complete_irq() skips
+crm_vote_completion() when !votes->cmd.wait and leaves in_progress
+stuck true.
 
 [Severity: Medium]
-Does crm_probe_get_irqs() write IRQ_ENABLE_BIT to unrelated MMIO offsets
-when BW_PT_VOTE_VCD has more than one resource?
+Can crm_send_cmd() re-initialize an active struct completion while an
+earlier waiter is still inside wait_for_completion_timeout()?
 
-crm_vote_complete_irq() and crm_send_cmd() treat BW_PT_VOTE_VCD as having
-a single shared IRQ register block at index 0, but crm_probe_get_irqs()
-loops k from 0 to vcd->num_resources - 1 and writes IRQ_ENABLE_BIT to
-0xa8 + k * 0x10.  Whenever NUM_OF_NODES_PT > 1, this writes into unrelated
-DRV register offsets and past CRMB_PT_TRIGGER at 0x100 for k >=3D 6.
+CPU0                              CPU1
+crm_send_cmd()
+  lock(&drv->lock)
+  in_progress =3D true
+  unlock(&drv->lock)
+  <hardirq>
+    crm_vote_complete_irq()
+      in_progress =3D false
+      complete(compl)
+                                  crm_send_cmd()
+                                    lock(&drv->lock)
+                                    wait_event_lock_irq(...)
+                                    init_completion(compl) <-- re-init
+  wait_for_completion_timeout(compl)
+
+Because crm_vote_completion() clears in_progress before CPU0 finishes
+waiting on compl, a concurrent caller on the same DRV and resource
+immediately passes wait_event_lock_irq() and calls
+init_completion(compl), corrupting compl->wait while CPU0 is still
+using it.  Initializing the completion once at probe time and keeping
+in_progress set until wait_for_completion_timeout() returns would
+prevent this.
+
+[ ... ]
+
+> @@ -1892,6 +1902,9 @@ static const u32 disp_cc_sm8750_critical_cbcrs[] =
+=3D {
+>  };
+> =20
+>  static const struct qcom_cc_driver_data disp_cc_sm8750_driver_data =3D {
+> +	.crm =3D &disp_crm,
+> +	.crm_clks =3D disp_cc_sm8750_crm_clks,
+> +	.num_crm_clks =3D ARRAY_SIZE(disp_cc_sm8750_crm_clks),
+>  	.clk_cbcrs =3D disp_cc_sm8750_critical_cbcrs,
+>  	.num_clk_cbcrs =3D ARRAY_SIZE(disp_cc_sm8750_critical_cbcrs),
+>  };
+
+[Severity: High]
+Does qcom_cc_really_probe() silently fall back to direct-register ops
+whenever dispcc-sm8750 probes before crm_driver?
+
+drivers/Makefile builds clk/ before soc/ and drivers/of/property.c has
+no fw_devlink entry for qcom,crm, so disp_cc_sm8750_probe() runs before
+crm_probe() on built-in kernels.  crm_get() then returns -ENODEV
+instead of -EPROBE_DEFER when drvdata is not yet set, and
+qcom_cc_really_probe() discards the error from
+qcom_cc_register_crm_clks() and registers direct-register ops instead
+of deferring probe.
+
+On older DTBs without qcom,crm or with CONFIG_QCOM_CRM=3Dn,
+qcom_cc_really_probe() also logs a spurious error via dev_err_probe()
+on every boot.  In addition, crm_probe() publishes drvdata with plain
+dev_set_drvdata() without acquire/release ordering against concurrent
+crm_get() readers.
+
+[Severity: Medium]
+Can crm_vote_complete_irq() dereference a NULL vcd->sw_votes pointer
+during crm_probe_get_irqs()?
+
+crm_probe_get_irqs()
+  devm_request_irq(..., crm_vote_complete_irq, ...)
+  drvs[i].irq =3D irq
+  for (j =3D 0; j < MAX_VCD_TYPE; j++)
+    <hardirq>
+      crm_vote_complete_irq()
+        votes =3D &vcd->sw_votes[k]
+        if (WARN_ON_ONCE(!votes->in_progress))  <-- NULL deref
+    vcd->sw_votes =3D devm_kcalloc(...)
+
+Because devm_request_irq() enables the handler before pending
+IRQ_STATUS bits are cleared and before all VCDs allocate sw_votes, any
+interrupt firing during that window crashes in hardirq context.  An IRQ
+arriving before drvs[i].irq is assigned is also ignored and left
+uncleared.
+
+[Severity: Medium]
+Can crm_vote_complete_irq() dereference ZERO_SIZE_PTR when
+NUM_OF_NODES_PT is zero?
+
+In drivers/soc/qcom/crm.c, crm_probe_get_irqs() calls devm_kcalloc()
+with vcd->num_resources, which returns ZERO_SIZE_PTR when
+NUM_OF_NODES_PT is 0 and bypasses the NULL check.  Because
+crm_vote_complete_irq() hardcodes num_irq =3D 1 for BW_PT_VOTE_VCD
+regardless of vcd->num_resources, a non-zero IRQ_STATUS for that VCD
+dereferences ZERO_SIZE_PTR in hardirq context.
+
+[Severity: Low]
+Does crm_send_cmd() need an MMIO readback before udelay(1) when pulsing
+CRMB_PT_TRIGGER?
+
+drivers/soc/qcom/crm.c:crm_send_cmd() {
+	...
+	writel_relaxed(BW_PT_VOTE_TRIGGER, addr);
+
+	udelay(1);
+
+	addr =3D crm_get_offset(drv, CRMB_PT_TRIGGER, 0, vcd_type, 0);
+	writel_relaxed(0, addr);
+}
+
+Without a readl_relaxed(addr) before udelay(1), the posted assert write
+can sit in the interconnect while udelay(1) runs and collapse the
+intended 1 us pulse width.
+
+[Severity: Medium]
+Does building with CONFIG_COMMON_CLK_QCOM=3Dy and CONFIG_QCOM_CRM=3Dm fail
+to link vmlinux?
+
+include/soc/qcom/crm.h guards the CRM declarations with
+IS_ENABLED(CONFIG_QCOM_CRM) instead of IS_REACHABLE(CONFIG_QCOM_CRM),
+and COMMON_CLK_QCOM lacks a "depends on QCOM_CRM || !QCOM_CRM"
+constraint.  In that configuration, built-in common.o and clk-rcg2.o
+emit direct references to crm_get(), crm_read_lut(), and
+crm_write_bw_vote() exported only by modular crm.ko.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cesta-sm87=
-0-dispcc-v2-0-236c24399aea@oss.qualcomm.com?part=3D11
+0-dispcc-v2-0-236c24399aea@oss.qualcomm.com?part=3D9
