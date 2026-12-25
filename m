@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183345;
-	b=KsdkP6sKYHuWvO4R5+NMCWXp/ZFW9Dteix/LWbJRJX2sd/zl4TNusdS3dfi6eqHyWw9W
-	 B97qzvcew9/2Cx5y1bRwXeA1fRxPyO/OykAhKFmUyODf9Mv6636v5oEbYOAhSrgVVKB0o
-	 aJ6ymuZj1r6uW6K7WhNZS8oQbQ9nljofisfjrHyLZiW3Hs3g7B6Vs91CojW+pqnIW7RH5
-	 3iRV6A9UJT03gEHjvy7j9W1gvLZzrZc0IRoRFlsHJq+3QQd/RHhjbMaPQp3dUYtiko2G3
-	 IExU3jW2FX581otyztYGhvTqCWLDfqfjFNSN1xZMW9jao8Kn46OldNSSSyV6o+ORBsg==
+	t=1798184402;
+	b=vNYLoDU2ijBT6aunvIAHrDiibME6oQ4S3Q9e5jH8SIpFNH2smZrOlHPaetFXZqSVXxFZ
+	 t44S8oTUw/ebnfM5CIGJlUhiUqMlX7zU1QJ+mHzBUHnOW63hQs4mAzVfB3NuQ2d94YD5d
+	 Qk4PwxWDqH5IvgMNcJeNFQLRHcvmNrhJTXU1WdLPINoAVGpQx8Ek5qHp9OZurFt/WVE1N
+	 ZPTMnxwgn+9bSsvnV0xTTnTDDFtVq8d+NK5nd1aHkEjDsWBVsRtmoKvG5ZhQQHDRRdZHj
+	 kUZphQH0kT0Cirm91Zj0mxNDoaDxCa8VKpzhaE5gVXec5gKaF40vXdY7UG4we6WUcIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183345;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WCNuBo7L7mYMXvFPbqhEQhYCOjJQc3XbOOefl04T4/o=;
-	b=nPxZd7bzmaMvMg9xRLeRkuGo2TrUgWKqhsCm41S3Ot1901sqTA6bcY4ajxaqN/LqE2iJ
-	 tTvThc8yzzuFJG81uutFMIBzkpyK3bmACtL5KOTNCiyJHFeuo7HVlBodhSw6kWypSj1tX
-	 Ktyff2Dhm2/X1ZFXmHLMA/lBUKxMBsnF8vG+SIlx6lr+gblpyzTZfO0mhvdcQnw5sHzCM
-	 jp+UrQ0ip1IC3nsbS1+mqa4o/1eGTnGW4ACox0JLhO9ACXoNr2N7SPT8gqK691rYPvL9d
-	 IdzVj6PInKjf+syLNaJw5aEYmmVHT2hGsvi7aRatuL2OOKaElNapywh0Ov1Fdlr8lHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184402;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=y8T4Km4fwZsRZcnItvsXQU9sMDsYZ/Gls58CQB5TpmQ=;
+	b=Y6E7M2uqEsG1Yws4FX//lEuedUK8TIkC+S/8NdoRqgGhKYst2kbScvOIP0Fv8XoBKf8+
+	 uqqAaRdKLrEzO1GGRsjTbMgWqaNGXqrc8nu7/OpUDKOhK1WAatgrK30vQBJTRWaV1Ngpi
+	 ZjYXQ1q5AtZ2VibUIE3b9BVy1YiTYe59wMQX4aQqTdZP0I71rFXz2VunVsSKBPOHB7HDy
+	 hAthOb2ypwCxE9DsNvj5KKdiEtM7alzZa1mutOUJv48IBRhd7q23ZslScLX52yaAltLfA
+	 iAFWiL9HrkT2JfF4S12WAxec9ukilXoVxACnRmRplpbe4sBxe4/KaR9F+8Fp5avKwsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+94iBgG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsYHz6SD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DC9606A31A;
-	Fri, 25 Dec 2026 07:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B3B606A31A;
+	Fri, 25 Dec 2026 07:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+94iBgG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35D171F000D9;
-	Fri, 25 Dec 2026 07:22:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsYHz6SD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F130F1F000D9;
+	Fri, 25 Dec 2026 07:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183345;
-	bh=WCNuBo7L7mYMXvFPbqhEQhYCOjJQc3XbOOefl04T4/o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j+94iBgG7HjmyBUdMKfFEhX2obizwSKA3lunMA0e1fJcdcv+b+z4hTKNp5InQyytH
-	 4DMOJXd7o4tC81pfNHWVF41jEyTuKGvP0j7lE2cNpg7bvsqwR5wOUabIykKAoT233q
-	 gKquOU8DibHAj4Pd/tIuJqE9iu8ia8jGtv40l5GbtR0qehBcRhUXGpwPtrCn5ssOaq
-	 +IhpBQWLjdWM9kKWpmRFEW+FMliMGipRcNaaJO0SSEA8Chk1GHFbOHn8+BFirPtjbb
-	 PFZWhMAGZX2XuR8ds56d+/7zTqyZarGNmjned8HUwYfLTDw+H3fekegaT5+RcP1DjJ
-	 jGp1KTlpESXUg==
-Message-ID: <sashiko-outbox-287972@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: tegra114: Do not pre-initialize display clocks
- parent
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
-Cc: linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org
-In-Reply-To: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
-References: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798184402;
+	bh=y8T4Km4fwZsRZcnItvsXQU9sMDsYZ/Gls58CQB5TpmQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NsYHz6SDuxGIVyGl8lFOJELAw3m7CwA8l/8MB0LRrZCIU8LqbS5sf8rCBX4IRfDCk
+	 bgwMl641DobUWJsEwFiWLNXHXxKqCqujVc8ozphk2oRMTD2bttqoPQ/NqEYcUrhVsi
+	 /IR44dDP/+/YrA40mIC3xJ8S3YHnOtw+BoAkJycGkPjYNBvq1NOjKVj8hXX3k9VYaR
+	 K2fuQiE8q+Nrkfim7J14QF+0U+2GgkKxAWi3GCe1MlK/0z0dYOFOpRveX8ho2N50C7
+	 KdP9YZv5ya2eH0sxJcqbWh75DPMUDNovbfSX2jivfAIHI8ExBDb/37aaPQxN1Hnq94
+	 bKwQ5VgZrpaWA==
+Message-ID: <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
+Date: Fri, 25 Dec 2026 08:39:56 +0100
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,51 +51,79 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:22:24 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
+To: =?UTF-8?Q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>,
+ Sam Protsenko <joe.skb7@gmail.com>, Alexey Klimov
+ <alexey.klimov@linaro.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Chanwoo Choi <cw00.choi@samsung.com>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] clk: tegra114: commit message references non-existent
-  tegra_dc_commit_state()
-- [Low] clk: tegra114: missing Fixes trailer for commit 77f71730341e
---
+On 24/12/2026 14:17, Adil Hüsrev Tepe wrote:
+> gout_rtc_pclk has a consumer the kernel cannot see: the APM (ACPM)
+> firmware. In the handler it runs for a coprocessor MIF/power request --
+> i.e. whenever WLBT, GNSS, CP or CHUB powers up -- the APM reads the RTC
+> tick counter (RTC CURTICCNT) over APB before it issues the PMU grant.
+> (The APM emits no log over any channel, so this was found by tracing the
+> firmware image statically, not from a device-side report.)
 
-commit 68ff5e0e99fe1a4ba4a98280a27cfd9baebe8744
-Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+So maybe clock should be taken by APM/ACPM device? Does the firmware
+operate/needs the clock regardless of kernel driver?
 
-> clk: tegra114: Do not pre-initialize display clocks parent
->
-> init_table[] in clk-tegra114.c still reparents TEGRA114_CLK_DISP1 and
-> TEGRA114_CLK_DISP2 to TEGRA114_CLK_PLL_P at arch_initcall.
->
-> Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
-> immediately switches CLK_SOURCE_DISP1 away from PLL_D_OUT0 while the
-> bootloader display is scanning out, desynchronizing the pixel clock from
-> the DSI bit clock when simple-framebuffer/simpledrm is used.
->
-> As in commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize
-> displays parent clock"), pre-setting the parent is unnecessary because
-> tegra-drm explicitly selects the proper parent in tegra_dc_commit_state().
-> Tegra20, Tegra30, Tegra124, and Tegra210 already omit DISP1/DISP2 from
-> init_table[].
 
-[Severity: Low]
-Does tegra_dc_commit_state() exist?  In drivers/gpu/drm/tegra/dc.c,
-tegra-drm sets the display controller parent clock via clk_set_parent() in
-tegra_dc_set_clock_rate(), called from tegra_crtc_atomic_enable().
-
-> This is a complementary fix for the simple-framebuffer node in the LG
-> LH500WX1-SD03 panel series (v3). Tested on an NVIDIA SHIELD Portable
-> (tegra114-roth) with simpledrm and tegra-drm across boot and DPMS cycles.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-
-[Severity: Low]
-This fixes display clock reparenting breaking simple-framebuffer/simpledrm
-boot display.  Should it include:
-
-  Fixes: 77f71730341e ("clk: tegra114: Initialize clocks needed for HDMI")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-tegra114-d=
-isp-clk-init-v1-1-4b676e0531b1@gmail.com?part=3D1
+Best regards,
+Krzysztof
