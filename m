@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798216848;
-	b=BUAkD92INJAQJ9VS7BcYT/jqKre6WwoI99mfjtNHVPfxo8+MJzvUAxFsh/fhfL/pHILi
-	 77FRAV88aXDwfXfxEj0Nrnv32nkGAMOD1/ji8tnBGqhzMbbcYl8kiQWLixbqZ55f7JZdg
-	 dnSTwShCv2B4a4IfPB3MRVbLSMSAI6taWr393L9JQqxSRC4XTzvwQp310gtBNtS6FRaka
-	 YblIopoiHV6w/g5IooAlcxmS/TkhIpavKNcCum4PJfjl66QUD+D7e394spOMN09yCAM7S
-	 +KvgxnqLwE1sBnkbsc3ukKRAwo0Ah+DAXZKLGKKgI/wY/KL5FGwipe0dKznpkN4AVgQ==
+	t=1798216869;
+	b=f7CZFab1gnsGBfamauEkglwB8Slxh9qD2IvPBc0TBmwJAz0z38upAUmn7Jr8ch7Yy0fD
+	 1yLTunPpDAdh9luyrotZAZ1TpoctH4UIFcdgADLacSQWjXwBR3Hc7OUwncWxUdr9lhtgB
+	 VFHWw3KBugnM2SuB/6dkkifq9qxNZ1aOv5A2yl62XwqopGEM1xrSo+8hCsYcOBVXovEpe
+	 XTvSYoNpII4CAwvrz33SrsSHqNkbSphKF8DYHLT6JkmIiJHQ+4Z+LPyZxYdP7X3aJXTXZ
+	 eQ+9/HfP3cyyNCtAiNPpncTWUE/quZLzogIL0ytVZSUynyPRoBO/9qo931ggAXzr6Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798216848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216869;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dvBeJEIUwwpC8fcL23lwunfj56vhb2ktpdHdqfX3hAM=;
-	b=ybOeDq7KLpLjcsPSYOZLstU0kpJ/V8SuuZwFfGKzo6BQE1acvkCE71GdnAzR5F4UpSg2
-	 obaMUiYZL4Itnmggvq7fHMjCY7VVBnt0Ext3rki/D10LxRuMA59r+XnivbZvURxBPzOAz
-	 DJmWJ11YfXbaJMEfh3zFO4I8eZWaoPURmGF+dPwT7Qqs1R4RgJgr9E2uSYhg2GjL+y14M
-	 9kxkw2ZkaubROFrxRqiBQwQYQMTkO1i0Uluy5bU2gFCW5KvaUYFeP6xiUdLnqtY6T1Fgk
-	 oSr2Dwlvp42C4+/OcWi5MV9nwag50sKNpAUCEAYb68vHlQ2PQBbdfyKPtBgC0UoONZw==
+	bh=wGTDfROGbIHLVoKuuiNJSrgdAWqVW3RjKtqj4pVLWB8=;
+	b=B/Hh0cosu5ImeGSLpkDZyUTlCvE73JWBF70cce/hJpzCK6iCNRLDyQGGDU+lIWYH8JHT
+	 7kbpwnT4A8CaDX16Xma0GQI0/3W73JrrSZw3rNzj3LjkIr/ux74EIwvmfplbiY2WOQsHL
+	 S2TXvSIj31JpQlbAGGMb8D22VgKkREzhkY4et+lcO97hPkduvnRebkWg1gEkB7XlvJTSv
+	 EdLJuV49H7X3kl6rgft10gc9C1db4aEflmKiMi+sVpr++wHjLcdreszI9+hIyLXPjI1Y1
+	 74LDCgkvsCBKMDQ8GVIccj+EGgJcGBwMwRXxkSkAa4bfmWrWfR5K9YgWNHkYLKHb8OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGS9TaS7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0IV1dpD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25713606A31A;
-	Fri, 25 Dec 2026 16:40:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B897606A31A;
+	Fri, 25 Dec 2026 16:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGS9TaS7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163201F000D9;
-	Fri, 25 Dec 2026 16:40:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0IV1dpD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D911F000D9;
+	Fri, 25 Dec 2026 16:41:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798216847;
-	bh=dvBeJEIUwwpC8fcL23lwunfj56vhb2ktpdHdqfX3hAM=;
+	s=k20260515; t=1798216868;
+	bh=wGTDfROGbIHLVoKuuiNJSrgdAWqVW3RjKtqj4pVLWB8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HGS9TaS7hgb41OzY5f0CCxHgVmb78NFxqK6QrFUWozkzkOOQ2rMtS24uTjJRxJIg6
-	 VuSF+uy56KfhKdEMOXp6M8P7Zd18iBROTkmQK29EV4NxPGIrMAdC8Wy/AaZ+nXur+Y
-	 +QtYhUhqKQ+sHcCn9H/jth0nffc9Ze8JG86qtiT0HwEvOX0ml+/sOanSFWrl0jY4wI
-	 SsKGnO8Jr+CzzwUQe2gw+VJ2JV7d6+bo9M7Ux8j8uLMXzUb/g4RZyHPwA5JwXgM5c/
-	 PzSSV8uh7/6v+tHoEruxbt13JzQk8vzCtUbP76TRoFfWupRmzCQsjyXSSOqznMgfgt
-	 gh0vZAusPuDxw==
-Message-ID: <sashiko-outbox-288342@kernel.org>
+	b=F0IV1dpDaW5MONXYQekvHBQGMq5xVhnH7LRBmMWERlzA912Mbgi2R+okUgsknSrib
+	 ChQVRVn3VI1+i4QP4m36ZNiAfVE1GxoxXIAp6GvmFIuUDfCqWFRa0VrVhAW3lqxgHJ
+	 j9WJIL8Ux59V+idFqr1OEnGCTGbnyIH20O1J8Mfhe1GKXcgFgYjffzrcIxD4sbrRzt
+	 Tj7K+/l42blQJJlhDyh8wr+CtS+xGZypN4aEMZEC4eGz8orp75KFv+b8kJSBpiGxXW
+	 zwx10KOmGAOwGqsLp/OZPeTn0abBhORrOqGcJC3LtWt3ag27oxbex3rWHks2jIKyjB
+	 G2z6GxlxCIMUA==
+Message-ID: <sashiko-outbox-288343@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 05/11] clk: qcom: clk-alpha-pll: Add support for CRM
- based PLL ops
+Subject: Re: [PATCH v2 02/11] dt-bindings: clock: qcom,sm8550-dispcc: Add
+ display CESTA support on SM8750
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-5-236c24399aea@oss.qualcomm.com>
+In-Reply-To: <20261225-cesta-sm870-dispcc-v2-2-236c24399aea@oss.qualcomm.com>
 References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
- <20261225-cesta-sm870-dispcc-v2-5-236c24399aea@oss.qualcomm.com>
+ <20261225-cesta-sm870-dispcc-v2-2-236c24399aea@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,88 +61,67 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 16:40:46 +0000
+Date: Fri, 25 Dec 2026 16:41:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] clk: qcom: clk_alpha_pll_crm_ops sets determine_rate without
-  set_rate
-- [Low] clk: qcom: torn PLL_L_VAL and PLL_ALPHA_VAL read in
-  clk_alpha_pll_crm_ops
+- [Low] dt-bindings: clock: qcom,sm8550-dispcc: restrict qcom,crm to
+  SM8750
+- [Low] dt-bindings: clock: qcom,sm8550-dispcc: order qcom,crm after
+  #*-cells
 --
 
-commit 8335e4ae41d3495cb8b9abd2301c90fbe69e3418
+commit 605587c96176d775ceaab62196e7d7c47bdf61c9
 Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-clk: qcom: clk-alpha-pll: Add support for CRM based PLL ops
+dt-bindings: clock: qcom,sm8550-dispcc: Add display CESTA support on SM8750
 
-This commit adds clk_alpha_pll_crm_ops for Qualcomm alpha PLLs controlled by
-the CESTA Resource Manager (CRM), exposing .recalc_rate and .determine_rate
-without direct PLL register programming.
+This commit adds the qcom,crm phandle property and an SM8750 example to
+the SM8550 display clock controller binding so DISPCC can reference the
+display CRM node.
 
-> diff --git a/drivers/clk/qcom/clk-alpha-pll.c b/drivers/clk/qcom/clk-alph=
-a-pll.c
-> index 7e8c19218a955..4843855ca66d7 100644
-> --- a/drivers/clk/qcom/clk-alpha-pll.c
-> +++ b/drivers/clk/qcom/clk-alpha-pll.c
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.y=
+aml b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> index 61f58fbd5bd21..ce77dc946cf37 100644
+> --- a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> @@ -63,6 +63,12 @@ properties:
+>        A phandle to an OPP node describing required MMCX performance poin=
+t.
+>      maxItems: 1
+> =20
+> +  qcom,crm:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the display CRM (CESTA Resource Manager) node, used to =
+communicate
+> +      with the display CESTA (Client State Aggregator) hardware.
+
+[Severity: Low]
+Should qcom,crm be restricted to qcom,sm8750-dispcc?
+
+This schema covers eight compatibles, including platforms like SM8550,
+SM8650, SAR2130P, and X1E80100 that do not have display CESTA hardware.
+Without an allOf rule setting qcom,crm: false for non-SM8750 compatibles,
+dtbs_check will silently accept qcom,crm on platforms that lack it.
 
 [ ... ]
 
-> @@ -2610,6 +2611,12 @@ const struct clk_ops clk_alpha_pll_reset_lucid_evo=
-_ops =3D {
->  };
->  EXPORT_SYMBOL_GPL(clk_alpha_pll_reset_lucid_evo_ops);
-> =20
-> +const struct clk_ops clk_alpha_pll_crm_ops =3D {
-> +	.recalc_rate =3D alpha_pll_lucid_evo_recalc_rate,
+> +      qcom,crm =3D <&disp_crm>;
+> +
+> +      #clock-cells =3D <1>;
+> +      #power-domain-cells =3D <1>;
+> +      #reset-cells =3D <1>;
+> +    };
 
 [Severity: Low]
-Can alpha_pll_lucid_evo_recalc_rate() return a torn rate when CRM switches
-performance levels concurrently?
+Should qcom,crm go after the #*-cells properties in this example?
 
-CRM updates the PLL's integer L and fractional alpha registers asynchronous=
-ly
-without holding CCF's prepare_lock.  alpha_pll_lucid_evo_recalc_rate() reads
-PLL_L_VAL and PLL_ALPHA_VAL in two separate regmap_read() calls without
-re-reading PLL_L_VAL to check for a concurrent update:
-
-CPU0                              CRM hardware
-alpha_pll_lucid_evo_recalc_rate()
-  regmap_read(..., PLL_L_VAL)
-                                  switch perf level A -> B
-                                    update L_VAL and ALPHA_VAL
-  regmap_read(..., PLL_ALPHA_VAL)  <-- torn (L_A, ALPHA_B) pair
-
-This combines L from one level with alpha from another, reporting a transie=
-nt
-rate that never existed in hardware (off by up to one XO period).  A
-CRM-specific recalc_rate() could retry until two consecutive PLL_L_VAL reads
-match.
-
-> +	.determine_rate =3D clk_alpha_pll_determine_rate,
-> +};
-> +EXPORT_SYMBOL_GPL(clk_alpha_pll_crm_ops);
-
-[Severity: Medium]
-Should clk_alpha_pll_crm_ops omit .determine_rate since it has no .set_rate
-callback?
-
-Because .determine_rate is set, clk_core_can_round() returns true and
-clk_alpha_pll_determine_rate() rounds to an arbitrary VCO frequency instead
-of returning core->rate.  When clk_set_rate() runs on the PLL or propagates
-up from a child with CLK_SET_RATE_PARENT, CCF emits PRE_RATE_CHANGE.
-
-In clk_change_rate(), NULL .set_rate skips programming, clk_recalc() reads
-back old_rate, and old_rate !=3D core->rate suppresses POST_RATE_CHANGE.
-Notifier subscribers are left stranded without POST_RATE_CHANGE or
-ABORT_RATE_CHANGE, while clk_set_rate() records req_rate and returns 0.
-
-On a child RCG propagation path, clk_change_rate() also runs top-down before
-the child submits its CRM vote, so the PLL recalculates a stale pre-vote
-rate.  Omitting .determine_rate (as in clk_alpha_pll_fixed_lucid_evo_ops) a=
-nd
-clearing CLK_SET_RATE_PARENT on CRM-managed child RCGs avoids this.
+Per Documentation/devicetree/bindings/dts-coding-style.rst, standard
+properties without vendor prefixes precede vendor-specific ones, so
+scripts/dtc/dt-check-style --mode=3Dstrict flags #clock-cells as out of
+order after qcom,crm.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cesta-sm87=
-0-dispcc-v2-0-236c24399aea@oss.qualcomm.com?part=3D5
+0-dispcc-v2-0-236c24399aea@oss.qualcomm.com?part=3D2
