@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221890;
-	b=wB9+jO8dA7K21AgmrCL68M0kDVcWi/VJeBzuLHawyMc+7Q2Vv2BHWncDHhnqWyuJ8QF+
-	 dNGX2pSrG7B+lGsLNZIwbnSyk3CDD0QawecbTzmUGZwVoOvtxl0IvfmfCQcA7HWbbgJn4
-	 e90u2YBycBYr85MGGvzVwadskOqDGUyqSXsJ/gzpE0zyrvCc0Hc4Y4cN6NSp86X8PRBSy
-	 g+cFgciNdz59YHL0BPqCZz8fu4opAXTXHmesmQipmlbfwlnJJJgu8cq0XIwjvt1fI7Pqj
-	 BK2fyyZNLB3SDYs32dr5Y6ejpysaNS+sWxVUZ7KVP517jDsABAQZk50Lp4UCTt7ZUKw==
+	t=1798221935;
+	b=nnUGoRlghLIeCfDlX4LSP3el1snlJbwOLhI30vGGBYklzNsTS3bH7Uq9AW6WSQz9OJJX
+	 TI/Nb4Y07VY4fpbRH6Q2i+qzR0m60TP3PRiXtiZdWyUIz8MXkXgE0IsNK16Jc15M1FcOb
+	 XF59JSyHPjyPYPp/EMER0V2lLmZJnVzf+M8I4lDDlSXCKqSRmmadSedwoBjqG35JU7Of0
+	 0iuS6aiIM22Wqpi04oAIEaTj+Y1x05Z/RAU8d96zpYfTfQ3qj3k9cUc37i6wVPyJzSS/h
+	 cKUtERG7MXajLMIZyUedquq6C+ZrQezKGkP/v5FsK/zit+368hgLLFN2rsx4jfMAdBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221935;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=METz8MAT67nT/XxFMmKjqCNbdlittRPqM3P0by0fmEg=;
-	b=QyHzaEyPmsgYNP0dcaOqDCulMBSfWeXXo5bjNDpSkx1klcCDn03kf4EaS6hwnS9hI1AS
-	 nOn+/c9uz+tg+RdgHEMM4HaoprA9ISTT3PbyHbnhPKmw+M0G8hzZCBR7MIZkBpAT+UPv+
-	 fOSKupZA7SJUHBQVAuslEITHCbURSaS5YnnKqZ4Qd3aqSlT6WOkhSegYfLXarzAHaw1q8
-	 4dW0Z6kCal1RMBcGEEIgowt6kzCZy7IODO2M/BpKgZUdkyM0DBUUDhw/b5JWwx6M6bGY/
-	 OOo1sdm8IvyFNvFU+O/MY4dncgEz/L3nqvVJdBZC7g7giOPWXo0Ge7jTxyGH8r1BfEw==
+	bh=JGZIR32op2NmuvH9lwKZOF9JS1MGLz84h1BDoRGqP+I=;
+	b=Oq0KJnQAGYWkmrF+7Fol5w8Uem1Nz4ZkQlCk5PwlG1jeOKwqo2RicJI+XNjd0A/56Pp8
+	 zGUZoxWzVGbdBzA1arkUyR+A01jb9+MGIoSRw/b49uAWVqpKI4MaFa3SkplX6bDz9fOxA
+	 IvpkqCaFoWVfXq7cR4FjjL8Vyq9IYBjDiIkyT2TudUXl6QMvyNGEXY6SzMEqgGFm4NfN8
+	 voZJ/1wXHB9lpdDGhD1c4R328W0h1gmHEndpDtSt+NKLaQ/aEPXOnf+SR2YSXUY5Wyfdf
+	 3G3BcAjKj83JJOZVwOOkNbq6byhBrSLEZq7z/PZWEdyi9PDwDo1ngqxeTwek625aWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxIpue+3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFG8lrqW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7192606A31A;
-	Fri, 25 Dec 2026 18:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F0B606A31A;
+	Fri, 25 Dec 2026 18:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxIpue+3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A26801F000D9;
-	Fri, 25 Dec 2026 18:04:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFG8lrqW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932471F000D9;
+	Fri, 25 Dec 2026 18:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798221890;
-	bh=METz8MAT67nT/XxFMmKjqCNbdlittRPqM3P0by0fmEg=;
+	s=k20260515; t=1798221934;
+	bh=JGZIR32op2NmuvH9lwKZOF9JS1MGLz84h1BDoRGqP+I=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HxIpue+3fvR4L3R3FxjEUMwZJ1HkeaJQfWeinOmNSAjd1/dParxsHfPFdrD6AdMy/
-	 xnlmnySdLvzw/o/uewOD6GcXr/IcjEhpDD55cfoTBAXpFWFNl4QdNXVN4H5y9Qu1go
-	 gDWPUfwmzuZDrqt/7Cy2Cbe72a94oiXz3O4J1naVCp8Lpk17eTJPsBzzIRVH0BzEic
-	 NzER8ohlYEgTJtWLX007nQoN8v7q6OSX8bKi56HoMMrEkS0StDbbTIxW5XoYRIQtRj
-	 y11Ym+WfG7/pEY6Gl0asbGqG4rAonu20Y4eMWOfQ7lPgzzsnOn2S2joZi1lSHTdCc6
-	 luzUPNyANjkOw==
-Date: Fri, 25 Dec 2026 19:04:47 +0100
+	b=cFG8lrqWiZ7h9As2j8CwVcm3ShH2W9zVjnHKPSBItI/ZSRHY1bLYacirkypK5cptG
+	 D8N6Ola6BzpUFZua7Hv/F/odlf8PEp7FjFSxzwWFlQfq6dOvGJOepUvWvVyh8qEEHP
+	 TgJZzMA5zXEAUjlyHQDp+0nDwEMtPV3gKX6+dapptjAP8BKjW/8hO5SHisgrk1l/iR
+	 NV+wvifEd7qCuWqvF7lSjAkA+uPCwfSyBVrEEPSlF9YY0wtUpDTujPdycwsjeYWYah
+	 phuxTQQrfkwj7ZlBw9AYNdouYDMTqfo2oAnqiRaki/zNApwm78dajLPcz0m64cLhxt
+	 x3X94WtjATzPQ==
+Date: Fri, 25 Dec 2026 19:05:31 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -50,11 +50,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Richard Cochran <richardcochran@gmail.com>, Taniya Das <taniya.das@oss.qualcomm.com>, 
 	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] dt-bindings: clock: qcom,nord-gcc: describe the
- CX power domain
-Message-ID: <20261225-worthy-beautiful-swan-e2ec47@quoll>
+Subject: Re: [PATCH v2 2/5] dt-bindings: clock: qcom,nord-gcc: document the
+ Seca GCC
+Message-ID: <20261225-belligerent-astute-spaniel-6a2fad@quoll>
 References: <20261217-seca-gcc-segcc-v2-0-09f0e80870ed@oss.qualcomm.com>
- <20261217-seca-gcc-segcc-v2-1-09f0e80870ed@oss.qualcomm.com>
+ <20261217-seca-gcc-segcc-v2-2-09f0e80870ed@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -66,52 +66,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-seca-gcc-segcc-v2-1-09f0e80870ed@oss.qualcomm.com>
+In-Reply-To: <20261217-seca-gcc-segcc-v2-2-09f0e80870ed@oss.qualcomm.com>
 
-On Thu, Dec 17, 2026 at 04:52:41PM +0100, Bartosz Golaszewski wrote:
-> The PCIe and NoC GDSCs of the main GCC on Nord and Seca are powered by
-
-There is no Seca. This commit - if applicable to Nord - should be
-specific and verified against Nord.
-
-> CX, but the binding doesn't let the GCC node reference it, so the GDSCs
-> can't propagate performance votes to it.
-> 
-> Allow the CX power domain to be described. Make it required on Seca but
-> not on Nord as this would break the ABI.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
+On Thu, Dec 17, 2026 at 04:52:42PM +0100, Bartosz Golaszewski wrote:
 > diff --git a/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml b/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml
-> index e35136722a931..148bfd6c75a75 100644
+> index 148bfd6c75a75..1f6b3fd18517d 100644
 > --- a/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml
 > +++ b/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml
-> @@ -28,6 +28,10 @@ properties:
->        - description: PCIE C Pipe clock source
->        - description: PCIE D Pipe clock source
+> @@ -4,20 +4,23 @@
+>  $id: http://devicetree.org/schemas/clock/qcom,nord-gcc.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
 >  
-> +  power-domains:
-> +    items:
-> +      - description: CX power domain
-> +
->  required:
->    - compatible
->    - clocks
-> @@ -35,6 +39,14 @@ required:
+> -title: Qualcomm Global Clock & Reset Controller on Nord SoC
+> +title: Qualcomm Global Clock & Reset Controller on Nord and Seca SoCs
 >  
->  allOf:
->    - $ref: qcom,gcc.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,seca-gcc
+>  maintainers:
+>    - Taniya Das <taniya.das@oss.qualcomm.com>
+> +  - Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+>  
+>  description: |
+>    Qualcomm global clock control module provides the clocks, resets and power
+> -  domains on Nord SoC.
+> +  domains on Nord and Seca SoCs.
+>  
+>    See also: include/dt-bindings/clock/qcom,nord-gcc.h
+>  
+>  properties:
+>    compatible:
+> -    const: qcom,nord-gcc
+> +    enum:
+> +      - qcom,nord-gcc
+> +      - qcom,seca-gcc
 
-There is no such compatible.
+...so here you add Seca which is used before.
 
-Best regards,
-Krzysztof
-
+>  
+>    clocks:
+>      items:
+> 
+> -- 
+> 2.47.3
+> 
