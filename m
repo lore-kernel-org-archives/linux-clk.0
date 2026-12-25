@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184402;
-	b=vNYLoDU2ijBT6aunvIAHrDiibME6oQ4S3Q9e5jH8SIpFNH2smZrOlHPaetFXZqSVXxFZ
-	 t44S8oTUw/ebnfM5CIGJlUhiUqMlX7zU1QJ+mHzBUHnOW63hQs4mAzVfB3NuQ2d94YD5d
-	 Qk4PwxWDqH5IvgMNcJeNFQLRHcvmNrhJTXU1WdLPINoAVGpQx8Ek5qHp9OZurFt/WVE1N
-	 ZPTMnxwgn+9bSsvnV0xTTnTDDFtVq8d+NK5nd1aHkEjDsWBVsRtmoKvG5ZhQQHDRRdZHj
-	 kUZphQH0kT0Cirm91Zj0mxNDoaDxCa8VKpzhaE5gVXec5gKaF40vXdY7UG4we6WUcIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184402;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=y8T4Km4fwZsRZcnItvsXQU9sMDsYZ/Gls58CQB5TpmQ=;
-	b=Y6E7M2uqEsG1Yws4FX//lEuedUK8TIkC+S/8NdoRqgGhKYst2kbScvOIP0Fv8XoBKf8+
-	 uqqAaRdKLrEzO1GGRsjTbMgWqaNGXqrc8nu7/OpUDKOhK1WAatgrK30vQBJTRWaV1Ngpi
-	 ZjYXQ1q5AtZ2VibUIE3b9BVy1YiTYe59wMQX4aQqTdZP0I71rFXz2VunVsSKBPOHB7HDy
-	 hAthOb2ypwCxE9DsNvj5KKdiEtM7alzZa1mutOUJv48IBRhd7q23ZslScLX52yaAltLfA
-	 iAFWiL9HrkT2JfF4S12WAxec9ukilXoVxACnRmRplpbe4sBxe4/KaR9F+8Fp5avKwsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsYHz6SD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798195857;
+	b=PQPCDRqpd9NTi29PPWnOzyGy6n8u8eaCY2YOFO30PlO0/72xYGlOn8OxaFCnMr2aAjjV
+	 t2rqNlxgSSzX6DzdpgGaKLMa6UOVzVlBhtI0UBGwztFoyOnk6orFpSBvqOrBflnstSbLL
+	 2mKHm4UX3fqkRi3bOdqzqNNtZvxKOGEgVh3cTKhfBjXgU6AU7FVJ7M7DVFrWzVe5f/pzZ
+	 UXs2Bkt4gACtIZyPAFvTBowLksl7qVQxIx4l6dkL8RzE0swQx8GWaAe8F66fM98Npg6g8
+	 wOQpnUOAm/zy40wM72pdafgQ53EOaoG0tjw5cqYqw62GMuXVWd7kYnePn7sztnKnhDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
+	b=TxuLcuJT/iyIm1kG6lltaoymDDRy4qdQBOTiRSQsF7T+3vW80YGGTWBUXhap/lHbcnVp
+	 iMIEB3uMp+fi/cfqIXTVrxb1GP4qgHOb6VAnhfFl9SYEz8eTZR38N3jWIpn383PvmAByu
+	 jJ2gdhsBCTB2FCnk/TJofaZAHYEHLIoTF6pTXRNuQmRQ4AFc7q9Lz+MRhfE0103KIHp3r
+	 R2k75wkX/i+v6jTLCY8Wc34aQ0DiD8clz2x9VSbphKd5BsRUKeGuQN7DIAelMLQ9tNhXe
+	 LVNDPXMc6r09yglNw5M9Lj+EeXu7SWtzGdo76yW6NdFSE9yVo8wXBfaridqfZTTwj1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gHXLJ20k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B3B606A31A;
-	Fri, 25 Dec 2026 07:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EFC606A31A
+	for <linux-clk@vger.kernel.org>; Fri, 25 Dec 2026 10:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EFC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsYHz6SD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F130F1F000D9;
-	Fri, 25 Dec 2026 07:39:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798184402;
-	bh=y8T4Km4fwZsRZcnItvsXQU9sMDsYZ/Gls58CQB5TpmQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NsYHz6SDuxGIVyGl8lFOJELAw3m7CwA8l/8MB0LRrZCIU8LqbS5sf8rCBX4IRfDCk
-	 bgwMl641DobUWJsEwFiWLNXHXxKqCqujVc8ozphk2oRMTD2bttqoPQ/NqEYcUrhVsi
-	 /IR44dDP/+/YrA40mIC3xJ8S3YHnOtw+BoAkJycGkPjYNBvq1NOjKVj8hXX3k9VYaR
-	 K2fuQiE8q+Nrkfim7J14QF+0U+2GgkKxAWi3GCe1MlK/0z0dYOFOpRveX8ho2N50C7
-	 KdP9YZv5ya2eH0sxJcqbWh75DPMUDNovbfSX2jivfAIHI8ExBDb/37aaPQxN1Hnq94
-	 bKwQ5VgZrpaWA==
-Message-ID: <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
-Date: Fri, 25 Dec 2026 08:39:56 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gHXLJ20k
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38abd922fc3so5354798eec.0
+        for <linux-clk@vger.kernel.org>; Fri, 25 Dec 2026 02:50:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798195856; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WtSRqdEIRhtoGaMXDrkaShQ1OqGaPHMGvXdMr6Ydi3RPSEx9mvAmRmgJXX/sgBD1i+
+         6N+fp1PCAnLjPMng4EAVoW7ecDdIutyN/M0ALqh68L3Qn8E2sktiaUJv9kYPnaXBuEpp
+         p9R0wMbMDqevcQcT4UzwuAV/OJ1x3pF3ka48BpQFqkJ/nYweeDbHeCF5eYQzWMUZAT6E
+         lFru1mitrbqktEY3XEXwUE+ssMWneU5QMTGMSKvZ99DIi5NJswwmJuuY5cwECwHG/TtQ
+         h+t+aIhlpeeOShvrmVudTxSNQKDlilrkWzfKq6SEcW7n7GJNu6hx2n0fSB7WUyiV4TXq
+         bxEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
+        fh=5MN9qD+Ny7nCwxq23ZubmSV0gS5ry+3m0cnkJmODPkc=;
+        b=BjSTfXERpGMJB/9ULif204QVFAs3ZLzO5kHApF+4TLueFUdM8SVLCdACPQQd9OpuV5
+         NjBAS2EQWKH6AkwyY4UFyDxyjgwycRyvAFlvTpKGzWFRZBGDWOMmYtoXoF2NvJwScxAB
+         +wk8QC/P0VIJ6G7U+yPJwn2W0fzR5ej/80l8Q6QO3ABhTODqpF4IeKcpjUUwuN3/aF76
+         YWuBfq3mvcdlt7mIK7ybTVU/riXZfq+T3s0C5DrC+C+MRpGmdYD0/DkyYLhpfBJgJVqE
+         +Mfz0pi+NU+WFPqdsefR/qA1xj25xwBsFccJZqvS3hwTT9LkPgFi11M1/lqjCv6TDyo2
+         t8Og==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798195856; x=1798800656; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
+        b=gHXLJ20kh/sD6eBevQ0RdxldbA3C4TpNLIS9IU8rAdcRimsuRggOb79HkpHXSNDiq1
+         IwU02c4WMau0YiCafB5mI3at+UESnI+vFjxSXTPNQDPiNfC50pCNetcrGdpFkbCI9eAH
+         AhqnirrzC+skH3u83/Kd0EgWwzlGBDQul+kiD59mdDn9lejqS6vNu6tuY14qjhKXLHlv
+         pp3stQ2vPuC+/J4nomKJrlMeBLbxPrCnUBOitEm0xtq12aLcM9v6aSsbVc+DX889VZOM
+         dz11aXtcK3XQquqbbBjvPPF2MIRYCgnQ7PQIdB0oWOHPw/KuL3BcDtz+4+xEEIBeKHNf
+         sbfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798195856; x=1798800656;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
+        b=mLhZYy7tPXYmQsbLWMel702hv9acL17BxigAjFqbUGthoma4Xw03ZD6eDdVwPyXbdo
+         GPWmHnuAVXBkIBZbxewnoo8qaTrPBwSTa8jmNaxXytcN0WzPdRAb5e9LF3BKAjbi4A1P
+         PmYFjcC061bHUDQNU2nBUQB2sO4LDn1Ln4vbksaOKS3ipbosUCYvD7BNgNvGZSGfszhi
+         EwP836YlAQGyYd8u3VyRJAw4yxE4mZCnK3gYXThz5cLpnlIsTEj2UwKFDDRjH5QE1jmW
+         vv18SfbCdt5/seD70kNDaLMCruosLma65X1+Zd4kT7G6S94dSm5CiMsdyD3MgWpYt6v5
+         nDPg==
+X-Forwarded-Encrypted: i=1; AL+hErGCsdnWUJ3ftM+4oHbZ57lybdxg15ZyXYTIApGlEowlym8SXh7xWUvNXyIhuNqRiRZe8m9xkha9kbU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4nHzFw+18JzYLGkTVwove+ZED/CsG5CL+hI7vUjrvRoEUuljb
+	zImR0rIKCu7YKydu6AOuNX5X/8bV//i5EjPPe/jDTBpgYOnx9my98FrIyBjRopiJEpnzUXgi9Af
+	0LZM1yaXDZrHZDRKYfeJ4aEFqKBrGXT6DDTt8
+X-Gm-Gg: AZFdTZcFAKx8uypsOA7CbMaONVrXPENnF1L7uk8mY5Qm6OyOI59UCkYV/EH3917mpzY
+	uk09/tPT1uRF5IsT6346nV5/U0Z0I9qW0D/exR4trmKv1Aj0Ze/XanYa87yP9cuFCHWxIxv4Gh2
+	w3wLFNen7GWA5iEfHMp/aRBsqxLxN3CdjjC+Tj1AveQEMCaUQHJKU13QUFf7ujc8Fbp8XG6uULU
+	+T+rZXrW83vzPnO6/G/hJerBjjl111lQIaauBKTl551uaNTT+zfN6D5wRidWeM8yprS+Vc7Cg6s
+	WsLXcFl9BG+c4lEb1IGFRWIhYCKxVcYYY3IIFxNACs+k/FMakrJF5nkPvc6EgUNlLK/EH4OXKRB
+	1JsvXrSRKoaYoNT2ze56MvhQmBFZzGa/7NxXPJUsuuHQxCyyZKYUJ0BF7gSSzmsP0E/lmciN7Qz
+	UNo23IgQGpsK3X5d1LaFpDVDG0oDvFM8gqjnv0dNejriiWDr6VoL8luJK1aBol6KJRT0nuftM1
+X-Received: by 2002:a05:7300:181f:b0:386:3e56:d039 with SMTP id
+ 5a478bee46e88-38b2783ccdfmr16843450eec.9.1798195856164; Fri, 25 Dec 2026
+ 02:50:56 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -51,79 +105,81 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
-To: =?UTF-8?Q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>,
- Sam Protsenko <joe.skb7@gmail.com>, Alexey Klimov
- <alexey.klimov@linaro.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
+In-Reply-To: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Fri, 25 Dec 2026 12:50:44 +0200
+X-Gm-Features: Aa3M54rZ8JuivHuCqxgZH6T6dHgDfyyngQIg3e13JLPVi4ZxI-9PPFclx19nVz8
+Message-ID: <CAPVz0n3wPR1u90Fu5Pp1SM+fOcf82wKR41zBMhVkyk-rj0oZPg@mail.gmail.com>
+Subject: Re: [PATCH] clk: tegra114: Do not pre-initialize display clocks parent
+To: azkali.limited@gmail.com
+Cc: Prashant Gaikwad <pgaikwad@nvidia.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 24/12/2026 14:17, Adil Hüsrev Tepe wrote:
-> gout_rtc_pclk has a consumer the kernel cannot see: the APM (ACPM)
-> firmware. In the handler it runs for a coprocessor MIF/power request --
-> i.e. whenever WLBT, GNSS, CP or CHUB powers up -- the APM reads the RTC
-> tick counter (RTC CURTICCNT) over APB before it issues the PMU grant.
-> (The APM emits no log over any channel, so this was found by tracing the
-> firmware image statically, not from a device-side report.)
+=D0=BF=D1=82, 25 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 09:1=
+4 Alexandre Hamamdjian via B4 Relay
+<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+>
+> init_table[] in clk-tegra114.c still reparents TEGRA114_CLK_DISP1 and
+> TEGRA114_CLK_DISP2 to TEGRA114_CLK_PLL_P at arch_initcall.
+>
+> Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
+> immediately switches CLK_SOURCE_DISP1 away from PLL_D_OUT0 while the
+> bootloader display is scanning out, desynchronizing the pixel clock from
+> the DSI bit clock when simple-framebuffer/simpledrm is used.
+>
+> As in commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize
+> displays parent clock"), pre-setting the parent is unnecessary because
+> tegra-drm explicitly selects the proper parent in tegra_dc_commit_state()=
+.
+> Tegra20, Tegra30, Tegra124, and Tegra210 already omit DISP1/DISP2 from
+> init_table[].
+>
+> This is a complementary fix for the simple-framebuffer node in the LG
+> LH500WX1-SD03 panel series (v3). Tested on an NVIDIA SHIELD Portable
+> (tegra114-roth) with simpledrm and tegra-drm across boot and DPMS cycles.
+>
+> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> ---
+> I reviewed and tested this change on the NVIDIA SHIELD Portable.
+> An AI assistant helped identify the init_table[] reparenting, drafted
+> this commit message, and ran the builds and on-device tests.
+> ---
+>  drivers/clk/tegra/clk-tegra114.c | 2 --
+>  1 file changed, 2 deletions(-)
+>
+> diff --git a/drivers/clk/tegra/clk-tegra114.c b/drivers/clk/tegra/clk-teg=
+ra114.c
+> index 392eacf91e35..bace0c657eac 100644
+> --- a/drivers/clk/tegra/clk-tegra114.c
+> +++ b/drivers/clk/tegra/clk-tegra114.c
+> @@ -1151,8 +1151,6 @@ static struct tegra_clk_init_table init_table[] __i=
+nitdata =3D {
+>         { TEGRA114_CLK_HOST1X, TEGRA114_CLK_PLL_P, 136000000, 0 },
+>         { TEGRA114_CLK_DFLL_SOC, TEGRA114_CLK_PLL_P, 51000000, 1 },
+>         { TEGRA114_CLK_DFLL_REF, TEGRA114_CLK_PLL_P, 51000000, 1 },
+> -       { TEGRA114_CLK_DISP1, TEGRA114_CLK_PLL_P, 0, 0 },
+> -       { TEGRA114_CLK_DISP2, TEGRA114_CLK_PLL_P, 0, 0 },
+>         { TEGRA114_CLK_GR2D, TEGRA114_CLK_PLL_C2, 300000000, 0 },
+>         { TEGRA114_CLK_GR3D, TEGRA114_CLK_PLL_C2, 300000000, 0 },
+>         { TEGRA114_CLK_DSIALP, TEGRA114_CLK_PLL_P, 68000000, 0 },
+>
+> ---
+> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+> change-id: 20261225-tegra114-disp-clk-init-9ed28b63bac5
+>
+> Best regards,
+> --
+> Alexandre Hamamdjian <azkali.limited@gmail.com>
+>
 
-So maybe clock should be taken by APM/ACPM device? Does the firmware
-operate/needs the clock regardless of kernel driver?
+This one is valid. If bootloader sets TEGRA114_CLK_DISP1 parent to
+PLLD, switching back to PLLP will cause hang.
 
-
-Best regards,
-Krzysztof
+Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
