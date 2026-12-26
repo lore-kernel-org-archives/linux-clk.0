@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290501;
-	b=yD3B0DQTtBwIEKCoKFFRbqHGdpG8sS2gurakJx6RTkvwywGhU2zkVnsBgRRFz/KLfaHv
-	 8qGGu0Aeab1MzhuTX3xBkdoRJyCWa/6MV9hB1GpqavgVM6CqTZxe0NKbbHRDzIDBTukxC
-	 n1XCA1NDCN9AdTY57QeXZ1gDlOZCHSn0FnL00ChHC8Z699GQNdCcfSkoU0+coUl3fw84Z
-	 lrLvnoaFQpw8CwwJLlqZyRrN4ZLpk0CQvQIWG6l35g7AYneZY9MGgPCHaZbWqho6rttvb
-	 8aX27Z5AmDLAHS7o+NELYVLbxg9M3JZvNdf6rghPVvcXzkKh4adGlO+qXfzy1lJTDxg==
+	t=1798291270;
+	b=Gp1UfD1PUPJswggMhVjKiQaVy1Og8JTFK6Ne0IvQnMJf0CqY/OXtE/mVRezMxnzdMas3
+	 8YG/Kd+8jzLqdbFgYgPFR5SK4D93zQmgfw+cjOmOlYKF6EN3y8zEBi/alToc314wcQo0e
+	 9eXtd9BFVmc2Grasw+YCATHH7lEzkhi9X10LRw9heeVf4Y2bMT/NoAJCbhlLm7DmyBdS/
+	 kDREs2dRgZxvVnnovN5dix14tAcOxYOJNTG6bAkHW9Iv1AV8OF2+MgQa7/kbRq9IF8gkD
+	 rKptXirYwhcm6RRvM11aTV6vOY2tTUVOaRY1w60nk9kCPE5EPlSpLI4zCuw00yDKlCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290501;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=47i7EgDlBU9bUZdtrfxT4LjPRusYPmVWIbYbts16rbY=;
-	b=fPQ7QixL2CgHV+qYl8wGU8dXyk0+qdGFb4ygFsxJJAZ6QpJCz1Lo0kx+WootMTemuDUM
-	 y1eqhwG4zEg25vyNExvGyY5h+blbwCzfh3jDPf1R5YtLiaw1wnSQqQPEJ9ub8u5ktTidv
-	 +5xHOsv1Dqepz6gKmK9gxM+63XsiSY52IOKTZNZ1xevfkdGY+ZY5LE5wY4+iJ5GnLkSRK
-	 b36JUI9tll4oDNbVpb61swiNbzDPdvt2Aifix6ZcJn0qJ5yKVNCQG8olwoBmkmcqJcEFL
-	 l6W3W09ayizSyZvFsTQ9C0lnbdsM186eQhakFSzLE34bJgFJ6lwEE/2KfTN4d2qxM+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291270;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6bIW1fHWsp9ULNhcl7jrP+S9FUyWUhbVdFrEfIyVpco=;
+	b=y1x/DgaDb57N9NaFa5eWNNYwPepNtaKi2vg7yCNNu5DcZwHOT3Mb1F9fMr8juoCfOWYr
+	 /ZMiFdhKp966CS6EfCX4Kk4qdG9BDCeby4qehhLbhR9heAd2bjg3pJCElWvD+EUbX+KzS
+	 BCoB0UwtsvThYTc9O8FUPYTa9KP5w+z+RRysPU8vTF4CSknPsvGMo3DvNS12RFDgIjLsK
+	 RtoZ22YAUfBIKQtzAhGmbrWIwa7KtxG9b6UnuM6H08xbFjRUuFGFAoo7Uv5VD5n+G+W/f
+	 0vbZRVv58S7C87jS+f/HURyvKqYn8muNQvJ202FSzCDYIe+HTD0BgLa3gYMVUx3WPsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HMsCY2nH;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F5Pg/CTB";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E16B606A320
-	for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 13:08:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E16B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5432606A31A;
+	Sat, 26 Dec 2026 13:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HMsCY2nH
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94b0803169eso414447885a.3
-        for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 05:08:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798290499; x=1798895299; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=47i7EgDlBU9bUZdtrfxT4LjPRusYPmVWIbYbts16rbY=;
-        b=HMsCY2nHqmN5N2FFyyROotqINIi+lkSvvo9+0I4dcrWjiBzUfomruUBUJg8R5fJNsq
-         IMZiY1eI0VHW6TcX1P9MKts7ELo5F79K9rNcy+vrCVuWFtsymN0aS2WCb+aPMiC8pplz
-         wJ03MCuxALrLFRdqYUEZ44kVxY7V3mRf56UPDhe+DJfECKLKK3tWofttcIIUwxSXsHfi
-         3JDAQVNLxMKwuhfpoHoGyzUvKtQgEYRVxGB766e1N4Vs3F2V//Q4irG1zJBiWu5bHqwN
-         vVO3jgu4MwcXysgbnBsJwWmmHaPSVRrQ36E10Xk8QuRS9E9VVGHFhSNs+AZj9ttdVdj5
-         XXzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798290499; x=1798895299;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=47i7EgDlBU9bUZdtrfxT4LjPRusYPmVWIbYbts16rbY=;
-        b=kocB2aFc2KYc6qY6VMWYKxYy3sQV4RH+rvtsCzRtc4mliLhuWynY301MX1qcpcJlTd
-         n+NfKccvuk/o9iJCU9dYVCJGNsf1nkFk7nnMoCbyt5xw1hcXzSSB0H+Ylt20hUYBRpJT
-         ziluMfyg2Gytxp7pTwrJDTNmsyhP5ABlwcpfa6h7PyAnHXc3X9s2E10lsiiQp1kbQVwG
-         9qqE62qjtt9SCgU4LXT/dv+QeeNqzRcGIiG0kn0883z0HyDUt93gOHGJNcAA+72znv7Z
-         qpEiPaP1Nv33OQ/kF+etSGuKJ7w7VBOLaBJ2rjxpEaL7mEIzwXY1RpD+tnoDlNK4ax2e
-         oMXA==
-X-Forwarded-Encrypted: i=1; AL+hErF8pwrS35CzYasufdAvrap9+7TWKo9FXwQag+gxDjvmjfrU/Fh2NZXT+tohidJOHXKS4TdozrLMXew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2clRar36SJit72wARPmr+cZWJnsVbjoRaHxTnkDcLV488oqp9
-	Tb1TWgLgu+qLkXQtNJ3hLUjwPI2+vAfTE/kP5BZL47cDZubvp8byHrIONM5pTsEVGlY=
-X-Gm-Gg: AZFdTZfgwcHH0RcCIb4FPJsD842TSfpGj0j7ZePIj5H+WDyj6eT3EWfLXKZLmO77yL6
-	M1h6cOnboa+Fzm449VIKvl12D0a0D8ch3iS4P3MpebL+N0pgBkszqMN2xgbNwS6yY4YZsh0DFqA
-	4c3AFro6dAxrzV0t/JnTw+8uy8qiCN5t6uSoV8f0jni7wj7CxEycZtqwi6/l+QnSB8dyDpyQ9rq
-	Ih1pbUyatrBL8VGcPOj+fwD3NnHr/4PbH50B5AWy51VcvOaQknMsW4PActxVRI4KG03JLxx6G5B
-	ri1R5lrnRZhc1eOxO8f5QuY1JwnyV/1l4b9E1fwQ2b0r0O2KRYfwSNaC3eQELf69skNMAeN/AMf
-	BpHviKensQNrxGnLMEBfBvsYmdGzsYkJBCEGsm28jtAuqS0ghsKq1p9k1pIipWzD1RNKWEFkt+l
-	ze5SpT2kv6fWli2mB2zG+g4TI6PzJ86DfXnnVAChMYz8IjuBjUvxy6XdlPqewdgTPQ99UOetTwe
-	4TIuuQ2XydzFHKajmxxsgOHoDFoULntnH3A/XRQv0yjdzUwIzECqH1EKBMqb7znqYAJdV7vfO8e
-	yRbyVawhHk/i9JvD7DixxZtjvFE=
-X-Received: by 2002:a05:620a:450e:b0:95c:5f1f:88bd with SMTP id af79cd13be357-95c5f1f89fbmr979355885a.77.1798290499415;
-        Sat, 26 Dec 2026 05:08:19 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4ca31sm1699949185a.15.2026.12.26.05.08.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 05:08:19 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] clk: qcom: clk-ref: register clockless regmap with syscon
-Date: Sat, 26 Dec 2026 08:08:09 -0500
-Message-ID: <20261226130809.25524-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5Pg/CTB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CB31F000D9;
+	Sat, 26 Dec 2026 13:21:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798291270;
+	bh=6bIW1fHWsp9ULNhcl7jrP+S9FUyWUhbVdFrEfIyVpco=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F5Pg/CTBtHkrPsYjUy6ZdYDwB3wJuwAL52ChAS6kxNUNDk9cx33JFmJXgulrBmLzf
+	 Mt04scGhw682KZ2CoEcV5gb4QzduIbHkBWIhDe228/Xp7NomUL3MUrZ3Fe0IKJDlDk
+	 YSzcprzAYb1ex2TzxGBYqFsgl/P/YYkbMEbOk5OCscRqmx5QYLHVQ98yc3PQiNJY/g
+	 D/LIyXXxDsLjlhyg4YWo/wIguoGAaKtNUMzlo+eoVr+B4H8BcJT1O2v32ZHRfbj2ld
+	 X4tBLgYReVwPsC+zhXmjBErw3TwJPR46KR5CS3sAEpWHSwIGhvhk999k9sSvYOP4j0
+	 6htQ6V5mzarNQ==
+Message-ID: <sashiko-outbox-288962@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clk: qcom: clk-ref: register clockless regmap with
+ syscon
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Liviu Nicoara" <lnicoara@thinkoid.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
+In-Reply-To: <20261226130809.25524-1-lnicoara@thinkoid.org>
+References: <20261226130809.25524-1-lnicoara@thinkoid.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -101,80 +60,78 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 13:21:09 +0000
 
-Qualcomm TCSR clock-controller nodes such as x1e80100 and glymur carry
-both their clock-controller compatible and "syscon", alongside
-clocks = <&rpmhcc RPMH_CXO_CLK> as the parent clock input for the TCSR
-reference clocks.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] clk: qcom: qcom_clk_ref_probe() fails with -EEXIST on early
+  syscon lookup
+- [High] clk: qcom: use-after-free of devm regmap registered in global
+  syscon_list
+--
 
-When a consumer looks up the TCSR node via syscon (for example
-phy-qcom-qmp-pcie reading qcom,4ln-config-sel on x1e80100),
-of_syscon_register() treats clocks[0] as an MMIO bus clock and calls
-of_clk_get(np, 0) followed by regmap_mmio_attach_clk(), which calls
-clk_prepare() on bi_tcxo once at boot and never unprepares it. Because
-clk-rpmh votes xo.lvl in both the wake and sleep sets from .prepare(),
-that permanent prepare count pins xo.lvl at 0x3 across system suspend
-and blocks CX/AOSS power collapse.
+commit e9831c9b58aca32f68ce1d8a7a7ef70e7f697b25
+Author: Liviu Nicoara <lnicoara@thinkoid.org>
 
-Register qcom_clk_ref_probe()'s clockless MMIO regmap via
-of_syscon_register_regmap() when the node is compatible with "syscon",
-after qcom_clk_ref_register() completes (so deferred regulator probes do
-not leave a stale regmap registered) and before publishing the clock
-provider. Also expand tcsrcc-glymur's max_register to cover its 0x21000
-TCSR window so glymur's qcom,link-mode lookup at 0x5000 stays in range.
+clk: qcom: clk-ref: register clockless regmap with syscon
 
-Fixes: 22c70e573200 ("clk: qcom: Add generic clkref_en support")
-Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
----
-Tested on Dell XPS 13 9345 (X1E-80-100) on v7.4-rc5 (rebased onto
-qcom/for-next after bd5d4cb7ebee): bi_tcxo boot counts dropped from
-en=12/pr=13 (with a permanent "clock-controller@1fc0000" consumer) to
-en=12/pr=12, and rpmh_flush during suspend dropped xo.lvl (0x300e0)
-from s:0x3 w:0x3 to s:0x0 w:0x0. Combined with ps883x xo_clk gating,
-fw_devlink sync_state completion, and USB host wakeup disabled,
-lid-closed deep-suspend drain dropped from 1.24 W to 0.78 W (-0.46 W
-combined delta; per-patch share was not isolated separately).
+This commit registers the clockless MMIO regmap from qcom_clk_ref_probe()
+with syscon when the node is syscon-compatible, and expands tcsrcc-glymur's
+regmap max_register to 0x20ffc.
 
-base-commit: fe13a9e3e62e (qcom/for-next)
+> diff --git a/drivers/clk/qcom/clk-ref.c b/drivers/clk/qcom/clk-ref.c
+> index 4ae855ac49954..d5c45adf2edd5 100644
+> --- a/drivers/clk/qcom/clk-ref.c
+> +++ b/drivers/clk/qcom/clk-ref.c
 
-diff --git a/drivers/clk/qcom/clk-ref.c b/drivers/clk/qcom/clk-ref.c
---- a/drivers/clk/qcom/clk-ref.c
-+++ b/drivers/clk/qcom/clk-ref.c
-@@ -8,6 +8,8 @@
- #include <linux/delay.h>
- #include <linux/err.h>
- #include <linux/export.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
-@@ -189,6 +191,13 @@
- 		if (ret)
- 			return ret;
- 	}
-+
-+	if (IS_ENABLED(CONFIG_MFD_SYSCON) &&
-+	    of_device_is_compatible(dev->of_node, "syscon")) {
-+		ret = of_syscon_register_regmap(dev->of_node, regmap);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	return devm_of_clk_add_hw_provider(dev, qcom_clk_ref_provider_get, provider);
- }
-diff --git a/drivers/clk/qcom/tcsrcc-glymur.c b/drivers/clk/qcom/tcsrcc-glymur.c
---- a/drivers/clk/qcom/tcsrcc-glymur.c
-+++ b/drivers/clk/qcom/tcsrcc-glymur.c
-@@ -102,7 +102,7 @@
- 	.reg_bits = 32,
- 	.reg_stride = 4,
- 	.val_bits = 32,
--	.max_register = 0x94,
-+	.max_register = 0x20ffc,
- 	.fast_io = true,
- };
- 
--- 
-2.56.1
+[ ... ]
+
+> @@ -189,6 +191,13 @@ int qcom_clk_ref_probe(struct platform_device *pdev,
+>  			return ret;
+>  	}
+> =20
+> +	if (IS_ENABLED(CONFIG_MFD_SYSCON) &&
+> +	    of_device_is_compatible(dev->of_node, "syscon")) {
+> +		ret =3D of_syscon_register_regmap(dev->of_node, regmap);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: High]
+Can an early syscon lookup cause qcom_clk_ref_probe() to fail permanently
+with -EEXIST?
+
+Because TCSR nodes are compatible with "syscon", syscon_node_to_regmap()
+passes create_regmap =3D true to device_node_get_regmap().  If a consumer
+like qmp_pcie_read_link_mode() runs while qcom_clk_ref_register() defers on
+regulators, of_syscon_register() populates syscon_list instead of deferring.
+
+When qcom_clk_ref_probe() later calls of_syscon_register_regmap(), the
+existing entry returns -EEXIST and aborts before
+devm_of_clk_add_hw_provider().  All TCSR reference clocks then stay
+unavailable, and the generic syscon regmap keeps bi_tcxo prepared.
+
+> +
+>  	return devm_of_clk_add_hw_provider(dev, qcom_clk_ref_provider_get, prov=
+ider);
+>  }
+
+[Severity: High]
+Does registering a devm-managed regmap with of_syscon_register_regmap()
+cause a use-after-free on unbind, module unload, or probe error?
+
+qcom_clk_ref_probe() ties base and regmap to devres, while
+of_syscon_register_regmap() keeps regmap in global syscon_list permanently
+with no unregister path.
+
+All callers (tcsrcc-glymur, tcsrcc-x1e80100, tcsrcc-seca) are tristate
+modules without suppress_bind_attrs =3D true, so sysfs unbind or rmmod frees
+regmap and unmaps base while syscon_list retains the pointer.  A failure in
+devm_of_clk_add_hw_provider() hits the same unwind path.
+
+Any later syscon lookup or access triggers a use-after-free of struct regmap
+and an unmapped MMIO access, and re-binding fails with -EEXIST until reboot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226130809.2552=
+4-1-lnicoara@thinkoid.org?part=3D1
