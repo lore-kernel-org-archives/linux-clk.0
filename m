@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285782;
-	b=CxK00k6GXv03ZIphCzM/9YiwCFhX1YIezMXF5HxgmLdAFDI2HQvtwL49PSssJZEHxOxF
-	 nFVU0ALm4Gx6EBzn/PVXMOwVfSuQXpROelD6ExJO/khXquqMoXpCJYd22j7gLQdW3wsGC
-	 XbuVL26SKHP5VYNWbiRSkwPdmIsth2u4zH97AJcBfjxU/NwdZ6aqKlk2MqiX4qXUzvPzO
-	 sYQdvF8vYVhrRHUQoo0cjCaJssr6hN4CEfAtIJ3ythy/ertjIXBgINIP1h6PzHU6OjA2a
-	 k/q8bZMmjUimTdlI51zymwWg2Ufbs83eC6iFdNkful0rePlzzRMusAOZ2c8Yj5Dx7JQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285782;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
-	b=3fR5fU39LbZpAfHZTYlGrqPAWgAUpPfG2QN2fuj+6yn7A53kOA/6hTiwvYJJ7yjMpxFh
-	 2M/ihve8FVgdLJY1fJ8PagXkvUUHl8/If9k85j2dmh/sAAii1WPVin7pKub5OmMpEZKtu
-	 KvbIHANZwulUCz9piQ85LNVaxuZXqymJNDZoN03ZhV00R35Wk39TXmG29sS9qjkbBDxdU
-	 vdN6IZ3srqzn65cz9x36IXhanFFeUwMbaNoxq/iWdXRUZMPV1K92J4nspTM6tJW4xqTH2
-	 tL6mwIQ88et75kDAtFIkGJ/wK1/uqqDtpjPbN1QHOUJ59HKZRuW0Q1JEuu4WA+NLaUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goc8+Kab;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798286140;
+	b=jBMcoGUFRwxz0YQYPMrykPemHiF0ARS5nXScH3Yl0H99YOFMnxVwTgemTuXHsj0H/Js8
+	 kbytlogNcHm3zTUf0mE7/DQtExdKme4ZvmQTokWo8TaE3hjh4hsZSRD349wP0n4xja8Lj
+	 yFmcVw9Me5icIhC+4+H7r3AqK5Z8pf01isT2Nbt7LGvt+xpY9Kr2xr11OcWfHy6jLxtP1
+	 5sDoAYrO+otlyOWjowPavhxZtvvoDybCK+SJeHG1SWVRfRxo0p0fo1Om+jwSrg0Pt3jLt
+	 KVv6SaYnvp3rLfZ87aROmiOQjeFzfFYA7eFn5chRvYVh2LWOKhEECeDOXK7eYU/XvWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286140;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wfkfCzyAT/emh8yQynTageJp7kYG5MihoHkJQVe3gXM=;
+	b=j5froBUy3cUDzRmoxj96KVqWmef/QbhVwt0W/L91J1FF0RPKb4tu6rOfLuz6JOw7/LKY
+	 Qj7a9f3k2+FkoxL6oX1qIs47Wvi7heFrDjUHMZI5p2c1Lgn0PGlYMgyLhyZGRCWMnfqmH
+	 XvJPFumysA0QeRajFPCMe/qXuoO4KB14LAUgpIJMTRMqpenNfbpWsn5m6VRzbfkiJwUGS
+	 7Zfbe78bNZ6VVhyZcFJsf98OF1YHPex17jcQw97zSYCqMZuLdce2dGzmOjFf5yzjXGqm5
+	 UHYqzv86y9LCOmAh2UcYypwxAsJWR0xRdEBj3paFKtUuDj1WBKi60Fx0f1sIMYyy2xw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lm5fYHLw;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4392C606A32A;
-	Sat, 26 Dec 2026 11:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1B1606A31A
+	for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 11:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goc8+Kab
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285782;
-	b=UtOno0RKuRVwqmMQGXBPAOMStUoUT/BO4iUTbqDb82bnFPoon92sfNGtBdWpyTuWHDLk
-	 +Nw5G5R6M9pBO8CFJl2AXHbTiN98R/4+wjNszfWZ8vH2XNcX9ZiqBihcnQ/ZyJv9RlGJ8
-	 eYci6nHIndV4WnDeAX8i9W7X0u4HUK+7lYofJ3GMpOvjs3EDXCcn4TwVE1LOnnLQGJONk
-	 DB++IRIibrhhaCtPIbggjNTzOSxVQWrOn0R2Sjo/zgUjcOJeUyDO/E/EaoGjKob4j4eLA
-	 yb2SUeMszx+5EodtWSfI8Z/NLZo7usuFx4yMABwWZ+hbl38PQ1vUbm7AYjxJWr3vzVA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285782;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
-	b=K4MgTvluXAJ3DBPgz35hYnabWZEGwgkYR2MYyS+PvKC2YQaXzu9tSyW4KF72nxeGrjRb
-	 /XDzhUsIKCMBCAq3rauqE3VzXGNQVjJhqjbWzsu99xpcHngIpqt/Opmf1dgEb7KtB85+7
-	 V2ZyBvxo7SBH9nmf7pXleTitQ3h1nIO2xwxHH6YT4ysNp0LgOFBYcSO91IEvFb1xQZrKm
-	 hLmaYJ9pIkwRVLhnyhju1fc4rb6te5ZZUN8dOJOg5PuM7LUcTctGnziUVJgCQmbGl7oY+
-	 U0HUoAhcM6JnLPqD67O77N7hp5wi2avaCACk0FBfY+yIg37p8QP2bu4x6j4MHLU4gCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A97E1F000DA;
-	Sat, 26 Dec 2026 11:49:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lm5fYHLw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D1D1F000DA;
+	Sat, 26 Dec 2026 11:55:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285782;
-	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=goc8+Kabzmoq1wbNAHIUYlyktW8tJAOY/nadNm0zoaDc8WgmwKaVzN7k8HnHc3GUK
-	 xwN+hpO4ffiqtM3/YpQVRvYsCUhy0fktF4nzhKD1rihasSCl1eEwrj1p0JsXo9krNR
-	 wgihB3XaTauCbOcZQL2zvNs6/ppTozI58F7p51riIhnogDfmkSjLzmRxDVrE3kLtOF
-	 zsCg0h9YS35kqVNPbr51Gjw5NbAE7bZ0WO87bH1fWqxxRkVSbi2JU/NfLTDkYb65Q3
-	 Wcu+cw10n1dlkH2mg3FItQnjTkG0T1i4188P/2x2tvIUojmtKIO9/5DqjilVAst25r
-	 +bTKYzX8juHkA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 17B1557C7E;
-	Sat, 26 Dec 2026 11:49:41 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:40 +0000
-Subject: [PATCH v5 1/4] clk: samsung: exynos7: Keep the PERIC bus clocks
- enabled
+	s=k20260515; t=1798286140;
+	bh=wfkfCzyAT/emh8yQynTageJp7kYG5MihoHkJQVe3gXM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lm5fYHLwJ3Pf/vo7QL/ZZ7DMKXie1Y7DGQ5TTo04CpP+XrfogY+cPqwyTfuw8iwkQ
+	 USWk92GqZdlwQh6yWrtnUIfVeyuimy18yH5NuoanA18KkWA4vauixdO9+yr+ldVei6
+	 ny3kUYuClgunTHgytULMrfnAs2E7PYFx0fUBhaDydxinqy0v3EG/97srVdx9m5JBGT
+	 acgDMo4h4n0E3PRP6tGEt/snNKTSY4oH8f7tPcZggyteiyM74Rfdq55u29+RmCCbkb
+	 4ZlhVelc+sazvMc0vlelRtoAal1HJfG/TtO+llzmCZ2I7/7qvQ40QCOUymx2NiJ0Mh
+	 gp0nwLOpodjjg==
+Message-ID: <sashiko-outbox-288872@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] clk: samsung: pll: Sign-extend KDIV for pll_1460x
+ and mask updates
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
+Cc: linux-clk@vger.kernel.org
+In-Reply-To: <20261226-clk-samsung-pll1460x-v1-1-b337082de12b@gmail.com>
+References: <20261226-clk-samsung-pll1460x-v1-0-b337082de12b@gmail.com>
+ <20261226-clk-samsung-pll1460x-v1-1-b337082de12b@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,82 +61,64 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-clk-exynos7-peric-mct-aud-v5-1-7487c87b6e8a@gmail.com>
-References: <20261226-clk-exynos7-peric-mct-aud-v5-0-7487c87b6e8a@gmail.com>
-In-Reply-To: <20261226-clk-exynos7-peric-mct-aud-v5-0-7487c87b6e8a@gmail.com>
-To: krzk@kernel.org, conor+dt@kernel.org, s.nawrocki@samsung.com, 
- peter.griffin@linaro.org, cw00.choi@samsung.com, bmasney+clk@redhat.com, 
- robh@kernel.org, sboyd@kernel.org, jbrunet+clk@baylibre.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- alim.akhtar@samsung.com, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-samsung-soc@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285779; l=2227;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=cqmvk+3V9MQp+p49r8DwUy1cwFY+YBEO9aEesrE8W1k=;
- b=Zhzz+J4kL1Mdyh4VZI4ULSh3o+S4+p+G8S9C1T77KOxsJXhlpdMaTeDIX4xY7ri/hZl7VSQ83
- DmMDwiBy3SHDkARb1Q5h7DpUvp39dfC8jr4RwRQIKpeeXJQ3RYQfSjU
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Sat, 26 Dec 2026 11:55:39 +0000
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] clk: samsung: missing Fixes trailers for pll_1460x and pll_4650c
+  bug fixes
+--
 
-When a PERIC user mux selects its bus clock, releasing the last
-peripheral clock (for example, when suspending a UART or I2C controller)
-can propagate a disable to aclk_peric0_66 or aclk_peric1_66. The next
-register access to that CMU can then hang. Skipping unused clock cleanup
-alone does not prevent this last-user transition.
+commit 6a49a333f5153147f4d0a5465d67b66c79a38693
+Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-These CMUs are registered through CLK_OF_DECLARE via
-samsung_clk_init(NULL, ...) and have no runtime PM device. Keep both
-TOP0 gates critical, matching aclk_ccore_133 and clk-exynos5433, while
-retaining rate propagation as for the other bus clocks. Include their
-enable register in the TOP0 sleep state so a restore also covers the
-two gates.
+> clk: samsung: pll: Sign-extend KDIV for pll_1460x and mask updates
+>
+> For pll_1460x, the 16-bit fractional K divider in CON1 is a signed
+> two's-complement value, matching Samsung's universal7420 vendor driver
+> (drivers/clk/samsung/clk-pll.c:799-837) and mainline pll_36xx,
+> pll_0831x, pll_2650x and pll_2650xx. Mainline
+> samsung_pll46xx_recalc_rate() treats KDIV as unsigned.
+>
+> On a Galaxy S6 (SM-G9209, Exynos7420), the bootloader leaves
+> AUD_PLL_CON0 at 0xa0210122 and AUD_PLL_CON1 at 0xffffc49c (M=3D33, P=3D1,
+> S=3D2, K=3D-15204). Unsigned interpretation reports fout_aud_pll as
+> 202,608,032 Hz instead of 196,608,032 Hz, shifting dout_aud_cdclk
+> (101,304,016 -> 98,304,016 Hz) and sclk_i2s1 (12,663,002 ->
+> 12,288,002 Hz).
+>
+> Sign-extend KDIV as s16 for pll_1460x only. Keep pll_4600, pll_4650 and
+> pll_4650c unsigned because Exynos4 EPLL uses unsigned KDIV values above
+> 32767 (for example, k=3D47710 in clk-exynos4.c). Also guard against
+> pdiv =3D=3D 0 (divide-by-zero in do_div()) and compute m as s64 returning=
+ 0
+> when m <=3D 0 (preventing u32 wraparound when mdiv =3D=3D 0 and kdiv < 0).
+>
+> Also fix two related bugs in samsung_pll46xx_mpk_change() and
+> samsung_pll46xx_set_rate():
+> - Pass struct samsung_clk_pll * to samsung_pll46xx_mpk_change() so
+>   pll_1460x uses PLL1460X_MDIV_MASK (10 bits) instead of
+>   PLL46XX_MDIV_MASK (9 bits), pll_4650c uses PLL4650C_KDIV_MASK, and
+>   old_kdiv is compared against (rate->kdiv & kdiv_mask).
+> - Use kdiv_mask (PLL4650C_KDIV_MASK for pll_4650c, PLL46XX_KDIV_MASK
+>   otherwise) when clearing and writing CON1 so negative values stored
+>   in unsigned int do not clobber MFR/MRR or bits [23:22]/[31:29],
+>   matching samsung_pll0831x_set_rate() and samsung_pll2650x_set_rate().
+>
+> The recalc_rate() change was verified live on a Samsung Galaxy S6
+> (SM-G9209, Exynos7420). The pdiv/m guards, mpk_change() and set_rate()
+> paths, and this v7.4-rc7 patch were compile-tested only.
+>
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Fixes: 3f54fb1e09da ("clk: samsung: exynos7: Correct CMU_PERIC0 clocks names")
-Fixes: 33b8b739ef5e ("clk: samsung: exynos7: Correct CMU_PERIC1 clocks names")
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/clk/samsung/clk-exynos7.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+[Severity: Low]
+This fixes bugs in pll_1460x KDIV/MDIV handling and pll_4650c KDIV
+masking.  Should this include:
 
-diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
-index 99e3095..15f4e28 100644
---- a/drivers/clk/samsung/clk-exynos7.c
-+++ b/drivers/clk/samsung/clk-exynos7.c
-@@ -277,6 +277,7 @@ static const unsigned long top0_clk_regs[] __initconst = {
- 	DIV_TOP0_PERIC1,
- 	DIV_TOP0_PERIC2,
- 	DIV_TOP0_PERIC3,
-+	ENABLE_ACLK_TOP03,
- 	ENABLE_SCLK_TOP0_PERIC0,
- 	ENABLE_SCLK_TOP0_PERIC1,
- 	ENABLE_SCLK_TOP0_PERIC2,
-@@ -347,10 +348,13 @@ static const struct samsung_div_clock top0_div_clks[] __initconst = {
- };
- 
- static const struct samsung_gate_clock top0_gate_clks[] __initconst = {
-+	/* CLK_OF_DECLARE CMUs have no runtime PM; keep their bus clocks on. */
- 	GATE(CLK_ACLK_PERIC0_66, "aclk_peric0_66", "dout_aclk_peric0_66",
--		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT, 0),
-+		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT |
-+		CLK_IS_CRITICAL, 0),
- 	GATE(CLK_ACLK_PERIC1_66, "aclk_peric1_66", "dout_aclk_peric1_66",
--		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT, 0),
-+		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT |
-+		CLK_IS_CRITICAL, 0),
- 
- 	GATE(CLK_SCLK_SPDIF, "sclk_spdif", "dout_sclk_spdif",
- 		ENABLE_SCLK_TOP0_PERIC0, 4, CLK_SET_RATE_PARENT, 0),
+  Fixes: 0c23e2af6792 ("clk: samsung: add support for 145xx and 1460x PLLs")
+  Fixes: 5c89658a2ef3 ("clk: samsung: pll: Add support for rate configurati=
+on of PLL46xx")
 
--- 
-2.98.0
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-clk-samsun=
+g-pll1460x-v1-0-b337082de12b@gmail.com?part=3D1
