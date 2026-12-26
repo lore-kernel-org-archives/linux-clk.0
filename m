@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798309258;
-	b=jSC2w6m5m5ascHahQv8dS1HY0HgB2rCHe1Y1vze+vKY+S5ZWQcBfkogEsa6Sze4Ah2uA
-	 Gx7N11cniwO033GjNngEZ797zbJ6zpq4tHdWOCG5XPzXiu9ljOI53/oFK76++lTqjoD21
-	 Xfx19RQCfdNdpDKJzTi0b9e0YIJOIVB6ZpAtBvD9AuywN7F/Zgxy8HxHssopDIevDY6Ar
-	 xOhcKlaTi8bc7FZyNrc1f7d7s4ZZ8QZFm03yDYHnwQOoMsYgFg9H00XBDZH4C9WM51iMy
-	 Cszd8N0l2BEQMCGNNnIWgjMe7KL+gsWTUCViAiD98ftzIqGNyyQjiIDoZhPvAsBsjAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309258;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SOht3FvnBSu2Wq1RCXbEOoqE5TvW90xaSAvRxdnAoxw=;
-	b=nQdrVziV3Iif3RX3Igl+fM5Uk/o+E/7naOs9NT74SY0H+MsPLxZWwRPLPGYpuYnmwZGn
-	 MJj92aAc9jV57zybtvjIzasXwAB4guZicy2Qod6gBn1a2YK5MxQp9+DxaeXQsIhQx7Q9X
-	 vMq8s/LS1ar+280bGODIfho7K5jpWpZsWrrywsM1K9lkc3z50qJKys9b//kfN9yBT2SLi
-	 z3UpTFr+6pxGvMzqP8+bys4hFaNXpUkiAvy+9SZMqbJt0u+4dzK3QeqKl0fCfLblfR01A
-	 x20Ca2B2obgxXCBiQuFs7hCT8sa7+9K9kPs5vD1kqgbTvAf0O4rc3C6tja3wojtVwrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzDRG3Uj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3313606A31A;
-	Sat, 26 Dec 2026 18:20:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzDRG3Uj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798309257;
-	b=UUTztt9+AtZJ4i6v7RG6Aw6e/oLVJB5gFY5AAD3mWrppIb8QnRQLeSeXOdQdK7Jkc6M7
-	 fY6DQvAuhCYaIKx50jlR9kvRNaoqQF/pnaLa/yIWB5Eneboah3NPalwCVK5te+TkAmyB5
-	 VAVFMj51zFfYBohjE5uex9HGrYN4Vfdzt1HPymQYeXhUMnCucY/oEheEWjqe/qpY71260
-	 hxLQiB0IhoU0fmhzenmNZV/ksLUOsBboXm3UAwRpM7v3Fk6xK7qkmzWXs/CDevwXng/yo
-	 7F9NMHrfTl0nlVEjpTbiYTbdByX29i8MV6gV0pSyvHeGNLp1lAYSjYTMiatnHcfbZiw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798309257;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SOht3FvnBSu2Wq1RCXbEOoqE5TvW90xaSAvRxdnAoxw=;
-	b=NvYA76a9rxrJfnADYxn21IaTeNMNCkp7OF1t9ZQmOMyrH30zc3aighcljzJrTeR7fOX9
-	 qadldPCeuzA7WQTuOBFeKNtSMpHRZ95fV+NC9LC3/nxR9zC6AIflQr35VoVdOtDqpQW0U
-	 j6jXKXDXcOr448tx9pMFWWU3P599a9+bd/1x+mJpiSOIF0VXk8GXSNYTh0wWUBgCQHIBp
-	 kohysNZxrnxuHkSSx+7VXs2tzClwsTHSvxznV3XChUBHd4Vztal+FCRh1TzdtiuuJK1Vb
-	 IQxJLjdFsdpDyTwh63FXVl+DRcNL0F8fh4tYlqGOfUxj5QrMCfrn5tDdcph4zB/RfBw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798315059;
+	b=u3W4V7K5JKL6ndoWlY36rJapyA7WYw17Rc71F0e9Xg6FMfsO3gB0+hQNp5CaDNGd9AGR
+	 /XpR73BbuhYSBb6ak+QUY6F9Zgg1IAkNDjVTXrIhfjMD96OADUF20SFLlYKzWIJSG5NCJ
+	 LJpfzZw1jbMb34SG+rtYA2O/xx5UpaQNaPADSOrmflcjg1Ac5a/FXuJc+f2yV1pu00TNF
+	 sw0c2nx/kNNmdSPMbReyqA1XXVMaaIeT3TLZE5VBe//tw3bsaPF1NqLrlUbGsLQUbKaf6
+	 w2nyKcAEMM+C2kvBNVr4xAP658PTiYSi4iFg3ynS4W2yLmsZT/OcCL5jtqoXcDwnD1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798315059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
+	b=IIeXh4Z0cq3768rS3537tGgHRl8VR9vvLRmMSlbeUgi2DJxHJ1zNvcg76lrC37W1Oxl8
+	 gkhODd8cSNQFt8s3ifx3Jb+5Dkg6ZyxUS8ZR1PD2teSuF2WjUxqCB0kz0U2v/FVYz3c0U
+	 Jkw69/PbDHjgnhio5VxRkPai9dT1E7rlqad3UfAWKL5VaA8qlZs4kEajcqGLPIwtqDxra
+	 k0+RI4r9MvQdalJeI+BuAfPTeQBhkWmHns4CRaC9DctvClPUT2TlmHkeHkFvF5pAr3UzC
+	 GQ1z/vhk6O5xQ+VQi65ijHH2bheQiiUL2g43xp0w6J3IXK9CIJZG8D2i97jTYqRbgYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qu4xNEA1;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 386201F000DA;
-	Sat, 26 Dec 2026 18:20:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309257;
-	bh=SOht3FvnBSu2Wq1RCXbEOoqE5TvW90xaSAvRxdnAoxw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lzDRG3UjMHIFB7Gcfz0ERzJzturh0J2cyMYEPXCNvMlNp2QHmSwowL0UI4BtMYWif
-	 TW+S5aXFp/Tf0EY22EwqvIzqa/qlbIoS0nVZvD2aUei9IJG5BKEjhcVW5jvOLOrrDD
-	 7GSuIoR43Oy8qgQ/Nz8aGHcHizkrKst6m3VYkWi5UOlKpQ3xAshCyI1hw/BMlxIsf0
-	 OL27fgVBQ1Jg5xaUtrk2ekBbQzNjPuWwBzLXhA+K5Dq1OkII9BtPs48Kwo1ztApHJn
-	 Zo3rAMPpceLCU9vEfP22MFltjzdDAnHonuIUkT9RaaAdjv1EwCCimSLVMR+//EvORO
-	 kJbop4NJ3R6tg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9028857DE8;
-	Sat, 26 Dec 2026 18:20:56 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:20:53 +0800
-Subject: [PATCH v2] clk: qcom: clk-rcg: Bypass pre-divider in
- clk_rcg_bypass2_set_rate()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B958606A320
+	for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 19:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B958606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qu4xNEA1
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c559e9bf774so545517766b.2
+        for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 11:57:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798315057; x=1798919857; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
+        b=Qu4xNEA16+NiBzFLkNMnltwGJggCdczgIlaN4ehYAhKDShEB0c8ZXFdd16LZtPOHPp
+         PiyRD+rJ5qsVw3xzm8UTFfUrBh8KRenFfO9Ks/bOi4WYluXcY8cL7f1BrwYXWYWcf198
+         MyBX8AhTgKSkMyD7JEorDoHR7qQAeR5KFw8IXajeicDZZjOu0KXy0axDTvRshHRzm5Oi
+         u2YbmLisUI0hIQX9FmsmrNjcOfmxuQi6lQ4qG2ujF2gyPM+wuFWObFdt5VlpHHlX/sHA
+         lYl99flR5rNW2UzeIM2N5Xb8JcXGjS4X0Rm5lM7EnE/eQczT8GoHAUuuiN1kHCLFyuc8
+         unbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798315057; x=1798919857;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
+        b=xsxPPVzq717/28EuTCaQPh8OdxYdzSGNL9t1w2RFljIvcGHdzcHHgzqz4toJlHsxoo
+         AwIr0vdiKRU1/+T736n3uggD4JYZr1//MBP1KP7ruFKkFHoyDcTSd7Z30tMqYTKZ8BZa
+         1AWbFv9Y3MxxceWH6I4kZeK0lhVyaJvYEp5MVmX/EC2wCvxWlSjvOWkMbQ8wvt4qBmVX
+         tfg/frFpVZ0KXA73dE2flZF+ojqYxAFkC4c927a6yATGb2dqHo8LTKWC+lLAYGCXVr5J
+         rsDjUmDub65CNquALpJVf5LkPKCvSydck/RgxMSZ4Gi93dTJDDzxTP9Vv6An2Dj9nz1c
+         upfA==
+X-Forwarded-Encrypted: i=1; AL+hErG1so7uvVfDEHwmJcS36uXj4+fyJjwVju3+ZQDKt1URUnYyZu6Af3ME3U0sNOdfnjVGsvRe8pHTI3I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIzSVnijEVuh+rc2bkesFE3Ez+qdDsWtHK8B4FZoaNtKMX8h7m
+	4/H9vebCFGVLIjERINoxEeuBqIbiHVbQOrAom+t9MDJnBcomxOEVerQg
+X-Gm-Gg: AZFdTZfvu5mnAIjtjlaOVDczl7UQJFhR0BCPis8YN+bL0aM9LX+7uQhbaDy1oNlq3wP
+	EJTUyPr57VrjNsdKnBpiW90kKda27bAH7qNf4FgHbh294mHIf8bdjY1Baz8mb3mpKL236nUPDIu
+	EbpcjnBtz4tT3HgYvRi5nAPgX9+vQ/s+MPHozVBM7BzcTSQmeWT58w8MVRRucL8xTsowD0fPOa5
+	MDAqOOOziKGo6p7lKgVXGCUg8XFLZudNjA4qI8ZU4KF06W9R+A4P0c039FT4KTSryK/tdWFKZ0b
+	uRazypUpBn2jyDcY0Pzq+iaf3Db0tROmazD8n4ijOBV0xykc3aOKoZq/TC5xvArYMfhdMaXaA80
+	jO2jn7qnmkytjs1dqJ58/ryg+vp+d4g+c0HGabQRTmvcx/GDHURe8zy8rWRgXtt63oIvb0Gu4Kt
+	INUyF6k0rx/y5c9b/Ny+GR/T/7MVWj/zgLpMYTyIuHLR5j19rT3LTpgAwhy5eYw/TRyNNdRPd2r
+	ufxzti53d8foGVJ2rNGXXiouniyp3B0nTV9hSbsgJ7WFkhOFcCh/ayPSKvKx2Qd9Ky7PzwsniIo
+	/6Zbwitmz2N4LonsKH2p6+8DCwQspP4qi3kBJu9z2LCazsxprZHNICyOwVTGoSTceQPytAkRxOE
+	pQMTw/TEX1NXI6Q==
+X-Received: by 2002:a17:907:9605:b0:c52:701c:eab3 with SMTP id a640c23a62f3a-c59ea82da53mr849390966b.43.1798315057211;
+        Sat, 26 Dec 2026 11:57:37 -0800 (PST)
+Received: from localhost.localdomain ([195.155.170.199])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a438e2fsm627920866b.5.2026.12.26.11.57.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 11:57:35 -0800 (PST)
+From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
+	Sam Protsenko <joe.skb7@gmail.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
+Date: Sat, 26 Dec 2026 22:57:31 +0300
+Message-ID: <20261226195731.2164182-2-tadilhusrev@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
+References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com> <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -83,93 +110,40 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-03-clk-rcg-dsi-v2-1-d64c12aca35a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAIQFMGsC/3WNyw6CMBBFf4XM2jFtiQKu/A/Doo8pjPIwLRAN4
- d8FdOvyJPeeM0OkwBThkswQaOLIfbeCOiRga91VhOxWBiXUWSqRYTO2rFGkaJsHBluhi4zekRG
- ZkcXJa1ivz0CeX7v2Vn45juZOdthc26LmOPThvXcnue1+CfUnMUkUWCjnfJoLotxcq1Zzc7R9C
- +WyLB9nwNM1ygAAAA==
-X-Change-ID: 20261207-lumia-03-clk-rcg-dsi-fdeb07b195fa
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Bjorn Andersson <andersson@kernel.org>
-Cc: linux-clk@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309254; l=2390;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=kgoIm4Kg7MIYFEUU7TMtogmw52MExtXXl1geZCpvFE8=;
- b=8q9h8woLzXnRe+NGF/vJroCBOEM+jU6D8wrTJgxdeugMOUe93iIVMWR6uQOoDM0ZIHRNP258u
- 0K9x8sdhcvRBX91wKXZnvai6Wm1nHy7/qW6rQJ1eBihXYjonIf91FQW
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Kong <0x200kb@gmail.com>
+On 25/12/2026 08:39, Krzysztof Kozlowski wrote:
+> So maybe clock should be taken by APM/ACPM device? Does the firmware
+> operate/needs the clock regardless of kernel driver?
 
-clk_rcg_bypass2_determine_rate() sets req->rate equal to the parent
-rate, assuming the RCG pre-divider is bypassed (divide by 1). However,
-clk_rcg_bypass2_set_rate() reads back the pre-divider currently latched
-in NS and writes it back unchanged.
+Yes -- the firmware needs it regardless of any kernel driver. The APM is
+a separate always-on microcontroller; it reads RTC CURTICCNT over APB
+from its own power-sequencing handler, which runs on coprocessor
+(WLBT/GNSS/CP/CHUB) power-up independently of the AP -- before any Linux
+driver has probed, and while the AP is suspended. The consumer is not a
+Linux device.
 
-If boot firmware leaves a non-unit pre-divider configured (for example,
-/8 left by Lumia UEFI on MSM8960 dsi1_byte_clk), the clock continues to
-run at a fraction of the requested rate while the clock framework
-believes it runs at the full parent rate.
+There is already a Linux node wired to this exact gate: the RTC
+(rtc@11a30000, clocks = <&cmu_apm CLK_GOUT_RTC_PCLK>). But it is
+status = "disabled" in exynos850.dtsi, so in a default config nothing
+claims the clock and clk_disable_unused() turns it off -- at which point
+the firmware's APB read stalls and the SoC warm-resets. Leaning on a
+board happening to enable the RTC to keep a firmware-critical gate alive
+is fragile: the firmware needs it whether or not Linux uses the RTC.
 
-Set f.pre_div = 1 in clk_rcg_bypass2_set_rate() so the programmed divider
-matches clk_rcg_bypass2_determine_rate().
+Modelling it on the ACPM driver instead does not really fit either. The
+Linux ACPM support (drivers/firmware/samsung/exynos-acpm.c and its pmic/
+tmu/dvfs clients) is the message transport to the firmware; it does not
+own CMU_APM gates, and tying this gate to its probe would reintroduce
+the same probe-order and AP-suspend gaps -- the firmware's RTC read is
+internal to the APM and is not driven by any ACPM message from Linux.
 
-Tested on Nokia Lumia 1020 (MSM8960 DSI0 command-mode display).
+So this is the case CLK_IS_CRITICAL is meant for: an essential clock
+with no manageable Linux consumer. It is also how the two neighbouring
+APM gates in the same table are already handled -- gout_i3c_pclk and
+gout_pmu_alive_pclk are both CLK_IS_CRITICAL for the same
+firmware-owns-it reason. This patch just brings gout_rtc_pclk in line
+with them.
 
-Fixes: d8aa2beed870 ("clk: qcom: clk-rcg: Add customized clk_ops for DSI RCGs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
-Base: linux-next (next-20261221)
-
-Tool disclosure: an AI coding assistant assisted with investigating the
-bootloader pre-divider bug and drafting this patch; the fix was verified
-on real MSM8960 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12
-and rebased onto linux-next (next-20261221).
----
-Changes in v2:
-- Drop patch 2 ("clk: qcom: clk-rcg: Round up divider in clk_rcg_esc ops")
-  after review pointed out that both clk_rcg_esc_determine_rate() /
-  clk_rcg_recalc_rate() and the sole caller dsi_calc_clk_rate_v2() use
-  truncating division, so switching clk_rcg_esc_* to DIV_ROUND_UP()
-  inflates the divider on non-exact rates and fails at pre_div_max.
-- Keep patch 1 unchanged.
-- Link to v1: https://patch.msgid.link/20261227-lumia-03-clk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com
----
- drivers/clk/qcom/clk-rcg.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/clk/qcom/clk-rcg.c b/drivers/clk/qcom/clk-rcg.c
-index 1664101e8..4c47e8b85 100644
---- a/drivers/clk/qcom/clk-rcg.c
-+++ b/drivers/clk/qcom/clk-rcg.c
-@@ -572,7 +572,7 @@ static int clk_rcg_bypass2_set_rate(struct clk_hw *hw, unsigned long rate,
- 		return ret;
- 
- 	src = ns_to_src(&rcg->s, ns);
--	f.pre_div = ns_to_pre_div(&rcg->p, ns) + 1;
-+	f.pre_div = 1;
- 
- 	for (i = 0; i < num_parents; i++) {
- 		if (src == rcg->s.parent_map[i].cfg) {
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261207-lumia-03-clk-rcg-dsi-fdeb07b195fa
-
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
-
-
+Thanks,
+Adil
