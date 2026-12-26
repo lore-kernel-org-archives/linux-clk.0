@@ -1,86 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291540;
-	b=KWnMZAkd+MUC/19tnpTWJHN7C9PgMGsX3uvIwLITCNMrxsj4NbnPEhat3IZhmX1WhwS5
-	 0UcYYjeR9nL0mCi5CALonJ87J4MiQoRdrGX6YlusyACEoghp5wvYMSe4HZmj0ksLCrZsn
-	 g8cOgJ/XjLLqmbuWhBWzqA/qFRHRxEoeubi0BIv7/DyhNm1r/3gKGcfeGMXzMngwio3W2
-	 73S+nihP4DlrdJaHinTYEVFMtDS1LRz/hi7kDPgeCERajj+gUECPDte3eeplMuz502ala
-	 Cb7OAkEhqNP26dRx9SBg+esYNB3sCkUvhaC0oP1Bj7BiGs+gJNq/hSI7xz8trMNjRoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
-	b=guDQXaY9eXHxlXRp8bOQAvCuWH/Pb+IRcp/pyL4inxJAoBir91u7VCMqJ1xD5nGwJyJp
-	 9JDX7cMJ77TvGFT/9dW27TO/IsEgIXjY+bAzwgNcIDd8NkHGPmBVQmun2W0bbySGInFn2
-	 7SZt0+T0+J4+1WFl0UezIdwAKcshjBf6JM4aG6Hq7Bn3POav07GNEzkAMoDLUW6+p+5vZ
-	 nA/dJFnfyWcFS2cmOdUrZbDKA0vw1J13N3n7borRz+tX8NL2FiY9T/+5DxJFdT/8tHacB
-	 SknRpACENyp7zPO0oycUOLBLM6Pf1nhoUaqWLcow5mSfaWevOg1TO5F3TMfLnvx/mYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=XWTyBnLc;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798307957;
+	b=Oyq/w59NdVp7DgneWW5uRlzSaq/gV7Ihp8WRM/OaN9lYu9RellMKT+Ni1epAA667kIQU
+	 puNd0DZv1CVGpmwdAcNH5WiN/jcKp30LtgUzhDyipNOpihBJAnVRc5eRJpcgqaBvtBOHx
+	 OzCLmwo2pkG0Xqp5B6di5mOM8KkfnEo3pVD0QS3oLvXBbz/HujqaWZJCFj8f/r1W6XpNo
+	 iArTF1JbB5L/ZPh2ObOX4cw3WNwxmCxMszIzq5yIRJO0JqJGwyRUeZX5dFVwHE/MlhInt
+	 HaBSElyj7ywnDscpjchMJvh2eIe9DhUeu36L/vZADp2dC40E3OeQRHY8MfqrUnZT7ZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307957;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
+	b=rHJUeKaH6mqzAZj8yOkZFsiFgqLGiK6xU7b7vpAXAkcD3y0lFfB/zXfAW+UYIwqrWLnv
+	 tTR3h4qb9BkP2dcA5bOy/RnFIGPMw2nYBvDCh0/zvBocIoZKdnnZUa80SEIcJRnCO7Pzm
+	 vcYF4CZLJn/PRULttlSpS1N899GghxnSUjJZr61muslFXV48QJeIdYS+QfYqBXmWHGmG5
+	 qq4thjwrgCt2FsJJCix/HuLjH6vMbXKDOFm7rfl48G1VER1TJrtmTaJriJ/OULshxgRHD
+	 t7U1h7Y3ESri1zrG/FglPvLNByoQ/JBL0ZI3U+RaTRozjnrm+IkYBvHXKFAS8dHvnFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSH9n7ws;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A330606A31A;
+	Sat, 26 Dec 2026 17:59:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSH9n7ws
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798307957;
+	b=xok55yWO0SMZgX6VDxCsWujZq3yCSfToq1cBUVjTQUHoIM2oFuCMdVSaw2hLGVhDwgmK
+	 G3dK3qI1epaxjxKqUFagvPl1EOtQRSlpCL/yzRp1wT3ocaMRt62KR03Yakdfsdj3YOOZi
+	 AxvHsSGavahQ7nnySynsA4JyETUFtwks7J33TIvz83t3v4EPcXPomWqTihSWY8YJIGboQ
+	 Ri72ex06kGAooAcvVNpYIe5+bHvWXWs3Y7okbWNde+x4oe6pp6YH9HALKFvGCwqp+Ijwe
+	 U04nWb3HvOM6Igxo5IDk7qYGyClkbiJkGdXYpkTlENVdpe6TWymFfxOtqEigMZjCTNw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798307957;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
+	b=JOsxictLZI9vCgr724TqxDqYhyJ9yBydj3GS5yC+o5z8Tq5bA1sfvSaKEb3bGOyiIyd9
+	 BktJ1CC4sCO8mBvCRsPJOumVcE/E1FGUIPx6X04tss9SgWYXnStkRbfIoF8R9vPE0fH1U
+	 3zOoWge/R+hDFwXzFv8gyxfgjcJfdk8GUqYmUDxxIdih3joyJDWCht5Rw8iwJVQMB+xN+
+	 b5AiajXs9PZ5Sy8iegaIQvqkgsnf7y7j+fCKc75cgUHSYDDjo4Qrv0i2yIWjqZ5IK6rMI
+	 zQyO9jJwn/dYxo1yx4Jo2FCtNWW37bBRZ5HOh8ULC9nbYVwMa3lbHMwBib5tibZJlSg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8766606A31F
-	for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 13:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8766606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=XWTyBnLc
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c59a3761303so626116566b.3
-        for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 05:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1798291538; x=1798896338; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
-        b=XWTyBnLcWwFeRRvHGJO93xdeX9eKD/eMeM1RutKdPbc5hYKVgc7JgPx7GGKOD/Zhej
-         hXFVrTQI/znCt6HnUH7fTF9Qo+wHd3sUzY6TlQ2YNiGnwgHiC4TdhGnndkOpCQiAb24t
-         cBmcR1q1tTDi/ntvepfiOcPNcn1uNHQxSTRft2g0pHK2myROOgUnQZvVAHNHrVU+S1Sv
-         uHSebX9sjPhwC+qg/80QULwGKiH8zPhw3cnkJBOzDjCS5LKWNOox9whsHmg+KXanULxd
-         qskVvDFf/jN8CgHfudoWd4plRWpcy7GfVmYbigIWcQOuU1bwDRb1auR3UfWJdAoMNk3r
-         yMlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798291538; x=1798896338;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
-        b=jLvzlnpnwqsebVIb2HNEmf8wcDI924fHPUnE+iDOlG/PDqf0NAa4rHKr6Jwm6qmcGk
-         tTm3rESJsh6gmuoPeDb9ecJM5LS0eMWLBSHNAy8Lw7dLoPP7sKaLjldNfH38aY0B9Ins
-         pLbFaKesLY68K6BLtE83RhOa+bOffyMbS8ywt7cKW4z0guF9QlfDWI8vAnMCZQkZxSQ4
-         Ha7JRJGFgMH8rWxwe6hEM4O4E9LavrEB+WsbLEgwCRQsceb8ayAyws5vF2I/XPaDtpD3
-         nqJxQn1HW+BdqDGTdasTvL9xkEC3A5pR3KJn2gsIYNc8pHzETWk4Qlw/70Q0UCzD1sTw
-         bkfA==
-X-Forwarded-Encrypted: i=1; AL+hErGhu99bhOXbV0+cPl9u/Ot7sax2VBvC7A2eajeN8PBgaiTrRMveR4iMdMctvOz3TaSSpmjgW9KFiiE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHklY+/4hZysL85sslIvRCO9wjF5z6Ij0SVo6nf070+v8/C55k0
-	zTz7TzVnpQTcEieYXbbroz5bGeiCPfCBmowP844qC5FlqVTIK+jDwGCYv6KmauzioS8=
-X-Gm-Gg: AZFdTZddJ0qLeQ/+zBED26bv5utuAC/fm0nVDIq/KF7byyLV/4o6JBm6G9tUqgo3pJY
-	XV1BbYCKRoau3G+wHUsVlndz/nnTvAYdetVpCsOfjmCbEE1+iRx+MZFL7KNNkkhlzD5Z5E1KBCI
-	B/VQcX2eYOhStZXPNfKXr/IIWQUUdJP8y0mjB4cICmOhNX3s2h8TOzB/ca7Xsr8PB+WDC4/MDBl
-	DQts9AlEO/80+ri0inPGgjV3L2ecwWgBRT2HuO9c6M8kAqM1Q5zbVptwW9jXc2brHdArYQuuBau
-	Y7IShoxOZ/0gd+nYg6dH58zCwjdCNg1rPIFM03ZDxro8AmuuaB2phDhZzB/f7PAMCs+VtrFxX7K
-	gO8juXJepYtm7MdAi1T/7D4mWeBq3+6Ej3C3h7KfyOQSUVT2o+HNU+rIAvQzkst2pfIIm0/YO7T
-	wn/Xz9VyNThQsViGQaZNbgZcLjCtpq/sLz+H6gDmg+Za2mIX15t3KKwn9UAJEzW+hfVGUV746sS
-	OWYK7Khv8kJ39hDzOJI6YDQtRuYyY7PPNFDlQTWjk/tRIcw/4LfxvjLTDkNK3T0jdDIxXlhNPBt
-	jJ1jwMDQtjaoJFgUbLSHqwIAOBChJ35HKXAU74PNZ5mgnFhqsWXrepGB57ZMvCJsNnNE4VYT5SS
-	kISKWGlJQVqDyBQ==
-X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c59ea4a0363mr903590366b.0.1798291537644;
-        Sat, 26 Dec 2026 05:25:37 -0800 (PST)
-Received: from white-mocha.local ([2001:67c:20a1:1911:1f5c:bc97:7fb3:af77])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm584693766b.0.2026.12.26.05.25.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 05:25:37 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id EAB931F000DA;
+	Sat, 26 Dec 2026 17:59:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798307957;
+	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VSH9n7wsL6ruOioUagRIp2tLroE8/36W5YRPOv851fe0K7fvUPiC5JuNw76EDsxtS
+	 Xe8FKat/dmGe62rml8YQkBpYQBvy3/QZ56lmHn2MhPZRaWvbdBUCzcL7oTXr1elO2P
+	 WDno7J7JQVv5zBw+MtKbWxAYZMjPj0A90OhqEjjVfEdub5M+R2cg2AgNq+yLxlzOM8
+	 AEiJpPzpg8PTipQOJOmthkYDITYEL1Zds1PSBFD7kUpOsXUrVa9f+pbNASrvw+OmIU
+	 jLRFgcPTv1aaoxlodHoSqr5slbhTlTgBiUHOtpEG16e+0giYepUa3bQoG/kuqA9gmi
+	 PzvUA0Oz2WefQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4B5A857DAF;
+	Sat, 26 Dec 2026 17:59:16 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 01:58:17 +0800
+Subject: [PATCH] clk: qcom: clk-hfpll: Fix inverted lock-bit poll in
+ __clk_hfpll_enable()
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -91,105 +84,98 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5] clk: aspeed: ast2700: Fix orphaned BCLK and MAC
- clock gate parents
-From: Tan Siewert <tan.siewert@9elements.com>
-To: Mo Elbadry <elbadrym@google.com>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
+Message-Id: <20261227-lumia-06-clk-hfpll-lock-v1-1-9672f899cea8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADgAMGsC/yXMQQ6CMBBA0auQWTNJaaQGrmJYlGGQkRFIS40J4
+ e5WXb7F/wdEDsIR2uKAwC+Jsi4ZVVkATX65M8qQDdZYV1l7RU1P8Wgcks44jZsq6koz1n4wTDU
+ 701wg11vgUd6/8637O6b+wbR/d3CeH+93zlZ7AAAA
+X-Change-ID: 20261227-lumia-06-clk-hfpll-lock-5ad0ec5e6094
+To: Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Tan Siewert <tan.siewert@9elements.com>
-In-Reply-To: <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
-References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
- <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com>
- <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
- <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
- <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com>
- <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
- <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
- <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
-Date: Sat, 26 Dec 2026 14:25:27 +0100
-Message-Id: <179829152710.6457.12737246677263988292.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798291528; l=3348;
- i=tan.siewert@9elements.com; s=20260527; h=from:subject:message-id;
- bh=IS3ci1DoOxBOPdqdRCjAa/8YD10VJ9gB3Ccbb/nH0Hk=;
- b=MVNK1yfiwxJ8UlOr5lfTpTTybnFPzEKBENJUAV1jB2y+iU3r1TMPE++LtyAMYIErjFpSWtkRW
- 0INtA3cnIkUDVqYM9hS2cpssy8PrmjHd3Bl9IxiH5Dm7JTQQDchwSZs
-X-Developer-Key: i=tan.siewert@9elements.com; a=ed25519;
- pk=ORQd/zQf+LsAvJGXP1CjQwVO6t6iEOGq/eGUsmRVTG4=
+ Bjorn Andersson <andersson@kernel.org>, Stephen Boyd <sboyd@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+ linux-clk@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798307949; l=2659;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=UQF8oIySRNQtgXlxv6qaU30eIFRdGfWaRcSbKhcRb4c=;
+ b=hzxymurqCGRKKitXer4RJpXZQhWuT5R1AtXQEGENSesdQsDQV0A03r4JrCss8sHEAhTJdtQ5u
+ UCvft4zX6KLBJqQfen2lq21VnBYdghdo/AFpWEQ5bGNHyGDZmhOHTuF
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-> In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
-> and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
-> with parent_id = -1, leaving them as parentless root gates that report
-> 0 Hz in the Common Clock Framework.
-> 
-> On AST2700:
-> - SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
->   MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
->   gated by SCU0_CLK_STOP[4] (SCU0 0x240).
-> - SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
->   (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
->   MAC controllers (MAC0/MAC1/MAC2).
-> 
-> Register an internal read-only "soc0-bclk" divider using a dedicated
-> ast2700_bclk_div_table ((div + 1) * 4) via
-> devm_clk_hw_register_divider_table_parent_hw() parented to
-> hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
-> SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. The "soc0-bclk"
-> divider is kept internal because no consumer needs it directly. Since
-> ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
-> LIFO devres teardown unregisters bclk-gate before soc0-bclk,
-> soc0-mpll, and clk_ctrl.
-> 
-> Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
-> Signed-off-by: Mo Elbadry <elbadrym@google.com>
+From: Bin Kong <0x200kb@gmail.com>
 
-Please fix your threading... You've sent all your new versions in reply to the
-previous version which makes it unnecessarily more complicated for reviewers.
-See the kernel documentation [0].
+Commit fcfbfe373d41 ("clk: qcom: clk-hfpll: use poll_timeout macro")
+converted the do-while lock wait loop in __clk_hfpll_enable() to
+regmap_read_poll_timeout(), but kept the loop continuation condition
+!(val & BIT(hd->lock_bit)) as the exit condition.
 
-> ---
-> Changes in v5:
-> - Added Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
->   trailer (per Sashiko AI).
-> - v4: https://lore.kernel.org/r/1798046763.series_2_clk_ast2700.v4.elbadrym@google.com
-> 
-> Changes in v4:
-> - Renamed internal divider clock from "bclk" to "soc0-bclk" to match the
->   other SCU0 clocks (per Ryan Chen).
-> - Dropped the DT binding ABI / __counted_by rationale from the commit
->   message; kept "soc0-bclk" internal simply because no consumer needs it
->   directly (per Ryan Chen).
-> - Wrapped the comment and MAC gate table lines to <=80 columns. (Note: the v3 email reached
->   vger.kernel.org / Patchwork unwrapped, so the wrapping seen on reply
->   appears to have happened on the receiving mail client side; Patchwork
->   v3: https://patchwork.kernel.org/project/linux-clk/patch/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com/)
-> - v3: https://lore.kernel.org/r/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com
-> - v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
-> - v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
-> 
-> Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
-> both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
-> /sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
-> exercised yet.
+On HFPLL hardware the lock status bit reads 1 once locked (as checked by
+clk_hfpll_init()), so the inverted condition exits immediately while the
+PLL is still unlocked and enables PLL_OUTCTRL prematurely. Conversely,
+if the status bit already reads 1, it busy-waits for the full 100 ms
+timeout with interrupts disabled under spin_lock_irqsave(&h->lock).
 
-As Ryan has already pointed out, please test on hardware as well.
+Furthermore, __clk_hfpll_enable() is called under spin_lock_irqsave()
+from both clk_hfpll_enable() and clk_hfpll_set_rate(), so it must use
+the atomic polling helper.
 
-> 
-> Disclosure: An AI coding assistant (Gemini) assisted with drafting and
-> compile verification against clk-next; code and register definitions
-> were reviewed by the author.
+Switch to regmap_read_poll_timeout_atomic() with the non-inverted
+condition (val & BIT(hd->lock_bit)) and a 1 us poll interval.
 
-The author?
+Tested on Nokia Lumia 1020 (MSM8960 Krait CPUFreq with schedutil):
+eliminated 100 ms IRQ-off stalls during HFPLL frequency transitions and
+prevented enabling PLL_OUTCTRL before lock.
 
-[0] https://docs.kernel.org/process/submitting-patches.html#explicit-in-reply-to-headers
+Fixes: fcfbfe373d41 ("clk: qcom: clk-hfpll: use poll_timeout macro")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
+---
+Base: linux-next (next-20261221)
 
--- 
-Tan Siewert <tan.siewert@9elements.com>
+Tool disclosure: an AI coding assistant assisted with analyzing live
+ftrace/register captures on MSM8960 and drafting this patch; the fix was
+verified on real MSM8960 silicon (Nokia Lumia 1020 RM-875) running Linux
+6.12 and rebased onto linux-next (next-20261221).
+---
+ drivers/clk/qcom/clk-hfpll.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/clk/qcom/clk-hfpll.c b/drivers/clk/qcom/clk-hfpll.c
+index 9e9118d24..359fdf7ba 100644
+--- a/drivers/clk/qcom/clk-hfpll.c
++++ b/drivers/clk/qcom/clk-hfpll.c
+@@ -78,12 +78,12 @@ static void __clk_hfpll_enable(struct clk_hw *hw)
+ 	/* Wait for PLL to lock. */
+ 	if (hd->status_reg)
+ 		/*
+-		 * Busy wait. Should never timeout, we add a timeout to
+-		 * prevent any sort of stall.
++		 * Busy wait inside spin_lock_irqsave(). Lock status bit reads
++		 * 1 once locked (matching clk_hfpll_init()).
+ 		 */
+-		regmap_read_poll_timeout(regmap, hd->status_reg, val,
+-					 !(val & BIT(hd->lock_bit)), 0,
+-					 100 * USEC_PER_MSEC);
++		regmap_read_poll_timeout_atomic(regmap, hd->status_reg, val,
++						val & BIT(hd->lock_bit), 1,
++						100 * USEC_PER_MSEC);
+ 	else
+ 		udelay(60);
+ 
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-06-clk-hfpll-lock-5ad0ec5e6094
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
+
