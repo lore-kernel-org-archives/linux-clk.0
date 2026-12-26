@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286150;
-	b=CkScXsdONlvtfJrPv21oSkNMEbG6KQxBrVQDsBJztNHm9Ex9HQ0BzRWrxzFw8c4i6ze2
-	 Q8vO6yLNTs86UDjXp3VlpXRHfqGdNb6/qYcw7TX42OXCfGInfP7UbNPknd45RwEghlTdl
-	 wgkvfuyQghiwzWGHuKLeoqQYDYWLlRclVHPGi7FsybbYs3WbAk71UudGFzESwyn+qb+Ta
-	 nrZUpJ5RRJOAAFHRPOpRo+BlETulL43AXAwsBU9zJ6pmeXweW+fazEuEE3SyJLZwo1qde
-	 sDRESwN9cu/jI/0R1u4bLuNfS0kOsmWl5XgxrkqJUpfLsuGx/E9I9RnM0hWo8BuiFkA==
+	t=1798286287;
+	b=lxsEBpjAc6ejW7Kmwqexad5j9gc5BwPgUoAOh7WFIIqht94phn6iXBsokIQjWDjUN8nT
+	 N+FgEZBub1GPU/J3KJa+3IxV1gfum/IiHJyUbDUlz63vAHegTv9bg0+jDUynv/S76djvN
+	 fTCq9SkBo/v4bzO+ZtingCm7WZ8dZ1LkooTK9O0LRcOmEf76TihnW3XjoWNN9RH5gzipN
+	 mjlUmbSkxz5wGUxHOafzEYIb617EXA5zoH/zExEKSSRqsInN0AynaNJkGXuSnV51lv5h/
+	 SjSAWA4xUEoKeY1Cgx0vDQi2XM9DWiV+JyeVABcD8QoJDVwdSn1jh8y7TjAs1W9HdpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286287;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wAtKDSz6uH1aGFwhRS3pUzynMnIdxBs38Bqnqym4ioA=;
-	b=I1u3yufFmMJ6JWLY9fn5mw0Se71YRTbbdrNXY9rPWcOY0lyw9gHmZmZqf5rR+QUkEqHf
-	 Eockbo9tP9138d168G28jGoZmYg6Q2w3nq10NvItrvW02DHdI5zdcDz2lAs9oZkIK3aP0
-	 nd+Mw9Xmhm2UAm8D4hHB+RIAF0SbyH9UbMho5N6eiCHmGcLwTS8Fk9UjNmvDgQa2Ts//L
-	 j/KLhwXAo4pPCtHABRHlkcF1b89AhSn2lQeZQqYLyWBeSPeeC1LJV+pGZNTiPVv9nElrO
-	 D47CwvKNiuR9Xi0kDqkTXSVNawKOZx/5grW7WATkNaB4CeJ8/TnkJhPjn6ZfA+c1KVg==
+	bh=1q+HXbdcV62+ekrFerV8f4XOP8TRhnAgcjUkcTuRvP0=;
+	b=C0XXMLty6Ee6gcYM1ts/whZnjybdSKHLL93aKOUM8rKfXqMDNVsYWezoHzONtRXLsNga
+	 cmAJoa/XDHQYYe+/o2yJi2fk8956Jt417Wmra0P6mX4nYttOf/KUMm1sZ4r+RKFfKpcc8
+	 E9L9FKFff7CQIj4KFGDYqvXv7ignKegU43kUs2kux268n+fgulamwb5+tupRttbOm8d+v
+	 2bJUIo5TTFhC+3nKY/HDC3ROSidZQYW3QrCcEJwoMr2ArR9sYojtzD+hF9Y0kSK7d/sGY
+	 e6KQGQNX2bJxqg7TmmBqpJ1KWMXQleWoxiGL+77k0NK5Yh+umtW7u4bd3zM8lRO6tKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNAFGaP3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpQwy0EM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9B7606A321
-	for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 11:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07090606A329
+	for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 11:58:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNAFGaP3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AADAA1F000DB;
-	Sat, 26 Dec 2026 11:55:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpQwy0EM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 797791F000D9;
+	Sat, 26 Dec 2026 11:58:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798286150;
-	bh=wAtKDSz6uH1aGFwhRS3pUzynMnIdxBs38Bqnqym4ioA=;
+	s=k20260515; t=1798286286;
+	bh=1q+HXbdcV62+ekrFerV8f4XOP8TRhnAgcjUkcTuRvP0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mNAFGaP326btLdlxKFxU+UtWNy8t9Dhd2xnIoSd66MTkr8mfSs6jTkW6qLKthjTXr
-	 XG5i+mL6dJbZoZhl4k/a90Vs9ofOA3uPvwa24++MfqRu3c4JMFx6L5+kgdHtFU56Zc
-	 atseYgMc3OQhmZDoF5uvXlaT3Is6Vpn0PcTGwOqguZuq408W2fyM1SK0CJzl/zP8u9
-	 Mk/2rFZyEajcF5hcS/+mUq/Axh3o24M0dPKlwpwp4L87xorEArTkxEldKHA6RajHTv
-	 he2RjZFHJsz24uQEMyPn9sbVknGwU0bjvUVJHgQ/cM7spumNruk7cv/19hNiDD6BSj
-	 3Xd9C/9eW6/FA==
-Message-ID: <sashiko-outbox-288873@kernel.org>
+	b=IpQwy0EMeaHrZwKE3gBjynrip4PNLLYodkhin3BkBiaiuGyzwdli8vwdeGhKX0Epx
+	 +fYrgxr0QpI/alxIyiwtc6G4mCezCWNf+FTrselmPcqvUsrbV3V3XCS20yNCO9JE58
+	 EnCugTFFUVEFmF45bNHuLtL2coHwphpiuent3zzFLwZoYANXKvEFKe48GO1HzBZkwL
+	 nJEQumFuDL1jpyxsp44d3AfAkJJXnMj1xJ1VjFSrBZL65qe8tSAzbph8Zg/wNtxwhN
+	 DfdH5SV2mrDKKsaBl8OduDDtuDVMpMbnGOtrpQbkAPjyPFKbzzR7y83E30NYrnKXHz
+	 ihT1kX4p7rW/Q==
+Message-ID: <sashiko-outbox-288880@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] clk: samsung: exynos7: Save AUD_PLL_CON1 across
- suspend
+Subject: Re: [PATCH] clk: samsung: Fix 1000x timeout inflation in
+ samsung_pll_lock_wait()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
 Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261226-clk-samsung-pll1460x-v1-2-b337082de12b@gmail.com>
-References: <20261226-clk-samsung-pll1460x-v1-0-b337082de12b@gmail.com>
- <20261226-clk-samsung-pll1460x-v1-2-b337082de12b@gmail.com>
+In-Reply-To: <20261226-clk-samsung-pll-lock-timeout-v1-1-7a9036e8666c@gmail.com>
+References: <20261226-clk-samsung-pll-lock-timeout-v1-1-7a9036e8666c@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,41 +60,108 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 11:55:50 +0000
+Date: Sat, 26 Dec 2026 11:58:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] clk: samsung: missing Fixes trailer for commit 532abc3a4a45
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: samsung: PLL_TIMEOUT_LOOPS 20000U shrinks lock wait
+  below 20 ms target
+- [Low] clk: samsung: missing Fixes trailer for commit d669ec6be0b1
 --
 
-commit 8cedf356fee46202dc24ce58eaaa684100ef37a1
+commit 642b85e6f45038618fdf074059ebccf2005e9285
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-> clk: samsung: exynos7: Save AUD_PLL_CON1 across suspend
+> clk: samsung: Fix 1000x timeout inflation in samsung_pll_lock_wait()
 >
-> Exynos7 AUD_PLL uses the pll_1460x fractional PLL type, storing its
-> 16-bit fractional K divider in AUD_PLL_CON1 (0x0144). topc_clk_regs[]
-> saves AUD_PLL_LOCK and AUD_PLL_CON0 across suspend, but omits
-> AUD_PLL_CON1.
+> samsung_pll_lock_wait() calls readl_relaxed_poll_timeout_atomic() with
+> delay_us =3D 0 and timeout_us =3D PLL_TIMEOUT_LOOPS (20000).
 >
-> Add AUD_PLL_CON1 immediately before AUD_PLL_CON0 in topc_clk_regs[],
-> so samsung_clk_restore() writes the fractional KDIV value before
-> AUD_PLL_CON0 re-enables the PLL. Register coverage matches
-> clk-exynos5433.c and Samsung's universal7420 vendor driver
-> (drivers/clk/samsung/clk-exynos7420.c:579-580).
+> In include/linux/iopoll.h, poll_timeout_us_atomic() initializes
+> __left_ns =3D timeout_us * NSEC_PER_USEC (20,000,000). When delay_us is
+> zero, the udelay() branch is skipped and each loop iteration only
+> decrements __left_ns by 1 rather than NSEC_PER_USEC. Because
+> __expired =3D __timeout_us && __left_ns < 0 is evaluated before each read
+> and checked after it, a PLL that fails to lock causes 20,000,002 MMIO
+> reads (~8-30 seconds of atomic spinning given the 0.4-1.5 us single-read
+> range documented in the comment) instead of the intended 20,000
+> iterations (~8-30 ms derived from that range).
 >
-> Compile-tested only; suspend/resume of AUD_PLL_CON1 has not been tested
-> on hardware.
+> Replace the misleading readl_relaxed_poll_timeout_atomic() call with an
+> explicit bounded loop of PLL_TIMEOUT_LOOPS iterations using
+> readl_relaxed() and cpu_relax(), returning -ETIMEDOUT on expiry, and
+> drop the now-unused <linux/iopoll.h> include.
 >
 > Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
 [Severity: Low]
-This looks like a suspend/resume bug fix for Exynos7 clock support.
-Should this include:
+This fixes the inflated loop count introduced by commit d669ec6be0b1
+("clk: samsung: clk-pll: simplify samsung_pll_lock_wait()").  Should
+this include:
 
-  Fixes: 532abc3a4a45 ("clk: samsung: add initial clock support for Exynos7=
- SoC")
+  Fixes: d669ec6be0b1 ("clk: samsung: clk-pll: simplify samsung_pll_lock_wa=
+it()")
+
+> diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
+> index 3d837bd743558..85793ac58ea12 100644
+> --- a/drivers/clk/samsung/clk-pll.c
+> +++ b/drivers/clk/samsung/clk-pll.c
+
+[ ... ]
+
+> @@ -73,8 +73,7 @@ static int samsung_pll_determine_rate(struct clk_hw *hw,
+>  static int samsung_pll_lock_wait(struct samsung_clk_pll *pll,
+>  				 unsigned int reg_mask)
+>  {
+> -	int ret;
+> -	u32 val;
+> +	unsigned int loops =3D PLL_TIMEOUT_LOOPS;
+> =20
+>  	/*
+>  	 * This function might be called when the timekeeping API can't be used
+> @@ -88,13 +87,15 @@ static int samsung_pll_lock_wait(struct samsung_clk_p=
+ll *pll,
+>  	 * register read time was usually in range 0.4...1.5 us, never less than
+>  	 * 0.4 us.
+>  	 */
+> -	ret =3D readl_relaxed_poll_timeout_atomic(pll->con_reg, val,
+> -						val & reg_mask, 0,
+> -						PLL_TIMEOUT_LOOPS);
+> -	if (ret < 0)
+> -		pr_err("Could not lock PLL %s\n", clk_hw_get_name(&pll->hw));
+> +	while (loops--) {
+> +		if (readl_relaxed(pll->con_reg) & reg_mask)
+> +			return 0;
+> +		cpu_relax();
+> +	}
+> +
+> +	pr_err("Could not lock PLL %s\n", clk_hw_get_name(&pll->hw));
+> =20
+> -	return ret;
+> +	return -ETIMEDOUT;
+>  }
+
+[Severity: Medium]
+Does keeping PLL_TIMEOUT_LOOPS at 20000U shrink the lock wait below the
+20 ms design target and risk spurious -ETIMEDOUT failures?
+
+Commit 44a9e78f9242 ("clk: samsung: Prevent potential endless loop in
+the PLL ops") used 20000 us for ktime polling and 1000000U for the busy
+loop; commit d669ec6be0b1 ("clk: samsung: clk-pll: simplify
+samsung_pll_lock_wait()") lowered PLL_TIMEOUT_LOOPS to 20000U.
+
+At the documented 0.4 us minimum register read time, 20,000 reads take
+only 8 ms, leaving no margin over the ~8 ms worst-case lock time (e.g.
+PLL36XX_LOCK_FACTOR of 3000 with PDIV up to 63 at 24 MHz) and less on
+newer SoCs with faster MMIO reads.
+
+The commit message also conflates the 20,000 us wall-clock timeout with
+the busy-loop limit when describing 20,000 iterations as intended.
+
+Restoring PLL_TIMEOUT_LOOPS (e.g., to 1000000U or enough iterations to
+preserve the 20 ms margin) and updating the commit message would avoid
+regressing valid PLL enables and rate changes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-clk-samsun=
-g-pll1460x-v1-0-b337082de12b@gmail.com?part=3D2
+g-pll-lock-timeout-v1-1-7a9036e8666c@gmail.com?part=3D1
