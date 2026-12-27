@@ -1,123 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798340473;
-	b=U04suqWth/yQbnnLnsnMrfvPqCOjUHKTfGbDjC+L9QjWeaF5ylGnPPZnJ2UErly/BzQX
-	 vEQPGEMJhpgZaHDBJh1Kau5Z7dPGJoW34JQWNmNREaAAkyYW/V2u1dq2OaydGlUzF0DHF
-	 rITG2pp2068CW/tGuWGWBCHLOsf6T/853I06BLnpqkrCuE63nTjj0XCqRR04ZsbRyyIM8
-	 9dj5912kqTWStcNXCZXVGZvgTU0VsljRgVlxezWE/gxUK97E9Ljo8oIDNQrV7kEJDrwCS
-	 sdu4D7H0tG4Uz5YMSYt0vy0+Pj9ujrU1AXjs1R+IbUpYT9zPuxVTePiPelO8z0wYxrQ==
+	t=1798341959;
+	b=w5p3EB7FuAfNfT2sp5C7DxjtV+yxt0iY3C3X7hCZQ2mgDl6svDamjLvWHFzPvYXVQyaX
+	 jAYsKgCBqby2Xdqp17ukLYtca1An4uSnDmPeQbU2tcPMMiz32qq5MK6HqUmhpUUGb9DOA
+	 1sNjxT/tv2u7kS81S54sVlgwxDElBoREaoBRR+xxmEs8STnVw8YO+KGDpk5nNAziXN/o+
+	 ktYyTI4Z3mJCzkLQfuJnEDSNE/+y13m/wtuzB9tNRi+PEJFnaL9P7Nm2YFI4HLhSiFpOd
+	 Kaihke4wwEo/SZZmWtWnoExxrs5IC5Hht1BZE/2q3p0tCJoWBsEhF5Vg2AXr9yTmBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798340473;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4T1AnGbjSDHNDSAqd3vDzuJQn7nkg7JlUwHz0/WZabo=;
-	b=ukYQVv3aLvyGFbyVXHknMhIOSosm4waHGcfCTw0UxTAsv3iIKlGiDvIQN55oZowsj1ql
-	 MGNbjIQd368ebOXVqD04f9kFz5WLMhJqmKg7exTxH7iPAnEQVQ2XWH6Nksy6lPadSskbK
-	 41NyxMzaYt8WSvqGMRZ3nuA5FgH8HXE0vrbE2znwU7fvjZ2nWiKyVpcEel0Yr9PLaMYvn
-	 DS9psRQRVvbxuJRYjm1WnITYwDkcbUagHTQWICIbQhFX3CEtMSVUgauPsbz5DoO+TKpLh
-	 L1NrNaWQbPsGIGQReSWeP3jwXM75mGeCrD/Y3Lmrkb9l/ZhqBPM4uG6XPA3RFwZjbxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798341959;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=bDXGKpKhaKiPit83rVQhH9n/2Q+cc1Z+/BzNht3ds5o=;
+	b=drolqigVXi+y+X1eDtl3iwXvIDkP43tK4DZ8Oy8VkWxTO59np55rz82oM0Xj7MtfIw8g
+	 uCPQ8/MQVHZxVqOCqTjXnzh9IpFxp+9vS3p+LdsHcMuPhhtZJvcjOWhO3QSb5K0gsKynX
+	 kgPcWoa5Wdj/VVivf5zpW45oO4h9pA2bxtUo9+F8+Z7yCaxMe3mjYoHBJWUeCPErz86Eq
+	 sfGORroCLlZy6IFAWKzOPode+S5DiiJISCjHRr30KlnS1AvxhSiy/rfWbn7UYL09hR+Bz
+	 UTJfx1rNyKiORztO2NChwpB2yBZDk/MujbHCMe0exeoglkgteFzqPuMy7ffRwc7XZQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fj+1lGWI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IfX4URVN;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=m49S629l;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5408606A320
-	for <linux-clk@vger.kernel.org>; Sun, 27 Dec 2026 03:01:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5408606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73632606A31A
+	for <linux-clk@vger.kernel.org>; Sun, 27 Dec 2026 03:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73632606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fj+1lGWI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IfX4URVN
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BR0k87w1642191
-	for <linux-clk@vger.kernel.org>; Sun, 27 Dec 2026 03:01:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=4T1AnGbjSDHNDSAqd3vDzuJQ
-	n7nkg7JlUwHz0/WZabo=; b=Fj+1lGWIDyGNE9Dzbp3dHNXizWdMksK4a0ZJMQak
-	3C5UrAyUc+vhJVU3PFgFsE5ST0rcCky0W9SFPjioJRAGz2ouFjAso/h9VEtU30au
-	r9MrXdPfoRjcLJ7cQQ9ucrdlbp3FbgeZmhWXSIOpZcZbHw8cZoAcQkv+o4XgDHzM
-	XoTD5el8GubJpCFLXaTJJ/Fz23H4OuhCdX5S4BeDfA58ZHZdq6UMfOULugB92OG+
-	h4KgFx8A9wC09tBNYndDRo/xKUS2bMdyz5IYXo8/ZYVoFl4guysHuXSZ/CnGIIxP
-	3+wRvjThYFkBUE+F3QRkhGt/lVRsYm1NNUHgfVXkudTYRw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6bfhped-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-clk@vger.kernel.org>; Sun, 27 Dec 2026 03:01:11 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37d7so995031785a.2
-        for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 19:01:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=m49S629l
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so2901027f8f.2
+        for <linux-clk@vger.kernel.org>; Sat, 26 Dec 2026 19:25:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798340470; x=1798945270; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4T1AnGbjSDHNDSAqd3vDzuJQn7nkg7JlUwHz0/WZabo=;
-        b=IfX4URVNYt4LKPJjibjdN6/KgEz/ciB6n/cqLU7jx0KnU5VprSxcU2mMfKzqVq0Cfb
-         3nFR/drn46TJquRTe57Ulgrs8/6BoAOHUEtBVPUJqYM2oGWP3299P5XHB2gkAgg9Lkqi
-         c6Mo6fJI8GtNAs6UKz969Ow5yCN6QmlLxn2+aeTkbX0+K0D10tF1TpK7tNTPV2kaK9rM
-         FtfcQewpKkzBGMQvQ+CcE3H6vnU0tO38xKX9a/eLfy+091Es0tYPzwoI0wZfz1QMXB9Z
-         Rn/X+Ws7JufuX6U/JLj66K5k0Kr4VwhB/plRdfcWQHvr2qOMfNsG+itcSrc9BKKf3Qw1
-         mHJA==
+        d=linaro.org; s=google; t=1798341957; x=1798946757; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bDXGKpKhaKiPit83rVQhH9n/2Q+cc1Z+/BzNht3ds5o=;
+        b=m49S629lVMVgloCxHNk/Ljnv+aE3fwja1GSOwe7VDNI98yvwtDxGHsY3dvumCvOGf4
+         E6vif5MCWigQBWAbMwkMD0IwU/mPGNe39mP6VhEvg8oasPQvOkd98klT9YGxZQ/HWFnC
+         Ailg/9Arj3dsM6cWl8XgQs0VYN3cCXOoz5dG8UTTXPLDoNLxqFXK1CeNXh3CtsrT498E
+         GcKCwTR5XSitR9BOx43MecYg6WSkILteenusai4AzupVXJ5vB+IPPp9HFzS289+SRtdJ
+         C3tUBm9R3BsZ4r5piFfAsM9Cr6SeH85b+z+WK8IsInXPEQlyfhsDEMDIrsjejwwXLyfJ
+         xCyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798340470; x=1798945270;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798341957; x=1798946757;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4T1AnGbjSDHNDSAqd3vDzuJQn7nkg7JlUwHz0/WZabo=;
-        b=iydhF6pv/X3hRplMONPoLRSiel880wvbNPpqhlEfYkgaEqNLs+cuDMVQWi/JJQSXBG
-         Q1KjIPb/C1DgIrf/ulMuUebkvSqKSVkv23Gm1ocXdK1OHMr0tQqinweib3TktLymaQNG
-         guoh/2PKHMQeqWpMSUrwh+KPVJa5R4thEsv4jJ0KLUIljB3FuSSTepqBdTXu7tPSMU5a
-         aR9pVIO96J3fEAWu4EWc3SPLN0u6Dm2bCNUyjiqm6XR3F6oZMOSgqdABimyn5Ss7wbAZ
-         FIsx7DZsbMThLnFr9gj3VI4eenIdJDBwpUcWo5NC9OH61kFAqZJTIOgLh/alb/gDYLkK
-         TTfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHLMP+HZmodryXp5sn9TcQfyyHh5fr7LaZENEQ5Mn0qJ99IYz7xX1FUaPDbZPXgrCCPEzWGiUiF4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHljKpkro//al6A9b3sUoIeSjtPNJpTTtk/hSmWSuLhAPti8h56
-	nc+kLvboWT7AQ02ZpnPAi2S0jrMnXmpibm11LwntfmqQrqYib4H/8pKThS2KSoIAWW3Zt854+mn
-	MEPtyJLvY5fb1ABGDn011Zg7XNKoIQ8eu2A7yZHyn7QFdhQyFSoFr+6yVnfOxOK4=
-X-Gm-Gg: AZFdTZco4Oe8bSYuoHziUYynzVYDZJywIwPDSth7bgrS+Zmx/DxjCgwFUt6NMiyOTkZ
-	U0ocxZNfHcky3Ead3Myky6MfmvCzboziRXWIkWcBMS/lbVMF3gr48L0roHsB3yQVW4agj1ebdBh
-	m49O4taIQ2GREhmHEV2mt8g+J22mXPWWtsS6X8udmcApLQ840ZiGUymT3/gWR3V3IbrlyQ9yeYK
-	GyGb8ZrVCuJ7ByyoW2kaQNznVVpBceEbFv5XpxQnBxdQwmig/bRnxuz1JtqsXoDcz2PGpL8SW6v
-	Ozn92j7ZG0+aFCFMhkXYzZBUo+hJBNRB2tq+bOVPKS6TlWNfKDnWHKJ+WDSalffaantB9MQH7ZV
-	cnGKjUfZNfsd10SKnwdYctwUp2AJ+VgqQ39iWFdJJNLSMcm3JCvux25Xh1JBIQHTlt3eDP5f1QO
-	TXr6JGfrqjIUn/8JBqoiwlhgQDBAH+VES//By6hY9jwfwIMU9US4ZCJppLYiMRSSCsNbE0rU5N
-X-Received: by 2002:a05:620a:4002:b0:94c:92aa:f9d8 with SMTP id af79cd13be357-9562d65651fmr2947377285a.78.1798340470541;
-        Sat, 26 Dec 2026 19:01:10 -0800 (PST)
-X-Received: by 2002:a05:620a:4002:b0:94c:92aa:f9d8 with SMTP id af79cd13be357-9562d65651fmr2947373985a.78.1798340470121;
-        Sat, 26 Dec 2026 19:01:10 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c751f9838fsm11795651fa.19.2026.12.26.19.01.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 19:01:08 -0800 (PST)
-Date: Sun, 27 Dec 2026 05:01:06 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Xilin Wu <sophon@radxa.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Michael Turquette <mturquette@baylibre.com>,
-        Stephen Boyd <sboyd@kernel.org>,
-        Dzmitry Sankouski <dsankouski@gmail.com>,
-        Taniya Das <quic_tdas@quicinc.com>,
-        Mike Turquette <mturquette@linaro.org>, linux-arm-msm@vger.kernel.org,
-        linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Stephen Boyd <sboyd@codeaurora.org>
-Subject: Re: [PATCH 1/5] clk: qcom: clk-rcg2: fix clk_rcg2_calc_mnd()
- producing wrong M/N/pre_div
-Message-ID: <rove3scpgpw7s7idmxh5uxqgnciahwb6p4j7befdgaz5xxiub4@2dszele6lfw4>
-References: <20260406-clk-qcom-gpclk-fixes-v1-0-7a14fe64552d@radxa.com>
- <20260406-clk-qcom-gpclk-fixes-v1-1-7a14fe64552d@radxa.com>
+        bh=bDXGKpKhaKiPit83rVQhH9n/2Q+cc1Z+/BzNht3ds5o=;
+        b=PfiDLFXZ7TRtpO3z8vnRVR2PE+aJc32w0I0Tcz2OeMwsvJIlJZIwWZPBlcBkR9nbDb
+         ksLuzWDsSJ7Eyq5ye4dZjhkS80eCeRi5n63O1feJeUSQVByJmnVkzJRAbOLtMhEGRLQ6
+         77O0zWn8OGVyOyfOASke5wRL6Ny+F6+9GKQGxC8fHZbjqrVrbI0znRwKdis3aJS9HyvV
+         seeS4SB3e5QdVKODF4jehIpzELujDJ9PGtzKULml2JJqIKTdaMiwB3am8ZOr1pTklinz
+         lVynsfW5dkMxDKvehpLmpEORRW9oHWz4lJKAzpOuyuq5wz4826bBIoieGrJZ7omMb8tI
+         ccdQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4bBaFDOJUutx2vD0mZKq8GJjzwABNR86GASBeejyzNodqNa8pavjbXuKlxrRLs89Q5zNKEKK4sWc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFh0slPS1GRqKQC9RcDViY1su2v2irZ2o4ZgodceACx6eh8247p
+	7loQvQCs+Obnk4Aw6OAbrypO66ipTuvvUnOt2UjF2gPurYn0RM8LLeS7Dvz4Eqm9EkQ=
+X-Gm-Gg: AZFdTZcjoL+CzpGmTQdGlcba/kfiQ6miLMcYMVUvZ4LcxTzCKSjTkKna2BqVn3A4+8b
+	qOL9doDLXLj3EH25HQOM5eH/zQCdKo61ZqjBdCO6b75+q1GzqHrf6oJY+eh4e3scPqW9Xa2Dj/U
+	gBb3tvqyJ5thz86MQYiZJLZpkH/NeR4FoVjfkMlh9RaDrwVQj3l9VBkcRPOnrEfEMF3gdatSINr
+	mo/+poQ66mzpujpfBFBEYSJ+bK5q4qvloaDlNma+tkDiodrq00j7Z6Ej5OWIRm/dO04UvTNHgX9
+	31xm84lkhgrddi7Z5JnQI1JeHw1i7vR2pfQGBEEFiuqB4C2EF2b5o119IV7bLGX+pJNJARNusnL
+	dxqcSqHGt87FgeNVuwWQ0zRMNu4EqjeR8uu1ewALziEf1sqOO7N6IA3IuQWu65qEU1XxSxn6xb/
+	ER1P8ydyp5oQSQDf/mLgwnNr7uqrRpOsue1KJi1JuPqgk8O1loU8MWc++bR3crjrSK9MheQ98As
+	+MU/KZ5RZtvnHqHHRTiefBjFuuLUVrqp5JqocsI8LJ/4JY+Dv+A32vOyU+s9J5FAjgsZHQcCj7H
+	eP0YN1efqNn/XDyont+00BoCvUdt8o2Ujqer2wgSlHNkS7NtqphgL3rhc68UyciUsioHeWfzmAc
+	/jDLbz86Ytwe20UgE5+GEhwmf9M5m4a49FeNeQ9FWYj0d7PSArhSrzDnGv/p2cf6WaB/T+HnaDf
+	N1u64WvZ35gk5j4MVWwTGt9sI3zJcb78HUQGyKTJxR6vKJz4yxPLRxAhvOK07fkGSMr4f2RMVmS
+	VOp7bVUUHEhiwhlRp6jOt71ZUfKsxyu2lrzhCvbwhhS7g==
+X-Received: by 2002:a5d:5d87:0:b0:48e:3ebc:d242 with SMTP id ffacd0b85a97d-4f00dc04243mr27766737f8f.37.1798341956209;
+        Sat, 26 Dec 2026 19:25:56 -0800 (PST)
+Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm43983257f8f.37.2026.12.26.19.25.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 26 Dec 2026 19:25:55 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -126,92 +90,55 @@ List-Subscribe: <mailto:linux-clk+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260406-clk-qcom-gpclk-fixes-v1-1-7a14fe64552d@radxa.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAxMSBTYWx0ZWRfXy1pPZ9eHfZeb
- oraABezOzNrip9IpNHkpzFVfC+IvqoJvbHr8BL/uaxse4M78zE+3F1DByUluyLzS78dQCYZxvbD
- R40Eeqg7BbFTylhDTZAk3u6Mr13lnd9+sgSIzaeoCI18SJIZPcWZeoLGbowKCibeFPtQpDVEdxl
- ZDYxKkV3HKheRFTeR2IHkezqfjKBE8HvdW9sG3wp+YQIwL7O24ucprTKJLmljKWjD+8fHnfK6ZK
- FuD0X3aM82NekOBMHWoa1obMiXFw5pSwzVrFlZkgElBpQVWhIe7jMqvUGLOOEr/eccB67yBgWpn
- oCgqDcRT+J5AI1l6BawXjBYn/py5PqcNfuzkSQm9x8+4B9S0NkflbNECyPkgDAg23FpgHqPfG2m
- Nn0cIhUUnF0Cb7Y2rxpwOmeleV5TKsGai7LBXCrjAdFgnBCk+yBnBfQp7+Y9u6SnRjZs7Aa29P4
- LzivyCk1wBTXv93MmmQ==
-X-Authority-Analysis: v=2.4 cv=YYUodARf c=1 sm=1 tr=0 ts=6b307f77 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=ksxQWNrZAAAA:8
- a=EUspDBNiAAAA:8 a=hSOxjqH0L_6GAIPPKTYA:9 a=CjuIK1q_8ugA:10
- a=PEH46H7Ffwr30OY-TuGO:22 a=l7WU34MJF0Z5EO9KEJC3:22
-X-Proofpoint-GUID: 2vEGKAFFRdo8SG5AAhGamY_clNGf_-wd
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAxMSBTYWx0ZWRfX4Y8ItOQIGAEk
- 7ORvop+7FAx/osf0UkZW5VvSXvAW6DAGAuRaSuoqngirT+ys7BWvM99bZxjW0mhv38b2lxMpyat
- fmyecIV5ibctcb1faAg6Fl/GsHuWzLg=
-X-Proofpoint-ORIG-GUID: 2vEGKAFFRdo8SG5AAhGamY_clNGf_-wd
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-27_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 phishscore=0 adultscore=0 impostorscore=0
- bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270011
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 27 Dec 2026 03:25:53 +0000
+Message-Id: <DNV70OBKD5MR.3RJ0WZEGCM98Y@linaro.org>
+Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
+From: "Alexey Klimov" <alexey.klimov@linaro.org>
+To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Sam
+ Protsenko" <joe.skb7@gmail.com>, "Krzysztof Kozlowski" <krzk@kernel.org>,
+ "Sylwester Nawrocki" <s.nawrocki@samsung.com>, "Chanwoo Choi"
+ <cw00.choi@samsung.com>, "Peter Griffin" <peter.griffin@linaro.org>, "Alim
+ Akhtar" <alim.akhtar@samsung.com>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>, "Jerome Brunet"
+ <jbrunet+clk@baylibre.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
+In-Reply-To: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
 
-On Mon, Apr 06, 2026 at 11:54:33PM +0800, Xilin Wu wrote:
-> Fix three related bugs in clk_rcg2_calc_mnd() that cause the GP clock
-> MND divider to produce incorrect frequencies and duty cycles:
-> 
-> 1) n_max and n_candidate are declared as u16 but can hold values
->    exceeding 65535 during computation. When mnd_width is 16 and
->    mnd_max is 65535, even m=1 gives n_max=65536 which overflows u16
->    to 0, making "n_candidate < n_max" always false. Similarly
->    n_candidate overflows on intermediate products (e.g., 15360 * 5 =
->    76800 wraps to 11264), causing the wrong value to be accepted as n.
-> 
->    Fix by changing both n_max and n_candidate from u16 to u32.
-> 
-> 2) n_max is computed as (m + mnd_max), which only accounts for the N
->    register constraint (n - m must fit in mnd_width bits). However,
->    the D register shares the same mnd_width bits but must store values
->    up to 2*n for duty cycle control. When n > mnd_max/2, the D
->    register cannot represent high duty cycles, silently clamping the
->    maximum achievable duty cycle (e.g. to 85% instead of 99%).
-> 
->    Fix by computing n_max as (mnd_max + 1) / 2, ensuring 2*n always
->    fits within the D register's bit width.
-> 
-> 3) When no pre-division is needed (pre_div stays at its initial value
->    of 1), "pre_div > 1 ? pre_div : 0" sets f->pre_div to 0. The
->    subsequent convert_to_reg_val() computes (0 * 2 - 1) which
->    underflows the u8 pre_div field to 255, programming a 128x
->    pre-divider into hardware.
-> 
->    Fix by assigning pre_div unconditionally. Since pre_div is
->    initialized to 1 and only multiplied, it is always >= 1. A value
->    of 1 correctly converts to register value 1 via
->    convert_to_reg_val(), which means no pre-division in calc_rate().
-> 
-> Example with parent=19.2 MHz XO, requesting 25 kHz:
-> 
->   Before: m=1, n=48,  pre_div=15 -> 26666 Hz  (6.7% error)
->   After:  m=1, n=768, pre_div=1  -> 25000 Hz  (exact)
-> 
-> Fixes: 898b72fa44f5 ("clk: qcom: gcc-sdm845: Add general purpose clock ops")
-> Signed-off-by: Xilin Wu <sophon@radxa.com>
-> ---
->  drivers/clk/qcom/clk-rcg2.c | 20 ++++++++++++++------
->  1 file changed, 14 insertions(+), 6 deletions(-)
-> 
+On Thu Dec 24, 2026 at 1:17 PM GMT, Adil H=C3=BCsrev Tepe wrote:
+> gout_rtc_pclk has a consumer the kernel cannot see: the APM (ACPM)
+> firmware. In the handler it runs for a coprocessor MIF/power request --
+> i.e. whenever WLBT, GNSS, CP or CHUB powers up -- the APM reads the RTC
+> tick counter (RTC CURTICCNT) over APB before it issues the PMU grant.
+> (The APM emits no log over any channel, so this was found by tracing the
+> firmware image statically, not from a device-side report.)
+>
+> The s3c-rtc driver gates gout_rtc_pclk after probe. With the gate off
+> that APB read never completes, the APM microcontroller stalls with no
+> fault reported, and the SoC warm-resets roughly one second after any
+> coprocessor power-up -- deterministically.
+>
+> Mark the clock CLK_IS_CRITICAL, as is already done for the APM I3C PCLK
+> and the APM PMU ALIVE PCLK; holding the gate on removes the reset.
+>
+> Fixes: 579839a918d7 ("clk: samsung: exynos850: Implement CMU_APM domain")
+> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Thank for getting to the real cause of these issues. I was seeing this
+problem when I started to play with Abox (audio driver) and without
+this change after ABOX initialisation the ACPM dies with timeouts.
 
+If this patch will be merged like this then:
+Reviewed-and-tested-by: Alexey Klimov <alexey.klimov@linaro.org>
 
-Tested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+I see that there is a discussion that it should be claimed by APM/ACPM
+device.
 
-Bjorn, would it be possible to pick it up for the -fixes?
-
-
--- 
-With best wishes
-Dmitry
+Best regards,
+Alexey
