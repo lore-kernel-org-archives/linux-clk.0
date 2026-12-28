@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453990;
-	b=rqgcBXnSDOSMZz15Y/VWEFL9FZjy3obQO8JohzpsrXtfoj/qo6+Yg7q2Pq2DajI9WA4T
-	 5/RFCsBYl395qtjdHNjUh28+Q9EZv9BErtZ+Lk8KvgZeL9h9YzIel9Zfruw63KpcIl60Z
-	 nsuv8Ax1A2OUhqydLN7IAotPtEviEvBHnPmNLjmOtY6MGl+mumJWCzxNxR8KyQnulKi/+
-	 sTlKC5PD0V4h/cbjaEN5s1RW2BLD3WUg/GY70N+MUEwIXAu/RX/60fMgeOATdR7TnHmc/
-	 NMOQQK74VLPIlt0Zuq7V0YEkK+bPBijl27lKFKt4aJ6ZfO9Rpl7VuajK2QTgqcOzmOw==
+	t=1798469474;
+	b=xVW31LdQbkezuSooPts8YtFViWWehw10R43CoCCbDVqccw0x8SHGv3Eu9LbIQaaQTy02
+	 8u7jBo5a6wkZJITVZnxdbPq08bjThGuiGA0c0mlliwoYuJiboV6JMv69BIoZdMCPACp+5
+	 VX9Twsr2dwi7oAMBfsQbQr7lB57ooiJxEfhhL+S3ntK05Tlybidol7sR2tNpQWjmGNCbP
+	 cIkrCZfnkZgfpsTGODkOZqOtWAdGYxfN93ukWiKwBpWQU2B5S/yJS6U7XAcyA/o04OfNi
+	 P7xHR+EylRN9t7ZymfwlgakLTRLh8XZ05YTZxdi1cmfA2MMLeRxpvAGuEYgcoXsOiiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469474;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=DApJh3P1ZK76njUJZmg1Ggzii8Rps+uV2y95R2TxVPA=;
-	b=uzaljQ9E5L0iOtud+8DGRzs1n7diz9tEKoa8oC1T0IUlJgKS6gI5CUI7Xc98i6Ko8mQu
-	 O+2ewXrvFE32sJXA9j0IxYLiqQizaCa8cub1SwNGbabhl2ako5H93gbk0VavYSY0qIzOt
-	 O0gNZIszxHOtq3/F2CLera3el9raLU+KpPpAT57u2C6h7HmKpdsgKekh+tQxjP/FhwYgI
-	 GlySQGT/BkXUhSMMPOjMOkUkE0K3umZOCrFRMMWSVZPa97LNjNHaFiRATyW/CV6/5EOsQ
-	 Gegfed1BIA4/b74myix5TMP7rGBdsVNeesjOuNyt7VxTlTLaQI8DRU9M2f+pBXTQzpw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FDHW3gcBwWByTTVrfyCgIWWPxH3c+c+CI4EFac4jUeI=;
+	b=dcbh1U+/c6g+eq228IJIAookYRc7muGHD8/KBpZu12kEMCuIihILKZkA2zux/V90H8pX
+	 i+SaYgPE4gjeYXe5gsYJnFPONOz1hg02EmYEA3uBnptNiEgFQK7l/Ur/MsD9zV8VIZVew
+	 VKHRgJcyLOTNgJ+Al3CtHnoVqGmE241iORoTULci4epEw+8VvtIGZR9dBG2R4IWOfF9lx
+	 I/j39kfxdTeWvmR2X7rycISrE3JUymD40vZL8HHI0FhmwRN90U0EqojgtoVeX82T4rKxY
+	 fr88NRGex30OkkW+4pr7SyWu1/B4qsNZ2Z5/6IQ1M7ccqGlZR3dd2IYXig3GODrxtYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWZLa0uP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQq0Ds8g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE0C606A31F;
-	Mon, 28 Dec 2026 10:33:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B51606A31F;
+	Mon, 28 Dec 2026 14:51:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWZLa0uP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C5E11F000D9;
-	Mon, 28 Dec 2026 10:33:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQq0Ds8g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8221F000D9;
+	Mon, 28 Dec 2026 14:51:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798453990;
-	bh=DApJh3P1ZK76njUJZmg1Ggzii8Rps+uV2y95R2TxVPA=;
+	s=k20260515; t=1798469474;
+	bh=FDHW3gcBwWByTTVrfyCgIWWPxH3c+c+CI4EFac4jUeI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AWZLa0uP/93AKcFq3M8JrB2Otro7+8lV/+SBHYThkPtBoTZzFnNOR3Tq2FQfQBxY1
-	 SQbobF69EqPMvtfME2Vf/r2sO3unZlTlfeKwyTtsZJmRKq2pMI6zA7d94P+HK12bIX
-	 DbcZ+Zoa8p5vzJ2TcTPTkBFDDu7/U5RS7OIEDUXW6JK/HQG0OwPVoxuGw88VxtQeFC
-	 4XMGkV/alSsoLf/5yFsBQeRJO+RUbS4JmUzfBfrh9darYGoeyYJsd87F9LgYR68izi
-	 CPuKJCvVLyNH4SO7Lwe4yXrNHoNQL9K2ufnt0RJSVzwu+z/RW835bVjBFzogIfQvgM
-	 jkDZvGejwLJpg==
-Date: Mon, 28 Dec 2026 11:33:05 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Adil =?utf-8?Q?H=C3=BCsrev?= Tepe <tadilhusrev@gmail.com>
-Cc: Sam Protsenko <joe.skb7@gmail.com>, 
-	Alexey Klimov <alexey.klimov@linaro.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
-	Chanwoo Choi <cw00.choi@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
-Message-ID: <20261228-spiked-emotional-bloodhound-3ae6f0@quoll>
-References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
- <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
- <20261226195731.2164182-2-tadilhusrev@gmail.com>
+	b=EQq0Ds8gn/bwmC6KsO7GzkvCGjZ9x5+C2hHG46OZq0lEGJ7rKw0H/QXkVgxl2FWWn
+	 TVsxuj4ilI/3VU48h+MgN7N0g/loD8TFg+foMfNEZ8aOrRiZuqlWtCd+4xbZX6iVSB
+	 wAEAqcX51qH+IiKWVslxUqKnh69Fmb9KdVNwEGD3eDCIA3LmFyrIbusobFZSwqc69+
+	 YF3EefvNBlmpem/beMHKOz6m7b7jkinJOOj0EsYmlMl1IDVrimaAGHPt39hV/9qmhr
+	 CspGUOVl9oBJsMPrbB2EbhvhI1aMqy3YxaqiOS9mULUmr1aV/o8n2b0sckdY5MehkX
+	 Ffw/PDm2Aqklg==
+Date: Mon, 28 Dec 2026 08:51:12 -0600
+From: Rob Herring <robh@kernel.org>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH 1/6] dt-bindings: memory: renesas,rzg3e-xspi: Document
+ RZ/G3L support
+Message-ID: <20261228145112.GA4148257-robh@kernel.org>
+References: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
+ <20261222-xspi_rzg3l-v1-1-0dce0df2eb7d@bp.renesas.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -64,26 +68,67 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261226195731.2164182-2-tadilhusrev@gmail.com>
+In-Reply-To: <20261222-xspi_rzg3l-v1-1-0dce0df2eb7d@bp.renesas.com>
 
-On Sat, Dec 26, 2026 at 10:57:31PM +0300, Adil H=C3=BCsrev Tepe wrote:
-> On 25/12/2026 08:39, Krzysztof Kozlowski wrote:
-> > So maybe clock should be taken by APM/ACPM device? Does the firmware
-> > operate/needs the clock regardless of kernel driver?
->=20
-> Yes -- the firmware needs it regardless of any kernel driver. The APM is
-> a separate always-on microcontroller; it reads RTC CURTICCNT over APB
-> from its own power-sequencing handler, which runs on coprocessor
-> (WLBT/GNSS/CP/CHUB) power-up independently of the AP -- before any Linux
-> driver has probed, and while the AP is suspended. The consumer is not a
-> Linux device.
->
+On Tue, Dec 22, 2026 at 11:28:51AM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+> 
+> Document the xSPI controller found on the Renesas RZ/G3L SoC. It is
+> identical to the one on the RZ/G3E SoC, except that its interrupts are
+> level-triggered rather than pulse (edge) signals. The trigger type is
+> described by the interrupt specifier, so keep the existing
+> interrupt-names and use RZ/G3E as the fallback compatible.
+> 
+> Drop "pulse" from the interrupt descriptions, as it does not apply to
+> all supported SoCs.
+> 
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> ---
+>  .../memory-controllers/renesas,rzg3e-xspi.yaml     | 87 +++++++++++++---------
+>  1 file changed, 53 insertions(+), 34 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> index cdeca4c795f3..eaf5ee9a0fda 100644
+> --- a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> +++ b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> @@ -18,9 +18,6 @@ description: |
+>    subnode:
+>    -  "jedec,spi-nor";
+>  
+> -allOf:
+> -  - $ref: /schemas/spi/spi-controller.yaml#
+> -
+>  properties:
+>    compatible:
+>      oneOf:
+> @@ -28,6 +25,7 @@ properties:
+>  
+>        - items:
+>            - enum:
+> +              - renesas,r9a08g046-xspi  # RZ/G3L
+>                - renesas,r9a09g056-xspi  # RZ/V2N
+>                - renesas,r9a09g057-xspi  # RZ/V2H(P)
+>                - renesas,r9a09g077-xspi  # RZ/T2H
+> @@ -46,13 +44,13 @@ properties:
+>  
+>    interrupts:
+>      items:
+> -      - description: Interrupt pulse signal by factors excluding errors
+> -      - description: Interrupt pulse signal by error factors
+> +      - description: Interrupt signal by factors excluding errors
+> +      - description: Interrupt signal by error factors
+>  
+>    interrupt-names:
+>      items:
+> -      - const: pulse
+> -      - const: err_pulse
+> +      - enum: [pulse, level]
+> +      - enum: [err_pulse, err_level]
 
-OK, this will wait for merge window to finish, though.
+Let's not extend this bad pattern of encoding the trigger type in 
+interrupt names.
 
-Best regards,
-Krzysztof
+Rob
 
