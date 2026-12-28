@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443242;
-	b=WpOcOyBmKtArLC48lDoV/MtSU0D1sWx7IDopQqCAJLOoVM6kwbhO+mZGrlW9AM8j3+V7
-	 uwJTGo8OZYZym+pSMYO99UZyM1sUNTHUg5fA3s77G2DoFQ4B2hAXh7aQr13oROUC6yFu8
-	 5DUws8NsyoSVmi2tcNIKc/2yXGUazsNguIUVWMQYa6Oe1gjJJWh8dI5K3TESjmzjmqQmW
-	 YDsYqLAZ5hCZzB3t3DltgUq7wYn/MJwAB5HIU6BOox8Up5w+xs1oDqMHISV4G4BHJ1kWZ
-	 TEgplXWSfwqwFTxZSL4NiIg710rTkuIZwqlazZgxDBUlbRO6MLldGgp9Npup8iSR8VQ==
+	t=1798453990;
+	b=rqgcBXnSDOSMZz15Y/VWEFL9FZjy3obQO8JohzpsrXtfoj/qo6+Yg7q2Pq2DajI9WA4T
+	 5/RFCsBYl395qtjdHNjUh28+Q9EZv9BErtZ+Lk8KvgZeL9h9YzIel9Zfruw63KpcIl60Z
+	 nsuv8Ax1A2OUhqydLN7IAotPtEviEvBHnPmNLjmOtY6MGl+mumJWCzxNxR8KyQnulKi/+
+	 sTlKC5PD0V4h/cbjaEN5s1RW2BLD3WUg/GY70N+MUEwIXAu/RX/60fMgeOATdR7TnHmc/
+	 NMOQQK74VLPIlt0Zuq7V0YEkK+bPBijl27lKFKt4aJ6ZfO9Rpl7VuajK2QTgqcOzmOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453990;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N6BFm0ru2Fe3OhCWZfKMvF4e+rMb0PhcCwp9k1y2cZ8=;
-	b=pYic9CY5S3o4/HNsZ6eGAOF1tLip3I62f9UJMWdVMlUD3IWgqxyh2c58St8/CziqrJ2u
-	 Lv1WHDw8/VPZLkvgrDMcLBLlfTbMPunUDn7+/Hp2wCFYL1nN4sS7tgu8SbqqwepL9TUcn
-	 a8W14tMNZA7iWH//eMN97ke8/Cs4MkPzljghDC2uYJoDZgJzeIzbwrqLNxRDOHDUhFPwq
-	 czWgJxPA1WvqxASnT1HZz4bQgRFqaeHPlwgwIwr9cpxjGRZgm1L5qQlmlqxpkzKLTKCbg
-	 vW+s1fBv/vUUwbjXQ1Gyvwr9mNtMydwyW9PSIKypxNiGsYXJa6ZTnpnCXHoAOR7kv6w==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=DApJh3P1ZK76njUJZmg1Ggzii8Rps+uV2y95R2TxVPA=;
+	b=uzaljQ9E5L0iOtud+8DGRzs1n7diz9tEKoa8oC1T0IUlJgKS6gI5CUI7Xc98i6Ko8mQu
+	 O+2ewXrvFE32sJXA9j0IxYLiqQizaCa8cub1SwNGbabhl2ako5H93gbk0VavYSY0qIzOt
+	 O0gNZIszxHOtq3/F2CLera3el9raLU+KpPpAT57u2C6h7HmKpdsgKekh+tQxjP/FhwYgI
+	 GlySQGT/BkXUhSMMPOjMOkUkE0K3umZOCrFRMMWSVZPa97LNjNHaFiRATyW/CV6/5EOsQ
+	 Gegfed1BIA4/b74myix5TMP7rGBdsVNeesjOuNyt7VxTlTLaQI8DRU9M2f+pBXTQzpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNdRNlO+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWZLa0uP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC601606A31F;
-	Mon, 28 Dec 2026 07:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE0C606A31F;
+	Mon, 28 Dec 2026 10:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNdRNlO+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E36B1F000D9;
-	Mon, 28 Dec 2026 07:34:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWZLa0uP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C5E11F000D9;
+	Mon, 28 Dec 2026 10:33:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798443242;
-	bh=N6BFm0ru2Fe3OhCWZfKMvF4e+rMb0PhcCwp9k1y2cZ8=;
+	s=k20260515; t=1798453990;
+	bh=DApJh3P1ZK76njUJZmg1Ggzii8Rps+uV2y95R2TxVPA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LNdRNlO+TCx8UuWpbOu2pQ0aIG+PqJovUes2K8RqqEtRb0Vlj3io5hESqWPkDH7ir
-	 R2KcUZt6r0hZkacpm3beJ4gBosjv2UACWHIaH42GCBq6hoT4ssdJS7vWBAgpm90tU4
-	 jJB18Xlc6hrsxCj7O+9gFYPxU1KlWzxtwsy+StP14Qs97qq0RwOwRpo0pqd5cR/YYm
-	 o+M18KxMRWcsPO4gEMCBtvoSly+CL4C2gD1W0X9ePRZ/2sienhMefwXmqF4wcovLqf
-	 aext1bYOCqIDYzj2fmIHoV+JXM5j8IbH7x/1z6NO8Uk078Cr6mVeP4d6ib/VetUJMi
-	 mgp0xbdJI9LdA==
-Date: Mon, 28 Dec 2026 08:33:57 +0100
+	b=AWZLa0uP/93AKcFq3M8JrB2Otro7+8lV/+SBHYThkPtBoTZzFnNOR3Tq2FQfQBxY1
+	 SQbobF69EqPMvtfME2Vf/r2sO3unZlTlfeKwyTtsZJmRKq2pMI6zA7d94P+HK12bIX
+	 DbcZ+Zoa8p5vzJ2TcTPTkBFDDu7/U5RS7OIEDUXW6JK/HQG0OwPVoxuGw88VxtQeFC
+	 4XMGkV/alSsoLf/5yFsBQeRJO+RUbS4JmUzfBfrh9darYGoeyYJsd87F9LgYR68izi
+	 CPuKJCvVLyNH4SO7Lwe4yXrNHoNQL9K2ufnt0RJSVzwu+z/RW835bVjBFzogIfQvgM
+	 jkDZvGejwLJpg==
+Date: Mon, 28 Dec 2026 11:33:05 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+To: Adil =?utf-8?Q?H=C3=BCsrev?= Tepe <tadilhusrev@gmail.com>
+Cc: Sam Protsenko <joe.skb7@gmail.com>, 
+	Alexey Klimov <alexey.klimov@linaro.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
 	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-clk@vger.kernel.org, Maulik Shah <maulik.shah@oss.qualcomm.com>, 
-	Taniya Das <taniya.das@oss.qualcomm.com>
-Subject: Re: [PATCH v2 00/11] Add support for CESTA Resource Manager & clock
- control using it
-Message-ID: <20261228-magnetic-tactful-wren-4f0d1d@quoll>
-References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
+Message-ID: <20261228-spiked-emotional-bloodhound-3ae6f0@quoll>
+References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com>
+ <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
+ <20261226195731.2164182-2-tadilhusrev@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -67,17 +66,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226195731.2164182-2-tadilhusrev@gmail.com>
 
-On Fri, Dec 25, 2026 at 09:57:36PM +0530, Jagadeesh Kona wrote:
-> The CESTA (Client State Aggregation) Resource Manager (CRM) accepts
-> clock performance-level and interconnect bandwidth requests from
-> clients. CESTA aggregates these requests and adjusts the clocks,
-> interconnect bandwidth and associated voltage requirements.
+On Sat, Dec 26, 2026 at 10:57:31PM +0300, Adil H=C3=BCsrev Tepe wrote:
+> On 25/12/2026 08:39, Krzysztof Kozlowski wrote:
+> > So maybe clock should be taken by APM/ACPM device? Does the firmware
+> > operate/needs the clock regardless of kernel driver?
+>=20
+> Yes -- the firmware needs it regardless of any kernel driver. The APM is
+> a separate always-on microcontroller; it reads RTC CURTICCNT over APB
+> from its own power-sequencing handler, which runs on coprocessor
+> (WLBT/GNSS/CP/CHUB) power-up independently of the AP -- before any Linux
+> driver has probed, and while the AP is suspended. The consumer is not a
+> Linux device.
+>
 
-I do not see how you responded to my comments:
-https://lore.kernel.org/all/5337c2c4-8f04-4185-9d09-130d9e99d147@kernel.org/
-nor how you implemented them.
+OK, this will wait for merge window to finish, though.
 
 Best regards,
 Krzysztof
