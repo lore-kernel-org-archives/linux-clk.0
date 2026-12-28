@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.243.71.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433486;
-	b=IGQscsuX87OG5CRDkVZsNbBedt1m5zm/HSo45lbZaqmzq4ZRzSt6izr4MDES5RPlb/bh
-	 OVaX8aZedFD0kKYTZfKHnCPDSLh+ck//eowWg9IGUXxZmOlY+3y+K1nn9fm7qUo7tZHT+
-	 bGhYYfDNRZ+oNGXbObkoY2CXAl8wmnk0VJQ62LijYQ7WQ71cdHJzU4GLoGFD6S6JAwmoM
-	 rYz93dtFYT6/ApWmgUCQqdMiDpbu/Ywah5i9ViYrCvx38qlbAIL5NE1J+LhzbJssyWtLr
-	 45i6qVhtT0ruw0B5WsOhPWavM1zAK+7yMvH+ZMvrC8lrJaU0/YHETiSzOOFo3AHobOQ==
+	t=1798434383;
+	b=a2+1Iznx1vSRTIC9o/qsLLClnixrRltaoxCPFi9HinsIMHG4K1Z8pdYohXqU0WX9Rlyb
+	 oRR5TXj++LSe9t+U+hcqbpUJlLtIJZk2fj4lXmntDX3CaIgLCz0vtbLC6F8qLOUTX8TQd
+	 ldvJn0Fl9+DiDpE91Rf84B/xae+VoGEXK2WUXejwzhVScQIX8KiR8KXwv/tf7wZoehebQ
+	 9mgJddydC6ILaSL1DQPPijGGqmgSI7rL+kJoFBAiU6M43Oe32xKT8qolTCk9VVFUnnX99
+	 QiVOqL3fJoaB4DRiCDlhIPjfD2MrOAMjvQyALnWUeld42j4Lq8XoUIUJOB9YylL8ifA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433486;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BbFHcrAGn+NRpVvKbdcsPdu8UetA2u30d3vtmCDquyI=;
-	b=Qeiu/oUmozw+eLBilP5+9FwNHx+HCN7+qTyHYzhszOfeY9++pYkmwPHx1OXU5WSf6wrf
-	 X9sMnNdTtzP2rpfwLL+9I4yKSSfVbxj1O+Az8uQk+bhAo9NVEn+6tLiaJuE5VAlbG3oK9
-	 MMgD2JhEOuBJh+z7VctqJf+VkH2e0ycgAs6g2Gk8tpMYKbX/PpMEHXAeB+Cbu+fnxJNTB
-	 fxyufrkSl1YiEjMByluSNIOhjOeNnhmQTXkWO+ggST7v5mVgyNDBktNHJFmcKdcvfEPzB
-	 SXm++QpPPavQbQ0h7Oz91DwWwjxJDJyQCKmBuBh0fp3QF9FSHIAiYXuR0OWkIaRjJgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434383;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=v9QR9cLvPBntbtdwtS8O4MhjHPMcC6/WG2gVfEECYog=;
+	b=S12UF2ETpSqwVbQwZFdgmemECXHs48oHhWe8tcuTVDkEGuCwlganiyPGP9qHVvbOziND
+	 gfAKjYbyQ8fo9VDgT78gAJ9D/RJcNNcBZ+Fx9f8r+RWU41SJbI/Wj+YTIkXripjTWzQXK
+	 bCYKOs8PoHNTnwakKmsZghT4dfd2RA6sBG3etS4UzweNUOTcFLJf2T9mZGJnkcWliWxWt
+	 C5BsfPEt9uiD4cDlTZl+1lJFIW0gzZrh19QNOlyijrE6kRbpDYK0nIGa2kV9UGrF/Vylq
+	 2iIJ9YpaYVwDfjIxFWrxJ7kb5VzywWtn2PAlCEmw465cPYFyvVGq2yydx6YcESbxdPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+45B3Bc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=dominikbrodowski.net;
+	spf=pass smtp.mailfrom=dominikbrodowski.net;
+	dkim=pass header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76;
+	arc=none smtp.remote-ip=136.243.71.142
+Received: from isilmar-4.linta.de (isilmar-4.linta.de [136.243.71.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C77D606A31F;
-	Mon, 28 Dec 2026 04:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A55B606A31F;
+	Mon, 28 Dec 2026 05:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A55B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dominikbrodowski.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dominikbrodowski.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+45B3Bc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544631F000DA;
-	Mon, 28 Dec 2026 04:51:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798433486;
-	bh=BbFHcrAGn+NRpVvKbdcsPdu8UetA2u30d3vtmCDquyI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R+45B3BcWJSLAv/YXIu/azr7nmK4p9aoNKNj08gmPhGTt1YI/IQU/6cgm8QKtmeOy
-	 YhawfPX6/urOG1wcsxqLQYWWD2T6d94Shf/FVQLsxmzBCqUa66+mhITbe61XnQB+43
-	 PEbd9F5tDRdD+NQ4Tsj/rUBGAGIZIBqCWVrPxzWtrqFkbeZqlpVUPvwVEDwIupCHbN
-	 XeiRnSE1JQmrQTzaVEpUsWuUZp/DajEFvv8ghgkiidz+mqphvMKut+7xyMaDskQ4N6
-	 wgOUZXyAKaQ36hQvkJ+q3JXmiEBOa7Gxm0vnHjxS2flob1leRdyodgrxyxi8mlVA3W
-	 1O3vAehLtQzzg==
-Message-ID: <sashiko-outbox-289984@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] ARM: pxa27x: enable PCFR_PI2CEN when power I2C is
- enabled in DT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xingjian Du" <xingjian.du97@gmail.com>
-Cc: linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
-In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-6-a63c1416be8d@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dominikbrodowski.net;
+	s=k36.isilmar-4; t=1798434373;
+	bh=vWANxDHxmXYdrM5Tz1fh4HrDOcBp7pXwxNvhCaLMjPI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=l5nhsW76/6nvlVqNKdhTJ4IZMGEegY40sBiFjatRZ97tVzNd63ZrYCYHjXuCb8tUN
+	 SpaRfO5CuZQENplMh3k3x9URqTAIa1iAHE6ft09UxoThZ5Els02H5kPdc6h3P9TAt8
+	 L2MlxQ8EHXzC7kPMq90MpcFW918wu/7129XDWOpeofQvrmKINCC8pkCCuAbp+JC/wU
+	 CQAUykAaGYVRGfx6z0qm+wZn41yaZE8fQkD+Ssi3QgNbThc4lVpg8yHZrVo+T8jIy9
+	 buMRU13BcQhLI3s87zXnhsU5Ehb/VVA+N/xZ+tFcqW16v/XxHfr/Jp5rsjbcN3Xt42
+	 mOKBDj5ftXILQ==
+Received: from scops.dominikbrodowski.net (scops.brodo.linta [10.2.0.113])
+	by isilmar-4.linta.de (Postfix) with ESMTPSA id F3A8D200ABC;
+	Mon, 28 Dec 2026 05:06:12 +0000 (UTC)
+Received: by scops.dominikbrodowski.net (Postfix, from userid 1000)
+	id CC02996001; Mon, 28 Dec 2026 06:05:50 +0100 (CET)
+Date: Mon, 28 Dec 2026 06:05:50 +0100
+From: Dominik Brodowski <linux@dominikbrodowski.net>
+To: xingjian.du97@gmail.com
+Cc: Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	Russell King <linux@armlinux.org.uk>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Arnd Bergmann <arnd@kernel.org>, soc@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 5/6] pcmcia: pxa2xx: update socket timing after every CPU
+ frequency change
+Message-ID: <azHuLlLvU9BIKRlk@scops.dominikbrodowski.net>
 References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
- <20261227-b4-series-1-pxa27x-fixes-v1-6-a63c1416be8d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,70 +77,30 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 04:51:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: pxa27x: hardcoded DT path in pxa27x_init() breaks DT ABI
---
+Am Sun, Dec 27, 2026 at 11:38:43PM -0500 schrieb Xingjian Du via B4 Relay:
+> From: Xingjian Du <xingjian.du97@gmail.com>
+> 
+> pxa2xx_pcmcia_frequency_change() currently updates socket timings on
+> CPUFREQ_PRECHANGE when speeding up and on CPUFREQ_POSTCHANGE when
+> slowing down.
+> 
+> However, pxa2xx_pcmcia_set_timing() obtains the bus clock by calling
+> clk_get_rate(skt->clk). During CPUFREQ_PRECHANGE, the clock transition
+> has not happened yet, so clk_get_rate() still returns the old, slower
+> frequency. That leaves the socket programmed with wait states calculated
+> for the old clock, making the strobes too short once the faster clock
+> takes effect.
+> 
+> Update the socket timings on CPUFREQ_POSTCHANGE for all frequency
+> transitions so clk_get_rate() always reports the actual post-change
+> memory clock rate.
 
-commit 756288758731972feb6c7a5e12bf2e46f3084a5d
-Author: Xingjian Du <xingjian.du97@gmail.com>
+Shouldn't pxa2xx_pcmcia_set_timing() be updated to make use of freqs->new
+instead?
 
-ARM: pxa27x: enable PCFR_PI2CEN when power I2C is enabled in DT
-
-This commit checks for the power I2C Devicetree node in pxa27x_init() and
-sets PCFR_PI2CEN when the node is available so the Power Manager I2C
-controller drives its pins on DT-booted PXA27x boards.
-
-> diff --git a/arch/arm/mach-pxa/pxa27x.c b/arch/arm/mach-pxa/pxa27x.c
-> index 617af225628b2..06bc4ef39f42f 100644
-> --- a/arch/arm/mach-pxa/pxa27x.c
-> +++ b/arch/arm/mach-pxa/pxa27x.c
-
-[ ... ]
-
-> @@ -273,12 +274,24 @@ static int __init pxa27x_init(void)
->  	int ret =3D 0;
-> =20
->  	if (cpu_is_pxa27x()) {
-> +		struct device_node *np;
-> +
->  		pxa_register_wdt(RCSR);
-> =20
->  		pxa27x_init_pm();
-> =20
->  		register_syscore(&pxa_irq_syscore);
->  		register_syscore(&pxa2xx_mfp_syscore);
-> +
-> +		np =3D of_find_node_by_path("/pxabus/i2c@40f00180");
-> +		if (np && of_device_is_available(np)) {
-> +			unsigned long flags;
-> +
-> +			local_irq_save(flags);
-> +			PCFR |=3D PCFR_PI2CEN;
-> +			local_irq_restore(flags);
-> +		}
-> +		of_node_put(np);
-
-[Severity: Medium]
-Does looking up "/pxabus/i2c@40f00180" with of_find_node_by_path() treat
-undocumented Devicetree node and bus names as ABI?
-
-Documentation/devicetree/bindings/i2c/i2c-pxa.yaml only defines the
-compatible string ("mrvl,pxa-i2c") and reg property as ABI, not the /pxabus
-bus name or the i2c@40f00180 node name.
-
-On a valid DTB using a different bus container (such as /soc) or node name,
-of_find_node_by_path() returns NULL and pxa27x_init() leaves PCFR_PI2CEN
-clear, while i2c-pxa still probes the controller by compatible string and
-power I2C transfers fail.
-
-Matching "mrvl,pxa-i2c" nodes with for_each_compatible_node(), checking
-of_device_is_available(), and verifying the 0x40f00180 base address via
-of_address_to_resource() (calling of_node_put() on early break) would avoid
-relying on hardcoded node paths.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-series-=
-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com?part=3D6
+Best,
+	Dominik
