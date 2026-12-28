@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433139;
-	b=ZXe7mUGfK3Tpq1dljuGVGTo6uniK7g20p7c6nRL9uu1WsJY9UTxpSKGvjNZ2PfmnR4EK
-	 hyzMUaddvzh66SLgsRcyXLrl6zQL/KE1x4hzSy61e1Bbj8lIcSvMX5sBM563ctFzBpc1M
-	 7K+RtAvMXa3k5QwaP7bbtoNU+i0HnlasT1I/wHXd5AWou0hnJYh8/pdwWi1+gRZthmPve
-	 /uX4ZoE1wEQHRX/LV08TeD6lQcE893QLpQ9FlyLtkOmplqv74qOFGV0/VzcoSQMUpxPpx
-	 m+aOrs3ggJxOHX5AvKeLameWvZDhBbvF9040WDOZmX32kdbsD6l0VeXRudQvdBT9Jtg==
+	t=1798433216;
+	b=ODsIfhOSynBq7DeDFwTU5Q+LcwTTk1fKikADa8cLoCYrIpdvrI2ve0LWEJhl9y1Vdens
+	 2IHxKzbcPCsQisfj+w1pWOVNRgsbJ62TT5qkNmymb+tY0Kv/USMm4gBQnvyuDLkY0fSxD
+	 FHWnuusuIPFa/82yDvZTyOnLb5TLhR1ARSb8CC1wJ1wc3G54hASoZobo9yrfgFlITcuFW
+	 1QuZchHMJBPJp0P7sl948ST8DV2Ui7sC3FrgqYZl/XVYUFIMWa37hsYGV530JWuKagsqa
+	 ij/FEs69xHo2KA0PPuXTGCE7cex+NE+PXxOZRDm/xOyNtxeIqLd+MPzmkOxfvdK2teA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433216;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RTvMVa5UcpTO2AL8B3NQh9MzAca5u9Pxf4qFKhKBCDM=;
-	b=d+m8aCJ0dolSnqH3ZvPYrxjwHagzA4lSH+GLQuLCDfofY6g1/4vSDeU0fuYe+kgYfLFS
-	 38WGSBORKNcpO6MnlgkxczjDPTb3o9LNgnBss29pgg/e8+UPHpg+gCa6S9kYSYnYaoNxD
-	 ipRbfipRbUKaczwgb28y2d55f7bCj3GB97JgPaIbvcwfiYB0R78+jo4GN3XyKB2Qcgzrv
-	 XYqZHeV0bJdQLRS6CxOR/46cVrf/EJsvOCoCNGsC+V++H41Im0Du7FFVHrlQFnH/Lv7jN
-	 QiZnOh7sOwDbO67dDKK1Q8OPeznMhzpN1EKAmLWszXwevwBws3+Q5DcINpNYPDRT/CQ==
+	bh=ENw1C9Zit+BqGCCX9fes8VPvvB7LLs9BCNNaoUWi848=;
+	b=5t2w18TVwiAPYDDLf2lj1qcAavUpUcD4tBg6ImAUI9HtQkaA1PtY1gEyD79vHQOZc41h
+	 VsXhSJR2Ryr2ED3Vmj5JDmPxHVVR4DOXqLjCe+Ly9wJ/v5wk/63aLSCzxTnFC7FnrVxGX
+	 3UaqqDc+eVKSBUyBIAM4xp2nawIDs7ZbQ3cXS9jd9XbpbH2Lsjffjt4eUPYvEx3IJ0924
+	 eASKRiKklmYj1kdm7HkcPxmHvB380XQTae2X3tSKoFnT/SqIEYKDbhSBt7IvyGPcICg5P
+	 dxuOX9gn0P+ImZit9F/1lF2oZjC1N9NDcQtZIqkqYuxF1F1b3JbZwpz7yZ5NjDZ6l8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X34fz0ru;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToqSwcDF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A77E606A31F;
-	Mon, 28 Dec 2026 04:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EB2606A31F;
+	Mon, 28 Dec 2026 04:46:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X34fz0ru
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E891F000D9;
-	Mon, 28 Dec 2026 04:45:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToqSwcDF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007E01F000D9;
+	Mon, 28 Dec 2026 04:46:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798433139;
-	bh=RTvMVa5UcpTO2AL8B3NQh9MzAca5u9Pxf4qFKhKBCDM=;
+	s=k20260515; t=1798433216;
+	bh=ENw1C9Zit+BqGCCX9fes8VPvvB7LLs9BCNNaoUWi848=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X34fz0ru9HvD5CFBhTTaSnA/SyTkiUzeLz99Sxejor7JM5KKyixODtaDPcy/ScGM7
-	 6tme/AesMusSQ83LPlyjKPPSk/cJsSS512MgnY4upJHTqYiegff00sM9xUEyYUg38d
-	 eFjs8OLyjG59hJicLc3qUE0Ms0vPQLrYKlSVkCHMMOieocKsZM1x6yXi73ZV+VyApH
-	 aXHy9ri+aWg5hKz1qZDknc7BXRH06cxBfOfgVjqJmKkvpdoHjLNroep1yNGKpjzX7r
-	 YOvIdKfzhowNQuWWszSBJIeOv5Vxnb3hF7fEeexfRBr1nTolPuT5PTRj2358mXR7xT
-	 nmtCmgfoRMsSQ==
-Message-ID: <sashiko-outbox-289978@kernel.org>
+	b=ToqSwcDFlons79zytHw1iaWiogM18NtDCkdymr++Kp+p33K0OfXbGGbxKDsIby8oX
+	 weN/rXAKHQWd6OIVG+XI4SFcZ5PiZlnIIKDD0xNr3eFE1r/3kqrV4kUb9iL2uDxPn6
+	 +DHRY+auyKaFUM1ydlOB79dybPxjGLw/Bt8SDBnTSrq8HmmT4dOLMq58DN62sngfe2
+	 zyfDQ6f37qScJNXEEc7O9R2l2ZlP3zrbzVgaFysYkjquYkcAIY+w/TNRj3URrNb+So
+	 bjWXSYsgtEdO4a8ycfx8pqs5va2iaCPM1PLYoW6IoPe/ChF5X4RjDFZID+VvabNgb9
+	 2u/9e4vk/LYOg==
+Message-ID: <sashiko-outbox-289980@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] clk: pxa: add determine_rate to muxes that have
- set_parent
+Subject: Re: [PATCH 4/6] pinctrl: pxa27x: make the LCD and I2S clock output
+ functions selectable
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Xingjian Du" <xingjian.du97@gmail.com>
 Cc: linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
-In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-1-a63c1416be8d@gmail.com>
+In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-4-a63c1416be8d@gmail.com>
 References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
- <20261227-b4-series-1-pxa27x-fixes-v1-1-a63c1416be8d@gmail.com>
+ <20261227-b4-series-1-pxa27x-fixes-v1-4-a63c1416be8d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,74 +61,78 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 04:45:38 +0000
+Date: Mon, 28 Dec 2026 04:46:55 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] clk: pxa: wrong determine_rate and dummy set_parent in
-  MUX_RO_RATE_RO_OPS
-- [Low] clk: pxa: missing Fixes trailer for commit 326cc42f9fdc
+- [Medium] pinctrl: pxa27x: LDD<16> and LDD<17> outputs omitted from
+  rename
+- [Low] pinctrl: pxa27x: missing Fixes trailer for commit d0e3096859ee
 --
 
-commit 6e4cfa991f3636711eb801d038217d23af5973a9
+commit e70d07716698327bc83641e26841f443d90696e2
 Author: Xingjian Du <xingjian.du97@gmail.com>
 
-> clk: pxa: add determine_rate to muxes that have set_parent
+> pinctrl: pxa27x: make the LCD and I2S clock output functions selectable
 >
-> Clocks declared with MUX_RO_RATE_RO_OPS (such as the PXA27x system_bus,
-> memory, and lcd_base clocks) set .set_parent =3D dummy_clk_set_parent
-> without providing .determine_rate.
+> On PXA27x, the 16 LCD data lines (LDD<0..15> on pins 58..73) and
+> I2S_BITCLK (pin 28) each have both an input entry (dir =3D 0) and an
+> output entry (dir =3D 1) in pxa27x_pins[], and both entries currently
+> share the exact same function name.
 >
-> In __clk_core_init(), the common clock framework rejects any clock that
-> implements .set_parent without .determine_rate and returns -EINVAL. As a
-> result, these core clocks fail to register during boot.
+> Because pxa_desc_by_func_group() in pinctrl-pxa2xx.c scans the pin's
+> function list in order and returns the first name match, it always
+> selects the earlier input entry. As a result, a Device Tree pinctrl
+> state can never configure LDD<0..15> or I2S_BITCLK as outputs, leaving
+> the pins stuck as inputs.
 >
-> Wire up clk_hw_determine_rate_no_reparent in MUX_RO_RATE_RO_OPS so the
-> clocks register cleanly while keeping their existing non-reparenting
-> behavior.
+> Rename the output variants to I2S_BITCLK_OUT and LDD<0..15>_OUT so
+> Device Tree boards can select them explicitly. No in-tree Device Tree
+> currently references these PXA27x pin functions, so this does not break
+> any existing board.
 >
 > Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
 
 [Severity: Low]
-This fixes a boot-time clock registration regression.  Should it include:
+This fixes a bug where the output functions were shadowed by same-named
+input entries.  Should this include:
 
-  Fixes: 326cc42f9fdc ("clk: Forbid to register a mux without determine_rat=
-e")
+  Fixes: d0e3096859ee ("pinctrl: pxa: add pxa27x architecture")
 
-> diff --git a/drivers/clk/pxa/clk-pxa.h b/drivers/clk/pxa/clk-pxa.h
-> index 7ec2d2821d8f4..695d02f224e00 100644
-> --- a/drivers/clk/pxa/clk-pxa.h
-> +++ b/drivers/clk/pxa/clk-pxa.h
-> @@ -22,6 +22,7 @@
->  	static const struct clk_ops name ## _mux_ops =3D {	\
->  		.get_parent =3D name ## _get_parent,		\
->  		.set_parent =3D dummy_clk_set_parent,		\
-> +		.determine_rate =3D clk_hw_determine_rate_no_reparent, \
->  	};							\
->  	static const struct clk_ops name ## _rate_ops =3D {	\
->  		.recalc_rate =3D name ## _get_rate,		\
+> diff --git a/drivers/pinctrl/pxa/pinctrl-pxa27x.c b/drivers/pinctrl/pxa/p=
+inctrl-pxa27x.c
+> index b3acbaf8c85f5..7f00cda31d22d 100644
+> --- a/drivers/pinctrl/pxa/pinctrl-pxa27x.c
+> +++ b/drivers/pinctrl/pxa/pinctrl-pxa27x.c
+
+[ ... ]
+
+> @@ -252,52 +252,52 @@ static const struct pxa_desc_pin pxa27x_pins[] =3D {
+>  		     PXA_FUNCTION(1, 3, "SSPTXD")),
+>  	PXA_GPIO_PIN(PXA_PINCTRL_PIN(58),
+>  		     PXA_FUNCTION(0, 2, "LDD<0>"),
+> -		     PXA_FUNCTION(1, 2, "LDD<0>")),
+> +		     PXA_FUNCTION(1, 2, "LDD<0>_OUT")),
+
+[ ... ]
+
+>  	PXA_GPIO_PIN(PXA_PINCTRL_PIN(73),
+>  		     PXA_FUNCTION(0, 2, "LDD<15>"),
+> -		     PXA_FUNCTION(1, 2, "LDD<15>")),
+> +		     PXA_FUNCTION(1, 2, "LDD<15>_OUT")),
 
 [Severity: Medium]
-Will wiring clk_hw_determine_rate_no_reparent into MUX_RO_RATE_RO_OPS cause
-clk_round_rate() to return the undivided parent rate?
+Should LDD<16> (pin 86) and LDD<17> (pin 87) also be renamed to LDD<16>_OUT
+and LDD<17>_OUT?
 
-In clk_composite_determine_rate(), because rate_ops->determine_rate is NULL,
-the composite clock delegates directly to mux_ops->determine_rate.  Without
-CLK_SET_RATE_PARENT, clk_core_determine_rate_no_reparent() sets req->rate to
-the parent rate and ignores rate_ops->recalc_rate.
+PXA27x has 18 LCD data lines (see GPIO86_LCD_LDD_16 and GPIO87_LCD_LDD_17 in
+arch/arm/mach-pxa/mfp-pxa27x.h), and pins 86 and 87 in pxa27x_pins[] still
+list both dir =3D 0 and dir =3D 1 entries under the same names.
 
-For divided clocks such as clk_pxa27x_lcd_base, clk_round_rate() then retur=
-ns
-the undivided parent rate instead of the divided rate.  In
-clk_core_set_rate_nolock(), that mismatch bypasses the no-op check and can
-emit PRE_RATE_CHANGE without a matching POST_RATE_CHANGE.
-
-Keeping .set_parent =3D dummy_clk_set_parent also lets clk_set_parent() suc=
-ceed
-and desynchronize the software parent from hardware instead of returning
--EPERM.  Dropping .set_parent =3D dummy_clk_set_parent instead of adding
-.determine_rate satisfies __clk_core_init() and avoids both issues.
+Because pxa_desc_by_func_group() returns the first match, 18-bit LCD panels
+still cannot configure LDD<16> and LDD<17> as outputs, and the bus is left
+with inconsistent function names.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-series-=
-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com?part=3D1
+1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com?part=3D4
