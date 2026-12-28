@@ -1,73 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.243.71.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434383;
-	b=a2+1Iznx1vSRTIC9o/qsLLClnixrRltaoxCPFi9HinsIMHG4K1Z8pdYohXqU0WX9Rlyb
-	 oRR5TXj++LSe9t+U+hcqbpUJlLtIJZk2fj4lXmntDX3CaIgLCz0vtbLC6F8qLOUTX8TQd
-	 ldvJn0Fl9+DiDpE91Rf84B/xae+VoGEXK2WUXejwzhVScQIX8KiR8KXwv/tf7wZoehebQ
-	 9mgJddydC6ILaSL1DQPPijGGqmgSI7rL+kJoFBAiU6M43Oe32xKT8qolTCk9VVFUnnX99
-	 QiVOqL3fJoaB4DRiCDlhIPjfD2MrOAMjvQyALnWUeld42j4Lq8XoUIUJOB9YylL8ifA==
+	t=1798436802;
+	b=T10m6EVxzJh5VxpXx0iAQq83EaFWguhI9tEUfKQR3cPAQYFLl9D31hBrT4/xXMdLieeH
+	 CnUg89eR1vCNjrxwApLOZZIsNULrLBHmAMzMZmU59j7hJuXIv+nBT92DXVb7AQ2S/syz4
+	 0RIz+OGgTy1hO1su422lpZFdlck5jCHjxstHqeTKQRkICYHd8VYrxtdMyoahaQtRJ2igi
+	 FjY0jRknjjbwdF8SLsFdrnVnaN50BYjc0qsJ/5/bIsVvpEleWwlCDjxlzPPLeoUHNgT03
+	 wtwEQrkE545y4FuX4bULriG0it3THQ4x3TtWP9bhk+P82M+011dzzwAwwu9wirXbunQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434383;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=v9QR9cLvPBntbtdwtS8O4MhjHPMcC6/WG2gVfEECYog=;
-	b=S12UF2ETpSqwVbQwZFdgmemECXHs48oHhWe8tcuTVDkEGuCwlganiyPGP9qHVvbOziND
-	 gfAKjYbyQ8fo9VDgT78gAJ9D/RJcNNcBZ+Fx9f8r+RWU41SJbI/Wj+YTIkXripjTWzQXK
-	 bCYKOs8PoHNTnwakKmsZghT4dfd2RA6sBG3etS4UzweNUOTcFLJf2T9mZGJnkcWliWxWt
-	 C5BsfPEt9uiD4cDlTZl+1lJFIW0gzZrh19QNOlyijrE6kRbpDYK0nIGa2kV9UGrF/Vylq
-	 2iIJ9YpaYVwDfjIxFWrxJ7kb5VzywWtn2PAlCEmw465cPYFyvVGq2yydx6YcESbxdPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436802;
+	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=95cXpajll66PMVhaMWir985qs1/Ff6D4NzcIG/N1cRA=;
+	b=vNKZkVuiqOebS8Lm49wir4ourQyWah5HsSygkMDY3wJPnuXfFfhFMbvTHE+3mQm7WQxM
+	 dNOhDmNgNjn+DpYl4MKUXaZnyBZSGsuqkgQXcEJbjQVfSr6FL1Rj9lFLCVgh13cxp6j64
+	 sdAAtlvd72+vqjQ7lomWwtLdyuMkvP2kVyYMvSxPYmK8VT5snhkpO7ZOWAbE05UP9EAb1
+	 0h12ylUxVux2GQgo8Y/uRuAKxesWk/nXVtS/4J1Jb+aKzNfpUbqJcdBZZIRz7TLvdDTaj
+	 LteMlv5CWhAVCAfB4YMBEp/CeV8IpFPk5kDX4GOpD0JBuqX488wTCaSq9hqng5Tkfxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dominikbrodowski.net;
-	spf=pass smtp.mailfrom=dominikbrodowski.net;
-	dkim=pass header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76;
-	arc=none smtp.remote-ip=136.243.71.142
-Received: from isilmar-4.linta.de (isilmar-4.linta.de [136.243.71.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A55B606A31F;
-	Mon, 28 Dec 2026 05:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A55B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dominikbrodowski.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dominikbrodowski.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dominikbrodowski.net;
-	s=k36.isilmar-4; t=1798434373;
-	bh=vWANxDHxmXYdrM5Tz1fh4HrDOcBp7pXwxNvhCaLMjPI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=l5nhsW76/6nvlVqNKdhTJ4IZMGEegY40sBiFjatRZ97tVzNd63ZrYCYHjXuCb8tUN
-	 SpaRfO5CuZQENplMh3k3x9URqTAIa1iAHE6ft09UxoThZ5Els02H5kPdc6h3P9TAt8
-	 L2MlxQ8EHXzC7kPMq90MpcFW918wu/7129XDWOpeofQvrmKINCC8pkCCuAbp+JC/wU
-	 CQAUykAaGYVRGfx6z0qm+wZn41yaZE8fQkD+Ssi3QgNbThc4lVpg8yHZrVo+T8jIy9
-	 buMRU13BcQhLI3s87zXnhsU5Ehb/VVA+N/xZ+tFcqW16v/XxHfr/Jp5rsjbcN3Xt42
-	 mOKBDj5ftXILQ==
-Received: from scops.dominikbrodowski.net (scops.brodo.linta [10.2.0.113])
-	by isilmar-4.linta.de (Postfix) with ESMTPSA id F3A8D200ABC;
-	Mon, 28 Dec 2026 05:06:12 +0000 (UTC)
-Received: by scops.dominikbrodowski.net (Postfix, from userid 1000)
-	id CC02996001; Mon, 28 Dec 2026 06:05:50 +0100 (CET)
-Date: Mon, 28 Dec 2026 06:05:50 +0100
-From: Dominik Brodowski <linux@dominikbrodowski.net>
-To: xingjian.du97@gmail.com
-Cc: Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Russell King <linux@armlinux.org.uk>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Arnd Bergmann <arnd@kernel.org>, soc@kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] pcmcia: pxa2xx: update socket timing after every CPU
- frequency change
-Message-ID: <azHuLlLvU9BIKRlk@scops.dominikbrodowski.net>
-References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
- <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
+	dmarc=pass header.from=krgm.moe;
+	spf=pass smtp.mailfrom=krgm.moe;
+	arc=none smtp.remote-ip=103.47.186.116
+Received: from krgm.moe (krgm.moe [103.47.186.116])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADA52606A31F;
+	Mon, 28 Dec 2026 05:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA52606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
+Received: from [10.42.0.96] (unknown [114.242.206.180])
+	by krgm.moe (Postfix) with ESMTPSA id 230BE818;
+	Mon, 28 Dec 2026 11:16:35 +0530 (IST)
+From: SignKirigami <prcups@krgm.moe>
+Subject: [PATCH 0/4] Add Qualcomm Netrani clock support
+Date: Mon, 28 Dec 2026 13:44:54 +0800
+Message-Id: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -77,30 +43,65 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWUtSBnHRqzQu6HTQaQ1tgBqTh
+ rsXdfkW/x+QOQln6NUBid+SZY0N5qKAnj4+WMvUDNjhzSCijlySj6LptdKiry446wzZYA20Zks
+ c5PP7Dfe/8z7OTOU7gVpP/bFxNnEAAAA=
+X-Change-ID: 20261222-netrani-clock-45f5351c3f31
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Dra <oss@bydra.dev>, linux-arm-msm@vger.kernel.org, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, SignKirigami <prcups@krgm.moe>
+X-Mailer: b4 0.15.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1236; i=prcups@krgm.moe;
+ h=from:subject:message-id; bh=qEmsFgN+h0UpzEmYWP4DDD3YG60EZCzEVI7ujtX9SUo=;
+ b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrMfdpFjzpRgvEcHPFU3XJfRnCfOovL5wopfRzV
+ GJ2C25cqdCJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazH3aRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmNRmQv/S0D6VVrZazGKQ2+wWwS8iNmHboeqo8K
+ m4w59CtjonXWMwCnexjw6pwdN0/UDUnUQiUhKcweSSpgPCgeBXy7RfBt4yKB3tP3yJNNF98J1K5
+ fSh39/OoQ7u+v8vc04PUi22DcsDyqgOXxiNhbcqr7AROlLuHsHr45Yx1RfNzlmDJEjmg/7w/vja
+ YQnObRzk4T1KgaAZsoHi/DaeA9D7QSyuu+paJvC8ZHvDYEUUCIBls01syGNOsGwyC/RinC/CHP7
+ 1qcOE1W2li9DFasQXKP1xewcmE0zdiCrjF9cdWob4qFc/us4OApLvQQdPGGXw7l/8Iva/LTCkVG
+ z/UyyqT9zCqp9lxmmOMSsGiytCJV+9z2SuWMVpYigvuUE94n0qwZYuY/rHJQsqY0nKvuvCvRUi+
+ 2l7Xz/PFIDBO+5ABNbLS/4iaBk6I+yj0qtLqz4t83I4azOi4X30zGUjGrrpEmPtW2s9ZLGkWpQz
+ Gl0Nm3xSmu2WfU5bGWaLwaM1VPW/YDL
+X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
+ fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
 
-Am Sun, Dec 27, 2026 at 11:38:43PM -0500 schrieb Xingjian Du via B4 Relay:
-> From: Xingjian Du <xingjian.du97@gmail.com>
-> 
-> pxa2xx_pcmcia_frequency_change() currently updates socket timings on
-> CPUFREQ_PRECHANGE when speeding up and on CPUFREQ_POSTCHANGE when
-> slowing down.
-> 
-> However, pxa2xx_pcmcia_set_timing() obtains the bus clock by calling
-> clk_get_rate(skt->clk). During CPUFREQ_PRECHANGE, the clock transition
-> has not happened yet, so clk_get_rate() still returns the old, slower
-> frequency. That leaves the socket programmed with wait states calculated
-> for the old clock, making the strobes too short once the faster clock
-> takes effect.
-> 
-> Update the socket timings on CPUFREQ_POSTCHANGE for all frequency
-> transitions so clk_get_rate() always reports the actual post-change
-> memory clock rate.
+Netrani (SM7435) needs RPMh clocks before its GCC and peripherals can
+be brought up. This series adds the Netrani RPMh binding and resource
+table, the GCC binding and the GCC driver.
 
-Shouldn't pxa2xx_pcmcia_set_timing() be updated to make use of freqs->new
-instead?
+The RPMh resource table follows the Motorola Parrot downstream mapping,
+and tested on Motorola portov.
 
-Best,
-	Dominik
+Signed-off-by: SignKirigami <prcups@krgm.moe>
+---
+SignKirigami (4):
+      dt-bindings: clock: Add Qualcomm Netrani GCC
+      clk: qcom: Add the Netrani global clock controller
+      dt-bindings: clock: Add Netrani RPMh clocks
+      clk: qcom: rpmh: Add Netrani clock resources
+
+ .../bindings/clock/qcom,netrani-gcc.yaml           |   85 +
+ .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    1 +
+ drivers/clk/qcom/Kconfig                           |   11 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/clk-rpmh.c                        |   22 +
+ drivers/clk/qcom/gcc-netrani.c                     | 2785 ++++++++++++++++++++
+ include/dt-bindings/clock/qcom,netrani-gcc.h       |  185 ++
+ 7 files changed, 3090 insertions(+)
+---
+base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
+change-id: 20261222-netrani-clock-45f5351c3f31
+
+Best regards,
+--  
+SignKirigami <prcups@krgm.moe>
+
