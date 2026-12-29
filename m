@@ -1,66 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561765;
-	b=HTi1RozHM/c5qFMjI6ab4VM/aVIKeE6C3seBlDTTknRkdeU9GqVT8l5/+IxatAdITOUK
-	 XOrWpweXEklXQc8kOP2StZkXb50a9nUwpfrGyOaHN6BvTmdtxJQHizHdbohLE97uEoQ/W
-	 VtoRF32/2KRWfjLEL5+7vzhkoQcqkJI8rghuE+ZYXvdLobFkC48UOVbE7pAtPtW8qkrd/
-	 +DSAdW0uybIrSvFm8bzHTdCnq3gCLexrGMbS+KNHjKN61iUXyOflMn+0oCkTHLm6H8czT
-	 goINyk3Bi2ApVvaI9DCnzj4G3UULdFFesdEvANOMX5+Gu2wcPeis0F7lAwtOdhqGpJA==
+	t=1798565089;
+	b=Wejm3zzGYoaS1IXgG37r0iAHlVerebYUOKhcghefBn30udP9fe/kApKW8X8Ptup0KZA6
+	 8EHEyb870kyO2NsCjKThakMqOmWTR7AXYk85O9Of4sazvITpc4HJ2hB848elmvSRXW1g6
+	 e2d+EsAtQhoihT1Bjkv8jdex8tNBBIY5v65uJm8Gog5JzMXRn3cinnvS81gdXpS/NqN/C
+	 HZyt2xkyoWU6em/HriV/Qw3D689WprRgo8cYh77psPhG4v7nqbvp9MNpYWnAM4op4ct25
+	 u1Xx9AZWmTq6ehPdA+dCSNyjcrI4YjrDwu1NVqjMc+mCFBW7Spu1cF8phpXmvwzonfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561765;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=Dzv38suha1ium9kZvWf6R0gQ7hkqjf6dCK8V8848wUQ=;
-	b=tXTiBrRPGz45b99FPevoEcbcTk4zs77palQmXbTljlHnuih/+aG8yhpr7Hriu9CyRO9+
-	 SrNS6Vw0pxlUHxtCm7RCkD9FHgtE31i953lrnfluf9PlPGtsFkceWumHxwt6CHSt0sDDl
-	 Om0h+zj5dubMxfWutZXx1Q1zwHl1ENYO1lJ7pi5NQG12KPGqO6vYmXQFMlwqK9rdA2u0r
-	 w+yVswdA9XosALVLR87EaXGI5Ri3ZfPuT1VixxJZecrfnFUksw/GCjnCYiHY1zNDaU/BJ
-	 weJeScV2ufwvrNHVkjqwRKCl+h3l2b/B/W+LBxzRARQyfUnfq5tx9fp2SKToxf8muCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565089;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=zK82UuQ3n3MCg+URRyYFuvEvTbC3IFd0zuycJoooYyU=;
+	b=dqewwvK78deAk5lXywucG+bT8cBl+aRLeVBuHR++Krq0Z42HYjsw3TxPtbIe1QpGuYZA
+	 P+H6xko99VKpDpLWpDRaL2kr336fOewdGFqXR3Pu0Ix4vqjiyyc7T9L98cC0M6glTDpmv
+	 IEYd4SFto6yIiki5lGHdBZz3GiUm+pYgZ2veCh4pHLJ8quv91VsHHaDup637HutWm7N2R
+	 NE4Tuietb8O4UmV463If2Cl8reZZtFfpdIaxFpS9pBP+lMmoEqpD/mS8Wm5XfYSHr6Y0i
+	 CE5cwbj4qmpWt2wH/6zeLmx7ZR2G+aBgFdldNLGBGKQYxIfGwOlFqtya8KG4VW2pWDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=uWpWk6Sq;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=GKR+DlbC;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79F7606A335;
-	Tue, 29 Dec 2026 16:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B79F7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19327606A684
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 17:24:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19327606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=uWpWk6Sq
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=GKR+DlbC
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8f22cb83019so3051550b3a.0
+        for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 09:24:49 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798565088; x=1799169888;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=zK82UuQ3n3MCg+URRyYFuvEvTbC3IFd0zuycJoooYyU=;
+        b=V3UgRTFJVt7UfyrbBK/5eOPOcVWq3izjtZfZQO11VWzC8so67p239UD2PThhdxqU2z
+         I2O/zygfhIJ9qdJznKlY1eShf4Qm2ukNQ1ISQUVr8Jkeuw8xkyKAQHr0mqk+M97tOrPC
+         b9kOnWT8y3KYiJTnh/9fOEaXKrHJvM0r9PYADI+iRfWQYH+8QwLYkNa58UfgIc94b5nl
+         ElHcGwxCWS21cGcyFeVIBOz5yndy5rANC4fYwLiHFB+opnOzMoWswZ3p5g2xOGdftt8/
+         /KrqPrvbcoL4HazewVGsRFYkqNcO7QmHZjy9SiYdVJiB4yT2yJcN0tfebJvt2ujX4rMx
+         sfeQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbTOtP6iA8fAHvzk5vWBLHKxput/dnbPdZEtKdtaR9PEouLOth4zJrc0IqayQ0ZUjhHdHD1BwNEnA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/rR5kxJdADSV6ysz6Nu3L9zqZS6qh6+DoxTeOD604dmkMPbNh
+	X/2z1c0U8fYrd8VTsW1wxQsIdDCGyxp5XcmmyRKIG8Yv4FTt69Z5bbeml4BHIQZlRXzboC4YpaF
+	Xn+a2/cW4Hz4+Lk0KOzkdbsuPnv4voF8UMwIwHibK4t4EzeDn0fNuMumweE7U16SpCsfvXg5OpL
+	xlExsl/KIARhuJrugbJ4aFmY/IffWJwm17Fkte9ZW8l74+rWBDqg4EHPIn411otQsyko80wgkGm
+	+gd9NS8/IbV2kN0KRTT
+X-Gm-Gg: AZFdTZc2+45jdrdMQX4UC+mNzxQSnJeycdxW6K6ttkMRc/cEfdYSoHHTHMJJ6t5f4qv
+	/jUIxyzpiLm23acnQ/KKvb7vIXiNI9XD+GgrRUYLfAWUI+6Sv/i8G9tzsmp2pCIRfa6wZmbi9zR
+	FaBAZt81cc2SzK05oSHHU8wXESpHsgc0Z2DgAnRMjr6tRxiF2zMkInETmQDNN5JDOeRZay5dXGF
+	X368I9/ytCwQt2tcjw+NNe9BZ1WW7QBRw3hdroRqUH4rS7t5Vj6G1GtVhXo6ee4u6UkUlV7qRZ8
+	ZeQ/o2GFsODifFARhxHI0EG51/lFaks0f84i70bWlfOzxjcCcPszgPF1Lz5bjLk38nFxmmqcqQf
+	Yyxhidt63R3H7P+fqR3zECDBoD0bBscUsnKVDmzXdaQqPnBbgDyyeaMQAw0ZJ4CKrdP4WnDhs5e
+	D+QPN5yZXBFD/ozFywSV3lFgEpm0KsqfFNEFpTzvML/KoqsDGeUzM=
+X-Received: by 2002:a05:6a00:4396:b0:8e9:4ebf:8a50 with SMTP id d2e1a72fcca58-8f274b9d3d1mr16672131b3a.2.1798565088387;
+        Tue, 29 Dec 2026 09:24:48 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8f2d68444f2sm192944b3a.8.2026.12.29.09.24.47
+        for <linux-clk@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 29 Dec 2026 09:24:48 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso9327065eec.0
+        for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 09:24:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Dzv38suha1ium9kZvWf6R0gQ7hkqjf6dCK8V8848wUQ=;
-  b=uWpWk6Sq7Oa4TRpFUnmJilRUDeWocswMQH0FCpta45ZgyKXYY3hdt8Ov
-   yC1vMXCYVR3WGLALrjbCTLySJkADOkU+D80zrzl4OZE0w8PAYP1giaRvB
-   /4RoKsBJee3WUCLE6hY2rIcRab/Mfzuh2E4nN3l1AdDz7U/26Di9i4mGx
-   s=;
-X-CSE-ConnectionGUID: jJjtTAuiQ4+O7dZcBz5wEQ==
-X-CSE-MsgGUID: gu0ILhJ2RsOYQWmQWdE0LQ==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,134,1794870000"; 
-   d="scan'208";a="312194913"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:29:23 +0100
-Date: Tue, 29 Dec 2026 17:29:22 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: James Hilliard <james.hilliard1@gmail.com>, 
-    Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-    Jerome Brunet <jbrunet+clk@baylibre.com>
-cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    James Hilliard <james.hilliard1@gmail.com>, 
-    Thomas Gleixner <tglx@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
-    Russell King <linux@armlinux.org.uk>, 
-    Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
-    oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH v6 19/25] clk: send abort notifications when a parent
- change is vetoed (fwd)
-Message-ID: <c554dc43-3d2c-d971-b03a-2790c09786cd@inria.fr>
+        d=broadcom.com; s=google; t=1798565086; x=1799169886; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zK82UuQ3n3MCg+URRyYFuvEvTbC3IFd0zuycJoooYyU=;
+        b=GKR+DlbCNvSNSXFi1OMi+WswKuZ12AlyKHgsJsBMhVWEnmle2ntx4hwSw86QvwM+8q
+         rq3h2QrVmWErKLCIEttTw9ZqhzP8VNx3ORqFXGrf+msuoRSB/qAToqUEZED/vmDRje21
+         wqQKpzPSVgUb+aqC2+KluK/Zu3bm51fZD3AXg=
+X-Forwarded-Encrypted: i=1; AL+hErGCG4oNtnY6vhxfEGvhcfBRFslP150AuS3lWlU7Gd8ta40CigLZRajf/WxDuOLxyWjYckBKPv8ETPE=@vger.kernel.org
+X-Received: by 2002:a05:701a:8157:10b0:1b5:b04:139 with SMTP id a92af1059eb24-1c9ac57aa6dmr22032221c88.0.1798565086534;
+        Tue, 29 Dec 2026 09:24:46 -0800 (PST)
+X-Received: by 2002:a05:701a:8157:10b0:1b5:b04:139 with SMTP id a92af1059eb24-1c9ac57aa6dmr22032191c88.0.1798565085872;
+        Tue, 29 Dec 2026 09:24:45 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm92976535c88.6.2026.12.29.09.24.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 09:24:45 -0800 (PST)
+Message-ID: <41ded3d1-9f1c-478b-ae10-821ce2d11b01@broadcom.com>
+Date: Tue, 29 Dec 2026 09:24:41 -0800
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -70,116 +106,78 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/7] dt-bindings: mfd: brcm,bcm6846-pmc: Add BCM47622
+To: Ho Jie Feng <hjf3108@gmail.com>, Lee Jones <lee@kernel.org>,
+ Linus Walleij <linusw@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ William Zhang <william.zhang@broadcom.com>,
+ Anand Gore <anand.gore@broadcom.com>, Kursad Oney
+ <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org
+References: <20261224073316.285601-1-hjf3108@gmail.com>
+ <20261224073316.285601-2-hjf3108@gmail.com>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261224073316.285601-2-hjf3108@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Using __must_hold allows clang to check the callers.
 
-julia
 
----------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 16:46:59 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: Re: [PATCH v6 19/25] clk: send abort notifications when a parent change
-     is vetoed
+On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
+> The BCM47622 has the same PMC3 Power Management Bus as the BCM6846.
+> 
+> Add its compatibles, and BCM47622 specific data.
+> 
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
-References: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
-TO: James Hilliard <james.hilliard1@gmail.com>
-TO: Stephen Boyd <sboyd@kernel.org>
-TO: Brian Masney <bmasney+clk@redhat.com>
-TO: Jerome Brunet <jbrunet+clk@baylibre.com>
-CC: linux-clk@vger.kernel.org
-CC: linux-kernel@vger.kernel.org
-CC: James Hilliard <james.hilliard1@gmail.com>
-CC: Thomas Gleixner <tglx@kernel.org>
-CC: Arnd Bergmann <arnd@arndb.de>
-CC: Russell King <linux@armlinux.org.uk>
-CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Hi James,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on b8fd42bc9aa0277d658e13ec485df7eabf04772e]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/clk-tegra-do-not-stop-clock-change-completion-notifications/20261228-180108
-base:   b8fd42bc9aa0277d658e13ec485df7eabf04772e
-patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa%40gmail.com
-patch subject: [PATCH v6 19/25] clk: send abort notifications when a parent change is vetoed
-:::::: branch date: 15 hours ago
-:::::: commit date: 15 hours ago
-config: m68k-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229163828.Nkdw7Pxn-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 8.5.0
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229163828.Nkdw7Pxn-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
-   drivers/clk/clk.c:1264:1-20: clk_core_disable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:1323:1-20: clk_core_enable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:850:1-20: clk_core_get_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:884:1-20: clk_core_check_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:970:1-20: clk_core_rate_unprotect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:989:1-20: clk_core_rate_nuke_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1045:1-20: clk_core_rate_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1058:1-20: clk_core_rate_restore_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1123:1-20: clk_core_unprepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1185:1-20: clk_core_prepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1530:1-20: clk_unprepare_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1556:1-20: clk_disable_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1644:1-20: clk_core_determine_round_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1765:1-20: clk_core_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1904:1-20: clk_notifier_begin_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1918:1-20: clk_notifier_is_prepared() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
-   drivers/clk/clk.c:1943:1-20: clk_notifier_complete() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
-   drivers/clk/clk.c:2071:1-20: __clk_recalc_accuracies() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2150:1-20: __clk_recalc_rates() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
->> drivers/clk/clk.c:2405:1-20: clk_notify_parent_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2667:1-20: clk_core_req_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2843:1-20: clk_set_rate_range_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3088:1-20: clk_core_set_parent_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3202:1-20: clk_core_set_phase_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3275:1-20: clk_core_get_phase() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3366:1-20: clk_core_set_duty_cycle_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4336:1-20: clk_core_unlink_consumer() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4768:1-20: clk_core_evict_parent_cache() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-
-vim +2405 drivers/clk/clk.c
-
-b2476490ef11134 Mike Turquette 2012-03-15  2398
-9113678c67916d2 James Hilliard 2026-12-28  2399  static int clk_notify_parent_change(struct clk_core *core, unsigned long parent_rate)
-b2476490ef11134 Mike Turquette 2012-03-15  2400  {
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2401  	struct clk_core *child;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2402  	unsigned long new_rate;
-9113678c67916d2 James Hilliard 2026-12-28  2403  	int ret;
-b2476490ef11134 Mike Turquette 2012-03-15  2404
-4dff95dc9477a34 Stephen Boyd   2015-04-30 @2405  	lockdep_assert_held(&prepare_lock);
-864e160ae510f52 Dong Aisheng   2015-04-30  2406
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2407  	new_rate = clk_recalc(core, parent_rate);
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2408
-9113678c67916d2 James Hilliard 2026-12-28  2409  	if (core->notifier_count) {
-9113678c67916d2 James Hilliard 2026-12-28  2410  		ret = clk_notify_pre(core, new_rate);
-9113678c67916d2 James Hilliard 2026-12-28  2411  		if (ret)
-9113678c67916d2 James Hilliard 2026-12-28  2412  			return ret;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2413  	}
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2414
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2415  	hlist_for_each_entry(child, &core->children, child_node) {
-9113678c67916d2 James Hilliard 2026-12-28  2416  		ret = clk_notify_parent_change(child, new_rate);
-9113678c67916d2 James Hilliard 2026-12-28  2417  		if (ret)
-9113678c67916d2 James Hilliard 2026-12-28  2418  			return ret;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2419  	}
-b2476490ef11134 Mike Turquette 2012-03-15  2420
-9113678c67916d2 James Hilliard 2026-12-28  2421  	return 0;
-b2476490ef11134 Mike Turquette 2012-03-15  2422  }
-b2476490ef11134 Mike Turquette 2012-03-15  2423
-
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Florian
+
