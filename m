@@ -1,61 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573102;
-	b=ivpCcB6vu2pUow+v7hX3/GYyKlaBvNuGBb7G/RVFi69hiBFff3ZOHsGeRf7YdN10ZmUS
-	 lr7k9C56z2Z/cr+o9+KMTpDv9Yl2lOJzdKXWTcSpf1O7zM/p8tS1CkAWG2D1AED+nNlja
-	 Jjaxp3CiXnpZlZae9qOpmYMMhTO/k2DtH0x3Dm07f1qGEy8BcCRGOFV2AsRUX/VI5D6kZ
-	 YS87djHNYRwgffq/ISaGYJhLkiVrLUtU/YjLArkpHWnl2qEuGO6rJQXzp9Cz4O/TAeMy2
-	 8BqvyyL0IBKCpR8Wq4o0jAQz+ICSGlHxu31NrvBjKRnh960ClTaTS3BjrbLKVStv8DQ==
+	t=1798575809;
+	b=p5Fr8Jv7RsmL32dAY4Iohx3oRxwxGFcLKO7K5xVRgHhT6QPDX9DmpHV47Ryy3k4EOakF
+	 HcQ9K1O5rM+iThCFhQRhHhU4KLV25OqPuoXZ+PKpLVTZefGOUP6Le91NV+Izf8wHLA3tR
+	 GClJXSCbTMNmkGLzJylrE7aCyaHwsH3VNaFHUyRBK8bZH3WWLuuPtP/czUyObFtdNmi+d
+	 nY663oBF3xgqVyaVTZVGvifKvDxhFwbN24Tt6TQQyF97OcYk9xE9mu94evv56poowB+Gr
+	 ANfQz7dz2bdKC8mXCmm0d13W7Pkz2omMXSpirGz6N3ixUlwzj00adtOB/7L369TKufQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573102;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575809;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dWQJFPqm0Qq15WSCOgkMk3luqhjzRM2v0zmJy5k0I5U=;
-	b=haBsrPe9e28PCJyO2XYfR3tSQ0gs0bkFMZA2BPfkGTAVCmFJKTTESZKzjSVDJo14811u
-	 HNbA4SjVT+yDoDj+V3rVilpzoJK4qXL3usAivk1o2WmLczIq4yGM7utj7QSQDEU9rj4lm
-	 mTZXIechXCf5FvvATZwcoR7xORJTy1O/HB6XaJZFcmc8uroDxEZbRq1MC3vsNG2uU1Ysb
-	 qNK4+vHOCugWw8WNoWwLl9kNmuPY5/r0RXP7Xm9n7i/VJUBtTxNKjHCrwl9HrtDwHdDZN
-	 K7CGL2GENeqSjE7RFqoYg3q4AwspPj3rQ33kIbIk0uuja092g4Ago/o48flT0D1x5Xg==
+	bh=HeerUYFgHcjT+FXxA27JvG1jY99vgSOYrqxOc0lA7KA=;
+	b=yC1I2dt0onsmiFhYQCUExar4GGi7+XhWLFgMv9qbdKkP+io3x0E4ul5HBy7d9aPUvDK2
+	 wnDMlBv0T4FYnrK5ZuHW2WNo1LTKlsxXDlFD1mTByESsfmkA50noeH/rSsZXRI557YosW
+	 84yVW6O0HSucs1b6k9ZWa3PPnACMfoP6Nm4uU8L9ttwteyrny2yDXw12Q8CjpQImEXRDC
+	 NkGIF/6GSDoBlnM6WDyAL0axXSN9rIkjW87b4gJ8hCfGqbQDquJL4eCxf7suKiL3sh5cY
+	 SDjT08dl+m6CeOyVYpSvrRI+uRKoSDeqNWKc1uAklc9wNHfLi770ksPATsKfP2FwxTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZgQPYmMT;
-	arc=none smtp.remote-ip=91.218.175.201
-Received: from out-201.mta0.migadu.com (out-201.mta0.migadu.com [91.218.175.201])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hSmoQRzZ;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC122606A335
-	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 19:38:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC122606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63930606A31F
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 20:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63930606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZgQPYmMT
-X-Envelope-To: linux-clk@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5V4KU5/8hxd36/1gGDekTCrO8BhezHdSRl+ifKgExfs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798573098; v=1; x=1799177898;
- b=ZgQPYmMTEPdNmKcOpWS/pW4fYCPO0wNS7mTA9oOZKxy30bYBoXJKV7GGLNu5HpHlifhIyGY5
- OjFh11MMY3G+jA4lPUpkErHR/+qH88Dht/7Qsp0gpOiHxNSHmAFlPHrXjK5tqpdXRWdaanCSrHR
- L0nakvtwQrjKfEi5VHvLGzzg=
-X-Envelope-To: linux-clk@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id be181b340bc5c756;
-	Tue, 29 Dec 2026 19:38:18 +0000
-X-Mizu-Trace-ID: be181b340bc5c756
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 29 Dec 2026 20:38:15 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org
-CC: linux-clk@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_clk=3A_samsung=3A_Skip_root_cl?=
- =?US-ASCII?Q?ock_gating_when_no_register_is_defined?=
-In-Reply-To: <sashiko-outbox-291962@kernel.org>
-References: <20261229185652.1949184-1-luka.gejak@linux.dev> <sashiko-outbox-291962@kernel.org>
-Message-ID: <9A4A82D2-320E-4DD7-A03B-26618DD753AC@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hSmoQRzZ
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5624ef6e300so5955261cf.0
+        for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 12:23:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798575808; x=1799180608; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HeerUYFgHcjT+FXxA27JvG1jY99vgSOYrqxOc0lA7KA=;
+        b=hSmoQRzZa+r/6hKZsVi9VIKpb6pVyFCeMEUn5gWL7BXSNfvU+HnO9KXR8lFkmy0ZvU
+         jAAD3yuJ32+AhAMHZ1X8kuDXGbklft+ybWxKzqmVJUaJL8kKMndWCrnR3vF+il80ECPa
+         yAVFPEjuo1nmPwBKssY8Ea/IlMGbkOTwo+Dr4SDBH4HfoovKDJdNKM7o2KOWBEIAhQvD
+         L1RAtyqdfNyy/JC+lkloJ9TXGW+M5YpCATez9pS0lVbXU6pBdqu2yotIIlwVt4nhMEmp
+         20DxYfEyN576SPigRihTquLaLQbyfuSXOSgCWSWYaYQsKoq2YkvDM2Wx9mAYb1/jcMz2
+         9xrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798575808; x=1799180608;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HeerUYFgHcjT+FXxA27JvG1jY99vgSOYrqxOc0lA7KA=;
+        b=0OswFCufqyv31jBFbhD7++72atqQN3np2fa463OwokMmEZ/YVvTjJAiP67mhl0VG0p
+         luMkyIxZh4mby6DMdXRpi4h+JHuMAu5JHSiRcibCQAf3KOTVibG7ojLsb2TyXBpTXLXq
+         Xuu6NsRkQ+suyyT1ydYpx1nI6zKF41bWDcPaznOUqfK1x+v0NdPc2mq7sOMq/lVcGosF
+         aySEYnzJB+Z1BwKhvgZC+hnvKQt8OthcSPIk6mxoDQmIsTbvJASrMRNSH9AsptW5ban0
+         rcnfFbSxqrFN77fsvS0VTBCp8GvVrZhNQuVvfYWgmMvJvcgTtEjpwHTYfVtYlJH/vciT
+         y6zw==
+X-Forwarded-Encrypted: i=1; AL+hErFOHvadeeITFgVeSavHjjTSHdeAdiOgBttxAMEXyfi72UxDaUuSlpmwVzG7zWbwhcCE42Z01gPvpGA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjowbTD9CSCNwvq8esTYWVYnIV6VhTmEfQpxU2HqQ0+PKvHzQK
+	n1gVRjNPByCXyM5nbiJY80Jw6sZm5bRmsXwCH3bGisFUpxghgceF8gnR
+X-Gm-Gg: AZFdTZflSAfMHmEB2MZDCW2TdvbiEXBqHtkIlJKGyjfI/FhGjyFOSvEaatfqwTqlp4r
+	9BDOsHZtOgybHqVFrODWzyvvaz7On+Qo8aiNwu2RGU+Yr5pW7K58Q8qJlbuGhuObowJnmbXPFOq
+	UfinmBD7QPL2GX+T6XkQuRTpOTS+GCXsY7nBOvvAUgLOQ88bJP4n2Ypz/s0GDY69s2eAx82rRy9
+	rOdDlxz3xKD5XwNlkib2kIkkLyPUOk24Ss0CgHPVzWYUjP0Yqa4prvg4X5XzPfI/pGGdZpio4v3
+	GRabYpro7pK/dxZLw7wQgtrzt92xjkPb10Cp9u+MaGSkbAhPMjRTD5VQhkOg174yLmk0Fp9gt75
+	qAzBkGQpyHTjom/rPe+Mn+DXIEeaPuGA5yS1B9ofzWK12E8nfbNBEYBojYl1Dw/MR3Cg8SQgPya
+	O3Xsw5wMu0Rs6g4msTlbKaZcFGrD+HycjWVwyCkhxnQ3fgOq/CfuoOn1kQgrj2ZLUaNce9ccmpq
+	mO6J1v0lcMx/KiGUGYcnVr+E79cvdL2EhWfRLYVaN1SZZIqQ/XUK69OQBWLmNvY9gPUgcMvgvoG
+	Np6dD40f+lKPkzQZZU40rGn4BT1PpO+M3pUGeMKCGwJdcHVnudotjHu7Nx25lHTz/cNJbZqR8Cr
+	1w3HLkS4PncyWvgeg+ohUUNagPM6cwG/B1RM0irarEUqfc1eOhrQDaQu5KDIr
+X-Received: by 2002:a05:622a:38d:b0:560:3c6c:ee4f with SMTP id d75a77b69052e-5608f458d62mr390974771cf.17.1798575808343;
+        Tue, 29 Dec 2026 12:23:28 -0800 (PST)
+Received: from cachyos-mpg-x870e ([142.188.21.115])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:23:27 -0800 (PST)
+From: Trijal Saha <trijalsaha2012@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Marcus Ramberg <marcus@means.no>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Arjun Talekar <arjun22talekar@gmail.com>,
+	Trijal Saha <trijalsaha2012@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 00/12] Initial Google Tensor G3 and G4 support and Pixel 9 boards
+Date: Tue, 29 Dec 2026 15:19:43 -0500
+Message-ID: <20261229201955.731569-1-trijalsaha2012@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -65,43 +117,83 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On December 29, 2026 8:04:28 PM GMT+01:00, sashiko-bot@kernel.org wrote:
+This series adds the TOP, APM and MISC clocks, the PMU and the watchdogs of
+Google Tensor G3 (GS301) and G4 (GS401), and the device tree for GS401 and
+the five Pixel 9 boards. The GPIO banks and the keys also need the pin
+controller series [1]. I will send its v2 next.
 
-[ ... ]
+Patch 6 needs the clock fix [2], or CMU_TOP warns at boot. The clock driver
+and the device tree both need the header in patch 2, so please share it in
+an immutable branch if they go through separate trees.
 
->
->[Severity: Low]
->Should the Fixes tag point to the commit that introduced
->samsung_en_dyn_root_clk_gating() without a drcg_offset check rather than
->the GS101 enablement commit?
->
->Commit eaf9206bf3d6 ("clk: samsung: gs101: Enable auto_clock_gate mode
->for each gs101 CMU") only enabled automatic gating for GS101 CMUs, where
->top_cmu_info validly omits drcg_offset.  The missing zero check in
->samsung_en_dyn_root_clk_gating() came from commit 298fac4f4b96 ("clk:
->samsung: Implement automatic clock gating mode for CMUs"):
->
->  Fixes: 298fac4f4b96 ("clk: samsung: Implement automatic clock gating mode for CMUs")
->
+The CPU map in patch 11 follows the three frequency groups. Can anyone
+confirm the real cluster boundaries?
 
-I used eaf9206bf3d6 because that's the first commit where GS101 CMU_TOP
-could trigger the warning.
+Testing: booted on a Pixel 9 Pro XL with v2 of [1], with [2] and with a few
+patches for the serial port and storage. The reboot modes and both watchdogs
+probe. I did not test the expiry of each watchdog.
 
-298fac4f4b96 added the helper, but no CMU had auto_clock_gate set yet. So
-the helper always returned before the lookup.
+Based on for-next of the Samsung SoC tree.
 
-if (!ctx->auto_clock_gate)
-        return;
+[1] https://lore.kernel.org/all/20261226165841.95848-1-trijalsaha2012@gmail.com/
+[2] https://lore.kernel.org/all/20261229185652.1949184-1-luka.gejak@linux.dev/
 
-The very next commit, eaf9206bf3d6, enabled automatic gating for CMU_TOP.
+Trijal Saha (12):
+  dt-bindings: soc: samsung: exynos-pmu: Add gs301 and gs401
+  dt-bindings: clock: Add Google gs301 and gs401 clock controllers
+  dt-bindings: soc: samsung: exynos-sysreg: Add gs301 and gs401
+  dt-bindings: watchdog: samsung-wdt: Add gs301 and gs401
+  dt-bindings: arm: google: Add the Pixel 9 family
+  clk: samsung: gs301: Add CMU_TOP support
+  clk: samsung: gs301: Add CMU_APM support
+  clk: samsung: gs301: Add CMU_MISC support
+  soc: samsung: exynos-pmu: Add support for gs301 and gs401
+  watchdog: s3c2410_wdt: Add support for gs301 and gs401
+  arm64: dts: exynos: google: Add initial gs401 SoC support
+  arm64: dts: exynos: google: Add initial Pixel 9 family board support
 
-So I think it makes sense to keep the Fixes tag as is. Krzysztof if you
-want Fixes tag changed to sashiko's recommendation, would you mind changing
-it on merge?
+ .../devicetree/bindings/arm/google.yaml       |   22 +-
+ .../bindings/clock/google,gs301-clock.yaml    |  140 +
+ .../bindings/soc/samsung/exynos-pmu.yaml      |   11 +
+ .../soc/samsung/samsung,exynos-sysreg.yaml    |   11 +
+ .../bindings/watchdog/samsung-wdt.yaml        |   12 +-
+ MAINTAINERS                                   |    3 +
+ arch/arm64/boot/dts/exynos/google/Makefile    |    7 +-
+ .../boot/dts/exynos/google/gs401-caiman.dts   |   50 +
+ .../boot/dts/exynos/google/gs401-comet.dts    |   50 +
+ .../boot/dts/exynos/google/gs401-komodo.dts   |   50 +
+ .../boot/dts/exynos/google/gs401-pinctrl.dtsi |  230 ++
+ .../boot/dts/exynos/google/gs401-pinctrl.h    |   18 +
+ .../dts/exynos/google/gs401-pixel-common.dtsi |  126 +
+ .../boot/dts/exynos/google/gs401-tegu.dts     |   30 +
+ .../boot/dts/exynos/google/gs401-tokay.dts    |   40 +
+ arch/arm64/boot/dts/exynos/google/gs401.dtsi  |  544 ++++
+ drivers/clk/samsung/Makefile                  |    1 +
+ drivers/clk/samsung/clk-exynos-arm64.h        |    2 +
+ drivers/clk/samsung/clk-gs301.c               | 2794 +++++++++++++++++
+ drivers/soc/samsung/exynos-pmu.c              |   15 +-
+ drivers/soc/samsung/exynos-pmu.h              |    3 +
+ drivers/soc/samsung/gs101-pmu.c               |    5 +
+ drivers/watchdog/s3c2410_wdt.c                |   37 +-
+ include/dt-bindings/clock/google,gs301.h      |  479 +++
+ 24 files changed, 4668 insertions(+), 12 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/clock/google,gs301-clock.yaml
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-caiman.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-comet.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-komodo.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-pinctrl.dtsi
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-pinctrl.h
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-pixel-common.dtsi
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-tegu.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-tokay.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401.dtsi
+ create mode 100644 drivers/clk/samsung/clk-gs301.c
+ create mode 100644 include/dt-bindings/clock/google,gs301.h
 
-Best regards,
-Luka Gejak
+
+base-commit: ed03062e554d48f505aa231c41989e1329510a98
+-- 
+2.98.0
+
