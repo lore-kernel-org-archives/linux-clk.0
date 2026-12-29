@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544651;
-	b=n4iJxlHqhG4NVdmyNi3kY7xSLvBgQArV55ZAUs+WSZ1C/51CRlCGt+xUw0wDnv73VXU+
-	 ZbtCt4PkZrZ0UsrWTrH3Rd2IDZQxkfeJZzN64/EdOH/KuqjUtVExuZlCZvw6eWjcR8RS+
-	 o7ixwZIXdBCR12CjStAK1zDOIW+X5e3xY3yR5XFGEl4dOK2VB7HdiOe8ILuSWRpsKKcWH
-	 sVuWVxpE1vXaUHZmroZdxoL7QiKBw57r4E7FRLZS3hE7PLS0GQqaNfeNdl6pmQ0jez5vt
-	 jeo0AS/B+mLAZOhkQYetsYt4nwwVpX9g6WLUqzq+dcuvai2oXsgKhfigntdFuku2MRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544651;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wkWFZYCOfrxMoYYgpY3XL14pFNM8fpyVISk6XnVouDI=;
-	b=XrojZDBA5MJg0BE37ZqiA2F18gT+7VZw5J8PbmJCkU0r8r7DiY1Hp/4N7kL70d27KGLz
-	 3UOG9SIv+vERSYCheXgbWAnjBBvkFeCXWNeMcW2CkG56lhaumuXmLmggZ9Om5wacvoEC7
-	 v48dys+xcuIgqLpknvFp9dhKONN0P2L23EFt1zlhkzUMCKpzJEbNqVqA7fa6/hDcT4t2D
-	 XSIu7xjEedyvOP/SwWVb1aTisYWA/HXqwC0cmql1a4teB/9jRT3hOFRl6ghtm25O1gWn3
-	 sqvRjARtINtAYDPdSfOSrKP2eQat215Caz9AmH19fzmIjAlEd9YjXIHaXkEbSEdCRTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="FZIdrL/h";
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798544672;
+	b=0Je8KrdtVsD7mlsISwXt54e9QZEKDmE2k1+GrSBaKa9RsgZlm0mZmIt2PROcLKI3PcNO
+	 LYlv0BF3YSqzgslTfcUCnT75lsG9ru3jKOQ1mnrAFokWfskSK977OOjMtouXuQYpTK5pG
+	 yu2speFqI7Cr2O7x3nIGaS46jEKcwYeNfD7YC5wOA0RuSWw8BCOGrPXYR03U6s6xxIy1F
+	 1dCxmTierzg7RKzLkFw0yMXgYDvNttGwsjXT1rx6MySPtNCcA4xLlMp3w7LYpPr9szD5X
+	 k6druEPejOSexcdroTHDnqggxPO6XTv3vpDw74aRITOFEKbVCyYgirUpuf5vBnSPa/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544672;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	b=BVhqa3JY8LsPnl/L+nQAqSZUS1H3AfU3rMbu0gZ9dgP2ddERMOvrqkLERcV0Rrl7Y8OB
+	 O1RpvfDoU57dFo07MqcowKAZNPmCCQtbQ5BvuzVT/EagkpPi8/6f4t3zjiAK74ZSlmUqP
+	 fhRbikyQN+psfh7GO9YLEcUHI8qE46tU3NogcreED/tbHJPqFXx6doqCGqND5iB4SPt73
+	 bMpUMV+jNpa/I/gIB8qhI+zXa4CLeZrp8b+CwEo4TO9iCZpu+Yttj3UXp01h1R+TPa646
+	 kJNOWcjQzHfs7vQizob22s0sX2uqv3NG4YwqT2r3C/oTeXrseQWT641uVq+94/hpKgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCepaXtY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8D3606A682;
+	Tue, 29 Dec 2026 11:44:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCepaXtY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798544672;
+	b=I35EwKp6NFWQLBRPGVb2PRz1ZLURoNsE909MnPggMweg3uUaxKTdEp8dILJh1CVOERon
+	 gyjDolAFFgU7+hzD+SuCKgnAFp5j8htfkwk0Hut8TjKPthtLDOCEY21JW4JTpiabz8j38
+	 iomBuruZbyX0aszPrTkBlSsms266ghIWpnXToy7l5OI9HSsAPF8KbISV4vth1VvEhjEaj
+	 w4QO8ZiTwElvshtWlFRUL97LYymS+Yq5xl9hfN/n9TOVinttC1fRdcFBQBDUJv2yeg9PL
+	 AKgKa4lf6pupH0T7h2jX+9mSvdd00DdyUrWGS0Kl3PHbAY38vw9t0FKuh/syU3acz7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798544672;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	b=hx3gGYJsvWGsJW09jNlZynu/Vf5mNCUz6y9+rWzutcEuAICIL3t9YRI41m1lVnxNAJGm
+	 wMVmlRjuWaDTfPKUz03XiV5jLYpy527E9rzdjT94ZXf+S86nbi++FkZ9UvZi3QpmHnl+u
+	 GlU7/1wMRUZLWCQ+4mN0e4+9ZBrytqrHQknK6f6Q3c0XGLGaeRqAEVGxfakQ8j41GHP34
+	 BuufyrFbRGSvwbfNXp4r0x9vGbnmQ78zWdMaUzLGrdeuExqZE7YdZFXcdYXHICDhRCDi+
+	 uO3Qt9cA5I+T3OCNvHpN9OSuEgTuId7x+S/pt5VT0CKyiNATYbNjO4Siq/WAJN4vAHA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C518A606A69B
-	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 11:44:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C518A606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FZIdrL/h
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd84544573so40973545e9.0
-        for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 03:44:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798544649; x=1799149449; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wkWFZYCOfrxMoYYgpY3XL14pFNM8fpyVISk6XnVouDI=;
-        b=FZIdrL/hp3gRYh8f5jRpRz8gTm17aIq7t/DcksWx3Sbt+31YBKktuTsdHKSD9Jz88h
-         ToR3iT820JsfZJLLtsaAIpQiHidMQu7G1ibEXGJrKmnnIm1WWAJwELkqfSx7ZSd2RBcl
-         2fqRv4P4YDZcqz7P6+1aLuPD8o9jlUdbJV21NRKgBpj1m5Ft1X74vYsn/BmWdjo3od0N
-         vnM0EqtaTfSf/1uKuy3JT38QpV07wFhzev+P1KjTo1XytXq5wyc+y6AFKYK0JNQoTFmS
-         IQScHhWrvckPaGPdxPG3fAJvXsiJZ57Fm4Qu92EK5dGfU4XAqSrcIQWB0KpVXHzWjaBz
-         wOoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798544649; x=1799149449;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wkWFZYCOfrxMoYYgpY3XL14pFNM8fpyVISk6XnVouDI=;
-        b=ZmC6QUDvN0ubSQDJxNtk+kIHvWJx4ckQx+z1MBp1nlhcaS6gzKMjECe5I3tlNvXAL5
-         I6yQZHN5vyavzWGFJmLWRNCiMDaxpLaDCRnh40f76oCR6V5kvQ6Tul+rUrvKf/qMOJsR
-         Mti2RKWj09ug/QX4J1Oq+coxr1d900yxd4tPvJLg9gJUfrXU5hMb3CZIPL5puq/VsJAE
-         nUpaG0g+iyDb2NPdIPzsiWFBCPIT+rg5i0JK4PhVFM1fl8+XjtmPXPelPqNZhD7H46lP
-         y7xSxylvfSiARfLoloW4VqvY0NBnAaIX3kTBs3OD3Jwvii/TDauYRlDFG0tuBZ+zGUmo
-         Z0Xw==
-X-Forwarded-Encrypted: i=1; AL+hErFDBRgDdrXBE4dp6Ji/jZh6hO2/Qm3miM5WNo5gmxILYe5d6AZc3nWXF4M140Wx/7M6aoySVCxBmJc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcGa5/2AVYUMLq7QLPHnPettoCvTTPh+MNmjHWU9T/eDVhiVrz
-	36bOKPiDn1OVp2rejoaATEdkH/FaXAF1d08LwiThoxRkWZBDznDzfhQoPzdr2V8V2RE=
-X-Gm-Gg: AZFdTZdf5kniuCiqJX47IefPRdfKRlpkvycgq8eR//KCQi3Km8z90iFwVKgN1fKIuN+
-	OyUu75GDa6d/V2WkiiuZqku8CcQStuaLYiXeMly4QYs8acJmWR0CSyBFymrvnvNzfhuV4XgoyoU
-	pzOjbLuvC1GMk8cplWMWQaTF1aeu4h+05wbbAnS6IGUvfMhwLaOVUOvA1RooDuB+RKWldat32pX
-	DmVIiCU6Zqe31j4zP0vc77zy2ohsFnpPOp/LQ+kwQeymoobsxOUuXTzLw/tzRTC8sUfrCVMsvdH
-	38R/xOYIEAh6dsEbEVT73C5p73B9TYsRwuEbiR2TtegzHjUlXPMctG39yqe4D+FLTx9854nSa3I
-	miGBtDNAOD/RvcjJolmq+iHf7Zrf/QrAx2vvjR5lMA/L8cwinDSvINZjWV5z3aQg5Ytpc1GBRZP
-	wpJBsvDD/9+vrNsB0OCDAXPwxuizROLKMLXwueWBkhxkxJZADMTbcqUNXw5M3uNoz5PcZg1h5V2
-	13Aq2C6j2D7uZ52CYIfQEbHy3k6SPQKQvVZoKbM1Zto9AMa+CduviwSffOS+m3SeVLddP1mFRo5
-	04ELN5sWyFdRvd2ig7qLry4S7ksEce5qI/v6D431dm2VVndmTktpzF9PVAfxM6WZ7w3rOT02FFe
-	y8Oh02kE5uJCaohMumxevh5UxDIszIiGnNkMFTGiJGY3LNuAIzKWA7/rzpA==
-X-Received: by 2002:a05:600c:4f06:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bdcf8bed1fmr367206645e9.31.1798544648848;
-        Tue, 29 Dec 2026 03:44:08 -0800 (PST)
-Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm775495545e9.9.2026.12.29.03.44.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:44:08 -0800 (PST)
-From: Carlo Caione <ccaione@baylibre.com>
-Date: Tue, 29 Dec 2026 12:44:05 +0100
-Subject: [PATCH 2/2] clk: amlogic: axg-audio: Add S7 support
+	by smtp.kernel.org (Postfix) with ESMTPS id 575151F000DA;
+	Tue, 29 Dec 2026 11:44:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798544672;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VCepaXtYCpazfiFCd6ThqBwn99e3mUfkNBqNtOY62uNyZXtdxhNAkednJQgq1Fvzl
+	 0RnkQLncXwflLzEF5rpiQIjuSF09Rt/xmYpQVaJBWeyH0xy85/oUr2PO7Q8N2J4bwf
+	 u59c1HH9YSnqXhFeGbwyWef44PVPDtrVgzxN5BcKQbS4wzP6hMFtGaBb1JSe4qK7KK
+	 381et0IvWd862owWTj4HLf+HwzAQeTjV6KDOQv3gjvCL6CF50aYAUM97H3rC9qLpuH
+	 baj4vYwtAVxhX8Jdpd1GY8ky1OQgniVNKYWX/ARNZxCS5zEtLnQAD3Dos7m1+5/JZu
+	 SvD4uirITFHWQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A618E58627;
+	Tue, 29 Dec 2026 11:44:30 +0000 (UTC)
+From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
+Subject: [PATCH 00/12] clk: Fix unchecked divider_get_val() errors
+Date: Tue, 29 Dec 2026 19:44:24 +0800
+Message-Id: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -94,193 +85,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-s7-audio-clk-v1-2-3e46e97f5e82@baylibre.com>
-References: <20261229-s7-audio-clk-v1-0-3e46e97f5e82@baylibre.com>
-In-Reply-To: <20261229-s7-audio-clk-v1-0-3e46e97f5e82@baylibre.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Chuan Liu <chuan.liu@amlogic.com>, Jian Hu <jian.hu@amlogic.com>, 
- Jiebing Chen <jiebing.chen@amlogic.com>, linux-amlogic@lists.infradead.org, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Carlo Caione <ccaione@baylibre.com>
-X-Mailer: b4 0.16.0
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBAF0KvIrB3QoWraq0gXkvwkg2JLUkJBv
+ LvB5du8gzKSItOrOSihaNbPXtG3Ddm47AGsrpqkk7EXebLdVnZa1CFxwI/LsrGNsGtmP03GPCC
+ D6TzV4Jvg9X/n8/s8L3eQ2lVsAAAA
+X-Change-ID: 20261229-clk-divider-get-val-checks-f77884e2580f
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Biju Das <biju.das.jz@bp.renesas.com>, 
+ Zhangfei Gao <zhangfei.gao@linaro.org>, 
+ Haojian Zhuang <haojian.zhuang@linaro.org>, 
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
+ Bintian Wang <bintian.wang@huawei.com>, 
+ Michael Turquette <mturquette@linaro.org>, 
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Vladimir Zapolskiy <vz@mleia.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Archit Taneja <architt@codeaurora.org>
+Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>, 
+ sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>, 
+ Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=2412;
+ i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
+ bh=TXFVI3lDucqQCJLzygRNpFTjduk8ifh5CkFQh9Rt+5A=;
+ b=rFbpd3c7uDvaty7tXxr5vf89Khr97im1vPU4Jc5BmUm8EZRh862qM5OXkSSsUr6Fj4ze0CrRF
+ lDJzt0+SIhnBExwHk6pXxLkwtug8WNlHYxk+GKKBQYOXi8MPcGDmkLb
+X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
+ pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
+X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
+ auth_id=1994
+X-Original-From: Jian Hu <jian.hu@amlogic.com>
+Reply-To: jian.hu@amlogic.com
 
-The S7 audio clock controller is a reduced S4 one: several audio blocks
-are gone, along with their clocks. It also has no audio top clock
-selection: its gates run from the bus clock, as on AXG and G12A.
+divider_get_val() returns -EINVAL when the requested rate cannot be
+represented by the divider table or flags. Several clock drivers store
+that return value in an unsigned variable and program it into the
+divider register without checking for an error. An invalid rate then
+corrupts the divider field instead of making set_rate() fail.
 
-Add the S7 clocks so that the S7 audio devices can get their clocks.
+Fix the remaining unchecked callers in drivers/clk and in the MSM DSI
+PHY driver by storing the divider_get_val() result in a signed
+variable, returning the error before touching the register, and casting
+the value to unsigned when shifting it into the register field.
 
-Signed-off-by: Carlo Caione <ccaione@baylibre.com>
+The callers are split by driver so each fix can go through the
+corresponding subsystem maintainer.
+
+Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/meson/axg-audio.c | 134 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 134 insertions(+)
+Jian Hu (12):
+      clk: actions: Handle divider_get_val() errors
+      clk: versaclock3: Handle divider_get_val() errors
+      clk: hisilicon: clkdivider-hi6220: Handle divider_get_val() errors
+      clk: nuvoton: ma35d1-divider: Handle divider_get_val() errors
+      clk: lpc32xx: Handle divider_get_val() errors
+      clk: renesas: rzg2l: Handle divider_get_val() errors
+      clk: sophgo: cv18xx-ip: Handle divider_get_val() errors
+      clk: sophgo: sg2042-clkgen: Handle divider_get_val() errors
+      clk: sophgo: sg2044: Handle divider_get_val() errors
+      clk: sprd: Handle divider_get_val() errors
+      clk: sunxi-ng: Handle divider_get_val() errors
+      drm/msm/dsi: Handle divider_get_val() errors
 
-diff --git a/drivers/clk/meson/axg-audio.c b/drivers/clk/meson/axg-audio.c
-index ab8c05b0509e..66b465eb32ba 100644
---- a/drivers/clk/meson/axg-audio.c
-+++ b/drivers/clk/meson/axg-audio.c
-@@ -1303,6 +1303,128 @@ static struct clk_hw *s4_audio_hw_clks[] = {
- 	[AUD_CLKID_EARCRX_DMAC]		= &sm1_earcrx_dmac_clk.hw,
- };
- 
-+/*
-+ * Array of all S7 clocks provided by this provider
-+ * The input clocks of the controller will be populated at runtime
-+ */
-+static struct clk_hw *s7_audio_hw_clks[] = {
-+	[AUD_CLKID_DDR_ARB]		= &ddr_arb.hw,
-+	[AUD_CLKID_TDMIN_A]		= &tdmin_a.hw,
-+	[AUD_CLKID_TDMOUT_A]		= &tdmout_a.hw,
-+	[AUD_CLKID_TDMOUT_B]		= &tdmout_b.hw,
-+	[AUD_CLKID_TDMOUT_C]		= &tdmout_c.hw,
-+	[AUD_CLKID_FRDDR_A]		= &frddr_a.hw,
-+	[AUD_CLKID_FRDDR_B]		= &frddr_b.hw,
-+	[AUD_CLKID_FRDDR_C]		= &frddr_c.hw,
-+	[AUD_CLKID_TODDR_A]		= &toddr_a.hw,
-+	[AUD_CLKID_TODDR_B]		= &toddr_b.hw,
-+	[AUD_CLKID_SPDIFIN]		= &spdifin.hw,
-+	[AUD_CLKID_SPDIFOUT]		= &spdifout.hw,
-+	[AUD_CLKID_SPDIFOUT_B]		= &spdifout_b.hw,
-+	[AUD_CLKID_MST_A_MCLK_SEL]	= &sm1_mst_a_mclk_sel.hw,
-+	[AUD_CLKID_MST_B_MCLK_SEL]	= &sm1_mst_b_mclk_sel.hw,
-+	[AUD_CLKID_MST_C_MCLK_SEL]	= &sm1_mst_c_mclk_sel.hw,
-+	[AUD_CLKID_MST_D_MCLK_SEL]	= &sm1_mst_d_mclk_sel.hw,
-+	[AUD_CLKID_MST_E_MCLK_SEL]	= &sm1_mst_e_mclk_sel.hw,
-+	[AUD_CLKID_MST_F_MCLK_SEL]	= &sm1_mst_f_mclk_sel.hw,
-+	[AUD_CLKID_MST_A_MCLK_DIV]	= &sm1_mst_a_mclk_div.hw,
-+	[AUD_CLKID_MST_B_MCLK_DIV]	= &sm1_mst_b_mclk_div.hw,
-+	[AUD_CLKID_MST_C_MCLK_DIV]	= &sm1_mst_c_mclk_div.hw,
-+	[AUD_CLKID_MST_D_MCLK_DIV]	= &sm1_mst_d_mclk_div.hw,
-+	[AUD_CLKID_MST_E_MCLK_DIV]	= &sm1_mst_e_mclk_div.hw,
-+	[AUD_CLKID_MST_F_MCLK_DIV]	= &sm1_mst_f_mclk_div.hw,
-+	[AUD_CLKID_MST_A_MCLK]		= &sm1_mst_a_mclk.hw,
-+	[AUD_CLKID_MST_B_MCLK]		= &sm1_mst_b_mclk.hw,
-+	[AUD_CLKID_MST_C_MCLK]		= &sm1_mst_c_mclk.hw,
-+	[AUD_CLKID_MST_D_MCLK]		= &sm1_mst_d_mclk.hw,
-+	[AUD_CLKID_MST_E_MCLK]		= &sm1_mst_e_mclk.hw,
-+	[AUD_CLKID_MST_F_MCLK]		= &sm1_mst_f_mclk.hw,
-+	[AUD_CLKID_SPDIFOUT_CLK_SEL]	= &spdifout_clk_sel.hw,
-+	[AUD_CLKID_SPDIFOUT_CLK_DIV]	= &spdifout_clk_div.hw,
-+	[AUD_CLKID_SPDIFOUT_CLK]	= &spdifout_clk.hw,
-+	[AUD_CLKID_SPDIFOUT_B_CLK_SEL]	= &spdifout_b_clk_sel.hw,
-+	[AUD_CLKID_SPDIFOUT_B_CLK_DIV]	= &spdifout_b_clk_div.hw,
-+	[AUD_CLKID_SPDIFOUT_B_CLK]	= &spdifout_b_clk.hw,
-+	[AUD_CLKID_SPDIFIN_CLK_SEL]	= &spdifin_clk_sel.hw,
-+	[AUD_CLKID_SPDIFIN_CLK_DIV]	= &spdifin_clk_div.hw,
-+	[AUD_CLKID_SPDIFIN_CLK]		= &spdifin_clk.hw,
-+	[AUD_CLKID_MST_A_SCLK_PRE_EN]	= &mst_a_sclk_pre_en.hw,
-+	[AUD_CLKID_MST_B_SCLK_PRE_EN]	= &mst_b_sclk_pre_en.hw,
-+	[AUD_CLKID_MST_C_SCLK_PRE_EN]	= &mst_c_sclk_pre_en.hw,
-+	[AUD_CLKID_MST_D_SCLK_PRE_EN]	= &mst_d_sclk_pre_en.hw,
-+	[AUD_CLKID_MST_E_SCLK_PRE_EN]	= &mst_e_sclk_pre_en.hw,
-+	[AUD_CLKID_MST_F_SCLK_PRE_EN]	= &mst_f_sclk_pre_en.hw,
-+	[AUD_CLKID_MST_A_SCLK_DIV]	= &mst_a_sclk_div.hw,
-+	[AUD_CLKID_MST_B_SCLK_DIV]	= &mst_b_sclk_div.hw,
-+	[AUD_CLKID_MST_C_SCLK_DIV]	= &mst_c_sclk_div.hw,
-+	[AUD_CLKID_MST_D_SCLK_DIV]	= &mst_d_sclk_div.hw,
-+	[AUD_CLKID_MST_E_SCLK_DIV]	= &mst_e_sclk_div.hw,
-+	[AUD_CLKID_MST_F_SCLK_DIV]	= &mst_f_sclk_div.hw,
-+	[AUD_CLKID_MST_A_SCLK_POST_EN]	= &mst_a_sclk_post_en.hw,
-+	[AUD_CLKID_MST_B_SCLK_POST_EN]	= &mst_b_sclk_post_en.hw,
-+	[AUD_CLKID_MST_C_SCLK_POST_EN]	= &mst_c_sclk_post_en.hw,
-+	[AUD_CLKID_MST_D_SCLK_POST_EN]	= &mst_d_sclk_post_en.hw,
-+	[AUD_CLKID_MST_E_SCLK_POST_EN]	= &mst_e_sclk_post_en.hw,
-+	[AUD_CLKID_MST_F_SCLK_POST_EN]	= &mst_f_sclk_post_en.hw,
-+	[AUD_CLKID_MST_A_SCLK]		= &mst_a_sclk.hw,
-+	[AUD_CLKID_MST_B_SCLK]		= &mst_b_sclk.hw,
-+	[AUD_CLKID_MST_C_SCLK]		= &mst_c_sclk.hw,
-+	[AUD_CLKID_MST_D_SCLK]		= &mst_d_sclk.hw,
-+	[AUD_CLKID_MST_E_SCLK]		= &mst_e_sclk.hw,
-+	[AUD_CLKID_MST_F_SCLK]		= &mst_f_sclk.hw,
-+	[AUD_CLKID_MST_A_LRCLK_DIV]	= &mst_a_lrclk_div.hw,
-+	[AUD_CLKID_MST_B_LRCLK_DIV]	= &mst_b_lrclk_div.hw,
-+	[AUD_CLKID_MST_C_LRCLK_DIV]	= &mst_c_lrclk_div.hw,
-+	[AUD_CLKID_MST_D_LRCLK_DIV]	= &mst_d_lrclk_div.hw,
-+	[AUD_CLKID_MST_E_LRCLK_DIV]	= &mst_e_lrclk_div.hw,
-+	[AUD_CLKID_MST_F_LRCLK_DIV]	= &mst_f_lrclk_div.hw,
-+	[AUD_CLKID_MST_A_LRCLK]		= &mst_a_lrclk.hw,
-+	[AUD_CLKID_MST_B_LRCLK]		= &mst_b_lrclk.hw,
-+	[AUD_CLKID_MST_C_LRCLK]		= &mst_c_lrclk.hw,
-+	[AUD_CLKID_MST_D_LRCLK]		= &mst_d_lrclk.hw,
-+	[AUD_CLKID_MST_E_LRCLK]		= &mst_e_lrclk.hw,
-+	[AUD_CLKID_MST_F_LRCLK]		= &mst_f_lrclk.hw,
-+	[AUD_CLKID_TDMIN_A_SCLK_SEL]	= &tdmin_a_sclk_sel.hw,
-+	[AUD_CLKID_TDMIN_B_SCLK_SEL]	= &tdmin_b_sclk_sel.hw,
-+	[AUD_CLKID_TDMIN_C_SCLK_SEL]	= &tdmin_c_sclk_sel.hw,
-+	[AUD_CLKID_TDMIN_LB_SCLK_SEL]	= &tdmin_lb_sclk_sel.hw,
-+	[AUD_CLKID_TDMOUT_A_SCLK_SEL]	= &tdmout_a_sclk_sel.hw,
-+	[AUD_CLKID_TDMOUT_B_SCLK_SEL]	= &tdmout_b_sclk_sel.hw,
-+	[AUD_CLKID_TDMOUT_C_SCLK_SEL]	= &tdmout_c_sclk_sel.hw,
-+	[AUD_CLKID_TDMIN_A_SCLK_PRE_EN]	= &tdmin_a_sclk_pre_en.hw,
-+	[AUD_CLKID_TDMIN_B_SCLK_PRE_EN]	= &tdmin_b_sclk_pre_en.hw,
-+	[AUD_CLKID_TDMIN_C_SCLK_PRE_EN]	= &tdmin_c_sclk_pre_en.hw,
-+	[AUD_CLKID_TDMIN_LB_SCLK_PRE_EN] = &tdmin_lb_sclk_pre_en.hw,
-+	[AUD_CLKID_TDMOUT_A_SCLK_PRE_EN] = &tdmout_a_sclk_pre_en.hw,
-+	[AUD_CLKID_TDMOUT_B_SCLK_PRE_EN] = &tdmout_b_sclk_pre_en.hw,
-+	[AUD_CLKID_TDMOUT_C_SCLK_PRE_EN] = &tdmout_c_sclk_pre_en.hw,
-+	[AUD_CLKID_TDMIN_A_SCLK_POST_EN] = &tdmin_a_sclk_post_en.hw,
-+	[AUD_CLKID_TDMIN_B_SCLK_POST_EN] = &tdmin_b_sclk_post_en.hw,
-+	[AUD_CLKID_TDMIN_C_SCLK_POST_EN] = &tdmin_c_sclk_post_en.hw,
-+	[AUD_CLKID_TDMIN_LB_SCLK_POST_EN] = &tdmin_lb_sclk_post_en.hw,
-+	[AUD_CLKID_TDMOUT_A_SCLK_POST_EN] = &tdmout_a_sclk_post_en.hw,
-+	[AUD_CLKID_TDMOUT_B_SCLK_POST_EN] = &tdmout_b_sclk_post_en.hw,
-+	[AUD_CLKID_TDMOUT_C_SCLK_POST_EN] = &tdmout_c_sclk_post_en.hw,
-+	[AUD_CLKID_TDMIN_A_SCLK]	= &tdmin_a_sclk.hw,
-+	[AUD_CLKID_TDMIN_B_SCLK]	= &tdmin_b_sclk.hw,
-+	[AUD_CLKID_TDMIN_C_SCLK]	= &tdmin_c_sclk.hw,
-+	[AUD_CLKID_TDMIN_LB_SCLK]	= &tdmin_lb_sclk.hw,
-+	[AUD_CLKID_TDMOUT_A_SCLK]	= &g12a_tdmout_a_sclk.hw,
-+	[AUD_CLKID_TDMOUT_B_SCLK]	= &g12a_tdmout_b_sclk.hw,
-+	[AUD_CLKID_TDMOUT_C_SCLK]	= &g12a_tdmout_c_sclk.hw,
-+	[AUD_CLKID_TDMIN_A_LRCLK]	= &tdmin_a_lrclk.hw,
-+	[AUD_CLKID_TDMIN_B_LRCLK]	= &tdmin_b_lrclk.hw,
-+	[AUD_CLKID_TDMIN_C_LRCLK]	= &tdmin_c_lrclk.hw,
-+	[AUD_CLKID_TDMIN_LB_LRCLK]	= &tdmin_lb_lrclk.hw,
-+	[AUD_CLKID_TDMOUT_A_LRCLK]	= &tdmout_a_lrclk.hw,
-+	[AUD_CLKID_TDMOUT_B_LRCLK]	= &tdmout_b_lrclk.hw,
-+	[AUD_CLKID_TDMOUT_C_LRCLK]	= &tdmout_c_lrclk.hw,
-+	[AUD_CLKID_TOP]			= &axg_aud_top,
-+	[AUD_CLKID_LOCKER]		= &locker.hw,
-+	/* EN1 bit 0 is reserved in the datasheet, but it gates FRDDR D */
-+	[AUD_CLKID_FRDDR_D]		= &frddr_d.hw,
-+};
-+
- /*
-  * Array of all SM1 clocks provided by this provider
-  * The input clocks of the controller will be populated at runtime
-@@ -1572,6 +1694,15 @@ static const struct audioclk_data s4_audioclk_data = {
- 	.max_register = AUDIO_EARCRX_DMAC_CLK_CTRL,
- };
- 
-+static const struct audioclk_data s7_audioclk_data = {
-+	.hw_clks = {
-+		.hws = s7_audio_hw_clks,
-+		.num = ARRAY_SIZE(s7_audio_hw_clks),
-+	},
-+	.rst_drvname = "rst-sm1",
-+	.max_register = AUDIO_CLK_SPDIFOUT_B_CTRL,
-+};
-+
- static const struct audioclk_data sm1_audioclk_data = {
- 	.hw_clks = {
- 		.hws = sm1_audio_hw_clks,
-@@ -1591,6 +1722,9 @@ static const struct of_device_id clkc_match_table[] = {
- 	}, {
- 		.compatible = "amlogic,s4-audio-clkc",
- 		.data = &s4_audioclk_data
-+	}, {
-+		.compatible = "amlogic,s7-audio-clkc",
-+		.data = &s7_audioclk_data
- 	}, {
- 		.compatible = "amlogic,sm1-audio-clkc",
- 		.data = &sm1_audioclk_data
+ drivers/clk/actions/owl-divider.c          |  6 ++++--
+ drivers/clk/clk-versaclock3.c              |  6 ++++--
+ drivers/clk/hisilicon/clkdivider-hi6220.c  |  4 +++-
+ drivers/clk/nuvoton/clk-ma35d1-divider.c   |  4 +++-
+ drivers/clk/nxp/clk-lpc32xx.c              |  6 ++++--
+ drivers/clk/renesas/rzg2l-cpg.c            |  4 +++-
+ drivers/clk/sophgo/clk-cv18xx-ip.c         | 12 +++++++++---
+ drivers/clk/sophgo/clk-sg2042-clkgen.c     |  7 +++++--
+ drivers/clk/sophgo/clk-sg2044.c            |  4 +++-
+ drivers/clk/sprd/div.c                     |  6 ++++--
+ drivers/clk/sunxi-ng/ccu_div.c             |  6 ++++--
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c |  6 ++++--
+ 12 files changed, 50 insertions(+), 21 deletions(-)
+---
+base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
+change-id: 20261229-clk-divider-get-val-checks-f77884e2580f
 
+Best regards,
 -- 
-2.56.1
+Jian Hu <jian.hu@amlogic.com>
+
 
