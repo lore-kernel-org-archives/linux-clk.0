@@ -1,102 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565333;
-	b=CmEAE+nYZU3rnHNVaMCqO7zynv7OkQaRLs5uvng/fq08OmpS6INMvNk2PTVBinVgRLlJ
-	 IFAOfaML+j5099oq0TV6slXdFK0q0GohxvL3JIGfYvs+VbvDeVxxcyMlBmOpOwLioWQhw
-	 wQlCZpMnk4UKB360dNqUaT9NQU7uyb8Onrb2B9ORv25J/JywIj50N2XTVCWzTyp2K96U+
-	 EYUn0iPfv66zQKPPGJsjscmcZOiLQNzjrh8J4BRQwcwrt72BU5pOXBL4sAE11stPKJV/8
-	 +jra6cnnwXVKI7n6iMtNr4YwYWpNMx4pFG8QyImdZVgwSDmuiC3MDuE6c7KAM9720PQ==
+	t=1798570617;
+	b=wnGUNH5KEMT82lD5cw+BzZNJfbc+/JJ5DUPlnpKcKNdzHFARuqh+wfB8Q69Tw8c76uLk
+	 ZChKto88XHFGoykuhazR9CjLy1EiXy8DbpW9x6FHDFSWa3l7UsojFfTGOYZD9ltqgqioY
+	 ZMQKepks+QtAkKYiTwFQtFgU61zcUE88mbJLEM7aXvfActAQKB+icj3oTusMHS1LUff7B
+	 Z3YPBzIxLJLrSFKSwV9As0ElY15zu8O9xYinKKVw9sHosS49nokGGJy9arzQUQUEm2QXb
+	 ZlzEZBnXc4F9tYCYTbBPcYELwqQ9doyGpQhHUrFsBp3amWSo2tI4Q5PMfbDGgkQY1cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565333;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-	b=aMu0HZReB8HZE3UPztnKl2Iv/8GDDehxg0dIk7TEEadiKZTrVCnYePiGZje9TK7JjK+y
-	 apaguThaVaX0qD20C+rKUNirUFuEZa06yhKAZjs9f9hGiv+Z1Vc+fC0PbKPGvkg0CS5ad
-	 qkkOqp+EOIOzVKg4+QkE5W1raO9BpgX23w4pn/UY8azpbxn4Sd/5Nthp7j6tn1hYSU7Hz
-	 5zhArRqZPE7BN8VtKJA6prI815cf5DVbbzPv6PgsWYh1ZzUraKQdWVbrUVAYl9bAZmzTw
-	 0/HkH2LIR3z4pf7zX9FNxY+nVKwEPhpSlWgsCciQGUaogOQPlpdE1LkkBW+KOYVyRew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570617;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=K2XESg6lMfAGNEYTJPxBplpMlWjiMdNx6D+o+eLn1PA=;
+	b=5cDeDk2aCckAsrB8RBHclEXw35RH5G3qpqSVRwfb+hjRZzUgfA1GFZjK+PSdYl6DVxwj
+	 N2H2jwBwkqX0S2QoNNwHrNVSWsMm55azy/tgMiq4kDEHUUhauSHmsG7Kj4JsWkwY18LhR
+	 w0G9MLtgMzYEZ+VhBMh6z01HQoXeiV1HS6liVs5ZtrjSmVGbaaYW82AJEUSJh6cuzDzqP
+	 pm6kyfuyjet47srP4v36r1HMdSwPxt/NuYs7YkSNMto69WUjuMWL/vNOyCRF4qob++I7A
+	 gkEeDo2dZ66N4ajs7HoMaIqaLmTFGEEq1mqtVyjebefiotsaUHqfUWlCrgAjsuSvzbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A7JTLsXk;
-	arc=none smtp.remote-ip=209.85.161.100
-Received: from mail-oo1-f100.google.com (mail-oo1-f100.google.com [209.85.161.100])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vUlki0bU;
+	arc=none smtp.remote-ip=91.218.175.178
+Received: from out-178.mta0.migadu.com (out-178.mta0.migadu.com [91.218.175.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C2D606A685
-	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 17:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C2D606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89AE2606A68B
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 18:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89AE2606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A7JTLsXk
-Received: by mail-oo1-f100.google.com with SMTP id 006d021491bc7-71dfdc6c0a2so3942843eaf.2
-        for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 09:28:53 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565332; x=1799170132;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-        b=hWZko4L/Ojn9b3KNlk9sKkFvf0DxiEs0YA1wA0jcMfShpP7oOrIBh/jLxLR9YwhiP5
-         xxQ/Znh/MTutdjq7yhQEsfBNEUjtyzh6rNNL7MwTBVWhe8mZWUvf996eI7UYL+xq0RFW
-         XwMUJlygHiK9xf+XAMRVZi7oNwAWy6PE3xTBmTL/Ppua4uk/Y/G3xrF+7NU1tOMa6dBc
-         /PHREfZ8G+b2TMcOnZmg8TKWfArr9YqwBrwnCv2YCwUxAf/p5zbzL2Mm+DEoGV5P7EZx
-         C+/RWRKyU5uMuZM5z9ZV4vE1EDYtEQXTsftz75c++w7SwF00DvSkv+FHvvC/IaNZHjSM
-         4YhQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4UDrYE+zGVqUS8YpnZM+XTzDl0D9M8lFv+4ccg22qdlWLRbpxSCYLN04vUVQLBiBsHLDUEj8EfFU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiQoXIMQVX2U/8Ejl1NnjFi0xE7jUdD+RykSxOCSoezxA3iTp9
-	NCzLgesq4RozrzmGmynjkXo3FXzBy4lRSXF97DqYyZUrd8ReqCdcarHKIv1MNf//QaV6C8MnF33
-	dvj9czp9cFRF+7piQT4Dk0YH92HaM/hxmrNUUgvmZ/m9SItw51MnO05jtAycVnpzJBRHjf/9pTr
-	TTkTp3dgG+KXKcdH34Br+IWeGwkLpaYsmf3IdCU5gYM3SGCUntZXpHREgcPMiKD9xHhUcOIHS1P
-	GzA+5HaSrl+qFVtMBlI
-X-Gm-Gg: AZFdTZfTXYobKJT5OszxvZCvDSZaQudV13args/ThPI8g/JI/Pmf7PBLUzMrxD1H24O
-	4zsxC33W0ZsHYRONub1Ul9UheRQLxDI2UdAJNwVBWCCNbEmMXY3/aqKHlUTaGRW3Fgau9cN4wYV
-	qtIItAc/cz2RjljGO2JpiiTWBByH4qS4YMq4/jg7sgLqE3K2bziHMgdH0OGmkyytc64w+os3tQq
-	U1u47MNnFy7f5xt7ztzA3IyN+Rg92h23+BrU4br1j48bBad9bRJPtAb9a2EA3gPXgenHAKcNfaU
-	TbWpqanCvW31zGqhwyRm+GPzPzHB98BSc/gSa8Km0EA321nYsv9e+d5bBqTDEind+NHmaAbh16S
-	Qd6mL/V8y6FUkEfZXvrRdjVAkQW5CxI0gwoE8N0nFG4bGYTuCUTw8RAk1iPUvJbj9pIkNaTnrCR
-	DubmJ5I6IeJDIxPqkZuyS9OOnHWdKvL2An5L+phr/+Q3pO/rPi
-X-Received: by 2002:a05:6820:2d05:b0:71a:f0a6:e2d3 with SMTP id 006d021491bc7-73ac4e6fdbfmr18708585eaf.33.1798565332341;
-        Tue, 29 Dec 2026 09:28:52 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id 006d021491bc7-72e65e2cb33sm790711eaf.6.2026.12.29.09.28.51
-        for <linux-clk@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:28:52 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aac41160eso615245eec.1
-        for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 09:28:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798565330; x=1799170130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-        b=A7JTLsXkCdxLQy/PPYnbQuEo9osGjjF/Gp0gsKtFPQriCTMB0DQUZAdkZAubzQ2ghW
-         7lkVigBYmYhCFzCq2DCNn2XIYdfcmZ3RN90+3/th1JAKpXpqqiH6KorAenCozE1H0Eoi
-         5iNGv4lee+Y3i8zX4Kg1S0iyGsj8D2abi0FzI=
-X-Forwarded-Encrypted: i=1; AL+hErEE+OL8RbYAsIFJgbhJK7Q+nwi9VfXsPZTJh13QFUJiJuCICk6effUmHOPqpWrhqEhnVE45Sms8ZO8=@vger.kernel.org
-X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id 5a478bee46e88-38b18205e59mr36533769eec.10.1798565330004;
-        Tue, 29 Dec 2026 09:28:50 -0800 (PST)
-X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id 5a478bee46e88-38b18205e59mr36533717eec.10.1798565329192;
-        Tue, 29 Dec 2026 09:28:49 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm79046831eec.15.2026.12.29.09.28.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:28:48 -0800 (PST)
-Message-ID: <852ba3c3-29cd-42d9-a321-bfca47e19426@broadcom.com>
-Date: Tue, 29 Dec 2026 09:28:45 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vUlki0bU
+X-Envelope-To: linux-clk@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nGiO2Os+1yKYKBlGJ1+0h7H6hcnwda3L26BpKtBnB/s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798570614; v=1; x=1799175414;
+ b=vUlki0bUvr2pplCNIYHddOCgTef7EinY/uvkNqAhEVxlSMvQxNYXGE+i/s8h1jWShVWLBcRm
+ c2CClZDcQ+ufRl4lzsaD6ZgIf98G3SGj7EoJtrjRDj5aaDII985dAkFfl4EKrOvyIKptWWPS9JB
+ 6T7LYLV/f8Na39sRb5Ms62iA=
+X-Envelope-To: linux-clk@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a0a06d430898ade0;
+	Tue, 29 Dec 2026 18:56:54 +0000
+X-Mizu-Trace-ID: a0a06d430898ade0
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: [PATCH] clk: samsung: Skip root clock gating when no register is defined
+Date: Tue, 29 Dec 2026 19:56:52 +0100
+Message-ID: <20261229185652.1949184-1-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -106,82 +70,58 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7/7] ARM: dts: broadcom: bcm47622: Add PMC
-To: Ho Jie Feng <hjf3108@gmail.com>, Lee Jones <lee@kernel.org>,
- Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- William Zhang <william.zhang@broadcom.com>,
- Anand Gore <anand.gore@broadcom.com>, Kursad Oney
- <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org
-References: <20261224073316.285601-1-hjf3108@gmail.com>
- <20261224073316.285601-8-hjf3108@gmail.com>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261224073316.285601-8-hjf3108@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Transfer-Encoding: 8bit
 
+The Samsung clock code looks up the system registers for every CMU that
+uses automatic gating. GS101 CMU_TOP has no root clock gating register and
+no samsung,sysreg property, so the lookup fails and warns.
 
+Skip the lookup and the writes when the root clock gating offset is zero.
+This also skips the memory clock register, but all CMUs that have one also
+have a root clock gating register.
 
-On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
-> The BCM47622 has a PMC3 complex with the Power Management Bus.
-> 
-> Add it with its own specific data.
-> 
-> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Fixes: eaf9206bf3d6 ("clk: samsung: gs101: Enable auto_clock_gate mode for each gs101 CMU")
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+---
+ drivers/clk/samsung/clk.c | 2 +-
+ drivers/clk/samsung/clk.h | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-OK, this one will have to go through the same tree as the binding, I 
-could take patches #1 and #7, or provide a tag for this one, which ever 
-way works best.
-
-Acked-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+diff --git a/drivers/clk/samsung/clk.c b/drivers/clk/samsung/clk.c
+index a3b251fb6fcb..db7ea28e2685 100644
+--- a/drivers/clk/samsung/clk.c
++++ b/drivers/clk/samsung/clk.c
+@@ -498,7 +498,7 @@ void samsung_en_dyn_root_clk_gating(struct device_node *np,
+ 				    const struct samsung_cmu_info *cmu,
+ 				    bool cmu_has_pm)
+ {
+-	if (!ctx->auto_clock_gate)
++	if (!ctx->auto_clock_gate || !ctx->drcg_offset)
+ 		return;
+ 
+ 	ctx->sysreg = syscon_regmap_lookup_by_phandle(np, "samsung,sysreg");
+diff --git a/drivers/clk/samsung/clk.h b/drivers/clk/samsung/clk.h
+index 3b8d51e9b73c..1aff78de2dd5 100644
+--- a/drivers/clk/samsung/clk.h
++++ b/drivers/clk/samsung/clk.h
+@@ -25,7 +25,7 @@
+  * @auto_clock_gate: enable auto clk mode for all clocks in clock-provider
+  * @gate_dbg_offset: gate debug reg offset. Used for all gates in auto clk mode
+  * @option_offset: option reg offset. Enables auto mode for clock-provider
+- * @drcg_offset: dynamic root clk gate enable register offset in sysreg
++ * @drcg_offset: dynamic root clock gating register offset, or 0 if absent
+  * @memclk_offset: memclk enable register offset in sysreg
+  * @clk_data: holds clock related data like clk_hw* and number of clocks
+  */
+@@ -358,7 +358,7 @@ struct samsung_clock_reg_cache {
+  * @auto_clock_gate: enable auto clock mode for all components in CMU
+  * @gate_dbg_offset: gate debug reg offset. Used by all gates in auto clk mode
+  * @option_offset: option reg offset. Enables auto clk mode for entire CMU
+- * @drcg_offset: dynamic root clk gate enable register offset in sysreg
++ * @drcg_offset: dynamic root clock gating register offset, or 0 if absent
+  * @memclk_offset: memclk enable register offset in sysreg
+  */
+ struct samsung_cmu_info {
 -- 
-Florian
+2.56.1
 
