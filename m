@@ -1,84 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798557364;
-	b=EcYx1JUPxBfGXGHcRwVtTxu/SYvyhfFcsz5JUxej6JDkovrQwCluzEMIgwQOsyQ0bWgG
-	 hjlAc1RYrVpYWjE/Zoa7066RN2f0XVHjp2sOD2dEzuYbnbLHIgoRkI64lFT/+5fyWHSvP
-	 szO8fS/9toBhpkvmG5QnkKJj6TmHZb7/TrgVYyXIVuDgu0GZJ5FYadZGIiTYaLPhzOyDy
-	 A251mKEkF34plF0XiQNDY2gLMWjc6QpX2+IK/VKpue/rZOb/7Oa6cNUEp/UZLzttwCAGV
-	 QYRjXwSLP7nrTPmpdMJ8dqPXVyHdzB2RgSJgXK6eXMUYIFh+afhGIjAU6hbBYXm1ywA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557364;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TdcwyswGTE3dToHv3ppk3H62QUhudMz5cl1NjX0xtn0=;
-	b=mwErCjEPK3Zmq4szgJUa16C2tRTvmUYf1vu7k4pmzJCf66QRsA5l2entPeqAFuw+xRsw
-	 CC24a6R0qBddfC4nHz+RXUQUnxDQCFJW4PK9PjjSMJuhNFgvjxpg2qIaxHRKkm7p/It0I
-	 zdKAm1TKUKTNcT23Z8/QmYuaZV2CFqf5banzfT8L9cpskB85zobOCOSBkhYUK/4xn26VH
-	 ckkHYQp5AUUOVGq3x8/nD0ycQ/utlCxc4hNUku405dgkNOYzOlJjGKfdiGyhtMM6/GYLO
-	 ETsensEOY+VsD31nmhVHyTmozX4acH0hQO1VD4S3zeuVn7yidH6WF3bwOQFoizCJfgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GDdOkEUC;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798558177;
+	b=aBgiD3t0++/PGstJn9Tar3zhNokHZ5EHs6av0R7P/XwYfUqjwbXIKIyviWIFiOz7yCWT
+	 ckOAsNghe+uHP5QTkrQCTdNlb1zK5LUeYbFKDXBB4iJ+Wui6d4UlCybMQWQZY0xWkZhuo
+	 3aZVR7y8pMYdwdJUHSzNylp0ic4erQ9AFc0X8IflvFu2SACEWj/Ht+qsrvfmACgZkapx/
+	 Cd30ZeWdiVxLo1KgWfOxPbCQHg3Fo+oy2NawVwJnKMHio9B7FVFpbSDujsd8plD0EU8/7
+	 38Wi7MJN/qqPqx+XzBED9uZ/Ja4jvvO4M/Af8qFMeUXTuVNrzcoRDCYQGH78qJWU47w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798558177;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+	b=oRNSCHmJsS3CjW4VsZd4kAJjLUxdaAdfIt1AcN2z8cPWWsbBim5HlRQXuk9iELF6eIyZ
+	 Otp7UIvQV222MMTVupNrrs7Ejj54PmJTBDuzSd4SKKpx7ch/gTrEj+QwKg46ajb033CZr
+	 QziNAMJqxHnbFFnRtrp9DfF5An41hKOi8ZLZBjJTqhCDZIYzQxuEh9roUEmC15fRtiQtI
+	 NgWiY2/WAFZnOvBs+pYhCmIhbNuqtghQ7tPZ3wtshlkb+zVDBYPoQeEykKxHzImza/Sry
+	 H2VpE4/NqPcuh/HfcggjtWKwxnNy326GYM7ZzSsitWB0UJzeF1AWudZ8GMP+14skeHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i5kAFxWw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lym5beNV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E3C606A682;
-	Tue, 29 Dec 2026 15:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E3C606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F2F606A684
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 15:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F2F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GDdOkEUC
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i5kAFxWw;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lym5beNV
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBkhni012032
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 15:29:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=; b=i5kAFxWwWakL5r2T
+	FLRj92ggShA4YdvsFA+BhIjnTkDJTkmTMlv7EIGO5R0K0pMTj2ObDUg6horztBLM
+	1sDfVfavEQ3rvx+uLp1DQeJVtqSvdSc33hY3wV8Fr9oAWgglU679lcEDYRlsUI+i
+	PHPu8Kf9tVRVxbwb//dv/dY6Dx94pF+fiM/Ffa39LJF78A4QGVnHfjlrXYljZ1T/
+	CnJIHIQAc2UDk/KgXliuwZFET2fFVCPKye4+BEUS6GKYQGi10/xJn2jKWSm2x6zz
+	yhi5N+hmQ7nBZt1F4LppT6MU71Sk/gCG+/flMok8RU3x4KZWD1XlByLmID9+sJHn
+	fSzQnQ==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jutvqbrxf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 15:29:35 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so7446801a12.2
+        for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 07:29:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798558175; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D2/6+AsutESudXmc8CfhizDdYF7gKH6inImz0kVTmNBuOAd06bdrnLWTZkq2zpeM6j
+         V90H6JCQMZsAcegsD8l/zH50GQ0KO2UEvpEybYcJvvMpd+QUwQ5okUOYskeuxkq+dzx3
+         vPgFZZHqA0f3OVkAhHquNtSzkEruZ+0w6PWjSySocpK6sWFZIAVQoFqOZP4EYtforge6
+         seKBvmhdCyQz6tfOEjUpkuyRHegAfozXy7kPU/mwjSkfQqTbVrUKL5OYvkF8adL2sZDj
+         i9DfTrFZTbzgiMs/uu0mN7Nun0buKVB/LpB7lGxFkUMQakOdaQwNx1PhvAYN0fmXU6og
+         lM6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        fh=/N3E851mGo892aQ70xhgW7Ca9FByYTNfCaET+YDycLo=;
+        b=RXY714CDBYnQjbg52Yi24eTwL20OKhOu7O6QwrlliUGZufHI0ryLIaZ+zg9Yn9A/YN
+         o1q0XoJS9sXCy02CZiUMEWR4F1lkaWi4eOol+2v9hczbeBpkN9pXhopg8noCdtkMkE0N
+         0un4JOQ1KOWoUT49ovJ/D7E0eV+GCyqr21Vxy8ZtF7i8lTzV68ltvbxHWM9kusnGntBh
+         5fo1wazDvwZVJtUyqWfQq4Eg3IvoUW78qI6wFOI5KuC4LaRriP5h6f8I+0qEiUwSDaui
+         31+2p2jASU1aQUxYC+WxduKCxQB12jUM6ZA3LCws36/Bb0sE9NxzXE66uu9NfizupVM5
+         qbwQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798557364; x=1830093364;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=TdcwyswGTE3dToHv3ppk3H62QUhudMz5cl1NjX0xtn0=;
-  b=GDdOkEUCOhXty/Q0vh9fVkXW++UGxwMom5OnCQr+gwHZKRobMd86ui4/
-   dxct7SG6pl0D47ZB74UtJVxPyOZdU1mh6aYrnBGWfHCpr88dV6Ck+GPsh
-   PIPzhMd6yRfJqKvc9boXX1rVNzlgylZEo1L7if/d2GL7H575DFgC9WUD4
-   6/O011wzQyyp3sTPH6FUveVeGN9j7YutJha+2weX0MxcMS6rD9dALSjGd
-   WI/ft43R4tN+839px5T8/4Y/KsY64vzZ9tj3mL6bLHT/WyGcZjDxlAywZ
-   o/nMEhWrVhCergZ4ltFDE38eQov7FlJNPa7HCkEswh8ItgKqJezmGe0Kx
-   Q==;
-X-CSE-ConnectionGUID: zfIvEg6kRzyboJR7D/hb+g==
-X-CSE-MsgGUID: Ugg2RXCzQDSDlIhx9EFCeA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7503932"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7503932"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:16:03 -0800
-X-CSE-ConnectionGUID: xtFbE1HWQny2xvR9ufzy6Q==
-X-CSE-MsgGUID: V5V2q0CLSaKTpZqPB48QLA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20531586"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 07:16:01 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiYve-000000004FL-49n3;
-	Tue, 29 Dec 2026 15:15:58 +0000
-Date: Tue, 29 Dec 2026 16:15:06 +0100
-From: kernel test robot <lkp@intel.com>
-To: James Hilliard <james.hilliard1@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v6 25/25] clk: tests: Check rate change completion and
- runtime PM errors
-Message-ID: <20261229160758.XU0IQv9R-lkp@intel.com>
-References: <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
+        d=oss.qualcomm.com; s=google; t=1798558175; x=1799162975; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        b=Lym5beNVWcfxyoiILqfSvL48mF57VNmeytMXK4azqiosTd3QcR3niGX32t2XWNnxJD
+         KvrvHruDZTL9pjhevw9VBGUUbVHZH0HfZsxWk4GWoOpzwSq2QHmYfKaxNa0AW+doGc0h
+         y7C27XRlf1yjk6ioaDGkXnhkj6aruyHfAif+i4ScIwXvc1FnqVLvzfj/LXeyc9ZAqW14
+         KpcAFgzyFnGD2aKY9/zQ8RxuLg8XWr+ZpL1SrWmtePbkFv0zy+hNViz3eiVe+HhRPaG0
+         TFib9cmxc5lfAQ0kVFqczly0cmCbaF6ietWuBw/X8nV+0n5qpxSAayHKrGXW9C1m9BQY
+         3ung==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798558175; x=1799162975;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        b=gvsjt2f296WCRNHE+jkOZj2dPoNGTGbZL8cTEf+zphGCFQvI9MA5gAou4y+p3vNCAE
+         B1/r9iZzWZ0xXgVTSN5RKPx3JELbgoDvJY38aMTFaEPVu/6N/XoBO3NGDkPH1ljWY27D
+         3xfyVtjL0OpvI1z+NZUQ8/Umwm6dv6xYplwLMD6u9oVkvIqtEVhQEttzgaHyXXPItbBK
+         xXIdUYfwTMxO16BTRtblVcOjty+gLX2MtJ9SonkMZBzl5xQMx0OLv8QsvNAPgDMf/RMT
+         U8K9Wolo1Z/WG1ckrPxBx2J0SsjDEdwqR6r5OlkSAShCi47akLuVS4UIZQ5J78VMagmA
+         v0/g==
+X-Forwarded-Encrypted: i=1; AL+hErEAHFGVUpkaV060gur958W0ky3faz14RpwlchXWd0VbS1coanlcsHynCGCzZJ2mk6oIWceb+TYR984=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFq96ZcswS3cplpmszQDVzNaxUtNZr9EuuxeeaqZKLdYLQAee4A
+	TICwK9CtzCEJ8iUarb6dercOFsM/wKHKwso2eOWrgbhiOOoPCGggJT750pMf8eFthN6RiCS0ukD
+	xJ15WTlPAukttiwdAt7YUd09Nmbnu94LtAOgY4M995TZD551R4VHdefiqgib4PEaQSesvj2OB6c
+	ZDqXHPnZIXGTWxSJeN1au9wZuXhtGN+9ePvS6tiw==
+X-Gm-Gg: AZFdTZdrTDGl4v/pJ89YTFyjFf90t+ipFb+svPaFkNFyXPTNeIHF4uj2RxXr2AVFj4e
+	NGSfzwHuAIPvPk7Eet3pICGNAFPN0CzQJXfku8ckhDIi5T0TEIE5WlQEWO+RCzdbHySNyHf3cJj
+	n/MIF3VCfwmr8801bpCQzfG8t7RjGVVyHJso5Ek2ZP2+UQX1dDbprCVgF+/ffutbrFpYmn
+X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id adf61e73a8af0-430df6cf309mr19722701637.30.1798558175167;
+        Tue, 29 Dec 2026 07:29:35 -0800 (PST)
+X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id
+ adf61e73a8af0-430df6cf309mr19722670637.30.1798558174678; Tue, 29 Dec 2026
+ 07:29:34 -0800 (PST)
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -88,159 +127,179 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
+References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 16:29:23 +0100
+X-Gm-Features: Aa3M54rDe0m87dVc94wfgWbEWjC7qqonyp9euip9gXRghSXD63xzU3n-oC6AU7A
+Message-ID: <CAPx+jO_F2QmryCDdxO=yvgjgt8TdODFD+ABJBnmDT-57i0r=+Q@mail.gmail.com>
+Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
+To: Brian Masney <bmasney@redhat.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+        Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+        Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        Sylwester Nawrocki <s.nawrocki@samsung.com>,
+        =?UTF-8?B?QXJ0dXIgxZp3aWdvxYQ=?= <a.swigon@samsung.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Hans de Goede <johannes.goede@oss.qualcomm.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+        driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX3H9nHyeE/vnx
+ dSlFH9p7N7le1ZogU0OrJfiedd4FYFX05wR9BgHEBdbC5jxCL4UJnnhIy5cI5upbUkgGVnXX34W
+ uSihpaY8uh/tvtfbiTmLP/fHhIY8mgxoFz61RiaEC9DsXMAY/f8q+ATygSWF+QHGRv7mOnZujM8
+ tNfrkbaRNeqpq0SfukZrTkbbekORX9TfHY7H2WO4YrclQaRCFJi7MA+2CMgK1sj2HvzQTedamGn
+ rUisd49qCI3UBijIGpIDXNnz8F1mpmGl+e6OVHoruK/7D05u08RFcOVT9SN8Ofi+0IeMVt0oGPv
+ 3KS446A3t2a7duBZCozqQJzSOiIBSVSOAicBKsrBUPE3qPocbvNj8awHTszLJ7Wea2J6BEsO4Et
+ XNMmxWxo/rrCCUSpkOV+qFL8wNKj6/Nd1ickpFC1+vj7mU2c1YLCLDdp2B3zBnS/sNy+O+LVhih
+ lnsWVvRuSqmvUsxcAwA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfXwCw54ebaZjz2
+ exdvbLw2LCNEhlts33EtDyzHkUjvnqQg4bqFOsq/MROg9H6+BgCuhKMKtBtFlPO3JYwVy2lF0VP
+ hQbVKesAsRjl61x6LGNBiryyeOPN3No=
+X-Proofpoint-ORIG-GUID: 0wGK6rbA40GPUjPxQOqDZ1zlIFs6I5jk
+X-Authority-Analysis: v=2.4 cv=G6iJgNk5 c=1 sm=1 tr=0 ts=6b33d1df cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=OGjWj8McAAAA:8 a=20KFwNOVAAAA:8
+ a=4TLvZH70k8p4G6NDsnAA:9 a=QEXdDO2ut3YA:10 a=x9snwWr2DeNwDh03kgHS:22
+ a=UYjydHh6ynBBc6_pBLvz:22
+X-Proofpoint-GUID: 0wGK6rbA40GPUjPxQOqDZ1zlIFs6I5jk
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 spamscore=0 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290061
 
-Hi James,
+On Mon, Dec 7, 2026 at 2:50=E2=80=AFAM Brian Masney <bmasney@redhat.com> wr=
+ote:
+>
+> A single device node can be a provider for several kinds of resources at
+> once (clocks, interconnects, power domains, ...), but the driver core
+> only allows a single sync_state callback per device. At the 2026 Linux
+> Plumbers Conference in Prague, the discussion settled on rather than
+> having each framework install its own (mutually exclusive) callback,
+> the clk, icc and genpd subsystems all install this one shared callback.
+> Because they install the same function pointer, there is no collision,
+> and every relevant framework gets a chance to run its sync_state
+> handling once all consumers of dev have probed.
+>
+> Link: https://lpc.events/event/20/contributions/2504/
+> Signed-off-by: Brian Masney <bmasney@redhat.com>
+> ---
+>  drivers/base/core.c    | 30 ++++++++++++++++++++++++++++++
+>  include/linux/device.h |  2 ++
+>  2 files changed, 32 insertions(+)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index cbe05197d4a0..3d35becbc076 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -11,12 +11,14 @@
+>  #include <linux/acpi.h>
+>  #include <linux/blkdev.h>
+>  #include <linux/cleanup.h>
+> +#include <linux/clk.h>
+>  #include <linux/cpufreq.h>
+>  #include <linux/device.h>
+>  #include <linux/dma-map-ops.h> /* for dma_default_coherent */
+>  #include <linux/err.h>
+>  #include <linux/fwnode.h>
+>  #include <linux/init.h>
+> +#include <linux/interconnect-provider.h>
+>  #include <linux/kdev_t.h>
+>  #include <linux/kstrtox.h>
+>  #include <linux/module.h>
+> @@ -25,6 +27,7 @@
+>  #include <linux/notifier.h>
+>  #include <linux/of.h>
+>  #include <linux/of_device.h>
+> +#include <linux/pm_domain.h>
+>  #include <linux/pm_runtime.h>
+>  #include <linux/sched/mm.h>
+>  #include <linux/sched/signal.h>
+> @@ -3251,6 +3254,33 @@ void device_initialize(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(device_initialize);
+>
+> +/**
+> + * dev_shared_sync_state - shared sync_state callback for multi-resource=
+ devices
+> + * @dev: device whose consumers have all probed
+> + *
+> + * A single device node can be a provider for several kinds of resources=
+ at
+> + * once (clocks, interconnects, power domains, ...), but the driver core=
+ only
+> + * allows a single sync_state callback per device.  Rather than have eac=
+h
+> + * framework install its own (mutually exclusive) callback, the clk, icc=
+ and
+> + * genpd subsystems all install this one shared callback via
+> + * dev_set_drv_sync_state().  Because they install the same function poi=
+nter,
+> + * there is no collision, and every relevant framework gets a chance to =
+run its
+> + * sync_state handling once all consumers of @dev have probed.
+> + */
+> +void dev_shared_sync_state(struct device *dev)
+> +{
+> +#if IS_ENABLED(CONFIG_COMMON_CLK)
+> +       clk_sync_state(dev);
+> +#endif
+> +#if IS_ENABLED(CONFIG_INTERCONNECT)
+> +       icc_sync_state(dev);
+> +#endif
+> +#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
 
-kernel test robot noticed the following build errors:
+This should not be needed. We have stubs and
+CONFIG_PM_GENERIC_DOMAINS* are not tristate.
 
-[auto build test ERROR on b8fd42bc9aa0277d658e13ec485df7eabf04772e]
+> +       genpd_sync_state(dev);
+> +#endif
+> +}
+> +EXPORT_SYMBOL_GPL(dev_shared_sync_state);
+> +
+>  struct kobject *virtual_device_parent(void)
+>  {
+>         static struct kobject *virtual_dir =3D NULL;
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 429e39f647cf..6303c99763ba 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -1145,6 +1145,8 @@ static inline int dev_set_drv_sync_state(struct dev=
+ice *dev,
+>         return 0;
+>  }
+>
+> +void dev_shared_sync_state(struct device *dev);
+> +
+>  static inline void dev_set_removable(struct device *dev,
+>                                      enum device_removable removable)
+>  {
+>
+> --
+> 2.56.1
+>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/clk-tegra-do-not-stop-clock-change-completion-notifications/20261228-180108
-base:   b8fd42bc9aa0277d658e13ec485df7eabf04772e
-patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa%40gmail.com
-patch subject: [PATCH v6 25/25] clk: tests: Check rate change completion and runtime PM errors
-config: microblaze-randconfig-2001-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229160758.XU0IQv9R-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229160758.XU0IQv9R-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229160758.XU0IQv9R-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from include/kunit/device.h:16,
-                    from drivers/clk/clk_test.c:17:
-   drivers/clk/clk_test.c: In function 'clk_mux_notifier_unregister_pm_test':
->> drivers/clk/clk_test.c:3061:61: error: 'struct dev_pm_info' has no member named 'usage_count'
-    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-         |                                                             ^
-   include/kunit/test.h:840:22: note: in definition of macro 'KUNIT_BASE_BINARY_ASSERTION'
-     840 |         const typeof(left) __left = (left);                                    \
-         |                      ^~~~
-   include/kunit/test.h:1037:9: note: in expansion of macro 'KUNIT_BINARY_INT_ASSERTION'
-    1037 |         KUNIT_BINARY_INT_ASSERTION(test,                                       \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:1034:9: note: in expansion of macro 'KUNIT_EXPECT_EQ_MSG'
-    1034 |         KUNIT_EXPECT_EQ_MSG(test, left, right, NULL)
-         |         ^~~~~~~~~~~~~~~~~~~
-   drivers/clk/clk_test.c:3061:9: note: in expansion of macro 'KUNIT_EXPECT_EQ'
-    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-         |         ^~~~~~~~~~~~~~~
->> drivers/clk/clk_test.c:3061:61: error: 'struct dev_pm_info' has no member named 'usage_count'
-    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-         |                                                             ^
-   include/kunit/test.h:840:38: note: in definition of macro 'KUNIT_BASE_BINARY_ASSERTION'
-     840 |         const typeof(left) __left = (left);                                    \
-         |                                      ^~~~
-   include/kunit/test.h:1037:9: note: in expansion of macro 'KUNIT_BINARY_INT_ASSERTION'
-    1037 |         KUNIT_BINARY_INT_ASSERTION(test,                                       \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/kunit/test.h:1034:9: note: in expansion of macro 'KUNIT_EXPECT_EQ_MSG'
-    1034 |         KUNIT_EXPECT_EQ_MSG(test, left, right, NULL)
-         |         ^~~~~~~~~~~~~~~~~~~
-   drivers/clk/clk_test.c:3061:9: note: in expansion of macro 'KUNIT_EXPECT_EQ'
-    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-         |         ^~~~~~~~~~~~~~~
-
-
-vim +3061 drivers/clk/clk_test.c
-
-  2984	
-  2985	/* A failed detach must release the old parent's inherited references. */
-  2986	static void clk_mux_notifier_unregister_pm_test(struct kunit *test)
-  2987	{
-  2988		const struct clk_unregister_test_param *param = test->param_value;
-  2989		struct clk_unregister_parent *provider;
-  2990		struct clk_dummy_context *parent;
-  2991		struct clk_fixed_factor *div;
-  2992		struct clk_hw *gate;
-  2993		struct clk_mux_notifier n = {
-  2994			.nb.notifier_call = clk_mux_notifier_callback,
-  2995			.test = test,
-  2996		};
-  2997		struct device *dev, *parent_dev;
-  2998		struct clk *clk, *gate_clk, *parent_clk;
-  2999	
-  3000		if (!IS_ENABLED(CONFIG_PM)) {
-  3001			kunit_skip(test, "requires runtime PM");
-  3002			return;
-  3003		}
-  3004		provider = kunit_kzalloc(test, sizeof(*provider), GFP_KERNEL);
-  3005		KUNIT_ASSERT_NOT_NULL(test, provider);
-  3006		provider->test = test;
-  3007		parent = &provider->clock;
-  3008		parent_dev = kunit_device_register(test, "clk-removed-parent-pm");
-  3009		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent_dev);
-  3010		KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(parent_dev), 0);
-  3011		parent->rate = DUMMY_CLOCK_RATE_1;
-  3012		parent->hw.init = CLK_HW_INIT_NO_PARENT("test-removed-parent",
-  3013						    &clk_unregister_parent_ops, 0);
-  3014		KUNIT_ASSERT_EQ(test, clk_hw_register(parent_dev, &parent->hw), 0);
-  3015		KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, clk_test_unregister_hw,
-  3016							      &parent->hw), 0);
-  3017		parent_clk = clk_hw_get_clk_kunit(test, &parent->hw, NULL);
-  3018		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent_clk);
-  3019		gate = kunit_kzalloc(test, sizeof(*gate), GFP_KERNEL);
-  3020		KUNIT_ASSERT_NOT_NULL(test, gate);
-  3021		gate->init = CLK_HW_INIT_HW("test-removed-gate", &parent->hw, &empty_clk_ops, param->flags);
-  3022		KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, NULL, gate), 0);
-  3023		gate_clk = clk_hw_get_clk_kunit(test, gate, NULL);
-  3024		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gate_clk);
-  3025	
-  3026		dev = kunit_device_register(test, "clk-removed-divider-pm");
-  3027		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
-  3028		KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(dev), 0);
-  3029		div = kunit_kzalloc(test, sizeof(*div), GFP_KERNEL);
-  3030		KUNIT_ASSERT_NOT_NULL(test, div);
-  3031		div->mult = 1;
-  3032		div->div = 2;
-  3033		div->hw.init = CLK_HW_INIT_HW("test-removed-divider", gate,
-  3034					       &clk_fixed_factor_ops, 0);
-  3035		KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, dev, &div->hw), 0);
-  3036		clk = clk_hw_get_clk_kunit(test, &div->hw, NULL);
-  3037		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
-  3038		n.clk = clk;
-  3039		KUNIT_ASSERT_EQ(test, clk_notifier_register(clk, &n.nb), 0);
-  3040	
-  3041		if (param->prepared)
-  3042			KUNIT_EXPECT_EQ(test, clk_prepare(gate_clk), 0);
-  3043		if (param->enabled)
-  3044			KUNIT_EXPECT_EQ(test, clk_enable(gate_clk), 0);
-  3045		if (param->exclusive)
-  3046			KUNIT_EXPECT_EQ(test, clk_rate_exclusive_get(gate_clk), 0);
-  3047		KUNIT_EXPECT_EQ(test, clk_hw_is_prepared(&parent->hw), param->prepared);
-  3048		KUNIT_EXPECT_EQ(test, clk_hw_is_enabled(&parent->hw), param->enabled);
-  3049	
-  3050		pm_runtime_disable(dev);
-  3051		kunit_remove_action(test, clk_test_unregister_hw, &parent->hw);
-  3052		clk_hw_unregister(&parent->hw);
-  3053		pm_runtime_enable(dev);
-  3054		KUNIT_EXPECT_NULL(test, clk_hw_get_parent(gate));
-  3055		KUNIT_EXPECT_EQ(test, n.pre.count, 0);
-  3056		KUNIT_EXPECT_EQ(test, n.post.count, 1);
-  3057		KUNIT_EXPECT_EQ(test, n.guard.cookie, 0);
-  3058		KUNIT_EXPECT_FALSE(test, clk_hw_is_prepared(&parent->hw));
-  3059		KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&parent->hw));
-  3060		KUNIT_EXPECT_TRUE(test, provider->terminated);
-> 3061		KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-  3062		KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(parent_dev));
-  3063		KUNIT_EXPECT_EQ(test, clk_hw_is_prepared(gate), param->prepared);
-  3064		KUNIT_EXPECT_EQ(test, clk_hw_is_enabled(gate), param->enabled);
-  3065		if (param->exclusive)
-  3066			clk_rate_exclusive_put(gate_clk);
-  3067		if (param->enabled)
-  3068			clk_disable(gate_clk);
-  3069		if (param->prepared)
-  3070			clk_unprepare(gate_clk);
-  3071		clk_notifier_unregister(clk, &n.nb);
-  3072	}
-  3073	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Kind regards
+Uffe
