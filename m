@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506106;
-	b=rP7OXDU/7+YS3gAP4aNFd6oJI2veXduchR1DNKEJjtg57Tj441Ap/CRo0T4k2Ghz75QV
-	 umUtaBl2NGRvGxcNBmc2wIpjhRyjlYy/g0y+Yu87M3HFCAlYX3thvSlzZr7yuKmqq07RJ
-	 EYNtim/3dXVaKIog37tKHTtuT8DGQxoYW9dANRDsE1fJ/2L/fnrBj/tkzkOWvfOZleL/Y
-	 BiadTL58QVh4zjBfifqMOMxsWZNQ9ksLF8LVI1mBfbnwSilIoIw/NoevcHkh/B7bqCd/I
-	 XJIz/Vq+Od9nhvvtBWrGNHZ8fyP4uya68qTbncJH6xhQD0wilOVf/GoaQSEnwR7hbsQ==
+	t=1798506107;
+	b=iXSXeoN9gm/FLb0GaxarciBgAPVckmpUmUWfo5Cwcqz9IzpDOc8l3za1i5HDY4Pf96Ex
+	 OEM5OG7LeMUCuej8zqDah04VoY9LPdDsXNOvP6pxBBtDRc5nHgkue02YAEpyQ6eSJ3h1C
+	 Eb2HUrYvCQ+za9ia4ntdTR95+1ejxiF8V5uB1lYE7mvuWxOH+6rJ9lh3lLStj4nMZceOI
+	 9DWQl5zk6TDrdyX4nLzCzfzOupe5Y4iJDHdm5BW3L4La+SCe28CUNC/Ao2OeQXzzOuaHV
+	 9C8pQJgkMb0dBWy07ab+gzGZ9/3ZD76TBx+h45alUMuH8OC2qnUnzdW8lmBwL826b/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506107;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=tBI2XQ2ZnxBM9tGiiE9Oi0i2vrepDyX+moy4vg4UH3k=;
-	b=yhb9IVeVdchq112uDlgRiUrogGOn5u/a0JRE26N554k3BOw7hjgIz6I73euG3sedIuj3
-	 DhmL0B/fRGjesEQduFsajiPjD5rYQFkANg7JYl4vJ0nlmBFCdcmlTFw6E5JfJFBy076pU
-	 DfvOfGXZ06lWmhyu+EGEDUxffSB6pprZsw36N2RoRO2u642tbUXkza92iAE4lMWg5dIX1
-	 J++kqCCU0Se5zW5paJgwhSPN3ymLtCKxjob9MzwB9x5IDnUMJ/Y1EBgZdjqR+9i2GUtHM
-	 AsaJQJdshOyNLkNQhhhWrfpdU6mmt16PNf5holjV9pU4brKhfijZpVLckP8RAO923wg==
+	bh=AyN84GnZ998ICz3I84TxqPIwwhfx0RkdVlQrBOBxvTE=;
+	b=nZyOUYBXrNqSIRmGanDmgD4c+bSFhamAAogcI7jQN6L+qiNqzL+TsmTeGOshTDkW2lQY
+	 HHkHXuelSOPddx4G4ldrZ7II1iMfq1ZGBS+gcyxYGoSf6xNB83psd22rrswfIFqrl45CL
+	 1RyCIciz7/yw5nrvHaqPJrcwy0veLanadibu2ybiy8WdW5ZbXekrMaxbKXA31OmWAmd8l
+	 q4/ofAe4zbrpLPm3ZFzYw7zhRKAdMQOCKl47IZga28svKacEhMv/GFoXSMf5ZtqGZHY1m
+	 fxmTDIrNPtJDJxOk983GalRCRwvAU2l5YZRVrAzyc0SWgCBjAq9209lzxTMlrINitrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBF627k9;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbScHgJd;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF857606A6B0
-	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 01:01:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF857606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A16A3606A691
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 01:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A16A3606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBF627k9
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6df5e315bd1so6961634eaf.2
-        for <linux-clk@vger.kernel.org>; Mon, 28 Dec 2026 17:01:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbScHgJd
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-7255d0d41ccso2996088eaf.0
+        for <linux-clk@vger.kernel.org>; Mon, 28 Dec 2026 17:01:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506105; x=1799110905; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798506106; x=1799110906; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tBI2XQ2ZnxBM9tGiiE9Oi0i2vrepDyX+moy4vg4UH3k=;
-        b=YBF627k9YLVwA9HjALebZkUS6sqbbDE+BUMZ6qhQUt4D0wwJenS+oa8Zs6ZnIS3Jl2
-         kekHZu1eE3BJdFHjYaH3yQt6QbvCHBjNb7i34BgErk38mvWrwijnVD3R8wnRWaJ/sd/q
-         vc6QeJwu177DelGg7drQjaCYHtmf1wCth5CvD5fAda7gqBOwLJtQnI9NBB7FwK3y5DFk
-         R8apThJD769SI7J4PZloX8TG317qKMKpEjue08p4aZzf3ABYNshNtdc1Sq9GRqPoDhHH
-         Yp+K6vLoirI8GI6VjwQhoAPrUfLAbIKXqjE86SqYIjDKcx1pO/vRcfQdjBXWscurVo3u
-         lEcQ==
+        bh=AyN84GnZ998ICz3I84TxqPIwwhfx0RkdVlQrBOBxvTE=;
+        b=hbScHgJdtbYw50lbL/tyF77p9YR5tfzZ0c9w4XxNkRBAvhroePCIXfTuExhtD3g5v+
+         7ePrrfgwKA1KqPkkq4M2jPRyWsWfBkJsAd2Zj9/wLq7/Z+U+Zob+KSTcgMzVrzx1cTW9
+         0YU2chYiOfEEcaFmuIvsLgA/0AxM48d0DtL5ZLR7Bi9H8AM+KvFdkszHXk651TrKkNEq
+         0nWXaidwF+k2vPtZO/mVXM9vE/rgppETyuyyL3qIiGKFnyc963gsBu9NSfStpY22jLtZ
+         YRTQokrl2s4ESCu6C2HuZhzuNj0nGLzugfmvpvjFWh3scorFC+Bs3+ygHCGPSUHlgEfT
+         eUMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506105; x=1799110905;
+        d=1e100.net; s=20260707; t=1798506106; x=1799110906;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tBI2XQ2ZnxBM9tGiiE9Oi0i2vrepDyX+moy4vg4UH3k=;
-        b=Dtp1Zk0Izu0gEcYU3kLSy69gi/Z5/D63YZ6WXVDBp3IGtyD4aQP6Nk6a87w4e++DHn
-         brZSoKpr5uBWdicWsjdlr/jQIiLxfFJDkcMmCz3ln/6edcRCOgcgOFiVo1xQajPLESKa
-         TI+Pwoi2feOUKISn7zza6JBM0rv8zbrTnDEb8t705rlPZKubPEt6vG3N2yNKMSfvK2Eb
-         DZAsze1Fb77LALrcsr6+bMpf39xtF7laACpbDKMWnMHE7ookJfmuLPjRBMl/ahku17MT
-         jhLV9ldEBW5Z46v5NinyALCGVQLUcVfcuK3DtJuYOZ30oobkeqymnWSIqSUf9TjcD+KX
-         ONyQ==
-X-Gm-Message-State: AB4q+uGt6y8Pop9d7u3txN/UIS8MRviHU8T90lPhgNUidtEYpkL8NJQo
-	GhYdJBypxCYMsvg4Uc4qePb1PUgHRlEz5MMbK1LF8IW+kT086mRxJ16J
-X-Gm-Gg: AZFdTZcesAtM1It9aKGb4yRj1o8MX6kDLQtdVLQtRC6yTUbBDqurNnIkqE8LIypE4sa
-	HFiAwtPmlSmgthsQtGvPXYaMwJmODxRihf28eADXYhgaYvfvjjgXLH/ZGzpNSlftApO4ZEcrtl7
-	1gRoiqixo3ucEy81+7j4dP1faGJ0VVJ8/NzXHtxQjQBOhaXY6QmmLKAVv61W0VvOq3WwFnYEHHT
-	40VF2AHI8Hs0B52OokWkM1kl5Jany/rOLIYZawkHqVLsH4p2E/an7ljdeXxff4iXxakmjCW/vv/
-	9YbdWIx/1174sFdfjGCPhm/xpvTYL7oS6A4ets51s0wiRN4svphqyYrWDjSCePnLJlZBTl53yFP
-	jQ68vmarQVCWbnjCHifjnGvcQlLpMp0HSNawW3c8ex3GDrramqC4SEZ0D4i8CiEugzQq7OR5wV8
-	p7iueHphTBL5EdO9ek/MUKFJiM0JOSaRquuzOUWyMY4USoB877clPI4Pb5OPMEocu5iQvbZ/9LT
-	i2zlTm+GSoTqiuT/JsCghHIDyWorINsx0DjhR/+oqlrItFWVXsAW2n57lJm3zVOzYALCqvep0If
-	4ieZxtKI1zjSBK4xSktXCDsdj/8ry3yCT/A8O6pgctWc6dyHCMWg/FAV7Fwi4MCBp/sViI7ZGCt
-	vbo52WDdoHwPxT2zA25OvacMFGM01HB/S5NGYH6pX/rY4omv4dohpzma45E19+L/cOZXqwYbzdn
-	rIXJHiKZJ4DKcyw6xLJ1HkU/6c5OgC605qjAVuVRhRc+1SF5nMXfVqis55JRMSY6zeMtjE3wlHL
-	ktseTslQD/XLWa2iCbXFutzEg==
-X-Received: by 2002:a05:6820:198b:b0:72a:6c2f:e525 with SMTP id 006d021491bc7-73ac8a166eemr15761965eaf.80.1798506104706;
-        Mon, 28 Dec 2026 17:01:44 -0800 (PST)
+        bh=AyN84GnZ998ICz3I84TxqPIwwhfx0RkdVlQrBOBxvTE=;
+        b=EkytPg0tY0gAbMzw5epwyeR+IzjhHg/Jp7jESIZP3uPeZIZqjEnlYp8kAsyCD/rxET
+         8ZrpXn3mcJbq2l+C3qeijosTM5l0Ze4CeIQ/0hrGtEJmHi4LHiF3I2qMbGV7s9Ssn/75
+         1bpEBG16hrDlqHaNoplkgSPnyy6O+i8DnsOrjjO6Fti2+G4gEL+CN5vTmqiBiBM5dXON
+         /28lhG0Al8NKPgvokcTN4o5lvcFm4q0ZBOrFO6qBZhZMwvX1BAhZVaIpm7M8uUMPS8+D
+         j2sYWl5007hkaFqSpLnbEt1a13aYek2m3ttGS9HNbKKx2RIKP4ka9kuPPTxuBIMy6/CV
+         Bv/g==
+X-Gm-Message-State: AB4q+uE6hvRl76HbMbGCviLUnxyOxcX0Ku72ZVe24HzBQqIbZlxAwVDR
+	9rRJ1O3eG2hF+FRe6U1A7sGzM8/dhiE0Wu/g1ItHqK1KneiYVRgPB1HL
+X-Gm-Gg: AZFdTZe/qtZfxvMvTdEKXzIfwpWPFCiAU3OhKQm+dAU44HiSMauvtysCD7BEIlclBbd
+	8w32BDZPkIsoSS7c7nSBy4Bg/o2OZsBcyC32HMsscf70b7siROJ54JOc62erOEhE6JkcyfPYf36
+	JOsUF6JQu69sMVqLWqmXhsUnU5aX2/EvU42+faRyybcBEBwX6KGPwEsRtLcZzSfsivmYqMLIuau
+	r+KUYLbj2NeoCfdH8XCpu7lr7NOMPh2OMXl6Hohq9ZzvRz3xXq35lHDiMQry6MnvUizXMFrtmzf
+	upaMtIR55tAyr19bnnhgVjo+RsPIg/N5FvEQ0nxN5EafQUIQAal7Y8C7SQt5bNkMlt/RtJHol3h
+	vhszvuM1qZ1oVjsKVExs+DCFfzthcc5BuXMRcuNgvdl+5AB8Tb7Np35Jmg6jpAIhX49hXOS3tKa
+	CXC1twG8yhOCeg46EQ6Tuc+UG4jS4VxdZuSrT6ft2Q0lv9OQyddEZUXStFezOPps8VNj2R7+nuO
+	fVijDM+13hRR7vJobKjcqINgh8mUdJiqvfm3lZ09Zb6jZEZA9cBH7lpn+JmEZ/PXbsrU/vyAluN
+	c+aJZ203hoIV334O7x23g9Ba46w4isayBI3jlCIlAI/QM4GVZaJLv2jqF7HmLXZ/BVQBQH8rVmE
+	CTR0fRO6YLCqOeuAOzt/SjyS6RftjGxTt0u3itd+8lnVzfKGoxglP0ude+VugnoUT4TbQCCEQh6
+	9FXM+zlN9Ug/VjQyF0KwnkAz1RLHf/yH8qTFVo/ooTvfJ8jPB2xmVsWRSNyo4xF3S1/Xw/VMv0J
+	WSm
+X-Received: by 2002:a05:6820:55da:10b0:71d:fa62:6ed with SMTP id 006d021491bc7-73ac3c21d41mr13332286eaf.19.1798506105478;
+        Mon, 28 Dec 2026 17:01:45 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.43
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:44 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:45 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:15 -0700
-Subject: [PATCH v6 08/25] clk: tegra: Restore the power domain only after a
- prepared increase
+Date: Mon, 28 Dec 2026 18:01:16 -0700
+Subject: [PATCH v6 09/25] HSI: omap-ssi: Resume only ports quiesced for a
+ clock change
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -96,96 +96,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-8-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-9-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Prashant Gaikwad <pgaikwad@nvidia.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Ulf Hansson <ulfh@kernel.org>, 
- Dmitry Osipenko <digetx@gmail.com>, linux-tegra@vger.kernel.org
+ Sebastian Reichel <sre@kernel.org>, Pavel Machek <pavel@ucw.cz>
 X-Mailer: b4 0.17-dev
 
-If PRE was skipped or failed to raise the performance state, ABORT can
-still change it. In particular a nested abort can lower the state
-reserved for an outstanding rate increase.
+When a functional clock change is vetoed, SSI programs the transmit
+divisor for the proposed rate even though the clock kept its old rate.
+If a preceding notifier stopped PRE, SSI also enables wake IRQs it
+never disabled and takes ports out of their idle pin state.
 
-Reserve the change in PRE and track the rate covered by the power
-domain. Undo an increase only for the matching abort. If another
-notifier compensates for a faster parent, POST can report the old
-rate. Update the vote whenever the actual rate differs from the one
-covered by PRE, even if the clock did not slow down.
+Update the cached rate and port divisors on POST only. Track which
+clock change put each port into its idle state, so only its completion
+restores the pins and wake IRQ. A standalone POST still updates the
+divisors to reflect the actual rate.
 
-Continue to handle a provider-reported decrease without PRE unless
-an enclosing change owns the state.
-
-Fixes: b1bc04a2ac5b ("clk: tegra: Support runtime PM and power domain")
+Fixes: 4bcf7414528a ("HSI: omap-ssi: add clk change support")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Prashant Gaikwad <pgaikwad@nvidia.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Ulf Hansson <ulfh@kernel.org>
-Cc: Dmitry Osipenko <digetx@gmail.com>
-Cc: linux-tegra@vger.kernel.org
+Cc: Sebastian Reichel <sre@kernel.org>
+Cc: Pavel Machek <pavel@ucw.cz>
 ---
- drivers/clk/tegra/clk-device.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/hsi/controllers/omap_ssi.h      |  3 +++
+ drivers/hsi/controllers/omap_ssi_core.c | 32 ++++++++++++++++++--------------
+ 2 files changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/clk/tegra/clk-device.c b/drivers/clk/tegra/clk-device.c
-index cef0361aaedd..af218b54e0be 100644
---- a/drivers/clk/tegra/clk-device.c
-+++ b/drivers/clk/tegra/clk-device.c
-@@ -21,6 +21,8 @@
+diff --git a/drivers/hsi/controllers/omap_ssi.h b/drivers/hsi/controllers/omap_ssi.h
+index c72f74b5bb42..f851becdbf86 100644
+--- a/drivers/hsi/controllers/omap_ssi.h
++++ b/drivers/hsi/controllers/omap_ssi.h
+@@ -10,6 +10,7 @@
+ #ifndef __LINUX_HSI_OMAP_SSI_H__
+ #define __LINUX_HSI_OMAP_SSI_H__
  
- struct tegra_clk_device {
- 	struct notifier_block clk_nb;
-+	struct clk_notifier_guard clk_guard;
-+	unsigned long pstate_rate;
- 	struct device *dev;
- 	struct clk_hw *hw;
- 	struct mutex lock;
-@@ -70,17 +72,33 @@ static int tegra_clock_change_notify(struct notifier_block *nb,
- 	mutex_lock(&clk_dev->lock);
- 	switch (msg) {
- 	case PRE_RATE_CHANGE:
--		if (cnd->new_rate > cnd->old_rate)
-+		if (!clk_notifier_prepare(&clk_dev->clk_guard, cnd)) {
-+			err = -EBUSY;
-+			break;
-+		}
-+		clk_dev->pstate_rate = max(cnd->old_rate, cnd->new_rate);
-+		if (cnd->new_rate > cnd->old_rate) {
- 			err = tegra_clock_set_pd_state(clk_dev, cnd->new_rate);
-+			if (err)
-+				clk_notifier_complete(&clk_dev->clk_guard, cnd);
-+		}
- 		break;
++#include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+@@ -64,6 +65,7 @@ struct omap_ssm_ctx {
+  * @errqueue_work: Delayed Work for failed messages
+  * @irq: IRQ number
+  * @wake_irq: IRQ number for incoming wake line (-1 if none)
++ * @fck_guard: functional clock change that quiesced this port
+  * @wake_gpio: GPIO number for incoming wake line (-1 if none)
+  * @flags: flags to keep track of states
+  * @wk_refcount: Reference count for output wake line
+@@ -89,6 +91,7 @@ struct omap_ssi_port {
+ 	struct delayed_work	errqueue_work;
+ 	unsigned int		irq;
+ 	int			wake_irq;
++	struct clk_notifier_guard fck_guard;
+ 	struct gpio_desc	*wake_gpio;
+ 	bool			wktest:1; /* FIXME: HACK to be removed */
+ 	unsigned long		flags;
+diff --git a/drivers/hsi/controllers/omap_ssi_core.c b/drivers/hsi/controllers/omap_ssi_core.c
+index d0269793d262..3ec1cef2e874 100644
+--- a/drivers/hsi/controllers/omap_ssi_core.c
++++ b/drivers/hsi/controllers/omap_ssi_core.c
+@@ -278,6 +278,9 @@ static int ssi_clk_event(struct notifier_block *nb, unsigned long event,
+ 			if (!omap_port)
+ 				continue;
  
++			if (!clk_notifier_prepare(&omap_port->fck_guard, clk_data))
++				return NOTIFY_BAD;
++
+ 			/* Workaround for SWBREAK + CAwake down race in CMT */
+ 			disable_irq(omap_port->wake_irq);
+ 
+@@ -286,31 +289,32 @@ static int ssi_clk_event(struct notifier_block *nb, unsigned long event,
+ 			udelay(1); /* wait for racing frames */
+ 		}
+ 
+-		break;
++		return NOTIFY_DONE;
  	case ABORT_RATE_CHANGE:
--		err = tegra_clock_set_pd_state(clk_dev, cnd->old_rate);
-+		if (clk_notifier_complete(&clk_dev->clk_guard, cnd) &&
-+		    clk_dev->pstate_rate > cnd->old_rate)
-+			err = tegra_clock_set_pd_state(clk_dev, cnd->old_rate);
- 		break;
- 
+ 		dev_dbg(&ssi->device, "abort rate change\n");
+-		fallthrough;
++		break;
  	case POST_RATE_CHANGE:
--		if (cnd->new_rate < cnd->old_rate)
--			err = tegra_clock_set_pd_state(clk_dev, cnd->new_rate);
-+		if (clk_notifier_complete(&clk_dev->clk_guard, cnd)) {
-+			if (cnd->new_rate == clk_dev->pstate_rate)
-+				break;
-+		} else if (clk_notifier_is_prepared(&clk_dev->clk_guard, cnd) ||
-+			   cnd->new_rate >= cnd->old_rate) {
-+			break;
-+		}
-+		err = tegra_clock_set_pd_state(clk_dev, cnd->new_rate);
- 		break;
+ 		dev_dbg(&ssi->device, "post rate change (%lu -> %lu)\n",
+ 			clk_data->old_rate, clk_data->new_rate);
+ 		omap_ssi->fck_rate = DIV_ROUND_CLOSEST(clk_data->new_rate, 1000); /* kHz */
++		break;
++	default:
++		return NOTIFY_DONE;
++	}
  
- 	default:
+-		for (i = 0; i < ssi->num_ports; i++) {
+-			omap_port = omap_ssi->port[i];
+-
+-			if (!omap_port)
+-				continue;
++	for (i = 0; i < ssi->num_ports; i++) {
++		omap_port = omap_ssi->port[i];
++		if (!omap_port)
++			continue;
+ 
++		if (event == POST_RATE_CHANGE)
+ 			omap_ssi_port_update_fclk(ssi, omap_port);
+ 
+-			/* resume ssi communication */
+-			pinctrl_pm_select_default_state(omap_port->pdev);
+-			enable_irq(omap_port->wake_irq);
+-		}
++		if (!clk_notifier_complete(&omap_port->fck_guard, clk_data))
++			continue;
+ 
+-		break;
+-	default:
+-		break;
++		pinctrl_pm_select_default_state(omap_port->pdev);
++		enable_irq(omap_port->wake_irq);
+ 	}
+ 
+ 	return NOTIFY_DONE;
 
 -- 
 2.53.0
