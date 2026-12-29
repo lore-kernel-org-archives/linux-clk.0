@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559285;
-	b=3FmtTo/mmZIG5Lwgh5ZDABQMMDjI2lLk11/eC0ebK71Ra9eTsSQi+OX2bSc3WmdgYFYV
-	 d4/NA5KsCcEyURvKKghACQp0LnTfX3McxEKW4VGvnV5dkXolYKuDjV8X7UAdeW5W6iLnX
-	 a4Vc4j+P4S1OTtVAmJvsYjm22jtgL6CKUwLzcb4Y14isC7oYcx47oIaMLoUb5AJcqcx3Q
-	 tQMhR2MVV4G8+n7FrpPpZSaNpXKA1T0DpB99y0D/TKrgSBiE4TVziF4t2/2u6+hPJs8yj
-	 6LdN194FWHSMThfPwuWdEwrfWfuBb3mIdn+SskkM7HrGHdhcpwMenbQMP96tBOw0hwQ==
+	t=1798561604;
+	b=GblcTpzZ4tMNK7FzjIhQM2wDIfeAAcIyT0eGU0mnD+wSlK3uRXIX9WuviRyGXKMFpjTY
+	 S7GzxMT4YkYRAWb0+bEKQQ0CxeTILkanbTFM69GAZrnS1YrEQIQ1/neDNiVKM/HLbzFFL
+	 7kJzYIw93DeMzaJ8FaJ3OnzN8D/Yri1SAH6smv5WzEtWdPI4Ku/4AZAD136sj9WIHu1A+
+	 wWuUF/Bx+mwipRc+jlUrpblDZ7Gv3Jjl7zZzl42dQBIcbgOPhBGIkmVQj099c9Y929rWe
+	 A3iMJleEj45w5xZ5ngsYvgOKOiwEepgneXMjli3DJ0ucDDdylnNC7l0bpv/3W3/7HFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561604;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+/vPp5I45YpuNptegZystDYxiOysUPx5puIAYMpigAk=;
-	b=3aYygXEFF3xoLQiMYqWyJf0Ked4HARt19quqIrCYBqANmw2h6Swo80Sjh7IESVcKULBF
-	 IUqcojjSf/MevdiKYy7TwhnPCcvEzDT8wTuF6D0NNn+RPhhp1MsrEskHJSy2eIDWYuSbg
-	 i/WX5FUN8r/8RnsfN1eEWQnkZAR52NU9yGjdQE1WWzQKeQA2XkJy2Po3VPq4f8K1JR4bZ
-	 hRtYDgilk+B3Ih8Xj8uqKW6GxPC5ZhUMKYgDthQ3PsfM7xpm9AIovGMItI991mmlQKU+0
-	 6DtJYMTc2OswDsq6sm8fWfM9fysngGvqV8IeMhMkl+otfKArP3BtF8Ex3VFlws3joKQ==
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=djmIonR4DAaS9f1ypUhAmO3aGhHeOpNpbHzLRCnT3ms=;
+	b=uH5Q1joAWuvi6rWRFTQbfaAxaVM5BrqnH1W9RJvyEJ3TSI/KDtabh1x41KztrrBfKYkU
+	 hTGUnNFh2xJqf/sCsPSsKCWI65k8ZDL7P81eV3GgFS2/oDQlF6LOuuIG5KMTcaFtwORpD
+	 tBN0kJsnxT6Vo65HWAfyQE05U/Qx0tUSXeevjxdqOeSqXfApmTcfLJDqJd6XiB/Ur4X9Q
+	 Eeqz5K3pSE7Jf2v97P91ZymEtrsmq11onCeV/k8cwRU4vMd0x241XwMb9HN8DtWEyhYev
+	 +9Jhyx60OAOod5oeOGGaN+FRaYW55CxPKXo0SKQi3YKPvAVZ0wlmqsg0jYm68PN/yNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EUzUe8Ad;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=UpHl7Epe;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EA2606A31F;
-	Tue, 29 Dec 2026 15:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9EA2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480E6606A335;
+	Tue, 29 Dec 2026 16:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480E6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EUzUe8Ad
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=UpHl7Epe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798559285; x=1830095285;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+/vPp5I45YpuNptegZystDYxiOysUPx5puIAYMpigAk=;
-  b=EUzUe8Ad1BVhBWXRkd89IykeS/TDpfdxmh5P12B9oDnkgtPff+nXzgB1
-   w25bjy8lirgBtG+ppqoY2IE4ekDhiOAvaCtjQFWXOzPfSqweUAGdRz8ra
-   eqIUmOdziFMPqenXnoN4ZodTLr0La94ZjymdTTPYT+9ywLrR0BiCxaXpU
-   N2BsxdoK03hz7EReQ+Oelq22/XCAC9BVGn/oPCtpY7ys14Vf/j+fpdHbf
-   FD/wWL+C4/FOyklcSH26DK2EUqkr4DiYNzVUPOdawcy1/FPrjjqMCDHmd
-   pG8K81b+IpS32phcq4clNkpw/MGFWPZ/NbvfDvyzXHnMLwHexdeBtr91X
-   A==;
-X-CSE-ConnectionGUID: SA6AOChbQGukuX89txBETA==
-X-CSE-MsgGUID: l0JbylufTe6ZYVv3EWPb1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7400531"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7400531"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:48:05 -0800
-X-CSE-ConnectionGUID: zP52iopASPmH0nuk0/xT3A==
-X-CSE-MsgGUID: UBtpaoAKQYGejA7v0sa17w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20402013"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 29 Dec 2026 07:48:02 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiZQd-000000004GH-3RR6;
-	Tue, 29 Dec 2026 15:47:59 +0000
-Date: Tue, 29 Dec 2026 16:47:01 +0100
-From: kernel test robot <lkp@intel.com>
-To: James Hilliard <james.hilliard1@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v6 25/25] clk: tests: Check rate change completion and
- runtime PM errors
-Message-ID: <20261229164022.N3wR17TA-lkp@intel.com>
-References: <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=djmIonR4DAaS9f1ypUhAmO3aGhHeOpNpbHzLRCnT3ms=;
+  b=UpHl7EpeZThsBeJhZ2CIFL5F/kxxhXLAzCmbwhc5qGC8h/vhDI2XJYkJ
+   BwSKi2vtTzeQoM9ewhYMQk//hlBlClSKcCzOXG3nQMhlksd8AB2ld49LI
+   ckeveISTXGWS/A/ByN5uchAEwB3i/XAA6cpveBd+jKmGrT3Wd1Z8NOAvc
+   k=;
+X-CSE-ConnectionGUID: QF67/6QHSlOSdQ9t3P1WuQ==
+X-CSE-MsgGUID: JcfbIi7eQ1yTpOnqmWUfAw==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,134,1794870000"; 
+   d="scan'208";a="312194758"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:26:40 +0100
+Date: Tue, 29 Dec 2026 17:26:39 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Jerome Brunet <jbrunet+clk@baylibre.com>, 
+    Brian Masney <bmasney+clk@redhat.com>, Stephen Boyd <sboyd@kernel.org>, 
+    James Hilliard <james.hilliard1@gmail.com>
+cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+    Marek Szyprowski <m.szyprowski@samsung.com>, 
+    Thomas Gleixner <tglx@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+    Russell King <linux@armlinux.org.uk>, oe-kbuild-all@lists.linux.dev
+Subject: Re: [PATCH v6 20/25] clk: Finish pending notifications when a rate
+ change skips POST (fwd)
+Message-ID: <8460b5df-8670-f6c-b5f9-da5cefd1ea2c@inria.fr>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -88,156 +68,103 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+
+Using __must_hold allows clang to check the callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 17:07:40 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: Re: [PATCH v6 20/25] clk: Finish pending notifications when a rate
+    change skips POST
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-20-711ca1c55cfa@gmail.com>
+References: <20261228-submit-clk-parent-abort-v1-v6-20-711ca1c55cfa@gmail.com>
+TO: James Hilliard <james.hilliard1@gmail.com>
+TO: Stephen Boyd <sboyd@kernel.org>
+TO: Brian Masney <bmasney+clk@redhat.com>
+TO: Jerome Brunet <jbrunet+clk@baylibre.com>
+CC: linux-clk@vger.kernel.org
+CC: linux-kernel@vger.kernel.org
+CC: James Hilliard <james.hilliard1@gmail.com>
+CC: Marek Szyprowski <m.szyprowski@samsung.com>
+CC: Thomas Gleixner <tglx@kernel.org>
+CC: Arnd Bergmann <arnd@arndb.de>
+CC: Russell King <linux@armlinux.org.uk>
 
 Hi James,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on b8fd42bc9aa0277d658e13ec485df7eabf04772e]
+[auto build test WARNING on b8fd42bc9aa0277d658e13ec485df7eabf04772e]
 
 url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/clk-tegra-do-not-stop-clock-change-completion-notifications/20261228-180108
 base:   b8fd42bc9aa0277d658e13ec485df7eabf04772e
-patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa%40gmail.com
-patch subject: [PATCH v6 25/25] clk: tests: Check rate change completion and runtime PM errors
-config: s390-randconfig-2007-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229164022.N3wR17TA-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229164022.N3wR17TA-lkp@intel.com/reproduce)
+patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-20-711ca1c55cfa%40gmail.com
+patch subject: [PATCH v6 20/25] clk: Finish pending notifications when a rate change skips POST
+:::::: branch date: 15 hours ago
+:::::: commit date: 15 hours ago
+config: m68k-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229170255.gNL6Vsfz-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 8.5.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229164022.N3wR17TA-lkp@intel.com/
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229170255.gNL6Vsfz-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+cocci warnings: (new ones prefixed by >>)
+   drivers/clk/clk.c:1265:1-20: clk_core_disable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
+   drivers/clk/clk.c:1324:1-20: clk_core_enable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
+   drivers/clk/clk.c:851:1-20: clk_core_get_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:885:1-20: clk_core_check_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:971:1-20: clk_core_rate_unprotect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:990:1-20: clk_core_rate_nuke_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1046:1-20: clk_core_rate_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1059:1-20: clk_core_rate_restore_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1124:1-20: clk_core_unprepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1186:1-20: clk_core_prepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1531:1-20: clk_unprepare_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1557:1-20: clk_disable_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1645:1-20: clk_core_determine_round_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1766:1-20: clk_core_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1918:1-20: clk_notifier_begin_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:1935:1-20: clk_notifier_is_prepared() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
+>> drivers/clk/clk.c:1949:1-20: clk_notifier_prepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
+   drivers/clk/clk.c:1961:1-20: clk_notifier_complete() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
+   drivers/clk/clk.c:2091:1-20: __clk_recalc_accuracies() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:2170:1-20: __clk_recalc_rates() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:2425:1-20: clk_notify_parent_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:2790:1-20: clk_core_req_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:2973:1-20: clk_set_rate_range_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3218:1-20: clk_core_set_parent_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3332:1-20: clk_core_set_phase_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3405:1-20: clk_core_get_phase() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:3496:1-20: clk_core_set_duty_cycle_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:4466:1-20: clk_core_unlink_consumer() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
+   drivers/clk/clk.c:4898:1-20: clk_core_evict_parent_cache() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
 
->> drivers/clk/clk_test.c:3061:55: error: no member named 'usage_count' in 'struct dev_pm_info'
-    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-         |                                            ~~~~~~~~~~~~~~~~~ ^
-   include/kunit/test.h:1034:28: note: expanded from macro 'KUNIT_EXPECT_EQ'
-    1034 |         KUNIT_EXPECT_EQ_MSG(test, left, right, NULL)
-         |                                   ^~~~
-   include/kunit/test.h:1039:8: note: expanded from macro 'KUNIT_EXPECT_EQ_MSG'
-    1039 |                                    left, ==, right,                            \
-         |                                    ^~~~
-   include/kunit/test.h:874:9: note: expanded from macro 'KUNIT_BINARY_INT_ASSERTION'
-     874 |                                     left, op, right,                           \
-         |                                     ^~~~
-   include/kunit/test.h:840:15: note: expanded from macro 'KUNIT_BASE_BINARY_ASSERTION'
-     840 |         const typeof(left) __left = (left);                                    \
-         |                      ^~~~
->> drivers/clk/clk_test.c:3061:55: error: no member named 'usage_count' in 'struct dev_pm_info'
-    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-         |                                            ~~~~~~~~~~~~~~~~~ ^
-   include/kunit/test.h:1034:28: note: expanded from macro 'KUNIT_EXPECT_EQ'
-    1034 |         KUNIT_EXPECT_EQ_MSG(test, left, right, NULL)
-         |                                   ^~~~
-   include/kunit/test.h:1039:8: note: expanded from macro 'KUNIT_EXPECT_EQ_MSG'
-    1039 |                                    left, ==, right,                            \
-         |                                    ^~~~
-   include/kunit/test.h:874:9: note: expanded from macro 'KUNIT_BINARY_INT_ASSERTION'
-     874 |                                     left, op, right,                           \
-         |                                     ^~~~
-   include/kunit/test.h:840:31: note: expanded from macro 'KUNIT_BASE_BINARY_ASSERTION'
-     840 |         const typeof(left) __left = (left);                                    \
-         |                                      ^~~~
-   2 errors generated.
+vim +1949 drivers/clk/clk.c
 
-
-vim +3061 drivers/clk/clk_test.c
-
-  2984	
-  2985	/* A failed detach must release the old parent's inherited references. */
-  2986	static void clk_mux_notifier_unregister_pm_test(struct kunit *test)
-  2987	{
-  2988		const struct clk_unregister_test_param *param = test->param_value;
-  2989		struct clk_unregister_parent *provider;
-  2990		struct clk_dummy_context *parent;
-  2991		struct clk_fixed_factor *div;
-  2992		struct clk_hw *gate;
-  2993		struct clk_mux_notifier n = {
-  2994			.nb.notifier_call = clk_mux_notifier_callback,
-  2995			.test = test,
-  2996		};
-  2997		struct device *dev, *parent_dev;
-  2998		struct clk *clk, *gate_clk, *parent_clk;
-  2999	
-  3000		if (!IS_ENABLED(CONFIG_PM)) {
-  3001			kunit_skip(test, "requires runtime PM");
-  3002			return;
-  3003		}
-  3004		provider = kunit_kzalloc(test, sizeof(*provider), GFP_KERNEL);
-  3005		KUNIT_ASSERT_NOT_NULL(test, provider);
-  3006		provider->test = test;
-  3007		parent = &provider->clock;
-  3008		parent_dev = kunit_device_register(test, "clk-removed-parent-pm");
-  3009		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent_dev);
-  3010		KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(parent_dev), 0);
-  3011		parent->rate = DUMMY_CLOCK_RATE_1;
-  3012		parent->hw.init = CLK_HW_INIT_NO_PARENT("test-removed-parent",
-  3013						    &clk_unregister_parent_ops, 0);
-  3014		KUNIT_ASSERT_EQ(test, clk_hw_register(parent_dev, &parent->hw), 0);
-  3015		KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, clk_test_unregister_hw,
-  3016							      &parent->hw), 0);
-  3017		parent_clk = clk_hw_get_clk_kunit(test, &parent->hw, NULL);
-  3018		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent_clk);
-  3019		gate = kunit_kzalloc(test, sizeof(*gate), GFP_KERNEL);
-  3020		KUNIT_ASSERT_NOT_NULL(test, gate);
-  3021		gate->init = CLK_HW_INIT_HW("test-removed-gate", &parent->hw, &empty_clk_ops, param->flags);
-  3022		KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, NULL, gate), 0);
-  3023		gate_clk = clk_hw_get_clk_kunit(test, gate, NULL);
-  3024		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gate_clk);
-  3025	
-  3026		dev = kunit_device_register(test, "clk-removed-divider-pm");
-  3027		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
-  3028		KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(dev), 0);
-  3029		div = kunit_kzalloc(test, sizeof(*div), GFP_KERNEL);
-  3030		KUNIT_ASSERT_NOT_NULL(test, div);
-  3031		div->mult = 1;
-  3032		div->div = 2;
-  3033		div->hw.init = CLK_HW_INIT_HW("test-removed-divider", gate,
-  3034					       &clk_fixed_factor_ops, 0);
-  3035		KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, dev, &div->hw), 0);
-  3036		clk = clk_hw_get_clk_kunit(test, &div->hw, NULL);
-  3037		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
-  3038		n.clk = clk;
-  3039		KUNIT_ASSERT_EQ(test, clk_notifier_register(clk, &n.nb), 0);
-  3040	
-  3041		if (param->prepared)
-  3042			KUNIT_EXPECT_EQ(test, clk_prepare(gate_clk), 0);
-  3043		if (param->enabled)
-  3044			KUNIT_EXPECT_EQ(test, clk_enable(gate_clk), 0);
-  3045		if (param->exclusive)
-  3046			KUNIT_EXPECT_EQ(test, clk_rate_exclusive_get(gate_clk), 0);
-  3047		KUNIT_EXPECT_EQ(test, clk_hw_is_prepared(&parent->hw), param->prepared);
-  3048		KUNIT_EXPECT_EQ(test, clk_hw_is_enabled(&parent->hw), param->enabled);
-  3049	
-  3050		pm_runtime_disable(dev);
-  3051		kunit_remove_action(test, clk_test_unregister_hw, &parent->hw);
-  3052		clk_hw_unregister(&parent->hw);
-  3053		pm_runtime_enable(dev);
-  3054		KUNIT_EXPECT_NULL(test, clk_hw_get_parent(gate));
-  3055		KUNIT_EXPECT_EQ(test, n.pre.count, 0);
-  3056		KUNIT_EXPECT_EQ(test, n.post.count, 1);
-  3057		KUNIT_EXPECT_EQ(test, n.guard.cookie, 0);
-  3058		KUNIT_EXPECT_FALSE(test, clk_hw_is_prepared(&parent->hw));
-  3059		KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&parent->hw));
-  3060		KUNIT_EXPECT_TRUE(test, provider->terminated);
-> 3061		KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-  3062		KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(parent_dev));
-  3063		KUNIT_EXPECT_EQ(test, clk_hw_is_prepared(gate), param->prepared);
-  3064		KUNIT_EXPECT_EQ(test, clk_hw_is_enabled(gate), param->enabled);
-  3065		if (param->exclusive)
-  3066			clk_rate_exclusive_put(gate_clk);
-  3067		if (param->enabled)
-  3068			clk_disable(gate_clk);
-  3069		if (param->prepared)
-  3070			clk_unprepare(gate_clk);
-  3071		clk_notifier_unregister(clk, &n.nb);
-  3072	}
-  3073	
+2f16685cfdd6383 James Hilliard 2026-12-28  1945
+2f16685cfdd6383 James Hilliard 2026-12-28  1946  bool clk_notifier_prepare(struct clk_notifier_guard *guard,
+2f16685cfdd6383 James Hilliard 2026-12-28  1947  			  const struct clk_notifier_data *data)
+2f16685cfdd6383 James Hilliard 2026-12-28  1948  {
+81dedfd782fb2fe James Hilliard 2026-12-28 @1949  	lockdep_assert_held(&prepare_lock);
+81dedfd782fb2fe James Hilliard 2026-12-28  1950  	if (!data->context || guard->cookie)
+2f16685cfdd6383 James Hilliard 2026-12-28  1951  		return false;
+2f16685cfdd6383 James Hilliard 2026-12-28  1952
+2f16685cfdd6383 James Hilliard 2026-12-28  1953  	guard->cookie = data->context->cookie;
+2f16685cfdd6383 James Hilliard 2026-12-28  1954  	return true;
+2f16685cfdd6383 James Hilliard 2026-12-28  1955  }
+2f16685cfdd6383 James Hilliard 2026-12-28  1956  EXPORT_SYMBOL_GPL(clk_notifier_prepare);
+2f16685cfdd6383 James Hilliard 2026-12-28  1957
 
 -- 
 0-DAY CI Kernel Test Service
