@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507406;
-	b=UBA/ueEuTxumZFwQBDez6JtR9+J/AxK1kzHUWYzknGwOsE0H7OC7GTiIBKtM8PBU2+qH
-	 kv/V0nS56axgt5nOaf1KTpoX1jrmSeyWFWEjR6UmjR5rRupNuN9yC0m4l2esCcaJSuU+4
-	 Yzs4xrwy9iAIcn4yWuXzG75Os6DzkT0Gj9tTAr74wvJ0crSj8bo/dYAdynIiXljw1N3+k
-	 DU7x18O/r/t/0cksDgCxadIU1IDTlXIG9596T907qKINtrRpZblmwokuGK+jVSAgJgEAc
-	 LKtTlFgh5Jeu/QShcU73biI9FRFi1J2hqkGcSe1a8d4Oxj7sAU8G1ij/eREbBTHExcw==
+	t=1798507736;
+	b=ESqtJTLHEteIjJAdOJyh/2mnc2yLeBIv5NsCXm2y94Xqa+4NP1kfVXGebc7S4MIAhjhs
+	 W6MwL4NjAAWTjcuAD2QbO4bY7jVhvpuHFDkMUwDTdgBnNYsQG+TxDORiabTtYiFvTlHDI
+	 OgtOJbvn5IqDMoGeTYLPw3AMNY9ddOVTFlv1PtSUvsrSmk1kFQzoF5k1B+0VVaDemyv7i
+	 K9Lwr/SDABgUTHeqK7MHjSzTOWuN1wR5nsBjfIYq+PLyTgK/xiHZL/OuwW3v+QiBp5h0x
+	 Y3JKXlReTJUISChEx1Ezg+V6zfcjvZtBBiF2OGex3dTGsXZdaWzlxqJwbB/zmErpo5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507736;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=30UPjRKb1aewpNt8LnOYjCV8VcMybJpUypYzr3CEWk8=;
-	b=msbGs9RsoGiLO5MJFzQhAdMory9Q0JkbLYFkhYbcZ+o7/x65bJwINp0iX4pvkoLCDrF+
-	 +F54OI+H0wGkm2AEDbiuHhPEv1NmYLTjPioG3dsYmQLWZYriMtGGnKiqcNB86P2KCzNA5
-	 aFdT3r8bk23Cye3Bpx0ChbjR47ZF6XiMq8gsdAV4aNzUGyMGu6tJFo0F1Pk8Nol/7vAvC
-	 ClWYIJN61N4ElRO88aNxJYxKPvhUpuqyhWglyGkvmOCgeDNUjdiuTZhXL5JCFnPJdvVCt
-	 zCod+JhyO7OpJy/NQLC3EiKwhG4DDbECPgHhMjyQjy21B8E5hNe6wqAJ1KV7bmjokKQ==
+	bh=kdB1mE4W2KPxLAtESEu8uhIbrFD0nPwd8VIMfZQI2DM=;
+	b=MJRcYNASD9cjEbr6W6XLqvpRp7yEHbRcjrA/xUjMRCHQxNl0UJUbHEktTM+K5GgcYIpk
+	 LbOK7vDa5fv6Z1gao5iIP5rnkx7GMtt7YFDTr5JcFDsnc3PjXMovxkxKfeG3dh58EnY06
+	 NEtL4WTVRmee5YPWpO+hY6++izxnJcJgaLhqZL/5UFwi1GZPz9GmuUv7so5kpgZVJ1/7C
+	 L+Gkcc0L4nuIeQIP2taCNDMx2wEpjKJdLCPn3K4L+WyXlLpRG1bWjmA7RP3sj5iLwz5Lw
+	 pKbcdAOR30QRz/1/jGV2Zi+bpBj5n1csnOHgbdEvYTWWCgaLqXoezR9i/mxPF9yVViw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFTiqko6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1wMvRIA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C9B0606A31F
-	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 01:23:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8BE606A31F
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 01:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFTiqko6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48111F000DA;
-	Tue, 29 Dec 2026 01:23:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1wMvRIA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108CC1F000DA;
+	Tue, 29 Dec 2026 01:28:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507405;
-	bh=30UPjRKb1aewpNt8LnOYjCV8VcMybJpUypYzr3CEWk8=;
+	s=k20260515; t=1798507736;
+	bh=kdB1mE4W2KPxLAtESEu8uhIbrFD0nPwd8VIMfZQI2DM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nFTiqko6TcpDRiqAv/dSflys849oQ+gBy/GWWdZBsddHeKHLLO6SImaawJ29yWAzG
-	 +92gIu6/q9aG5hVR+dA67RtOnYpcScjAqfdOn+x2gUCAGpua8xGQM3KvuRwPLMRNpS
-	 In6yir+78YGD3DQnbAY/V2cnY5v8btDCsDzk2vUVh6BVTLAu9GijtawMNmJyDq8wqG
-	 Rj7UN5LSrfSzXku4yYJ5rdZ6v8NSYHCK6xuOAIniqPbYrfxYQk2PKOfuNA7H2F7qHx
-	 idjqYelRjrUWiq/kA9wx/5myqEBl21vitwWxw5VFVxR2IMtHHuIs8SaDE+sPCewI6G
-	 2iO2o6tYKpSSA==
-Message-ID: <sashiko-outbox-291032@kernel.org>
+	b=M1wMvRIA42Je0xnxPg2yoqyP4t66NbCPUtn2wtsy3iOpIeQJo8pmXhgN8eosRMN9f
+	 4eU+NW4jAFb+dSKg9B4OCABrZ/k4Ea91yJLDGk/rjmldalflmVyp3m0Sz5jHX/n230
+	 D87xsf1Kefy+i1ntd5nlcGxwvX6sq188Fg/KCBk+fMHIcpLvCGrDt78ypwPyd5yPfw
+	 QzFQSU/eeaxtf4d5M8dTFNyTeo9GTWARgEBcmNn3Pz8umw1K++E5OMv8hbCk1DXv2Z
+	 M4y2rPBo/6okjQxm86+36+i0KaEn1JDUwi3oVTY7cbFn3/M+1ZmBw5GmJlDQxug9Hx
+	 2oXI5EJPoDUdg==
+Message-ID: <sashiko-outbox-291036@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 25/25] clk: tests: Check rate change completion and
- runtime PM errors
+Subject: Re: [PATCH v6 22/25] i2c: cadence: Keep master transfers out of
+ pending clock changes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-clk@vger.kernel.org
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
+In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-22-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
- <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
+ <20261228-submit-clk-parent-abort-v1-v6-22-711ca1c55cfa@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,135 +61,129 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 01:23:25 +0000
+Date: Tue, 29 Dec 2026 01:28:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] clk: tests: parent_clk outlives clk_hw_unregister() causing
-  slab UAF
-- [Medium] clk: tests: CONFIG_PM=3Dn build failure accessing
-  dev->power.usage_count
-- [Low] clk: tests: KUNIT_EXPECT_FALSE() sleeps in atomic enable/disable
-  callbacks
+- [Medium] i2c: cadence: unlocked dev_mode check in
+  cdns_i2c_begin_xfer()
+- [Low] i2c: cadence: unmarked writes to clk_change_pending race with
+  READ_ONCE
 --
 
-commit 41851beaa958eca41ceb0dbf358545358a4b47f7
+commit 026aeac75dac3f95dd15e6eba668c91c91384194
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-clk: tests: Check rate change completion and runtime PM errors
+i2c: cadence: Keep master transfers out of pending clock changes
 
-This commit adds KUnit tests to drivers/clk/clk_test.c covering clock rate
-change notifier completion, peer vetoes, nested rate and reparent calls, and
-runtime PM error and unregistration handling.
+This commit prevents master transfers from starting while a clock rate
+change is pending by tracking the reservation with clk_change_pending
+and letting sleepable transfers wait on a wait queue bounded by the
+adapter timeout.
 
-> diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
-> index 0e6fea042f154..ca5eb8a404a51 100644
-> --- a/drivers/clk/clk_test.c
-> +++ b/drivers/clk/clk_test.c
-
-[ ... ]
-
-> @@ -2643,6 +2740,605 @@ static void clk_mux_notifier_set_parent_abort_chi=
-ld_test(struct kunit *test)
+> diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-ca=
+dence.c
+> index a7d6b7d819591..ec06d801defe1 100644
+> --- a/drivers/i2c/busses/i2c-cadence.c
+> +++ b/drivers/i2c/busses/i2c-cadence.c
 
 [ ... ]
 
-> +static int clk_unregister_parent_enable(struct clk_hw *hw)
-> +{
-> +	struct clk_unregister_parent *parent =3D container_of(hw, typeof(*paren=
-t), clock.hw);
-> +
-> +	KUNIT_EXPECT_FALSE(parent->test, parent->terminated);
-> +	parent->enables++;
-> +	return 0;
-> +}
-> +
-> +static void clk_unregister_parent_disable(struct clk_hw *hw)
-> +{
-> +	struct clk_unregister_parent *parent =3D container_of(hw, typeof(*paren=
-t), clock.hw);
-> +
-> +	KUNIT_EXPECT_FALSE(parent->test, parent->terminated);
-> +	parent->enables--;
-> +}
-
-[Severity: Low]
-Can KUNIT_EXPECT_FALSE() sleep in atomic context here?
-
-clk_core_enable() and clk_core_disable() call .enable and .disable while
-holding enable_lock with interrupts disabled.  If parent->terminated is ever
-true, KUNIT_EXPECT_FALSE() enters kunit_fail() ->
-kunit_alloc_string_stream(..., GFP_KERNEL), which allocates with GFP_KERNEL
-under the spinlock.  Recording the violation on struct clk_unregister_parent
-and checking it in clk_mux_notifier_unregister_pm_test() would keep these
-callbacks atomic.
-
-[ ... ]
-
-> +static void clk_mux_notifier_unregister_pm_test(struct kunit *test)
-> +{
-
-[ ... ]
-
-> +	if (!IS_ENABLED(CONFIG_PM)) {
-> +		kunit_skip(test, "requires runtime PM");
-> +		return;
-> +	}
-
-[ ... ]
-
-> +	KUNIT_ASSERT_EQ(test, clk_hw_register(parent_dev, &parent->hw), 0);
-> +	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, clk_test_unregist=
-er_hw,
-> +						      &parent->hw), 0);
-> +	parent_clk =3D clk_hw_get_clk_kunit(test, &parent->hw, NULL);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent_clk);
-
-[ ... ]
-
-> +	pm_runtime_disable(dev);
-> +	kunit_remove_action(test, clk_test_unregister_hw, &parent->hw);
-> +	clk_hw_unregister(&parent->hw);
-> +	pm_runtime_enable(dev);
-
-[Severity: High]
-Does keeping parent_clk alive across clk_hw_unregister(&parent->hw) trigger=
- a
-use-after-free during test cleanup?
-
-clk_hw_get_clk_kunit() prepends parent_clk onto parent->hw.core->clks ahead
-of parent->hw.clk and defers clk_put(parent_clk) until kunit_cleanup().  Wh=
-en
-clk_hw_unregister(&parent->hw) runs, clk_unregister() calls
-free_clk(parent->hw.clk) without unlinking it from core->clks while core->r=
-ef
-is still held by parent_clk.
-
-When kunit_cleanup() later runs clk_put(parent_clk) -> __clk_put() ->
-clk_core_unlink_consumer(), hlist_del(&parent_clk->clks_node) writes to
-next->pprev inside the freed parent->hw.clk on every run of this test.
-Unlinking the provider's clk in clk_unregister() before free_clk(), or
-releasing parent_clk before unregistering (and checking
-provider->prepares/enables/terminated instead of parent->hw.core afterward),
-would avoid the use-after-free.
-
-[ ... ]
-
-> +	KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
-> +	KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(parent_dev));
+> @@ -320,7 +326,8 @@ static int cdns_i2c_runtime_resume(struct device *dev)
+> =20
+>  static int cdns_i2c_begin_xfer(struct cdns_i2c *id, bool atomic)
+>  {
+> -	guard(raw_spinlock_irqsave)(&id->clk_lock);
+> +	unsigned long deadline =3D jiffies + id->adap.timeout;
+> +	unsigned long now;
+> =20
+>  #if IS_ENABLED(CONFIG_I2C_SLAVE)
+>  	/* Switching from slave to master requires a sleepable settling delay. =
+*/
+> @@ -328,11 +335,31 @@ static int cdns_i2c_begin_xfer(struct cdns_i2c *id,=
+ bool atomic)
+>  		return -EAGAIN;
+>  #endif
+> =20
+> -	if (id->xfer_active)
+> -		return -EAGAIN;
+> +	for (;;) {
+> +		scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
 
 [Severity: Medium]
-Does this break compilation when CONFIG_PM is disabled?
+Can moving the id->clk_lock acquisition below the id->dev_mode check
+allow an atomic master transfer to run while the controller is in slave
+mode?
 
-CONFIG_CLK_KUNIT_TEST does not depend on CONFIG_PM, and the runtime
-IS_ENABLED(CONFIG_PM) check above still compiles the rest of the function.
-Because struct dev_pm_info only defines usage_count under #ifdef CONFIG_PM,
-referencing parent_dev->power.usage_count fails to build on CONFIG_PM=3Dn
-kernels.
+With CONFIG_I2C_SLAVE enabled, an unlocked __i2c_transfer() caller such
+as i2c-demux-pinctrl can enter cdns_i2c_master_xfer_atomic() during
+reboot or shutdown while another CPU is finishing cdns_i2c_master_xfer()
+on the parent adapter:
 
-This also reaches into an internal dev_pm_info field when
-pm_runtime_suspended(parent_dev) is already checked on the next line.
+CPU0                                   CPU1
+cdns_i2c_master_xfer_atomic()          cdns_i2c_master_xfer()
+  cdns_i2c_begin_xfer(id, true)
+    id->dev_mode =3D=3D CDNS_I2C_MODE_SLAVE
+    /* sees MASTER, skips -EAGAIN */
+                                         cdns_i2c_set_mode(SLAVE, id)
+                                           lock(&id->clk_lock)
+                                           id->dev_mode =3D SLAVE
+                                           /* programs slave CR */
+                                           unlock(&id->clk_lock)
+                                         cdns_i2c_end_xfer(id)
+                                           /* clears xfer_active */
+    lock(&id->clk_lock)
+    /* !xfer_active */
+    id->xfer_active =3D true
+    unlock(&id->clk_lock)
+  cdns_i2c_master_common_xfer()  <-- runs master xfer in slave mode
+
+Because slave mode already holds a clock enable (id->clk_users >=3D 1),
+cdns_i2c_init() skips re-initializing master mode in CDNS_I2C_CR_OFFSET.
+The atomic transfer then runs against a slave-mode controller,
+corrupting slave state and timing out or triggering
+cdns_i2c_master_reset().
+
+Moving the CONFIG_I2C_SLAVE atomic dev_mode check inside the
+scoped_guard(raw_spinlock_irqsave, &id->clk_lock) block would close
+this window.
+
+> +			if (id->xfer_active)
+> +				return -EAGAIN;
+> +			if (!id->clk_change_pending) {
+> +				id->xfer_active =3D true;
+> +				return 0;
+> +			}
+> +		}
+> =20
+> -	id->xfer_active =3D true;
+> -	return 0;
+> +		if (atomic)
+> +			return -EAGAIN;
+> +		now =3D jiffies;
+> +		if (time_after_eq(now, deadline) ||
+> +		    !wait_event_timeout(id->clk_wait,
+> +					!READ_ONCE(id->clk_change_pending), deadline - now))
+> +			return -ETIMEDOUT;
+> +	}
+> +}
+> +
+> +static void cdns_i2c_finish_clk_change(struct cdns_i2c *id)
+> +{
+> +	scoped_guard(raw_spinlock_irqsave, &id->clk_lock)
+> +		id->clk_change_pending =3D false;
+> +	wake_up_all(&id->clk_wait);
+>  }
+
+[Severity: Low]
+Should the writes to id->clk_change_pending use WRITE_ONCE() to pair
+with the lockless READ_ONCE() in wait_event_timeout()?
+
+cdns_i2c_begin_xfer() reads id->clk_change_pending without holding
+id->clk_lock while cdns_i2c_finish_clk_change() and
+cdns_i2c_clk_notifier_cb() update it with plain stores, which is a data
+race under KCSAN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-submit-clk=
--parent-abort-v1-v6-0-711ca1c55cfa@gmail.com?part=3D25
+-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com?part=3D22
