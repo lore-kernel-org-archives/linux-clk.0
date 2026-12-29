@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516524;
-	b=orwKz04bRaOm1ab1IRmCOmDGAcl1SD3M9QE4TcGJQsCU/+Ck5NN4XpTVF2A7Rvdewj2P
-	 a24GZv3KIYs9vrBnP1YAJ+GDNTQesbizlwL/8XqlZImYiyhopmK5EKyaWooZmbFosm9ql
-	 KjS63edJoLnhshqFmw9OIHEr32Z/DtXNR0eGuQe2OCwe6CXAf/HBgqvfUBQq3XqeKdaGz
-	 yWwZyWtBsaSxxp29q0fKrOocq+rZDVjHzol1XJO2qfNNhVgP4E5tcrCeRKWKEVnKpiALq
-	 /pj1Crd+LHcBcwLBG3NynftjOxK+6q/6XCgnNDR8lr6iTy0Tvfa3ljp/xTVdd1W+t9Q==
+	t=1798524084;
+	b=A0NGzWh4wrSC6F+0yYOG4lg8Zg2StTvRQ9Yjgk09cUMHyqLF1Td5d9PVyYr3RiirW9LG
+	 BgrXfrV2SzQ49CmeJI8rjdgZmxF4S65Uo+MavHrSVBanZUkWoUdF6FWiN+A+o3pYYDoGJ
+	 MUIXtiTMdQ2urAqHe+im0VcAn/u2vyVdWW4/8WJKlAfyaKAQ08ITYxjTqQdNMstWPuA+8
+	 yXcukDEhpQnmkEbvUbpt5dkicjUWNWUVKkRkwSAw+fr4ku2U0m7amZUtmVJhdFpLtVWvo
+	 LbscVtkyDGuHe6psEeXBtH8PgzxrLR439By3pDAwOVUIx40V94+4n1+fjOTf1uI44Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516524;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e9k/3hHQCNMaIzYpc2afY4hypQl4Dnz8WCA1yacgthw=;
-	b=FBKy4hEh1gUu8zW0xG8uMIfJ3s0OctOqoqwHKPQRRqmZVmHyli19R2XYOwnX3ULf52QM
-	 qTzO1u0BYQj+0haY1QZa0fg4EsRdeftfnUsi25dXufoMUgPGGnh34+TCklcyfdpxYiwM1
-	 3eLn8vr66wjRXaVekUuq1IVTtM3GQ+NtT95VFP036lIIOzxw/zZcof5IyCMRSg4vwVjx2
-	 R+KYWUwNS60IkCoP5D6OYONIfOvlDOfPJgD+yoHlMHlVEssuYfglawBoVAMScQ159R6dv
-	 XAkcoMt05NuaNmscKRrPl5LoZePT+EGQd8YP0/iA0ceiDEz7FhZzwuF8jmY0aEkshnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524084;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZfscuMilKPkFsz/iMKTrDYPoWZziKJP+/aD+SkKlD/s=;
+	b=u+00Bx1wY2oTKzZ7Na1LpvnCPDjkwO14EXlasv9C6H0WA7EI5G6SIpq9Nr/V0pKHJg6T
+	 Z9kE0peNiouoWRixuaxKmbQ9yp1LJu89D/UXR7/iJ9JgY0seSREtkRifQkStqXL99KzhP
+	 zCIoEQi6iJObHUJ/tu9PJqV/XRUuDLvw+bk2AUovbBSgw4evCyBxYbtOReib3PRvfYVX+
+	 Nr1Etr0l1PKH166UZ4voXoZdwQaqlvkwk2pxwka3SXwisIxFcRnAP/C1em+k+GWQE115U
+	 AnQW9JPVwuI0Bg2GTb1ZyBKIRrhTIwKHYSkrTRRjrn1M+KZhPyRqJf7T045378fXJwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=LSJj67EW;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTBRLbvu;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802CD606A683
-	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 03:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802CD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B25A606A684;
+	Tue, 29 Dec 2026 06:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B25A606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=LSJj67EW
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b2382bf051so2978131b3a.3
-        for <linux-clk@vger.kernel.org>; Mon, 28 Dec 2026 19:55:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTBRLbvu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1798516524; x=1799121324; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e9k/3hHQCNMaIzYpc2afY4hypQl4Dnz8WCA1yacgthw=;
-        b=LSJj67EWvNOSwCSJt31o99JB89blju/aTZINfcVB/sVaBqGWavIlF9XTuVpyVCOTrj
-         0TA31fKxoVzAcVHdoiErcB9SGewR2N++M2vegtHdqF7nCXYWg9K5Fq/xvFXLGmCpWGBq
-         sBYrhOvBedHJLI21IFOrHWB+N5Tw+hzwByPf8DWCie97op6VKmvX21Scuu/+Nyzk0ZHP
-         xAoQoO/y6DLru0Pjti3Tt1A4bAR4fUwYGl1agSOI7k0scXib2ZIR0lyejKgrhgl3dr1x
-         5mLILWUSkpFGcz3xFZWlfZX+QPRRHGIidBFebLH6dog9m4BTF409UXET9KqkaEkT+OJL
-         CFUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516524; x=1799121324;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e9k/3hHQCNMaIzYpc2afY4hypQl4Dnz8WCA1yacgthw=;
-        b=pV7BAUxwwd1KZvh/ujGhY7J+lIXUCQH9gOInbKnZDqwN0COVkVR8CshI4D/z5o75/H
-         Ek7wfPMTyMjZxgQ6Njcv7lcBrmaBJMDknTDFq7t46b8vR6STDgToHH6KhZynh6zlQcJp
-         9/txorMqfqKTxs8/YmlzZK/+4zYlGL5w8jeEw35PYqNliQjpdQJhDH1SadTrK4CQWYoM
-         eM91BX4QX4F/iNL80fvpD8J/jhMvndMoKCYE6JGoVrhLwD50MbJCCKBKTjITHsnTaqLP
-         JZPk5R2Cs8/ng1PJLVSxuJYPd2vvn+th+56PlnkLH+UFFpubB492qt0Hf+Hj8KrMvy0W
-         qwjw==
-X-Forwarded-Encrypted: i=1; AL+hErGaVMjfilLNJKZCoD6BIdaEk0kmOeBnULiEoDhT5AEBQioR6lzLtE4yHqlbgFXCw1PUsS7lwUzbzh0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE596ChOum+mPxdjJBfNhTVs190+8ELBCQ4SSfc9VaNAPdapM25
-	lqQlVnIV9BPyYHStz6hn83bRtowXUDQsEM0SfvN6VrPvbIFtJHUQLli9WWp4qsdmdxw=
-X-Gm-Gg: AZFdTZfVX5hnHs/WRIVTA9kpx7TKSRoYwX2yh1gEtWFKwnCVXoBN7e9Q9zG3yW3mZ6v
-	Dtc5mKws5XcuLZP0mPz0kHguNOOs2oLBr0mR2WajB/ijjxcqCbXd9IKinULDqlFy+OyzON0dJH6
-	RpTKYioVD5jfeJdQKlFwkuBLdjuYW41M4VO6YATpW8F+GYbNoUMVxiwDRphJ7GDf3pJ5wIXANwM
-	bPXe7tsrm7h8u0VjBgx9BS2drgUTmJkklR5nrGMSyTSDEvyhelphZG+V5gDnKjnOUqmfL0Frs8X
-	Js2Wwm8B41g5fJycQwgKTtYaCPWLD4mziMG33EtIgmk73g0HmOINO/eoJ3X6cMYyut2wX0OT7QF
-	p5ppzqcb4z4rVgNSsLhCN2YZ0L5Ox6m2xWOX60TRV4Ze96QURD8sFAdDfyD2Utl70SK29K3NAXe
-	QMDdqmTkJB2UV8iegGX1hY6gZbEf+5ygOzzP+/jirwoxqBZ8yBvKZ6yE+gItCds2T1hwOF7heIw
-	HYoAt8iAx2t0IX5+B8jPqNPXUW0Z1Qh3f0k1WC9kUHsv5VMcycm4sbXCbTD1wF895JRZHlo8/t5
-	LKKSUnYnT8M15zc9dqUgECEWKw23IfRQhUcb+8qZsURa8cAPBPfmVoKqESsmOmrMMtSmqE4bGsw
-	O7NGRT4yu1Wb+Oj11IMCX0z9ZZlisShf0i+0=
-X-Received: by 2002:a17:90a:e7d0:b0:3b9:b5d0:5eca with SMTP id 98e67ed59e1d1-3bbbbad05e1mr18254651a91.60.1798516523851;
-        Mon, 28 Dec 2026 19:55:23 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm50649421a91.10.2026.12.28.19.55.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:55:23 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Ryan Chen <ryan_chen@aspeedtech.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798524083; x=1830060083;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZfscuMilKPkFsz/iMKTrDYPoWZziKJP+/aD+SkKlD/s=;
+  b=QTBRLbvubcJgDcQyRzytkaSGI1DD6whYmYVMvEQz0h2QRbJSIJkvRijU
+   F5xQ1EEhxpXyb2br040fWSWHE3ROW1K9Uav8JJG4rfMtNsCLlgulY7r6I
+   lHZuzFowfQAZOU9UkkNPXO3dfTyiHfODn/0oXxOyMRZifQDoUd+T/+JRz
+   n7lhJfto4NpRLjQu7NMttwpZ767+ba448uZcTup9UkEcj2LvZvtrp8juV
+   MNtyExJ7xNymI6ahXtDSM+WGswKhRlHLOS7LOSLF58szVo0Y1t6Vyzqt8
+   q4nqqF/Wz7545JhP+u7uAN1UYcl8eA/ktdH/WyvwDc2FMxCY1ftATAJrC
+   w==;
+X-CSE-ConnectionGUID: qoMBrQcyQmGuJAFxTmk0sQ==
+X-CSE-MsgGUID: HiBv2lR2RxmJub9aqlSSEQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7392486"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7392486"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:00:52 -0800
+X-CSE-ConnectionGUID: sO9SwPBnTwSgY7gbzfgUKg==
+X-CSE-MsgGUID: 26uLEEQSSy+jMGBVpsMU5A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20263318"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa006.jf.intel.com with ESMTP; 28 Dec 2026 22:00:48 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiQGL-0000000045T-3oP9;
+	Tue, 29 Dec 2026 06:00:45 +0000
+Date: Tue, 29 Dec 2026 07:00:09 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Michael Turquette <mturquette@baylibre.com>,
 	Stephen Boyd <sboyd@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Jacky Chou <jacky_chou@aspeedtech.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] clk: aspeed: ast2600: Fix swapped PCIe reset bit mapping
-Date: Tue, 29 Dec 2026 03:55:23 +0000
-Message-ID: <20261229035523.2429806-1-william@wkennington.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+	Imran Shaik <imran.shaik@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+	Maulik Shah <maulik.shah@oss.qualcomm.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Subject: Re: [PATCH v2 07/11] clk: qcom: clk-rcg2: Add support for CRM based
+ RCG ops
+Message-ID: <20261229065648.0MbMj2IK-lkp@intel.com>
+References: <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -105,122 +100,37 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
 
-In the AST2600 SCU040 Reset Control Set Register #1, the PCIe reset
-output and output-enable bits are:
-  - bit 21: PCIe device PERST# output enable (active-high)
-  - bit 20: PCIe device PERST# output control
-  - bit 19: PCIe RC SSPRST# output enable (active-high)
-  - bit 18: PCIe RC SSPRST# output control
+Hi Jagadeesh,
 
-Commit d3d04f6c330a ("clk: Add support for AST2600 SoC") swapped the
-output-control (*_O) and output-enable (*_OEN) IDs in
-include/dt-bindings/clock/ast2600-clock.h (21/20 and 19/18) while
-clk-ast2600.c mapped reset IDs directly 1:1 to SCU040 bits. As a result,
-a DT referencing ASPEED_RESET_PCIE_RC_O (19) as documented in
-Documentation/devicetree/bindings/pci/aspeed,ast2600-pcie.yaml toggles
-bit 19, which drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c already uses as
-the PCIERC1 output-enable bit, instead of the reset output bit 18.
+kernel test robot noticed the following build errors:
 
-Translate the four swapped PCIe reset IDs in clk-ast2600.c so the
-existing ast2600-clock.h values remain intact as DT binding ABI,
-matching clk-aspeed.c and reset-aspeed.c where reset IDs are mapped to
-hardware bits in the driver. Keep the existing *_OEN macro names
-unchanged for ABI compatibility even though SCU040 bits 19 and 21 are
-active-high output-enable bits, and translate both pairs so no two IDs
-alias the same register bit.
+[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
 
-Tooling disclosure: Analysis, patch drafting, and changelog text were
-assisted by Gemini and reviewed by the submitter.
+url:    https://github.com/intel-lab-lkp/linux/commits/Jagadeesh-Kona/dt-bindings-soc-qcom-Add-CESTA-Resource-Manager/20261225-215737
+base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
+patch link:    https://lore.kernel.org/r/20261225-cesta-sm870-dispcc-v2-7-236c24399aea%40oss.qualcomm.com
+patch subject: [PATCH v2 07/11] clk: qcom: clk-rcg2: Add support for CRM based RCG ops
+config: microblaze-randconfig-r2110-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229065648.0MbMj2IK-lkp@intel.com/config)
+compiler: microblaze-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229065648.0MbMj2IK-lkp@intel.com/reproduce)
 
-Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
-Changes in v2:
-- Leave include/dt-bindings/clock/ast2600-clock.h untouched (preserving
-  DT binding ABI and dropping the *_OEN -> *_OE rename) and remap the
-  four PCIe reset IDs in drivers/clk/aspeed/clk-ast2600.c instead, per
-  Krzysztof Kozlowski.
-- Dropped Ryan Chen's Reviewed-by from v1 since the fix moved from the
-  binding header to the driver.
-- Added tooling disclosure per Documentation/process/generated-content.rst.
-- Note for downstream trees (and stable backports): Aspeed's SDK tree
-  carries a downstream header swap (commit 77459a9770ff); trees with that
-  change must drop it and rebuild DTBs against mainline ast2600-clock.h
-  to avoid double-swapping.
-- Note on merge context: this shares one adjacent context line in
-  aspeed_g6_reset_deassert() with the pending patch "[PATCH v2] clk:
-  aspeed: Add dummy read after reset deassert and clock ungate" (merges
-  cleanly with git am -3).
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229065648.0MbMj2IK-lkp@intel.com/
 
-v1: https://lore.kernel.org/r/20261222205600.1-1-william@wkennington.com
+All errors (new ones prefixed by >>):
 
-Testing:
-- Compiled drivers/clk/aspeed/clk-ast2600.o with W=1 KCFLAGS=-Werror on
-  ARCH=x86_64 and ARCH=i386 (GCC 15.2.0) and ARCH=arm and ARCH=arm64
-  (GCC 15.1.0), 0 warnings.
-- The SCU040 bit 18/20 mapping itself was verified on AST2600 hardware
-  with v1 (PCIe RC link up, downstream NIC traffic with 0 errors); this
-  v2 driver-side remap has been build-tested only so far.
+   microblaze-linux-ld: drivers/clk/qcom/clk-rcg2.o: in function `clk_rcg2_vote_bw':
+>> (.text+0x1af4): undefined reference to `crm_write_bw_vote'
+   microblaze-linux-ld: drivers/clk/qcom/clk-rcg2.o: in function `clk_rcg2_crm_determine_rate':
+>> (.text+0x21c8): undefined reference to `crm_read_lut'
+>> microblaze-linux-ld: (.text+0x21e8): undefined reference to `crm_read_lut'
 
- drivers/clk/aspeed/clk-ast2600.c | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/clk/aspeed/clk-ast2600.c b/drivers/clk/aspeed/clk-ast2600.c
-index 5ae7b775812f5..218343291c738 100644
---- a/drivers/clk/aspeed/clk-ast2600.c
-+++ b/drivers/clk/aspeed/clk-ast2600.c
-@@ -377,11 +377,31 @@ static const struct clk_ops aspeed_g6_clk_gate_ops = {
- 	.is_enabled = aspeed_g6_clk_is_enabled,
- };
- 
-+/*
-+ * ast2600-clock.h swapped the PCIe reset output and output-enable IDs relative
-+ * to SCU040 bits 18..21; translate them here to preserve the DT binding ABI.
-+ */
-+static u32 aspeed_g6_reset_bit(unsigned long id)
-+{
-+	switch (id) {
-+	case ASPEED_RESET_PCIE_DEV_O:
-+		return BIT(20);
-+	case ASPEED_RESET_PCIE_DEV_OEN:
-+		return BIT(21);
-+	case ASPEED_RESET_PCIE_RC_O:
-+		return BIT(18);
-+	case ASPEED_RESET_PCIE_RC_OEN:
-+		return BIT(19);
-+	default:
-+		return get_bit(id);
-+	}
-+}
-+
- static int aspeed_g6_reset_deassert(struct reset_controller_dev *rcdev,
- 				    unsigned long id)
- {
- 	struct aspeed_reset *ar = to_aspeed_reset(rcdev);
--	u32 rst = get_bit(id);
-+	u32 rst = aspeed_g6_reset_bit(id);
- 	u32 reg = id >= 32 ? ASPEED_G6_RESET_CTRL2 : ASPEED_G6_RESET_CTRL;
- 
- 	/* Use set to clear register */
-@@ -392,7 +412,7 @@ static int aspeed_g6_reset_assert(struct reset_controller_dev *rcdev,
- 				  unsigned long id)
- {
- 	struct aspeed_reset *ar = to_aspeed_reset(rcdev);
--	u32 rst = get_bit(id);
-+	u32 rst = aspeed_g6_reset_bit(id);
- 	u32 reg = id >= 32 ? ASPEED_G6_RESET_CTRL2 : ASPEED_G6_RESET_CTRL;
- 
- 	return regmap_write(ar->map, reg, rst);
-@@ -404,7 +424,7 @@ static int aspeed_g6_reset_status(struct reset_controller_dev *rcdev,
- 	struct aspeed_reset *ar = to_aspeed_reset(rcdev);
- 	int ret;
- 	u32 val;
--	u32 rst = get_bit(id);
-+	u32 rst = aspeed_g6_reset_bit(id);
- 	u32 reg = id >= 32 ? ASPEED_G6_RESET_CTRL2 : ASPEED_G6_RESET_CTRL;
- 
- 	ret = regmap_read(ar->map, reg, &val);
-
-base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
