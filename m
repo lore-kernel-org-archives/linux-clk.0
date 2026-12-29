@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798544692;
-	b=W8ILKetbk0849qUf6/6E2UUF1fn7rmvsY5fWVdapbRNd66d09qS+eNHmgO+T+q2rnh0C
-	 pzmioatJVa08tM8VKxw9nG17nDe8PESNnlmwL7EZBqFIggkLedmP8qQLpEB+rJbLuBydN
-	 nFuKhrvqg+1/XFd6DbtlE9EjP/eQtO0jCSzzJWLm4GJ0nduKCtZkfPtDUTr6aYDSF4ATm
-	 ZYWjHbpmaoFurgRXygemQGO1A35UmmmkJf+OT/78l+CsDKyGSUQ6kzmB3KCGf1IbyZm2X
-	 Q7+LxYzvIrwMzY7GK3LunD0LU0918gHZ+XQd9o7e2KDlJZ203k8kuzt98KfwwOybxiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544692;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YAalowTMk8MzgBES+H8HMdwqj/JRdEq7MpA9hUGG+yE=;
-	b=fM5rt3914Gu3o4dQU9ZA4Ucp+qOpX0G++rAmKzdCEx7YGQSGP2QnGkwu+Dg1Spncx1wM
-	 OkGK63hAfISzTOnxpyR0fSHZxgjzy60i1pypiOBvhZkLULYHq17ic9vxEqcEJysypCRBC
-	 1PLaRdPXw2TdGz8Qab6DZ37rcXsI1bRxzoZN/0hsEfYJTQRRvs4GtxTglSpL6LhqtitOa
-	 dBZsREsWD99rM/gUskaNhaopdKvisq2JR2g/k3aHjvCGW9nFUpDGhziUk/3om6FSvv4CV
-	 OfD5an5ojic5Xhx71+qmyxM3p7Na72FaNkPiwFT2e3ZSRy+Bt6ezNXI2kWSsWppx9dQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNZswDyD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798545245;
+	b=Fg5bDqev2dm4sbcObSPB50GXUf1kZK8ajJIlbkWHrJX22B7ZrVJuhYEXeA5r+rHHH1rr
+	 B1vqua9k3mH6gjYt4VF3hDo1Z8ZEUz/UNXKybcXFDaUWMuSoU5skov/qc35Bcyq4li/R4
+	 euqNizf9uxxYe1+ixZ8TsfRxShcc+IMkaPDnKQL6Kx+BELMcQx2DgnMwMMJsoZI5G+2Ej
+	 6lyr03PxGY8kwSzE1lG+4QexiFG2baF3Z+wFW3RP+MyR1qzVHEYlQzEN1YkjElXmOhVMd
+	 ehWItJ/+QlMcsE1I8ebDwwOWU8xpKr8/AzuJ9iG3BEXBngYsCyFnxCjwbppkOWc39Pg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545245;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SY9IzY9C2VJ6ff/n5GXzRM/eR2VwQLpW343RZ90ts00=;
+	b=YvXYk4ZZhHOGtAEudD0ep6xSACa2Oq+FqBI3ErZfGyc5WNwWEbwX3JmmJAsPPXFwS1Nv
+	 n3Kk6cryqhFFEaDDOuf36FxkGF6UOhvBCuQtG0bUaloGxcF1sVzgCsQWlIpLOpZF/07tY
+	 ErB4X9I7Jk882cbyis9BRc8BY3Qo+NyEXODkAD37HUVWJKk6qxfNqln2/dN5H8abjiZek
+	 rbhbrow2RbuT4f8I3S92GXRiRZwYDVykUw0oewI+FP5EHnoUMmPNxfIlZ1aEFmOMgCIVo
+	 GlKoLgjry0oOpOMNOynTRdr4+DWOZRJest+SahIggYmzsxjYRbQ++YqhIUxG8W3HMrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SksWGHq3;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7F7606A698;
-	Tue, 29 Dec 2026 11:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FC1606A682;
+	Tue, 29 Dec 2026 11:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNZswDyD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798544691;
-	b=KMjBxkt5ErZaO2B9vBZSyHO19wy4tbUs5HIDgFDuf1G+bDD6VRbnp8vKdjSk7+Kw/IQF
-	 n6vrgM8/NGU1ZggZSh1bSXlIwgbOt2pJUFbY4fjtKdblyemgBjp6sZiRtUWHydgbRaI1S
-	 VYm6WiTf0d4BKc/udwhzT+Qw7v2fhJc0ClK1Noi/toKy4w8S0JfpPkds8KXRRCtvlFP+b
-	 rujLN3iTGc6e6A/AMIkSwhfMDhnKIJmrp4vR6y7UWvHKHsqlvOdpkoudCyUXZ0ncN8afW
-	 Q3VuluZNrADxbLCl7+vLGtF5N/CD4Mt+0I6wjqO9Q0qbYESPGU1vFFlAnf8I7rmVKZg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798544691;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YAalowTMk8MzgBES+H8HMdwqj/JRdEq7MpA9hUGG+yE=;
-	b=ScoS4haro6Orq/3azS+JEeOThT8jKMi1L9muTfW87mx78zKMmh9RYEbMrLwjKsb9M6BO
-	 KG2IRmUIPVtALWfJT2lh7xhifpZJ1EuPI0bUgafnOlK6ShW4Mlyj1qa3zRun25gIKaKDS
-	 C0VhK2cNLU2HQ039RzjEch6nWUUZ/fLAWQtPeafubjwxQseFkIOeMgFLmkKOp7gU3geN7
-	 8sAHgKahaUXIQsAs9v2dnyzQGTUiuGgHo4gEpjnXWmGt4YeH0B4hk9Nbj1DgyeDzerM4K
-	 bipvMTxHTO0agWC/OUvNAgMiJkwgnSpsGaTSaUAdqK08iBjJqgRNi+IOOajJ/M6fSAA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CFD8F1F00AF9;
-	Tue, 29 Dec 2026 11:44:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SksWGHq3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB3B11F000DB;
+	Tue, 29 Dec 2026 11:54:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544691;
-	bh=YAalowTMk8MzgBES+H8HMdwqj/JRdEq7MpA9hUGG+yE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XNZswDyDKhKaX/17f3oFc9lIpEKz0yH4GEN0VGgZ1ruUfT/veVmZHJVAT55RkSTvL
-	 JdgxdBnvrIVSixgb0NDk6jR3vYBm4cCww6EtyTczD5xv2LJ3JQ4PhoBYojtJgd7417
-	 AY5eH4/wRSriPwJ3FoixpVZFVySA/8Dnjlv4uh6dhXnzMtl9TWlqNGDJbSC621wiMZ
-	 0HzTq33jyC7+5cxnjPv3OHqQS3d9vCWbYmmSEbxkdQUzqkAZSKpBeOgqDI8dOV3eIa
-	 29HTrVHBowa5LFnwke8SHNNc0iK/yzmXhzHEMuXBlIlSjptfQVPQhApqbASkmyt1+L
-	 h8feqAmqXwxzw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B5E405864C;
-	Tue, 29 Dec 2026 11:44:33 +0000 (UTC)
-From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 29 Dec 2026 19:44:35 +0800
-Subject: [PATCH 11/12] clk: sunxi-ng: Handle divider_get_val() errors
+	s=k20260515; t=1798545245;
+	bh=SY9IzY9C2VJ6ff/n5GXzRM/eR2VwQLpW343RZ90ts00=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SksWGHq3Dymbmk5jNgFXb2Zo/G65UX9NnyIah57lRPk2/5behDIhxePza7N98UzU7
+	 A/Zf75pN7WPRG05Yc5cFyaOH2E2MYpJF7K4cKx1qc0JKPaNuHCHdTj5xFk2S/1RR7C
+	 kc6Vltj5w+5+rnGL21fCNYWd2U1+iYoWBXjDPptDWqXdJTNFjBadHOWNj5YnEMzaPV
+	 AesJaqxjhtGZmlY8/Bs7m3N5GRHgROJ7xq93U2ixzeqpKYuYGLKm/Pz6BXefWd+Gjb
+	 CkV+DPy66dnVvOoA/P7j8SXQtXL/S0EQ9Xj9GtlGlYh4nq52smZLkCv4gZTPhSfQ5O
+	 PChYATVMwHuSQ==
+Message-ID: <sashiko-outbox-291466@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] clk: amlogic: axg-audio: Add S7 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Carlo Caione" <ccaione@baylibre.com>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261229-s7-audio-clk-v1-2-3e46e97f5e82@baylibre.com>
+References: <20261229-s7-audio-clk-v1-0-3e46e97f5e82@baylibre.com>
+ <20261229-s7-audio-clk-v1-2-3e46e97f5e82@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -82,111 +60,93 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-clk-divider-get-val-checks-v1-11-7a2384e5ab56@amlogic.com>
-References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
-In-Reply-To: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Biju Das <biju.das.jz@bp.renesas.com>, 
- Zhangfei Gao <zhangfei.gao@linaro.org>, 
- Haojian Zhuang <haojian.zhuang@linaro.org>, 
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
- Bintian Wang <bintian.wang@huawei.com>, 
- Michael Turquette <mturquette@linaro.org>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
- Vladimir Zapolskiy <vz@mleia.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
- Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Archit Taneja <architt@codeaurora.org>
-Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>, 
- sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>, 
- Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1720;
- i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=QLwS+lojQPR2Yz8nCusfSg+1O3138iYCgMX65WHMAGA=;
- b=r9I3PxRmuAhNAetzTLIxHx/XljleSYh2ZeGbQEoEudHLzk7HyojD+zACFN0PV+P/QZJVJ/JVo
- qMdA5wTSW11CyB6b/mSgh2m5cHHNwfiiJ2+utFLIJu9UoR531TvPvG6
-X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
- pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
-X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
- auth_id=1994
-X-Original-From: Jian Hu <jian.hu@amlogic.com>
-Reply-To: jian.hu@amlogic.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 11:54:04 +0000
 
-From: Jian Hu <jian.hu@amlogic.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: meson: s7_audio_hw_clks omits TDMIN B/C/LB gates but
+  keeps SCLK/LRCLKs
+--
 
-divider_get_val() returns -EINVAL when the requested rate cannot be
-represented by the divider table or flags. ccu_div_set_rate() stores the
-result in an unsigned long and writes it shifted into the register
-without checking for an error, so an invalid rate corrupts the divider
-field instead of failing.
+commit 706d6ebc6080cdb9591a2b4cb749677f5916a198
+Author: Carlo Caione <ccaione@baylibre.com>
 
-Store the result in an int and return the error before updating the
-register.
+clk: amlogic: axg-audio: Add S7 support
 
-Fixes: e9b93213103f ("clk: sunxi-ng: Add divider")
-Signed-off-by: Jian Hu <jian.hu@amlogic.com>
----
- drivers/clk/sunxi-ng/ccu_div.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This commit adds S7 audio clock controller support to the Amlogic AXG audio
+clock driver by defining s7_audio_hw_clks[] and matching the
+amlogic,s7-audio-clkc compatible.
 
-diff --git a/drivers/clk/sunxi-ng/ccu_div.c b/drivers/clk/sunxi-ng/ccu_div.c
-index c385e0160f13..c27be7be8168 100644
---- a/drivers/clk/sunxi-ng/ccu_div.c
-+++ b/drivers/clk/sunxi-ng/ccu_div.c
-@@ -103,7 +103,7 @@ static int ccu_div_set_rate(struct clk_hw *hw, unsigned long rate,
- {
- 	struct ccu_div *cd = hw_to_ccu_div(hw);
- 	unsigned long flags;
--	unsigned long val;
-+	int val;
- 	u32 reg;
- 
- 	parent_rate = ccu_mux_helper_apply_prediv(&cd->common, &cd->mux, -1,
-@@ -114,6 +114,8 @@ static int ccu_div_set_rate(struct clk_hw *hw, unsigned long rate,
- 
- 	val = divider_get_val(rate, parent_rate, cd->div.table, cd->div.width,
- 			      cd->div.flags);
-+	if (val < 0)
-+		return val;
- 
- 	spin_lock_irqsave(cd->common.lock, flags);
- 
-@@ -122,7 +124,7 @@ static int ccu_div_set_rate(struct clk_hw *hw, unsigned long rate,
- 	if (cd->common.features & CCU_FEATURE_UPDATE_BIT)
- 		reg |= CCU_SUNXI_UPDATE_BIT;
- 
--	writel(reg | (val << cd->div.shift),
-+	writel(reg | ((u32)val << cd->div.shift),
- 	       cd->common.base + cd->common.reg);
- 
- 	spin_unlock_irqrestore(cd->common.lock, flags);
+> diff --git a/drivers/clk/meson/axg-audio.c b/drivers/clk/meson/axg-audio.c
+> index ab8c05b0509e1..66b465eb32ba3 100644
+> --- a/drivers/clk/meson/axg-audio.c
+> +++ b/drivers/clk/meson/axg-audio.c
+> @@ -1303,6 +1303,128 @@ static struct clk_hw *s4_audio_hw_clks[] =3D {
+>  	[AUD_CLKID_EARCRX_DMAC]		=3D &sm1_earcrx_dmac_clk.hw,
+>  };
+> =20
+> +/*
+> + * Array of all S7 clocks provided by this provider
+> + * The input clocks of the controller will be populated at runtime
+> + */
+> +static struct clk_hw *s7_audio_hw_clks[] =3D {
+> +	[AUD_CLKID_DDR_ARB]		=3D &ddr_arb.hw,
+> +	[AUD_CLKID_TDMIN_A]		=3D &tdmin_a.hw,
+> +	[AUD_CLKID_TDMOUT_A]		=3D &tdmout_a.hw,
 
--- 
-2.53.0
+[ ... ]
 
+> +	[AUD_CLKID_TDMIN_A_SCLK_SEL]	=3D &tdmin_a_sclk_sel.hw,
+> +	[AUD_CLKID_TDMIN_B_SCLK_SEL]	=3D &tdmin_b_sclk_sel.hw,
+> +	[AUD_CLKID_TDMIN_C_SCLK_SEL]	=3D &tdmin_c_sclk_sel.hw,
+> +	[AUD_CLKID_TDMIN_LB_SCLK_SEL]	=3D &tdmin_lb_sclk_sel.hw,
+> +	[AUD_CLKID_TDMOUT_A_SCLK_SEL]	=3D &tdmout_a_sclk_sel.hw,
+> +	[AUD_CLKID_TDMOUT_B_SCLK_SEL]	=3D &tdmout_b_sclk_sel.hw,
+> +	[AUD_CLKID_TDMOUT_C_SCLK_SEL]	=3D &tdmout_c_sclk_sel.hw,
+> +	[AUD_CLKID_TDMIN_A_SCLK_PRE_EN]	=3D &tdmin_a_sclk_pre_en.hw,
+> +	[AUD_CLKID_TDMIN_B_SCLK_PRE_EN]	=3D &tdmin_b_sclk_pre_en.hw,
+> +	[AUD_CLKID_TDMIN_C_SCLK_PRE_EN]	=3D &tdmin_c_sclk_pre_en.hw,
+> +	[AUD_CLKID_TDMIN_LB_SCLK_PRE_EN] =3D &tdmin_lb_sclk_pre_en.hw,
+> +	[AUD_CLKID_TDMOUT_A_SCLK_PRE_EN] =3D &tdmout_a_sclk_pre_en.hw,
+> +	[AUD_CLKID_TDMOUT_B_SCLK_PRE_EN] =3D &tdmout_b_sclk_pre_en.hw,
+> +	[AUD_CLKID_TDMOUT_C_SCLK_PRE_EN] =3D &tdmout_c_sclk_pre_en.hw,
+> +	[AUD_CLKID_TDMIN_A_SCLK_POST_EN] =3D &tdmin_a_sclk_post_en.hw,
+> +	[AUD_CLKID_TDMIN_B_SCLK_POST_EN] =3D &tdmin_b_sclk_post_en.hw,
+> +	[AUD_CLKID_TDMIN_C_SCLK_POST_EN] =3D &tdmin_c_sclk_post_en.hw,
+> +	[AUD_CLKID_TDMIN_LB_SCLK_POST_EN] =3D &tdmin_lb_sclk_post_en.hw,
+> +	[AUD_CLKID_TDMOUT_A_SCLK_POST_EN] =3D &tdmout_a_sclk_post_en.hw,
+> +	[AUD_CLKID_TDMOUT_B_SCLK_POST_EN] =3D &tdmout_b_sclk_post_en.hw,
+> +	[AUD_CLKID_TDMOUT_C_SCLK_POST_EN] =3D &tdmout_c_sclk_post_en.hw,
+> +	[AUD_CLKID_TDMIN_A_SCLK]	=3D &tdmin_a_sclk.hw,
+> +	[AUD_CLKID_TDMIN_B_SCLK]	=3D &tdmin_b_sclk.hw,
+> +	[AUD_CLKID_TDMIN_C_SCLK]	=3D &tdmin_c_sclk.hw,
+> +	[AUD_CLKID_TDMIN_LB_SCLK]	=3D &tdmin_lb_sclk.hw,
+> +	[AUD_CLKID_TDMOUT_A_SCLK]	=3D &g12a_tdmout_a_sclk.hw,
+> +	[AUD_CLKID_TDMOUT_B_SCLK]	=3D &g12a_tdmout_b_sclk.hw,
+> +	[AUD_CLKID_TDMOUT_C_SCLK]	=3D &g12a_tdmout_c_sclk.hw,
+> +	[AUD_CLKID_TDMIN_A_LRCLK]	=3D &tdmin_a_lrclk.hw,
+> +	[AUD_CLKID_TDMIN_B_LRCLK]	=3D &tdmin_b_lrclk.hw,
+> +	[AUD_CLKID_TDMIN_C_LRCLK]	=3D &tdmin_c_lrclk.hw,
+> +	[AUD_CLKID_TDMIN_LB_LRCLK]	=3D &tdmin_lb_lrclk.hw,
 
+[Severity: Medium]
+Should s7_audio_hw_clks[] omit the SCLK and LRCLK clocks for TDMIN_B,
+TDMIN_C, and TDMIN_LB, or restore their missing pclk gates?
+
+AUD_CLKID_TDMIN_B, AUD_CLKID_TDMIN_C, and AUD_CLKID_TDMIN_LB are omitted
+above, while all 15 of their SCLK_SEL, SCLK_PRE_EN, SCLK_POST_EN, SCLK,
+and LRCLK entries remain registered.
+
+If those blocks do not exist on S7, these entries expose nonexistent clocks
+backed by reserved registers (AUDIO_CLK_TDMIN_B_CTRL,
+AUDIO_CLK_TDMIN_C_CTRL, and AUDIO_CLK_TDMIN_LB_CTRL), which CCF reads during
+registration and may write in clk_disable_unused().
+
+If any of those blocks do exist on S7, the omitted gate slots stay NULL in
+s7_audio_hw_clks[].  meson_clk_hw_get() returns NULL for sparse entries and
+clk_hw_create_clk() passes NULL through, so axg_tdm_formatter_probe() would
+accept a NULL pclk past its IS_ERR() check and leave the gate disabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-s7-audio-c=
+lk-v1-0-3e46e97f5e82@baylibre.com?part=3D2
