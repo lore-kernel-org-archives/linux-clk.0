@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572728;
-	b=hw3sla7TvhpIltiQY21uAEaPoX0Tq5qPm4cCA2+lpoE3rDT/WrhI5rgyW+656nVyEFNJ
-	 pORNe0p7Bv8atBb3XjJbE+cOrC1AY6C2nIqkEfZUdTrhMyLy+BAW+VG5mv0mKtqFkFpVf
-	 91pliuduZ5psgbTDsWjWFklNnIxgPJ6y8VfnFuHQNC522MbX+zEPnMjtFWUgMbcgy8+N7
-	 mmDaxFSLuyrBEgnkjFGjS/O5LuRp9bQ6SBurL7t60/v4jUmu+s48Q5UokBv8vSSyOJBug
-	 +BBGRmiWgoivOH58igP2CDxuIgIA/fjwkCUim1v8kH2SgUDuR6EUjgevkiiZSkBJppQ==
+	t=1798573102;
+	b=ivpCcB6vu2pUow+v7hX3/GYyKlaBvNuGBb7G/RVFi69hiBFff3ZOHsGeRf7YdN10ZmUS
+	 lr7k9C56z2Z/cr+o9+KMTpDv9Yl2lOJzdKXWTcSpf1O7zM/p8tS1CkAWG2D1AED+nNlja
+	 Jjaxp3CiXnpZlZae9qOpmYMMhTO/k2DtH0x3Dm07f1qGEy8BcCRGOFV2AsRUX/VI5D6kZ
+	 YS87djHNYRwgffq/ISaGYJhLkiVrLUtU/YjLArkpHWnl2qEuGO6rJQXzp9Cz4O/TAeMy2
+	 8BqvyyL0IBKCpR8Wq4o0jAQz+ICSGlHxu31NrvBjKRnh960ClTaTS3BjrbLKVStv8DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572728;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vucgBn93xsqNkjWJgtZ3A9gr+Shoa6DgQdA0QQ76yTs=;
-	b=bsO839VIBn4iB/5sMsKl0H+Cbu9gDVctENrLbO1HuxjxS+Am45wqJndgnmPnaxuMYDdE
-	 gDZmfHF1tGErmMyi3SxOgPAmomuCsNFNmWS6Duca/Wf+QZv+evlF1qNlxu8V1Tobjkhll
-	 V355svNs4r0nrMVYeIsyABTCuqv45il3MrRer3CHTYaKqyaCXhijL1dqVMdIae9cGIDJk
-	 qiQLGQ0dgSycG+TPQNtiDwTGy7Cx8ZEej99q/4rzzFxntSmBpQHMQmkLi1RDp4hZyp+wa
-	 weABj9QP9Sj541YlYsK2XPcjNgnsRr/eV5YSxyJoZreSRtcrBSLPbvTC1utFp9IfM6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573102;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dWQJFPqm0Qq15WSCOgkMk3luqhjzRM2v0zmJy5k0I5U=;
+	b=haBsrPe9e28PCJyO2XYfR3tSQ0gs0bkFMZA2BPfkGTAVCmFJKTTESZKzjSVDJo14811u
+	 HNbA4SjVT+yDoDj+V3rVilpzoJK4qXL3usAivk1o2WmLczIq4yGM7utj7QSQDEU9rj4lm
+	 mTZXIechXCf5FvvATZwcoR7xORJTy1O/HB6XaJZFcmc8uroDxEZbRq1MC3vsNG2uU1Ysb
+	 qNK4+vHOCugWw8WNoWwLl9kNmuPY5/r0RXP7Xm9n7i/VJUBtTxNKjHCrwl9HrtDwHdDZN
+	 K7CGL2GENeqSjE7RFqoYg3q4AwspPj3rQ33kIbIk0uuja092g4Ago/o48flT0D1x5Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVXfXJVb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZgQPYmMT;
+	arc=none smtp.remote-ip=91.218.175.201
+Received: from out-201.mta0.migadu.com (out-201.mta0.migadu.com [91.218.175.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8442E606A31F;
-	Tue, 29 Dec 2026 19:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC122606A335
+	for <linux-clk@vger.kernel.org>; Tue, 29 Dec 2026 19:38:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC122606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVXfXJVb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459F81F000D9;
-	Tue, 29 Dec 2026 19:32:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798572728;
-	bh=vucgBn93xsqNkjWJgtZ3A9gr+Shoa6DgQdA0QQ76yTs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hVXfXJVbsyuuV59+yawiIUwulphdoOXE7M+X1dR/Q7+WlmIWjgstzMPRotQX4P6W2
-	 aEiN1FpIKD1BcSRrYHYuieWh4uLsyq/9Ks88AxDgg5KCo04FuZAeylT8Hp4aXfvvXy
-	 O1i34U7sewiKPUMNavJEvwHqJOJPs9u3kAugvv1CxO7y5oX2SwHvJMOpdZogeDoLtd
-	 svH6S4DeXKt0E38Ha7cfLRE+OJ4WlZpSmgO5LxC9NSkFpHr19tp+ULPpvI0JH1xOek
-	 FZMDqE6fpmsSh9cbxk9NfiQZ2GajKEJET0DjGMUgwmV8mrd4kpCG5neqflWCh2oegM
-	 Ojr4bPpF5O8Fg==
-Message-ID: <sashiko-outbox-292013@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when
- disabled
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Reilly" <jreilly1821@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
-In-Reply-To: <20261229192318.19-1-jreilly1821@gmail.com>
-References: <20261229192318.19-1-jreilly1821@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZgQPYmMT
+X-Envelope-To: linux-clk@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5V4KU5/8hxd36/1gGDekTCrO8BhezHdSRl+ifKgExfs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798573098; v=1; x=1799177898;
+ b=ZgQPYmMTEPdNmKcOpWS/pW4fYCPO0wNS7mTA9oOZKxy30bYBoXJKV7GGLNu5HpHlifhIyGY5
+ OjFh11MMY3G+jA4lPUpkErHR/+qH88Dht/7Qsp0gpOiHxNSHmAFlPHrXjK5tqpdXRWdaanCSrHR
+ L0nakvtwQrjKfEi5VHvLGzzg=
+X-Envelope-To: linux-clk@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id be181b340bc5c756;
+	Tue, 29 Dec 2026 19:38:18 +0000
+X-Mizu-Trace-ID: be181b340bc5c756
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 29 Dec 2026 20:38:15 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org
+CC: linux-clk@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_clk=3A_samsung=3A_Skip_root_cl?=
+ =?US-ASCII?Q?ock_gating_when_no_register_is_defined?=
+In-Reply-To: <sashiko-outbox-291962@kernel.org>
+References: <20261229185652.1949184-1-luka.gejak@linux.dev> <sashiko-outbox-291962@kernel.org>
+Message-ID: <9A4A82D2-320E-4DD7-A03B-26618DD753AC@linux.dev>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -60,59 +65,43 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:32:07 +0000
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] clk: qcom: inaccurate second Fixes trailer citing camss commit
-  e7b59e1d06fb
---
+On December 29, 2026 8:04:28 PM GMT+01:00, sashiko-bot@kernel.org wrote:
 
-commit dd94ae7ca83650a54603105a476facd63f6c2cfa
-Author: James Reilly <jreilly1821@gmail.com>
+[ ... ]
 
-> clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when disabled
 >
-> camcc_camnoc_axi_clk_src uses clk_rcg2_ops, so it keeps its source
-> selected while it is disabled. Since commit e7b59e1d06fb ("media: qcom:
-> camss: Add support for VFE 690") the VFE code also scales "camnoc_axi"
-> on SC8280XP, which moves the RCG from XO to a PLL.
+>[Severity: Low]
+>Should the Fixes tag point to the commit that introduced
+>samsung_en_dyn_root_clk_gating() without a drcg_offset check rather than
+>the GS101 enablement commit?
 >
-> On a ThinkPad X13s running 7.3.11 the camera then works only once per
-> boot. CFG_RCGR (0xc174) reads 0x207, a PLL0 output, after the camera is
-> closed, and every later attempt to open it fails:
+>Commit eaf9206bf3d6 ("clk: samsung: gs101: Enable auto_clock_gate mode
+>for each gs101 CMU") only enabled automatic gating for GS101 CMUs, where
+>top_cmu_info validly omits drcg_offset.  The missing zero check in
+>samsung_en_dyn_root_clk_gating() came from commit 298fac4f4b96 ("clk:
+>samsung: Implement automatic clock gating mode for CMUs"):
 >
->   titan_top_gdsc status stuck at 'off'
->   qcom-camss ac5a000.camss: Failed to power up pipeline: -110
+>  Fixes: 298fac4f4b96 ("clk: samsung: Implement automatic clock gating mode for CMUs")
 >
-> Use clk_rcg2_shared_ops to park the RCG on XO when it is disabled. The
-> register then reads 0 and the camera can be opened repeatedly.
->
-> Since commit b3c9799138d8 ("media: qcom: camss: share VFE clock sources
-> by the highest rate") the VFE lowers the clock before powering off, which
-> hides the problem in current mainline. v7.4 and older do not have that
-> commit.
->
-> The problem was found by bisection, and this patch was written, with an
-> AI assistant (OpenCode with Claude Sonnet 5.6).
->
-> Fixes: ff93872a9c61 ("clk: qcom: camcc-sc8280xp: Add sc8280xp CAMCC")
-> Fixes: e7b59e1d06fb ("media: qcom: camss: Add support for VFE 690")
-> Cc: stable@vger.kernel.org # v6.18+
-> Signed-off-by: James Reilly <jreilly1821@gmail.com>
 
-[Severity: Low]
-Should the second Fixes tag be dropped?
+I used eaf9206bf3d6 because that's the first commit where GS101 CMU_TOP
+could trigger the warning.
 
-Commit e7b59e1d06fb ("media: qcom: camss: Add support for VFE 690") only
-touches drivers/media/platform/qcom/camss/ to scale camnoc_axi, exposing
-the missing RCG parking rather than introducing it.
+298fac4f4b96 added the helper, but no CMU had auto_clock_gate set yet. So
+the helper always returned before the lookup.
 
-The bug in camcc-sc8280xp.c was introduced by ff93872a9c61 ("clk: qcom:
-camcc-sc8280xp: Add sc8280xp CAMCC").  The camss commit is already
-mentioned in the commit body, and the Cc: stable tag already specifies
-the target range.
+if (!ctx->auto_clock_gate)
+        return;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229192318.19-1=
--jreilly1821@gmail.com?part=3D1
+The very next commit, eaf9206bf3d6, enabled automatic gating for CMU_TOP.
+
+So I think it makes sense to keep the Fixes tag as is. Krzysztof if you
+want Fixes tag changed to sashiko's recommendation, would you mind changing
+it on merge?
+
+Best regards,
+Luka Gejak
