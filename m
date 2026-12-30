@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798669882;
-	b=DsKTdC7ghZjzPhsz++I3+ezR0O5ChIjeBWM6GzOKmVIm7jIo50HI8mdank6SoJibOhJJ
-	 2ig5zUL7Jtmv5GSlBDQ2b0OUKP2J+8pdEV+hSYhX7A9uCCD6EYE0zjb+sPEJLU3Ji68o0
-	 KKD/b5dAOCFRaLb/NUQVeBg5bofhncSuSeuTLd+Qppsj+SCcrPVbbiS/dVw5Gzi+5EUsp
-	 FZ9kq7zcvgVD0uAqY4EZtRf0V6LZLx16wVd7tc+MwKuPGgb8vctGCdMBialSUxkOc+ATo
-	 MB56ceky15tx75hmqlbCQimCjFIRslHYVyBfQblIDXQGythH2UBzrZ3veOU1k+f6Gtw==
+	t=1798670508;
+	b=QjDG79dVSic4tnre06HIbShI9NYBTHyD7GiJk30kuIRssw+rdab17kM9Ds2PRELxZiai
+	 +CIdW8mO7WBkXsHa/GAwwHHbTahv1QmtZei/dwBTKO6mekXrOfpouswFCFxG4C25YMceS
+	 sTDeIYWe0XqEAzyNNVBHMW7PXMZ/adWAcU3zXO7fZj+n5ab2L5d1I2Wbc62PsXju5dgyq
+	 et/BDPIvxluhMn/X6JyaZoP2gCoQRncryu//tZVUsz8sRjDFnLNJGbgp5W4+ipiJKyahb
+	 3rr2F1WjEUPo2Zv7YFUZPN7oPGdh/60pcH7xtbIVanpSlp6fHhH2WG3SrRpeQAQMjuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798669882;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-	b=vnpLGMyOU1UFXYs/R6c+QViTcXEs+JkX/p9KTqhX5MNLssndWEgkSCYO68gSqHrWTznF
-	 qtLmHjDwr1qQgdpwGMBS6REXUaUvSfnSxM0MexoRhT0n/CALM1PVJsvOTFnndH9AhLaEY
-	 GV40dYDN2aGSXVZjz6H6SPi5xYCdc1bNp+MUIE/EDQ3oLD8dnf8scd/+W/Yd5Pot//CT+
-	 JPjacVLJ1cp58Ld4AkNF4fo4OUKol5KFq5SqIqeUlcmu3VzRxZ9ZX5V14o6Uh+TutOsv1
-	 fUKlRu4L6vW4zmU+4j2o6MFRwlA+626jAIFRnmH5+b4xn8fwMeuwFOxxbJHMwHdOang==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798670508;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DMD+T5TcmRwCx+bRCEMLL5rwwYREEmCg3PZnfic/64o=;
+	b=riKxFbVv25kDKK87+L/QjuGT2ODdfd6zRuzvZSZ0W6sdb3uwPEz+Fu+OVoapiACMsLcP
+	 sZSjxLkdmKewCl5o3B7WutdGg0JxpwJ2Ih6PbGEVp20Ic6G4U4G+IGK7rJ6e+vL2bA0B4
+	 fqPlMA04Je3O21NKBdnqcq2DHSPZWBu+3uevSVTjhddlt3EAW2n86CoddYL3d//aPFPaR
+	 /YXGh1yKcbWisOLxi0f5rXClCC2r2SrFipS6YzNlI/YmMJORN9VIBfyASn3u5VysTC1DR
+	 C12S9KDhFvVLroi4pj8ardrjIWfIt/kpOQ2+TyDxHsN1otfe7nPC0+qp/KC6Eq7MN+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Lk2Tb39C;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAANtc3d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA76560A5BC4
-	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 22:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA76560A5BC4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8190A606A31F
+	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 22:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Lk2Tb39C
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f157907a7dso2767602f8f.2
-        for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 14:31:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669880; x=1799274680; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-        b=Lk2Tb39C5ouVuiWoTeeJtEXxlb8li0RgcgyaBQTisxj2ybMfNzzIMKc4DQO+JKkilo
-         VSQyPU+tB5Vas7e6kiRQ6qIbzXiv3wnX8M7orTdOUvSSCmwiR527sEuagHfxquIuu/7w
-         6i+emRy3aTjWYhq70hWi+ql1jneA6db9Bm3KA9OvL6+OrxBv3t1WYmjEyph6GZVGiGaT
-         g2kJSw8r+cr887HIv3MMA2EdQdK3RvNIfGqiptMg4FNWu6BAkTV+gozOVNfq0M7F7ghR
-         NS6QLlnja4yeNRvhnvpkOB0zY4xQus/a8gOk1waDcNbyMt+bl0oqWKt3qhFVOxjYtyu+
-         m2SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669880; x=1799274680;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-        b=gbCOfn+jThkEK0ZLuVKAEk1LIenou9sgyQcBEulD9g3iWoDxY4glSQhlxboVEOslNl
-         GDI7sJHhBHx5j80OYC+VBAD1F/uePbniGG9Bh+h2DlwcLlRZ3BeWPhsO9HIxOdjB/SI2
-         B5tVkU6LxbfAAt9gQXMa3rBDYdXQuvuXbwAPjz00jdKJPxr/ueAHNedkqaDd+4vozYgB
-         vMIG0QI1HVvNN+CuV+ITMjTHrTJEs1h9HGLQdIB7KwFuMYqAkoFql1evqaf+wyRR9Ie1
-         TMJ72fhSJE5R3K0ijaAV28dSfudcv+edgUb/S/7No/SIilapaV9s4LS/MO+SdvICtpY+
-         tauA==
-X-Forwarded-Encrypted: i=1; AL+hErGsWEXKhwMPJQUSILjE9zSFVcv9FrI6aId5HVUydRphpXmUoyofbGknV0f1Z+IP4YXc1zp96r4v0yc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECdMsF5K+8pTt9BqF0Hw2oJEUPTVvDtTw/koXc5dpdPwNmHBRo
-	R6fVzow6LYFi+MTjFVjHsXuuS/uJd6vvQ4G4RCz9Yl0kOkKZIPNYeujFalP1RGTmB70=
-X-Gm-Gg: AZFdTZefSPt/9UYSu0NOmSHazMIzXbd37d8C2IcTAropz0oK22c96smDwJOnwVjncgb
-	pR94aHw1vvTPpzfRJC9rNaU9yNqwKmRq37TA/qPklbS/qrIDgzq3jDrd1mlM2Mg5/H+KuQb9q99
-	vdZyi+SePpOrbGr/gBO9uMsfC7h0+NMjo6zrZ2DmldM9BfH+HTsd9WL6UIolqNreyD1GWAA24nb
-	nJGbDly5jIV4XMqHSYdZWWR+fGndr86aEh/zRWsocHgObZgBXVwp4LVNCNdHuy2iHQJUD0o7Ylt
-	f+yHiBSQxI7Mg9yG/KfhchD288Ai1x7VdSaIMKYkr3LAynaKUnsyHnHVGAZGFY2KY3xumQ0iHsT
-	Af1E4lZLyIr3h8RTNv71cNFq/qIsPPDsarQioIgppGVfS+pn8EbHKxVbzs0IYdKFl3KggL2R8Hf
-	nKIWDw7cb3GjoKFG6DEpj8H0homoqX6tdtejN/jV2s/szESLgbU7HunQKYhFZc59pC1y8qH//Km
-	FTR+3RbftnwHT1SCktmZwHHyr2acuQVdu/MA95QkuS1woqDrE4mJNaGgqeZNhAPsaOyop1VURz+
-	2Wd2WNbyjPCBFW/Dol81DF4o1Jkk/ufusP8FlnBfKcGi7XOmRZVVrMGct8wLbKRfpLYekg==
-X-Received: by 2002:a5d:5d82:0:b0:4ef:9595:62bb with SMTP id ffacd0b85a97d-4f00def14f7mr46356051f8f.32.1798669880316;
-        Wed, 30 Dec 2026 14:31:20 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm56762549f8f.48.2026.12.30.14.31.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:31:19 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Wed, 30 Dec 2026 23:30:50 +0100
-Subject: [PATCH v2 15/15] clk: warn when a child keeps its unregistered
- parent
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAANtc3d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A2D1F000DA;
+	Wed, 30 Dec 2026 22:41:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798670507;
+	bh=DMD+T5TcmRwCx+bRCEMLL5rwwYREEmCg3PZnfic/64o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nAANtc3dLxgRV5Jd7gZRzApRgACfH9tmpmuXa6+FZFhIYHIn/rKLKkhF+2ksM9XM/
+	 /zPItovFvGb8crGTXZyjYyaalK5v4XFQLnin0rORkdPGfbumA5KvkiAMQa33hO90k6
+	 DwCoCzoDeV/NwkbYHxULkMERWJhXBb7KTbBvBfB8wdTT5bs6GjLX9WRxZ+txqPzAP+
+	 1yB6g1DbITbG7c3l+nbdk3UCpNa2ha3SMbGhHayGS1a5GrP/TlQYA/J4zUZGjXvbZf
+	 3VjAznygOaeP6x+eGV8XWjEyyepMk68X9z1+TQl0IPUiFZlFvpDyN7pwzRqYSWsfYb
+	 n288jfpNsotiw==
+Message-ID: <sashiko-outbox-293379@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 07/15] clk: do not follow a reparented clock in
+ clk_change_rate()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jerome Brunet" <jbrunet@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
+In-Reply-To: <20261230-clk-ccf-range-fixups-v2-7-bfa55375deb0@baylibre.com>
+References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
+ <20261230-clk-ccf-range-fixups-v2-7-bfa55375deb0@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -93,71 +61,73 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-clk-ccf-range-fixups-v2-15-bfa55375deb0@baylibre.com>
-References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
-In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- James Hogan <jhogan@kernel.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, Ulf Hansson <ulfh@kernel.org>, 
- Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Kishon Vijay Abraham I <kishon@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
- Tero Kristo <t-kristo@ti.com>, Russell King <linux@armlinux.org.uk>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Jian Hu <jian.hu@amlogic.com>, 
- Yu Tu <yu.tu@amlogic.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1033; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=UspSywDX+cfRLGEQlM+eNjln4odrP6oXjcoImTUDV5E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbVITt8erqScvjN0o/40jc/mPJ/+3HAuKNMps/Paln
- +XQ26w3HaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZiImD4jw0U14c+X6sKe9sVy
- F911ehO0IOXntYIgyzkHJZkPnRDT28PIMKVpy+2JiVHPNdcdkpz0je+x2FINq75u6wMn3N6bmy9
- 4wwcA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Date: Wed, 30 Dec 2026 22:41:47 +0000
 
-clk_unregister() moves the children of the clock to the orphan list with
-clk_core_set_parent_nolock(). This can fail, for example when the child is
-protected, and the error is ignored. The child then keeps a pointer to a
-parent that is about to be freed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] clk: clk_change_rate() rewinds list walk and can loop
+  infinitely on reparent
+--
 
-Give a warning when this happens.
+commit ece491c07022c019471e856388a8e4da3f7507ef
+Author: Jerome Brunet <jbrunet@baylibre.com>
 
-Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
----
- drivers/clk/clk.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+clk: do not follow a reparented clock in clk_change_rate()
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 032de2731408..c5e4be1f8910 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4780,7 +4780,9 @@ void clk_unregister(struct clk *clk)
- 		/* Reparent all children to the orphan list. */
- 		hlist_for_each_entry_safe(child, t, &clk->core->children,
- 					  child_node)
--			clk_core_set_parent_nolock(child, NULL);
-+			if (clk_core_set_parent_nolock(child, NULL))
-+				pr_warn("%s: %s still has %s as parent\n",
-+					__func__, child->name, clk->core->name);
- 	}
- 
- 	clk_core_evict_parent_cache(clk->core);
+This commit refreshes the saved next pointer tmp from child->child_node.next
+after clk_change_rate(child) returns if child->parent is still core, so the
+safe list walk does not follow a next child that was reparented away.
 
--- 
-2.53.0
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index dd86e078c12e5..5f1c2a8ca3dd6 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -2549,14 +2549,21 @@ static void clk_change_rate(struct clk_core *core)
+>  		(void)clk_calc_new_rates(core, core->new_rate);
+> =20
+>  	/*
+> -	 * Use safe iteration, as change_rate can actually swap parents
+> -	 * for certain clock types.
+> +	 * Use safe iteration, as some providers change the topology or use the
+> +	 * consumer API in .set_rate(), and may move the current child. This is
+> +	 * wrong: the framework is walking the tree. Without them, a plain walk=
+ is
+> +	 * enough.
+>  	 */
+>  	hlist_for_each_entry_safe(child, tmp, &core->children, child_node) {
+>  		/* Skip children who will be reparented to another clock */
+>  		if (child->new_parent && child->new_parent !=3D core)
+>  			continue;
+> +
+>  		clk_change_rate(child);
+> +
+> +		/* The change may have moved the next child: pick it again */
+> +		if (child->parent =3D=3D core)
+> +			tmp =3D child->child_node.next;
+>  	}
 
+[Severity: High]
+Can this rewind the core->children walk and loop forever if child is
+reparented back to core?
+
+clk_reparent() always inserts child_node at the head of
+new_parent->children via hlist_add_head().  If clk_change_rate(child) moves
+child away and back to core, child->parent =3D=3D core still holds, but chi=
+ld
+now sits at the head ahead of already-visited siblings.
+
+For example, drivers/clk/imx/clk-cpu.c:clk_cpu_set_rate() switches cpu->mux
+to cpu->step and back to cpu->pll on every call, which re-runs
+clk_change_rate() on earlier siblings.
+
+On i.MX7ULP (drivers/clk/imx/clk-imx7ulp.c:imx7ulp_clk_scg1_init()),
+scs_sel and hsrun_scs_sel both share spll_sel as parent.  Each visit moves
+the current child ahead of the other, so resetting tmp to
+child->child_node.next loops between them forever under prepare_lock.
+
+Only refreshing tmp when the previously saved next child has actually left
+core->children would avoid rewinding the walk.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-clk-ccf-ra=
+nge-fixups-v2-0-bfa55375deb0@baylibre.com?part=3D7
