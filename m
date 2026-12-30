@@ -1,61 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658798;
-	b=UiWlxYJrE6caLBjMAl0/qb9WwclKvRCXLrnFNEtBYDXHdVA41awYEDSqsOzv6qIi2wFS
-	 ZzlGIlFCxhaoBdqdhrlRs75A829ujyDGG949gUXPi5W0VdbJXT6SCuYQwgzOJ479bzaxQ
-	 2J5eiGKLM6yFIjof+PRhrDq9Rf02GLT2VJl9kGSeoHjpQrW7t47fUhJ7SmoXodMqRcUz2
-	 ENWEqjEfAYBUMz3OuBZBEKlngH3R5jLU9xwDBVa8dbInl7w4dsZK3wCsQZj5PFZorGBUc
-	 yhEwPzExcKyNlj1A8QWLhA2X2FGXvp1FlKgtUISlWcnCO0Ar8jeLTwi7csGeOgctnkg==
+	t=1798658880;
+	b=3UUxyIWCFi0s6ey9L27tRk60KGRttRjyDKd1p4EEbjDfx4E++ph0opHhdJtPjDjOZa85
+	 bgMrdpM3tye5o3M/P/PZXx9n8maGS68F1NPjb4bkqZMWvUSGdPn3INBjoituE85fFcxuH
+	 /NJ+7mR4BGO65m78ECJ7FyLHj8e38RRflXGMMYIi9oEnKPAeDX645Ctc3qNmkFbxsVGMi
+	 dh3RdVe23rXtdusQwBKmAp2Tvj34+I6ZAWLmLDNdNGq2WfPpbDigHdXWwodSpE9zbNr/G
+	 kDJXlVny8cIVb7Q/bln7LxYE/35T1FNnBSgpv2PVT9zbfaRbHY83my9Fx6i3WZuKPrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658798;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Message-ID:Subject:To:
-	 Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=F8u0Cf6HI9N1rmrT1428IcvcA6Rv77UGL5Ab0Xk9CvM=;
-	b=Z/evIx5GtjDwSo2MVQoGK3IyRntlPNPyxMkqYCGWd7rUCcyovo1ta1yXK7t+lb+u9C38
-	 TASBdWWqK4FsKLJxV445+1EtW608oFeheTUTZLzMpyOJoaEOoV1fvdcgQoAZh2aZA1akv
-	 oV7giITKEv0sG6yXy56uuo8/OUPTUXKpUxd+g1/hbJExfVys/sdBtll8h/+tjva6Ew38q
-	 RRPQB4nGst/trJTkgQBVzJVOukM4LnqNWdZpnB4m1ZBp9pDlwkTugIO/dcbFOQqOU0OQc
-	 f49I+oxsnQ0SW8FAWV0pWbO3AeulbAoHS699YLxnEuNu7M2Tj/HpYj9Ch0rBABmWs0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658880;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FJsaVIJe9kpj5on3BC6yq9FAoMKVVzmdBZZt3w/wwdQ=;
+	b=fnn+VR8dCTRZ+WSuPu35gyJ7Kh8mUk+rsKKQ/Kf0HB9/+9V0yYh9DTnjPnpN8e/71DpS
+	 UwBTXzc3qU0HjMgosy2r9LsSOTUgT7ShznjlCt7lJFLFKr6AsKh1E1+UkJ14IzAdUkSr+
+	 1fqcu8Ui+D602bFfCQS54/Mf7DicC2brtQHKEVDTtu036JoSxvJwR02r/5E+E7350yQ7y
+	 TeSzL6XhtDXjZUUZx1NPbPNos6wvOB7Z9vQSEZ7+SvY9N2beXySM2GrNoylRM/59By0vp
+	 ByhkEWGikRxMIQRF5iCUfCAv5sK0W+Ga0ja/ob9tk15RweTOiTOtWQPcqv4ZNxmvZYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=jeCPoZdj;
-	arc=none smtp.remote-ip=62.149.158.218
-Received: from smtpcmd01-sp1.aruba.it (smtpcmd01-sp1.aruba.it [62.149.158.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pWkxkCF3;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B29606A31F
-	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 19:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B29606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AFB606A685
+	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 19:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9AFB606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=jeCPoZdj
-Received: from beng-casa.benettiengineering.com ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id izJbxqTpXLOpzizJbxL9Fq; Wed, 30 Dec 2026 20:26:28 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798658788; bh=gtytoDLRzu7ruKQgN9waKCyURQv/VLgwkvMwwxcNDnY=;
-	h=From:Date:Subject:To:MIME-Version:Content-Type;
-	b=jeCPoZdjkXCrju4VWcz19GzEEfFVORAmeMa5L4TMxnAY8edhabePkBiZ1vJOBcT6s
-	 VfGQMslt+1rHTh4AnKfKaBZisnCLwFLUXXP8ketz/8HLPUXeOiWomc0Y196IWtV65X
-	 bJ+Y5IqCbzXYiLfX4rHOAy8oBklX/BceLRXEcW4mnVOm/BgZV6dsXZsc6Wdb0RDdMw
-	 onLhFo/92k9i2dJwjRIroMsfoGkomw/8kHGiilCZDTgKM2efwPVxFeQzdzP9J0WpvN
-	 xOQ8dsvxi9FzmNcYYO4fDrZJu27uP9TXsfNLX2wPJWJOLlmQBZiMh7Yw6W1DdBjJyM
-	 JGCvz/n9dkjvA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Wed, 30 Dec 2026 20:26:27 +0100
-Message-ID: <179865878744.3228316.14019903568936645892@benettiengineering.com>
-Subject: [PATCH] clk: sunxi-ng: h616: Fix the gate of the PLL derived 32 KHz
- clock
-To: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pWkxkCF3
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f15e363f36so3650960f8f.2
+        for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 11:27:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798658878; x=1799263678; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FJsaVIJe9kpj5on3BC6yq9FAoMKVVzmdBZZt3w/wwdQ=;
+        b=pWkxkCF3iJOXXaOa7OwttdAsq2ycQKs7ErSUK2UhajpW2lJhBr4UpfxHmUxIkBXA0T
+         /XqiP34QNOD8pf2TyF3LGDkQtS4TqwFoaCRlEmsFL6NwsMtLETJjaVuw2+4obOHai2tF
+         RSkBzVr6QYoJ8n62+VXlKovNUKS689UFuV1VQXkyQZW23gakB0j02wZziSFl5gnRDQ71
+         aLSl+owME+BSvwURAC8YbTVN6kI09Li97d9va+EWmsn1A9cwxeySOGPXRWWYyMACVnYm
+         5m1Y0RWuQSHjTA0auq6edRFDv4Q6D2QTIGiP67oq3BH8dHrJRcZqQCEtXCC6IhBQ1ho2
+         rHYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798658878; x=1799263678;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FJsaVIJe9kpj5on3BC6yq9FAoMKVVzmdBZZt3w/wwdQ=;
+        b=OMepLi95lNz3DBn+c4g99vZjstyODntqlrktnurn8sgPrK3jUs0x0HkoVGLvXrx0Pj
+         B1uvCMJJ2+c64J75iiPX3HQKX9mp028Q4DuQE9c9e7Cs3BAJ+g51dFafgPVp1jPinuPv
+         ahzq9WWAOmg4Zr/fSnJvM33GTQ2ANKCDhjw40uTf46fybpwtUcCp7IqQPJ3TJy20cK69
+         XLFwOHvGnjaSiEFgXYrn3+YDI8oi+h8GR4TW2beY0skawckT2tw5vktJAIb55buO6tIZ
+         k53GTrFeH633UVTdx7bJ3ywfLfpI33MquK1O9cjZ+yJ7VAvG0tfnTU/xhjkRKBIYF67O
+         9JRA==
+X-Forwarded-Encrypted: i=1; AL+hErF+AdIfLahQfnmd67cukfcN1EflcoB9szzMlBs156cCESHLJMlTcjNOTmVdPxlmnk+njmPJzuIPetc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4ultb8bHPN3gMAL2ceeXuJpD1PypZCUkaTQnqS2FjopUHbiI2
+	uQHkU7AhAl30pZwHP8VLpDtjsiBo8Yg8/3LeDTQDcfKKKiFzpId09WWZNbVokhVRMVc=
+X-Gm-Gg: AZFdTZfpVs+DlV7f2tNiMaRstAS9AkTk1yefNW/RyH7JwfQkNaewdDoH/XVzvTR6xnK
+	6t2zyJ/fhvqyDKErTL03gAgE72RtL5wFzuyQeMfvR2+ss1na7UQvcn/OGiQ26jz6wQgqxuicvet
+	AM3luBAJeaduHwfyU7ujlGYLJzNT7O6tZkFB2lCGFHz7S8t3CMHRX9Ik7azCwbw317tyMEGUI+W
+	5SV3vZMmVZffAyR66mTqrIdYfM3gCtS0EgJjwqOxH8ZCEpt8iRUHNIc5xHhqnmb89JkGjXU9NDk
+	mVIBknbJ+k3NbEO2CtX/wwntJRw3Uawlw4Uw7iUFLBT0YtjYOOexL6y8wri5WJRePIhosnkKmzq
+	Cr6hFTM5jnajK5fYMjFMyt6FaLzlgSPMaLFAQvZZdKKeTq5guRAZ4KIwluzlEKO4hX0w/O1WhUe
+	xf48XCWOKIYmuTtfxHF4S1cIin6ll0ec5E2InINL/ZCNn1kCvOJctaIuwfC24b9TD8FnGKVeXSC
+	NQ12qeCZ4o1YE3gektRlhrfhf7CKvtk4YVuiCjFa9iGX/L6K7EsBNMHN3aH9b9DdzI0ISjO2S2A
+	w6RZkPdM8s22PbMJBRAtYfy58rs9wYZhbczrzvsmTKanddFa4KAi44PC+SvkFso7xJybBd7/Xkb
+	LENqW/k7pacLKRiPd
+X-Received: by 2002:a5d:5f51:0:b0:4b3:e5d7:215a with SMTP id ffacd0b85a97d-4f00dbfd874mr42982687f8f.24.1798658878276;
+        Wed, 30 Dec 2026 11:27:58 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f169a5492csm20912066f8f.0.2026.12.30.11.27.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 11:27:57 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, James Hogan <jhogan@kernel.org>,
+ Mike Turquette <mturquette@linaro.org>, Michael
+ Turquette <mturquette@baylibre.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, Ulf
+ Hansson <ulfh@kernel.org>, Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, Stephen Boyd
+ <sboyd@codeaurora.org>, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH 3/9] clk: use __clk_set_parent() to switch parents in
+ clk_change_rate()
+In-Reply-To: <875wwi4v6t.fsf@bootlin.com>
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+ <20261218-clk-ccf-range-fixups-v1-3-3c515a04a7f4@baylibre.com>
+ <875wwi4v6t.fsf@bootlin.com>
+Date: Wed, 30 Dec 2026 20:27:56 +0100
+Message-ID: <1ja4lmsh4z.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -65,102 +114,50 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfCxsU/Z8s7f0VHmtX7i4oGNDZ+PZiW7ma7fALWFM98+kdqX4ytfmj0ntdrKtDrQmFgRYp4pgELlERiRlze0eu4yQEWdgd4fLHjYJRPaOBFApsCf/Fuvq
- HwRBQHZ3wr1mjU/cQhkgdncVpcCGW9sOAc2FRU4TGuqFIAJyQuAfG9unJMh6uWEtxSbthtk4FOOcXb11GWv+gtOxMJNWSGaCx+IWwzZ28RhilvndQ2SmaR4p
- rfec6lhlWORiUh28hBKLShFK703ys5I9p8U12WiILGj4cIpd441by9heJ+WBw2rR4aBfJMZO6LZL04v8EsyrS9VkoELKWWxg42dL8eo66vebhzJ/OBNl98yJ
- TRrUAJe9UrzIiJ83M66Fmjrq+yc2zNXA3Ogl0sU8ogKybxluH/kg4b4fFAYHyUOVNb3TIPr+sh1KQKpKp1DytWw04FUsY8yQDiTlj/RXm7ZGcpKOdMr8/NC1
- epnRJ7+wUNXDB2gZX+LdJ1ZrNU6iiMl/GcUgfQstaU3oS3GxQop3g9hfI3eilHJzGX/GdmoeRuhj96i45A9qAmT/i4y5xAbRmy5K1jjSB4RmAImYS5Uq9YNC
- pEcUANL2XlazvamirFqH80gC
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-pll-system-32k is described as a fixed factor clock, but the hardware
-gates it: bit 30 of the HDMI CEC clock register switches the 32 KHz
-output of PLL_PERIPH0(2X). The bit is only set as part of the hdmi-cec
-clock. Without an HDMI driver, a user of pll-system-32k gets no clock,
-even though the clock framework reports it as enabled.
+On Thu 24 Dec 2026 at 15:20, Miquel Raynal <miquel.raynal@bootlin.com> wrot=
+e:
 
-This breaks boards which feed a WiFi/Bluetooth module from the 32 KHz
-fanout pin (PG10) with this clock as the parent. On the Rongpin PRO-T507
-with an AP6236 module, WiFi fails with "HT Avail timeout" and Bluetooth
-with "Reset failed (-110)". Both work as soon as bit 30 is set by hand.
+> On 18/12/2026 at 20:05:09 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
+>
+>> clk_change_rate() has its own copy of the parent switch sequence of
+>> __clk_set_parent(). This copy has no error handling. If the hardware
+>> refuses the switch, the framework continues as if the clock has the new
+>> parent.
+>>
+>> Use __clk_set_parent() in clk_change_rate(). When the clock has
+>> set_rate_and_parent(), __clk_set_parent() can now program the rate
+>> together with the parent.
+>>
+>> If the hardware refuses the switch, the clock tree now keeps the old
+>> parent, as the hardware does. clk_change_rate() still does not report
+>> the error.
+>>
+>> Fixes: 3fa2252b7a78 ("clk: Add set_rate_and_parent() op")
+>> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+>
+> Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+>
+> I don't know if you intend to prevent these fixes to be backported or
+> not? If that's the case I would recommend to explicitly tell it with a
+>  Cc: stable-no-autosel tag (I don't remember the exact line for
+>  that). If you however do intend to see them backported, an explicit tag
+>  might be relevant.
 
-Describe pll-system-32k as a gate with a fixed divider, and make it the
-parent of hdmi-cec. This leaves only bit 31 as the gate of hdmi-cec, so
-that disabling it doesn't stop the 32 KHz clock for the other users.
+Good point. I don't intend to have this one backported, nor most of the
+others. They are behavior changes for things that does not seem to have
+bothered too many people so far.=20
 
-Fixes: 31ab5169803e ("clk: sunxi-ng: h616: Add PLL derived 32KHz clock")
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
- drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 26 +++++++++-----------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+>
+> Cheers,
+> Miqu=C3=A8l
+>
+> _______________________________________________
+> linux-amlogic mailing list
+> linux-amlogic@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-amlogic
 
-diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-index 8f53605eaafa..c123d0d62d42 100644
---- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-+++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-@@ -624,26 +624,15 @@ static SUNXI_CCU_M_WITH_MUX_GATE(hdmi_clk, "hdmi", hdmi_parents, 0xb00,
- 
- static SUNXI_CCU_GATE(hdmi_slow_clk, "hdmi-slow", "osc24M", 0xb04, BIT(31), 0);
- 
--static const char * const hdmi_cec_parents[] = { "osc32k", "pll-periph0-2x" };
--static const struct ccu_mux_fixed_prediv hdmi_cec_predivs[] = {
--	{ .index = 1, .div = 36621 },
--};
-+static const char * const hdmi_cec_parents[] = { "osc32k", "pll-system-32k" };
- 
- #define SUN50I_H616_HDMI_CEC_CLK_REG		0xb10
- static struct ccu_mux hdmi_cec_clk = {
--	.enable		= BIT(31) | BIT(30),
--
--	.mux		= {
--		.shift	= 24,
--		.width	= 2,
--
--		.fixed_predivs	= hdmi_cec_predivs,
--		.n_predivs	= ARRAY_SIZE(hdmi_cec_predivs),
--	},
-+	.enable		= BIT(31),
-+	.mux		= _SUNXI_CCU_MUX(24, 2),
- 
- 	.common		= {
- 		.reg		= 0xb10,
--		.features	= CCU_FEATURE_FIXED_PREDIV,
- 		.hw.init	= CLK_HW_INIT_PARENTS("hdmi-cec",
- 						      hdmi_cec_parents,
- 						      &ccu_mux_ops,
-@@ -751,8 +740,10 @@ static const struct clk_hw *pll_periph0_2x_hws[] = {
- 	&pll_periph0_2x_clk.hw
- };
- 
--static CLK_FIXED_FACTOR_HWS(pll_system_32k_clk, "pll-system-32k",
--			    pll_periph0_2x_hws, 36621, 1, 0);
-+/* The gate of this clock is in the HDMI CEC clock register */
-+static SUNXI_CCU_GATE_HWS_WITH_PREDIV(pll_system_32k_clk, "pll-system-32k",
-+				      pll_periph0_2x_hws, 0xb10, BIT(30),
-+				      36621, 0);
- 
- static const struct clk_hw *pll_periph1_parents[] = {
- 	&pll_periph1_clk.common.hw
-@@ -881,6 +872,7 @@ static struct ccu_common *sun50i_h616_ccu_clks[] = {
- 	&bus_keyadc_clk.common,
- 	&hdmi_clk.common,
- 	&hdmi_slow_clk.common,
-+	&pll_system_32k_clk.common,
- 	&hdmi_cec_clk.common,
- 	&bus_hdmi_clk.common,
- 	&bus_tcon_top_clk.common,
-@@ -907,7 +899,7 @@ static struct clk_hw_onecell_data sun50i_h616_hw_clks = {
- 		[CLK_PLL_DDR1]		= &pll_ddr1_clk.common.hw,
- 		[CLK_PLL_PERIPH0]	= &pll_periph0_clk.common.hw,
- 		[CLK_PLL_PERIPH0_2X]	= &pll_periph0_2x_clk.hw,
--		[CLK_PLL_SYSTEM_32K]	= &pll_system_32k_clk.hw,
-+		[CLK_PLL_SYSTEM_32K]	= &pll_system_32k_clk.common.hw,
- 		[CLK_PLL_PERIPH1]	= &pll_periph1_clk.common.hw,
- 		[CLK_PLL_PERIPH1_2X]	= &pll_periph1_2x_clk.hw,
- 		[CLK_PLL_GPU]		= &pll_gpu_clk.common.hw,
-
-base-commit: b5bf2acdefc53631921a0877243bc2c9bf18143e
--- 
-2.47.3
-
+--=20
+Jerome
