@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798633612;
-	b=PCZhIYjxuapdSVXiZ+1fIVStIdM0qIXxa8gmG+NpqzN3eC7NXa5tup+LyoDM3AOAyvWN
-	 +0BZ/MSAgBPewwenD1Vv208aLEvUZPvnfrlrGqyRWyE55+N/xUd1Oa2EqW4OqeQhr9nxq
-	 aIWAJEtSlmEWXeh80YtUztND8WPuRhxQGpLeUSKEREmzWmncy536fio3XPSp9AxDoCDBM
-	 XGutlul13hqTXzRLj8nlmB4RBQwbj6RypNrnoiivIvf/fEBnJjQ+nunif06WdF/ZJsWZt
-	 UXixuE/uuOWj7FDJF2qU23V55Qv/CeKuupCocElMSeqY7durC4a4/+yZn9WkdYPKbag==
+	t=1798633881;
+	b=l7as+vZHXomzamIuwt13ehzNWQEl5TaCNAZ2grYvCkjeV1oXWpqKjWQRKuB63qTPdsX6
+	 CqjFyBTQ2KZUsba/WeT8lMJrhDNcQP8gXbaShjoW5qzXoFxKJt9hZ/HF9iqlAFPsqEWao
+	 fgPLMX4WaBqspGai9YkCWuQwtsJRZGTBDB8ezcDgNjlzHDTe8DuHA2ySJpqZXT8NKE4Sn
+	 mffDTJY222kceaLvHFEPB+NbUQZsWpcygspvE/ldv7LjN4ZodKxh17B/TmBaU0/KVzVpe
+	 jjxaBIgNFYYmILY0RlrllnMFlkbxEKs/VSrU68IqO8wppkYcWhrxGCPWvs/dfpGvDAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633881;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fD/gBoLoixtOfOn3Q6gdAsPa7S4c7ccNv2j9jSyRdkg=;
-	b=QZunyAJZNPX8QGCC3EsOhvYHugILyL0GA9Bz50ftT+LcgeQmIjsRGUPlccWKwZ3OCW3a
-	 Iq6SYdEslR/qvvHK7PtYpPOSvGSgwAfAO6oET2m0pgrzZoGKJ1KydGP9W0e8ITTsz79KB
-	 +ioO3xnuIZKPk54qXBhHrsnq1OEJ6//2wiJgUFxa8DpoWHKbJHlH5PhuwU6V934yC5Rga
-	 M3s3shPqw5OZ8VUAI/izXa6WAgmJj5PqqFtuEtlIlJ5g7nEXXiwtcX4cAL6hpfVlqedQA
-	 yBBQhNUlG27ncxedAY7u2VLeKlvTqWTC4hPGf/aJpFvmJTQwTdpiyRpdudYN6MprY3A==
+	bh=VuaaYi8Lz5GBwwKBqqACLYKOT3aMSomn3w7+WmOipOM=;
+	b=IA4SjmDcpTzdc9fP8gWDgHVP9XE+ah19pRJImukN2iuzv7voq9k8r/9e21tPoLWIUKnQ
+	 tc6gX6NvvbmQ2PMMA6wWJavcjg0hN0XN7MGG5CERYMg8xDthkiL4/ha7QgTbaegQ801vn
+	 rqOo3mwKHYZ7LDwPnwlgOIDiPcpbWO90GrrIblW2Kq3C7leTWS0porLD5TQjsXnFIYkq2
+	 4jZg2b/09/DxHF1Cl0fx39tl0yfHUjyzZPEuXV/VkcvpTu1D9M5c7RklLjTkCPVGCZktf
+	 hObltbDtAWfVW7sz7tcpQEkWMB09ieMWtF5IZe1zigj3MQihLdvUlRtNBjY8jTUAZwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKZRYlLI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1F6KuHE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C19606A31F;
-	Wed, 30 Dec 2026 12:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7498A606A31F;
+	Wed, 30 Dec 2026 12:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKZRYlLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9F771F000D9;
-	Wed, 30 Dec 2026 12:26:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1F6KuHE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B873B1F000D9;
+	Wed, 30 Dec 2026 12:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798633612;
-	bh=fD/gBoLoixtOfOn3Q6gdAsPa7S4c7ccNv2j9jSyRdkg=;
+	s=k20260515; t=1798633881;
+	bh=VuaaYi8Lz5GBwwKBqqACLYKOT3aMSomn3w7+WmOipOM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XKZRYlLIVHel8NCcIgm0jU2/B46WQA2rRSovlE5hrdcMM5LVPraNVei4H6b6CqBI2
-	 R+oHbhCo8NcnxT7p+S9LwrC4uRypGk3iUQClDWvNKZ3nzeinyC8okDiXRQDxI5hYSo
-	 jeG3UZh+MXYLk2M5NR0SiTm1ViemBIqcLW0MfWqslY8no0KgkyF7dDFMcda+ef3oJe
-	 xvG2/KZvX/NKz3TzYQ5VE6G0qXWs5mp56vZhqQlQVRXc7lbTU5BuZ6WsGu81oFvsMS
-	 QGaZoEWyz7YxXKLunrw/G99nV8Tsq0fkw2toeEzzSbPnwQ7iJqdoKapa7uIXsgcS3j
-	 Q+TZk9Hm9YuIA==
-Message-ID: <sashiko-outbox-292788@kernel.org>
+	b=K1F6KuHEBhBS0K/gO/FwBz8ZIM39T5erzMdi4Bt4/qwX45UTMKRzlXG81bQDQc8k+
+	 Q33evbRbG5A8aSrSmCFVBdiZzrfrmszUMi586HSpfbUmjkA6dEbLkLv/y7TP5vdjKE
+	 8TKXl6dUjn+S16P6Er9FgCsOcpxT8LsxAegZhCtP7vJKu8YJG/Q4eBMV4aGLQZMR6R
+	 igcerhuE4N9WKxkZtjwvNP3QIGGxrRD0yjeHBE2jhZn3Z4iub/wXMiw8WAEKJKNcgq
+	 6KCn1tzWGLdr1/w0E99cU8bqQgHHe8tXORAe1TbbARtE2c6jfZtSc+aVKeXrBTaonN
+	 iNUuMK9CnTuUg==
+Message-ID: <sashiko-outbox-292795@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v5 08/16] clk: meson: a1: Model the PLL pre-divider
- as a divider clock
+Subject: Re: [PATCH RFT v5 02/16] clk: divider: Reject a zero rate in
+ divider_get_val()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jian Hu" <jian.hu@amlogic.com>
 Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261230-meson_refactor_n-v5-8-d2400c9284d9@amlogic.com>
+In-Reply-To: <20261230-meson_refactor_n-v5-2-d2400c9284d9@amlogic.com>
 References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
- <20261230-meson_refactor_n-v5-8-d2400c9284d9@amlogic.com>
+ <20261230-meson_refactor_n-v5-2-d2400c9284d9@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,37 +61,70 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 12:26:51 +0000
+Date: Wed, 30 Dec 2026 12:31:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] clk: meson: a1: commit message omits a1_hifi_prediv restriction
-  to div=3D1
+- [Medium] clk: divider: unchecked divider_get_val() callers corrupt
+  MMIO registers
 --
 
-commit 7c4f7742fcbf6e6374adb2a78e8352499a508b64
+commit 375bd85f4ddea0a81cf2a67ec1d5a5ce560b8c2d
 Author: Jian Hu <jian.hu@amlogic.com>
 
-> clk: meson: a1: Model the PLL pre-divider as a divider clock
->
-> The pre-divider is currently described by a dedicated n parameter,
-> although it is a plain divider between the input clock and the DCO.
->
-> Model it as a regular divider clock and make it the parent of the DCO.
->
-> Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+clk: divider: Reject a zero rate in divider_get_val()
 
-[Severity: Low]
-Should the commit message mention that a1_hifi_prediv is also restricted to
-a divider of 1?
+This commit makes divider_get_val() return -EINVAL when rate is zero,
+avoiding a division by zero in DIV_ROUND_UP_ULL().
 
-Previously a1_hifi_pll allowed n =3D 1..31, so a 24 MHz input could produce
-exact integer rates such as 1000 MHz (n =3D 3, m =3D 125).  Forcing div =3D=
- 1 in
-a1_hifi_pll_prediv_div_table shifts non-24 MHz multiples onto the 19-bit
-fractional divider (999999985 Hz for 1000 MHz) to minimize PLL jitter.
+Link: https://lore.kernel.org/all/sashiko-outbox-260948@kernel.org/
+
+> diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+> index 731eb00f7bede..a7b752934935b 100644
+> --- a/drivers/clk/clk-divider.c
+> +++ b/drivers/clk/clk-divider.c
+> @@ -436,6 +436,9 @@ int divider_get_val(unsigned long rate, unsigned long=
+ parent_rate,
+>  {
+>  	unsigned int div, value;
+> =20
+> +	if (!rate)
+> +		return -EINVAL;
+> +
+>  	div =3D DIV_ROUND_UP_ULL((u64)parent_rate, rate);
+> =20
+>  	if (!_is_valid_div(table, div, flags))
+
+[Severity: Medium]
+Can returning -EINVAL here corrupt clock registers in callers that do not
+check divider_get_val() for negative errors?
+
+Previously, when table is NULL and CLK_DIVIDER_POWER_OF_TWO is unset,
+_is_valid_div() always returned true and the result was masked to width
+bits.  Now a zero rate from clk_change_rate() returns -EINVAL (0xffffffea
+as u32) to callers that store it unsigned and write it unmasked:
+
+drivers/clk/sprd/div.c:sprd_div_helper_set_rate() {
+    ...
+	val =3D divider_get_val(rate, parent_rate, NULL,
+			      div->width, 0);
+
+	regmap_read(common->regmap, common->reg + div->offset, &reg);
+	reg &=3D ~GENMASK(div->width + div->shift - 1, div->shift);
+
+	regmap_write(common->regmap, common->reg + div->offset,
+			  reg | (val << div->shift));
+    ...
+}
+
+Writing an unmasked -EINVAL << shift into shared clock registers clobbers
+adjacent gates, mux selectors, or sibling dividers.  Several other drivers
+(including dsi_pll_14nm_postdiv_set_rate(), sg2042_clk_divider_set_rate(),
+rzg3s_div_clk_set_rate(), and ccu_div_set_rate()) have the same issue.
+
+Callers of divider_get_val() should store the result in a signed int and
+return early on negative values before modifying hardware registers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-meson_refa=
-ctor_n-v5-0-d2400c9284d9@amlogic.com?part=3D8
+ctor_n-v5-0-d2400c9284d9@amlogic.com?part=3D2
