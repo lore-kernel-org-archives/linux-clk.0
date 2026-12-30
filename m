@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798670796;
-	b=OiF5oLhJpcrQqMuiXbj3Nn2XmIGmjr5rOrgwrdXRgDtZIybHP4Imh6g9MtFUoUaf8Chv
-	 1W9zg6hWcyNGbyU3aqCHOH5t8EHH7JT0uj4yNHP/e49nuvSx0gVTkeeHCZYwde/ZpW6a1
-	 9bxMtDKww3D4IJnrkm50mRa1ypDo1b5CYXKfyPR7niKJl6eFUre4463qornRJb1aEKuaO
-	 eW8maXxTlILoQBuiCBIdE95Q8cgbfAER3ZE5NPzYtxGbeIEVr3+MBQOPl3O8hB67d+1K9
-	 xYSt/EeZqefglvDC8Y3zEIHBL3FZ9R4L9ZhWeOvY6+6R2QYw18p8BCyNgZyQALTL1sw==
+	t=1798673464;
+	b=NPUyJsMkMrMc0H0U/A9piXtSSsgIhI7U/AzP3hlM5l4eeSB+ZdqGyp6pgZ5igIR1M/DX
+	 ZF6YPxdyajNQGw8biPxBkLCSRTg/8QFdtLbIpFSoCmIG2ZmPCE+cfzZ650SHy8IqHcgWw
+	 kJDg9dJPM3bgqfDhfiwlnsBp5Yk1QdE1DBDU99TeocqRvLK+dOHJ7yKFVbNZUQZuDwEPo
+	 BNCGHM/JjDyuHtcbpaY96EDG+C2f6ERy1u8jQdZjbe/WShJCeoSGclWoKjftlLq1u6zN2
+	 HtauUenqOkFUnbR7l5bGqMmR21M2Ha8sWzlLY+eDZndprHEDmcqs0D+IPLkFGeSzKDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798670796;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZnSWTZ+jxF+RAbsITGn2kwB5X0d7bmu5wnQIvTfinvU=;
-	b=kLPUE+xB8JMbyBmvMr7E68lS5TXlhvPyTvSxP6aiEtiViIJPOx4z4o9+433qdqVaTd5i
-	 PNMWY7eRi8G6jl4UgMjTgNxjF847qz8ZwUKNCQplvxmBH62T97kb9dGxcNVgwq37pMrvu
-	 AwAV9d+xstYPoR6xN81uQ60goB4dSLcISEc8xZBzbrZbAzmnDDs4fkyfVUDixUhZ9nR8s
-	 dgFXUS6uxokPNOUywjlFvOxDyGy1upbe5JAhQyPb3at5hRM1JRslAvMGnIud2taBpBLgi
-	 7k37pUUAfYmu6+1Occb2Vn4wTtxCrLnKg+kBfAf2gZQpVtQfGOrjL47EPNUvIAyrKLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798673464;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CMAE-Envelope;
+	bh=OUK3R3U4iDl1im2gs9Fpi1EC2qSNqCS5uRE2MZVQZm0=;
+	b=i9l3oqsROvNr2q+D0WVtsaIGkHim1HG7H4HJKszOYWofX3Aahv+PmJDwjzkAVkHjPBs0
+	 Q3Zz5UPq8rlP84YNR0fgc2psckHFokt5c1Hd814cjKqXbGxpT1BOeu741TSCwUHwM1VFx
+	 VW91lNegTsvg3g4EBBrbXmu5G9xwgSf43Dv2WkE1Kd6xsRADk+tVbHdbrPJyu6D/XOEPm
+	 x9lxMVrGF1ROm/E0zLT31doWapkV5k/H01amdmy6WzjNGNHY+QNEO3EckPcr4CFCrZha8
+	 c5EwoVbX641Yp0Hl3KpRILPO6rKYRyJKF4hCEMuWUi29vf977WFEknfdqj55AgPnXeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JUDzdR//";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=benettiengineering.com;
+	spf=pass smtp.mailfrom=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=H2coGr4W;
+	arc=none smtp.remote-ip=62.149.158.217
+Received: from smtpcmd01-g.aruba.it (smtpcmd01-g.aruba.it [62.149.158.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7859606A31F
-	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 22:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0BD606A31F
+	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 23:31:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A0BD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUDzdR//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF531F000DA;
-	Wed, 30 Dec 2026 22:46:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798670795;
-	bh=ZnSWTZ+jxF+RAbsITGn2kwB5X0d7bmu5wnQIvTfinvU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JUDzdR//e4BeqjoOJNfu0KlOu6z64gnKtIrl7WOUrCs0GX1zO9VnXD9gIL2Rb8iLT
-	 eiFLBwhWJdNNf8ENMiWTVVFOeB+8Hh+XMThGMy3ziA+pirelyTx+2cvDL9/G4UPb7S
-	 yG1VvJxaCXu4p3zTt88+Mw00jArz/goA1LXZyeSk4wJvRYXIU2DZ3fRjlnowqgKYni
-	 UpAqRUmJKvg6x6r4k+AzUnbI0VvwDNTBqvPtoEB9GgUJMTzhMa0JVEOhTbxkhmsoHY
-	 eLbJ2nYwBwO4ZnovIdQVhq0C0qW1o16ePHPLXvqlp6ujdiQgsnK6E1XaUAjBxvv5Y/
-	 JVFDm2jOR3VDg==
-Message-ID: <sashiko-outbox-293384@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/15] clk: only record the rate requests of the
- consumers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jerome Brunet" <jbrunet@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <20261230-clk-ccf-range-fixups-v2-6-bfa55375deb0@baylibre.com>
-References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
- <20261230-clk-ccf-range-fixups-v2-6-bfa55375deb0@baylibre.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=H2coGr4W
+Received: from localhost.localdomain ([87.2.175.133])
+	by Aruba SMTP with ESMTPSA
+	id j389xsGhfLOpzj389xLoTJ; Thu, 31 Dec 2026 00:30:53 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+	t=1798673453; bh=rQ8tyw9Iq8XOlRYhat3CBQZtTN/dsu3wx0+c8mW1WhI=;
+	h=From:To:Subject:Date:MIME-Version;
+	b=H2coGr4Wb7vbtqFjJ0nEWOtAwffsizPZFoqHlcPFtcI2VBW1L3HHRZ1cREDMq2wkz
+	 I6AJmEcndKqdMaxIr0XFDGh+eHHFrJ7lwO/PyoK5basPUcfbynQTOw7V4cHqSd3z6X
+	 RqZHrQP365FLh2QGRy26G+ljr+df95WPj1XowYNNFCFxlTlr3XdUxxSgr0FchduJ6M
+	 KvRi5AzVe7wmPBvWz7SgCZttvny2rEdkluP0hK/+zGkEaaiidnsLSvnmuwN9wbwx9u
+	 BcMF2XxH2nrMNHRQKxXGowgXDjtTKDw9GRMRIKplqON7PGnJXVa9yJyePxV/FeLot2
+	 ptVC1UFquaKiA==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: Heiko Stuebner <heiko@sntech.de>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Elaine Zhang <zhangqing@rock-chips.com>,
+	Finley Xiao <finley.xiao@rock-chips.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	linux-clk@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Giulio Benetti <giulio.benetti@benettiengineering.com>
+Subject: [PATCH 0/2] clk: rockchip: px30: limit the input rate of the fractional dividers
+Date: Thu, 31 Dec 2026 00:30:50 +0100
+Message-ID: <20261230233053.3819208-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,134 +71,55 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 22:46:35 +0000
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfMJGzRZMjxBHEk8Ndin83pJ7FuE0PK0AtSiq4Tqu7W3QzJRbB3URFD9dol4Pmy3XTOMCZUqZidgWF75L2UA0Jmo+REGMzfTGuLhQ70Fv/g4kEAn9QyZR
+ mibI7+bSgdJFPruWX33MW+j+8LwbITWX1HNtVX7MeCvzwRT/ZqztD/4Ihu3zeuk+4BIcSvKnqpHMt6vE+Ic0sXU++wbC8Y0vLx4fx0E6RTumtbX0/3Kuv9xj
+ 2PqTWEBMA5ahg4KFiJfOdCl5GeZh/ucmTigoXKnQNQyd+sJmiU4tOAFppAH0v3At2A+o9GXxV+y3gZPYW+r2uTcZc1SrRQYLq9UPeCCc84pxce6uJznTBrEL
+ l1o1MMPMeZ3Zuta2zMgNiVd0DIdZvtzIkBJaVSqd/Vyzdd2MxhL6SAKVXdNu1GObPeyDADhIdBbY8cYIGYgGPfgzUdFlTnVMMRO+DspweuiWqbB3zTMcUges
+ RhyAY9lb/AWcDhUO5qigzAzQGNiapvzaZYeeEeTd5uJh46J4V9XRthkWrMnHSmWmRhId3zSsTDer3fmqejtEsbFejOgdGV986MDmek9QFmuh28z38ePHdvJm
+ QmlFg7e4jKB4wlxoc4X3uPdq/HUcRjolC09H5vUxE7reeKzZf5d1wuaH9ky+LwVIbvO237ueMavelLgaHtxsq28H
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: clk_core_request_rate_nolock() ignores ancestor rate
-  protection
-- [Low] clk: KUnit range tests leak consumer clk on KUNIT_ASSERT failure
---
+The PX30 fractional dividers do not work with 1200 MHz at their input, which
+breaks some UART rates. This lets the Rockchip clock driver limit that rate
+and sets the limit for the PX30.
 
-commit 52dea41bde1e5946eb08f5a13dacf82f005a630e
-Author: Jerome Brunet <jbrunet@baylibre.com>
+Rockchip and Jagan Teki sent patches for this in 2019 and 2020, which were
+not merged. Patch 1 is a rework of those:
+https://lore.kernel.org/r/20201014022812.6733-2-zhangqing@rock-chips.com
+https://lore.kernel.org/r/20201028114259.219698-1-jagan@amarulasolutions.com
 
-clk: only record the rate requests of the consumers
+I did all the tests on a PX30 Mini EVB.
 
-This commit moves the core->req_rate update out of
-clk_core_set_rate_nolock() into a new clk_core_request_rate_nolock()
-helper called by consumer rate-setting entry points, skipping the update
-when the clock is protected.  It also adds KUnit tests for preserving
-and ignoring rate requests across range changes.
+Bluetooth, BCM43430A1 on uart1:
+- Problem: at 921600, 1000000, 1500000 and 2000000 baud the controller did
+  not answer after the speed change, at 460800 baud the firmware download
+  failed. 115200 and 3000000 baud worked.
+- Cause: at the failing speeds the uart clock came from the fractional
+  divider with 1200 MHz at its input. At 1500000 baud the same 24 MHz worked
+  when made from 48 MHz. 3000000 baud does not use the fractional divider.
+- Fix: with the input limited to 600 MHz all the speeds work, 20 runs out of
+  20 in different orders, 13 of them with 600 MHz at the input.
 
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 9438e22f9c708..dd86e078c12e5 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -2643,13 +2643,28 @@ static int clk_core_set_rate_nolock(struct clk_co=
-re *core,
->  	/* change the rates */
->  	clk_change_rate(top);
-> =20
-> -	core->req_rate =3D req_rate;
->  err:
->  	clk_pm_runtime_put(core);
-> =20
->  	return ret;
->  }
-> =20
-> +/*
-> + * Set the rate a consumer asks for, and remember it. A request that ano=
-ther
-> + * consumer's protection keeps from being applied is not remembered.
-> + */
-> +static int clk_core_request_rate_nolock(struct clk_core *core,
-> +					unsigned long req_rate)
-> +{
-> +	int ret;
-> +
-> +	ret =3D clk_core_set_rate_nolock(core, req_rate);
-> +	if (!ret && !clk_core_rate_is_protected(core))
-> +		core->req_rate =3D req_rate;
-> +
-> +	return ret;
-> +}
+Audio, RK809 codec on I2S1:
+- I2S1 has the same kind of divider, so it gets the same limit. I did not
+  see a failure there without the patches. With them, playback runs at 44.1
+  and 48 kHz with 600 MHz at the input of the divider.
 
-[Severity: Medium]
-Can this still record an unapplied request in core->req_rate when an
-ancestor clock is protected?
+The board ran Linux 7.3.10 with these patches. On rockchip/for-next they are
+only build tested. The other UARTs, I2S0, I2S2 and PDM get the same limit
+but are not tested.
 
-clk_core_rate_protect() propagates protect_count upward only, so a
-CLK_SET_RATE_PARENT child under a protected parent has protect_count 0.
-On clk_set_rate(), clk_core_determine_round_nolock() clamps the parent
-to its current rate and clk_core_set_rate_nolock() returns 0 early.
+Finley Xiao (1):
+  clk: rockchip: allow to limit the input rate of fractional dividers
 
-clk_core_rate_is_protected(core) is then false on the child, so
-core->req_rate is overwritten with the blocked request.  Once parent
-protection is released, a later clk_set_rate_range() on the child reads
-that stored rate and unexpectedly reprograms both child and parent.
+Giulio Benetti (1):
+  clk: rockchip: px30: limit the input rate of the fractional dividers
 
-A child with its own divider can still satisfy a request under a
-protected parent, so the early bailout path needs to distinguish
-requests satisfied locally from those clamped by ancestor protection.
+ drivers/clk/rockchip/clk-px30.c | 45 +++++++++++++++++----------------
+ drivers/clk/rockchip/clk.c      | 25 +++++++++++++++---
+ drivers/clk/rockchip/clk.h      | 21 +++++++++++++++
+ 3 files changed, 65 insertions(+), 26 deletions(-)
 
-[ ... ]
+-- 
+2.47.3
 
-> diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
-> index fb474142599be..428694a9868b1 100644
-> --- a/drivers/clk/clk_test.c
-> +++ b/drivers/clk/clk_test.c
-
-[ ... ]
-
-> @@ -1889,6 +1927,72 @@ static void clk_range_test_set_range_get_rate_lowe=
-red(struct kunit *test)
->  	clk_put(clk);
->  }
-> =20
-> +/*
-> + * Test that bringing a clock inside a new range is not taken as a reque=
-st, so
-> + * that widening the range again gives the clock back the rate asked of =
-it.
-> + */
-> +static void clk_range_test_set_range_keeps_request(struct kunit *test)
-> +{
-> +	struct clk_dummy_context *ctx =3D test->priv;
-> +	struct clk *clk =3D clk_hw_get_clk(&ctx->hw, NULL);
-> +	int ret;
-> +
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
-> +
-> +	/* The consumer requests a rate */
-> +	ret =3D clk_set_rate(clk, DUMMY_CLOCK_RATE_1);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-
-[ ... ]
-
-> +static void clk_range_test_set_range_protected_request(struct kunit *tes=
-t)
-> +{
-> +	struct clk_dummy_context *ctx =3D test->priv;
-> +	struct clk *owner, *other;
-> +	int ret;
-> +
-> +	owner =3D clk_hw_get_clk(&ctx->hw, NULL);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, owner);
-> +
-> +	other =3D clk_hw_get_clk(&ctx->hw, NULL);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, other);
-
-[Severity: Low]
-Do clk_range_test_set_range_keeps_request() and
-clk_range_test_set_range_protected_request() leak their consumer clk
-handles if a KUNIT_ASSERT_* fails?
-
-Because these tests use clk_hw_get_clk() instead of
-clk_hw_get_clk_kunit(), an assertion abort skips the trailing clk_put()
-calls, leaving core->ref non-zero so clk_unregister() in clk_test_exit()
-never frees struct clk_core.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-clk-ccf-ra=
-nge-fixups-v2-0-bfa55375deb0@baylibre.com?part=3D6
