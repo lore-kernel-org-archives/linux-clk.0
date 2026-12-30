@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634133;
-	b=4RinkM0TUiMNr+TL04Kkws/+/8TNIjiC5V+O9MYyIqtd5RO2U4wT/hicyJ7UW8TOvz7c
-	 lqkXBfU5wwhwMgzx16+l9iboQ1s7iEpPFDkgA2+EWdfOHqsSRT9TEX65Xc0FhfZ6WyvhK
-	 i9cMly1D0EbTgskpP6+A1SrRYKFtfDwj2QfgrRz3ewBc1V7RaWZABOr8TDJD/tRmJehJl
-	 diegcd8NmeEd11lgSH4Oy9YeWw1+TOsB4rb1LRqKZjf9n4TextdLdjGljMU8Af8X66C6X
-	 kNJdLIdImWN7POGrVYz9HQG5LtTeEdrqrcsg2VGJbBC1c3eLyWk7A/7atXWH4nhg6rA==
+	t=1798634208;
+	b=Efvt4gW2TG3ljrx5H4SJjdS33yl2FPEdDwt6UjkkB75xyFtrfBJX4EeGchZr69F+8X3+
+	 j98C+IqR+Ha5WHgxiy0B1fiILZCls1zsD6+wqfJSuq+lifmqyADDiXTZMVYIiYIMrUKO1
+	 RHAHXfcOYC5Fa7GRLVZ0T89ZkWeNxW22SEv0pveUJasw3TXki+Ptuo06DI5jhpZfw1g90
+	 aA4Eu+S1/oM1Lb/bVuHoLtgkAoL1dt7zzMcC3+OsfEI9x/+Gj7x4HaRtfvqKdodDoSkRz
+	 cQ6FM+le/Y2xKhFUW5YodK5QlY1F+MZuOSfYE3l55aSTBI8QSCUFMMqlijVzD8d2M4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634208;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=A73Bk+qHE7BxbN73HamTEqL1zGRuOTaNesYvAJrGNTA=;
-	b=a6s+jGbhbOrKL/0C9OVHf5TvRz9RAxB9EKMqkcPVJaXcfQ5x+D8qZqb09Sq2Mczf8zk4
-	 yeP7EI4PpJEBQpUbOzCWu0yw+A/w7GHkIonEPyRsVR6SqJjFCKEfrXfOMaiIY/QxReyzC
-	 4rOLB4fQEugeNfz17+GrlKact03PjwtoOVRgq0YFtpycBgmVOZqGuufE8deVsc+WZm2sc
-	 EWkVW+MGwNzGsI9xlJCJ4LfOnxwzk+CI88xYn9D9jbk3Be03NNnhWjX+4VYr7slAOvWCD
-	 jyefA7apcy9m/25i6mliX3Z4ZBDwIDhNmy+UvNjRWYcCMHKVwnhHQ9veKoaz3N+164Q==
+	bh=wh1hYRWdd/s814dkMYDczx/t0X1bvanGUKGKCdUlcWc=;
+	b=fA4ctlXlqd/kHu+m4voxJyIZyQUEmkZEAiR+Vv1GtwbSraDWjS1HDiusSuwmS4FYE+ZM
+	 P0kDwZn4f1ejlQ30kd5wUJ37aDhaCrryc5agDF+AM5MHKwEVr18RAfTXzAWLlVxOJKtFM
+	 kxUk9Nn8TwYME8OWOQi6KCpJXsHRsjaZDBnD7vV09UCs088FDZvcRk2pRwj85cbVakQfm
+	 x/RbZeEbU0dYmnSI+UiwRg/Fs1tGl+AWd+sJHsA0q++fBzFgo0+MS1/tEvHf2DZZxsfkb
+	 ye3dieU4TDQ8ym2l4eYXYmmv08N6Q0r2JC0VtgIfqM5mjGpDmTz5Wc/b/vbpuUi1oGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PK/nNhzZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eweq+TP3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60188606A31F;
-	Wed, 30 Dec 2026 12:35:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5561E606A69D;
+	Wed, 30 Dec 2026 12:36:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PK/nNhzZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4C31F000DB;
-	Wed, 30 Dec 2026 12:35:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eweq+TP3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE4E1F000DB;
+	Wed, 30 Dec 2026 12:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798634133;
-	bh=A73Bk+qHE7BxbN73HamTEqL1zGRuOTaNesYvAJrGNTA=;
+	s=k20260515; t=1798634208;
+	bh=wh1hYRWdd/s814dkMYDczx/t0X1bvanGUKGKCdUlcWc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PK/nNhzZt6klau3cXCR8h3EOP3k7pKQMiDiGAnk4vWkf4z/v0QPRvsdc7LRkzkl8d
-	 Gk0+QWnGyefaHOobZzPmc/JpCSCbW+rukuouMtH0x4xWDeFhGTT6hqNwwRSSRGdTo7
-	 BtScv5ChW3jK+LU7pp1KA5Cvi8cCxPDVvGQmGJ4vcH13jMLOPZlK6YbqdAEZ8OU0Ih
-	 PbRUvoRhsQPiwf0tAaVTgwxn3JCKx59ur+2Ghe+cnuejzvL0gGrY2ZFXEXqF/qm5GM
-	 5kxe5Ckzto0PKL6zgAd+5vFm8WNalw4ByJDQ3J4scjMn2+WWuDjWZWEAn6vRFj1r4D
-	 6EmI6ry4UNMyg==
-Message-ID: <sashiko-outbox-292801@kernel.org>
+	b=eweq+TP36HxNWsMLtMnbDAVJGLEPLjodHQbCnOzSzPXAHSXHcr0OsYownJw4RMMbY
+	 /cuKGF8cdzBYFl6Rm1lp5uVkMnrbHH1A1tCUzTsdCR6y1S5/bqXNATGVO0F00bHP71
+	 2ixKS16ROU1VxHCiq/GoyFWBuoaxJ1EljRrPP4L/4HVX7GPS/AnxCTmUjdLMURtntV
+	 mGVoPNKMeMEZXk5CFj2FS9b2VUcjleRVv5M1zmmu0l1NB1pSdLQWu5xaVPuX76pHOO
+	 8PEr1bAvmFXjc7ATSU9LIBwfAV2kCHesyfo6RGTnOb3g20uPIHqJBr8i96B2uGRG5J
+	 W2YqzfS0X20Fg==
+Message-ID: <sashiko-outbox-292803@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v5 11/16] clk: meson: g12a: Model the PLL
+Subject: Re: [PATCH RFT v5 12/16] clk: meson: meson8: Model the PLL
  pre-divider as a divider clock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jian Hu" <jian.hu@amlogic.com>
 Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261230-meson_refactor_n-v5-11-d2400c9284d9@amlogic.com>
+In-Reply-To: <20261230-meson_refactor_n-v5-12-d2400c9284d9@amlogic.com>
 References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
- <20261230-meson_refactor_n-v5-11-d2400c9284d9@amlogic.com>
+ <20261230-meson_refactor_n-v5-12-d2400c9284d9@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
@@ -61,95 +61,62 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 12:35:32 +0000
+Date: Wed, 30 Dec 2026 12:36:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] clk: meson: g12a: missing CLK_SET_RATE_PARENT breaks PCIe PLL
-  rate ops
+- [Medium] clk: meson: meson8b: single-entry prediv tables report 0 Hz
+  for valid N
 --
 
-commit f76293737a508409a36b1343daffbd2a488f79c9
+commit 6d81f18617d4f99e56e451c011409fcab9c8460a
 Author: Jian Hu <jian.hu@amlogic.com>
 
-clk: meson: g12a: Model the PLL pre-divider as a divider clock
+clk: meson: meson8: Model the PLL pre-divider as a divider clock
 
-This commit models the G12A/G12B/SM1 PLL pre-dividers as standalone
-clk_regmap divider clocks and reparents each PLL DCO to its pre-divider
-instead of using the dedicated n parameter.
+This commit models the Meson8/8b/8m2 DDR, fixed, HDMI, sys, and gp PLL
+pre-dividers as separate divider clocks and makes them parents of their
+respective DCOs instead of using the PLL n parameter.
 
-> diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
-> index beed610e4a825..1bc27aff7140c 100644
-> --- a/drivers/clk/meson/g12a.c
-> +++ b/drivers/clk/meson/g12a.c
+> diff --git a/drivers/clk/meson/meson8b.c b/drivers/clk/meson/meson8b.c
+> index bc029c6ab622d..974941f7f467a 100644
+> --- a/drivers/clk/meson/meson8b.c
+> +++ b/drivers/clk/meson/meson8b.c
 
 [ ... ]
 
-> @@ -609,6 +693,32 @@ static struct clk_regmap g12a_hifi_pll =3D {
+> @@ -185,17 +197,42 @@ static struct clk_regmap meson8b_fixed_pll =3D {
 >  	},
 >  };
 > =20
-> +static struct clk_regmap g12a_pcie_prediv =3D {
+> +/* Force the pre-divider at 1 to minimize PLL jitter */
+> +static const struct clk_div_table meson8b_pll_prediv_div_table[] =3D {
+> +	{ .val =3D 1, .div =3D 1 },
+> +	{ /* sentinel */ }
+> +};
+> +
+> +static struct clk_regmap meson8b_hdmi_prediv =3D {
 > +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_PCIE_PLL_CNTL0,
+> +		.offset =3D HHI_VID_PLL_CNTL,
 > +		.shift	=3D 10,
 > +		.width	=3D 5,
-> +		.table	=3D g12a_pll_prediv_div_table,
+> +		.table	=3D meson8b_pll_prediv_div_table,
 > +		.flags	=3D CLK_DIVIDER_INVALID_ZERO,
 > +	},
-> +	.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "pcie_prediv",
-> +		.ops =3D &clk_regmap_divider_ops,
-> +		.parent_data =3D &(const struct clk_parent_data) {
-> +			.fw_name =3D "xtal",
-> +		},
-> +		.num_parents =3D 1,
-> +		/*
-> +		 * The PCIe prediv register reads zero on power-on.
-> +		 * CLK_DIVIDER_INVALID_ZERO makes the first rate return 0 Hz,
-> +		 * which gets cached by CCF. The PCIe PLL enable callback
-> +		 * later writes a valid non-zero divider value. Use
-> +		 * CLK_GET_RATE_NOCACHE to avoid stale cached rate.
-> +		 */
-> +		.flags =3D CLK_GET_RATE_NOCACHE,
-> +	},
-> +};
-
-[ ... ]
-
-> @@ -674,8 +779,8 @@ static struct clk_regmap g12a_pcie_pll_dco =3D {
->  	.hw.init =3D &(struct clk_init_data){
->  		.name =3D "pcie_pll_dco",
->  		.ops =3D &meson_clk_pcie_pll_ops,
-> -		.parent_data =3D &(const struct clk_parent_data) {
-> -			.fw_name =3D "xtal",
-> +		.parent_hws =3D (const struct clk_hw *[]) {
-> +			&g12a_pcie_prediv.hw
->  		},
->  		.num_parents =3D 1,
->  	},
 
 [Severity: Medium]
-Does omitting CLK_SET_RATE_PARENT on g12a_pcie_pll_dco break rate
-negotiation and caching for CLKID_PCIE_PLL?
+Can these single-entry divider tables cause valid boot-time pre-divider
+settings to recalculate as 0 Hz?
 
-On power-on, HHI_PCIE_PLL_CNTL0 reads 0 so g12a_pcie_prediv caches 0 Hz.
-When usb3_pcie_phy applies its 100 MHz assigned-clock-rates,
-clk_core_init_rate_req() passes that cached 0 Hz to
-meson_clk_get_pll_parent_rate(), which returns -EINVAL.
+With CLK_DIVIDER_INVALID_ZERO set, divider_recalc_rate() returns 0 whenever
+_get_table_div() does not find the register value in the table, whereas
+meson_clk_pll_recalc_rate() previously decoded all 5-bit values 1..31.
 
-clk_hw_round_rate() turns -EINVAL into 0 Hz, matching the cached 0 Hz
-rate, so clk_core_set_rate_nolock() bails out early returning 0 without
-configuring g12a_pcie_pll_od or refreshing cached rates.
-
-CLK_GET_RATE_NOCACHE on g12a_pcie_prediv does not avoid this because
-clk_core_get_rate_recalc() only checks the flag on the queried clock, not
-ancestors.  Even after meson_clk_pcie_pll_enable() writes the register,
-clk_get_rate(CLKID_PCIE_PLL) stays 0 Hz and clk_set_rate() still no-ops.
-
-Adding CLK_SET_RATE_PARENT to g12a_pcie_pll_dco lets rate determination
-negotiate g12a_pcie_prediv to 24 MHz (N =3D 1).
+If the bootloader leaves meson8b_hdmi_prediv or meson8b_sys_prediv with a
+pre-divider other than 1 (or meson8m2_gp_prediv with a value other than 3),
+the PLL and downstream clocks such as cpu_clk report 0 Hz until
+clk_set_rate() is called.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-meson_refa=
-ctor_n-v5-0-d2400c9284d9@amlogic.com?part=3D11
+ctor_n-v5-0-d2400c9284d9@amlogic.com?part=3D12
