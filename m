@@ -1,39 +1,38 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609822;
-	b=PamWYPhEaXo0UgWRK/rL5JgrdLQmDKz3/Y/mAzoyf/SmInIElv+BAunWpoJbpmxkaZTv
-	 lIfzCdWWFJ1DWfeB9EMTOcEwIFMK91ptw4MnqU+9uBfXmP0MwZuBpVw/NwMg662hCc2NX
-	 sM/TV04+qJ3cNEfgpfk9R65+1Vxzl/f4j/zcLEL1cSTZy4TYGl2EEOsxx8NaIfvz3kStD
-	 BvfOeaWYmRiYf/bMSQGMhmgv/+He6zG5dyr6s71zSuNOZ5kJ+47MvW1l0hh3wWC+EYREZ
-	 Pwa92tlFuKOU0K+dQC1YMh2hI2LK9wxYoZm93y8SVc14UHQ6hazKN2MgP22HxeB0sOg==
+	t=1798609827;
+	b=rHdefu0Vd/KXNZGfN68GDHYWTzAvVZ7muub3m9MDXs8T14rrPI2SkWkPMGzsAvcvDq18
+	 eDR7bLuFcMdS23aT1YAP3pyRtpu5C1IqvPxFU8qvQpf+A8lAUH8jkmH7UFjEZYze9EFut
+	 cd/h3w7q4tNwW9IpW3sYcrjxdvs/x9UdPK0gTyx0fTx6VxQG+TuiLl1Gi9/u0vTdPglHk
+	 lu5HeAkDonmgjEwwF7euhPLISaQInvk2uUyUZJhiATXU70XLFchHeQa358VdpVHivkwP/
+	 F1ESbpnEOv4xNLMsvZPWFWEkdejUjTtCl4VP6qvb6WUTH5kWf+QAuEVQjNBRIPEykbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609822;
-	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=PxZOA2HrdyjfkQuddZ3dtSiO4aDmbkg2gbPB7WGh1CU=;
-	b=Xms79J1ZvaqTHxoXLSyxXxqYm35Gyn365KK72jQaIOGhdTuBkrBweqdphH93dG6/HCXm
-	 U4K73TP90Kefy/7m1UxNarjbhGwVtkPfdtULjPyBbqpfUOWq7oAXybA8semRyd0xt0xN5
-	 QzC2FTFAshw6kLsCS9/4MdiJ0IjPyeFQ6c8BFolqcNPx+IzcQtGWeRKfwsOw9l55tpHW/
-	 JuaFsKab5BmzHteVhwxE90L8ePfnFDTSsgeahPF8WvMQHw/etfN7yz1gUwYNHKq11lkcN
-	 VGJeQZ8aEN2tAt66kodDwy+5zXObTVcpPJSFL9cRe24Kut+bkX7dAIHXk9YCw3+Y89A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609827;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=iJagcfzb6jGSZpLaTFSExXaHjq4DPbwKuk6Q+W4RKq0=;
+	b=G1XXVsEag1B3ZX842hDWuhtaGi+wHPDufQT6mm80adOlzg4EllrPXxRv8aPbrKbUILeE
+	 gznno+1CY8h8nljEmhQzHLQTI4rOFMNQ1s66U8G9BW+h2+2Fdlx2ZKheG6lzp8h9GXNKS
+	 1xEiyBwxRC/sbPfHUs2rk2fezibsvVyDt6US2QaUzk2nOAT/uWlivdhrNkub6dF4NPhnj
+	 A+DIrArKFC9oP0v48UAMrsmQXdkq/Yf+XC8dVXugL/HH+u0xnPVA5igj/m+ujchFyu9Jx
+	 cswNvQbqeGKTS2aEl3vv45d8VsKlVNc9aI1ic1sXvdB0McfavFTM963DQgHc41Nt6kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=krgm.moe;
 	spf=pass smtp.mailfrom=krgm.moe;
 	arc=none smtp.remote-ip=103.47.186.116
 Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7CA8606A335;
-	Wed, 30 Dec 2026 05:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CA8606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE8E3606A697;
+	Wed, 30 Dec 2026 05:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8E3606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
 Received: from [10.42.0.96] (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id 41575818;
-	Wed, 30 Dec 2026 11:20:10 +0530 (IST)
+	by krgm.moe (Postfix) with ESMTPSA id 2A88C818;
+	Wed, 30 Dec 2026 11:20:22 +0530 (IST)
 From: SignKirigami <prcups@krgm.moe>
-Subject: [PATCH v4 0/4] Add Qualcomm Netrani clock support
-Date: Wed, 30 Dec 2026 13:48:20 +0800
-Message-Id: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
+Date: Wed, 30 Dec 2026 13:48:23 +0800
+Subject: [PATCH v4 3/4] dt-bindings: clock: Add Netrani RPMh clocks
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -45,10 +44,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrE1C/buKWFQNBilpEYm4u2L5L
- d67wJJhslB6Fxg62PKiHWLfAzVI3RNy6wwiEGkYigQ1bUZqRjUvasIjwkw0MkqLNss7Apethjo
- +v2VV/7Z7M5La3g/c9wO9De/kdAAAAA==
-X-Change-ID: 20261125-netrani-clock-v3-72ba369d78fe
+Message-Id: <20261230-netrani-clock-v3-v4-3-d9c833c70099@krgm.moe>
+References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
+In-Reply-To: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
@@ -59,95 +57,41 @@ Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Dra <oss@bydra.dev>
 X-Mailer: b4 0.15.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3711; i=prcups@krgm.moe;
- h=from:subject:message-id; bh=gBrWS15XXVJZ0XMKs5vtX/zRN4/BSWqSPFPOSAtncKg=;
- b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrNJs9X4Gx5u09Ra49n0U4p64kSOoph6ai0dhG0
- maUCvsKDzCJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazSbPRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmN6Wgv/YFsgJ/WDCiz2lhYO6VRaOOKZSslYRPE
- DHwWBq7Yp5ZFx1SW/km73ysCM4aiu7gPEkj9j4q3V0xaf2HH/W2H97idAuz8BWzuSecha7uPYpe
- gjuejinE8gWl5J73n8wmFbEBuhRxtZbwFHcqrFNRP++femt/3mYeeNpcStnzNI2rvZ/K/+RTUXk
- koRWTtSWgqFiUeSwcReLLbEQRz3vp9YseX2hjJIn5wfdjkgNlcFerqmo3lAsW386Q49s3oAhj14
- WL3MlEXThcu8TbHO7VA8J4eHQea+5qjby0rt8RE//6q7THtTb3onvd/QwGnl1VpOlvd5i/aWyeb
- y/K2EZmhDcD+QhY/1xsQXslQ2agdha3xEQ8zRz+SMPQ1Zy5ao2nN+nJ/VdP5Wn5RHCEpcCvWtQ6
- 5n7rukSL3zJGRZgEIgC6VbKsnHa5LUAjE5iEdgdrNsu0Z3GGUiFQoe/ufu4UFMSeRksk4QNGbCz
- Gw97W7+FfHMKxBp8Lj77jjIg/eT1jrk
+X-Developer-Signature: v=1; a=openpgp-sha256; l=787; i=prcups@krgm.moe;
+ h=from:subject:message-id; bh=ERhLcZrPlRwKUEj4GbEjXsSPxN0kCZOoWA59qsl7SgE=;
+ b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrNJtC3wbHRj3GMfoVWf4Ctjreb2OYBE7bhiJel
+ jIZqWiuqS6JAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazSbQhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmNmAwwAsfinZlvW+Ou2Lp3iblT5DkZ95wFx4SX
+ 5WqmZ1Hr8ALDxZBEsLX89DiJLvBwmJwMYWkb//H5bKn8njIgVram3yVhTHoGVmpP/EzztiflxsD
+ fhAjUTejpmfEkLF7bpJCB8Po5Ed9n9eGwAvo1XlXDZetYmPYYO1reJWyR8uy5yXqfCecn2QTxWr
+ bxefx7qUlp19LXiQwXGIwgiZjtZyUJnwIY7NYS2aDNQR7p2xA9dhXhhk5Am81hYz8DTRGPaNfLl
+ w2Foo2nDJ4J4g5DuIxrMnisHRJlNKDAxHviX5WWuyWmgrEuhBQy8pm49r6tI12k5UJeQycOqJxm
+ kMZR16xSsoG57H+QMDksz8Cqzj9QOw5mttMj2sdqlp8JkMXBk+5dfCSWe5D9KJasfeRXqgl4AUv
+ JA/aFzUPV3pjmoFkD9bAn2VWBOkw1shNOy3kHdSCRJtOiHFdP7lmGNrTy3DxUD0QeKmS5l9o6zT
+ k3bFbxHEhoeuBbzBTLGmC/xSyQ0JVYf
 X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
  fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
 
-Add the RPMh clock data, GCC binding, and GCC driver for Qualcomm
-Netrani (SM7435). The implementation follows the existing Qualcomm clock
-controller infrastructure.
+Document the Netrani RPMh clock controller.
 
+Signed-off-by: SignKirigami <prcups@krgm.moe>
 ---
-This revision is a resend of following patch series:
+ Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-https://lore.kernel.org/all/20261228-netrani-clock-v1-0-72194960bb04@krgm.moe/
+diff --git a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
+index 43e6aa56ca4..2536e4b2f8c 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
+@@ -25,6 +25,7 @@ properties:
+           - qcom,kaanapali-rpmh-clk
+           - qcom,kuno-rpmh-clk
+           - qcom,milos-rpmh-clk
++          - qcom,netrani-rpmh-clk
+           - qcom,nord-rpmh-clk
+           - qcom,qcs615-rpmh-clk
+           - qcom,qdu1000-rpmh-clk
 
-It uses change-id of former netrani clock v3 series. The change-id of v3 series
-is wrongly modified by me, so it is different from v2/v1 series.
-
-Changes in v4:
-- Drop the GPLL1 parent from the GCC parent tables and correct the UFS
-  PHY ICE core parent map and frequency table.
-- Use regular mux operations with BI_TCXO as an alternate parent for the
-  UFS RX/TX symbol and USB3 pipe clocks.
-- Use the QUPV3 SE0 frequency table for the SE1 clocks on both wrappers.
-- Correct the halt checks for the clkref branches.
-- Set bit 20 in the camera HF/SF AXI and video AXI0 branch registers
-  during GCC configuration.
-- Correct the GCC binding description of the PCIe 0 pipe clock input.
-- Drop the GPLL1 parent from the GCC parent tables, correct the UFS
-  PHY ICE core parent map and frequency table, and reuse the corrected
-  table for the UFS PHY UNIPRO core clock.
-- Link to v3: https://lore.kernel.org/all/20261125-netrani-clock-v3-v3-0-9b19d320f422@krgm.moe
-
-Changes in v3:
-- Correct the GCC binding description of its differences from SM4450.
-- Use PHY mux operations for the PCIe, UFS symbol, and USB3 pipe clocks.
-- Use shared RCG operations for the USB master, mock UTMI, and PHY aux clocks.
-- Add the missing GPLL1 parent to the UFS PHY ICE core parent map.
-- Keep the camera sleep clock enabled through the critical CBCR list without
-  registering a duplicate critical CCF clock.
-- Enable runtime PM for the GCC controller.
-- Use DT input indices for external clock parents.
-- Require the XO input for all RPMh clock controllers.
-- Reuse the QUPV3 SE5 frequency table between both wrappers.
-- Drop the Reviewed-by tag from the GCC binding because its description
-  changed.
-- Link to v2: https://lore.kernel.org/all/20261125-netrani-clock-v1-v2-0-9ef014e71737@krgm.moe
-
-Changes in v2:
-- Define and require the GCC parent CX power domain.
-- Number all three GCC GDSCs from zero and add the PCIe GDSC.
-- Correct the six RCG parent maps, data tables, and parent counts.
-- Fill the previously sparse EMMC and video AXI reset entries.
-- Add both QUPV3 SE5 roots to the DFS clock list.
-- Keep the registered camera sleep clock enabled as critical.
-- Write the video AXI PMU-disable configuration to its actual register.
-- Use the common Qualcomm clock controller probe and configuration helpers.
-- Retain the Reviewed-by tag on the unchanged RPMh binding.
-- Link to v1: https://lore.kernel.org/all/20261124-netrani-clock-v1-v1-0-ce10cedbfa4b@krgm.moe
-
----
-SignKirigami (4):
-      dt-bindings: clock: Add Qualcomm Netrani GCC
-      clk: qcom: Add the Netrani global clock controller
-      dt-bindings: clock: Add Netrani RPMh clocks
-      clk: qcom: rpmh: Add Netrani clock resources
-
- .../bindings/clock/qcom,netrani-gcc.yaml           |   84 +
- .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    1 +
- drivers/clk/qcom/Kconfig                           |   11 +
- drivers/clk/qcom/Makefile                          |    1 +
- drivers/clk/qcom/clk-rpmh.c                        |   22 +
- drivers/clk/qcom/gcc-netrani.c                     | 2764 ++++++++++++++++++++
- include/dt-bindings/clock/qcom,netrani-gcc.h       |  185 ++
- 7 files changed, 3068 insertions(+)
----
-base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
-change-id: 20261125-netrani-clock-v3-72ba369d78fe
-
-Best regards,
---  
-SignKirigami <prcups@krgm.moe>
+-- 
+2.56.1
 
