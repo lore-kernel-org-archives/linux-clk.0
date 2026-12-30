@@ -1,38 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609831;
-	b=CoJSLCPTn/qlMXgZuZmLW7v7L/rwgriDPyX8sU4Hp7fggRoMA4K51eII9D22OhyzgYUQ
-	 t1TP9qD8xcYa9mfu024IMO0v8uwnNNDqhZmi5wZQoSVvJA+a2BdWAJFzCI072lzEoHbBJ
-	 W1GGrGsUSc39nOCDV0PDGADl7eIFGHZ6Ajjw09i7P4zluCRHls2hWrQpfzoR4OiwAAajW
-	 c6ibwwAvzDpD6Hnfs1g1g9A+JBuLF1+upT0/E0Z8Z8nEz1+CvPgyJemeHG1HsHh7ur9l8
-	 R3XbrFYEh6XxhY+EAvdeTukkmrIY3pVHBcnZWVnMjVDUM7W7vlzy1WjVubV8w/sfC+w==
+	t=1798610867;
+	b=RjmMhLRictIm+Io6vKCzo13Df/68zkBV47ygUvaKssjXMY0VvehMlZKYApOl7eIkbLsj
+	 5vZqzOD0HK51DedKzlZ6wTIaO1W3/HgAjbLl+0K5yS5H5W0GCDQi9g4ndX8YOy64D5Heo
+	 xxaHyymMtZpOo7dtI1EM7HIEBhwjbtxbi8aUO0/dMfrtG0QLy1YleNDDR37nJhlC5s0oG
+	 DmOjCmEzfg9PsoVYsFRasQUiZ4OTKeQHCIMLw8uIDFYtAMwjdo/7Z6pGQ6CP55b+/g23q
+	 SIMCHxVShIPlRsKPfXSuGsdlJ6qGiJ1jwjm6b3/5tR/WRksySCbw+Y3/43rBEgcdJgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609831;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=k1DiKHssGMKoVLoIEwtB97dHBZpRJrzveNwbpCBbbOo=;
-	b=wDCv2N+YCkqL6inKac7b6RyehG8XuwJY1MewH6aG9gTIontFMcQCiEvsbsNVhzUcvNOr
-	 sQ6p36ZTvm2yLmbNo3uRDPzENd9bU1CrXMLTwOZaxMBVw/PsKr5LLQG+SMaK2bxUaPaYl
-	 /Ti0QL0tXmja4cshKcJ0c6vBcmV6idNhgtX2mvSKj3zljkfMvEuu6JvSbpQRN/dMlL3zg
-	 5mzsqhmIcbTGnApek4f0DL3pv9kfBgyAYRcq1s/r5T8E8tiP3OUEuFFWAJZGx+Hl/12IB
-	 klHmHJywyXvp1nIXEE/76JNdQJIXqNtNMCkPf6sO7k8rU0tepannY/GkpzvbFv6wcXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798610867;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nsggerBxK3gK+F9SqZ4VxVMAVydwRC56wNm9KAyn8Ks=;
+	b=4frnouyyfcFxpSMU5cDJXvhFlHOulqRmdw9PGbf/a3Sk8owABn8mJqMi9GXiSRjXHhtK
+	 6shnr4llMg7ZeOaNuNiC2TdtgvkXceLO9HxJERlsPWtCQrDbxK3N2mEzIQ4XbqrEN26zG
+	 2N0rxiBI+PR8SFkyghUDtx4XZ6OoW1ArD2d+1HyS1UJF3xS4MSSE0lruyMyVuGMPq87Vk
+	 1ReCv58F97rDAzN66zwXpa012ulf34shfjd0Ht/hoiBHD7S6MIv5TeO8z4+G/WKJZ3LpL
+	 zO0MiWrBgI2jfrxPjyUQfbpmerlhp4iDdcKhyRNc+sB+uUO9T/L5H94gGe90QwCjmwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krgm.moe;
-	spf=pass smtp.mailfrom=krgm.moe;
-	arc=none smtp.remote-ip=103.47.186.116
-Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B11AA606A31F;
-	Wed, 30 Dec 2026 05:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B11AA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
-Received: from [10.42.0.96] (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id EB75982B;
-	Wed, 30 Dec 2026 11:20:26 +0530 (IST)
-From: SignKirigami <prcups@krgm.moe>
-Date: Wed, 30 Dec 2026 13:48:24 +0800
-Subject: [PATCH v4 4/4] clk: qcom: rpmh: Add Netrani clock resources
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrpYV3zc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824A0606A31F;
+	Wed, 30 Dec 2026 06:07:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrpYV3zc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB65D1F000DA;
+	Wed, 30 Dec 2026 06:07:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798610867;
+	bh=nsggerBxK3gK+F9SqZ4VxVMAVydwRC56wNm9KAyn8Ks=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UrpYV3zcTXaO9ZYgQHE2KtZmppwPShWUJULT62HQ/LbMAOtJGWgbzc+PEsdNw8oD3
+	 /6WdL6ghgt17N6im5d2BEOHFMDBx3lziwgQkqmRNbmkisPR186VZT/J8qnZ0OwfOqW
+	 /6+Gk+GwkzikKbnV5FZb1RPap9Z1a37Foqygh5+6DQ3d+0Hy0/I44PrtigeyyLioLM
+	 HmeqkePi4FurWu5s2D0sOw5o3X7MZlhHGO5RgWWkviRZv3bxz1By2wGkrgv4DO0ihR
+	 O3MbMKQ7y44vaslFqSyY3BQHQ09hkioTGukW5uYHNDQRqbJ6lchimUWiIEuWfQIHCP
+	 KiGmet5fOmckA==
+Message-ID: <sashiko-outbox-292335@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/4] clk: qcom: Add the Netrani global clock
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: SignKirigami <prcups@krgm.moe>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-netrani-clock-v3-v4-2-d9c833c70099@krgm.moe>
+References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
+ <20261230-netrani-clock-v3-v4-2-d9c833c70099@krgm.moe>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -42,84 +61,121 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-netrani-clock-v3-v4-4-d9c833c70099@krgm.moe>
-References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
-In-Reply-To: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, SignKirigami <prcups@krgm.moe>, 
- Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Dra <oss@bydra.dev>
-X-Mailer: b4 0.15.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2104; i=prcups@krgm.moe;
- h=from:subject:message-id; bh=rBHSVUav6dsJQnJX6pOXws0oSR+8N5IQRmVcCkk67qE=;
- b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrNJtC+PURqYleSjHU0lqM2Z3YspKfv3OmxLYhc
- PX/2aV9H8yJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazSbQhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmPIkAv9GjVw1ga3n9HFXm6rXfokPQzrgpEQjZp
- g/M31KuYE3lWqOlpP9Ytavj7dTPxo+y5z0Z8RPlVyCMql1ASmkUy35HAuVyHE67TjryIhclD4Y0
- Fj9nB94Osc4b55djtEFstQ4yAyDjSNZviJB0ZPbzqXwEboIHx069MWFs1kHwxK3aDU9CN/wbz/D
- 3ifdMROQu9+Db6jmgzLiuKcq1JIvqrgoET4n7o9YkEDTFGIkB91ohdhNRD+C2Woca2wPWG2v53R
- vKZZGYFFpTt121TxspdoxRlh2jSeMu58R7Sn5GLHrEQg7wgP/j9OaPb2085KSeBjo+mbL6gJcbm
- ZPO7ay3eB9gBngkzdb4Ru1LE0dRDwPcrXG/8EAWvq+lwdQrIYeVsYGf2guqjy8lXTmsuPhlOXuK
- o5EBVfX4bQ9T0rj4bFtPiH1NWg2isQNKjCj8HD8HdZ6AF8uI5mDr0WKdFiajkpwDNdHk2YY+HJ+
- 93kW2Eqz1+44DUBQOBg3uPZV+ZFJTN2
-X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
- fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
+Date: Wed, 30 Dec 2026 06:07:46 +0000
 
-Describe the Netrani XO, line/broadband, RF and IPA resource clocks.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: qcom: gcc-netrani: asymmetric QUPv3 SE5 div and QSPI0
+  offsets
+- [Medium] clk: qcom: gcc-netrani: wrong BRANCH_HALT check on clkref_en
+  clocks
+- [Medium] clk: qcom: gcc-netrani: NULL deref on rebind without
+  suppress_bind_attrs
+--
 
-Signed-off-by: SignKirigami <prcups@krgm.moe>
----
- drivers/clk/qcom/clk-rpmh.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+commit 4348051a6dd1413635cce252e34fb245c3cb60f3
+Author: SignKirigami <prcups@krgm.moe>
 
-diff --git a/drivers/clk/qcom/clk-rpmh.c b/drivers/clk/qcom/clk-rpmh.c
-index 2c3c1a435cf..9a067d5af94 100644
---- a/drivers/clk/qcom/clk-rpmh.c
-+++ b/drivers/clk/qcom/clk-rpmh.c
-@@ -520,6 +520,27 @@ static const struct clk_rpmh_desc clk_rpmh_sdx55 = {
- 	.num_clks = ARRAY_SIZE(sdx55_rpmh_clocks),
- };
- 
-+static struct clk_hw *netrani_rpmh_clocks[] = {
-+	[RPMH_CXO_CLK]		= &clk_rpmh_bi_tcxo_div4.hw,
-+	[RPMH_CXO_CLK_A]	= &clk_rpmh_bi_tcxo_div4_ao.hw,
-+	[RPMH_LN_BB_CLK2]	= &clk_rpmh_ln_bb_clk2_a4.hw,
-+	[RPMH_LN_BB_CLK2_A]	= &clk_rpmh_ln_bb_clk2_a4_ao.hw,
-+	[RPMH_LN_BB_CLK3]	= &clk_rpmh_ln_bb_clk3_a2.hw,
-+	[RPMH_LN_BB_CLK3_A]	= &clk_rpmh_ln_bb_clk3_a2_ao.hw,
-+	[RPMH_RF_CLK1]		= &clk_rpmh_rf_clk1_a.hw,
-+	[RPMH_RF_CLK1_A]	= &clk_rpmh_rf_clk1_a_ao.hw,
-+	[RPMH_RF_CLK2]		= &clk_rpmh_rf_clk2_a.hw,
-+	[RPMH_RF_CLK2_A]	= &clk_rpmh_rf_clk2_a_ao.hw,
-+	[RPMH_RF_CLK5]		= &clk_rpmh_rf_clk5_a.hw,
-+	[RPMH_RF_CLK5_A]	= &clk_rpmh_rf_clk5_a_ao.hw,
-+	[RPMH_IPA_CLK]		= &clk_rpmh_ipa.hw,
-+};
-+
-+static const struct clk_rpmh_desc clk_rpmh_netrani = {
-+	.clks = netrani_rpmh_clocks,
-+	.num_clks = ARRAY_SIZE(netrani_rpmh_clocks),
-+};
-+
- static struct clk_hw *sm8150_rpmh_clocks[] = {
- 	[RPMH_CXO_CLK]		= &clk_rpmh_bi_tcxo_div2.hw,
- 	[RPMH_CXO_CLK_A]	= &clk_rpmh_bi_tcxo_div2_ao.hw,
-@@ -1163,6 +1184,7 @@ static const struct of_device_id clk_rpmh_match_table[] = {
- 	{ .compatible = "qcom,kaanapali-rpmh-clk", .data = &clk_rpmh_kaanapali},
- 	{ .compatible = "qcom,kuno-rpmh-clk", .data = &clk_rpmh_kuno},
- 	{ .compatible = "qcom,milos-rpmh-clk", .data = &clk_rpmh_milos},
-+	{ .compatible = "qcom,netrani-rpmh-clk", .data = &clk_rpmh_netrani},
- 	{ .compatible = "qcom,nord-rpmh-clk", .data = &clk_rpmh_nord},
- 	{ .compatible = "qcom,qcs615-rpmh-clk", .data = &clk_rpmh_qcs615},
- 	{ .compatible = "qcom,qdu1000-rpmh-clk", .data = &clk_rpmh_qdu1000},
+clk: qcom: Add the Netrani global clock controller
 
--- 
-2.56.1
+This commit adds the Global Clock Controller (GCC) driver for Qualcomm
+Netrani, providing clocks, reset controls, and power domains for peripherals
+including QUP, PCIe, USB, and UFS.
 
+> diff --git a/drivers/clk/qcom/gcc-netrani.c b/drivers/clk/qcom/gcc-netran=
+i.c
+> new file mode 100644
+> index 0000000000000..93645c3e6d3a0
+> --- /dev/null
+> +++ b/drivers/clk/qcom/gcc-netrani.c
+> @@ -0,0 +1,2764 @@
+
+[ ... ]
+
+> +static struct clk_branch gcc_eusb3_0_clkref_en =3D {
+> +	.halt_reg =3D 0x9c00c,
+> +	.halt_check =3D BRANCH_HALT,
+> +	.clkr =3D {
+> +		.enable_reg =3D 0x9c00c,
+> +		.enable_mask =3D BIT(0),
+> +		.hw.init =3D &(const struct clk_init_data) {
+> +			.name =3D "gcc_eusb3_0_clkref_en",
+> +			.ops =3D &clk_branch2_ops,
+> +		},
+> +	},
+> +};
+
+[Severity: Medium]
+Should gcc_eusb3_0_clkref_en and the other four *_clkref_en clocks
+(gcc_pcie_0_clkref_en, gcc_ufs_0_clkref_en, gcc_ufs_pad_clkref_en, and
+gcc_usb3_0_clkref_en) use BRANCH_HALT_DELAY instead of BRANCH_HALT?
+
+These 1-bit CLKREF_EN registers lack BIT(31) halt status, and the
+register-compatible gcc-sm4450.c uses BRANCH_HALT_DELAY at the same 0x9c0xx
+offsets.  With BRANCH_HALT, disabling one during suspend or unbind makes
+clk_branch_wait() spin 200 us and WARN("... status stuck at 'on'").
+
+[ ... ]
+
+> +static struct clk_regmap_div gcc_qupv3_wrap0_s5_div_clk_src =3D {
+> +	.reg =3D 0x2774c,
+> +	.shift =3D 0,
+> +	.width =3D 4,
+
+[ ... ]
+
+> +static struct clk_branch gcc_qupv3_wrap0_qspi0_clk =3D {
+> +	.halt_reg =3D 0x27744,
+> +	.halt_check =3D BRANCH_HALT_VOTED,
+
+[ ... ]
+
+> +static struct clk_regmap_div gcc_qupv3_wrap1_s5_div_clk_src =3D {
+> +	.reg =3D 0x28744,
+> +	.shift =3D 0,
+> +	.width =3D 4,
+
+[ ... ]
+
+> +static struct clk_branch gcc_qupv3_wrap1_qspi0_clk =3D {
+> +	.halt_reg =3D 0x28748,
+> +	.halt_check =3D BRANCH_HALT_VOTED,
+
+[Severity: Medium]
+Are the register offsets for the QUPv3 wrapper 0 and wrapper 1 SE5 dividers
+and QSPI0 branch clocks swapped or misaligned?
+
+Every other register in wrapper 0 (0x27000) and wrapper 1 (0x28000) is
+symmetric with a +0x1000 stride.  Here, wrapper 0 puts qspi0_clk at +0x744
+and s5_div_clk_src at +0x74c, while wrapper 1 reverses them with
+s5_div_clk_src at +0x744 and qspi0_clk at +0x748.
+
+Sibling QUPv3 drivers (gcc-halliday.c and gcc-sc8280xp.c) place qspi0_clk
+symmetrically 4 bytes before the SE divider.  On the misconfigured wrapper,
+enabling or disabling qspi0_clk polls CBCR_CLK_OFF on the wrong register, a=
+nd
+rate queries on s5_div_clk_src read a CBCR or wrong register as the divider.
+
+[ ... ]
+
+> +static struct platform_driver gcc_netrani_driver =3D {
+> +	.probe =3D gcc_netrani_probe,
+> +	.driver =3D {
+> +		.name =3D "gcc-netrani",
+> +		.of_match_table =3D gcc_netrani_match_table,
+> +	},
+> +};
+
+[Severity: Medium]
+Can unbinding and rebinding gcc-netrani via sysfs cause a NULL pointer
+dereference?
+
+gcc_netrani_clocks[] holds file-scoped static clk_regmap structs, and
+__clk_register() clears hw->init to NULL on first probe.  Without
+.suppress_bind_attrs =3D true, rebinding via sysfs re-enters __clk_register=
+()
+with hw->init =3D=3D NULL and dereferences init->name.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-netrani-cl=
+ock-v3-v4-0-d9c833c70099@krgm.moe?part=3D2
