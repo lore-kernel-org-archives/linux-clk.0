@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635701;
-	b=rxC+dggC/sviC5fnxuIfDxWy0nol4WjlDQZvB/SHrvGOuvS8JxIxMJEojlnaejTofI+C
-	 58hQYq8Hbr13uE00VZCNOwLbjUi3CmqVtKtTrt4Zd2zoybVHo1/41SRH2e4gu66QYFK5v
-	 wD1bzPseWnYRzI/niSUd79oGgiEFrEwl2yUMfgqg09qIOyC86WzFYGqgmvDne06kwQMHX
-	 Lpa8UtGVuwY5MJY1yTH5X+J3fsKtX5/UiNIXO56GLFXHvQ02xVcJg1CJq0HXWXXDzWo92
-	 AxNtjcMhPO2k03dvXiGfhbc8KXe6mSLAvdbW5dnmfiwnAZy8p8wRsdPpIGl3LeR3S/w==
+	t=1798658783;
+	b=wIqwft4k6p2O9NR81LTdqbb6+UBIeFBQIUUeq4feb2HvF3P2pQA1irSsr/H4c87rVnUj
+	 yVR/D9yojl+cYYoUz+YsP0m7FyUmZhxj4CiXFeKvmAtxUybCvi86IsXyOUVMUlko+Vjyn
+	 WB7Lp5Or5iWP4rpXNSNi0CWtiwjpnKctwdHWJrqlZVAOz+wG/rEP+Ps9qjCaU0XckpNX4
+	 YP7L4ItuDOe9TEFtOjzTMXAlb5v7Oc50is7gf2/zYtFQFPdFx8uPC9LO3UZACX8CKp6hO
+	 XXij1Zmq6fmPM3tUyegNOza/+t5qJ1wWe1pNakzmer6oIT6bMoaYxGDKd5/vD4v4L8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658783;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sPL5hG7fuGKE92C+IyzH1kwFPe21qu1bY3Snk8I0Nt0=;
-	b=HgCzbczU8jxAXQhWh0NF0NUysRV0lY3xOxCd03ieaF6/6WtFVhja6z2QeOBmAekxByZm
-	 1OTCkLxU7HsxueWJVUugr18HRxAothSgh0rX49fupNLDk/ruIJ49MxekSbE3qE4kzr6VD
-	 7efJybojmqkde+M5D8Q3lCH0Gi429FNmbULYD8q9qa1A0ALM9QWe/CRRIhC6Zr4qCH1Jc
-	 wHHB3cOJEINcU2mONSQNJFVWbsDW0LNCXqx+9trvJjt1aFPEyk6IA+6bSxeyFo6qA46Km
-	 5ubxOF31+aokAIIAnbGe/6oMR0dR57hFcrBVNxO6AE4igokPqu1eryLakDAOi2t6ZXA==
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=a3RxBsPV5hfxUB8FCAJ0d8/EVolL6RzEULNzwbbDua8=;
+	b=rfza0hb8YzRMiiYH5CEfZdJQME4/q3vnDoeTdGeeX1gCP9JaIihXRFp9OKJkZ/iqmi0B
+	 3LL0yZWZBgEB78bh0aMIKOVDGe8TogItpMdvnvAzchan81gHIGAI5owX9f7GE9Rqgy2Nl
+	 jy/rrpMMqjfavnXwgw0qCUe48vTa6uk9XEc9iwsSGlNYxVsjHub1TJ+L7VtxjVvG0hnfl
+	 BLYLWB9mlxSQaMAA4D19xoyOvmkecbDIETdVSOkbcocRRDuWAYLicC5SZNSrX38tS9VvD
+	 BOKrc84PleVREjxOjcbjecCxAMPgagQTeek+XKSqfqKX/Z97Uo+lWWvE7uZ+f4Bl7pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qyKYo/N0";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IKIKkDD3;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35551606A31F
-	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 13:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35551606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B212606A31F
+	for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 19:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B212606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qyKYo/N0
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so45871945e9.1
-        for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 05:01:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IKIKkDD3
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efb90d8790so4805870f8f.0
+        for <linux-clk@vger.kernel.org>; Wed, 30 Dec 2026 11:26:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798635700; x=1799240500; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sPL5hG7fuGKE92C+IyzH1kwFPe21qu1bY3Snk8I0Nt0=;
-        b=qyKYo/N0VkhBViXaI5RWInqPM5o+32gf0St/yEK6brD3j8+3KHNooxNmjrTkjX3v69
-         hYornxIZOo/RmWyC0QE7N3cE27Pll0nbu0lfN7nZeVy+J8mCe+84T/e1N5zcFlf8RCWq
-         o2MCz1RkXsgGop4J9d8GyFs7lLynFrDx2jjPAj9nwBIm9Nvi+gMiX7X1Au0bSTqRKJgh
-         4c6dHr2cTQE0BF5uOl/D2NzB8A81ZWArBT9izc18oU8ILo/N/B4aVO4tXv7Hcf8BHFzV
-         bysCxEz+8tFNIGIVYhWungWLvCjF3s92WxMBh7YokMpncFF5UpytQmUH8EOmx+kXXgx0
-         9+Xg==
+        d=baylibre.com; s=google; t=1798658781; x=1799263581; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a3RxBsPV5hfxUB8FCAJ0d8/EVolL6RzEULNzwbbDua8=;
+        b=IKIKkDD31yoUB9IIDZ7sFcNY5v0GmQN7miRk5KLuY0w7yjL9wHMtKMrR2IX8S/6v8S
+         xf6qjGbgILPa7WUShtGu9zTmwXpjQucqP7e5eokaRzJKYEqQIZ+lY6r+Tvs6SRi/iIxp
+         uLcD9xlKUPVVb64MlF9/IsuihtOedvLbuTD2u9VcZHKEGbxRc6LeC0vOVC106jv0YXpd
+         OPRH8kqb2S87tD5YQ9rMtun0MAt2oXvCfvuyP1bZEXBT3u3niN+TwcsC/UpjY0ITeLJg
+         nDOa88Rez6vtgclilhwHPG7Y/PVeBCpIYcmiATJamhCpvL0aQL/2b+SiWnjPnHJWIL3v
+         y+Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635700; x=1799240500;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sPL5hG7fuGKE92C+IyzH1kwFPe21qu1bY3Snk8I0Nt0=;
-        b=OtoaA7Igs7IGdCWs6trGwRI1rh4/II+QxO2WGzNKsYuZuDxs1jMkNTVCeDnwVRDw8m
-         a6uuExq9YPSh0Zegd/tmueqIe75LmAb7z3SuwZ4WdJzuoEyDcVcCHPVeiyp0+edPEv5V
-         dNG4SReSp9bcCwK3GWnDH5sSmbJQTB/LhOZDyzTqoSgxvY4uu9/jHDRPgRes+NE9mIQ9
-         bJKpGHtERgtKwKaGfDbfcEDrOHFBiWCIMs+jy/oIWyHwJeydvddegs3zfwpzrl/cXeDF
-         fl6/BTAj1mWfVyiV9NPH0R2v3zx66EzfcPWKdWsdwKbVxG2gJJy9iRG6egwciafz5jHz
-         oUDw==
-X-Forwarded-Encrypted: i=1; AL+hErFoM1FTKNkkZgCg+B2ZRd0WcxUfzZ59Nz4Vm1SZ7rymLjWiRPqs6sjDO6Hgqf5jeSOwM21ee79Aj90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE95Vfst+ZF4vDZJenyDn0etEvRydvdCexb1e/9+xR/Z5sdGog0
-	OhvSWovZypLzxlMHEvIJ50b+UcFC9v9inOre8+TdHLowUCjiAM0v4w6B
-X-Gm-Gg: AZFdTZdENjrDWMoakWzUNtjRqyUPX0Uyn5g/GDVHJP5TWjAAoYwds0Cc/NjiI89VCgI
-	uqhxoncVhXRdLFIHJwrLx5NUIIVUiuYXDw+GPTZMu/RPjP9F5ZxbsIp6A+n428SHsTDIa5gNn/I
-	QiAZUxCXLRww5YKrB8t3soy3s9nqBMrnbt8zNFhrHnJFt288M2rkdNtichn0sBlhCBT8Pgm0h3y
-	YucDus4UL/d2JyL73ThwQw72RHqjFx54V8lfzbhct0AY3bGFS2fVbqRDrcGCAupNK00h1NBPXNZ
-	6gt9htho0+PHX+vOBGU+b7qV6IeKVrepjZ7pG1WRsked2Fzx5JQSvvIJt1mkumWnPip8d0SeL/M
-	7sIgrXC5JafzL8pbMj25bPgnzXD0nxolKN+a/KYKZOAfOA32YHWatHmJ2o1WVPTKZoHMPJVx4Ow
-	BDEXFtnEF6t+T3VuqCeJoTTdDxZmiI4AyzyxU16p9qIkItt9mh72U5ArDox9lIzNv9G2UI+H3q9
-	u8ZEk9TLZYDl+HL3YZ5/6Asw2mmWbBGWQa5aHydXTEWtyRHg7YAZxDdDJKmuiJ+QVFO06jaBlLv
-	Tib+rwFwrEheY/kTxuzexp9SQlbM/hknHF5ijtK+Djs3BE5jba1JgqQW7ZmSdsYA3HE=
-X-Received: by 2002:a05:600c:46c9:b0:4bd:c706:71c6 with SMTP id 5b1f17b1804b1-4bdcf895a1dmr436642015e9.7.1798635699419;
-        Wed, 30 Dec 2026 05:01:39 -0800 (PST)
-Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm639844455e9.10.2026.12.30.05.01.38
+        d=1e100.net; s=20260707; t=1798658781; x=1799263581;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=a3RxBsPV5hfxUB8FCAJ0d8/EVolL6RzEULNzwbbDua8=;
+        b=gKyHzv+l11o2NAlwsxM0XTWQSA0kUo/jIUYHqqUWNyCX3aQC47fcIsO9QVRxQHMEiB
+         fsTvFm6YDzqM00XOUxVipcg6kScYAYsGAiDayCsxVXqdf1v4/mPsFKV/d+o1KFgZYpNs
+         5aGrRnpU3PWJAvaIq/F29itDddXRAFeg28rj5dPKoUA/YK89Mlywbgc5rFwG4QWWS1QI
+         qh3pS+8lO4ZeWRmlKHmV8/MVNBCldtQ6rK5ZqrPmMX2Tkcz76/ELbRU7xMLZ/JPZFQ6b
+         8IxUDO4ePqnIQP5ddrUGW/4vjkKTWtGc7wjgW3wLox7kepcFvNpykWYyPHJLB/1qQs92
+         YcDw==
+X-Forwarded-Encrypted: i=1; AL+hErF1k4nNX0GLD2kIY0hS03rIJCXQgMCL9PdL6AM9TD6QbAEbRBXAzyylSknrBqZzp3d90kJiFpnxUK4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7ySvb9qHF71b1eV8WKZSWeCHifuLPfMqIuzjr0y+/QB8ljhpf
+	CaUYIIq1S6A0+90gNYRCZ9gvjDNxR8PDeUW+0n/pR45yOnOyZhWGNcm2peoBxMZGKUU=
+X-Gm-Gg: AZFdTZexUytA2QNx41Hidc6rD/hDJzMZY2jTD42zi6V0suak9E6+mgZ0HFPw8OQOKbI
+	qCRTAG0MMW84i7Qzp+4TRQsrBunUp/ohRc6aoNMOTkUbI0tZuvwhthHDwkFY5KRFdC/ogSEBzxg
+	O35dIgca3PucTDmCgFJfi47r1h87Ddlgwg4+9CpWwB8nfPhQcMjgvszTkmKMZIcGpUBpJ+oQOyp
+	GoLb42aQ8uI8JgU0OgjlcbMPAJFvZp8pZLJ4WptYPjP7XMnBBVfh7azfCusEk/tgRJwdd8B1iT9
+	EEBxF/uR4icVLNC6jWA8uZefFWybmmEQfjp2WoF1vVa85NYBuV+i/f6oE3DrEe2pVnFbfNdMPmP
+	Jbzfimgp6dazZYHgef0632z0PfZTrYs8dX11p/W2OI4ExBKvmSqteaN11sIv+1GaGx9pOksidXz
+	2DiiueLS47+TdPrqQiu5QbivcG3ZK60vpeyHu7lHJeTEN/xc1Up7foGSFv0Df7PYw54JBWsP+Gb
+	VK9FW6U3z06HSdzMkRW0c/rbZwIpkJF0LBiFUqOK+0PnyorNKqCgQ1sqvdwdycuzGLiGg9SdjF7
+	sVNIQ9fY1fj6sttn4l0Za50x52/D/apokBrxFNkfhqV88EjxqPYX/wsNw0DZ6ICcR2F6YQ==
+X-Received: by 2002:a05:6000:288b:b0:4f1:6dcc:f24b with SMTP id ffacd0b85a97d-4f17151c44dmr10169602f8f.13.1798658781111;
+        Wed, 30 Dec 2026 11:26:21 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm50089061f8f.52.2026.12.30.11.26.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:01:38 -0800 (PST)
-From: Jose Nieto <jnieto.alaber@gmail.com>
-To: Igor Velkov <iav@iav.lv>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] clk: meson: g12a: restore the CPU clocks after a firmware suspend
-Date: Wed, 30 Dec 2026 14:01:33 +0100
-Message-ID: <20261230130133.424646-1-jnieto.alaber@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv>
-References: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv>
+        Wed, 30 Dec 2026 11:26:20 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, James Hogan <jhogan@kernel.org>,
+ Mike Turquette <mturquette@linaro.org>, Michael
+ Turquette <mturquette@baylibre.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, Ulf
+ Hansson <ulfh@kernel.org>, Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, Stephen Boyd
+ <sboyd@codeaurora.org>, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/9] clk: only set req_rate when a consumer asks for a rate
+In-Reply-To: <87sdzm4xag.fsf@bootlin.com>
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+ <20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+ <87sdzm4xag.fsf@bootlin.com>
+Date: Wed, 30 Dec 2026 20:26:18 +0100
+Message-ID: <1jecaysh7p.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -106,50 +111,79 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Hi Igor,
+On Thu 24 Dec 2026 at 14:34, Miquel Raynal <miquel.raynal@bootlin.com> wrote:
 
-I tested this on a Khadas VIM3 (Amlogic A311D, G12B) with
-7.4.0-next-20261221+ (your patch applied on top of next-20261221).
+> Hello,
+>
+> On 18/12/2026 at 20:05:08 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
+>
+>> req_rate is the rate that a range change aims for. It must be the last
+>> rate that a consumer requested. Currently, this is not always true:
+>>
+>> - At registration, req_rate gets the current rate of the clock. A
+>>   topology change also writes the current rate to req_rate. Thus a
+>>   range change can move a clock back to an old rate that no consumer
+>>   requested.
+>> - clk_set_rate_range() records the clamped rate as a request. When the
+>>   range becomes wider again, the clock does not return to the rate that
+>>   the consumer requested.
+>> - clk_set_rate() returns early if the clock already runs at the
+>>   requested rate. It does not record the request, and an older request
+>>   stays in place.
+>>
+>> Record req_rate only when a consumer requests a rate: clk_set_rate(),
+>> clk_set_rate_exclusive() and debugfs. A value of zero means that there
+>> is no request. In this case, a range change aims for the current rate.
+>>
+>> A topology change now drops the request of the clocks that it moves.
+>> This replaces the fix-up done at orphan adoption.
+>
+>  Nice.
+>
+>> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+>> ---
+>>  drivers/clk/clk.c      | 55 +++++++++++++++---------------
+>>  drivers/clk/clk_test.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>>  2 files changed, 117 insertions(+), 28 deletions(-)
+>>
+>> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+>> index 4feffd45244c..c8ab47762194 100644
+>> --- a/drivers/clk/clk.c
+>> +++ b/drivers/clk/clk.c
+>> @@ -79,9 +79,9 @@ struct clk_parent_map {
+>>   * @num_parents:       Number of possible parents.
+>>   * @new_parent_index:  Index of the new parent during parent change operations.
+>>   * @rate:              Current cached clock rate (Hz).
+>> - * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
+>> - *                     initialized to clk_core->rate. It's also updated to
+>> - *                     clk_core->rate every time the clock is reparented, and
+>> + * @req_rate:          The last rate requested by a call to clk_set_rate(), or
+>> + *                     zero when there is none. The request is dropped every
+>> + *                     time the clock or one of its parents is reparented, and
+>
+> I don't know how precise we want to be here, but while I understand what
+> you mean, I believe we do not want to reset req_rate when reparenting is
+> taking place during a clk_set_rate(). Maybe we could add something like
+> "(except during clk_set_rate())".
+>
 
-On this board, deep suspend (mem) with the default ondemand governor
-used to hang on resume; only the performance governor was a usable
-workaround. With your patch, the board resumes reliably and the first
-OPP switch after resume no longer hangs.
+I have clarified the description in v2. Thanks.
 
-Tested over a dozen mem-to-RAM resume cycles, including:
- - ondemand idle and several cycles with both clusters forced to 1 GHz;
- - performance -> mem -> ondemand after resume;
- - switching to the top OPPs (1.8 GHz little / 2.208 GHz big) after
-   resume.
+> Regardless of this, it's a good step forward.
+>
+> Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 
-The firmware leaves the PLLs disabled and in reset as you described
-(e.g. HHI_SYS_PLL_CNTL0 goes from 0xd80204fa to 0x280204fa or from
-0xd8010486 to 0x28010486; HHI_SYS1_PLL_CNTL0 from 0xd80204e9 to
-0x280204e9), and your hooks restored them in these runs.
+I have split this change and slightly tweaked consumer recording
+when the clock is protected. I did not keep your trailer, just
+in case I've made a mistake with those new changes.
 
-One observation, in case it is useful for a v2: when the big cluster is
-parked on cpub_clk_dyn at 1 GHz while sys_pll was left programmed at
-1.608 GHz (saved CPU control 0x64010400, saved sys_pll control
-0xd8010486), the resume hook occasionally timed out waiting for lock:
+>
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
-  sys_pll_dco: restore failed pll=0x18010486
-  sys_pll_dco: no lock after resume, CPU left on cpub_clk_dyn
-
-The board still resumed and a subsequent switch to performance and the
-top OPPs (1.8 / 2.208 GHz) worked, so in our runs this looked like a
-benign lock timeout at the lower OPP voltage rather than a hang, but it
-is probably worth being aware of.
-
-I only have G12B (VIM3) hardware, so G12A and SM1 remain untested on my
-side.
-
-Tested-by: Jose Nieto <jnieto.alaber@gmail.com>
-
-I understand from Jerome's reply that the notifier-based approach is not
-the preferred long-term solution; I am reporting this as VIM3 regression
-data and am happy to test a rework on VIM3 if useful.
-
-Thanks,
-Jose
+-- 
+Jerome
