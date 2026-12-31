@@ -1,67 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710468;
-	b=blJGgp1rzXR2JdLIqhdSiAmN+VJD8pH+Mur0waosa4ISOULDOuaUFX6GqYIz/RA93uk4
-	 SvnVdBLZvR0DW7OdIaIil+1ECYArpf8H4YL/MLrr8N8zPKjeIlduqJ7Z36c+HahhKGdra
-	 JEkFqe5Zd9A8lSV9ECb+EzyGCZRpzlkjjKgDTTA8n6XCU3FiwQTRHANeA1Et9H6npUKE8
-	 4DgOZ4V6PHxuZindBBysGfB6L0JzPw2qJNdgIIp7x91EBv235SEXyG32WHUENO6SdhJeZ
-	 m4HO2kWVHMgRCgRUyG3g9fJJHJaGrjUsqiwb8hSxqG1XZH6fkdVfgIePWHbA8+2kGWQ==
+	t=1798710858;
+	b=TKfaa98CDjWoIjxZDoSDk6CkQHXSQa0d5a7Wx/hkngLsWBsHUkV050E+7fYO3Sc69bsI
+	 epP7uXhBvDFhVxzVB+482gunTlSujZs8n6tz4TkRyIbYx2UzHL7Su631E03YozUK6WkVH
+	 oi/d0irG1uNXXEEnJ7kFp5jG/+ihFXQmJI1nIALZUUsPzqi/8sp0oBCoQ2UZCrwg2F9vr
+	 KS1al5M4vvBu/RrB0JcLgiZuQjmHQL2tMbzcHxhXAJKLQ+pe+Mn8rd0151QtOc49v5w+c
+	 rPia1RI96u4HucU57qVP2u7GRERrc9ebx5OWpwz54SDCQDtW4u4yZSz+JtuxQj+SnvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710468;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=1kaX2lmVRra6gtjH9W31vffgG3kfnceFscEd5BW3eS8=;
-	b=ss+Z6Q9JLt46V8/9GbzyOiNt8X2qbtvNl8cXVFUmVM4QOQo5nmXCOadqEK4V8mgb+HZx
-	 CzSplIw6kJsHwb6L66mu7FparqsH5/yUN8el8VdxsJfqxzTmcjbQV+QrHcUC+tue+zlGP
-	 nHpOO6KFVfTF1S3jMaFntEfSmNY7Qnsg8xkiqPSd+WLzASUp2V9eAdE8Y8+Y4cZxRJVDu
-	 pNLBrt4keaLs/3XrKARCpIxcN2MF6Xt7/4BYYQb5sThPF3jszpOL3cjY9SUvhh59BthGX
-	 1Omim7Sfh3HjPk5YDY2wr3PJnQdQVCSfmcNcN+lwZFZT+mf3HwsaW2pc32qJMfzOuAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710858;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-JNJ;
+	bh=gTd6kpCAx6tQzpZ0kI74QnszrIXtS3Si0xP9NFdi+tA=;
+	b=tJwH3sL6UdLm3AehseV4RP5frus5FlvLE2vpJ9pq90Uj72dKmBtSrtV8EiuyppfSqYTA
+	 pVySIlBz+xkVq9wR+Hjqe/Fom37l5uoF8NpijhPRcyQHWWNTAvs45p7qhtE0OIJv3mE7t
+	 GnKDgX2QRAzqaiqkZ0HhKQ3Xj0S4E8zkarvYxIJwSOxIchUPB2EOR5hSiIiYf9rAO8wf/
+	 0eXXOB+X68RE+BUgTkyIBcCb9Z1dtpoWYLLFKpKYIuJyUJp6nKLGO6Bh0JLXA4etUW+Kz
+	 Fha0KpDyb4ajov5vOoZLiCiBWotc3yn2foCB9kPMX1MvTWs8gxDFjWaxGcI3O498skQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=cCGdAtSd;
-	arc=none smtp.remote-ip=62.149.156.147
-Received: from smtpcmd13147.aruba.it (smtpcmd13147.aruba.it [62.149.156.147])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=h4G+fbOq;
+	arc=none smtp.remote-ip=57.103.86.35
+Received: from outbound.qs.icloud.com (qs-2003d-snip4-2.eps.apple.com [57.103.86.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E590606A68A
-	for <linux-clk@vger.kernel.org>; Thu, 31 Dec 2026 09:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E590606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAF2606A684
+	for <linux-clk@vger.kernel.org>; Thu, 31 Dec 2026 09:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EAF2606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=cCGdAtSd
-Received: from localhost.localdomain ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id jCl0xwck0ct6mjCl0xe4rD; Thu, 31 Dec 2026 10:47:38 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798710458; bh=86trHPfJGy7b896ppuj0IlqJrnJdyXIn0nRsCJQRgyk=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=cCGdAtSd9eiZDup8SHAD7WDpH+IS6wxgsB/JshB3PgTqJsZJj5zUHeGq1gctcP11u
-	 BEE15C4PK5iYgdLbS3z1Uwp1b6exwX/BFF7erYMvQJZ7k8Fx9IbTsgZluukFzHOosn
-	 2jgHB4TSaOwXUyrtfNhSQyB/6G6zF1B/Sh+rJfDvfx5sKlKmcQ4VEPt0ZLcIiBww41
-	 e712USFny92hQ/cF3TGp0FlkEHUPJKSbDvNyEOSD9NSfQG0nJcDj0IZgOSBV/UUuQA
-	 8vpgicHm6AB9PEFzK+vO7vb2CLazzosApJEUa/B3VyfbOljsYqQgOWhviCE/xzJjb2
-	 kKPYkC+mr3GOQ==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Stephen Boyd <sboyd@kernel.org>,
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=h4G+fbOq
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-8 (Postfix) with ESMTPS id 634613000237;
+	Thu, 31 Dec 2026 09:54:13 +0000 (UTC)
+X-ICL-RepId: 01a2cb85-7ec0-7517-a468-1292e911a3c9
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798710856; x=1830246856; bh=gTd6kpCAx6tQzpZ0kI74QnszrIXtS3Si0xP9NFdi+tA=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=h4G+fbOq6f1DMA6akzuiTSClxq5vJas1TnpCh88KTvK6JjwtKOz8RM/wDvINn/NwcRT2xw3QzQIm6ljR4xSnAYdrfTyyiPlhAlCXMtVPV+y/mkCG2FA8fB8ammqNTsd3CIbeSd+t5R7k71GanBO/Hhp0qChZL/urzLF+P4LqW95KWXNootvqU905DRzEMNZAM75XJDP3yoGH3c9ft9WKhv7mxyzIfp+eJYY+M4huteQ2OL4NiqpaQpHUFQKgU+dGsrKzFXRPYwc0W4YzmUphAjdAmOI+azlICB6oeW8K3PUFsDfWr5Q/pd7NWOdmwHXkcZVww1AOGm960wnJxpeVSw==
+Received: from localhost.localdomain (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-8 (Postfix) with ESMTPSA id ACEA8300011D;
+	Thu, 31 Dec 2026 09:54:11 +0000 (UTC)
+From: Yating Zhou <tingsyscl@icloud.com>
+To: Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Elaine Zhang <zhangqing@rock-chips.com>,
-	Finley Xiao <finley.xiao@rock-chips.com>,
-	Jagan Teki <jagan@amarulasolutions.com>,
-	linux-clk@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+Cc: linux-clk@vger.kernel.org,
+	Rosen Penev <rosenp@gmail.com>,
+	Wei Xu <xuwei5@hisilicon.com>,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Giulio Benetti <giulio.benetti@benettiengineering.com>
-Subject: [PATCH v2 0/3] clk: rockchip: px30: limit the input rate of the fractional dividers
-Date: Thu, 31 Dec 2026 10:47:34 +0100
-Message-ID: <20261231094737.1916649-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	Yating Zhou <tingsyscl@icloud.com>
+Subject: [PATCH] clk: hisilicon: hi3660-stub: fix -EBUSY by using devm_ioremap()
+Date: Thu, 31 Dec 2026 01:53:41 -0800
+Message-ID: <20261231095341.15464-1-tingsyscl@icloud.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -72,63 +67,96 @@ List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfHY2rI0+JP48ZFPbDYZgK/jRkZYl3z6b0WEy85oDIPFo4ZApY5pyLvldhUKQvY0kH7uHj9+SZL0QmM481XKf66ZMKQat1p9itAZFGj4crrJF+d1sgN//
- ZFl3Ce+u+qUQ0/0TaeUBkcXOYiFQcRlQFNjKMqhIDm6/gw31mrSJQBcle0WeH/ZPC6qaHdCykEh+eJsPvi9mUMzaw8U0eH7NsID9NNGG2bcrNCFN7wz5uso4
- 8EkzMPEW4UQYADKSrKfK+p2/k+DCST0uxjP0BgRKM3YXorXFCmHHO5qB85GW5iumS50fOKWI0yucDK6maOAmEd4i5dN2DwllrP2LA3gbSksCfTExjHLEjHkW
- SchT5US9at83UyAwQucW4QEzfj7ZQoxwNi6VbBn6faIkA9wigQ1j5kmEH1C8rbZan2cp7Xf+Gw+aXS732TpvSxZpbDMHu7vHV7ADnMyS+1rozTfO6XufzhXo
- qNFdSEQjUg4SQjIBdiqD2THZiRiQ5pfzbFvqvWzwag6af4tFGUFL7+HdKLKVXnZxIY9bix8bcpf+50DY0qCnyVXpbrOTWRt6/kIXAyvRDtjaD2G52/luM882
- 6MlahYLxV6IrGrQrD7tvcE/2yyBqA7XgzMGrzW+4Hekz3tKBFJ2kNRfOBnOu8sM71Ji4Gfc8c5i5pjlepzE7ut78
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfXwFG8kL/y2vkq
+ u4GrG368iNkoQ8OJgk4W8T67D0Vv4JkTu38EdEHumLV58ESB488wU241jZyWtoptkKczKaxjq5+
+ mNwk1uMVpCMksXvB2MaUkq8AHUUeBtA=
+X-Authority-Info-Out: v=2.4 cv=F5vC5ahN c=1 sm=1 tr=0 ts=6b362647
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
+ a=M9Sav1zvfn_GK7Wt-FcF:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
+ a=97R7x_Q8pa27fE7NOAIA:9
+X-Proofpoint-ORIG-GUID: N1JMYOOlRa3vhq0Kp_E-E94y8v0e1Scy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX/TAzSHIDr3pD
+ QKiaOKM0KpPNWJXCP+5ZsYSewqik3L+OwM6peLbbQh24zP22+xwRqYWvpIawrLJeXO9AADtz6u5
+ GY/LzLQtvBYHxVBQnr6FrnBGedGamOb0JtAsmpj7kaf3G2kSFf0oxrnh0KLWgPqgtW0U4XKdR9t
+ t4JXWGbwwc0MFAEBvjeaFAcol4jVHOZ9ooXK6fyJiVhPmXnE/m2kaoFO/nbboI//mN9BpkdnxjX
+ 621Yfijjhl5TNGDP1ReeaD3IM+FTqaMiJ0COr+b5yuYgfZINIIdQE8UaIyGXNwvbOUtD/yKYIDz
+ lgfhKBHJjJKOYoXsGjCZy/uR407zqTYwolJpeZITVAyaPKagxOK57w5eSFDLrM=
+X-Proofpoint-GUID: N1JMYOOlRa3vhq0Kp_E-E94y8v0e1Scy
+X-JNJ: AAAAAAABslppCEK0x/KG0PhoQS+Ag+sHbCjJlTzAY/0uOkmiHbB+mFaPZU7VAF8QiF1kwM
+ jtgPWWYaWxo9dlrdhPTMWTf1C0BAMvsLnG3DqSvIyirdu68dDhIdas7GdYcNdyN5VOkPbS
+ 8V7r4AXtBqTbsTtWSpZtqqrhtE7uUYGG1UNJtnLTxQemSgD4ttWm46frAhIJm6+rTgl80I
+ 5CLogMikohOSYz3xTbUf9fu669eB/32UMyueRRlNmjogyEnLlOeGS1ZWPfSKhgYZxPhETd
+ jJLTkZhcgeBymJV74Xz+LNpznuNou+OUFrOSSHaA86vXFn1enOXGUmJ1tSalY3w3gKfcGm
+ DXW9u/zXM92lrCF44pvRNwWaTmJY83hOIONJJGIRSAD+Zj6tXbf9NFWAgkTAIW0Fy2yyJX
+ 7wlKQ0hpBCvOg7qp0awXpFTAfuEtz/G4df2nqHcQawf3/j9i0CgGmIx7juDEGx9EO4KRHj
+ V2RDYy+q4Jf24lBUaIIgpINJFY+WIL9lWALEz5AXdrpfA8q153C11ypUdyuecYi4q38Mh8
+ vyV/7F5k7lLSNAerKVkOjkFp9sqwLknqicK8N/k6LDnRv72Oz8nkFk1GQAdijgHyaQshlh
+ 6HZOU45xQCVwkRPlvXteTHVpDht8YqxkSS9GEe7616xT7OCv06imYX4tyMvFoOb1E+qqn9
+ Xwf6CEOPp4FWw7cxq4IMAgK+/BMvBjgson8TW0o0lFN4ZK49qPs6ckrbpb9rIzLJVhG1Wc
+ Ij2KAVD/aSZFh8C8XHpPhKJBaRAk0+jkfVN+4WZfpmzvzCcyQ1Z+mHwYgA47YqFQ1iU01D
+ F8Iij5oJpV2qD2Xi3ffAFKG6CPVTnw/ei4YwaLedSLyexgSklS4/LCPUPhXtfhusWURcdM
+ jE5cMReSp0oj6MQNnxSRS7idaMknWpKk8S/kExAWDX7VXg7psQggTzEChndYk7xkSvyt/p
+ C+KM/aWG5Y1nDuoq/r++VJFG3yqkTd9TWxCPM5kofUm9xG6YypxsXF2+7SqSfSAllNPCqn
+ irJco2vyc2u1XvyeNQ2hLy8HZIuwZqxH/j5ndpGLEuNtjdga7ZsQOZ31azwUME4S6WsRSd
+ Q7RFBjFBsyVNoqmv7wW6s9SRGk9ekWq3NeVpEC0ChqPH8fOlvvimT8bzzU+XDC147eAW2E
+ clMusRm76FMYr+xXWa5KZBTaHHAe+BMN8Uvsmg5JcKJeWzcAh/IiITIHIR
 
-The PX30 fractional dividers do not work with 1200 MHz at their input, which
-breaks some UART rates. This lets the Rockchip clock driver limit that rate
-and sets the limit for the PX30.
+Commit 3194c0f961a4 ("clk: hisilicon: hi3660-stub: use
+devm_platform_ioremap_resource") converted hi3660_stub_clk_probe() from
+devm_ioremap() to devm_platform_ioremap_resource(), assuming the 0x100-byte
+region of stub_clock@e896b500 didn't overlap any other device.
 
-Rockchip and Jagan Teki sent patches for this in 2019 and 2020, which were
-not merged. Patch 2 is a rework of those:
-https://lore.kernel.org/r/20201014022812.6733-2-zhangqing@rock-chips.com
-https://lore.kernel.org/r/20201028114259.219698-1-jagan@amarulasolutions.com
+In arch/arm64/boot/dts/hisilicon/hi3660.dtsi, however, mailbox@e896b000
+maps the enclosing 0x1000-byte region (0xe896b000-0xe896bfff) exclusively
+via devm_platform_ioremap_resource() at core_initcall time. When
+hi3660-stub-clk probes later at subsys_initcall, requesting 0xe896b500
+exclusively fails with -EBUSY, breaking stub clocks (CPU clusters, GPU,
+and DDR) and CPUfreq on HiKey960.
 
-I did all the tests on a PX30 Mini EVB, with v1. Patch 1 is new and only build
-tested, it does not change the rates used in those tests.
+Restore platform_get_resource() + devm_ioremap() with a comment explaining
+the intentional MMIO overlap.
 
-Bluetooth, BCM43430A1 on uart1:
-- Problem: at 921600, 1000000, 1500000 and 2000000 baud the controller did
-  not answer after the speed change, at 460800 baud the firmware download
-  failed. 115200 and 3000000 baud worked.
-- Cause: at the failing speeds the uart clock came from the fractional
-  divider with 1200 MHz at its input. At 1500000 baud the same 24 MHz worked
-  when made from 48 MHz. 3000000 baud does not use the fractional divider.
-- Fix: with the input limited to 600 MHz all the speeds work, 20 runs out of
-  20 in different orders, 13 of them with 600 MHz at the input.
+Fixes: 3194c0f961a4 ("clk: hisilicon: hi3660-stub: use devm_platform_ioremap_resource")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
+---
+Tested on my HiKey960 running Linux 7.4: hi3660-stub-clk probes cleanly
+without -EBUSY, and all four stub clocks (cpu-cluster.0/1, clk-g3d,
+clk-ddrc) and CPUfreq work.
 
-Audio, RK809 codec on I2S1:
-- I2S1 has the same kind of divider, so it gets the same limit. I did not
-  see a failure there without the patches. With them, playback runs at 44.1
-  and 48 kHz with 600 MHz at the input of the divider.
+ drivers/clk/hisilicon/clk-hi3660-stub.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-The board ran Linux 7.3.10 with the v1 patches. On rockchip/for-next they are
-only build tested. The other UARTs, I2S0, I2S2 and PDM get the same limit
-but are not tested.
-
-Changes in v2:
-- new patch 1: handle a requested rate higher than the input rate of the
-  divider (Sashiko)
-- patches 2 and 3: no changes
-- v1: https://lore.kernel.org/r/20261230233053.3819208-1-giulio.benetti@benettiengineering.com
-
-Finley Xiao (1):
-  clk: rockchip: allow to limit the input rate of fractional dividers
-
-Giulio Benetti (2):
-  clk: rockchip: don't ask a fractional divider for more than its input
-    rate
-  clk: rockchip: px30: limit the input rate of the fractional dividers
-
- drivers/clk/rockchip/clk-px30.c | 45 +++++++++++++++++----------------
- drivers/clk/rockchip/clk.c      | 29 ++++++++++++++++++---
- drivers/clk/rockchip/clk.h      | 21 +++++++++++++++
- 3 files changed, 69 insertions(+), 26 deletions(-)
-
+diff --git a/drivers/clk/hisilicon/clk-hi3660-stub.c b/drivers/clk/hisilicon/clk-hi3660-stub.c
+index d28118f4c..06da3f68b 100644
+--- a/drivers/clk/hisilicon/clk-hi3660-stub.c
++++ b/drivers/clk/hisilicon/clk-hi3660-stub.c
+@@ -114,6 +114,7 @@ static struct clk_hw *hi3660_stub_clk_hw_get(struct of_phandle_args *clkspec,
+ static int hi3660_stub_clk_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
++	struct resource *res;
+ 	unsigned int i;
+ 	int ret;
+ 
+@@ -128,9 +129,13 @@ static int hi3660_stub_clk_probe(struct platform_device *pdev)
+ 	if (IS_ERR(stub_clk_chan.mbox))
+ 		return PTR_ERR(stub_clk_chan.mbox);
+ 
+-	freq_reg = devm_platform_ioremap_resource(pdev, 0);
+-	if (IS_ERR(freq_reg))
+-		return PTR_ERR(freq_reg);
++	/* Region overlaps hi3660-mailbox; map without requesting it */
++	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (!res)
++		return -EINVAL;
++	freq_reg = devm_ioremap(dev, res->start, resource_size(res));
++	if (!freq_reg)
++		return -ENOMEM;
+ 
+ 	freq_reg += HI3660_STUB_CLOCK_DATA;
+ 
 -- 
 2.47.3
-
