@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798731178;
-	b=BGTDrKJYu2U5pFSKFkhz5l0gYGmyqCQ3gRhAmyvlQbIHPOei+tRPDAPAYPyqqir35+jt
-	 Yv/VaAv7/ntHdw7IsBRTIf+yfR46RU6jV3fz5wPUMUKy1EjjeMZGPUZ2PnBUeYqBpbl1d
-	 bC2VocMmeuLYk8p6B122BmmypssqEHpMvuekksyiAZJFlJtCzyow2jVc3SINX1gYtNq5H
-	 Hl///HmLlJwmQXo8VuqlaDU5Fp7+k6ybu0dKlWGNILRSndqgPJrC4CzDYqeifSv1bR1o2
-	 tL9A5EgNHa6EYd0bV4OsvHkmrD2AA+CNDKTT1bmShWJWmwjrqPr/jZSQKcEKnufPIcQ==
+	t=1798731637;
+	b=QKMyOTE2Z1ut95aoKUgTbc7sfRUdDh0C6VNSxJLE4Kmq8XWT7EpnDOi69ST9puDx6PYp
+	 Pci2M8szwT0bxMz3TJpN0LrgZRQpDiDxQlXevLOS/2KnMumVzSlocDZZjb7BHSPSqQ9xJ
+	 B5hs9MhR9pJUk9yT0Mrtgj26Q2hZ3A9cM63dhTQ44GNJ/dO7cxwh+WzaB9LqsYR2ck8m/
+	 I5sSULPeraS16K7g810WXvkoLBCFNh4UZExj8mrkbIA7YgjoMMZowwLDHBJCY37JeDXpw
+	 HpoKfA607090ztz5paTimvOoU1CdMQnC09G8HZvluZM0Ldf1e/5hNYmVoo894GQQNNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731178;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nyMYGRUq1l7hJl2quc8wpT3ggT3MlQNJf8I5XYoHomE=;
-	b=yZtDVcWm1DYDxI7vfWt+kVt6U1HewI6uGNKLDIFr5jDW2OigyNkzY+Th5HPdFq6boWRZ
-	 8yYuOVea09goVeKc7DytKx13Ox2olaVGnyYmKCjBymUGIlANW6lR+7eVyEfJUv+UuQAlf
-	 4QjAWVI6x/Jw3Skou/jborfxLtkHtRNt3kzEPbxGETUM8JyTX80HHWn2ioXZwMLXG+E/m
-	 vZiFzCkg4g2G720SYzOaBhXHuHDZ5nDLnyA+0Ek89/Oj237VLXDPh4WSwyfYpT33vcaNo
-	 8Ek9/gffsY8tgsJwNYGP/sbf+wBQr5LvV82Guy6wCyvTnoJ12KfV3pfTT+eKxnPfjkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798731637;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SSnMTSu8h7h562fEXb6e0WPUgdA8zK1o0tJfoj/WZvE=;
+	b=1Ck2FW5yvVEa/IY5BucSHz1g+yHEalOTc+lnimtEoIIvtSqWm0Za60PRSLH6jJvC2qws
+	 rNzeC0c3xpk+zLbJpV9w/hudXSP6lkuWmWc5OpIy9306ALa/PAstCu0Y+944rNfEQ+6fs
+	 LoglFVmQl7J3HiMEmQCTbh5ax9d3s9VxTET/5pjIXXNr+P5fu/IE2K890vpCuQUcBj/90
+	 cNY0AYiPQiI85CRdEl/IPowgebpj+XoRlX4gJxYR4SHI1Mt/elUGdBvs5oV1+9Suiq0X6
+	 9/qPixG1pc6yctHDwb1vZBxR4XoPvFZVfqbSgtJr/Js4FAXPxoaIISzkd8UuuQOWP8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcmjnBD4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dXIceK4s;
+	arc=none smtp.remote-ip=95.215.58.72
+Received: from out-72.mta1.migadu.com (unknown [95.215.58.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BBD606A31F;
-	Thu, 31 Dec 2026 15:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44AAE606A686
+	for <linux-clk@vger.kernel.org>; Thu, 31 Dec 2026 15:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44AAE606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcmjnBD4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6BB1F000C4;
-	Thu, 31 Dec 2026 15:32:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798731178;
-	bh=nyMYGRUq1l7hJl2quc8wpT3ggT3MlQNJf8I5XYoHomE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AcmjnBD4tPBLL9J4s+S9cvCRScU7T9KQtpmeZsVVSyiAjgdcKm2Oqzb3puqcAzjA9
-	 ykvLHIN7wgX0v6MvlY4U5m1QMVpnebt/srmNqHnImGZdt+dkEZKUBYmJOlpKf1vywN
-	 pFOOW4C55qHB6BzP6fBTpam4HvN1UsfZHoyrJ9tEFFVuRzmU7x/41zGKa4Grkm6Ssg
-	 EMrx6pvqui45Ygv37cSxlBRAjAVSxlSNbINq23a/7SRgH2BS1D4R3phb9xSB0fpub6
-	 Q00tUXQAyaG/xMpXnxfR1BqTrUfyZtGYshOcWT1ANvg1T2oxhP0d9u9BwUJD7SWaaS
-	 oUAzK4jIjp/Cw==
-Message-ID: <sashiko-outbox-294069@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/7] phy: qcom-usb-hsic: engage HSIC mode from
- phy_calibrate()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-phy@lists.infradead.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261231-msm8974-usb-hsic-v3-4-d48dbdedb45d@oss.qualcomm.com>
-References: <20261231-msm8974-usb-hsic-v3-0-d48dbdedb45d@oss.qualcomm.com>
- <20261231-msm8974-usb-hsic-v3-4-d48dbdedb45d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dXIceK4s
+X-Envelope-To: linux-clk@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SSnMTSu8h7h562fEXb6e0WPUgdA8zK1o0tJfoj/WZvE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798731634; v=1; x=1799336434;
+ b=dXIceK4svb7jVVs3YACuQuPjAEipAez4PrbUgkTmLCJm42jRh3q3hZ0W5yrgRmctA6sVMEsn
+ sqIdjvmoJqnuJ9NYDbzE2Rsdvybltrsf6zIrBivMQHiQ9PT0AhQUe4YQ1cSsmSh2Ql1ZX296Cuw
+ MK1YTHQSs7rR8xM5Y/pdFP7E=
+X-Envelope-To: linux-clk@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2fcb23567697cd43;
+	Thu, 31 Dec 2026 15:40:27 +0000
+X-Mizu-Trace-ID: 2fcb23567697cd43
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Rob Herring <robh@kernel.org>
+Cc: Trijal Saha <trijalsaha2012@gmail.com>,
+	brgl@kernel.org,
+	krzk@kernel.org,
+	s.nawrocki@samsung.com,
+	cw00.choi@samsung.com,
+	peter.griffin@linaro.org,
+	alim.akhtar@samsung.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	conor+dt@kernel.org,
+	p.zabel@pengutronix.de,
+	linux-pm@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: power: Describe the Exynos modem PMU
+Date: Thu, 31 Dec 2026 16:40:22 +0100
+Message-ID: <20261231154022.116295-1-luka.gejak@linux.dev>
+In-Reply-To: <20261231142349.GA387944-robh@kernel.org>
+References: <20261231021553.365721-1-trijalsaha2012@gmail.com> <20261231021553.365721-3-trijalsaha2012@gmail.com> <20261231142349.GA387944-robh@kernel.org>
 X-Mailing-List: linux-clk@vger.kernel.org
 List-Id: <linux-clk.vger.kernel.org>
 List-Post: <mailto:linux-clk@vger.kernel.org>
@@ -61,122 +80,39 @@ List-Unsubscribe: <mailto:linux-clk+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-clk+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 15:32:57 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] phy: qcom-usb-hsic: root hub autosuspend can halt EHCI before
-  phy_calibrate()
-- [Medium] phy: qcom-usb-hsic: leak PHY clocks and refcounts on
-  calibrate failure
---
+Hi Rob,
 
-commit a734c600764e46729a9aa8397ff762ea2b054ab4
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Thanks for taking a look. One question below.
 
-phy: qcom-usb-hsic: engage HSIC mode from phy_calibrate()
-
-This commit moves enabling HSIC mode and disabling auto-resume out of
-qcom_usb_hsic_phy_power_on() and into a new qcom_usb_hsic_phy_calibrate()
-callback so they run after the chipidea host starts.
-
-> diff --git a/drivers/phy/qualcomm/phy-qcom-usb-hsic.c b/drivers/phy/qualc=
-omm/phy-qcom-usb-hsic.c
-> index 46f3a64f728b1..a5bb386b21037 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-usb-hsic.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-usb-hsic.c
+On December 31, 2026 8:23:49 AM GMT-06:00, Rob Herring
+<robh@kernel.org> wrote:
 
 [ ... ]
 
-> @@ -85,6 +74,26 @@ static int qcom_usb_hsic_phy_power_on(struct phy *phy)
->  	return ret;
->  }
-> =20
-> +static int qcom_usb_hsic_phy_calibrate(struct phy *phy)
-> +{
-> +	struct qcom_usb_hsic_phy *uphy =3D phy_get_drvdata(phy);
-> +	struct ulpi *ulpi =3D uphy->ulpi;
-> +	int ret;
-> +
-> +	/*
-> +	 * Engage HSIC mode only now, with the host running and the
-> +	 * downstream device out of reset: the connect is latched at this
-> +	 * point, and a hub that has already booted asserts it right away.
-> +	 */
-> +	ret =3D ulpi_write(ulpi, ULPI_SET(ULPI_HSIC_CFG), 0x01);
+> This is not how we handle PCI devices needing extra power/reset
+> controls. See existing QCom (and probably others now) examples. There's
+> a whole subsystem for this.
 
-[Severity: Medium]
-Can root hub autosuspend halt the EHCI controller before
-qcom_usb_hsic_phy_calibrate() engages HSIC mode?
+The modem binding [1] is part of a separate WWAN series that we
+haven't posted yet. It might help explain how the two resets are
+used. The modem driver can power cycle the modem, but when we need
+a crash dump we use the warm reset so the bootloader can still read
+the contents of memory.
 
-During usb_add_hcd(), hub_probe() sets a 0 ms autosuspend delay on the
-root hub and schedules HUB_INIT2 after 20 ms (bPwrOn2PwrGood * 2).  It
-then synchronously runs onboard_dev_create_pdevs(), which can sleep for
-onboard device reset and power-on delays before phy_calibrate() runs.
+Before the driver can probe, though, we need to bring the modem out
+of reset so we can train the PCIe link. For that we followed the M.2
+example and connected the PMU to the root port in the graph. That way
+the generic PCI power control driver can request the "pcie" target
+that patch 3 provides.
 
-host_start()                          kworker
-usb_add_hcd()
-  hub_probe()
-    hub_activate(HUB_INIT)
-    onboard_dev_create_pdevs()        (20 ms elapses)
-                                      hub_init_func2()
-                                        PORT_CONNECT =3D=3D 0
-                                        usb_autopm_put_interface_async()
-  pm_runtime_put_sync_autosuspend()
-                                      ehci_bus_suspend()
-                                        HOSTPC_PHCD =3D 1
-                                        ehci_halt()  <-- host halted
-phy_calibrate(ci->phy)
-  ulpi_write(ULPI_HSIC_CFG, 0x01)
+Looking at the Qualcomm WCN example, did you mean that we should
+drop the graph and have PCI power control match the modem's PCI
+node directly?
 
-Because HSIC mode is not yet engaged, HUB_INIT2 sees PORT_CONNECT =3D=3D 0
-and drops the HUB_INIT runtime PM reference.  ehci_bus_suspend() then
-halts EHCI and, with has_tdi_phy_lpm set, gates the PHY clock via
-HOSTPC_PHCD (which ehci_bus_resume() skips as bus_suspended is 0).
+[1] https://github.com/Trijal08/kernel-mainline/commit/304d2a1fbd41
 
-Engaging HSIC mode with the host halted can miss the onboard device
-connect or time out the ULPI write.  Holding a runtime PM reference on
-the root hub across phy_calibrate() in host_start() would prevent
-autosuspend until HSIC mode is enabled.
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Disable auto-resume */
-> +	return ulpi_write(ulpi, ULPI_CLR(ULPI_IFC_CTRL),
-> +			  ULPI_IFC_CTRL_AUTORESUME);
-> +}
-
-[Severity: Medium]
-If either ulpi_write() fails here, does host_start() leak
-phy->power_count, phy->init_count, uphy->phy_clk, and uphy->cal_clk?
-
-Previously these writes ran in qcom_usb_hsic_phy_power_on(), which
-unwound both clocks on error.  Now usb_add_hcd() has already sent
-CI_HDRC_CONTROLLER_RESET_EVENT to ci_hdrc_msm_notify_event(), calling
-phy_init() and phy_power_on(), before host_start() calls phy_calibrate():
-
-drivers/usb/chipidea/host.c:host_start() {
-	...
-	ret =3D phy_calibrate(ci->phy);
-	if (ret) {
-		dev_err(ci->dev, "failed to calibrate the PHY: %d\n", ret);
-		usb_remove_hcd(hcd);
-		ci->hcd =3D NULL;
-		goto disable_reg;
-	}
-	...
-}
-
-Unlike host_stop(), this error path never sends
-CI_HDRC_CONTROLLER_STOPPED_EVENT (and does not restore pins_default if
-pins_host was selected).
-
-Because ci->hcd is cleared and ci_hdrc_msm sets
-CI_HDRC_OVERRIDE_PHY_CONTROL, neither ci_hdrc_host_destroy() nor
-ci_usb_phy_exit() cleans up the PHY on unwind, leaving the PHY refcounts
-and both clocks leaked after ci_ulpi_exit().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-msm8974-us=
-b-hsic-v3-0-d48dbdedb45d@oss.qualcomm.com?part=3D4
+Best regards,
+Luka Gejak
